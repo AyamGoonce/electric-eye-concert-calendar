@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-11-28T17:48:28Z",
+  "generatedAt": "2026-11-28T23:48:25Z",
   "structuralLabels": [
     "ad",
     "advertisement",
@@ -16423,9 +16423,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse \"Ed\" Davis",
         "Jesse Ed Davis",
-        "Jesse ‘Ed’ Davis"
+        "Jesse ‘Ed’ Davis",
+        "Jesse \"Ed\" Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -19602,8 +19602,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -22449,8 +22449,8 @@
       "aliases": [
         "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -24030,8 +24030,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason's Saucerful of Secrets",
         "Nick Mason’s Saucerful of Secrets",
+        "Nick Mason's Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -26383,16 +26383,16 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L",
         "P.I.L.",
+        "P.I.L",
         "PiL",
         "PIL",
         "Public Image",
         "Public Image Limited",
         "Public Image Limited.",
         "Public Image, Ltd",
-        "Public Image, Ltd.",
-        "Public Image Ltd"
+        "Public Image Ltd",
+        "Public Image, Ltd."
       ],
       "alternateSpellings": [],
       "members": [
