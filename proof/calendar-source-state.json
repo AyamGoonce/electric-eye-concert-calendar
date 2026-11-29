@@ -25,8 +25,8 @@
             "identity_aliases": [
               "Greek"
             ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-06-25/70031f6e-669e-41fd-b562-0d7c29458e9f.jpg?rect=0%2C313%2C2070%2C2070",
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -37,9 +37,9 @@
             "raw_title": "Greek",
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:30",
+            "start_time": null,
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": null,
             "ticket_url": "https://bit.ly/Greek-AEG26",
             "venue": "Supersonic Records"
           },
@@ -85,10 +85,10 @@
             ],
             "raw_title": "EDIS",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://lacigale.fr/evenements/edis/",
             "venue": "La Cigale"
           },
@@ -5825,7 +5825,7 @@
           "state_identity": "becf5dd8288a6ecf58a23f47257984919b84dce4e6c394aa772a7d929faef567"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "AEG Presents France"
     },
     "Accor Arena": {
@@ -10676,7 +10676,7 @@
           "state_identity": "0791fd02308344dabbfbacf0b567a566a1deecb5cb159a64b821dbcd240c2f00"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Accor Arena"
     },
     "Adidas Arena": {
@@ -11432,7 +11432,7 @@
           "state_identity": "b26877f7482ad5bf7258eb8bb88cd47ff5a792218c0125c59796095b7efc2a93"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Adidas Arena"
     },
     "Alhambra": {
@@ -13598,7 +13598,7 @@
           "state_identity": "223a217a3f952f1dc7319c29e92a1a99082a9a7c7b469d215a9ec2d5ba4a2113"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Alhambra"
     },
     "Alias Production": {
@@ -14268,17 +14268,13 @@
             "genres_public": null,
             "headliner": "Girl In The Year Above",
             "identity_aliases": [
-              "Girl In The Year Above",
-              "Girl In The Year Above + Markéta Vostrá"
+              "Girl In The Year Above"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-11-20/abcb8c6e-a825-4914-9d3f-cb9aeeeec5e6.jpg?rect=0%2C1565%2C3822%2C3822",
             "openers": null,
             "performance_marker": null,
-            "performers": [
-              "Girl In The Year Above",
-              "Markéta Vostrá"
-            ],
+            "performers": null,
             "promoters": [
               "Alias Production"
             ],
@@ -14288,7 +14284,7 @@
             "start_time": "19:00",
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://tix.to/girl-in-the-year-aboveSI/adfxu",
+            "ticket_url": "https://dice.fm/event/6b0057597fa86a00010dc215",
             "venue": "Supersonic"
           },
           "first_seen": "2026-11-24T16:17:06Z",
@@ -15878,7 +15874,7 @@
           "state_identity": "e9a0fbb1d5985cbb83c6e7dd1b876ee691de0c665b1a510177b4afc96f7c5e7c"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Alias Production"
     },
     "Azimuth Productions": {
@@ -16145,7 +16141,7 @@
           "state_identity": "17257d5ba04f5b94532dec5063cc23b558cc53e5a1c695ea935732b816a38bc5"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Azimuth Productions"
     },
     "Backstage By The Mill": {
@@ -17581,7 +17577,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Backstage By The Mill"
     },
     "Bal Chavaux": {
@@ -17627,6 +17623,48 @@
           "first_seen": "2026-11-02T21:47:21Z",
           "public_id": "c448b501bf6041ec",
           "state_identity": "c448b501bf6041eca1d67718f1c8b236baf81be964a59c7ad17384c08537a3f3"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Montreuil",
+            "co_headliners": null,
+            "date": "2026-12-05",
+            "department": "93",
+            "event_title": null,
+            "event_type": "concert",
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "ENORA MORICE - BONNIE BANANE - JOSEPH SCHIANO DI LOMBO - FLAVIEN BERGER - DJ STARTUP",
+            "identity_aliases": null,
+            "image_source": "Bal Chavaux",
+            "image_url": "https://balchavaux.fr/sites/balchavaux/files/styles/16x9_1920/public/2026-11/OK%20FORTUNE.jpg?h=68a64997&itok=cWe_NIph",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "La Marbrerie"
+            ],
+            "raw_title": "FORTUNE COLLECTIVE PROPOSE",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:30",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://balchavaux.fr/agenda/enora-morice-bonnie-banane-joseph-schiano-di-lombo-flavien-berger-dj-startup",
+            "venue": "Bal Chavaux"
+          },
+          "first_seen": "2026-11-29T17:56:27Z",
+          "public_id": "8acc202affb99800",
+          "state_identity": "8acc202affb998005ca91521e4204ec05cb498008db4c11537cf52e745fbf250"
         },
         {
           "event": {
@@ -19136,7 +19174,7 @@
           "state_identity": "965f059e630298333563bafd6aca29d1bc9bd92644f34ba1cede935da3d52370"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Bal Chavaux"
     },
     "Base Productions": {
@@ -20495,7 +20533,7 @@
           "state_identity": "707e4563cb44d14fd06c83ac37220cad835b0ecb71f20e0bbaf2c790c0ca471b"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Base Productions"
     },
     "Bataclan": {
@@ -22335,7 +22373,7 @@
           "state_identity": "ccfed868c351be14f25c5708f8b73366f0093c0ebf968bda68f3ee71184db23a"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Bataclan"
     },
     "Cabaret Sauvage": {
@@ -23259,7 +23297,7 @@
           "state_identity": "d25f998430bdbd55d555d641ae749048a1f06760789441fe6aee28dcd0e7a9cc"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Cabaret Sauvage"
     },
     "Café de la Danse": {
@@ -24881,7 +24919,7 @@
           "state_identity": "2d7681304b319e45b635c308d7f8689f41089bfef188214af3ea9a58fe14d45f"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Café de la Danse"
     },
     "Casino de Paris": {
@@ -25958,7 +25996,7 @@
           "state_identity": "908e6b0114a35298248e0acc7a1338bc31e399be3164ebfca5a03bb25c5e182d"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Casino de Paris"
     },
     "Corida": {
@@ -26717,7 +26755,7 @@
           "state_identity": "a152b45f230852730effc306675d42b2f745a3e9e506cdfc6f861f36d1502e8c"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Corida"
     },
     "DICE": {
@@ -27240,7 +27278,7 @@
           "state_identity": "8c9aad0e475087911f0973fea2061308222b78b22ae5baa867c01754fba977b7"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "File7"
     },
     "Garmonbozia": {
@@ -29345,7 +29383,7 @@
           "state_identity": "96758d87facf9a2f648aa33d3484e895ab0edb9778c45c957558d75d93b34a70"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Garmonbozia"
     },
     "Glazart": {
@@ -29624,7 +29662,7 @@
           "state_identity": "60fdc152d6b8314d939c84bb42f4cf0b5e0b6a62721fac5a9c4b7714acfb4f6f"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Glazart"
     },
     "Gérard Drouot Productions": {
@@ -33078,7 +33116,7 @@
           "state_identity": "f51292ed2533b166216b6e4b343eb6d31928888ff6e7891ea44fb85cc7589eb7"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Gérard Drouot Productions"
     },
     "La Bellevilloise": {
@@ -33756,7 +33794,7 @@
           "state_identity": "08c50870fdf77a3e26b618cefd768f21a79d74ca622bd644706faf82f686bf75"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "La Bellevilloise"
     },
     "La Boule Noire": {
@@ -36354,7 +36392,7 @@
           "state_identity": "ff6f9cbbf0cb600b5d37ae88028b878df9d4db6c797761b6a943d2c70e13df36"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "La Boule Noire"
     },
     "La Cigale": {
@@ -36442,10 +36480,10 @@
             ],
             "raw_title": "EDIS",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://lacigale.fr/evenements/edis/",
             "venue": "La Cigale"
           },
@@ -40694,7 +40732,7 @@
           "state_identity": "f51292ed2533b166216b6e4b343eb6d31928888ff6e7891ea44fb85cc7589eb7"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "La Cigale"
     },
     "La Gaîté Lyrique": {
@@ -41959,7 +41997,7 @@
           "state_identity": "27918942fa4f4630752bd4631ae2a74887c7a67208f6770dd2f47657beefe874"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "La Gaîté Lyrique"
     },
     "La Machine du Moulin Rouge": {
@@ -42818,7 +42856,7 @@
           "state_identity": "ad7ccaf6b6a026b3a1c89d0d50512b155686b8baf06dc90b8ccbffb0ad257cc8"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "La Machine du Moulin Rouge"
     },
     "La Maroquinerie": {
@@ -42843,21 +42881,19 @@
             "genre_source": "Official/current event description and reviewed exact artist catalog",
             "genres_public": null,
             "headliner": "CRC",
-            "identity_aliases": [
-              "CRC"
-            ],
+            "identity_aliases": null,
             "image_source": "La Maroquinerie",
             "image_url": "https://www.lamaroquinerie.fr/files/event_thumbnail_2299.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": null,
-            "raw_title": "CRC",
+            "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": null,
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": null,
             "ticket_url": "https://link.dice.fm/Se14428cdfa3",
             "venue": "La Maroquinerie"
           },
@@ -48219,7 +48255,7 @@
           "state_identity": "b98f020651af0910698e2db4911b874ac13c2dc6f5e2e146f643d935f9a66a2a"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "La Maroquinerie"
     },
     "La Seine Musicale": {
@@ -49799,7 +49835,7 @@
           "state_identity": "3fec6f8bc36ca79579bba8ce7749b68512f31f5171c6515fac389257d3e9ed0a"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "La Seine Musicale"
     },
     "Le Dôme de Paris": {
@@ -50489,7 +50525,7 @@
           "state_identity": "77da6923eb57fd888ace46432acd7f24ca638776d99c45fb3e3ac63aba2294bf"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Le Dôme de Paris"
     },
     "Le Grand Rex": {
@@ -51426,7 +51462,7 @@
           "state_identity": "245f36a78698f2f3b5d8b70b33302765c24288686196cf25b548027f0464af68"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Le Grand Rex"
     },
     "Le Hasard Ludique": {
@@ -52223,7 +52259,7 @@
           "state_identity": "309744a76f0e10b24499bcf4ef42e2a5b5f46c80f7c87c43ae083a9bf140347e"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Le Hasard Ludique"
     },
     "Le Pop-Up du Label": {
@@ -54669,7 +54705,7 @@
           "state_identity": "c2396beaffe1863cbb1fb448c4bb3db8155de03327687736bdc1b4e3cd99414c"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Le Pop-Up du Label"
     },
     "Le Trabendo": {
@@ -57499,7 +57535,7 @@
           "state_identity": "250822907a34fc8dcd456c67e001552244e4aff75488792fa9d2c75bb822c5e7"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Le Trabendo"
     },
     "Le Trianon": {
@@ -57548,7 +57584,7 @@
             ],
             "raw_title": null,
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "19:00",
             "tags": null,
             "ticket_status": null,
@@ -59018,7 +59054,7 @@
           "state_identity": "c95951f17a392340ddc19610310cfbab05892d515c8a084d78fa07855877bd8a"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Le Trianon"
     },
     "Le Zénith Paris – La Villette": {
@@ -59961,10 +59997,10 @@
             "promoters": null,
             "raw_title": "BEN plg",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://le-zenith.com/shows/BEN%20plg-21624",
             "venue": "Le Zénith Paris – La Villette"
           },
@@ -63894,7 +63930,7 @@
           "state_identity": "8b24a0b3948ec592a4568d2a06afb90b308e8d87b9a527b00dbd2e1ae2698069"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Le Zénith Paris – La Villette"
     },
     "Les Étoiles": {
@@ -64348,6 +64384,46 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-02-26",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "DALVA",
+            "identity_aliases": null,
+            "image_source": "Les Étoiles",
+            "image_url": "https://www.etoiles.paris/wp-content/uploads/2026/11/DALVA-3.webp",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.etoiles.paris/evenement/dalva/",
+            "venue": "Les Étoiles"
+          },
+          "first_seen": "2026-11-29T17:56:27Z",
+          "public_id": "93763f940608b196",
+          "state_identity": "93763f940608b19612ce7e7486bb05d09a109832d4c169a173d06aebf270da7f"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-03-31",
             "department": "75",
             "event_title": null,
@@ -64525,6 +64601,46 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-05-21",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "SAMI LANDRI",
+            "identity_aliases": null,
+            "image_source": "Les Étoiles",
+            "image_url": "https://www.etoiles.paris/wp-content/uploads/2026/11/SANSDATES_SAMIPARTY_POST.webp",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.etoiles.paris/evenement/sami-landri/",
+            "venue": "Les Étoiles"
+          },
+          "first_seen": "2026-11-29T17:56:27Z",
+          "public_id": "74f0a394e7cfee73",
+          "state_identity": "74f0a394e7cfee7360f2ef925ab5fc16a68a34d345727c853bb713bd11996c0b"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-09-27",
             "department": "75",
             "event_title": null,
@@ -64559,7 +64675,7 @@
           "state_identity": "5c17e917d53ff55441590b3c276d81eb562f4b31e31e629e057680730d462cb9"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Les Étoiles"
     },
     "Live Nation": {
@@ -64713,7 +64829,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/liste/radio-free-alice-billet/idlist/6428/idtier/4827637",
+            "ticket_url": "https://www.livenation.fr/event/radio-free-alice-paris-tickets-edp1699890",
             "venue": "Point Éphémère"
           },
           "first_seen": "2026-09-29T13:48:57Z",
@@ -64764,7 +64880,7 @@
             ],
             "raw_title": null,
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "19:00",
             "tags": null,
             "ticket_status": null,
@@ -73712,7 +73828,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Live Nation"
     },
     "Los Production": {
@@ -74265,7 +74381,7 @@
           "state_identity": "f1ce63e83699f913c491e2505e1d8205baed446b1096b074195c1393c036d488"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Los Production"
     },
     "L’Olympia Bruno Coquatrix": {
@@ -78274,7 +78390,7 @@
           "state_identity": "969e86060bfbf69c27623ad1cfb4d34f5a06fde44def11821fe6e64804044054"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "L’Olympia Bruno Coquatrix"
     },
     "New Morning": {
@@ -81116,7 +81232,7 @@
           "state_identity": "dce024f996b368980f6514da374e1132ab2c621777e45f3b8201bf96471b10bb"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "New Morning"
     },
     "Nouveau Casino": {
@@ -81945,7 +82061,7 @@
           "state_identity": "b6291222780cff48081e6aefb17268c0cafc16f614c378b26bed7ffb276db8f5"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Nouveau Casino"
     },
     "On the RoaD Again / ORDA": {
@@ -82092,7 +82208,7 @@
           "state_identity": "baf16b1e0fb38384a2c95841644bf8b1aa09b90d4e5a7c88cb8321915371d2d1"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "On the RoaD Again / ORDA"
     },
     "Persona Grata": {
@@ -83351,7 +83467,7 @@
           "state_identity": "ed00cbfbaea9e2243c56a3210ff6c2e1f2aff9315c913ff5d1ff53d0c596e79c"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Persona Grata"
     },
     "Petit Bain": {
@@ -83376,9 +83492,7 @@
             "genre_source": null,
             "genres_public": null,
             "headliner": "ÅRABROT",
-            "identity_aliases": [
-              "ARABROT + Chéri Chéri"
-            ],
+            "identity_aliases": null,
             "image_source": "Petit Bain",
             "image_url": "https://petitbain.org/wp-content/uploads/2026/10/arabrot-cc-1-500x500.jpeg",
             "openers": [
@@ -83387,12 +83501,12 @@
             "performance_marker": null,
             "performers": null,
             "promoters": null,
-            "raw_title": "ARABROT + Chéri Chéri",
+            "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "19:00",
+            "start_time": null,
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": null,
             "ticket_url": "https://petitbain.org/evenement/arabot/",
             "venue": "Petit Bain"
           },
@@ -85244,7 +85358,7 @@
           "state_identity": "3cbf96e7494e795a621cc40800f07b27bd8507d069aa2752b62009ca7fef9654"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Petit Bain"
     },
     "Plénitude Arena": {
@@ -85894,7 +86008,7 @@
           "state_identity": "5519fa10dcaf536ce3f152137b781a0f78ca010070a4f4b772ac15ebdbd6ad60"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Plénitude Arena"
     },
     "Point Éphémère": {
@@ -87004,7 +87118,7 @@
           "state_identity": "01b1619e1b0a228693f59fe2d467ae03f85e1b79acf971572c62a4f75910cda7"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Point Éphémère"
     },
     "Radical Production": {
@@ -87853,12 +87967,12 @@
           "state_identity": "10f5008cd9e90ce8b8d8ea477bc5e6799d1cc88d7cf683b7329f67bd9e110628"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Radical Production"
     },
     "Rock en Seine": {
       "events": [],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Rock en Seine"
     },
     "Salle Pleyel": {
@@ -91519,7 +91633,7 @@
           "state_identity": "b5236415e3240570449bb0eabd28c316cd6032bbbbcfcae9c713bf7860f9cdef"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Salle Pleyel"
     },
     "Stade de France": {
@@ -92146,7 +92260,7 @@
           "state_identity": "8127e04abaa7103c63e7063452db8051b9fc8933b4edba32c408bea37498ab00"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Stade de France"
     },
     "Sunset/Sunside": {
@@ -92197,147 +92311,6 @@
           "first_seen": "2026-10-09T18:26:11Z",
           "public_id": "6c87debfb629d2ed",
           "state_identity": "6c87debfb629d2ed24631eccb6bb624d7ff87ad76ae718d61519b0a72a141d62"
-        },
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-11-29",
-            "department": "75",
-            "event_title": "Jazz & Goûter fête Walt Disney",
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": "Jazz kids",
-            "genre_evidence": [
-              {
-                "raw": "Jazz kids",
-                "source": "Sunset/Sunside"
-              }
-            ],
-            "genre_method": "source_mapping",
-            "genre_public": "Jazz / Blues",
-            "genre_source": "Sunset/Sunside",
-            "genres_public": null,
-            "headliner": "Matthieu Boré",
-            "identity_aliases": [
-              "Jazz & Goûter fête Walt Disney avec Matthieu Boré"
-            ],
-            "image_source": "Sunset/Sunside",
-            "image_url": "https://img.mapado.net/2026/7/3/6a47bd10ee8b7-jazz-et-gouter-ancienne-version.jpeg_thumbs/340-340.jpeg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": "Jazz & Goûter fête Walt Disney avec Matthieu Boré",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "11:00",
-            "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://billetterie.sunset-sunside.com/event/792914-jazz-gouter-fete-walt-disney-avec-matthieu-bore",
-            "venue": "Sunset/Sunside — Sunside"
-          },
-          "first_seen": "2026-08-28T19:25:05Z",
-          "public_id": "3f6968aabf7d91dd",
-          "state_identity": "3f6968aabf7d91ddf3506530652dae95bf442cae11d2941257e951e6f9180c38"
-        },
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-11-29",
-            "department": "75",
-            "event_title": "Jazz & Goûter fête Walt Disney",
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": "Jazz kids",
-            "genre_evidence": [
-              {
-                "raw": "Jazz kids",
-                "source": "Sunset/Sunside"
-              }
-            ],
-            "genre_method": "source_mapping",
-            "genre_public": "Jazz / Blues",
-            "genre_source": "Sunset/Sunside",
-            "genres_public": null,
-            "headliner": "Matthieu Boré",
-            "identity_aliases": [
-              "Jazz & Goûter fête Walt Disney avec Matthieu Boré"
-            ],
-            "image_source": "Sunset/Sunside",
-            "image_url": "https://img.mapado.net/2026/7/3/6a47bd10ee8b7-jazz-et-gouter-ancienne-version.jpeg_thumbs/340-340.jpeg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": "Jazz & Goûter fête Walt Disney avec Matthieu Boré",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "15:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://billetterie.sunset-sunside.com/event/792914-jazz-gouter-fete-walt-disney-avec-matthieu-bore",
-            "venue": "Sunset/Sunside — Sunside"
-          },
-          "first_seen": "2026-10-05T09:47:53Z",
-          "public_id": "ba9ceebad38f09ba",
-          "state_identity": "ba9ceebad38f09bab6473800b69b0045b4060862c125ccd42382c0de3cde4327"
-        },
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-11-29",
-            "department": "75",
-            "event_title": "Jazz & Goûter fête Walt Disney",
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": "Jazz kids",
-            "genre_evidence": [
-              {
-                "raw": "Jazz kids",
-                "source": "Sunset/Sunside"
-              }
-            ],
-            "genre_method": "source_mapping",
-            "genre_public": "Jazz / Blues",
-            "genre_source": "Sunset/Sunside",
-            "genres_public": null,
-            "headliner": "Matthieu Boré",
-            "identity_aliases": [
-              "Jazz & Goûter fête Walt Disney avec Matthieu Boré"
-            ],
-            "image_source": "Sunset/Sunside",
-            "image_url": "https://img.mapado.net/2026/7/3/6a47bd10ee8b7-jazz-et-gouter-ancienne-version.jpeg_thumbs/340-340.jpeg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": "Jazz & Goûter fête Walt Disney avec Matthieu Boré",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "17:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://billetterie.sunset-sunside.com/event/792914-jazz-gouter-fete-walt-disney-avec-matthieu-bore",
-            "venue": "Sunset/Sunside — Sunside"
-          },
-          "first_seen": "2026-10-05T09:47:53Z",
-          "public_id": "b0013bba9852ab04",
-          "state_identity": "b0013bba9852ab0467a803fecba6b2d9595af17540b6fbced578ab060820eb77"
         },
         {
           "event": {
@@ -100851,7 +100824,7 @@
           "state_identity": "248a3b367b983a7188b14c2ba8c4cd53ec4b5d3849338294086b5b98f8e7cb17"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Sunset/Sunside"
     },
     "Supersonic": {
@@ -100875,24 +100848,22 @@
             "genre_public": null,
             "genre_source": null,
             "genres_public": null,
-            "headliner": "Sunday Tribute - The Doors",
-            "identity_aliases": [
-              "Sunday Tribute – The Doors"
-            ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-07-10/d0e6aa5e-aab4-4d3d-afc9-27e93cfb6a6a.jpg?rect=0%2C679%2C2714%2C2714",
+            "headliner": "Sunday Tribute – The Doors",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": [
               "Supersonic"
             ],
-            "raw_title": "Sunday Tribute - The Doors",
+            "raw_title": "Sunday Tribute – The Doors",
             "series_name": null,
-            "sold_out": true,
-            "start_time": "19:00",
+            "sold_out": false,
+            "start_time": null,
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": null,
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-the-doors-29th-nov-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -100923,8 +100894,8 @@
             "identity_aliases": [
               "Greek"
             ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-06-25/70031f6e-669e-41fd-b562-0d7c29458e9f.jpg?rect=0%2C313%2C2070%2C2070",
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -100935,9 +100906,9 @@
             "raw_title": "Greek",
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:30",
+            "start_time": null,
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": null,
             "ticket_url": "https://bit.ly/Greek-AEG26",
             "venue": "Supersonic Records"
           },
@@ -104534,7 +104505,7 @@
           "state_identity": "a56de48d76d01f6a0d160f3180c4c460ffc1ce1d318077f7f4e83ddef242b8cd"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Supersonic"
     },
     "U-Turn Touring": {
@@ -104589,7 +104560,7 @@
           "state_identity": "18f75479f16e8020c8a62da7d4eee79a00f21d63912fc044a5ec7aff2f0d45db"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "U-Turn Touring"
     },
     "Vedettes": {
@@ -105776,7 +105747,7 @@
           "state_identity": "9e22085fae6ff891b4353d92bd8f51588d2d04e89f06c340bfa30d27db5d25be"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Vedettes"
     },
     "VeryShow": {
@@ -108830,7 +108801,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "VeryShow"
     },
     "Zouave": {
@@ -109582,7 +109553,7 @@
           "state_identity": "e96c1d0fda86f8b9579182bfbfd454bea279d4a77166c480a7de5ee0cbc18b54"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Zouave"
     },
     "Élysée Montmartre": {
@@ -112030,10 +112001,10 @@
           "state_identity": "b17be160cdf51b4b9dd4e4a2222d2a7356891f0f4c960b7279f9780ee487eb97"
         }
       ],
-      "last_successful_at": "2026-11-29T07:38:07Z",
+      "last_successful_at": "2026-11-29T17:56:27Z",
       "source_name": "Élysée Montmartre"
     }
   },
-  "updated_at": "2026-11-29T07:38:07Z",
+  "updated_at": "2026-11-29T17:56:27Z",
   "version": 1
 }
