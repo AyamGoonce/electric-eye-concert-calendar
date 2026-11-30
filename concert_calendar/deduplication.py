@@ -1156,6 +1156,55 @@ def _venue_branded_cross_source_title_relation(
     return False
 
 
+def _venue_location_suffix_relation(
+    left: ConcertEvent,
+    right: ConcertEvent,
+) -> tuple[ConcertEvent, ConcertEvent] | None:
+    """Match a whole artist name followed solely by the event's known venue.
+
+    French producer listings routinely advertise 'Artist au Petit Bain' or
+    'Artist à l’Olympia'. That suffix is location copy, not a performing
+    identity. Require an independent, complete artist name on the same
+    date and normalized venue, plus a registered full venue alias; never
+    remove arbitrary 'à ...' phrases from a standalone title.
+    """
+    if (
+        left.date != right.date
+        or normalize_venue_key(left.venue) != normalize_venue_key(right.venue)
+        or not _cross_source_evidence(left, right)
+        or _distinct_performance_evidence(left, right)
+        or left.festival_name or right.festival_name
+    ):
+        return None
+    target = resolve_venue_name(left.venue, left.city)
+    if not target:
+        return None
+    for plain, decorated in ((left, right), (right, left)):
+        if not plain.headliner or not decorated.headliner:
+            continue
+        match = re.fullmatch(
+            r"(?P<artist>.+?)\s+(?:au|aux|a|à|a\s+l['’]|à\s+l['’]|"
+            r"à\s+la|a\s+la|à\s+le|a\s+le)\s*(?P<venue>.+)",
+            decorated.headliner.strip(),
+            flags=re.IGNORECASE,
+        )
+        if not match:
+            continue
+        if _billing_evidence_key(match.group("artist")) != (
+            _billing_evidence_key(plain.headliner)
+        ):
+            continue
+        if resolve_venue_name(match.group("venue"), decorated.city) != target:
+            continue
+        if plain.event_title and decorated.event_title and (
+            _billing_evidence_key(plain.event_title)
+            != _billing_evidence_key(decorated.event_title)
+        ):
+            continue
+        return plain, decorated
+    return None
+
+
 def _same_primary_billing(left: ConcertEvent, right: ConcertEvent) -> bool:
     left_festival = _festival_event_billing(left)
     right_festival = _festival_event_billing(right)
@@ -1353,6 +1402,21 @@ def _reconcile_cross_source_billing_variants(
             if not _cross_source_evidence(left, right):
                 continue
             if not _tour_normalization_allows_merge(left, right):
+                continue
+            venue_suffix_relation = _venue_location_suffix_relation(left, right)
+            if venue_suffix_relation:
+                plain, decorated = venue_suffix_relation
+                # A programme venue suffix does not make its title an artist.
+                # Preserve the shorter, independently supplied performance
+                # identity; append the longer spelling only as source alias.
+                decorated_identity = normalize_artist_component(decorated.headliner)
+                merge_events(plain, decorated)
+                plain.performers = [
+                    artist for artist in (plain.performers or [])
+                    if normalize_artist_component(artist) != decorated_identity
+                ] or None
+                removed.add(id(decorated))
+                merged_count += 1
                 continue
             if not _same_primary_billing(left, right):
                 continue
