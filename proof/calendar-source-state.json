@@ -4739,6 +4739,50 @@
             "announced_at": null,
             "authoritative_billing": false,
             "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-05-11",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Marc Almond",
+            "identity_aliases": [
+              "Marc Almond"
+            ],
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-11-26/7147eb02-8112-480a-a6aa-f0c094c494db.jpg?rect=0%2C188%2C1125%2C1125",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "AEG Presents France"
+            ],
+            "raw_title": "Marc Almond",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "20:00",
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://bit.ly/MarcAlmond-AEG27",
+            "venue": "Le Trianon"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "751c7156bd218eb1",
+          "state_identity": "751c7156bd218eb1943c55d1ab9884ee1bb318a482ae6b006344b8a9b67c4ae8"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
             "city": "Nanterre",
             "co_headliners": null,
             "date": "2027-05-12",
@@ -5780,7 +5824,7 @@
           "state_identity": "becf5dd8288a6ecf58a23f47257984919b84dce4e6c394aa772a7d929faef567"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "AEG Presents France"
     },
     "Accor Arena": {
@@ -10631,7 +10675,7 @@
           "state_identity": "0791fd02308344dabbfbacf0b567a566a1deecb5cb159a64b821dbcd240c2f00"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Accor Arena"
     },
     "Adidas Arena": {
@@ -11387,7 +11431,7 @@
           "state_identity": "b26877f7482ad5bf7258eb8bb88cd47ff5a792218c0125c59796095b7efc2a93"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Adidas Arena"
     },
     "Alhambra": {
@@ -12861,7 +12905,7 @@
             "genre_public": "Pop",
             "genre_source": "Alhambra",
             "genres_public": null,
-            "headliner": "STELLA",
+            "headliner": "ΣTELLA",
             "identity_aliases": null,
             "image_source": "Alhambra",
             "image_url": "https://www.alhambra-paris.com/files/125/v_2611201907490.png",
@@ -13553,7 +13597,7 @@
           "state_identity": "223a217a3f952f1dc7319c29e92a1a99082a9a7c7b469d215a9ec2d5ba4a2113"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Alhambra"
     },
     "Alias Production": {
@@ -14223,17 +14267,13 @@
             "genres_public": null,
             "headliner": "Girl In The Year Above",
             "identity_aliases": [
-              "Girl In The Year Above",
-              "Girl In The Year Above + Markéta Vostrá"
+              "Girl In The Year Above"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-11-20/abcb8c6e-a825-4914-9d3f-cb9aeeeec5e6.jpg?rect=0%2C1565%2C3822%2C3822",
             "openers": null,
             "performance_marker": null,
-            "performers": [
-              "Girl In The Year Above",
-              "Markéta Vostrá"
-            ],
+            "performers": null,
             "promoters": [
               "Alias Production"
             ],
@@ -14243,7 +14283,7 @@
             "start_time": "19:00",
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://tix.to/girl-in-the-year-aboveSI/adfxu",
+            "ticket_url": "https://dice.fm/event/6b0057597fa86a00010dc215",
             "venue": "Supersonic"
           },
           "first_seen": "2026-11-24T16:17:06Z",
@@ -15833,7 +15873,7 @@
           "state_identity": "e9a0fbb1d5985cbb83c6e7dd1b876ee691de0c665b1a510177b4afc96f7c5e7c"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Alias Production"
     },
     "Azimuth Productions": {
@@ -16100,7 +16140,7 @@
           "state_identity": "17257d5ba04f5b94532dec5063cc23b558cc53e5a1c695ea935732b816a38bc5"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Azimuth Productions"
     },
     "Backstage By The Mill": {
@@ -17536,7 +17576,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Backstage By The Mill"
     },
     "Bal Chavaux": {
@@ -19133,7 +19173,7 @@
           "state_identity": "965f059e630298333563bafd6aca29d1bc9bd92644f34ba1cede935da3d52370"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Bal Chavaux"
     },
     "Base Productions": {
@@ -20492,7 +20532,7 @@
           "state_identity": "707e4563cb44d14fd06c83ac37220cad835b0ecb71f20e0bbaf2c790c0ca471b"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Base Productions"
     },
     "Bataclan": {
@@ -22282,7 +22322,7 @@
           "state_identity": "ccfed868c351be14f25c5708f8b73366f0093c0ebf968bda68f3ee71184db23a"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Bataclan"
     },
     "Cabaret Sauvage": {
@@ -23157,7 +23197,7 @@
           "state_identity": "d25f998430bdbd55d555d641ae749048a1f06760789441fe6aee28dcd0e7a9cc"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Cabaret Sauvage"
     },
     "Café de la Danse": {
@@ -24779,7 +24819,7 @@
           "state_identity": "2d7681304b319e45b635c308d7f8689f41089bfef188214af3ea9a58fe14d45f"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Café de la Danse"
     },
     "Casino de Paris": {
@@ -25816,7 +25856,7 @@
           "state_identity": "908e6b0114a35298248e0acc7a1338bc31e399be3164ebfca5a03bb25c5e182d"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Casino de Paris"
     },
     "Corida": {
@@ -26575,7 +26615,7 @@
           "state_identity": "a152b45f230852730effc306675d42b2f745a3e9e506cdfc6f861f36d1502e8c"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Corida"
     },
     "DICE": {
@@ -27098,7 +27138,7 @@
           "state_identity": "8c9aad0e475087911f0973fea2061308222b78b22ae5baa867c01754fba977b7"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "File7"
     },
     "Garmonbozia": {
@@ -29203,55 +29243,11 @@
           "state_identity": "96758d87facf9a2f648aa33d3484e895ab0edb9778c45c957558d75d93b34a70"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Garmonbozia"
     },
     "Glazart": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": [
-              "The Tensions"
-            ],
-            "date": "2027-01-28",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
-            "genres_public": null,
-            "headliner": "Fake Names",
-            "identity_aliases": [
-              "Fake Names"
-            ],
-            "image_source": "Glazart",
-            "image_url": "https://www.glazart.com/wp-content/uploads/2026/09/rgee.jpg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": "Fake Names + The Tensions",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "19:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://www.glazart.com/28-01-27-concert-fake-names/",
-            "venue": "Glazart"
-          },
-          "first_seen": "2026-09-07T18:18:21Z",
-          "public_id": "1de5e8c96d04fb45",
-          "state_identity": "1de5e8c96d04fb458f7cba1219f0df454d57dd852008bb04cc9a2fc85c48567c"
-        },
         {
           "event": {
             "announced_at": null,
@@ -29482,7 +29478,7 @@
           "state_identity": "60fdc152d6b8314d939c84bb42f4cf0b5e0b6a62721fac5a9c4b7714acfb4f6f"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Glazart"
     },
     "Gérard Drouot Productions": {
@@ -29668,7 +29664,7 @@
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://www.gdp.fr/fr/catalogue/sab-paris-2026-12-05",
-            "venue": "L'Archipel"
+            "venue": "L'ARCHIPEL"
           },
           "first_seen": "2026-10-09T10:43:08Z",
           "public_id": "b3d424bc86d86130",
@@ -29968,7 +29964,7 @@
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://www.gdp.fr/fr/catalogue/sab-paris-2026-12-10",
-            "venue": "L'Archipel"
+            "venue": "L'ARCHIPEL"
           },
           "first_seen": "2026-10-09T10:43:08Z",
           "public_id": "cd9f667fb95a46be",
@@ -30010,7 +30006,7 @@
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://www.gdp.fr/fr/catalogue/sab-paris-2026-12-12",
-            "venue": "L'Archipel"
+            "venue": "L'ARCHIPEL"
           },
           "first_seen": "2026-10-09T10:43:08Z",
           "public_id": "9b15a666a87a46af",
@@ -30052,7 +30048,7 @@
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://www.gdp.fr/fr/catalogue/sab-paris-2026-12-17",
-            "venue": "L'Archipel"
+            "venue": "L'ARCHIPEL"
           },
           "first_seen": "2026-10-09T10:43:08Z",
           "public_id": "83eb00c0e40bda3e",
@@ -30143,7 +30139,7 @@
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://www.gdp.fr/fr/catalogue/sab-paris-2026-12-19",
-            "venue": "L'Archipel"
+            "venue": "L'ARCHIPEL"
           },
           "first_seen": "2026-10-12T10:06:03Z",
           "public_id": "766693781eb5c0c5",
@@ -31676,22 +31672,16 @@
               {
                 "raw": "Blues",
                 "source": "Gérard Drouot Productions"
-              },
-              {
-                "raw": "soul",
-                "source": "Le Trabendo"
               }
             ],
-            "genre_method": null,
-            "genre_public": null,
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
             "genre_source": "Gérard Drouot Productions",
             "genres_public": null,
             "headliner": "Marc Broussard",
-            "identity_aliases": [
-              "Marc Broussard"
-            ],
-            "image_source": "Le Trabendo",
-            "image_url": "https://www.letrabendo.net/wp-content/uploads/2026/09/Image-site-Trabendo-5-1500x844.jpg",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -31704,12 +31694,12 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.letrabendo.net/programmation/marc-broussard/",
-            "venue": "Le Trabendo"
+            "ticket_url": "https://www.gdp.fr/fr/catalogue/marc-broussard-paris-2027-04-20",
+            "venue": "LE TRABENDO (PARC DE LA VILLETTE)"
           },
-          "first_seen": "2026-09-21T10:13:27Z",
-          "public_id": "2203832b2d7ad85f",
-          "state_identity": "2203832b2d7ad85f4de9ad3796cde5554caca326d685ef7694b72496b65919f7"
+          "first_seen": "2026-09-26T11:35:42Z",
+          "public_id": "1cefbecd1e50b2fd",
+          "state_identity": "1cefbecd1e50b2fd0a6034696dbd8b28d37472c8407f085a6f388f9a027eaee5"
         },
         {
           "event": {
@@ -31971,6 +31961,62 @@
           "first_seen": "2026-11-24T11:57:49Z",
           "public_id": "2af52e9a47644abd",
           "state_identity": "2af52e9a47644abda3281af40025db12220680e6c8df350f67ec79500018f43b"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Boulogne-Billancourt",
+            "co_headliners": null,
+            "date": "2027-06-22",
+            "department": "92",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Rock",
+            "genre_evidence": [
+              {
+                "raw": "Rock",
+                "source": "Gérard Drouot Productions"
+              },
+              {
+                "raw": "Pop, Rock",
+                "source": "La Seine Musicale"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Pop",
+            "genre_source": "Gérard Drouot Productions",
+            "genres_public": [
+              "Pop",
+              "Rock / Indie / Punk"
+            ],
+            "headliner": "The Smashing Pumpkins",
+            "identity_aliases": [
+              "The Smashing Pumpkins"
+            ],
+            "image_source": "Electric Eye concert review",
+            "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiO1ChJI8AVDWd6sb22wa9DoG3JuaNkrkLHm1o0_KNid-NqrFGssuq24pWCJdPn-iNtEPEjSjPDLNo9MhZz-o-X2sEZvJ9JJtHrobshVOaE8_Wo9-KO5oK4QQJp03-iGpGDx3jCZ05p9xFwmHsFrgZkZp40aLXMEfkcxSFWZmsrhi7Wn_ZqzOXTS97HwQk/s72-w640-h426-c-rw/Smashing%20Pumpkins%2001170624Accor%20ArenaParis_23.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "Gérard Drouot Productions"
+            ],
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:30",
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": null,
+            "venue": "La Seine Musicale"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "2da2604cd3aea4b6",
+          "state_identity": "2da2604cd3aea4b62b43260ff6b9be37f617d8005858ecce77e955ce8c51deb1"
         },
         {
           "event": {
@@ -32361,7 +32407,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.gdp.fr/fr/acheter/billets-certifies-grand-public-diana-krall-2024-n5356n8obt62/plan",
+            "ticket_url": "https://www.gdp.fr/fr/catalogue/diana-krall-paris-2027-10-15",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-24T11:57:49Z",
@@ -32457,7 +32503,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.gdp.fr/fr/acheter/billets-certifies-grand-public-diana-krall-2024-0jtess5t1pve/plan",
+            "ticket_url": "https://www.gdp.fr/fr/catalogue/diana-krall-paris-2027-10-16",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-24T11:57:49Z",
@@ -32788,27 +32834,27 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Punk",
+            "genre": "Rock",
             "genre_evidence": [
-              {
-                "raw": "Punk",
-                "source": "La Cigale"
-              },
               {
                 "raw": "Rock",
                 "source": "Gérard Drouot Productions"
+              },
+              {
+                "raw": "Punk",
+                "source": "La Cigale"
               }
             ],
             "genre_method": "source_mapping",
             "genre_public": "Rock / Indie / Punk",
-            "genre_source": "La Cigale",
+            "genre_source": "Gérard Drouot Productions",
             "genres_public": null,
-            "headliner": "PUBLIC IMAGE LTD",
+            "headliner": "PUBLIC IMAGE LTD. (PiL)",
             "identity_aliases": [
-              "PUBLIC IMAGE LTD."
+              "PUBLIC IMAGE LTD"
             ],
-            "image_source": "Electric Eye concert review",
-            "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhjOeYIu7Coh6kTwjNWB7-FQfa6Fqs3XsOnfqZYD9El-SS_Qwu0oBV9Ngb8oAyCsfKGad60VfBxyBKcApeEoazmzlF0GtBcmLr_KC7dPOK8I9AV9rZKfh8BIxDLtKTEGaXDx3CwTK8azT4NFychNzZ4GVBqX55nSbfGTz8hyphenhyphenGcDg3uRHGorbum0tMlJOkY/s72-w640-h426-c-rw/P.I.L.281023Le%20TrianonParis%2018_24.jpg",
+            "image_source": "La Cigale",
+            "image_url": "https://lacigale.fr/wp-content/uploads/2026/11/pil_2027_visuelweb_salle_650x650.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -32829,7 +32875,7 @@
           "state_identity": "f51292ed2533b166216b6e4b343eb6d31928888ff6e7891ea44fb85cc7589eb7"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Gérard Drouot Productions"
     },
     "La Bellevilloise": {
@@ -33507,7 +33553,7 @@
           "state_identity": "08c50870fdf77a3e26b618cefd768f21a79d74ca622bd644706faf82f686bf75"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "La Bellevilloise"
     },
     "La Boule Noire": {
@@ -34859,6 +34905,46 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-02-06",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "D2R + ELYAQUIM",
+            "identity_aliases": null,
+            "image_source": "La Boule Noire",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800X180099.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://laboule-noire.fr/d2r-elyaquim/",
+            "venue": "La Boule Noire"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "93758ef7586b1910",
+          "state_identity": "93758ef7586b19108785ebf274fc321279c7af95dab149a85d4f705a1c93393f"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-02-11",
             "department": "75",
             "event_title": null,
@@ -36065,7 +36151,7 @@
           "state_identity": "ff6f9cbbf0cb600b5d37ae88028b878df9d4db6c797761b6a943d2c70e13df36"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "La Boule Noire"
     },
     "La Cigale": {
@@ -38065,8 +38151,8 @@
             "identity_aliases": [
               "Trentemøller"
             ],
-            "image_source": "La Cigale",
-            "image_url": "https://lacigale.fr/wp-content/uploads/2026/04/trente_2026_credit_jj.jpg",
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-04-15/7bb988eb-f37d-4ec5-b08e-b85275b49431.jpg?rect=0%2C109%2C1283%2C1283",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -38074,15 +38160,15 @@
             "raw_title": "Trentemøller",
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": "18:30",
             "tags": null,
             "ticket_status": "tickets",
             "ticket_url": "https://lacigale.fr/evenements/trentemoller/",
             "venue": "La Cigale"
           },
-          "first_seen": "2026-08-20T11:02:59Z",
-          "public_id": "f7d9af71205ee8ab",
-          "state_identity": "f7d9af71205ee8abec12a65829d0c6e103c4b2c3f4c61f44d22e750b040cb5a7"
+          "first_seen": "2026-11-09T16:04:27Z",
+          "public_id": "fe34ac5a5822cf3d",
+          "state_identity": "fe34ac5a5822cf3dab77fee56ea211c3461c8b65bf8cfc1f135339c515eeba59"
         },
         {
           "event": {
@@ -38127,7 +38213,7 @@
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": null,
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://lacigale.fr/evenements/delta-goodrem/",
@@ -38235,7 +38321,7 @@
             "co_headliners": null,
             "date": "2027-03-07",
             "department": "75",
-            "event_title": "PHILIPPE MANOEUVRE : UN ENFANT DU ROCK",
+            "event_title": null,
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
@@ -38250,10 +38336,10 @@
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "La Cigale",
             "genres_public": null,
-            "headliner": "UN ENFANT DU ROCK",
+            "headliner": "PHILIPPE MANOEUVRE : UN ENFANT",
             "identity_aliases": null,
-            "image_source": "La Cigale",
-            "image_url": "https://lacigale.fr/wp-content/uploads/2026/11/manoeuvre-650x650-1.jpg",
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -38261,7 +38347,7 @@
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": null,
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://lacigale.fr/evenements/un-enfant-du-rock/",
@@ -38348,8 +38434,8 @@
             "identity_aliases": [
               "LANCELOT"
             ],
-            "image_source": "La Cigale",
-            "image_url": "https://lacigale.fr/wp-content/uploads/2025/04/lancelot_1000x1000_chugolardenet.png",
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2025-04-14/9b024bd7-7560-4b43-8679-d493a7fafcb5.jpg?rect=0%2C0%2C1081%2C1081",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -38395,8 +38481,8 @@
             "identity_aliases": [
               "Blanco White"
             ],
-            "image_source": "La Cigale",
-            "image_url": "https://lacigale.fr/wp-content/uploads/2026/04/blanco-white-650x650-1.jpg",
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-04-30/3db16e2d-7019-4f82-9580-c8ef97c6ec0b.jpg?rect=267%2C0%2C1067%2C1067",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -38404,15 +38490,15 @@
             "raw_title": "Blanco White",
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": "19:30",
             "tags": null,
             "ticket_status": "tickets",
             "ticket_url": "https://lacigale.fr/evenements/blanco-white/",
             "venue": "La Cigale"
           },
-          "first_seen": "2026-08-20T11:02:59Z",
-          "public_id": "8e0baf60fc95c4da",
-          "state_identity": "8e0baf60fc95c4da43bc094edc3c7f790998d30d1d4f8bbe0a4cea9f6eec3e56"
+          "first_seen": "2026-11-09T16:04:27Z",
+          "public_id": "b0939c1f254571b4",
+          "state_identity": "b0939c1f254571b487b592f8a2d82b545b7c87f08d7ccf92d1c3702bde220958"
         },
         {
           "event": {
@@ -38438,10 +38524,10 @@
             "genre_public": "Hip-hop / Rap",
             "genre_source": "La Cigale",
             "genres_public": null,
-            "headliner": "Assassin",
+            "headliner": "ASSASSIN",
             "identity_aliases": null,
-            "image_source": "La Cigale",
-            "image_url": "https://lacigale.fr/wp-content/uploads/2026/03/2_1080x1350-assassin-la-cigale-c-sixtine-raider.jpg",
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -38449,7 +38535,7 @@
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "19:00",
+            "start_time": null,
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://lacigale.fr/evenements/assassin-4/",
@@ -38468,7 +38554,7 @@
             "co_headliners": null,
             "date": "2027-03-16",
             "department": "75",
-            "event_title": "CALI – CALICIURI",
+            "event_title": null,
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
@@ -38483,10 +38569,10 @@
             "genre_public": "Chanson Française / Variétés",
             "genre_source": "La Cigale",
             "genres_public": null,
-            "headliner": "Cali",
+            "headliner": "CALI – CALICIURI",
             "identity_aliases": null,
-            "image_source": "La Cigale",
-            "image_url": "https://lacigale.fr/wp-content/uploads/2026/09/cali_cigale_site.png",
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -38494,7 +38580,7 @@
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": null,
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://lacigale.fr/evenements/cali-caliciuri/",
@@ -40319,27 +40405,27 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Punk",
+            "genre": "Rock",
             "genre_evidence": [
-              {
-                "raw": "Punk",
-                "source": "La Cigale"
-              },
               {
                 "raw": "Rock",
                 "source": "Gérard Drouot Productions"
+              },
+              {
+                "raw": "Punk",
+                "source": "La Cigale"
               }
             ],
             "genre_method": "source_mapping",
             "genre_public": "Rock / Indie / Punk",
-            "genre_source": "La Cigale",
+            "genre_source": "Gérard Drouot Productions",
             "genres_public": null,
-            "headliner": "PUBLIC IMAGE LTD",
+            "headliner": "PUBLIC IMAGE LTD. (PiL)",
             "identity_aliases": [
-              "PUBLIC IMAGE LTD."
+              "PUBLIC IMAGE LTD"
             ],
-            "image_source": "Electric Eye concert review",
-            "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhjOeYIu7Coh6kTwjNWB7-FQfa6Fqs3XsOnfqZYD9El-SS_Qwu0oBV9Ngb8oAyCsfKGad60VfBxyBKcApeEoazmzlF0GtBcmLr_KC7dPOK8I9AV9rZKfh8BIxDLtKTEGaXDx3CwTK8azT4NFychNzZ4GVBqX55nSbfGTz8hyphenhyphenGcDg3uRHGorbum0tMlJOkY/s72-w640-h426-c-rw/P.I.L.281023Le%20TrianonParis%2018_24.jpg",
+            "image_source": "La Cigale",
+            "image_url": "https://lacigale.fr/wp-content/uploads/2026/11/pil_2027_visuelweb_salle_650x650.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -40360,7 +40446,7 @@
           "state_identity": "f51292ed2533b166216b6e4b343eb6d31928888ff6e7891ea44fb85cc7589eb7"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "La Cigale"
     },
     "La Gaîté Lyrique": {
@@ -41625,7 +41711,7 @@
           "state_identity": "27918942fa4f4630752bd4631ae2a74887c7a67208f6770dd2f47657beefe874"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "La Gaîté Lyrique"
     },
     "La Machine du Moulin Rouge": {
@@ -42484,7 +42570,7 @@
           "state_identity": "ad7ccaf6b6a026b3a1c89d0d50512b155686b8baf06dc90b8ccbffb0ad257cc8"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "La Machine du Moulin Rouge"
     },
     "La Maroquinerie": {
@@ -47843,7 +47929,7 @@
           "state_identity": "b98f020651af0910698e2db4911b874ac13c2dc6f5e2e146f643d935f9a66a2a"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "La Maroquinerie"
     },
     "La Seine Musicale": {
@@ -48956,6 +49042,62 @@
             "category": null,
             "city": "Boulogne-Billancourt",
             "co_headliners": null,
+            "date": "2027-06-22",
+            "department": "92",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Rock",
+            "genre_evidence": [
+              {
+                "raw": "Rock",
+                "source": "Gérard Drouot Productions"
+              },
+              {
+                "raw": "Pop, Rock",
+                "source": "La Seine Musicale"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Pop",
+            "genre_source": "Gérard Drouot Productions",
+            "genres_public": [
+              "Pop",
+              "Rock / Indie / Punk"
+            ],
+            "headliner": "The Smashing Pumpkins",
+            "identity_aliases": [
+              "The Smashing Pumpkins"
+            ],
+            "image_source": "Electric Eye concert review",
+            "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiO1ChJI8AVDWd6sb22wa9DoG3JuaNkrkLHm1o0_KNid-NqrFGssuq24pWCJdPn-iNtEPEjSjPDLNo9MhZz-o-X2sEZvJ9JJtHrobshVOaE8_Wo9-KO5oK4QQJp03-iGpGDx3jCZ05p9xFwmHsFrgZkZp40aLXMEfkcxSFWZmsrhi7Wn_ZqzOXTS97HwQk/s72-w640-h426-c-rw/Smashing%20Pumpkins%2001170624Accor%20ArenaParis_23.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "Gérard Drouot Productions"
+            ],
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:30",
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": null,
+            "venue": "La Seine Musicale"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "2da2604cd3aea4b6",
+          "state_identity": "2da2604cd3aea4b62b43260ff6b9be37f617d8005858ecce77e955ce8c51deb1"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Boulogne-Billancourt",
+            "co_headliners": null,
             "date": "2027-06-29",
             "department": "92",
             "event_title": null,
@@ -49423,7 +49565,7 @@
           "state_identity": "3fec6f8bc36ca79579bba8ce7749b68512f31f5171c6515fac389257d3e9ed0a"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "La Seine Musicale"
     },
     "Le Dôme de Paris": {
@@ -50113,7 +50255,7 @@
           "state_identity": "77da6923eb57fd888ace46432acd7f24ca638776d99c45fb3e3ac63aba2294bf"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Le Dôme de Paris"
     },
     "Le Grand Rex": {
@@ -51050,7 +51192,7 @@
           "state_identity": "245f36a78698f2f3b5d8b70b33302765c24288686196cf25b548027f0464af68"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Le Grand Rex"
     },
     "Le Hasard Ludique": {
@@ -51847,7 +51989,7 @@
           "state_identity": "309744a76f0e10b24499bcf4ef42e2a5b5f46c80f7c87c43ae083a9bf140347e"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Le Hasard Ludique"
     },
     "Le Pop-Up du Label": {
@@ -54293,7 +54435,7 @@
           "state_identity": "c2396beaffe1863cbb1fb448c4bb3db8155de03327687736bdc1b4e3cd99414c"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Le Pop-Up du Label"
     },
     "Le Trabendo": {
@@ -56420,33 +56562,25 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Blues",
+            "genre": "soul",
             "genre_evidence": [
-              {
-                "raw": "Blues",
-                "source": "Gérard Drouot Productions"
-              },
               {
                 "raw": "soul",
                 "source": "Le Trabendo"
               }
             ],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": "Gérard Drouot Productions",
+            "genre_method": "source_mapping",
+            "genre_public": "R&B / Soul / Funk",
+            "genre_source": "Le Trabendo",
             "genres_public": null,
             "headliner": "Marc Broussard",
-            "identity_aliases": [
-              "Marc Broussard"
-            ],
+            "identity_aliases": null,
             "image_source": "Le Trabendo",
             "image_url": "https://www.letrabendo.net/wp-content/uploads/2026/09/Image-site-Trabendo-5-1500x844.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": [
-              "Gérard Drouot Productions"
-            ],
+            "promoters": null,
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -57123,7 +57257,7 @@
           "state_identity": "250822907a34fc8dcd456c67e001552244e4aff75488792fa9d2c75bb822c5e7"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Le Trabendo"
     },
     "Le Trianon": {
@@ -58627,7 +58761,7 @@
           "state_identity": "e728b9280889163aa3294336c77932baf007fda9f2d316c3db6d4f3a6c62d18e"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Le Trianon"
     },
     "Le Zénith Paris – La Villette": {
@@ -62806,6 +62940,46 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-10-20",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Loïc Nottet",
+            "identity_aliases": null,
+            "image_source": "Le Zénith Paris – La Villette",
+            "image_url": "https://le-zenith.com/media/cache/show_cover/media/uploads/show-banner/6b0d50d4ba553409848046.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://le-zenith.com/shows/Loic%20Nottet-22823",
+            "venue": "Le Zénith Paris – La Villette"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "a86bbbffe712a94d",
+          "state_identity": "a86bbbffe712a94de72c89218c7dd9db927bf1927f3ab4de0d0e5770f09d7bb1"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-10-23",
             "department": "75",
             "event_title": null,
@@ -62838,6 +63012,46 @@
           "first_seen": "2026-11-27T13:11:16Z",
           "public_id": "dcb85f4ee7c22258",
           "state_identity": "dcb85f4ee7c222583dd5b4031885b364be2bc5a666fb7081c05aef5a9d799e70"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-11-04",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": "artist_mapping",
+            "genre_public": "Reggae / Dub / Ska",
+            "genre_source": "Reviewed stable artist classification, 2026-08-23",
+            "genres_public": null,
+            "headliner": "UB40",
+            "identity_aliases": null,
+            "image_source": "Le Zénith Paris – La Villette",
+            "image_url": "https://le-zenith.com/media/cache/show_cover/media/uploads/show-banner/6b0d4e381cf8e901056387.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://le-zenith.com/shows/UB40-22536",
+            "venue": "Le Zénith Paris – La Villette"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "5bed101ba727c706",
+          "state_identity": "5bed101ba727c70630d569428de20259507f48111f3d51cc309a0a13b7a23038"
         },
         {
           "event": {
@@ -63448,7 +63662,7 @@
           "state_identity": "8b24a0b3948ec592a4568d2a06afb90b308e8d87b9a527b00dbd2e1ae2698069"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Le Zénith Paris – La Villette"
     },
     "Les Étoiles": {
@@ -64144,7 +64358,7 @@
           "state_identity": "5c17e917d53ff55441590b3c276d81eb562f4b31e31e629e057680730d462cb9"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Les Étoiles"
     },
     "Live Nation": {
@@ -67647,7 +67861,7 @@
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": null,
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://lacigale.fr/evenements/delta-goodrem/",
@@ -70766,6 +70980,62 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-06-02",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Pop, RnB / Soul",
+            "genre_evidence": [
+              {
+                "raw": "Pop, RnB / Soul",
+                "source": "Live Nation"
+              },
+              {
+                "raw": "Pop",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Pop",
+            "genre_source": "Live Nation",
+            "genres_public": [
+              "Pop",
+              "R&B / Soul / Funk"
+            ],
+            "headliner": "Lola Young",
+            "identity_aliases": [
+              "Lola Young"
+            ],
+            "image_source": "Live Nation",
+            "image_url": "https://dynamicmedia.livenationinternational.com/h/p/c/8f36c521-3cd2-476b-b265-93fc653ca49e.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "Live Nation"
+            ],
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.olympiahall.com/agenda/lola-young/",
+            "venue": "L'Olympia Bruno Coquatrix"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "00fbe12b425c6595",
+          "state_identity": "00fbe12b425c6595040635808175db7b3c85e2a87da5c1bbcffe43601904569d"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
             "category": "concert",
             "city": "Paris",
             "co_headliners": null,
@@ -73086,7 +73356,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Live Nation"
     },
     "Los Production": {
@@ -73417,6 +73687,48 @@
             "announced_at": null,
             "authoritative_billing": false,
             "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-04-24",
+            "department": "75",
+            "event_title": null,
+            "event_type": "concert",
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Paco Versailles au Petit bain",
+            "identity_aliases": null,
+            "image_source": "Los Production",
+            "image_url": "https://www.losproduction.com/wp-content/uploads/pv-azuar-1080x1080enzotrupiano-380x380.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": [
+              "Paco Versailles au Petit bain"
+            ],
+            "promoters": null,
+            "raw_title": "Paco Versailles au Petit bain",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://bit.ly/PacoVersailles-Paris27",
+            "venue": "Petit Bain"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "fd008b38bf7f8400",
+          "state_identity": "fd008b38bf7f8400a64a7ffa4af27309d828ca2b5893a9eb7c7c8c57fba0fa65"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
             "city": "Boulogne-Billancourt",
             "co_headliners": null,
             "date": "2027-05-28",
@@ -73554,6 +73866,48 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-06-06",
+            "department": "75",
+            "event_title": null,
+            "event_type": "concert",
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Lucy Darling à l’Olympia",
+            "identity_aliases": null,
+            "image_source": "Los Production",
+            "image_url": "https://www.losproduction.com/wp-content/uploads/lucydarling-1080x1080enzotrupiano-380x380.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": [
+              "Lucy Darling à l’Olympia"
+            ],
+            "promoters": null,
+            "raw_title": "Lucy Darling à l’Olympia",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://losproduction.trium.fr/fr/s/LUCY%20DARLING",
+            "venue": "L'Olympia Bruno Coquatrix"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "817ed64902433df4",
+          "state_identity": "817ed64902433df45984043c2b8133ac30a2fad6d970219e96e113ed7c10a9a5"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-06-20",
             "department": "75",
             "event_title": null,
@@ -73639,7 +73993,7 @@
           "state_identity": "f1ce63e83699f913c491e2505e1d8205baed446b1096b074195c1393c036d488"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Los Production"
     },
     "L’Olympia Bruno Coquatrix": {
@@ -75967,6 +76321,53 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-04-14",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Rap / Hip-Hop français",
+            "genre_evidence": [
+              {
+                "raw": "Rap / Hip-Hop français",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Hip-hop / Rap",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": null,
+            "headliner": "Varnish La Piscine",
+            "identity_aliases": [
+              "Varnish La Piscine"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/11/varnish-la-piscine-concert-olympia-paris-352x440.jpg.webp",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": "Varnish La Piscine",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "20:00",
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.olympiahall.com/agenda/varnish-la-piscine/",
+            "venue": "L'Olympia Bruno Coquatrix"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "553fb159a155e222",
+          "state_identity": "553fb159a155e222c469c394dbeea2375879587e57926858a2d5af4644beb502"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-04-15",
             "department": "75",
             "event_title": null,
@@ -76489,6 +76890,107 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-06-02",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Pop, RnB / Soul",
+            "genre_evidence": [
+              {
+                "raw": "Pop, RnB / Soul",
+                "source": "Live Nation"
+              },
+              {
+                "raw": "Pop",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Pop",
+            "genre_source": "Live Nation",
+            "genres_public": [
+              "Pop",
+              "R&B / Soul / Funk"
+            ],
+            "headliner": "Lola Young",
+            "identity_aliases": [
+              "Lola Young"
+            ],
+            "image_source": "Live Nation",
+            "image_url": "https://dynamicmedia.livenationinternational.com/h/p/c/8f36c521-3cd2-476b-b265-93fc653ca49e.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "Live Nation"
+            ],
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.olympiahall.com/agenda/lola-young/",
+            "venue": "L'Olympia Bruno Coquatrix"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "00fbe12b425c6595",
+          "state_identity": "00fbe12b425c6595040635808175db7b3c85e2a87da5c1bbcffe43601904569d"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-06-06",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Variété Internationale",
+            "genre_evidence": [
+              {
+                "raw": "Variété Internationale",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Pop",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": null,
+            "headliner": "Lucy Darling",
+            "identity_aliases": null,
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/11/lucy-darling-concert-olympia-paris-352x440.jpg.webp",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.olympiahall.com/agenda/lucy-darling/",
+            "venue": "L'Olympia Bruno Coquatrix"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "3fe73a7e45044ef2",
+          "state_identity": "3fe73a7e45044ef27534ab062d0d58b22da0694c8c3b9166830847b20f7ff24a"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-06-09",
             "department": "75",
             "event_title": null,
@@ -76526,6 +77028,54 @@
           "first_seen": "2026-08-20T11:02:59Z",
           "public_id": "ca6516febd455968",
           "state_identity": "ca6516febd4559684589ccb1433a8328d208096f243cde203759f79f5d9fd96c"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-06-14",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Blues, Rock",
+            "genre_evidence": [
+              {
+                "raw": "Blues, Rock",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": [
+              "Jazz / Blues",
+              "Rock / Indie / Punk"
+            ],
+            "headliner": "A Rory Gallagher Celebration starring Joe Bonamassa",
+            "identity_aliases": null,
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/11/joe-bonamassa-concert-olympia-paris-352x440.jpg.webp",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.olympiahall.com/agenda/a-rory-gallagher-celebration-starring-joe-bonamassa/",
+            "venue": "L'Olympia Bruno Coquatrix"
+          },
+          "first_seen": "2026-11-30T10:35:57Z",
+          "public_id": "69953aca5f67bf35",
+          "state_identity": "69953aca5f67bf35152131777c26a94fc361091724938aaba2819c8189f7bfbc"
         },
         {
           "event": {
@@ -77590,7 +78140,7 @@
           "state_identity": "969e86060bfbf69c27623ad1cfb4d34f5a06fde44def11821fe6e64804044054"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "L’Olympia Bruno Coquatrix"
     },
     "New Morning": {
@@ -80392,7 +80942,7 @@
           "state_identity": "dce024f996b368980f6514da374e1132ab2c621777e45f3b8201bf96471b10bb"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "New Morning"
     },
     "Nouveau Casino": {
@@ -81221,7 +81771,7 @@
           "state_identity": "b6291222780cff48081e6aefb17268c0cafc16f614c378b26bed7ffb276db8f5"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Nouveau Casino"
     },
     "On the RoaD Again / ORDA": {
@@ -81368,7 +81918,7 @@
           "state_identity": "baf16b1e0fb38384a2c95841644bf8b1aa09b90d4e5a7c88cb8321915371d2d1"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "On the RoaD Again / ORDA"
     },
     "Persona Grata": {
@@ -82627,7 +83177,7 @@
           "state_identity": "ed00cbfbaea9e2243c56a3210ff6c2e1f2aff9315c913ff5d1ff53d0c596e79c"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Persona Grata"
     },
     "Petit Bain": {
@@ -84476,7 +85026,7 @@
           "state_identity": "3cbf96e7494e795a621cc40800f07b27bd8507d069aa2752b62009ca7fef9654"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Petit Bain"
     },
     "Plénitude Arena": {
@@ -85126,7 +85676,7 @@
           "state_identity": "5519fa10dcaf536ce3f152137b781a0f78ca010070a4f4b772ac15ebdbd6ad60"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Plénitude Arena"
     },
     "Point Éphémère": {
@@ -86236,7 +86786,7 @@
           "state_identity": "01b1619e1b0a228693f59fe2d467ae03f85e1b79acf971572c62a4f75910cda7"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Point Éphémère"
     },
     "Radical Production": {
@@ -87085,12 +87635,12 @@
           "state_identity": "10f5008cd9e90ce8b8d8ea477bc5e6799d1cc88d7cf683b7329f67bd9e110628"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Radical Production"
     },
     "Rock en Seine": {
       "events": [],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Rock en Seine"
     },
     "Salle Pleyel": {
@@ -87786,6 +88336,51 @@
           "first_seen": "2026-09-01T13:15:20Z",
           "public_id": "f8c2e287ce61ac6f",
           "state_identity": "f8c2e287ce61ac6fa7224c7f764f5cb2d774376b35d4e87645f9e69f388ad9af"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2026-12-20",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Humour",
+            "genre_evidence": [
+              {
+                "raw": "Humour",
+                "source": "Salle Pleyel"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Comedy / Spoken Word",
+            "genre_source": "Salle Pleyel",
+            "genres_public": null,
+            "headliner": "HASSAN EL FED",
+            "identity_aliases": null,
+            "image_source": "Salle Pleyel",
+            "image_url": "https://www.sallepleyel.com/app/uploads/2026/10/HASSAN-SITE-333x483.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.sallepleyel.com/evenement/hassan-el-fed/",
+            "venue": "Salle Pleyel"
+          },
+          "first_seen": "2026-10-14T12:03:31Z",
+          "public_id": "26ec6a99117530a2",
+          "state_identity": "26ec6a99117530a29174c95b85409bfa18de57fb10d9852354987dc1583c350a"
         },
         {
           "event": {
@@ -89291,6 +89886,51 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-04-17",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Pop",
+            "genre_evidence": [
+              {
+                "raw": "Pop",
+                "source": "Salle Pleyel"
+              }
+            ],
+            "genre_method": "source_explicit",
+            "genre_public": "Pop",
+            "genre_source": "Salle Pleyel",
+            "genres_public": null,
+            "headliner": "Ashe",
+            "identity_aliases": null,
+            "image_source": "Salle Pleyel",
+            "image_url": "https://www.sallepleyel.com/app/uploads/2026/10/ASHE-SITE-717x1024-1-333x483.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.sallepleyel.com/evenement/ashe/",
+            "venue": "Salle Pleyel"
+          },
+          "first_seen": "2026-10-22T17:18:36Z",
+          "public_id": "367ab271a89a662d",
+          "state_identity": "367ab271a89a662d4effa796aebe8b5cb1d9083069f6d09318a13c103acdc398"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-04-18",
             "department": "75",
             "event_title": null,
@@ -90616,7 +91256,7 @@
           "state_identity": "b5236415e3240570449bb0eabd28c316cd6032bbbbcfcae9c713bf7860f9cdef"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Salle Pleyel"
     },
     "Stade de France": {
@@ -91243,7 +91883,7 @@
           "state_identity": "8127e04abaa7103c63e7063452db8051b9fc8933b4edba32c408bea37498ab00"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Stade de France"
     },
     "Sunset/Sunside": {
@@ -99760,7 +100400,7 @@
           "state_identity": "248a3b367b983a7188b14c2ba8c4cd53ec4b5d3849338294086b5b98f8e7cb17"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Sunset/Sunside"
     },
     "Supersonic": {
@@ -101744,10 +102384,10 @@
             ],
             "raw_title": "Sunday Tribute - The Beatles",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-the-beatles-7th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -103354,7 +103994,7 @@
           "state_identity": "a56de48d76d01f6a0d160f3180c4c460ffc1ce1d318077f7f4e83ddef242b8cd"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Supersonic"
     },
     "U-Turn Touring": {
@@ -103409,7 +104049,7 @@
           "state_identity": "18f75479f16e8020c8a62da7d4eee79a00f21d63912fc044a5ec7aff2f0d45db"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "U-Turn Touring"
     },
     "Vedettes": {
@@ -104596,7 +105236,7 @@
           "state_identity": "9e22085fae6ff891b4353d92bd8f51588d2d04e89f06c340bfa30d27db5d25be"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Vedettes"
     },
     "VeryShow": {
@@ -107650,7 +108290,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "VeryShow"
     },
     "Zouave": {
@@ -108402,7 +109042,7 @@
           "state_identity": "e96c1d0fda86f8b9579182bfbfd454bea279d4a77166c480a7de5ee0cbc18b54"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Zouave"
     },
     "Élysée Montmartre": {
@@ -110850,10 +111490,10 @@
           "state_identity": "b17be160cdf51b4b9dd4e4a2222d2a7356891f0f4c960b7279f9780ee487eb97"
         }
       ],
-      "last_successful_at": "2026-11-30T00:24:29Z",
+      "last_successful_at": "2026-11-30T10:35:57Z",
       "source_name": "Élysée Montmartre"
     }
   },
-  "updated_at": "2026-11-30T00:24:29Z",
+  "updated_at": "2026-11-30T10:35:57Z",
   "version": 1
 }
