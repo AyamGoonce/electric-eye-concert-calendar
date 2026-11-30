@@ -226,8 +226,8 @@ REVIEWED_NON_MUSIC_PERFORMERS = {
 }
 
 EXPLICIT_NON_MUSIC_SHOW_RE = re.compile(
-    r"\\b(?:spectacle de magie|magic show|spectacle de mentalisme|"
-    r"illusionist show|stand-up comedy show)\\b"
+    r"\b(?:spectacle de magie|magic show|spectacle de mentalisme|"
+    r"illusionist show|stand-up comedy show)\b"
 )
 
 
@@ -245,7 +245,7 @@ def _reviewed_performance_medium(event):
         known_identity = billing
     else:
         match = re.fullmatch(
-            r"(?P<artist>.+?)\\s+(?:a|au|aux)\\s+(?P<venue>.+)",
+            r"(?P<artist>.+?)\s+(?:a|au|aux)\s+(?P<venue>.+)",
             billing,
         )
         if match and match.group("artist") in REVIEWED_NON_MUSIC_PERFORMERS:
