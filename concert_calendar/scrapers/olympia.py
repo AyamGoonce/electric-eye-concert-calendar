@@ -119,6 +119,24 @@ def separate_official_tour_suffix(title, permalink):
     return artist, clean_text(match.group("context"))
 
 
+TRIBUTE_STARRING_RE = re.compile(
+    r"^(?P<show>(?:a|the)\\s+.+?\\s+celebration)\\s+"
+    r"starring\\s+(?P<performer>.+)$", re.IGNORECASE,
+)
+
+
+def separate_tribute_starring(title):
+    """Treat an explicitly billed 'starring' performer as the artist.
+
+    This narrowly recognizes named tribute-show formats; it does not
+    reinterpret arbitrary multi-artist punctuation or generic show titles.
+    """
+    match = TRIBUTE_STARRING_RE.fullmatch(clean_text(title))
+    if not match:
+        return title, None
+    return clean_text(match.group("performer")), clean_text(match.group("show"))
+
+
 def item_genres(item):
     return {
         clean_text(term.get("name"))
@@ -168,6 +186,8 @@ def parse_item(item):
     headliner, tour_title = separate_official_tour_suffix(
         headliner, clean_text(item.get("permalink")),
     )
+    headliner, tribute_title = separate_tribute_starring(headliner)
+    programme_title = tour_title or tribute_title
 
     if not genres.intersection(MUSIC_GENRES):
         return []
@@ -200,9 +220,9 @@ def parse_item(item):
             city="Paris",
             department="75",
             openers=openers,
-            raw_title=raw_title if tour_title else None,
-            event_title=tour_title,
-            identity_aliases=[raw_title] if tour_title else None,
+            raw_title=raw_title if programme_title else None,
+            event_title=programme_title,
+            identity_aliases=[raw_title] if programme_title else None,
             promoters=None,
             genre=genre,
             facebook_event_url=None,
