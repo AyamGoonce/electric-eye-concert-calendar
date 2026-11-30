@@ -42,6 +42,7 @@ Angra,angra,,,,,,,,,,,,,,,,distinctive,,1,,,,
 Anne Sila,anne-sila,,,,,,,,,,,,,,,,distinctive,,2,,,1580108186450643925 | 3193678338922733540,
 Anneke Van Giersbergen,anneke-van-giersbergen,Anneke van Giersbergen,,,,The Gathering | Sirens | The Gentle Storm,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,3,,,,5029540645157597784
 Anthrax,anthrax,,,Joey Belladonna | Scott Ian | Charlie Benante | Frank Bello,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,4,,,,102355838428625003 | 8514374804181020959
+Arabrot,arabrot,Årabrot,,,,,,,,,,,,,,,distinctive,,1,,,,
 Arch Enemy,arch-enemy,,,Michael Amott | Alissa White-Gluz,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,3,,,,6170815793231485177
 Architects,architects,,,,,,,,,,,,,,,,distinctive,,1,,,,
 Ariel Pink,ariel-pink,,,,,,,,,,,,,,,,distinctive,,1,,,,8092554799868897068
@@ -77,7 +78,7 @@ Bikini Kill,bikini-kill,,,,,,,,,,,,,,,,distinctive,,1,,,,5785867363771792939
 Bill Callahan,bill-callahan,,,,,,,,,,,,,,,,distinctive,,1,,,,
 Billie Eilish,billie-eilish,,,,,,,,,,,,,,,,distinctive,,1,,,,
 Billy Cobham,billy-cobham,,,,,,,,,,,,,,,,distinctive,,2,,,,
-Billy Corgan,billy-corgan,William Corgan,,,,The Smashing Pumpkins,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,3,,,5983384587635291070,
+Billy Corgan,billy-corgan,William Corgan,,,,The Smashing Pumpkins,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,1,,,5983384587635291070,
 Billy Idol,billy-idol,,,,,,,,,,,,,,,,distinctive,,1,,,,4966854854820543848
 Bireli Lagrene,bireli-lagrene,Biréli Lagrène,,,,,,,,,,,,,,,distinctive,,3,,,,8559899497440126712
 Black Bomb A,black-bomb-a,,,,,,,,,,,,,,,,distinctive,,1,,,,7578580521279116995
@@ -130,6 +131,7 @@ Charley Crockett,charley-crockett,,,,,,,,,,,,,,,,distinctive,,1,,,,2025482272766
 Charli XCX,charli-xcx,,,,,,,,,,,,,,,,distinctive,,2,,,,4204938065395544704
 Charlie Watts,charlie-watts,,,,,The Rolling Stones,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,3,,,,
 Che Arthur,che-arthur,,,,,,,,,,,,,,,,distinctive,,1,,,,72279982207830716
+Chéri Chéri,cheri-cheri,,,,,,,,,,,,,,,,distinctive,,1,,,,
 Chicago Blues Festival,chicago-blues-festival,,,,,,,,,,,,,,,,distinctive,,3,,,,
 Children of Bodom,children-of-bodom,Children OF Bodom,,Alexei Laiho,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,1,,,,
 Chloe Foy,chloe-foy,,,,,,,,,,,,,,,,distinctive,,1,,,,2319077796172309009
@@ -138,7 +140,7 @@ Chrissie Hynde,chrissie-hynde,,,,,,,,,,,,,,,,distinctive,,1,,,,
 Chuck Garric,chuck-garric,,,,,Beastö Blancö | The Alice Cooper Band,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,2,,,,
 Cinder Well,cinder-well,,,,,,,,,,,,,,,,distinctive,,1,,,,719404883201513988
 Cinematic Orchestra,cinematic-orchestra,,,,,,,,,,,,,,,,distinctive,,1,,,,
-.clipping,clipping,clipping. | Clipping,,,,,,,,,,,,,,,distinctive,,1,,,,
+.clipping,clipping,Clipping | clipping.,,,,,,,,,,,,,,,distinctive,,1,,,,
 Clive Carroll,clive-carroll,,,,,,,,,,,,,,,,distinctive,,1,,,,4481395039845742826
 Clutch,clutch,,,Neil Fallon | Tim Sult | Jan-Paul Gaster | Dan Maines,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,2,,,,1825092178414832002
 CocoRosie,cocorosie,,,,,,,,,,,,,,,,distinctive,,2,,,,4975386882606606603
@@ -298,7 +300,7 @@ Gary Lucas,gary-lucas,,,,,,,,,,,,,,,,distinctive,,2,,,,2146195367306729469
 Gauvain Sers,gauvain-sers,,,,,,,,,,,,,,,,distinctive,,4,,,1580108186450643925 | 3193678338922733540,6874813744395277530 | 1149069951352273848
 Generation Sex,generation-sex,,,Billy Idol | Steve Jones,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,1,,,,7184280128899799870
 Genesis,genesis,,,Phil Collins | Mike Rutherford | Tony Banks,,Steve Hackett | The Musical Box,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,5,,,,5309076457116702701
-George Clinton,george-clinton,Funkadelic | George Clinton and Parliament/Funkadelic | George Clinton and The P-Funk All-Stars | George Clinton and The P-Funk All Stars | George Clinton and The P-Funk AllStars | George Clinton & Parliament/Funkadelic | George Clinton & The P-Funk All Stars | George Clinton & The P-Funk AllStars | Parliament,,,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,3,,,,
+George Clinton,george-clinton,Funkadelic | George Clinton and Parliament/Funkadelic | George Clinton and The P-Funk All Stars | George Clinton and The P-Funk All-Stars | George Clinton and The P-Funk AllStars | George Clinton & Parliament/Funkadelic | George Clinton & The P-Funk All Stars | George Clinton & The P-Funk AllStars | Parliament,,,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,3,,,,
 George Harrison,george-harrison,,,,,The Beatles,,,,,,,,,,,distinctive,Reviewed artist-centric editorial coverage | Reviewed member relationship,5,,,1988428375764235494,
 George Thorogood & The Destroyers,george-thorogood-the-destroyers,,,,,,,,,,,,,,,,distinctive,,1,,,,
 Ghost,ghost,,,,,,,,,,,,,,,,common_word,,1,,,,
@@ -370,7 +372,7 @@ Jeffrey Foucault,jeffrey-foucault,,,,,,,,,,,,,,,,distinctive,,1,,,,5516119256703
 Jello Biafra,jello-biafra,Guantanamo School of Medicine | Jello Biafra & the Guantanamo School of Medicine,,,,Guantanamo School of Medicine,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,2,,,,
 Jeremy Filsonne,jeremy-filsonne,,,,,,,,,,,,,,,,distinctive,,1,,,,
 Jerry Joseph,jerry-joseph,,,,,,,,,,,,,,,,distinctive,,1,,,,2203486788621291531
-Jesse “Ed” Davis,jesse-ed-davis,"Jesse Ed Davis | Jesse ‘Ed’ Davis | Jesse ""Ed"" Davis",,,,,,,,,,,,,,,distinctive,Reviewed artist-centric editorial coverage,1,,,6739418241505578691,
+Jesse “Ed” Davis,jesse-ed-davis,"Jesse ""Ed"" Davis | Jesse ‘Ed’ Davis | Jesse Ed Davis",,,,,,,,,,,,,,,distinctive,Reviewed artist-centric editorial coverage,1,,,6739418241505578691,
 Jesse Malin,jesse-malin,,,,,,,,,,,,,,,,distinctive,,1,,,,5504256147153167654
 Jesse Sykes with Phil Wandscher & Bill Herzog,jesse-sykes-with-phil-wandscher-bill-herzog,,,,,,,,,,,,,,,,distinctive,,1,,,,
 Jessica Hernandez & the Deltas,jessica-hernandez-the-deltas,,,,,,,,,,,,,,,,distinctive,,1,,,,
@@ -507,7 +509,7 @@ Mick Jagger,mick-jagger,,,,,The Rolling Stones,,,,,,,,,,,distinctive,Reviewed El
 Midnight Oil,midnight-oil,,,,,,,,,,,,,,,,distinctive,,1,,,,2907299416384097886
 Mike Stern,mike-stern,,,,,,,,,,,,,,,,distinctive,,1,,,,4596218272023988565
 Mike Tramp,mike-tramp,,,,,,,,,,,,,,,,distinctive,,1,,,,2934447624451482614
-Mikkey Dee,mikkey-dee,Mikkey Dee and Friends play Motörhead | Mikkey Dee and Friends Play Motörhead | Mikkey Dee & Friends play Motörhead | Mikkey Dee & Friends Play Motörhead,,,,,,,,,,,,,,,distinctive,,2,,,,5325042798496226743
+Mikkey Dee,mikkey-dee,Mikkey Dee and Friends play Motörhead | Mikkey Dee and Friends Play Motörhead | Mikkey Dee & Friends Play Motörhead | Mikkey Dee & Friends play Motörhead,,,,,,,,,,,,,,,distinctive,,2,,,,5325042798496226743
 Militarie Gun,militarie-gun,,,,,,,,,,,,,,,,distinctive,,2,,,,6802673014952990492
 Mimi Barks,mimi-barks,,,,,,,,,,,,,,,,distinctive,,1,,,,3964454616000733615
 Ministry,ministry,,,,,,,,,,,,,,,,distinctive,,1,,,,
@@ -598,7 +600,7 @@ Psychedelic Porn Crumpets,psychedelic-porn-crumpets,,,,,,,,,,,,,,,,distinctive,,
 Psychic Graveyard,psychic-graveyard,,,,,,,,,,,,,,,,distinctive,,1,,,,4680001767287246310
 Public Enemy Radio,public-enemy-radio,,,,,,,,,,,,,,,,distinctive,,1,,,,3150319714720866125
 Public House,public-house,,,,,,,,,,,,,,,,distinctive,,1,,,,5324647690246208344
-Public Image Ltd.,public-image-ltd,"P.I.L. | P.I.L | PiL | PIL | Public Image | Public Image Limited. | Public Image Limited | Public Image, Ltd. | Public Image Ltd | Public Image, Ltd",,John Lydon,John McGeoch,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,2,,,,4305290486332651068
+Public Image Ltd.,public-image-ltd,"P.I.L. | P.I.L | PiL | PIL | Public Image | Public Image Limited. | Public Image Limited | Public Image, Ltd | Public Image, Ltd. | Public Image Ltd",,John Lydon,John McGeoch,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,2,,,,4305290486332651068
 Public Service Broadcasting,public-service-broadcasting,,,,,,,,,,,,,,,,distinctive,,1,,,,2523760711754235364
 Pulp,pulp,,,,,,,,,,,,,,,,distinctive,,1,,,,
 Pure Reason Revolution,pure-reason-revolution,,,,,,,,,,,,,,,,distinctive,,1,,,,
@@ -676,8 +678,9 @@ Simply Red,simply-red,,,,,,,,,,,,,,,,distinctive,,1,,,,9050480564742566919
 Six Feet Under,six-feet-under,,,Chris Barnes | Jack Owen,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,1,,,,9166800051099508061
 Skunk Anansie,skunk-anansie,,,Skin,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,3,,,,5154569846033004642
 Skynd,skynd,,,,,,,,,,,,,,,,distinctive,,2,,,,671767642800541207
-Slash,slash,Slash feat. Myles Kennedy & the Conspirators | Slash feat. Myles Kennedy & The Conspirators,,,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,4,,,,
+Slash,slash,Slash feat. Myles Kennedy & The Conspirators | Slash feat. Myles Kennedy & the Conspirators,,,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,4,,,,
 Slipknot,slipknot,,,Jim Root | Corey Taylor,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,1,,,,2109114861817773335
+Smashing Pumpkins,smashing-pumpkins,,,,,,,,,,,,,,,,distinctive,,2,,,,5983384587635291070
 Smith/Kotzen,smith-kotzen,,,Adrian Smith | Richie Kotzen,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,2,,,,6980513241988099372
 Snow Patrol,snow-patrol,,,Gary Lightbody,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,1,,,,5216158996832263860
 Social Distortion,social-distortion,,,Mike Ness,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,2,,,,302281547519125947 | 7909047564460051209
@@ -758,7 +761,7 @@ The Dip,the-dip,,,,,,,,,,,,,,,,distinctive,,1,,,,3041545264433965704
 The Divine Comedy,the-divine-comedy,Divine Comedy | Neil Hannon,,,,,,,,,,,,,,,distinctive,,1,,,,
 The Dresden Dolls,the-dresden-dolls,Dresden Dolls,,Brian Viglione | Amanda Palmer,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,2,,,,5595601640915382763
 The DSM IV,the-dsm-iv,,,,,,,,,,,,,,,,distinctive,,1,,,,8822634048387386910
-The E Street Band,the-e-street-band,E Street Band | E-Street Band | The E-Street Band,,"""Little"" Steven Van Zandt",,Bruce Springsteen,,,,,,Heartland Rock | Rock,,,,,distinctive,Reviewed Electric Eye artist relationship | Reviewed Electric Eye artist identity/genre,2,,,8744441217617196842,
+The E Street Band,the-e-street-band,E-Street Band | E Street Band | The E-Street Band,,"""Little"" Steven Van Zandt",,Bruce Springsteen,,,,,,Heartland Rock | Rock,,,,,distinctive,Reviewed Electric Eye artist relationship | Reviewed Electric Eye artist identity/genre,2,,,8744441217617196842,
 The Exploited,the-exploited,,,Walter Buchan,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,1,,,,7981969817769719044
 The Fleshtones,the-fleshtones,,,,,,,,,,,,,,,,distinctive,,1,,,,8934278562251276039
 The Flower Kings,the-flower-kings,,,Roine Stolt,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,3,,,,678497388417762243
@@ -801,11 +804,11 @@ The Rolling Stones,the-rolling-stones,Rolling Stones | The Cockroaches,,Ronnie W
 The SatchVai Band,the-satchvai-band,Satchvai Band,,Joe Satriani | Steve Vai,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,1,,,,3978641594581631474
 The Sheepdogs,the-sheepdogs,Sheepdogs,,Ewan Currie,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,7,,,,396836948261662320 | 6721524756972944959 | 7386825068849865225 | 8684474788530987392
 The Sirens,the-sirens,,,,,,,,,,,,,,,,distinctive,,1,,,,208785750481655776
-The Smashing Pumpkins,the-smashing-pumpkins,,,Billy Corgan | James Iha | Jimmy Chamberlin,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,1,,,,5983384587635291070
+The Smashing Pumpkins,the-smashing-pumpkins,,,Billy Corgan | James Iha | Jimmy Chamberlin,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,2,,,,
 The Soledad Brothers,the-soledad-brothers,Soledad Brothers,,,,,,,,,,,,,,,distinctive,,2,,,,5633078248620373137
 The Sophs,the-sophs,,,,,,,,,,,,,,,,distinctive,,1,,,,2524058292330178407
 The Subways,the-subways,,,,,,,,,,,,,,,,distinctive,,3,,,,6260710461089796181 | 7310013483654516437
-The Tedeschi Trucks Band,the-tedeschi-trucks-band,Tedeschi Trucks Band | Tedeschi/Trucks Band,,Susan Tedeschi | Derek Trucks,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,6,,,,8755579825414555311 | 8876658492775263539 | 6054245387503935230
+The Tedeschi Trucks Band,the-tedeschi-trucks-band,Tedeschi/Trucks Band | Tedeschi Trucks Band,,Susan Tedeschi | Derek Trucks,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,6,,,,8755579825414555311 | 8876658492775263539 | 6054245387503935230
 The Temperance Movement,the-temperance-movement,,,,,,,,,,,,,,,,distinctive,,3,,,,6352371429075692934
 The The,the-the,The the,,Matt Johnson,,,,,,,,,,,,,distinctive,Reviewed Electric Eye artist relationship,1,,,,
 The Tubes,the-tubes,,,,,,,,,,,,,,,,distinctive,,1,,,,6807292034630273282

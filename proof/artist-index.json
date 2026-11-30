@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-11-30T13:58:08Z",
+  "generatedAt": "2026-11-30T17:02:29Z",
   "structuralLabels": [
     "ad",
     "advertisement",
@@ -2029,6 +2029,47 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Arabrot",
+      "slug": "arabrot",
+      "aliases": [
+        "Årabrot"
+      ],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "5440185677492160830"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/11/arabrot-petit-bain-paris-november-29th.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Arch Enemy",
       "slug": "arch-enemy",
       "aliases": [],
@@ -3567,12 +3608,10 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 3,
-      "directSubjectArticleCount": 3,
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
-        "5326050843248486078",
-        "2607117859684887665",
         "5983384587635291070"
       ],
       "reviewedArticleIds": [
@@ -3580,8 +3619,6 @@
       ],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
-        "https://www.electriceyerock.com/2026/05/billy-corgan-brings-orchestral-version.html",
-        "https://www.electriceyerock.com/2025/01/the-smashing-pumkins-billy-morgan-is.html",
         "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -5926,6 +5963,45 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Chéri Chéri",
+      "slug": "cheri-cheri",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "8054136993931590667"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/11/cheri-cheri-petit-bain-paris-november.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Chicago Blues Festival",
       "slug": "chicago-blues-festival",
       "aliases": [],
@@ -6266,8 +6342,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -13237,8 +13313,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk All Stars",
+        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -16427,9 +16503,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse Ed Davis",
+        "Jesse \"Ed\" Davis",
         "Jesse ‘Ed’ Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -22453,8 +22529,8 @@
       "aliases": [
         "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead"
+        "Mikkey Dee & Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -26394,9 +26470,9 @@
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
+        "Public Image, Ltd",
         "Public Image, Ltd.",
-        "Public Image Ltd",
-        "Public Image, Ltd"
+        "Public Image Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -29846,8 +29922,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & the Conspirators",
-        "Slash feat. Myles Kennedy & The Conspirators"
+        "Slash feat. Myles Kennedy & The Conspirators",
+        "Slash feat. Myles Kennedy & the Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -29933,6 +30009,49 @@
       ],
       "articleUrls": [
         "https://www.electriceyerock.com/2024/12/slipknot-accor-arena-paris-december.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Smashing Pumpkins",
+      "slug": "smashing-pumpkins",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "3712113671474309036",
+        "5983384587635291070"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [
+        "5983384587635291070"
+      ],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/11/despite-all-their-rage-smashing.html",
+        "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -33527,8 +33646,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E Street Band",
         "E-Street Band",
+        "E Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -35513,17 +35632,17 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "3712113671474309036",
         "5983384587635291070"
       ],
       "reviewedArticleIds": [],
-      "concertReviewArchiveArticleIds": [
-        "5983384587635291070"
-      ],
+      "concertReviewArchiveArticleIds": [],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/11/despite-all-their-rage-smashing.html",
         "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -35666,8 +35785,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
