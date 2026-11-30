@@ -1180,6 +1180,15 @@ def _venue_location_suffix_relation(
     if not target:
         return None
     for plain, decorated in ((left, right), (right, left)):
+        # Restrict this generalization to the promoter's concert-subject
+        # presentation beside an independently sourced venue programme.
+        # DICE and other aggregators have no verified contract that 'au X'
+        # is cosmetic, and historical reviewed cases must not go global.
+        if (
+            "Los Production" not in set(decorated.source_names or [])
+            or not _has_official_venue_source(plain)
+        ):
+            continue
         if not plain.headliner or not decorated.headliner:
             continue
         match = re.fullmatch(
