@@ -20,7 +20,7 @@ from concert_calendar.scraper_loader import discover_scrapers_with_issues
 from concert_calendar.source_retention import SourceStateError, hydrate_failed_sources
 from concert_calendar.title_quality import is_placeholder_title
 from concert_calendar.venues import normalize_event_venue
-from concert_calendar.venues import normalize_venue_key
+from concert_calendar.venues import normalize_venue_key, resolve_venue_name
 
 
 IMAGE_ENRICHMENT_MODULES = ()
@@ -213,6 +213,57 @@ def is_ticket_product_title(title):
 
 
 
+# Reviewed performance-medium evidence, independent of the ticketing site's
+# often misleading Pop/Variété category. This is an artist identity catalogue,
+# not a date, event-ID, or venue exception. Entries require primary evidence.
+# General prose classification below catches other explicitly described magic
+# performances without indiscriminately rejecting songs named "Magic".
+REVIEWED_NON_MUSIC_PERFORMERS = {
+    "lucy darling": {
+        "medium": "magic_comedy",
+        "evidence": "https://tour.carisahendrix.com/show/20261012_7%3A30pm",
+    },
+}
+
+EXPLICIT_NON_MUSIC_SHOW_RE = re.compile(
+    r"\\b(?:spectacle de magie|magic show|spectacle de mentalisme|"
+    r"illusionist show|stand-up comedy show)\\b"
+)
+
+
+def _reviewed_performance_medium(event):
+    """Apply verified non-musical performer evidence to an exact source bill.
+
+    A producer's 'Artist à Venue' presentation must resolve to the venue
+    named in the same record; a different artist or unknown suffix is never
+    changed. First-seen and ticket source IDs play no part in classification.
+    """
+    billing = normalize_text_for_matching(event.headliner or "")
+    billing = " ".join(billing.split())
+    known_identity = None
+    if billing in REVIEWED_NON_MUSIC_PERFORMERS:
+        known_identity = billing
+    else:
+        match = re.fullmatch(
+            r"(?P<artist>.+?)\\s+(?:a|au|aux)\\s+(?P<venue>.+)",
+            billing,
+        )
+        if match and match.group("artist") in REVIEWED_NON_MUSIC_PERFORMERS:
+            actual = resolve_venue_name(event.venue, event.city)
+            suffix = resolve_venue_name(match.group("venue"), event.city)
+            if actual and suffix == actual:
+                known_identity = match.group("artist")
+    if known_identity:
+        return REVIEWED_NON_MUSIC_PERFORMERS[known_identity]["medium"]
+
+    # Explicit, source-provided show descriptions count as activity evidence
+    # only when naming the performance format, not a generic magic metaphor.
+    description = normalize_text_for_matching(event.description or "")
+    if EXPLICIT_NON_MUSIC_SHOW_RE.search(description):
+        return "non_music_show_description"
+    return None
+
+
 NON_CONCERT_TYPES = {
     "listening party", "listening session", "workshop", "masterclass",
     "conference", "talk", "lecture", "screening", "exhibition",
@@ -320,7 +371,8 @@ def classify_event_eligibility(event):
     session, release, or festival as exclusions by themselves.
     """
     activity_reason = (
-        _explicit_nonconcert_activity(event)
+        _reviewed_performance_medium(event)
+        or _explicit_nonconcert_activity(event)
         or _programme_nonconcert_reason(event)
     )
     if activity_reason:
