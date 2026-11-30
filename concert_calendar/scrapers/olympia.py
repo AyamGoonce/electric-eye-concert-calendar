@@ -120,8 +120,8 @@ def separate_official_tour_suffix(title, permalink):
 
 
 TRIBUTE_STARRING_RE = re.compile(
-    r"^(?P<show>(?:a|the)\\s+.+?\\s+celebration)\\s+"
-    r"starring\\s+(?P<performer>.+)$", re.IGNORECASE,
+    r"^(?P<show>(?:a|the)\s+.+?\s+celebration)\s+"
+    r"starring\s+(?P<performer>.+)$", re.IGNORECASE,
 )
 
 
