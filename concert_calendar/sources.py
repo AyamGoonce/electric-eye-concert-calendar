@@ -534,26 +534,37 @@ def reconcile_late_retention_collisions(
     to_remove = {}
     for merged in mixed:
         key = canonical_event_identity(merged)
-        independent = [
-            event for event in canonical_fresh
-            if canonical_event_identity(event) == key
-            and not (set(event.source_names or []) & failed)
-        ]
-        if len(independent) != 1:
-            raise SourceStateError(
-                "Late retained collision lacks unique independent current "
-                f"evidence: {merged.date[:10]} {merged.headliner} — {merged.venue}"
-            )
-        possibilities = [
+        # Do not require fresh-only canonicalization to prove uniqueness at
+        # this point: final reconciliation can resolve a billing title using
+        # combined evidence that the earlier fresh-only pass did not yet
+        # normalize. The clean *rebuilt result* below is the authority.
+        #
+        # First use exact canonical identity. As a guarded fallback, permit
+        # precisely one failed-source snapshot on the same physical date and
+        # venue. Never discard an arbitrary one of several stale candidates.
+        same_room = [
             row for row in input_rows
             if id(row) in retained_ids
             and set(row.source_names or []) & failed
-            and canonical_event_identity(row) == key
+            and (set(row.source_names or []) & set(merged.source_names or []))
+            and row.date[:10] == merged.date[:10]
+            and normalize_venue_key(row.venue) == normalize_venue_key(merged.venue)
         ]
+        exact = [
+            row for row in same_room
+            if canonical_event_identity(row) == key
+        ]
+        if len(exact) == 1:
+            possibilities = exact
+        elif len(exact) == 0 and len(same_room) == 1:
+            possibilities = same_room
+        else:
+            possibilities = []
         if len(possibilities) != 1:
             raise SourceStateError(
                 "Late retained collision cannot isolate one stale snapshot: "
-                f"{merged.date[:10]} {merged.headliner} — {merged.venue}"
+                f"{merged.date[:10]} {merged.headliner} — {merged.venue} "
+                f"(exact={len(exact)}, same_room={len(same_room)})"
             )
         to_remove[id(possibilities[0])] = possibilities[0]
 
@@ -568,9 +579,27 @@ def reconcile_late_retention_collisions(
     )
     for merged in mixed:
         key = canonical_event_identity(merged)
-        if sum(canonical_event_identity(row) == key for row in cleaned) != 1:
+        corroborated = [
+            row for row in cleaned
+            if canonical_event_identity(row) == key
+            and not (set(row.source_names or []) & failed)
+            and set(row.source_names or []) & healthy
+        ]
+        # Suppression is permitted only after deduplication independently
+        # recreates exactly one *current* physical performance. This prevents
+        # treating an unrelated billing title or a venue move as equivalent.
+        if len(corroborated) != 1:
             raise SourceStateError(
-                "Late retained collision changed a verified performance: "
+                "Late retained collision lacks unique independent current "
+                f"evidence after clean rebuild: {merged.date[:10]} "
+                f"{merged.headliner} — {merged.venue} "
+                f"(matching_fresh={len(corroborated)})"
+            )
+        surviving_sources = set(corroborated[0].source_names or [])
+        original_current_sources = set(merged.source_names or []) & healthy
+        if not original_current_sources.issubset(surviving_sources):
+            raise SourceStateError(
+                "Late retained collision lost independent source evidence: "
                 f"{merged.date[:10]} {merged.headliner} — {merged.venue}"
             )
     if any(
