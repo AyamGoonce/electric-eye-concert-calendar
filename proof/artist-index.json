@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-01T12:12:03Z",
+  "generatedAt": "2026-12-01T17:34:18Z",
   "structuralLabels": [
     "ad",
     "advertisement",
@@ -6381,8 +6381,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -9410,16 +9410,18 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 2,
-      "directSubjectArticleCount": 2,
+      "articleCount": 3,
+      "directSubjectArticleCount": 3,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "4899455908954674923",
         "3174389731558325497",
         "4475232726205874512"
       ],
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/dream-theater-return-to-scene-of.html",
         "https://www.electriceyerock.com/2025/02/album-review-dream-theater-parasomnia.html",
         "https://www.electriceyerock.com/2019/03/album-review-dream-theater-distance.html"
       ],
@@ -13352,8 +13354,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -16543,8 +16545,8 @@
       "slug": "jesse-ed-davis",
       "aliases": [
         "Jesse Ed Davis",
-        "Jesse ‘Ed’ Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse \"Ed\" Davis",
+        "Jesse ‘Ed’ Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -16981,10 +16983,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 3,
-      "directSubjectArticleCount": 2,
+      "articleCount": 4,
+      "directSubjectArticleCount": 3,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "875307002905090547",
         "6685372077905901333",
         "955151783234165710",
         "2564371584694138097"
@@ -16994,6 +16997,7 @@
         "955151783234165710"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/joe-bonamassa-brings-spirit-of-rory.html",
         "https://www.electriceyerock.com/2026/09/eric-claptons-crossroads-guitar.html",
         "https://www.electriceyerock.com/2026/04/joe-bonamassa-la-seine-musicale.html",
         "https://www.electriceyerock.com/2025/10/joe-bonamassa-at-la-seine-musicale-in.html"
@@ -19721,8 +19725,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Téléphone",
-        "Telephone"
+        "Telephone",
+        "Téléphone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -20121,8 +20125,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -22566,8 +22570,8 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
+        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee & Friends play Motörhead",
         "Mikkey Dee & Friends Play Motörhead"
       ],
@@ -26504,8 +26508,8 @@
       "aliases": [
         "P.I.L",
         "P.I.L.",
-        "PIL",
         "PiL",
+        "PIL",
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
@@ -32016,10 +32020,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "8079447749955837821",
         "5170863794660222473"
       ],
       "reviewedArticleIds": [],
@@ -32027,6 +32032,7 @@
         "5170863794660222473"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/supergrass-return-to-paris-after-seven.html",
         "https://www.electriceyerock.com/2020/02/supergrass-casino-de-paris-paris.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -33685,8 +33691,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E-Street Band",
         "E Street Band",
+        "E-Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -35824,8 +35830,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi/Trucks Band",
-        "Tedeschi Trucks Band"
+        "Tedeschi Trucks Band",
+        "Tedeschi/Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
