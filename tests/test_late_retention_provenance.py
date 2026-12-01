@@ -75,6 +75,48 @@ class LateRetentionProvenanceTests(unittest.TestCase):
         self.assertEqual(1, health[-1]["fallback_suppressed_count"])
         self.assertEqual(1, health[-1]["fallback_event_count"])
 
+    def test_stale_waxx_removed_even_when_preliminary_fresh_evidence_is_not_unique(self):
+        # The preliminary pass is advisory. Only the complete fresh rebuild
+        # can authorize suppression, after verifying the same venue/date,
+        # exact artist identity and current source provenance.
+        live = concert(
+            "Waxx", "Le Zénith Paris – La Villette",
+            ticket_url="https://le-zenith.com/shows/Waxx-22354",
+        )
+        stale = concert(
+            "Waxx", "Alias Production",
+            ticket_url="https://alias.example/old-url",
+        )
+        combined = deduplicate_events([deepcopy(live), deepcopy(stale)])
+        health = [
+            {"source_name": "Le Zénith Paris – La Villette", "status": "ok"},
+            {"source_name": "Alias Production", "status": "failed",
+             "fallback_event_count": 1, "fallback_suppressed_count": 0},
+        ]
+        fixed, dropped, _ = reconcile_late_retention_collisions(
+            [live, stale], combined, [stale], [], health,
+        )
+        self.assertEqual([stale], dropped)
+        self.assertEqual(1, len(fixed))
+        self.assertEqual(["Le Zénith Paris – La Villette"], fixed[0].source_names)
+        self.assertEqual("https://le-zenith.com/shows/Waxx-22354", fixed[0].ticket_url)
+        self.assertEqual(1, health[1]["fallback_suppressed_count"])
+
+    def test_no_suppression_when_original_current_source_disappears(self):
+        live = concert("Waxx", "AEG Presents France")
+        stale = concert("Waxx", "Alias Production")
+        merged = concert("Waxx", "Le Zénith Paris – La Villette")
+        merged.source_names = ["Alias Production", "Le Zénith Paris – La Villette"]
+        health = [
+            {"source_name": "Le Zénith Paris – La Villette", "status": "ok"},
+            {"source_name": "AEG Presents France", "status": "ok"},
+            {"source_name": "Alias Production", "status": "failed"},
+        ]
+        with self.assertRaises(SourceStateError):
+            reconcile_late_retention_collisions(
+                [live, stale], [merged], [stale], [], health,
+            )
+
     def test_no_mixed_provenance_no_change(self):
         row = concert("Waxx", "AEG Presents France")
         health = [{"source_name": "AEG Presents France", "status": "ok"}]
