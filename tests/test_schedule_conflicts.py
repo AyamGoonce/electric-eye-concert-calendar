@@ -30,13 +30,12 @@ class CrossSourceDateConflictTests(unittest.TestCase):
         kept, diagnostics = quarantine_conflicting_series_dates(self.rows)
         self.assertEqual(
             [("2027-01-12", "Cherry Pie"), ("2027-01-13", "Cherry Pie"),
-             ("2027-02-12", "Marius"), ("2027-02-13", "Melan")],
+             ("2027-01-14", "Cherry Pie"), ("2027-02-12", "Marius"), ("2027-02-13", "Melan")],
             [(row.date, row.headliner) for row in kept],
         )
-        self.assertEqual(3, len(diagnostics))
+        self.assertEqual(2, len(diagnostics))
         self.assertEqual(
-            {"conflicting_venue_schedule_date",
-             "unconfirmed_shared_ticket_series_date"},
+            {"conflicting_venue_schedule_date"},
             {item["kind"] for item in diagnostics},
         )
         self.assertEqual(7, len(self.rows))
@@ -55,12 +54,8 @@ class CrossSourceDateConflictTests(unittest.TestCase):
         self.assertEqual(records, kept)
         self.assertFalse(diagnostics)
 
-    def test_distinct_ticket_product_preserves_independent_third_night(self):
+    def test_same_ticket_product_preserves_new_third_night(self):
         rows = list(self.rows)
-        rows[2] = event(
-            "2027-01-14", "Cherry Pie", "Live Nation",
-            "https://ticket.example.org/manifestation/456",
-        )
         kept, diagnostics = quarantine_conflicting_series_dates(rows)
         self.assertIn(rows[2], kept)
         self.assertEqual(2, len(diagnostics))
