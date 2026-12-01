@@ -1,6 +1,7 @@
 name: Update Electric Eye Concert Calendar
 
 on:
+  # 2026-12-01: guarded structural quarantine of upstream multi-night date conflicts.
   # 2026-12-01: guarded validation of late-retention source-collision fix (1291 passing tests).
   # 2026-12-01: guarded refresh after late retained-source collision fix and 1289 tests.
   # 2026-11-30: guarded release of verified venue-suffix, tribute and magic classifications.
