@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-01T00:15:06Z",
+  "generatedAt": "2026-12-01T01:25:06Z",
   "structuralLabels": [
     "ad",
     "advertisement",
@@ -2960,6 +2960,45 @@
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2025/11/bea-and-her-business-le-trianon-paris.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Beabadoobee",
+      "slug": "beabadoobee",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "4565100155642790558"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/11/beabadoobee-le-zenith-paris-november.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -6342,8 +6381,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -16504,8 +16543,8 @@
       "slug": "jesse-ed-davis",
       "aliases": [
         "Jesse Ed Davis",
-        "Jesse \"Ed\" Davis",
-        "Jesse ‘Ed’ Davis"
+        "Jesse ‘Ed’ Davis",
+        "Jesse \"Ed\" Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -19682,8 +19721,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -20082,8 +20121,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -22527,8 +22566,8 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
+        "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee & Friends play Motörhead",
         "Mikkey Dee & Friends Play Motörhead"
       ],
@@ -26463,16 +26502,16 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L.",
         "P.I.L",
-        "PIL",
+        "P.I.L.",
         "PiL",
+        "PIL",
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
+        "Public Image Ltd",
         "Public Image, Ltd.",
-        "Public Image, Ltd",
-        "Public Image Ltd"
+        "Public Image, Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -38008,10 +38047,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "6739379953267469692",
         "5135990311762691472"
       ],
       "reviewedArticleIds": [],
@@ -38019,6 +38059,7 @@
         "5135990311762691472"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/11/violet-grohl-le-zenith-paris-november.html",
         "https://www.electriceyerock.com/2026/09/violet-grohl-la-maroquinerie-paris.html"
       ],
       "lastIdentityUpdatedAt": null,
