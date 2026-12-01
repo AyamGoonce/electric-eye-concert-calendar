@@ -496,6 +496,113 @@ def suppress_reconciled_retained_overlaps(
     return result, suppressed
 
 
+def reconcile_late_retention_collisions(
+    input_rows, merged_rows, eligible_retained, canonical_fresh,
+    source_health, *, billing_identity_catalog=None,
+):
+    """Retry a demonstrated late merge using exclusively current evidence.
+
+    A pairwise retained/live comparison can miss identity equivalence that
+    requires a third source. Never clean the already merged event in place:
+    its source names, ticket URL, artists and other fields may contain stale
+    data. Instead discard the proven overlapping *input* snapshot and run
+    the complete deduplication again on independent deep copies.
+
+    Fail closed unless exactly one retained input and an independently
+    canonicalized fresh event identify the same date, room and headliner.
+    This deliberately does not resolve ambiguous lineups or venue moves.
+    """
+    from .event_state import canonical_event_identity
+
+    failed = {
+        record["source_name"] for record in source_health
+        if record["status"] == "failed"
+    }
+    healthy = {
+        record["source_name"] for record in source_health
+        if record["status"] != "failed"
+    }
+    mixed = [
+        row for row in merged_rows
+        if set(row.source_names or []) & failed
+        and set(row.source_names or []) & healthy
+    ]
+    if not mixed:
+        return merged_rows, [], None
+
+    retained_ids = {id(row) for row in eligible_retained}
+    to_remove = {}
+    for merged in mixed:
+        key = canonical_event_identity(merged)
+        independent = [
+            event for event in canonical_fresh
+            if canonical_event_identity(event) == key
+            and not (set(event.source_names or []) & failed)
+        ]
+        if len(independent) != 1:
+            raise SourceStateError(
+                "Late retained collision lacks unique independent current "
+                f"evidence: {merged.date[:10]} {merged.headliner} — {merged.venue}"
+            )
+        possibilities = [
+            row for row in input_rows
+            if id(row) in retained_ids
+            and set(row.source_names or []) & failed
+            and canonical_event_identity(row) == key
+        ]
+        if len(possibilities) != 1:
+            raise SourceStateError(
+                "Late retained collision cannot isolate one stale snapshot: "
+                f"{merged.date[:10]} {merged.headliner} — {merged.venue}"
+            )
+        to_remove[id(possibilities[0])] = possibilities[0]
+
+    clean_inputs = [
+        deepcopy(row) for row in input_rows if id(row) not in to_remove
+    ]
+    diagnostics = {}
+    cleaned = deduplicate_events(
+        clean_inputs,
+        diagnostics=diagnostics,
+        billing_identity_catalog=billing_identity_catalog,
+    )
+    for merged in mixed:
+        key = canonical_event_identity(merged)
+        if sum(canonical_event_identity(row) == key for row in cleaned) != 1:
+            raise SourceStateError(
+                "Late retained collision changed a verified performance: "
+                f"{merged.date[:10]} {merged.headliner} — {merged.venue}"
+            )
+    if any(
+        set(row.source_names or []) & failed
+        and set(row.source_names or []) & healthy
+        for row in cleaned
+    ):
+        raise SourceStateError(
+            "Mixed failed and current provenance persists after isolated retry"
+        )
+
+    by_source = {
+        entry["source_name"]: entry for entry in source_health
+    }
+    for old in to_remove.values():
+        for source in set(old.source_names or []) & failed:
+            health = by_source[source]
+            health["fallback_suppressed_count"] = (
+                health.get("fallback_suppressed_count", 0) + 1
+            )
+            health["fallback_event_count"] = max(
+                0, health.get("fallback_event_count", 0) - 1
+            )
+            print(
+                "SOURCE RETENTION | suppressed late multi-source overlap | "
+                f"source={source} date={old.date[:10]} "
+                f"artist={old.headliner} venue={old.venue}",
+                flush=True,
+            )
+    return cleaned, list(to_remove.values()), diagnostics
+
+
 def load_events_with_report(
     *,
     scraper_attempts: int = 3,
@@ -843,11 +950,37 @@ def load_events_with_report(
         ]
 
     deduplication_diagnostics = {}
+    # Reconciliation mutates its input rows. Keep original fresh/retained
+    # provenance separate so a late retry cannot inherit stale merged fields.
     deduplicated_events = deduplicate_events(
-        normalized_events,
+        [deepcopy(row) for row in normalized_events],
         diagnostics=deduplication_diagnostics,
         billing_identity_catalog=billing_identity_catalog,
     )
+    deduplicated_events, late_suppressed, clean_diagnostics = (
+        reconcile_late_retention_collisions(
+            normalized_events, deduplicated_events, eligible_retained,
+            canonical_fresh, source_health,
+            billing_identity_catalog=billing_identity_catalog,
+        )
+    )
+    if late_suppressed:
+        suppressed_keys = {
+            (row.source_names[0], row.date[:10],
+             normalize_venue_key(row.venue),
+             retained_original_titles[id(row)])
+            for row in late_suppressed if row.source_names
+        }
+        retention_details = [
+            item for item in retention_details
+            if (
+                item["source"], item["date"],
+                normalize_venue_key(item["venue"]),
+                normalize_headliner(item["headliner"]),
+            ) not in suppressed_keys
+        ]
+        deduplication_diagnostics = clean_diagnostics
+
     # The official venue programme can identify the performing artist behind
     # a ticketing page that names only a work. Apply this after all dedup merges
     # so no later identity reconciliation can restore the work as the artist.
