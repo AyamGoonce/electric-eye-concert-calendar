@@ -1047,6 +1047,25 @@ def load_events_with_report(
             )
     deduplicated_events = publishable_events
 
+    # Cross-source schedules occasionally contradict one another even when
+    # every individual scraper transcribes its upstream date correctly.
+    # Quarantine only strong multi-night contradictions with independent
+    # same-venue bookings; never silently rewrite a performance date.
+    from concert_calendar.schedule_conflicts import quarantine_conflicting_series_dates
+    deduplicated_events, schedule_conflicts = quarantine_conflicting_series_dates(
+        deduplicated_events,
+    )
+    for item in schedule_conflicts:
+        source_diagnostics.append({
+            "source_name": "Cross-source schedule reconciliation",
+            **item,
+        })
+    if schedule_conflicts:
+        print(
+            f"SCHEDULE DATE CONFLICTS | quarantined={len(schedule_conflicts)}",
+            flush=True,
+        )
+
     failed_names = {item["source_name"] for item in source_health if item["status"] == "failed"}
     healthy_names = {item["source_name"] for item in source_health if item["status"] != "failed"}
     for event in deduplicated_events:
