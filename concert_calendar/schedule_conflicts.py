@@ -6,7 +6,6 @@ month-offset contradiction where the venue has separately booked those nights,
 and keep a diagnostic for every suppressed record.
 """
 from collections import defaultdict
-from datetime import date
 
 from concert_calendar.deduplication import normalize_headliner
 from concert_calendar.venues import normalize_venue_key
@@ -23,9 +22,8 @@ def quarantine_conflicting_series_dates(events):
 
     Require at least two aligned day-of-month disagreements in different
     months, with unrelated official venue bills occupying every disputed
-    venue night. A promoter's extra same-ticket night is also quarantined
-    when contiguous to the corroborated sequence, since it is not present
-    in the other source's two-night run. No generic single-date disagreement
+    venue night. Additional promoter dates are independent performances even
+    when they share the series' ticket URL. No generic single-date disagreement
     is automatically corrected or deleted.
     """
     by_bill = defaultdict(list)
@@ -75,7 +73,6 @@ def quarantine_conflicting_series_dates(events):
                 if len(aligned) != len(wrong_rows):
                     continue
 
-                matched_external = {id(e) for _, e in aligned}
                 for v, e in aligned:
                     suppressed[id(v)] = v
                     diagnostics.append({
@@ -86,32 +83,5 @@ def quarantine_conflicting_series_dates(events):
                         "sources": v.source_names or [],
                     })
 
-                # A shared ticket product is often repeated on every row of
-                # an event series. Do not treat an unsupported adjoining date
-                # as another performance in this particular contradictory
-                # series; independent URLs and non-adjacent dates stay intact.
-                matched_urls = {
-                    e.ticket_url for _, e in aligned if e.ticket_url
-                }
-                matched_days = {
-                    date.fromisoformat(e.date[:10]) for _, e in aligned
-                }
-                for extra in ext_rows:
-                    if id(extra) in matched_external or not extra.ticket_url:
-                        continue
-                    if extra.ticket_url not in matched_urls:
-                        continue
-                    extra_day = date.fromisoformat(extra.date[:10])
-                    if min(abs((extra_day - day).days)
-                           for day in matched_days) != 1:
-                        continue
-                    suppressed[id(extra)] = extra
-                    diagnostics.append({
-                        "kind": "unconfirmed_shared_ticket_series_date",
-                        "venue": extra.venue, "headliner": extra.headliner,
-                        "excluded_date": extra.date,
-                        "alternative_source_date": None,
-                        "sources": extra.source_names or [],
-                    })
 
     return [r for r in events if id(r) not in suppressed], diagnostics
