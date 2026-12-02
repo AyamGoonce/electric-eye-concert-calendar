@@ -12,6 +12,7 @@ import re
 import urllib.parse
 import urllib.request
 import unicodedata
+import time
 from html.parser import HTMLParser
 
 ARTIST_INDEX_URL = "https://archive.electriceyerock.com/proof/electric-eye-artist-lookup.js"
@@ -289,7 +290,9 @@ def repair_indexed_festivals(best: dict, *, fetch=get_text) -> dict[str, dict]:
 
 # Recover archive omissions without replacing healthy READY concert reviews.
 # Playlist evidence is kept separate from direct editorial subject identity.
-def recover_archive(best, *, fetch=get_text, max_lookups=24):
+def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=None):
+    queue = queue if queue is not None else {}
+    now = int(time.time()) if now is None else now
     index = json.loads(fetch(ARTIST_ASSOCIATIONS_URL))
     posts = {}
     catalogues = {}
@@ -334,7 +337,7 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24):
     # entries. Reused catalogues do not consume the network budget.
     priority = {"8373703717852838003": 0, "901705768580208745": 1}
     ordered = sorted(posts.values(), key=lambda p: p["url"], reverse=True)
-    ordered.sort(key=lambda p: priority.get(p["id"], 2 if "fridays-playlist" in p["url"] else 3))
+    ordered.sort(key=lambda p: priority.get(p["id"], 2 if p.get("playlist") or "fridays-playlist" in p["url"] else 3))
     repairs = {}
     queried = {}
     calls = 0
@@ -363,14 +366,38 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24):
                 aid, items = next(iter(valid.items()))
                 rows = list(items.values())
             else:
-                if key not in queried and calls < max_lookups:
-                    calls += 1
-                    try:
-                        queried[key] = generate_artist_payload(dict(post, title=title), name, fetch, minimum_albums=1)
-                    except Exception as exc:
-                        print("Archive catalogue unavailable:", name, repr(exc))
-                        queried[key] = None
-                candidate = queried.get(key)
+                # Use the exact normalized spelling (or reviewed ID) for
+                # persisted state; do not merge unrelated names by article stripping.
+                queue_key = "id:" + pinned if pinned else "name:" + normalize(name)
+                entry = queue.get(queue_key, {})
+                cached = entry.get("payload")
+                if cached:
+                    cached_id = str((cached.get("identity") or {}).get("artistId") or "")
+                    cached_items = [i for g in cached.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])]
+                    if (not cached_id or not cached_items or (pinned and cached_id != pinned)
+                        or any(str(i.get("appleArtistId") or "") != cached_id for i in cached_items)
+                        or (not pinned and any(normalize(i.get("creator")).removeprefix("the ") != key for i in cached_items))):
+                        cached = None
+                        entry = {}
+                if queue_key not in queried:
+                    candidate = cached
+                    if calls < max_lookups and now >= entry.get("retryAt", 0):
+                        calls += 1
+                        try:
+                            fresh = generate_artist_payload(dict(post, title=title), name, fetch, minimum_albums=1)
+                            if fresh:
+                                candidate = fresh
+                                queue[queue_key] = {"status": "resolved", "retryAt": now + 30 * 86400, "payload": fresh}
+                            else:
+                                queue[queue_key] = {"status": "unresolved", "retryAt": now + 7 * 86400}
+                                candidate = None
+                        except Exception as exc:
+                            print("Archive catalogue unavailable:", name, repr(exc))
+                            queue[queue_key] = {"status": "temporary_failure", "retryAt": now + 3600}
+                            if cached:
+                                queue[queue_key]["payload"] = cached
+                    queried[queue_key] = candidate
+                candidate = queried.get(queue_key)
                 if not candidate:
                     continue
                 aid = candidate["identity"]["artistId"]
@@ -401,6 +428,7 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24):
         repairs[pid] = dict(old, schemaVersion=1, postId=pid, title=title, url=post["url"], storefront="FR",
                             subject={"title": title, "primaryArtists": names, "people": []},
                             identity={"level": "INDEX_VERIFIED", "artistIds": ids}, categories=categories)
+    print(json.dumps({"archiveLookups": calls, "queueEntries": len(queue)}))
     return repairs
 
 class _PlaylistText(HTMLParser):
