@@ -221,6 +221,7 @@ ARTIST_ASSOCIATIONS_URL = "https://archive.electriceyerock.com/proof/artist-inde
 # Editorially reviewed article scope; performer names are loaded from the
 # canonical index rather than independently maintained in this module.
 REVIEWED_FESTIVAL_POSTS = {
+    "6171744279621653866": "https://www.electriceyerock.com/2025/11/an-interview-with-david-vincent-of.html",
     "2449100182166302159": "https://www.electriceyerock.com/2025/07/the-darts-killer-kin-join-forces-in.html",
     "2056876380820259209": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
     "7196149893880762788": "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html",
@@ -236,6 +237,10 @@ def repair_indexed_festivals(best: dict, *, fetch=get_text) -> dict[str, dict]:
                         and normalize(a["canonicalName"]) != "chicago blues festival"})
         if post_id == "2449100182166302159":
             names = ["The Darts", "Killer Kin"]
+        if post_id == "6171744279621653866":
+            # The interview subject is a person, not a verified solo Apple ID.
+            # Never accept a same-name solo catalogue without recording evidence.
+            names = ["Morbid Angel", "Terrorizer", "Vltimas", "I Am Morbid"]
         if not names:
             raise RuntimeError("Missing canonical festival performers: " + post_id)
         old = best.get(post_id, (None, {}))[1]
@@ -263,7 +268,10 @@ def repair_indexed_festivals(best: dict, *, fetch=get_text) -> dict[str, dict]:
                 continue
             resolved[name] = payload["identity"]["artistId"]
             for group in payload["categories"]:
-                groups.setdefault(group["category"], []).append(group["items"])
+                items = group["items"]
+                if post_id == "6171744279621653866":
+                    items = [dict(item, relevanceReason="Recording by a band associated with interview subject David Vincent; individual recording credit not verified.", relationshipContext="David Vincent associated act") for item in items]
+                groups.setdefault(group["category"], []).append(items)
         if not resolved:
             # Do not publish known unrelated items or block the whole archive.
             print("No verified festival catalogue:", post_id)
@@ -273,7 +281,7 @@ def repair_indexed_festivals(best: dict, *, fetch=get_text) -> dict[str, dict]:
             categories.append({"category": category, "items": items[:24]})
         repairs[post_id] = {"schemaVersion": 1, "postId": post_id, "url": url,
                             "title": post["title"], "storefront": "FR",
-                            "subject": {"title": post["title"], "primaryArtists": names, "people": []},
+                            "subject": {"title": post["title"], "primaryArtists": names, "people": ["David Vincent"] if post_id == "6171744279621653866" else []},
                             "identity": {"level": "INDEX_VERIFIED", "artistIds": resolved},
                             "categories": categories}
     return repairs
