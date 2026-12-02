@@ -220,6 +220,7 @@ ARTIST_ASSOCIATIONS_URL = "https://archive.electriceyerock.com/proof/artist-inde
 # Editorially reviewed article scope; performer names are loaded from the
 # canonical index rather than independently maintained in this module.
 REVIEWED_FESTIVAL_POSTS = {
+    "2449100182166302159": "https://www.electriceyerock.com/2025/07/the-darts-killer-kin-join-forces-in.html",
     "2056876380820259209": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
     "7196149893880762788": "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html",
 }
@@ -232,15 +233,23 @@ def repair_indexed_festivals(best: dict, *, fetch=get_text) -> dict[str, dict]:
                         if post_id in map(str, a.get("articleIds") or [])
                         and url in (a.get("articleUrls") or [])
                         and normalize(a["canonicalName"]) != "chicago blues festival"})
+        if post_id == "2449100182166302159":
+            names = ["The Darts", "Killer Kin"]
         if not names:
             raise RuntimeError("Missing canonical festival performers: " + post_id)
         old = best.get(post_id, (None, {}))[1]
         allowed = {normalize(n) for n in names}
         old_names = {normalize(n) for n in (old.get("subject") or {}).get("primaryArtists", [])}
         old_items = [i for g in old.get("categories") or [] for i in g.get("items") or []]
-        if old_names == allowed and old_items and all(normalize(i.get("creator")) in allowed for i in old_items):
+        def matches_reviewed(item):
+            creator = normalize(item.get("creator"))
+            pinned = REVIEWED_ARTIST_IDS.get(creator)
+            if pinned:
+                return any(REVIEWED_ARTIST_IDS.get(name) == pinned for name in allowed) and str(item.get("appleArtistId")) == pinned
+            return creator in allowed
+        if old_names == allowed and old_items and all(matches_reviewed(i) for i in old_items) and all(any(normalize(i.get("creator")) == name or (REVIEWED_ARTIST_IDS.get(name) and str(i.get("appleArtistId")) == REVIEWED_ARTIST_IDS[name]) for i in old_items) for name in allowed):
             continue
-        post = {"id": post_id, "url": url, "title": old.get("title") or (old.get("subject") or {}).get("title") or "Chicago Blues Festival Tour feat. " + " & ".join(names)}
+        post = {"id": post_id, "url": url, "title": old.get("title") or (old.get("subject") or {}).get("title") or " & ".join(names)}
         groups = {}
         resolved = {}
         for name in names:
