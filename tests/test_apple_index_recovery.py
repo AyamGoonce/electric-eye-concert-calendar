@@ -161,6 +161,33 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         names = playlist_cited_names(post, artists, ["Playlist"])
         self.assertEqual(set(names), {"Seal", "Elton John", "The Who", "Phil Spalding"})
 
+    def test_persistent_archive_queue_advances_past_unresolved(self):
+        from scripts.apple_index_recovery import recover_archive
+        index = {"artists": [
+            {"canonicalName": "Unknown Artist", "articleIds": ["123"], "articleUrls": ["https://example.com/2026/fridays-playlist-one"]},
+            {"canonicalName": "Known Artist", "articleIds": ["456"], "articleUrls": ["https://example.com/2025/fridays-playlist-two"]}]}
+        from urllib.parse import urlparse, parse_qs
+        calls = []
+        def fetch(url):
+            if "artist-index.json" in url:
+                return json.dumps(index)
+            name = parse_qs(urlparse(url).query)["term"][0]
+            calls.append(name)
+            return json.dumps({"results": [] if name == "Unknown Artist" else [
+                {"wrapperType": "collection", "artistName": name, "artistId": 10,
+                 "collectionId": 20, "collectionName": "Album",
+                 "collectionViewUrl": "https://music.apple.com/fr/album/20",
+                 "artworkUrl100": "https://example.com/100x100bb.jpg"}]})
+        queue = {}
+        self.assertEqual(recover_archive({}, fetch=fetch, max_lookups=1, queue=queue, now=1000), {})
+        self.assertEqual(calls, ["Unknown Artist"])
+        result = recover_archive({}, fetch=fetch, max_lookups=1, queue=queue, now=1900)
+        self.assertEqual(set(result), {"456"})
+        self.assertEqual(calls, ["Unknown Artist", "Known Artist"])
+        result = recover_archive({}, fetch=fetch, max_lookups=1, queue=queue, now=2800)
+        self.assertEqual(set(result), {"456"})
+        self.assertEqual(calls, ["Unknown Artist", "Known Artist"])
+
 
 if __name__ == "__main__":
     unittest.main()
