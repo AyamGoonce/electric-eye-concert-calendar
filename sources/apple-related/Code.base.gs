@@ -1324,12 +1324,61 @@ function eePutPayload_(post, payload, status, error) {
 function eeNorm_(value) { return String(value || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9'+]+/g, " ").replace(/\s+/g, " ").trim(); }
 function eeContains_(value, term) { return (" " + eeNorm_(value) + " ").indexOf(" " + eeNorm_(term) + " ") !== -1; }
 function eeUnique_(values) { var seen={};return (values||[]).map(function(value){return String(value||"").trim();}).filter(function(value){var key=eeNorm_(value);if(!key||seen[key])return false;seen[key]=true;return true;}); }
+/**
+ * Cross-check editorial and backdated article subjects against the same
+ * published artist terms used by Electric Eye's article autolinker.
+ * The index is evidence of canonical identity, not a substitute for title
+ * and article-content corroboration.
+ */
+function eeIndexCorroboratedArtist_(post) {
+  var cache=CacheService.getScriptCache(),
+      text=cache.get("ee-artist-index-terms-v1");
+  if(!text){
+    try{
+      var response=UrlFetchApp.fetch(
+        "https://archive.electriceyerock.com/proof/electric-eye-artist-lookup.js",
+        {muteHttpExceptions:true}
+      );
+      if(response.getResponseCode()!==200)return "";
+      var source=response.getContentText(),
+          start="window.ElectricEyeArtistLookup=Object.freeze(",
+          startAt=source.indexOf(start);
+      if(startAt<0)return "";
+      var remainder=source.slice(startAt+start.length),
+          closeAt=remainder.indexOf(");");
+      if(closeAt<0)return "";
+      text=JSON.stringify(JSON.parse(remainder.slice(0,closeAt)).terms||{});
+      if(text.length<95000)cache.put("ee-artist-index-terms-v1",text,21600);
+    }catch(error){return "";}
+  }
+  var terms=JSON.parse(text),
+      title=String(post.title||""),
+      titleNorm=eeNorm_(title),
+      suffix=eeNorm_(title.split(/\\s*[:–—]\\s*/).pop()),
+      body=eeNorm_(String(post.content||"").replace(/<[^>]+>/g," ")),
+      labels=(post.labels||[]).map(eeNorm_),
+      candidates=[];
+  Object.keys(terms).forEach(function(name){
+    var normalized=eeNorm_(name);
+    if(normalized.length<6)return;
+    if(!eeContains_(titleNorm,name))return;
+    var corroborated=labels.indexOf(normalized)!==-1;
+    if(!corroborated&&suffix===normalized){
+      corroborated=body.split(normalized).length-1>=2;
+    }
+    if(corroborated)candidates.push(name);
+  });
+  candidates.sort(function(a,b){return b.length-a.length;});
+  if(candidates.length>1&&candidates[0].length===candidates[1].length&&terms[candidates[0]]!==terms[candidates[1]])return "";
+  return candidates[0]||"";
+}
 function eeEntityProfiles_() { try{return JSON.parse(PropertiesService.getScriptProperties().getProperty("EE_APPLE_ENTITY_PROFILES")||"[]");}catch(error){return [];} }
 function eeEntityHints_(post) {
   var explicit = post.entityHints || post.entities || null;
   if (explicit) return explicit;
 
   var role = eeTitleRoleRelationship_(post);
+  var indexArtist = eeIndexCorroboratedArtist_(post);
   var signals = eeEntitySignalCandidates_(post);
   var selected = eeCachedEntityProfile_(post);
   var acquisitionError = null;
@@ -1352,7 +1401,7 @@ function eeEntityHints_(post) {
 
   if (!selected) {
     var fallbackArtists = eeAppleLabelFallbackArtists_(post);
-    var primaryArtists = eeUnique_(strongSignalArtists.concat(fallbackArtists || []));
+    var primaryArtists = eeUnique_([indexArtist].concat(strongSignalArtists, fallbackArtists || []));
 
     if (primaryArtists.length) {
       return {
@@ -1372,7 +1421,7 @@ function eeEntityHints_(post) {
     return {};
   }
 
-  var primary = role ? [role.artist] : [];
+  var primary = role ? [role.artist] : (indexArtist ? [indexArtist] : []);
   var people = role ? [role.person] : [];
   var members = [];
   var collaborators = [];
