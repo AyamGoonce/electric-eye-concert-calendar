@@ -14,7 +14,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -138,6 +138,34 @@ def generated_sort_key(value: str, row_number: int) -> tuple[str, int]:
     return (str(value or ""), int(row_number or 0))
 
 
+def load_previous_recoveries(directory: Path, best: dict) -> int:
+    """Reuse only prior index-verified recoveries, never arbitrary stale READY rows."""
+    count = 0
+    for path in directory.glob("apple-payload-*.js"):
+        try:
+            raw = path.read_text(encoding="utf-8")
+            payload = json.JSONDecoder().raw_decode(raw.split("window.__EE_APPLE_STATIC_PAYLOAD__=", 1)[1])[0]
+            pid = str(payload.get("postId") or "")
+            if not pid.isdigit() or path.name != f"apple-payload-{pid}.js" or pid in best:
+                continue
+            identity = payload.get("identity") or {}
+            if identity.get("level") != "INDEX_VERIFIED":
+                continue
+            ids = {str(v) for v in (identity.get("artistIds") or {}).values() if v}
+            if identity.get("artistId"):
+                ids.add(str(identity["artistId"]))
+            items = [i for g in payload.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])]
+            if not ids or not items or any(str(i.get("appleArtistId") or "") not in ids for i in items):
+                continue
+            if any(REVIEWED_ARTIST_IDS.get(normalize(i.get("creator"))) not in (None, str(i.get("appleArtistId"))) for i in items):
+                continue
+            best[pid] = (("retained-index-recovery", 0), payload)
+            count += 1
+        except (ValueError, KeyError, TypeError, IndexError, OSError):
+            continue
+    return count
+
+
 def main() -> int:
     start_row = 2
     best: dict[str, tuple[tuple[str, int], dict]] = {}
@@ -207,6 +235,10 @@ def main() -> int:
             )
 
         start_row = next_row
+
+    # Retain previously recovered, validated public payloads across bounded runs.
+    # Fresh Apps Script rows always take precedence.
+    print(json.dumps({"retainedIndexRecoveries": load_previous_recoveries(Path("archive-site/proof"), best)}))
 
     # The independent public artist index can recover a verified named artist
     # when the Apps Script identity resolver produced an EMPTY row. No READY
