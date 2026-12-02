@@ -134,7 +134,7 @@ def split_venue_city(text):
     # Resolve this full, registered venue before interpreting a dash as
     # the usual AEG venue/city delimiter.
     if re.fullmatch(
-        r"(?:le\\s+)?z[eé]nith\\s+(?:de\\s+)?paris\\s*[-–—]\\s*la\\s+villette",
+        r"(?:le\s+)?z[eé]nith\s+(?:de\s+)?paris\s*[-–—]\s*la\s+villette",
         cleaned,
         re.IGNORECASE,
     ):
