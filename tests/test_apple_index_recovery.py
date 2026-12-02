@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from scripts.apple_index_recovery import find_index_artist, generate_artist_payload, load_artist_terms
+from scripts.apple_index_recovery import find_index_artist, generate_artist_payload, load_artist_terms, repair_reviewed_ready
 
 
 class AppleArtistIndexRecoveryTests(unittest.TestCase):
@@ -45,7 +45,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         rows = {"results": [
             {
                 "wrapperType": "collection", "artistName": "The Smashing Pumpkins",
-                "collectionId": i, "collectionName": "Album " + str(i),
+                "artistId": 1234, "collectionId": i, "collectionName": "Album " + str(i),
                 "collectionViewUrl": "https://music.apple.com/fr/album/" + str(i),
                 "artworkUrl100": "https://example.com/100x100bb.jpg",
             }
@@ -60,6 +60,36 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(result["postId"], "123")
         self.assertEqual(len(result["categories"][0]["items"]), 3)
         self.assertEqual(result["subject"]["primaryArtists"], ["The Smashing Pumpkins"])
+
+    def test_same_name_ids_are_not_combined(self):
+        def row(i, artist_id):
+            return {"wrapperType": "collection", "artistName": "Wargasm",
+                    "artistId": artist_id, "collectionId": i, "collectionName": str(i),
+                    "collectionViewUrl": "https://music.apple.com/fr/album/" + str(i),
+                    "artworkUrl100": "https://example.com/100x100bb.jpg"}
+        rows = {"results": [row(i, 1476730259) for i in range(1, 4)] +
+                           [row(4, 999)]}
+        def fetch(url):
+            self.assertIn("id=1476730259", url)
+            return json.dumps(rows)
+        result = generate_artist_payload({"id": "123", "title": "Wargasm"}, "Wargasm", fetch)
+        self.assertEqual(result["identity"]["artistId"], "1476730259")
+        self.assertEqual(len(result["categories"][0]["items"]), 3)
+        wrong = dict(result, postId="456", identity={"artistId": "999"})
+        best = {"123": (("", 1), result), "456": (("", 2), wrong)}
+        repaired = repair_reviewed_ready(best, fetch=lambda _: self.fail("history should win"))
+        self.assertEqual(set(repaired), {"456"})
+        self.assertEqual(repaired["456"]["postId"], "456")
+        self.assertEqual(repaired["456"]["identity"]["artistId"], "1476730259")
+
+    def test_unreviewed_same_name_is_ambiguous(self):
+        rows = {"results": [
+            {"wrapperType": "collection", "artistName": "Example Band",
+             "artistId": i % 2 + 1, "collectionId": i, "collectionName": str(i),
+             "collectionViewUrl": "https://music.apple.com/fr/album/" + str(i),
+             "artworkUrl100": "https://example.com/100x100bb.jpg"}
+            for i in range(1, 5)]}
+        self.assertIsNone(generate_artist_payload({"id": "123", "title": "Example Band"}, "Example Band", lambda _: json.dumps(rows)))
 
 
 if __name__ == "__main__":
