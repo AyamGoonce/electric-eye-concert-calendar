@@ -290,6 +290,29 @@ def hydrate_failed_sources(
                 ])) == 1
             ]
             if matching_fresh:
+                # A same-source partial fallback can refresh the display title
+                # without changing the physical show (e.g. a tour subtitle is
+                # added). When exactly one source-owned current record is
+                # independently reconciled with this historical performance,
+                # carry only its former *headliner identity* into state
+                # reconciliation. Without this predecessor hint the fallback
+                # can silently receive a new public ID while its dormant
+                # last-successful snapshot still references the old route.
+                # Never borrow ticket links, support acts, genres, or times
+                # from stale snapshots, and never infer identity across venues.
+                same_source = [
+                    fresh for fresh in matching_fresh
+                    if name in (fresh.source_names or [])
+                    and fresh.date[:10] == retained.date[:10]
+                    and normalize_venue_key(fresh.venue) == normalize_venue_key(retained.venue)
+                ]
+                if health["status"] == "partial" and len(same_source) == 1:
+                    fresh = same_source[0]
+                    if fresh.headliner != retained.headliner:
+                        prior_aliases = list(fresh.identity_aliases or [])
+                        if retained.headliner not in prior_aliases:
+                            prior_aliases.append(retained.headliner)
+                        fresh.identity_aliases = prior_aliases
                 # A partial source's current fallback row wins in the public
                 # calendar, while its prior primary snapshot remains the
                 # last-known-good inventory for later bounded replay.
