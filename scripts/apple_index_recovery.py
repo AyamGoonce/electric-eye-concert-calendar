@@ -17,7 +17,10 @@ BLOG_FEED_URL = "https://www.electriceyerock.com/feeds/posts/default"
 ITUNES_URL = "https://itunes.apple.com/search"
 # Reviewed Electric Eye artist identities, not search-result popularity.
 REVIEWED_ARTIST_IDS = {"wargasm": "1476730259", "wargasm uk": "1476730259",
-                       "spiders": "544336980"}
+                       "spiders": "544336980",
+                       "darts": "1146114068", "the darts": "1146114068",
+                       "darts us": "1146114068", "the darts us": "1146114068",
+                       "darts u s": "1146114068", "the darts u s": "1146114068"}
 
 
 def get_text(url: str) -> str:
