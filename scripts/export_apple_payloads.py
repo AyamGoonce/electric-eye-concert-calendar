@@ -14,6 +14,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from apple_index_recovery import recover_missing
+
 ENDPOINT = (
     "https://script.google.com/macros/s/"
     "AKfycbyxbAkw_Mcl_iXwV_N-JHS2rTf_KBwZlJKsD1RVECUlXR7WNXBt0eUAEIevZOiHXJpcaA"
@@ -205,6 +207,19 @@ def main() -> int:
             )
 
         start_row = next_row
+
+    # The independent public artist index can recover a verified named artist
+    # when the Apps Script identity resolver produced an EMPTY row. No READY
+    # output is overwritten; artist identity requires title + Blogger label.
+    try:
+        recovered = recover_missing(best)
+        for post_id, payload in recovered.items():
+            best[post_id] = (("index-recovered", 0), payload)
+        print(json.dumps({"indexRecovered": len(recovered), "postIds": sorted(recovered)}))
+    except Exception as error:
+        # Never destroy the healthy READY payload export if the secondary
+        # index, Blogger feed, or Apple lookup is temporarily unavailable.
+        print("Index recovery unavailable:", error, file=sys.stderr)
 
     output_dir = OUTPUT_DIR
     output_dir.mkdir(parents=True, exist_ok=True)
