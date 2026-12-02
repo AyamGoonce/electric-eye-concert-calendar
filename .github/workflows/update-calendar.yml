@@ -1,6 +1,7 @@
 name: Update Electric Eye Concert Calendar
 
 on:
+  # 2026-12-02: preserve old event routes across verified partial-venue fallback title refreshes.
   # 2026-12-02: reconcile Frank Turner Alhambra-to-Bataclan venue move before deduplication.
   # 2026-12-01: preserve new Jan 14 show while quarantining February source errors.
   # 2026-12-01: guarded structural quarantine of upstream multi-night date conflicts.
