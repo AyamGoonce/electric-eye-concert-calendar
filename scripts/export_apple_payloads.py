@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import base64
+import csv
+import re
 import gzip
 import json
 import os
@@ -166,6 +168,44 @@ def load_previous_recoveries(directory: Path, best: dict) -> int:
     return count
 
 
+def write_publication_status(path, best, methods, published_at, archive_dir):
+    """Public-only inventory; private Apps Script status is joined inside Sheets."""
+    articles = {}
+    try:
+        pointer = (archive_dir / "electric-eye-content-current.js").read_text(encoding="utf-8")
+        filename = json.JSONDecoder().raw_decode(pointer.split("Object.freeze(", 1)[1])[0]["data"]
+        if not re.fullmatch(r"electric-eye-content\.[0-9a-f]+\.js", filename):
+            raise ValueError("Unexpected content index filename")
+        source = (archive_dir / filename).read_text(encoding="utf-8")
+        index = json.JSONDecoder().raw_decode(source.split("Object.freeze(", 1)[1])[0]
+        articles = {str(a["pi"]): a for a in index["articles"] if str(a.get("pi", "")).isdigit()}
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+        print("Publication report index unavailable:", error, file=sys.stderr)
+    def safe(value):
+        value = str(value or "")
+        return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) else value
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["Blogger post ID", "Article title", "Article URL", "Published status", "Resolved artists", "Apple artist IDs", "Listen", "Watch", "Read", "Recovery / correction method", "Export timestamp UTC", "Outstanding issues"])
+        for pid in sorted(set(articles) | set(best), key=lambda p: (articles.get(p, {}).get("d", ""), p), reverse=True):
+            article = articles.get(pid, {})
+            payload = best.get(pid, (None, {}))[1]
+            subject = payload.get("subject") or {}
+            counts = {c: 0 for c in ("LISTEN", "WATCH", "READ")}
+            artists, ids = set(), set()
+            for group in payload.get("categories", []):
+                category = group.get("category")
+                if category in counts:
+                    counts[category] += len(group.get("items", []))
+                for item in group.get("items", []):
+                    if item.get("creator"):
+                        artists.add(str(item["creator"]))
+                    if item.get("appleArtistId"):
+                        ids.add(str(item["appleArtistId"]))
+            available = sum(counts.values()) > 0
+            writer.writerow(["post-" + pid, safe(article.get("t") or subject.get("title") or payload.get("title")), safe(article.get("u") or payload.get("url")), "PUBLISHED" if available else "NO STATIC RECOMMENDATIONS", safe(" | ".join(sorted(artists))), safe(" | ".join(sorted(ids))), counts["LISTEN"], counts["WATCH"], counts["READ"], methods.get(pid, "Apps Script export" if available else ""), published_at if available else "", "" if available else "No nonempty static payload"])
+
+
 def main() -> int:
     start_row = 2
     best: dict[str, tuple[tuple[str, int], dict]] = {}
@@ -238,7 +278,9 @@ def main() -> int:
 
     # Retain previously recovered, validated public payloads across bounded runs.
     # Fresh Apps Script rows always take precedence.
+    original_ids = set(best)
     print(json.dumps({"retainedIndexRecoveries": load_previous_recoveries(Path("archive-site/proof"), best)}))
+    methods = {pid: "Retained index recovery" for pid in set(best) - original_ids}
 
     # The independent public artist index can recover a verified named artist
     # when the Apps Script identity resolver produced an EMPTY row. No READY
@@ -247,6 +289,7 @@ def main() -> int:
         recovered = recover_missing(best)
         for post_id, payload in recovered.items():
             best[post_id] = (("index-recovered", 0), payload)
+            methods[post_id] = "Recent index recovery"
         print(json.dumps({"indexRecovered": len(recovered), "postIds": sorted(recovered)}))
     except Exception as error:
         # Never destroy the healthy READY payload export if the secondary
@@ -256,11 +299,13 @@ def main() -> int:
     repairs = repair_reviewed_ready(best)
     for post_id, payload in repairs.items():
         best[post_id] = (best[post_id][0], payload)
+        methods[post_id] = "Reviewed artist identity"
     print(json.dumps({"reviewedIdentityRepairs": sorted(repairs)}))
 
     festival_repairs = repair_indexed_festivals(best)
     for post_id, payload in festival_repairs.items():
         best[post_id] = (best.get(post_id, (("index-repaired", 0), {}))[0], payload)
+        methods[post_id] = "Reviewed multi-artist recovery"
     print(json.dumps({"indexedFestivalRepairs": sorted(festival_repairs)}))
 
     queue_path = Path("archive-site/proof/apple-recovery-queue.json")
@@ -276,6 +321,7 @@ def main() -> int:
         archive_repairs = recover_archive(best, queue=queue)
         for post_id, payload in archive_repairs.items():
             best[post_id] = (best.get(post_id, (("archive-recovered", 0), {}))[0], payload)
+            methods[post_id] = "Archive / playlist recovery"
         print(json.dumps({"archiveRecovered": sorted(archive_repairs)}))
     except Exception as error:
         print("Archive recovery unavailable:", error, file=sys.stderr)
@@ -334,6 +380,8 @@ def main() -> int:
         json.dumps({"schemaVersion": 1, "artists": queue}, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
+
+    write_publication_status(temp_dir / "apple-publication-status.csv", best, methods, manifest["generatedAt"], Path("archive-site/proof"))
 
     for stale in output_dir.glob("apple-payload-*.js"):
         stale.unlink()
