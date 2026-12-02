@@ -31,6 +31,14 @@ class VenueMoveTests(unittest.TestCase):
                     {"Gérard Drouot Productions", "Bataclan"},
                 )
 
+    def test_new_venue_short_billing_merges_into_full_billing(self):
+        results = deduplicate_events([
+            event(), event(venue="Bataclan", bill="Frank Turner", source="Bataclan"),
+        ])
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0].venue, "Bataclan")
+        self.assertEqual(results[0].headliner.lower(), "frank turner & the sleeping souls")
+
     def test_old_venue_only_is_relocated_even_before_new_source_updates(self):
         result = deduplicate_events([event()])
         self.assertEqual(len(result), 1)
