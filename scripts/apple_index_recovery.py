@@ -288,7 +288,7 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24):
         name = artist["canonicalName"]
         if normalize(name) in {"chicago blues festival", "paris"}:
             continue
-        for pid, url in zip(artist.get("articleIds", []), artist.get("articleUrls", [])):
+        for pid, url in zip(artist.get("articleIds", []), artist.get("articleUrls", [])) if len(artist.get("articleIds", [])) == len(artist.get("articleUrls", [])) else []:
             if str(pid).isdigit():
                 p = posts.setdefault(str(pid), {"id": str(pid), "url": url, "names": []})
                 if name not in p["names"]:
@@ -308,7 +308,8 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24):
     # Prioritize the two explicitly reported omissions, then newest archive
     # entries. Reused catalogues do not consume the network budget.
     priority = {"8373703717852838003": 0, "901705768580208745": 1}
-    ordered = sorted(posts.values(), key=lambda p: (priority.get(p["id"], 2), p["url"]), reverse=False)
+    ordered = sorted(posts.values(), key=lambda p: p["url"], reverse=True)
+    ordered.sort(key=lambda p: priority.get(p["id"], 2 if "fridays-playlist" in p["url"] else 3))
     repairs = {}
     queried = {}
     calls = 0
