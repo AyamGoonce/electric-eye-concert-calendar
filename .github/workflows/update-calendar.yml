@@ -1,6 +1,7 @@
 name: Update Electric Eye Concert Calendar
 
 on:
+  # 2026-12-02: rerun verified retained-route recovery after complete test-fixture accounting.
   # 2026-12-02: guarded retry with verified cross-source retained-route continuity.
   # 2026-12-02: preserve old event routes across verified partial-venue fallback title refreshes.
   # 2026-12-02: reconcile Frank Turner Alhambra-to-Bataclan venue move before deduplication.
