@@ -14,7 +14,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -230,6 +230,14 @@ def main() -> int:
     for post_id, payload in festival_repairs.items():
         best[post_id] = (best.get(post_id, (("index-repaired", 0), {}))[0], payload)
     print(json.dumps({"indexedFestivalRepairs": sorted(festival_repairs)}))
+
+    try:
+        archive_repairs = recover_archive(best)
+        for post_id, payload in archive_repairs.items():
+            best[post_id] = (best.get(post_id, (("archive-recovered", 0), {}))[0], payload)
+        print(json.dumps({"archiveRecovered": sorted(archive_repairs)}))
+    except Exception as error:
+        print("Archive recovery unavailable:", error, file=sys.stderr)
 
     output_dir = OUTPUT_DIR
     output_dir.mkdir(parents=True, exist_ok=True)
