@@ -35,12 +35,13 @@ def load_artist_terms(fetch=get_text) -> dict[str, str]:
     prefix = "window.ElectricEyeArtistLookup=Object.freeze("
     if not text.startswith(prefix):
         raise ValueError("Unexpected published artist index format")
+    # The published JS also dispatches an event after Object.freeze(...).
+    # Read only the JSON expression, not the subsequent JavaScript.
     body = text[len(prefix):]
-    if body.endswith(";"):
-        body = body[:-1]
-    if not body.endswith(")"):
+    payload_json, separator, _ = body.partition(");")
+    if not separator:
         raise ValueError("Unexpected artist index closure")
-    data = json.loads(body[:-1])
+    data = json.loads(payload_json)
     return data["terms"]
 
 
