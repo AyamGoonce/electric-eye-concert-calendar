@@ -36,7 +36,7 @@ class PartialSourceIdentityLineageTests(unittest.TestCase):
     def health(self):
         return [{
             "source_name": VENUE, "status": "partial", "load_path": "fallback",
-            "fresh_event_count": 1,
+            "fresh_event_count": 1, "fallback_event_count": 0,
         }]
 
     def test_title_variant_keeps_prior_id_and_first_seen(self):
