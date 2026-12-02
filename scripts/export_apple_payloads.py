@@ -263,8 +263,17 @@ def main() -> int:
         best[post_id] = (best.get(post_id, (("index-repaired", 0), {}))[0], payload)
     print(json.dumps({"indexedFestivalRepairs": sorted(festival_repairs)}))
 
+    queue_path = Path("archive-site/proof/apple-recovery-queue.json")
+    queue = {}
+    if queue_path.exists():
+        try:
+            state = json.loads(queue_path.read_text(encoding="utf-8"))
+            if state.get("schemaVersion") == 1 and isinstance(state.get("artists"), dict):
+                queue = {k: v for k, v in state["artists"].items() if isinstance(v, dict) and isinstance(v.get("retryAt"), int)}
+        except (OSError, ValueError, TypeError, AttributeError) as error:
+            print("Recovery queue unreadable:", error, file=sys.stderr)
     try:
-        archive_repairs = recover_archive(best)
+        archive_repairs = recover_archive(best, queue=queue)
         for post_id, payload in archive_repairs.items():
             best[post_id] = (best.get(post_id, (("archive-recovered", 0), {}))[0], payload)
         print(json.dumps({"archiveRecovered": sorted(archive_repairs)}))
@@ -318,6 +327,11 @@ def main() -> int:
             separators=(",", ":"),
         )
         + "\n",
+        encoding="utf-8",
+    )
+
+    (temp_dir / "apple-recovery-queue.json").write_text(
+        json.dumps({"schemaVersion": 1, "artists": queue}, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
 
