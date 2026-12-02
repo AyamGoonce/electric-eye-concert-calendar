@@ -14,7 +14,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing
+from apple_index_recovery import recover_missing, repair_reviewed_ready
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -220,6 +220,11 @@ def main() -> int:
         # Never destroy the healthy READY payload export if the secondary
         # index, Blogger feed, or Apple lookup is temporarily unavailable.
         print("Index recovery unavailable:", error, file=sys.stderr)
+
+    repairs = repair_reviewed_ready(best)
+    for post_id, payload in repairs.items():
+        best[post_id] = (best[post_id][0], payload)
+    print(json.dumps({"reviewedIdentityRepairs": sorted(repairs)}))
 
     output_dir = OUTPUT_DIR
     output_dir.mkdir(parents=True, exist_ok=True)
