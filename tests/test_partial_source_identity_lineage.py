@@ -61,6 +61,49 @@ class PartialSourceIdentityLineageTests(unittest.TestCase):
         self.assertEqual(live.first_seen, old.first_seen)
         validate_retained_identities([live], candidate, retained)
 
+    def test_independent_current_listing_keeps_prior_public_id(self):
+        old, old_state, previous_source = self.previous()
+        live = concert("Jack Kays")
+        live.source_names = ["Independent promoter"]
+        restored, retained, _ = hydrate_failed_sources(
+            previous_source, self.health(), [live], now=NOW + timedelta(hours=1),
+        )
+        self.assertEqual(restored, [])
+        self.assertIn(
+            old._state_identity,
+            live._retained_predecessor_identities,
+        )
+        current_state = reconcile_state(
+            [live], old_state, now=NOW + timedelta(hours=1),
+        )
+        self.assertEqual(live._public_id, old._public_id)
+        validate_retained_identities([live], current_state, retained)
+        self.assertEqual(live.source_names, ["Independent promoter"])
+
+    def test_retained_record_carries_predecessor_into_later_merges(self):
+        old, state, previous_source = self.previous()
+        different = concert("Another act")
+        restored, retained, _ = hydrate_failed_sources(
+            previous_source, self.health(), [different], now=NOW + timedelta(hours=1),
+        )
+        self.assertEqual(len(restored), 1)
+        self.assertEqual(
+            restored[0]._retained_predecessor_identities,
+            [old._state_identity],
+        )
+        # A later proven billing merge may choose an independent source as
+        # the surviving base. The old route must not be discarded.
+        current = concert("Jack Kays")
+        current.source_names = ["Independent promoter"]
+        merge_events(current, restored[0])
+        self.assertIn(
+            old._state_identity, current._retained_predecessor_identities
+        )
+        candidate_state = reconcile_state(
+            [current], state, now=NOW + timedelta(hours=1)
+        )
+        self.assertEqual(current._public_id, old._public_id)
+
     def test_other_artist_or_venue_cannot_claim_old_id(self):
         old, _, prior = self.previous()
         for live in (
