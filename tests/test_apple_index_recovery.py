@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from scripts.apple_index_recovery import find_index_artist, generate_artist_payload
+from scripts.apple_index_recovery import find_index_artist, generate_artist_payload, load_artist_terms
 
 
 class AppleArtistIndexRecoveryTests(unittest.TestCase):
@@ -13,6 +13,17 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
             "Smashing Pumpkins": "smashing-pumpkins",
             "The Cult": "the-cult",
         }
+
+    def test_public_index_with_trailing_event_script_is_parsed(self):
+        javascript = (
+            'window.ElectricEyeArtistLookup=Object.freeze('
+            '{"terms":{"The Smashing Pumpkins":"the-smashing-pumpkins"}});\\n'
+            "document.dispatchEvent(new CustomEvent('ee:artist-lookup-ready'));"
+        )
+        self.assertEqual(
+            load_artist_terms(lambda _: javascript),
+            {"The Smashing Pumpkins": "the-smashing-pumpkins"},
+        )
 
     def test_backdated_headline_recognizes_artist_not_lead_in(self):
         post = {
