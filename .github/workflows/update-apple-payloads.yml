@@ -2,8 +2,24 @@ name: Update Apple Static Payloads
 
 on:
   workflow_dispatch:
+  # Recover automatically when the exporter workflow definition changes.
+  push:
+    branches:
+      - supersonic-scraper
+    paths:
+      - ".github/workflows/update-apple-payloads.yml"
+  # Normal 15-minute refresh, offset away from the top-of-hour load peak.
   schedule:
     - cron: "7,22,37,52 * * * *"
+  # Independent fallback: a completed calendar refresh must also refresh
+  # article payloads, even if GitHub drops scheduled exporter invocations.
+  workflow_run:
+    workflows:
+      - "Update Electric Eye Concert Calendar"
+    types:
+      - completed
+    branches:
+      - supersonic-scraper
 
 permissions:
   contents: write
