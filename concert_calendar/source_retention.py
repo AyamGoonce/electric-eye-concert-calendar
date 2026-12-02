@@ -294,7 +294,7 @@ def hydrate_failed_sources(
                 # without changing the physical show (e.g. a tour subtitle is
                 # added). When exactly one source-owned current record is
                 # independently reconciled with this historical performance,
-                # carry only its former *headliner identity* into state
+                # carry only its original event-state identity into state
                 # reconciliation. Without this predecessor hint the fallback
                 # can silently receive a new public ID while its dormant
                 # last-successful snapshot still references the old route.
@@ -308,11 +308,18 @@ def hydrate_failed_sources(
                 ]
                 if health["status"] == "partial" and len(same_source) == 1:
                     fresh = same_source[0]
-                    if fresh.headliner != retained.headliner:
-                        prior_aliases = list(fresh.identity_aliases or [])
-                        if retained.headliner not in prior_aliases:
-                            prior_aliases.append(retained.headliner)
-                        fresh.identity_aliases = prior_aliases
+                    prior_key = snapshot.get("state_identity")
+                    if (
+                        isinstance(prior_key, str)
+                        and re.fullmatch(r"[0-9a-f]{64}", prior_key)
+                    ):
+                        # An internal, source-verified state predecessor, not
+                        # a public artist alias or a copied stale event field.
+                        lineage = set(getattr(
+                            fresh, "_retained_predecessor_identities", ()
+                        ))
+                        lineage.add(prior_key)
+                        fresh._retained_predecessor_identities = sorted(lineage)
                 # A partial source's current fallback row wins in the public
                 # calendar, while its prior primary snapshot remains the
                 # last-known-good inventory for later bounded replay.
