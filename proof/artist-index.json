@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-02T02:56:25Z",
+  "generatedAt": "2026-12-02T11:32:20Z",
   "structuralLabels": [
     "ad",
     "advertisement",
@@ -6064,10 +6064,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 3,
-      "directSubjectArticleCount": 3,
+      "articleCount": 4,
+      "directSubjectArticleCount": 4,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "7196149893880762788",
         "1122562021213138523",
         "2056876380820259209",
         "67072437969062040"
@@ -6075,6 +6076,7 @@
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html",
         "https://www.electriceyerock.com/2026/10/chicago-blues-festival-returns-to-new.html",
         "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
         "https://www.electriceyerock.com/2025/06/the-chicago-blues-festival-tour-2025.html"
@@ -6381,8 +6383,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -13354,8 +13356,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -16544,8 +16546,8 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse ‘Ed’ Davis",
         "Jesse \"Ed\" Davis",
+        "Jesse ‘Ed’ Davis",
         "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
@@ -18848,6 +18850,45 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Kingston Livingston",
+      "slug": "kingston-livingston",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "7196149893880762788"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "KISS",
       "slug": "kiss",
       "aliases": [
@@ -19464,6 +19505,45 @@
       "articleUrls": [
         "https://www.electriceyerock.com/2026/11/the-halo-effect-and-lacuna-coil-join.html",
         "https://www.electriceyerock.com/2019/12/lacuna-coil-elysee-montmartre-paris.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Lady Adrena",
+      "slug": "lady-adrena",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "7196149893880762788"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -20125,8 +20205,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and The Disciples of Soul",
         "Little Steven and the Disciples of Soul",
+        "Little Steven and The Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -26508,14 +26588,14 @@
       "aliases": [
         "P.I.L.",
         "P.I.L",
-        "PiL",
         "PIL",
+        "PiL",
         "Public Image",
-        "Public Image Limited",
         "Public Image Limited.",
+        "Public Image Limited",
         "Public Image, Ltd",
-        "Public Image, Ltd.",
-        "Public Image Ltd"
+        "Public Image Ltd",
+        "Public Image, Ltd."
       ],
       "alternateSpellings": [],
       "members": [
@@ -29965,8 +30045,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & the Conspirators",
-        "Slash feat. Myles Kennedy & The Conspirators"
+        "Slash feat. Myles Kennedy & The Conspirators",
+        "Slash feat. Myles Kennedy & the Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -33691,8 +33771,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E Street Band",
         "E-Street Band",
+        "E Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -38412,10 +38492,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 3,
-      "directSubjectArticleCount": 3,
+      "articleCount": 4,
+      "directSubjectArticleCount": 4,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "5209921749398897062",
         "3212476356200160861",
         "3362193983174062138",
         "2542164659318268165"
@@ -38426,6 +38507,7 @@
         "2542164659318268165"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/wargasm-bring-violence-back-to-paris.html",
         "https://www.electriceyerock.com/2026/09/first-they-told-us-to-spit-now-wargasm.html",
         "https://www.electriceyerock.com/2026/06/wargasm-nouveau-casino-paris-june-7th.html",
         "https://www.electriceyerock.com/2026/01/wargasm-le-zenith-paris-january-18th.html"
@@ -39411,6 +39493,45 @@
       ],
       "articleUrls": [
         "https://www.electriceyerock.com/2026/03/yu-bataclan-paris-march-20th-2026.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Zac Harmon",
+      "slug": "zac-harmon",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "7196149893880762788"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
