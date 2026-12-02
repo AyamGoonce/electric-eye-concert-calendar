@@ -1,7 +1,8 @@
 """Conservative Apple recommendation recovery using Electric Eye's artist index.
 
 Only build a public fallback for recently published articles with a verified
-artist identity in the public index and matching article title + Blogger label.
+artist identity in the public index and matching article title + either a
+Blogger label or a repeatedly mentioned headline-suffix artist.
 Never replace the recommendation engine's READY payload.
 """
 from __future__ import annotations
@@ -47,10 +48,15 @@ def find_index_artist(post: dict, artist_terms: dict[str, str]) -> str | None:
     title = str(post.get("title") or "")
     labels = {normalize(label) for label in post.get("labels") or []}
     title_norm = normalize(title)
+    body_norm = normalize(post.get("content") or "")
+    headline_suffix = normalize(re.split(r"\\s*[:–—]\\s*", title)[-1])
     possibilities = []
     for name, key in artist_terms.items():
         n = normalize(name)
-        if not n or len(n) < 6 or not key or n not in labels:
+        if not n or len(n) < 6 or not key:
+            continue
+        corroborated = n in labels or (headline_suffix == n and len(re.findall(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", body_norm)) >= 2)
+        if not corroborated:
             continue
         if not re.search(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", title_norm):
             continue
@@ -80,6 +86,7 @@ def recent_posts(fetch=get_text, max_results=80) -> list[dict]:
         results.append({
             "id": post_id, "title": entry.get("title", {}).get("$t", ""),
             "url": alternate, "labels": [c.get("term", "") for c in entry.get("category") or []],
+            "content": (entry.get("content") or entry.get("summary") or {}).get("$t", ""),
         })
     return results
 
