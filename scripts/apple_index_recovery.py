@@ -11,6 +11,7 @@ import json
 import re
 import urllib.parse
 import urllib.request
+import unicodedata
 
 ARTIST_INDEX_URL = "https://archive.electriceyerock.com/proof/electric-eye-artist-lookup.js"
 BLOG_FEED_URL = "https://www.electriceyerock.com/feeds/posts/default"
@@ -33,7 +34,7 @@ def get_text(url: str) -> str:
 
 def normalize(value: str) -> str:
     # Normalize punctuation without removing meaningful words such as "The".
-    return " ".join(re.findall(r"[a-z0-9]+", str(value or "").lower()))
+    return " ".join(re.findall(r"[a-z0-9]+", unicodedata.normalize("NFKD", str(value or "").casefold()).encode("ascii", "ignore").decode()))
 
 
 def load_artist_terms(fetch=get_text) -> dict[str, str]:
@@ -119,7 +120,7 @@ def generate_artist_payload(post: dict, artist: str, fetch=get_text, *, minimum_
         if pinned:
             if row_id != pinned:
                 continue
-        elif normalize(row.get("artistName", "")) != artist_norm:
+        elif normalize(row.get("artistName", "")).removeprefix("the ") != artist_norm.removeprefix("the "):
             continue
         else:
             candidate_ids.add(row_id)
@@ -275,4 +276,103 @@ def repair_indexed_festivals(best: dict, *, fetch=get_text) -> dict[str, dict]:
                             "subject": {"title": post["title"], "primaryArtists": names, "people": []},
                             "identity": {"level": "INDEX_VERIFIED", "artistIds": resolved},
                             "categories": categories}
+    return repairs
+
+# Recover archive omissions without replacing healthy READY concert reviews.
+# Playlist evidence is kept separate from direct editorial subject identity.
+def recover_archive(best, *, fetch=get_text, max_lookups=24):
+    index = json.loads(fetch(ARTIST_ASSOCIATIONS_URL))
+    posts = {}
+    catalogues = {}
+    for artist in index.get("artists", []):
+        name = artist["canonicalName"]
+        if normalize(name) in {"chicago blues festival", "paris"}:
+            continue
+        for pid, url in zip(artist.get("articleIds", []), artist.get("articleUrls", [])):
+            if str(pid).isdigit():
+                p = posts.setdefault(str(pid), {"id": str(pid), "url": url, "names": []})
+                if name not in p["names"]:
+                    p["names"].append(name)
+    # Reuse only independently consistent direct catalogue items, never a
+    # name-only match whose artist IDs conflict.
+    for _, payload in best.values():
+        for group in payload.get("categories", []):
+            if group.get("category") != "LISTEN":
+                continue
+            for item in group.get("items", []):
+                name = normalize(item.get("creator")).removeprefix("the ")
+                aid = str(item.get("appleArtistId") or "")
+                if not name or not aid or item.get("relevanceTier") != "DIRECT":
+                    continue
+                catalogues.setdefault(name, {}).setdefault(aid, {})[item.get("url") or item.get("title")] = item
+    # Prioritize the two explicitly reported omissions, then newest archive
+    # entries. Reused catalogues do not consume the network budget.
+    priority = {"8373703717852838003": 0, "901705768580208745": 1}
+    ordered = sorted(posts.values(), key=lambda p: (priority.get(p["id"], 2), p["url"]), reverse=False)
+    repairs = {}
+    queried = {}
+    calls = 0
+    for post in ordered:
+        pid = post["id"]
+        playlist = "fridays-playlist" in post["url"].lower()
+        if pid in best and not playlist:
+            continue
+        old = best.get(pid, (None, {}))[1]
+        title = old.get("title") or (old.get("subject") or {}).get("title") or " / ".join(post["names"])
+        # Preserve any existing playlist items; only augment from corroborated
+        # indexed artists. Do not claim session credits from a name alone.
+        names = post["names"][:24]
+        existing = [i for g in old.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])]
+        covered = {normalize(i.get("creator")).removeprefix("the ") for i in existing}
+        if playlist and old and all(normalize(n).removeprefix("the ") in covered for n in names):
+            continue
+        pools = []
+        ids = {}
+        for name in names:
+            key = normalize(name).removeprefix("the ")
+            pinned = REVIEWED_ARTIST_IDS.get(normalize(name))
+            candidates = catalogues.get(key, {})
+            valid = {aid: items for aid, items in candidates.items() if not pinned or aid == pinned}
+            if len(valid) == 1:
+                aid, items = next(iter(valid.items()))
+                rows = list(items.values())
+            else:
+                if key not in queried and calls < max_lookups:
+                    calls += 1
+                    try:
+                        queried[key] = generate_artist_payload(dict(post, title=title), name, fetch, minimum_albums=1)
+                    except Exception as exc:
+                        print("Archive catalogue unavailable:", name, repr(exc))
+                        queried[key] = None
+                candidate = queried.get(key)
+                if not candidate:
+                    continue
+                aid = candidate["identity"]["artistId"]
+                rows = candidate["categories"][0]["items"]
+            ids[name] = aid
+            if playlist:
+                rows = [dict(i, relevanceReason="Recording by an artist indexed for this playlist; session credit not verified.", relationshipContext="Artist featured in the article") for i in rows]
+            pools.append(rows)
+        if not pools:
+            continue
+        if playlist and existing:
+            for creator in sorted(covered):
+                if not any(normalize(n).removeprefix("the ") == creator for n in ids):
+                    pools.append([i for i in existing if normalize(i.get("creator")).removeprefix("the ") == creator])
+        combined = []
+        seen = set()
+        for n in range(max(map(len, pools))):
+            for rows in pools:
+                if n >= len(rows):
+                    continue
+                item = rows[n]
+                key = item.get("url") or (item.get("creator"), item.get("title"))
+                if key not in seen:
+                    seen.add(key)
+                    combined.append(item)
+        categories = [{"category": "LISTEN", "items": combined[:24]}]
+        categories.extend(g for g in old.get("categories", []) if g.get("category") != "LISTEN")
+        repairs[pid] = dict(old, schemaVersion=1, postId=pid, title=title, url=post["url"], storefront="FR",
+                            subject={"title": title, "primaryArtists": names, "people": []},
+                            identity={"level": "INDEX_VERIFIED", "artistIds": ids}, categories=categories)
     return repairs
