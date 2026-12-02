@@ -92,28 +92,36 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertIsNone(generate_artist_payload({"id": "123", "title": "Example Band"}, "Example Band", lambda _: json.dumps(rows)))
 
     def test_indexed_festival_repair_uses_post_associations(self):
-        ids = list(REVIEWED_FESTIVAL_POSTS)
+        ids = [p for p in REVIEWED_FESTIVAL_POSTS if p != "2449100182166302159"]
+        joint = "2449100182166302159"
         index = {"artists": [
             {"canonicalName": name, "articleIds": [pid], "articleUrls": [REVIEWED_FESTIVAL_POSTS[pid]]}
             for pid, names in [(ids[0], ["Chicago Blues Festival", "Selwyn Birchwood", "Carly Harvey"]),
-                               (ids[1], ["Chicago Blues Festival", "Zac Harmon", "Lady Adrena", "Kingston Livingston"])]
+                               (ids[1], ["Chicago Blues Festival", "Zac Harmon", "Lady Adrena", "Kingston Livingston"]), (joint, ["The Darts", "Killer Kin"])]
             for name in names]}
         from urllib.parse import urlparse, parse_qs
         def fetch(url):
             if "artist-index.json" in url:
                 return json.dumps(index)
-            name = parse_qs(urlparse(url).query)["term"][0]
+            params = parse_qs(urlparse(url).query)
+            name = "The Darts (U.S.)" if params.get("id") == ["1146114068"] else params["term"][0]
             self.assertNotEqual(name, "Chicago Blues Festival")
             return json.dumps({"results": [{"wrapperType": "collection", "artistName": name,
-                "artistId": 123, "collectionId": 456, "collectionName": "Record",
+                "artistId": 1146114068 if name == "The Darts (U.S.)" else 123, "collectionId": 456, "collectionName": "Record",
                 "collectionViewUrl": "https://music.apple.com/fr/album/456",
                 "artworkUrl100": "https://example.com/100x100bb.jpg"}]})
         old = {"subject": {"primaryArtists": ["Paris"]}, "categories": [{"category": "WATCH", "items": [{"creator": "Charli xcx"}]}]}
         repaired = repair_indexed_festivals({ids[0]: (("", 1), old)}, fetch=fetch)
-        self.assertEqual(set(repaired), set(ids))
+        self.assertEqual(set(repaired), set(ids) | {joint})
+        self.assertEqual({i["creator"] for i in repaired[joint]["categories"][0]["items"]}, {"The Darts (U.S.)", "Killer Kin"})
         self.assertEqual(set(repaired[ids[0]]["subject"]["primaryArtists"]), {"Selwyn Birchwood", "Carly Harvey"})
         self.assertEqual({i["creator"] for i in repaired[ids[1]]["categories"][0]["items"]}, {"Zac Harmon", "Lady Adrena", "Kingston Livingston"})
         self.assertEqual(repair_indexed_festivals({pid: (("", 1), p) for pid, p in repaired.items()}, fetch=fetch), {})
+
+    def test_darts_aliases_use_us_id(self):
+        from scripts.apple_index_recovery import REVIEWED_ARTIST_IDS, normalize
+        for name in ("Darts", "The Darts", "Darts (US)", "The Darts (U.S.)"):
+            self.assertEqual(REVIEWED_ARTIST_IDS[normalize(name)], "1146114068")
 
 
 if __name__ == "__main__":
