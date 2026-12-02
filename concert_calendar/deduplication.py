@@ -660,6 +660,13 @@ def merge_events(
     existing_official_venue = _has_official_venue_source(existing)
     incoming_official_venue = _has_official_venue_source(incoming)
 
+    # Internal state predecessors are validated from the prior source snapshot.
+    # Preserve them when the chosen base record changes during billing merges.
+    lineage = set(getattr(existing, "_retained_predecessor_identities", ()))
+    lineage.update(getattr(incoming, "_retained_predecessor_identities", ()))
+    if lineage:
+        existing._retained_predecessor_identities = sorted(lineage)
+
     existing.openers = _stable_unique(
         [*(existing.openers or []), *(incoming.openers or [])]
     )
