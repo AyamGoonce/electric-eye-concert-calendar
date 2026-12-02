@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from scripts.apple_index_recovery import find_index_artist, generate_artist_payload, load_artist_terms, repair_reviewed_ready
+from scripts.apple_index_recovery import find_index_artist, generate_artist_payload, load_artist_terms, repair_reviewed_ready, repair_indexed_festivals, REVIEWED_FESTIVAL_POSTS
 
 
 class AppleArtistIndexRecoveryTests(unittest.TestCase):
@@ -90,6 +90,30 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
              "artworkUrl100": "https://example.com/100x100bb.jpg"}
             for i in range(1, 5)]}
         self.assertIsNone(generate_artist_payload({"id": "123", "title": "Example Band"}, "Example Band", lambda _: json.dumps(rows)))
+
+    def test_indexed_festival_repair_uses_post_associations(self):
+        ids = list(REVIEWED_FESTIVAL_POSTS)
+        index = {"artists": [
+            {"canonicalName": name, "articleIds": [pid], "articleUrls": [REVIEWED_FESTIVAL_POSTS[pid]]}
+            for pid, names in [(ids[0], ["Chicago Blues Festival", "Selwyn Birchwood", "Carly Harvey"]),
+                               (ids[1], ["Chicago Blues Festival", "Zac Harmon", "Lady Adrena", "Kingston Livingston"])]
+            for name in names]}
+        from urllib.parse import urlparse, parse_qs
+        def fetch(url):
+            if "artist-index.json" in url:
+                return json.dumps(index)
+            name = parse_qs(urlparse(url).query)["term"][0]
+            self.assertNotEqual(name, "Chicago Blues Festival")
+            return json.dumps({"results": [{"wrapperType": "collection", "artistName": name,
+                "artistId": 123, "collectionId": 456, "collectionName": "Record",
+                "collectionViewUrl": "https://music.apple.com/fr/album/456",
+                "artworkUrl100": "https://example.com/100x100bb.jpg"}]})
+        old = {"subject": {"primaryArtists": ["Paris"]}, "categories": [{"category": "WATCH", "items": [{"creator": "Charli xcx"}]}]}
+        repaired = repair_indexed_festivals({ids[0]: (("", 1), old)}, fetch=fetch)
+        self.assertEqual(set(repaired), set(ids))
+        self.assertEqual(set(repaired[ids[0]]["subject"]["primaryArtists"]), {"Selwyn Birchwood", "Carly Harvey"})
+        self.assertEqual({i["creator"] for i in repaired[ids[1]]["categories"][0]["items"]}, {"Zac Harmon", "Lady Adrena", "Kingston Livingston"})
+        self.assertEqual(repair_indexed_festivals({pid: (("", 1), p) for pid, p in repaired.items()}, fetch=fetch), {})
 
 
 if __name__ == "__main__":
