@@ -15,6 +15,8 @@ import urllib.request
 ARTIST_INDEX_URL = "https://archive.electriceyerock.com/proof/electric-eye-artist-lookup.js"
 BLOG_FEED_URL = "https://www.electriceyerock.com/feeds/posts/default"
 ITUNES_URL = "https://itunes.apple.com/search"
+# Reviewed Electric Eye artist identities, not search-result popularity.
+REVIEWED_ARTIST_IDS = {"wargasm": "1476730259", "wargasm uk": "1476730259"}
 
 
 def get_text(url: str) -> str:
@@ -93,16 +95,30 @@ def recent_posts(fetch=get_text, max_results=80) -> list[dict]:
 
 
 def generate_artist_payload(post: dict, artist: str, fetch=get_text) -> dict | None:
-    url = ITUNES_URL + "?" + urllib.parse.urlencode({
-        "term": artist, "country": "fr", "media": "music",
-        "entity": "album", "limit": 100,
-    })
+    pinned = REVIEWED_ARTIST_IDS.get(normalize(artist))
+    params = {"country": "fr", "entity": "album", "limit": 100}
+    if pinned:
+        params["id"] = pinned
+        endpoint = "https://itunes.apple.com/lookup"
+    else:
+        params.update(term=artist, media="music")
+        endpoint = ITUNES_URL
+    url = endpoint + "?" + urllib.parse.urlencode(params)
     rows = json.loads(fetch(url)).get("results") or []
     artist_norm = normalize(artist)
     albums = {}
+    candidate_ids = set()
     for row in rows:
-        if row.get("wrapperType") != "collection" or normalize(row.get("artistName", "")) != artist_norm:
+        if row.get("wrapperType") != "collection":
             continue
+        row_id = str(row.get("artistId") or "")
+        if pinned:
+            if row_id != pinned:
+                continue
+        elif normalize(row.get("artistName", "")) != artist_norm:
+            continue
+        else:
+            candidate_ids.add(row_id)
         album_id = row.get("collectionId")
         title = row.get("collectionName")
         link = row.get("collectionViewUrl")
@@ -122,13 +138,16 @@ def generate_artist_payload(post: dict, artist: str, fetch=get_text) -> dict | N
             "relevanceReason": "Album by the article's verified artist.",
             "relationshipContext": "Album by the article's verified artist.",
         }
+    if not pinned and (len(candidate_ids) != 1 or "" in candidate_ids):
+        return None
     if len(albums) < 3:
         return None
     return {
         "schemaVersion": 1, "postId": post["id"], "url": post.get("url") or "",
         "storefront": "FR",
         "subject": {"title": post["title"], "primaryArtists": [artist], "people": []},
-        "identity": {"level": "INDEX_VERIFIED", "artist": artist},
+        "identity": {"level": "HIGH" if pinned else "INDEX_VERIFIED", "artist": artist,
+                     "artistId": pinned or next(iter(candidate_ids))},
         "categories": [{"category": "LISTEN", "items": list(albums.values())[:24]}],
     }
 
@@ -152,3 +171,42 @@ def recover_missing(best: dict, *, fetch=get_text, max_recovered=12) -> dict[str
         if len(recovered) >= max_recovered:
             break
     return recovered
+
+def repair_reviewed_ready(best: dict, *, fetch=get_text) -> dict[str, dict]:
+    """Repair only single-artist READY rows with a reviewed identity conflict.
+
+    Prefer a previously correct full catalogue; never copy the other band's
+    items or overwrite a healthy row. If neither history nor lookup is usable,
+    fail closed rather than publish an identified wrong-artist payload.
+    """
+    repairs = {}
+    for post_id, (_, payload) in best.items():
+        names = (payload.get("subject") or {}).get("primaryArtists") or []
+        if len(names) != 1:
+            continue
+        pinned = REVIEWED_ARTIST_IDS.get(normalize(names[0]))
+        if not pinned:
+            continue
+        def valid(candidate):
+            identity = candidate.get("identity") or {}
+            items = [item for group in candidate.get("categories") or []
+                     if group.get("category") == "LISTEN"
+                     for item in group.get("items") or []]
+            return (str(identity.get("artistId") or "") == pinned and bool(items)
+                    and all(str(item.get("appleArtistId") or "") == pinned for item in items))
+        if valid(payload):
+            continue
+        historical = [other for _, other in best.values()
+                      if valid(other) and len((other.get("subject") or {}).get("primaryArtists") or []) == 1
+                      and REVIEWED_ARTIST_IDS.get(normalize(other["subject"]["primaryArtists"][0])) == pinned]
+        if historical:
+            source = max(historical, key=lambda x: sum(len(g.get("items") or []) for g in x.get("categories") or []))
+            replacement = dict(payload)
+            replacement["identity"] = dict(source["identity"])
+            replacement["categories"] = source["categories"]
+        else:
+            replacement = generate_artist_payload({"id": post_id, "title": payload.get("title") or (payload.get("subject") or {}).get("title") or names[0], "url": payload.get("url")}, names[0], fetch)
+        if not replacement or not valid(replacement):
+            raise RuntimeError("Cannot safely repair reviewed Apple identity for post " + post_id)
+        repairs[post_id] = replacement
+    return repairs
