@@ -66,6 +66,12 @@ def _reviewed_predecessor_identities(event: ConcertEvent) -> list[str]:
 
     artist = normalize_artist_component(event.headliner)
     result = []
+    # Exact previous state keys are carried only by a uniquely corroborated
+    # same-source partial fallback. They preserve route and first_seen across
+    # fallback billing changes without making old titles public artist aliases.
+    for key in getattr(event, "_retained_predecessor_identities", ()):
+        if isinstance(key, str) and re.fullmatch(r"[0-9a-f]{64}", key):
+            result.append(key)
     # A ticketing feed may call a performance by its work title, while an
     # independently corroborated venue programme names the musician.
     # Preserve the old event-state identity without pretending the work title
