@@ -424,6 +424,31 @@ def validate_retained_identities(
             if not public_id:
                 continue  # Sidecar hints are optional; event state remains authoritative.
             event = current_by_public_id.get(public_id)
+            if event is not None and source not in (event.source_names or []):
+                # When a live independent listing has superseded a failed
+                # source's snapshot, accept *only* its already-preserved route
+                # with the exact source-verified predecessor, physical date,
+                # venue and original first_seen. The hint is assigned during
+                # unambiguous per-show overlap reconciliation, not inferred
+                # from similar headliners at this late validation stage.
+                prior_key = snapshot.get("state_identity")
+                if (
+                    prior_key
+                    and prior_key in getattr(event, "_retained_predecessor_identities", ())
+                    and event.date[:10] == snapshot["event"]["date"][:10]
+                    and normalize_venue_key(event.venue) ==
+                        normalize_venue_key(snapshot["event"]["venue"])
+                ):
+                    record = candidate_state["events"].get(event._state_identity)
+                    if (
+                        record is not None
+                        and record.get("public_id") == public_id
+                        and (not snapshot["first_seen"] or (
+                            event.first_seen == snapshot["first_seen"]
+                            and record["first_seen"] == snapshot["first_seen"]
+                        ))
+                    ):
+                        continue
             if event is None or source not in (event.source_names or []):
                 # A duplicate suppressed by live independent coverage has no
                 # public row of its own. Validate the corroboration instead of
