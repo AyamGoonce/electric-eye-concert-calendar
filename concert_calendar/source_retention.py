@@ -278,6 +278,15 @@ def hydrate_failed_sources(
             normalize_event_geography(retained)
             normalize_event_venue(retained)
             normalize_event_promoters(retained)
+            prior_key = snapshot.get("state_identity")
+            if (
+                isinstance(prior_key, str)
+                and re.fullmatch(r"[0-9a-f]{64}", prior_key)
+            ):
+                # Keep the original route through any later, independently
+                # corroborated billing merge. The stored event metadata itself
+                # must never overwrite healthy source facts.
+                retained._retained_predecessor_identities = [prior_key]
             if not is_ile_de_france_event(retained):
                 health["fallback_excluded_geography_count"] += 1
                 continue
@@ -300,21 +309,20 @@ def hydrate_failed_sources(
                 # last-successful snapshot still references the old route.
                 # Never borrow ticket links, support acts, genres, or times
                 # from stale snapshots, and never infer identity across venues.
-                same_source = [
+                corroborated = [
                     fresh for fresh in matching_fresh
-                    if name in (fresh.source_names or [])
-                    and fresh.date[:10] == retained.date[:10]
+                    if fresh.date[:10] == retained.date[:10]
                     and normalize_venue_key(fresh.venue) == normalize_venue_key(retained.venue)
                 ]
-                if health["status"] == "partial" and len(same_source) == 1:
-                    fresh = same_source[0]
-                    prior_key = snapshot.get("state_identity")
-                    if (
-                        isinstance(prior_key, str)
-                        and re.fullmatch(r"[0-9a-f]{64}", prior_key)
-                    ):
-                        # An internal, source-verified state predecessor, not
-                        # a public artist alias or a copied stale event field.
+                # Exactly one physical performance may inherit the old route.
+                # Several independent cards are fine only when all of them
+                # strictly deduplicate as a single show together. Other dates,
+                # venues and separate sets cannot acquire this identity hint.
+                one_show = bool(corroborated) and len(deduplicate_events([
+                    deepcopy(retained), *(deepcopy(fresh) for fresh in corroborated)
+                ])) == 1
+                if one_show and prior_key:
+                    for fresh in corroborated:
                         lineage = set(getattr(
                             fresh, "_retained_predecessor_identities", ()
                         ))
