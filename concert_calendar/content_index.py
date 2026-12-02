@@ -560,6 +560,15 @@ def seed_artist_labels(entries):
                         and _label_in_text(label, candidate)
                     ):
                         seeds[label] += 1
+        if article_type == "playlist":
+            # A label plus explicit title/summary evidence can seed a playlist
+            # artist, without treating arbitrary editorial taxonomy as artists.
+            summary = (entry.get("summary") or {}).get("$t", "")
+            for label in labels:
+                if (_artist_label_allowed(label, title, article_type)
+                    and len(normalize_artist(label)) >= 5
+                    and (_label_in_text(label, title) or _label_in_text(label, summary))):
+                    seeds[label] += 1
         if article_type == "interview":
             for label in labels:
                 if (
@@ -771,6 +780,22 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
 
             if canonical and label != canonical:
                 aliases_by_canonical[canonical].add(label)
+
+        if article_type == "playlist":
+            summary = (entry.get("summary") or {}).get("$t", "")
+            # Only established identities, with explicit label or repeated
+            # distinctive body evidence. Never promote these to direct subject.
+            for canonical in sorted(set(canonical_by_identity.values()), key=normalize_artist):
+                identity = normalize_artist(canonical)
+                if (not identity or identity in non_artist_identities
+                    or canonical.casefold() in GENERIC_LABELS):
+                    continue
+                labeled = any(canonical_by_identity.get(normalize_artist(label)) == canonical for label in labels)
+                title_hit = _label_in_text(canonical, title)
+                summary_hits = len(re.findall(r"(?:^| )" + re.escape(identity) + r"(?= |$)", normalize_artist(summary)))
+                distinctive = len(identity) >= 6 and canonical not in PROSE_AUTOLINK_EXCLUSIONS
+                if (labeled or title_hit or (distinctive and summary_hits >= 2)) and canonical not in matched_names:
+                    matched_names.append(canonical)
 
         # Exact reviewed article associations override missed automatic
         # artist detection without creating identities from calendar data.
