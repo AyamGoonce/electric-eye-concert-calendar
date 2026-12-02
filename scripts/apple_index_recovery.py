@@ -1,0 +1,146 @@
+"""Conservative Apple recommendation recovery using Electric Eye's artist index.
+
+Only build a public fallback for recently published articles with a verified
+artist identity in the public index and matching article title + Blogger label.
+Never replace the recommendation engine's READY payload.
+"""
+from __future__ import annotations
+
+import json
+import re
+import urllib.parse
+import urllib.request
+
+ARTIST_INDEX_URL = "https://archive.electriceyerock.com/proof/electric-eye-artist-lookup.js"
+BLOG_FEED_URL = "https://www.electriceyerock.com/feeds/posts/default"
+ITUNES_URL = "https://itunes.apple.com/search"
+
+
+def get_text(url: str) -> str:
+    request = urllib.request.Request(
+        url, headers={"Accept": "application/json", "User-Agent": "ElectricEyeAppleRecovery/1.0"}
+    )
+    with urllib.request.urlopen(request, timeout=40) as response:
+        return response.read().decode("utf-8-sig")
+
+
+def normalize(value: str) -> str:
+    # Normalize punctuation without removing meaningful words such as "The".
+    return " ".join(re.findall(r"[a-z0-9]+", str(value or "").lower()))
+
+
+def load_artist_terms(fetch=get_text) -> dict[str, str]:
+    text = fetch(ARTIST_INDEX_URL).strip()
+    prefix = "window.ElectricEyeArtistLookup=Object.freeze("
+    if not text.startswith(prefix):
+        raise ValueError("Unexpected published artist index format")
+    body = text[len(prefix):]
+    if body.endswith(";"):
+        body = body[:-1]
+    if not body.endswith(")"):
+        raise ValueError("Unexpected artist index closure")
+    data = json.loads(body[:-1])
+    return data["terms"]
+
+
+def find_index_artist(post: dict, artist_terms: dict[str, str]) -> str | None:
+    title = str(post.get("title") or "")
+    labels = {normalize(label) for label in post.get("labels") or []}
+    title_norm = normalize(title)
+    possibilities = []
+    for name, key in artist_terms.items():
+        n = normalize(name)
+        if not n or len(n) < 6 or not key or n not in labels:
+            continue
+        if not re.search(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", title_norm):
+            continue
+        possibilities.append((len(n), name, key))
+    if not possibilities:
+        return None
+    possibilities.sort(reverse=True)
+    # Distinct equally strong artist matches make identity ambiguous.
+    if len(possibilities) > 1 and possibilities[0][0] == possibilities[1][0] and possibilities[0][2] != possibilities[1][2]:
+        return None
+    return possibilities[0][1]
+
+
+def recent_posts(fetch=get_text, max_results=80) -> list[dict]:
+    url = BLOG_FEED_URL + "?" + urllib.parse.urlencode({
+        "alt": "json", "orderby": "published", "max-results": max_results,
+    })
+    entries = json.loads(fetch(url)).get("feed", {}).get("entry", [])
+    results = []
+    for entry in entries:
+        raw_id = str(entry.get("id", {}).get("$t", ""))
+        post_id = raw_id.rsplit("post-", 1)[-1]
+        if not post_id.isdigit():
+            continue
+        links = entry.get("link") or []
+        alternate = next((x.get("href") for x in links if x.get("rel") == "alternate"), "")
+        results.append({
+            "id": post_id, "title": entry.get("title", {}).get("$t", ""),
+            "url": alternate, "labels": [c.get("term", "") for c in entry.get("category") or []],
+        })
+    return results
+
+
+def generate_artist_payload(post: dict, artist: str, fetch=get_text) -> dict | None:
+    url = ITUNES_URL + "?" + urllib.parse.urlencode({
+        "term": artist, "country": "fr", "media": "music",
+        "entity": "album", "limit": 100,
+    })
+    rows = json.loads(fetch(url)).get("results") or []
+    artist_norm = normalize(artist)
+    albums = {}
+    for row in rows:
+        if row.get("wrapperType") != "collection" or normalize(row.get("artistName", "")) != artist_norm:
+            continue
+        album_id = row.get("collectionId")
+        title = row.get("collectionName")
+        link = row.get("collectionViewUrl")
+        artwork = row.get("artworkUrl100")
+        if not (album_id and title and link and artwork):
+            continue
+        key = str(album_id)
+        if key in albums:
+            continue
+        albums[key] = {
+            "category": "LISTEN", "title": title,
+            "creator": row["artistName"], "mediaType": "Album",
+            "url": link, "canonicalAppleUrl": link,
+            "artworkUrl": artwork.replace("100x100bb", "300x300bb"),
+            "appleArtistId": str(row.get("artistId") or ""),
+            "relevanceTier": "DIRECT",
+            "relevanceReason": "Album by the article's verified artist.",
+            "relationshipContext": "Album by the article's verified artist.",
+        }
+    if len(albums) < 3:
+        return None
+    return {
+        "schemaVersion": 1, "postId": post["id"], "url": post.get("url") or "",
+        "storefront": "FR",
+        "subject": {"title": post["title"], "primaryArtists": [artist], "people": []},
+        "identity": {"level": "INDEX_VERIFIED", "artist": artist},
+        "categories": [{"category": "LISTEN", "items": list(albums.values())[:24]}],
+    }
+
+
+def recover_missing(best: dict, *, fetch=get_text, max_recovered=12) -> dict[str, dict]:
+    terms = load_artist_terms(fetch)
+    recovered = {}
+    for post in recent_posts(fetch):
+        if post["id"] in best:
+            continue
+        artist = find_index_artist(post, terms)
+        if not artist:
+            continue
+        try:
+            payload = generate_artist_payload(post, artist, fetch)
+        except Exception as exc:
+            print("Index recovery unavailable for", post["id"], repr(exc))
+            continue
+        if payload:
+            recovered[post["id"]] = payload
+        if len(recovered) >= max_recovered:
+            break
+    return recovered
