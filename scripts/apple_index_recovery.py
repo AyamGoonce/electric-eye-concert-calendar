@@ -12,6 +12,7 @@ import re
 import urllib.parse
 import urllib.request
 import unicodedata
+from html.parser import HTMLParser
 
 ARTIST_INDEX_URL = "https://archive.electriceyerock.com/proof/electric-eye-artist-lookup.js"
 BLOG_FEED_URL = "https://www.electriceyerock.com/feeds/posts/default"
@@ -301,6 +302,22 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24):
                 p = posts.setdefault(str(pid), {"id": str(pid), "url": url, "names": []})
                 if name not in p["names"]:
                     p["names"].append(name)
+    # Full-text playlist discovery is optional: an unavailable feed must not
+    # interrupt the already working archive recovery or publication.
+    if fetch is get_text:
+        try:
+            for article in fetch_playlist_posts(fetch):
+                if not article["url"]:
+                    continue
+                names = playlist_cited_names(article, index.get("artists", []), index.get("structuralLabels", []))
+                if not names:
+                    continue
+                p = posts.setdefault(article["id"], {"id": article["id"], "url": article["url"], "names": []})
+                p["playlist"] = True
+                p["title"] = article["title"]
+                p["names"] = list(dict.fromkeys(p["names"] + names))
+        except Exception as exc:
+            print("Full-text playlist discovery unavailable:", repr(exc))
     # Reuse only independently consistent direct catalogue items, never a
     # name-only match whose artist IDs conflict.
     for _, payload in best.values():
@@ -323,11 +340,11 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24):
     calls = 0
     for post in ordered:
         pid = post["id"]
-        playlist = "fridays-playlist" in post["url"].lower()
+        playlist = post.get("playlist", False) or "fridays-playlist" in post["url"].lower()
         if pid in best and not playlist:
             continue
         old = best.get(pid, (None, {}))[1]
-        title = old.get("title") or (old.get("subject") or {}).get("title") or " / ".join(post["names"])
+        title = post.get("title") or old.get("title") or (old.get("subject") or {}).get("title") or " / ".join(post["names"])
         # Preserve any existing playlist items; only augment from corroborated
         # indexed artists. Do not claim session credits from a name alone.
         names = post["names"][:24]
@@ -385,3 +402,96 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24):
                             subject={"title": title, "primaryArtists": names, "people": []},
                             identity={"level": "INDEX_VERIFIED", "artistIds": ids}, categories=categories)
     return repairs
+
+class _PlaylistText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.hidden = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style"}:
+            self.hidden += 1
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style"} and self.hidden:
+            self.hidden -= 1
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(data)
+
+
+def playlist_cited_names(post, artists, structural_labels=()):
+    """Identify explicit artist mentions, not arbitrary words in HTML attributes."""
+    parser = _PlaylistText()
+    parser.feed(post.get("content") or "")
+    body = " ".join(parser.parts)
+    normalized_body = normalize(body)
+    labels = {normalize(x) for x in post.get("labels", [])}
+    title = normalize(post.get("title"))
+    blocked = {normalize(x) for x in structural_labels} | {
+        "concerts", "playlists", "sessions", "contributions", "reviews",
+        "drums", "bass", "guitar", "guitarist", "music", "rip", "r i p",
+        "rest in peace", "paris", "france", "apple music", "live", "video",
+        "rock and roll", "hip hop", "r b soul funk", "rock n roll"
+    }
+    ambiguous = {"air", "accept", "ash", "asia", "beat", "circle", "down",
+                 "earth", "europe", "fish", "garbage", "ghost", "kiss",
+                 "live", "ride", "seal", "spoon", "sugar", "trust", "winter", "yes"}
+    def occurs(key, text):
+        return bool(key and re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])", text))
+    result = []
+    for artist in artists:
+        name = artist["canonicalName"]
+        key = normalize(name)
+        if key in blocked:
+            continue
+        terms = {normalize(n) for n in [name, *artist.get("aliases", [])]} - {""}
+        for term in terms:
+            if term in blocked:
+                continue
+            if term in labels or occurs(term, title):
+                if term not in ambiguous or term in labels:
+                    result.append(name)
+                    break
+            # A distinctive multiword name is useful even if cited once.
+            # Common single-word names need exact capitalization plus a
+            # music-context cue or an explicit artist label.
+            if len(term) >= 6 and term not in ambiguous and occurs(term, normalized_body):
+                result.append(name)
+                break
+            if term in ambiguous and re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", body) and re.search(r"(?i)\b(?:recorded|played|album|track|song|worked|recording|sessions|with)\b[^.!?]{0,80}(?<!\w)" + re.escape(name) + r"(?!\w)", body):
+                result.append(name)
+                break
+    known = {normalize(n) for n in result}
+    # Unknown but explicitly labelled and mentioned names may be resolved
+    # directly by Apple; ambiguous catalogue matches remain rejected.
+    for label in post.get("labels", []):
+        key = normalize(label)
+        if key not in blocked and key not in known and len(key) >= 5 and (occurs(key, title) or occurs(key, normalized_body)):
+            result.append(label)
+            known.add(key)
+    return list(dict.fromkeys(result))
+
+
+def fetch_playlist_posts(fetch=get_text, max_pages=6):
+    """Fetch full text for the explicitly labelled playlist archive."""
+    seen = set()
+    for label in ("Friday's Playlist", "Playlist", "Playlists"):
+        for page in range(max_pages):
+            url = BLOG_FEED_URL + "/-/" + urllib.parse.quote(label, safe="") + "?" + urllib.parse.urlencode({
+                "alt": "json", "max-results": 100, "start-index": 1 + page * 100,
+            })
+            entries = json.loads(fetch(url)).get("feed", {}).get("entry", [])
+            for entry in entries:
+                pid = str(entry.get("id", {}).get("$t", "")).rsplit("post-", 1)[-1]
+                if not pid.isdigit() or pid in seen:
+                    continue
+                seen.add(pid)
+                yield {"id": pid, "title": entry.get("title", {}).get("$t", ""),
+                       "url": next((x.get("href") for x in entry.get("link", []) if x.get("rel") == "alternate"), ""),
+                       "labels": [x.get("term", "") for x in entry.get("category", [])],
+                       "content": (entry.get("content") or {}).get("$t", "")}
+            if len(entries) < 100:
+                break
