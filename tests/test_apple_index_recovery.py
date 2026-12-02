@@ -92,7 +92,8 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertIsNone(generate_artist_payload({"id": "123", "title": "Example Band"}, "Example Band", lambda _: json.dumps(rows)))
 
     def test_indexed_festival_repair_uses_post_associations(self):
-        ids = [p for p in REVIEWED_FESTIVAL_POSTS if p != "2449100182166302159"]
+        ids = [p for p in REVIEWED_FESTIVAL_POSTS if p not in {"2449100182166302159", "6171744279621653866"}]
+        interview = "6171744279621653866"
         joint = "2449100182166302159"
         index = {"artists": [
             {"canonicalName": name, "articleIds": [pid], "articleUrls": [REVIEWED_FESTIVAL_POSTS[pid]]}
@@ -112,7 +113,9 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
                 "artworkUrl100": "https://example.com/100x100bb.jpg"}]})
         old = {"subject": {"primaryArtists": ["Paris"]}, "categories": [{"category": "WATCH", "items": [{"creator": "Charli xcx"}]}]}
         repaired = repair_indexed_festivals({ids[0]: (("", 1), old)}, fetch=fetch)
-        self.assertEqual(set(repaired), set(ids) | {joint})
+        self.assertEqual(set(repaired), set(ids) | {joint, interview})
+        self.assertEqual(repaired[interview]["subject"]["people"], ["David Vincent"])
+        self.assertEqual({i["creator"] for i in repaired[interview]["categories"][0]["items"]}, {"Morbid Angel", "Terrorizer", "Vltimas", "I Am Morbid"})
         self.assertEqual({i["creator"] for i in repaired[joint]["categories"][0]["items"]}, {"The Darts (U.S.)", "Killer Kin"})
         self.assertEqual(set(repaired[ids[0]]["subject"]["primaryArtists"]), {"Selwyn Birchwood", "Carly Harvey"})
         self.assertEqual({i["creator"] for i in repaired[ids[1]]["categories"][0]["items"]}, {"Zac Harmon", "Lady Adrena", "Kingston Livingston"})
