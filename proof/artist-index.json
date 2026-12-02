@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-02T11:32:20Z",
+  "generatedAt": "2026-12-02T21:20:01Z",
   "structuralLabels": [
     "ad",
     "advertisement",
@@ -6383,8 +6383,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -16546,9 +16546,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse \"Ed\" Davis",
+        "Jesse Ed Davis",
         "Jesse ‘Ed’ Davis",
-        "Jesse Ed Davis"
+        "Jesse \"Ed\" Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -19805,8 +19805,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Téléphone",
-        "Telephone"
+        "Telephone",
+        "Téléphone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -20205,8 +20205,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -20724,10 +20724,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "2178806582058644238",
         "3409530820790243205"
       ],
       "reviewedArticleIds": [],
@@ -20735,6 +20736,7 @@
         "3409530820790243205"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/rip-maceo-parker-2-jazz-98-funky-stuff.html",
         "https://www.electriceyerock.com/2014/09/maceo-parker-cite-de-la-musique-paris.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -24233,8 +24235,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason’s Saucerful of Secrets",
         "Nick Mason's Saucerful of Secrets",
+        "Nick Mason’s Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -26586,15 +26588,15 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L.",
         "P.I.L",
+        "P.I.L.",
         "PIL",
         "PiL",
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
-        "Public Image, Ltd",
         "Public Image Ltd",
+        "Public Image, Ltd",
         "Public Image, Ltd."
       ],
       "alternateSpellings": [],
