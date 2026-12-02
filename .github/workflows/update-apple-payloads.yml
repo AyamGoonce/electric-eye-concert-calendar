@@ -50,15 +50,15 @@ jobs:
       - name: Check index-recovery regressions
         run: python -m unittest discover -s tests -p test_apple_index_recovery.py
 
-      - name: Export READY Apple payloads
-        run: python scripts/export_apple_payloads.py
-
       - name: Check out archive branch
         uses: actions/checkout@v4
         with:
           ref: gh-pages
           path: archive-site
           fetch-depth: 0
+
+      - name: Export READY Apple payloads
+        run: python scripts/export_apple_payloads.py
 
       - name: Publish Apple payloads to archive host
         shell: bash
