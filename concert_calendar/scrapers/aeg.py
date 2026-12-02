@@ -128,6 +128,18 @@ def split_venue_city(text):
 
     cleaned = re.sub(r"\s+", " ", text or "").strip()
 
+    # Some Paris venue names include a location suffix. In particular
+    # "Zénith Paris - La Villette" is one venue in Paris, not a show at
+    # "Zénith Paris" in a separate town called "La Villette".
+    # Resolve this full, registered venue before interpreting a dash as
+    # the usual AEG venue/city delimiter.
+    if re.fullmatch(
+        r"(?:le\\s+)?z[eé]nith\\s+(?:de\\s+)?paris\\s*[-–—]\\s*la\\s+villette",
+        cleaned,
+        re.IGNORECASE,
+    ):
+        return "Le Zénith Paris – La Villette", "Paris"
+
     for separator in (" – ", " - "):
         if separator in cleaned:
             venue, city = cleaned.rsplit(separator, 1)
