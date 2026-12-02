@@ -241,6 +241,10 @@ REVIEWED_EVENT_MOVES = (
     ("2026-09-13", "os garotin", "Cabaret Sauvage", "New Morning"),
     ("2027-03-18", "south arcade", "Backstage By The Mill", "L'Alhambra"),
     ("2027-01-26", "dead poet society", "L'Alhambra", "Bataclan"),
+    # Frank Turner Last Evenings Paris show relocated from Alhambra.
+    # Apply before exact dedup so stale producer/venue records cannot survive
+    # as a second show while independent Bataclan sources catch up.
+    ("2027-10-26", "frank turner and the sleeping souls", "L'Alhambra", "Bataclan"),
 )
 
 
