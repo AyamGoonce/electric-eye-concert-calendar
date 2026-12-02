@@ -121,6 +121,10 @@ REVIEWED_EVENT_TITLES = {
     # or promoter programmes. Scope every alias to its date and venue.
     # Individually corroborated physical shows; unlike global artist aliases,
     # these cannot collapse unrelated tour dates or future performances.
+    # Only the 26 October 2027 relocated Frank Turner Paris date:
+    # some updated venue listings may omit the Sleeping Souls billing.
+    ("2027-10-26", "l alhambra", "frank turner"): "Frank Turner & The Sleeping Souls",
+    ("2027-10-26", "bataclan", "frank turner"): "Frank Turner & The Sleeping Souls",
     ("2027-02-22", "l alhambra", "yendry"): "YENDRY",
     ("2027-02-22", "l alhambra", "yeиdry"): "YENDRY",
     ("2027-01-24", "le grand rex", "metaphor: re fantazio"): "Metaphor: ReFantazio Orchestra Concert",
