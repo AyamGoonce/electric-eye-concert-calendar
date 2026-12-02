@@ -3,7 +3,7 @@
 Only build a public fallback for recently published articles with a verified
 artist identity in the public index and matching article title + either a
 Blogger label or a repeatedly mentioned headline-suffix artist.
-Never replace the recommendation engine's READY payload.
+Repair objectively contaminated festival payloads using indexed performers.
 """
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ def recent_posts(fetch=get_text, max_results=80) -> list[dict]:
     return results
 
 
-def generate_artist_payload(post: dict, artist: str, fetch=get_text) -> dict | None:
+def generate_artist_payload(post: dict, artist: str, fetch=get_text, *, minimum_albums=3) -> dict | None:
     pinned = REVIEWED_ARTIST_IDS.get(normalize(artist))
     params = {"country": "fr", "entity": "album", "limit": 100}
     if pinned:
@@ -140,7 +140,7 @@ def generate_artist_payload(post: dict, artist: str, fetch=get_text) -> dict | N
         }
     if not pinned and (len(candidate_ids) != 1 or "" in candidate_ids):
         return None
-    if len(albums) < 3:
+    if len(albums) < minimum_albums:
         return None
     return {
         "schemaVersion": 1, "postId": post["id"], "url": post.get("url") or "",
@@ -209,4 +209,57 @@ def repair_reviewed_ready(best: dict, *, fetch=get_text) -> dict[str, dict]:
         if not replacement or not valid(replacement):
             raise RuntimeError("Cannot safely repair reviewed Apple identity for post " + post_id)
         repairs[post_id] = replacement
+    return repairs
+
+ARTIST_ASSOCIATIONS_URL = "https://archive.electriceyerock.com/proof/artist-index.json"
+
+# Editorially reviewed article scope; performer names are loaded from the
+# canonical index rather than independently maintained in this module.
+REVIEWED_FESTIVAL_POSTS = {
+    "2056876380820259209": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+    "7196149893880762788": "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html",
+}
+
+def repair_indexed_festivals(best: dict, *, fetch=get_text) -> dict[str, dict]:
+    index = json.loads(fetch(ARTIST_ASSOCIATIONS_URL))
+    repairs = {}
+    for post_id, url in REVIEWED_FESTIVAL_POSTS.items():
+        names = sorted({a["canonicalName"] for a in index["artists"]
+                        if post_id in map(str, a.get("articleIds") or [])
+                        and url in (a.get("articleUrls") or [])
+                        and normalize(a["canonicalName"]) != "chicago blues festival"})
+        if not names:
+            raise RuntimeError("Missing canonical festival performers: " + post_id)
+        old = best.get(post_id, (None, {}))[1]
+        allowed = {normalize(n) for n in names}
+        old_names = {normalize(n) for n in (old.get("subject") or {}).get("primaryArtists", [])}
+        old_items = [i for g in old.get("categories") or [] for i in g.get("items") or []]
+        if old_names == allowed and old_items and all(normalize(i.get("creator")) in allowed for i in old_items):
+            continue
+        post = {"id": post_id, "url": url, "title": old.get("title") or (old.get("subject") or {}).get("title") or "Chicago Blues Festival Tour feat. " + " & ".join(names)}
+        groups = {}
+        resolved = {}
+        for name in names:
+            try:
+                payload = generate_artist_payload(post, name, fetch, minimum_albums=1)
+            except Exception as exc:
+                print("Festival performer lookup unavailable:", name, repr(exc))
+                continue
+            if not payload:
+                continue
+            resolved[name] = payload["identity"]["artistId"]
+            for group in payload["categories"]:
+                groups.setdefault(group["category"], []).append(group["items"])
+        if not resolved:
+            # Do not publish known unrelated items or block the whole archive.
+            print("No verified festival catalogue:", post_id)
+        categories = []
+        for category, lists in groups.items():
+            items = [rows[n] for n in range(max(map(len, lists))) for rows in lists if n < len(rows)]
+            categories.append({"category": category, "items": items[:24]})
+        repairs[post_id] = {"schemaVersion": 1, "postId": post_id, "url": url,
+                            "title": post["title"], "storefront": "FR",
+                            "subject": {"title": post["title"], "primaryArtists": names, "people": []},
+                            "identity": {"level": "INDEX_VERIFIED", "artistIds": resolved},
+                            "categories": categories}
     return repairs
