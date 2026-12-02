@@ -465,7 +465,32 @@ def validate_retained_identities(
                     for fresh in events
                 ):
                     continue
-                raise SourceStateError(f"Retained {source} event lost prior public ID {public_id}")
+                nearby = [
+                    {
+                        "date": candidate.date[:10],
+                        "headliner": candidate.headliner,
+                        "venue": candidate.venue,
+                        "public_id": getattr(candidate, "_public_id", None),
+                        "sources": candidate.source_names or [],
+                        "predecessor_verified": (
+                            snapshot.get("state_identity") in
+                            getattr(candidate, "_retained_predecessor_identities", ())
+                        ),
+                    }
+                    for candidate in events
+                    if candidate.date[:10] == snapshot["event"]["date"][:10]
+                    and (
+                        normalize_venue_key(candidate.venue) ==
+                        normalize_venue_key(snapshot["event"]["venue"])
+                        or candidate.headliner.casefold() ==
+                        snapshot["event"]["headliner"].casefold()
+                    )
+                ][:12]
+                raise SourceStateError(
+                    f"Retained {source} event lost prior public ID {public_id}: "
+                    f"{snapshot['event']['date']} {snapshot['event']['headliner']} — "
+                    f"{snapshot['event']['venue']}; candidate matches={nearby!r}"
+                )
             state_record = candidate_state["events"].get(event._state_identity)
             if state_record is None or state_record.get("public_id") != public_id:
                 raise SourceStateError(f"Retained {source} event has invalid state for {public_id}")
