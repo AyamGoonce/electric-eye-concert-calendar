@@ -1,4 +1,6 @@
 import re
+import unicodedata
+from datetime import date
 
 import requests
 from bs4 import BeautifulSoup
@@ -32,6 +34,18 @@ MONTHS = {
     "october": 10,
     "november": 11,
     "december": 12,
+    "janvier": 1,
+    "fevrier": 2,
+    "mars": 3,
+    "avril": 4,
+    "mai": 5,
+    "juin": 6,
+    "juillet": 7,
+    "aout": 8,
+    "septembre": 9,
+    "octobre": 10,
+    "novembre": 11,
+    "decembre": 12,
 }
 
 
@@ -44,7 +58,8 @@ def clean_text(value):
 
 def parse_date(day, month, year):
     day = clean_text(day)
-    month = clean_text(month).casefold()
+    month = unicodedata.normalize("NFKD", clean_text(month).casefold())
+    month = "".join(c for c in month if not unicodedata.combining(c))
     year = clean_text(year)
 
     try:
@@ -58,11 +73,10 @@ def parse_date(day, month, year):
     if month_number is None:
         return ""
 
-    return (
-        f"{year_number:04d}-"
-        f"{month_number:02d}-"
-        f"{day_number:02d}"
-    )
+    try:
+        return date(year_number, month_number, day_number).isoformat()
+    except ValueError:
+        return ""
 
 
 def find_ticket_url(card):
@@ -168,16 +182,10 @@ def parse_card(card):
         else ""
     )
 
-    if not headliner:
-        return None
-
-    if not event_date:
-        return None
-
-    if not venue:
-        return None
-
-    if not city:
+    missing = [name for name, value in (("artist", headliner), ("date", event_date), ("venue", venue), ("city", city)) if not value]
+    if missing:
+        raw_month = month_element.get_text(" ", strip=True) if month_element else ""
+        print(f"Vedettes skipped card | artist={headliner!r} | missing={missing} | month={raw_month!r}")
         return None
 
     return ConcertEvent(
@@ -215,6 +223,7 @@ def load_events():
         "div.concert.w-dyn-item"
     )
 
+    print(f"Vedettes listing | cards={len(cards)} | url={response.url}")
     events = []
 
     for card in cards:
