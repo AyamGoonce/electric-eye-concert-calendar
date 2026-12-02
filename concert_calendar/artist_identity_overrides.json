@@ -1,6 +1,11 @@
 {
   "schemaVersion": 1,
   "aliases": {
+    "Darts": "The Darts",
+    "Darts (US)": "The Darts",
+    "The Darts (US)": "The Darts",
+    "The Darts (U.S.)": "The Darts",
+    "Darts (U.S.)": "The Darts",
     "69 Eyes": "The 69 Eyes",
     "Altons": "The Altons",
     "Sheepdogs": "The Sheepdogs",
@@ -2950,6 +2955,10 @@
     }
   },
   "articleOverrides": {
+    "2449100182166302159": {
+      "primaryArtists": ["The Darts", "Killer Kin"],
+      "identityEvidence": ["Reviewed joint billing of US garage punk band and Killer Kin"]
+    },
     "1990071812697989870": {
       "excludedArtists": [
         "Live"
