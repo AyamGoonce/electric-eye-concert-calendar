@@ -152,6 +152,15 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
                          ["Artist One", "Artist Two", "Artist One", "Artist Two"])
         self.assertEqual(result["8373703717852838003"]["identity"]["artistIds"], {"High Llamas": "10"})
 
+    def test_playlist_cited_names(self):
+        from scripts.apple_index_recovery import playlist_cited_names
+        artists = [{"canonicalName": n} for n in ("Seal", "The Who", "Elton John", "Live", "High Llamas", "Kiss")]
+        post = {"title": "Friday's Playlist: Phil Spalding sessions",
+                "labels": ["Phil Spalding", "Bass", "Playlist"],
+                "content": "<p>He recorded with Seal and Elton John. The Who also appear.</p><p>live music and a kiss.</p><img alt='High Llamas'>"}
+        names = playlist_cited_names(post, artists, ["Playlist"])
+        self.assertEqual(set(names), {"Seal", "Elton John", "The Who", "Phil Spalding"})
+
 
 if __name__ == "__main__":
     unittest.main()
