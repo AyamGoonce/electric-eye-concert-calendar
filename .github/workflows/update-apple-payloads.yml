@@ -8,6 +8,9 @@ on:
       - supersonic-scraper
     paths:
       - ".github/workflows/update-apple-payloads.yml"
+      - "scripts/export_apple_payloads.py"
+      - "scripts/apple_index_recovery.py"
+      - "tests/test_apple_index_recovery.py"
   # Normal 15-minute refresh, offset away from the top-of-hour load peak.
   schedule:
     - cron: "7,22,37,52 * * * *"
@@ -43,6 +46,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Check index-recovery regressions
+        run: python -m unittest discover -s tests -p test_apple_index_recovery.py
 
       - name: Export READY Apple payloads
         run: python scripts/export_apple_payloads.py
