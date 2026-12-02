@@ -123,6 +123,32 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         for name in ("Darts", "The Darts", "Darts (US)", "The Darts (U.S.)"):
             self.assertEqual(REVIEWED_ARTIST_IDS[normalize(name)], "1146114068")
 
+    def test_archive_recovery_preserves_ready_and_balances_playlist(self):
+        from scripts.apple_index_recovery import recover_archive
+        def artist(name, pid, url):
+            return {"canonicalName": name, "articleIds": [pid], "articleUrls": [url]}
+        index = {"artists": [
+            artist("High Llamas", "8373703717852838003", "https://example.com/high-llamas"),
+            artist("Artist One", "123", "https://example.com/fridays-playlist-test"),
+            artist("Artist Two", "123", "https://example.com/fridays-playlist-test"),
+            artist("Artist Three", "456", "https://example.com/ready")]}
+        from urllib.parse import urlparse, parse_qs
+        def fetch(url):
+            if "artist-index.json" in url:
+                return json.dumps(index)
+            name = parse_qs(urlparse(url).query)["term"][0]
+            aid = {"High Llamas": 10, "Artist One": 11, "Artist Two": 12}[name]
+            return json.dumps({"results": [{"wrapperType": "collection",
+                "artistName": "The High Llamas" if aid == 10 else name,
+                "artistId": aid, "collectionId": aid * 100 + i,
+                "collectionName": str(i), "collectionViewUrl": "https://example.com/" + str(aid * 100 + i),
+                "artworkUrl100": "https://example.com/100x100bb.jpg"} for i in range(3)]})
+        result = recover_archive({"456": (("", 1), {"categories": []})}, fetch=fetch)
+        self.assertEqual(set(result), {"123", "8373703717852838003"})
+        self.assertEqual([x["creator"] for x in result["123"]["categories"][0]["items"][:4]],
+                         ["Artist One", "Artist Two", "Artist One", "Artist Two"])
+        self.assertEqual(result["8373703717852838003"]["identity"]["artistIds"], {"High Llamas": "10"})
+
 
 if __name__ == "__main__":
     unittest.main()
