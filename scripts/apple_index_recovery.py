@@ -16,7 +16,8 @@ ARTIST_INDEX_URL = "https://archive.electriceyerock.com/proof/electric-eye-artis
 BLOG_FEED_URL = "https://www.electriceyerock.com/feeds/posts/default"
 ITUNES_URL = "https://itunes.apple.com/search"
 # Reviewed Electric Eye artist identities, not search-result popularity.
-REVIEWED_ARTIST_IDS = {"wargasm": "1476730259", "wargasm uk": "1476730259"}
+REVIEWED_ARTIST_IDS = {"wargasm": "1476730259", "wargasm uk": "1476730259",
+                       "spiders": "544336980"}
 
 
 def get_text(url: str) -> str:
