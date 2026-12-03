@@ -667,7 +667,13 @@ def enrich_event_genres(events: list[ConcertEvent], mapping_path: Path | None = 
             if item.get("raw")
         )
 
-        if event.festival_name:
+        if event.festival_name and len(mapped) == 1 and event.co_headliners and not unresolved_taxonomy and all(source_sets) and all(source == mapped for source in source_sets):
+            # A branded multi-act concert with unanimous explicit programme
+            # taxonomy is not necessarily a mixed-genre festival.
+            event.genre_public = next(iter(mapped))
+            event.genre_method = "source_mapping"
+            stats["source_mapping"] += 1
+        elif event.festival_name:
             event.genre_method = None
             event.genre_source = None
             stats["blank_festival"] += 1
@@ -695,6 +701,13 @@ def enrich_event_genres(events: list[ConcertEvent], mapping_path: Path | None = 
             event.genre_method = "manual_override"
             event.genre_source = override["evidence_source"]
             stats["override"] += 1
+        elif len(mapped) > 1 and artist and not event.co_headliners and artist["genre"] in mapped:
+            # A reviewed exact artist profile can arbitrate overlapping
+            # source categories, but cannot override wholly contrary evidence.
+            event.genre_public = artist["genre"]
+            event.genre_method = "artist_mapping"
+            event.genre_source = artist["evidence_source"]
+            stats["artist_mapping"] += 1
         elif len(mapped) > 1:
             conflicts.append({"event": event.headliner, "date": event.date, "genres": sorted(mapped)})
             stats["conflict"] += 1
