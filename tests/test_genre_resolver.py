@@ -60,8 +60,20 @@ class GenreResolverTests(unittest.TestCase):
             path.read_text(encoding="utf-8")
             for path in [*(root / "concert_calendar").glob("*.py"),
                          *(root / ".github" / "workflows").glob("*.yml")]
+            if path.name != "research-calendar-genres.yml"
         )
         self.assertNotIn("resolve_genres", production_text)
+
+    def test_independent_research_workflow_cannot_publish(self):
+        root = SCRIPT.parents[1]
+        workflow = (root / ".github" / "workflows" / "research-calendar-genres.yml").read_text(encoding="utf-8")
+        self.assertIn("scripts/resolve_genres.py", workflow)
+        self.assertIn("contents: read", workflow)
+        self.assertNotIn("contents: write", workflow)
+        self.assertNotIn("git push", workflow)
+        self.assertNotIn("workflow_run:", workflow)
+        self.assertNotIn("concert_calendar.automation", workflow)
+        self.assertIn("persist-credentials: false", workflow)
 
     def test_resolver_uses_current_public_taxonomy(self):
         self.assertIn(
