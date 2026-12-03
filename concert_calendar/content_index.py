@@ -791,13 +791,9 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
                     or canonical.casefold() in GENERIC_LABELS):
                     continue
                 labeled = any(canonical_by_identity.get(normalize_artist(label)) == canonical for label in labels)
-                title_hit = _label_in_text(canonical, title) and not any(
-                    other != canonical and identity in normalize_artist(other).split(" ") and _label_in_text(other, title)
-                    for other in canonical_by_identity.values()
-                )
                 summary_hits = len(re.findall(r"(?:^| )" + re.escape(identity) + r"(?= |$)", normalize_artist(summary)))
                 distinctive = len(identity) >= 6 and canonical not in PROSE_AUTOLINK_EXCLUSIONS
-                if (labeled or title_hit or (distinctive and summary_hits >= 2)) and canonical not in matched_names:
+                if (labeled or (distinctive and summary_hits >= 2)) and canonical not in matched_names:
                     matched_names.append(canonical)
 
         # Exact reviewed article associations override missed automatic
