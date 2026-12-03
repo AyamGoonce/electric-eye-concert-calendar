@@ -1065,6 +1065,8 @@ def build(args) -> int:
         ),
         flush=True,
     )
+    from concert_calendar.release_monitor import exported_genre_metrics
+
     report = {
         "genre_acceptance": genre_acceptance,
         "reconciliation_quality": quality_report,
@@ -1081,12 +1083,7 @@ def build(args) -> int:
         "published_at": published_at,
         "state_bootstrapped": previous_state is None,
         "genre_report": pipeline_report.genre_report,
-        "published_genre_report": {
-            "total": len(events_data),
-            "populated": sum(bool(event.get("x")) for event in events_data),
-            "blank": sum(not event.get("x") for event in events_data),
-            "coverage_percentage": round(100 * sum(bool(event.get("x")) for event in events_data) / len(events_data), 2) if events_data else 0,
-        },
+        "published_genre_report": exported_genre_metrics(events_data),
         "change_report": change_report,
         "content_index": {
             **content_result,

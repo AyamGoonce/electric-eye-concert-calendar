@@ -1,7 +1,7 @@
 """Phase 4 monitoring is advisory and preserves existing publication gates."""
 import unittest
 
-from concert_calendar.release_monitor import build_monitoring_report, markdown_summary
+from concert_calendar.release_monitor import build_monitoring_report, markdown_summary, exported_genre_metrics
 
 
 def example_report():
@@ -28,6 +28,36 @@ def example_report():
 
 
 class ReleaseMonitorTests(unittest.TestCase):
+    def test_exported_inventory_is_authoritative_for_coverage(self):
+        report = example_report()
+        report["published_genre_report"] = exported_genre_metrics([
+            {"h": "Artist A", "v": "Venue A", "p": ["Promoter A"], "x": ["Pop", "Electronic"]},
+            {"h": "Artist A", "v": "Venue B", "x": []},
+            {"h": "Artist B", "v": "Venue A", "x": ["Pop"]},
+            {"h": "Artist C", "v": "Venue B", "x": []},
+        ])
+        result = build_monitoring_report(report)
+        m = result["metrics"]
+        self.assertEqual(2, m["genre_populated"])
+        self.assertEqual(50, m["genre_coverage_percentage"])
+        self.assertEqual("exported_candidate", m["genre_metrics_scope"])
+        self.assertEqual(2, m["classifications_needed_for_85_percent"])
+        self.assertEqual(2, m["classifications_needed_for_95_percent"])
+        self.assertEqual(9, m["genre_conflicts"])
+        self.assertEqual(1, m["headliner_identities_fully_classified"])
+        self.assertEqual(1, m["headliner_identities_partly_classified"])
+        self.assertEqual(1, m["headliner_identities_unclassified"])
+        self.assertEqual({"Electronic": 1, "Pop": 2}, result["coverage_breakdowns"]["public_categories"])
+        self.assertEqual("Venue B", result["coverage_breakdowns"]["venues"][0]["name"])
+        self.assertIn("Headliner billings", markdown_summary(result))
+
+    def test_empty_export_has_no_target_shortfall(self):
+        report = example_report()
+        report["published_genre_report"] = exported_genre_metrics([])
+        m = build_monitoring_report(report)["metrics"]
+        self.assertEqual(0, m["genre_populated"])
+        self.assertEqual(0, m["classifications_needed_for_95_percent"])
+
     def test_known_phase3_release_is_review_not_alarm(self):
         result = build_monitoring_report(example_report())
         self.assertEqual("review", result["status"])

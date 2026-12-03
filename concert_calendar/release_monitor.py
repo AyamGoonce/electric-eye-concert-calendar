@@ -6,6 +6,8 @@ verification workflows remain the only publication/rollback authorities.
 from __future__ import annotations
 
 import argparse
+from collections import Counter, defaultdict
+import math
 import json
 from pathlib import Path
 
@@ -17,6 +19,52 @@ def _count(report: dict, *keys: str) -> int:
     return int(current) if isinstance(current, (int, float)) else 0
 
 
+def exported_genre_metrics(events: list[dict]) -> dict:
+    """Measure serialized public rows rather than intermediate inventory."""
+    from concert_calendar.deduplication import normalize_artist_component
+
+    venues = defaultdict(Counter)
+    promoters = defaultdict(Counter)
+    identities = defaultdict(Counter)
+    categories = Counter()
+    for event in events:
+        populated = int(bool(event.get("x")))
+        identity = normalize_artist_component(event.get("h") or "") or "Unknown"
+        buckets = [venues[event.get("v") or "Unknown"], identities[identity]]
+        buckets.extend(promoters[name] for name in set(event.get("p") or ["Unknown"]))
+        for bucket in buckets:
+            bucket["total"] += 1
+            bucket["populated"] += populated
+        categories.update(set(event.get("x") or []))
+
+    def rows(groups):
+        return [
+            {"name": name, "total": counts["total"],
+             "populated": counts["populated"],
+             "blank": counts["total"] - counts["populated"],
+             "coverage_percentage": round(100 * counts["populated"] / counts["total"], 2)}
+            for name, counts in sorted(groups.items(),
+                key=lambda pair: (-(pair[1]["total"] - pair[1]["populated"]), pair[0]))
+        ]
+
+    total = len(events)
+    populated = sum(bool(event.get("x")) for event in events)
+    fully_classified = sum(c["populated"] == c["total"] for c in identities.values())
+    any_classified = sum(c["populated"] > 0 for c in identities.values())
+    return {
+        "total": total, "populated": populated, "blank": total - populated,
+        "coverage_percentage": round(100 * populated / total, 2) if total else 0,
+        "coverage_by_venue": rows(venues),
+        "coverage_by_promoter": rows(promoters),
+        "coverage_by_artist_identity": rows(identities),
+        "category_event_counts": dict(sorted(categories.items())),
+        "headliner_identities": len(identities),
+        "headliner_identities_fully_classified": fully_classified,
+        "headliner_identities_partly_classified": any_classified - fully_classified,
+        "headliner_identities_unclassified": len(identities) - any_classified,
+    }
+
+
 def build_monitoring_report(report: dict) -> dict:
     """Summarize a single candidate against its same-ID published baseline.
 
@@ -25,7 +73,9 @@ def build_monitoring_report(report: dict) -> dict:
     """
     quality = report.get("reconciliation_quality") or {}
     acceptance = report.get("genre_acceptance") or {}
-    genre = report.get("genre_report") or {}
+    pipeline_genre = report.get("genre_report") or {}
+    exported_genre = report.get("published_genre_report")
+    genre = exported_genre if isinstance(exported_genre, dict) else pipeline_genre
     comparable = _count(acceptance, "baseline_comparable_ids")
     blank = _count(genre, "blank")
     total = _count(genre, "total")
@@ -74,7 +124,14 @@ def build_monitoring_report(report: dict) -> dict:
             "genre_populated": _count(genre, "populated"),
             "genre_blank": blank,
             "genre_coverage_percentage": genre.get("coverage_percentage"),
-            "genre_conflicts": _count(genre, "conflict_count"),
+            "genre_conflicts": _count(pipeline_genre, "conflict_count"),
+            "genre_metrics_scope": "exported_candidate" if isinstance(exported_genre, dict) else "pipeline_fallback",
+            "classifications_needed_for_85_percent": max(0, math.ceil(total * 85 / 100) - _count(genre, "populated")),
+            "classifications_needed_for_95_percent": max(0, math.ceil(total * 95 / 100) - _count(genre, "populated")),
+            "headliner_identities": genre.get("headliner_identities"),
+            "headliner_identities_fully_classified": genre.get("headliner_identities_fully_classified"),
+            "headliner_identities_partly_classified": genre.get("headliner_identities_partly_classified"),
+            "headliner_identities_unclassified": genre.get("headliner_identities_unclassified"),
             "blank_reasons": acceptance.get("blank_reasons") or {},
             "provenance_defect_examples": len(provenance_examples),
             "comparable_prior_event_ids": comparable,
@@ -84,6 +141,13 @@ def build_monitoring_report(report: dict) -> dict:
             "possible_programme_title_identities": titles,
             "new_event_ids": _count(acceptance, "candidate_only_ids"),
             "missing_prior_event_ids": _count(acceptance, "baseline_only_ids"),
+        },
+        "coverage_breakdowns": {
+            "venues": genre.get("coverage_by_venue") or [],
+            "promoters": genre.get("coverage_by_promoter") or [],
+            "headliner_identities": genre.get("coverage_by_artist_identity") or [],
+            "public_categories": genre.get("category_event_counts") or {},
+            "pipeline_methods": pipeline_genre.get("coverage_by_method") or {},
         },
         "alerts": alerts,
         "examples": {
@@ -107,6 +171,8 @@ def markdown_summary(monitor: dict) -> str:
         f"- Monitoring status: **{monitor['status']}** (advisory)",
         f"- Concerts: {monitor['event_count']}",
         f"- Genres: {m['genre_populated']} populated, {m['genre_blank']} blank ({m['genre_coverage_percentage']}% coverage)",
+        f"- Coverage scope: {m['genre_metrics_scope']}",
+        f"- Additional classifications at current inventory: {m['classifications_needed_for_85_percent']} for 85%; {m['classifications_needed_for_95_percent']} for 95%",
         f"- Retained IDs compared: {m['comparable_prior_event_ids']}",
         f"- Genre loss examples: {m['genre_loss_examples']}",
         f"- Billing change examples: {m['billing_change_examples']}",
@@ -114,6 +180,25 @@ def markdown_summary(monitor: dict) -> str:
         f"- Review queue: {m['possible_flat_bills']} flat bills; {m['possible_programme_title_identities']} programme-title candidates",
         "",
     ]
+    breakdowns = monitor.get("coverage_breakdowns") or {}
+    if m.get("headliner_identities") is not None:
+        output.extend([
+            f"- Headliner billing identities: {m['headliner_identities_fully_classified']} fully classified, "
+            f"{m['headliner_identities_partly_classified']} partly classified, "
+            f"{m['headliner_identities_unclassified']} unclassified",
+            "",
+        ])
+    for key, heading in (("venues", "Venues"), ("promoters", "Promoters"),
+                         ("headliner_identities", "Headliner billings")):
+        rows = [row for row in breakdowns.get(key, []) if row["blank"]][:10]
+        if rows:
+            output.extend([f"### {heading} with most unclassified events", "",
+                           "| Name | Blank | Total | Coverage |",
+                           "| --- | ---: | ---: | ---: |"])
+            for row in rows:
+                name = str(row["name"]).replace("|", "&#124;").replace("\n", " ")
+                output.append(f"| {name} | {row['blank']} | {row['total']} | {row['coverage_percentage']}% |")
+            output.append("")
     if monitor["alerts"]:
         output.append("### Follow-up alerts")
         output.extend(
