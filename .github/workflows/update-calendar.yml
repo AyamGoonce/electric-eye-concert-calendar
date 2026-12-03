@@ -46,6 +46,7 @@ on:
   # 2026-11-27: verify forced UTF-8 decoding of accented French concert dates.
   # 2026-11-27: rerun after correcting Backstage pagination test fixture.
   # 2026-11-27: apply source-category eligibility check to multi-date Zénith shows.
+  # 2026-12-03: publish validated 16-category taxonomy and genre evidence improvements.
   # Run publication once when this workflow definition is introduced/changed.
   # Normal code pushes continue to use the separate regression workflow;
   # scheduled runs and manual dispatch remain available.
