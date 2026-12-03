@@ -612,6 +612,17 @@ def _apply_reviewed_event_rules(events: list[ConcertEvent]) -> None:
         ):
             event.start_time = "19:30"
 
+        # A reviewed date migration: GDP's event-specific URL retains the
+        # original February 28 date, but its programme now lists April 25.
+        # Move the obsolete venue row before deduplication to retain its
+        # artwork and avoid a second public performance.
+        if (
+            event.date == "2027-02-28"
+            and normalize_artist_component(event.headliner) == "jayler"
+            and normalize_venue_key(event.venue) == "la maroquinerie"
+        ):
+            event.date = "2027-04-25"
+
         move_artist = normalize_artist_component(event.headliner)
         for date, artist, old_venue, new_venue in REVIEWED_EVENT_MOVES:
             if (
