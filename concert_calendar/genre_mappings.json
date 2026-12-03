@@ -10708,6 +10708,142 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Reviewed artist identity inherited from the reviewed Monolord + Dopelord concert billing."
+    },
+    {
+      "artist": "Axel Bauer",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "French rock singer and guitarist"
+    },
+    {
+      "artist": "Bernard Lavilliers",
+      "genre": "Chanson Française / Variétés",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "French chanson singer-songwriter"
+    },
+    {
+      "artist": "Grand Corps Malade",
+      "genre": "Comedy / Spoken Word",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "French slam poet and spoken-word performer"
+    },
+    {
+      "artist": "Jeanne Added",
+      "genre": "Pop",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "French art pop and electropop singer-songwriter"
+    },
+    {
+      "artist": "Jack Johnson",
+      "genre": "Folk / Country",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Hawaiian acoustic folk-pop singer-songwriter"
+    },
+    {
+      "artist": "Agnes Obel",
+      "genre": "Folk / Country",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Danish chamber folk singer-songwriter"
+    },
+    {
+      "artist": "Charlotte Cardin",
+      "genre": "Pop",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Canadian pop singer-songwriter"
+    },
+    {
+      "artist": "Portugal. The Man",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "American alternative rock band"
+    },
+    {
+      "artist": "Narcotic Wasteland",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "American death metal band"
+    },
+    {
+      "artist": "Boy George",
+      "genre": "Pop",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "British pop singer and Culture Club vocalist"
+    },
+    {
+      "artist": "Hubert-Félix Thiéfaine",
+      "genre": "Chanson Française / Variétés",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "French chanson and rock singer-songwriter"
+    },
+    {
+      "artist": "SCH",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "French rapper from Marseille"
+    },
+    {
+      "artist": "SDM",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "French rapper"
+    },
+    {
+      "artist": "Ninajirachi",
+      "genre": "Electronic",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Australian electronic producer"
+    },
+    {
+      "artist": "Naïssam Jalal",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "French jazz flautist and composer"
+    },
+    {
+      "artist": "Thrown",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Swedish metalcore band"
+    },
+    {
+      "artist": "James Vincent McMorrow",
+      "genre": "Folk / Country",
+      "evidence_source": "Editorial review of established artist identity and musical style",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Irish folk and alternative singer-songwriter"
     }
   ],
   "overrides": [
