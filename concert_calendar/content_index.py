@@ -159,7 +159,14 @@ def slugify(value):
 
 
 def classify_article(title, labels):
-    folded = {label.casefold() for label in labels}
+    folded = {normalize_content_identity(label) for label in labels}
+    # Playlist issues have inconsistent historical weekday titles and labels.
+    # Recognize the series before any incidental review/news tags.
+    if folded & {"playlist", "playlists", "friday's playlist", "friday's playlists"} or re.match(
+        r"^(?:(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?:['’]s|s)?\s*)+playlist(?:s)?\b|^playlists?\s*:",
+        title, re.I,
+    ):
+        return "playlist"
     if {"concert review", "live review"} & folded or (
         "concert" in folded and "review" in folded
     ):
@@ -571,6 +578,9 @@ def seed_artist_labels(entries):
         labels = [item.get("term", "").strip() for item in entry.get("category", [])]
         labels = [label for label in labels if label]
         article_type = classify_article(title, labels)
+        # A playlist title, label or summary is not independent artist evidence.
+        if article_type == "playlist":
+            continue
         candidate = _title_artist_candidate(title, article_type)
         if candidate:
             exact = [
@@ -588,15 +598,6 @@ def seed_artist_labels(entries):
                         and _label_in_text(label, candidate)
                     ):
                         seeds[label] += 1
-        if article_type == "playlist":
-            # A label plus explicit title/summary evidence can seed a playlist
-            # artist, without treating arbitrary editorial taxonomy as artists.
-            summary = (entry.get("summary") or {}).get("$t", "")
-            for label in labels:
-                if (_artist_label_allowed(label, title, article_type)
-                    and len(normalize_artist(label)) >= 5
-                    and (_label_in_text(label, title) or _label_in_text(label, summary))):
-                    seeds[label] += 1
         if article_type == "interview":
             for label in labels:
                 if (
@@ -790,6 +791,8 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
         post_id = blogger_post_id(entry)
         article_type = classify_article(title, labels)
         for label in labels:
+            if article_type == "playlist" and normalize_artist(label) in GENRE_IDENTITIES:
+                continue
             if not _label_is_article_primary(label, title, article_type):
                 continue
             canonical = canonical_by_identity.get(normalize_artist(label))
@@ -803,7 +806,7 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
                 else _label_in_text(label, title)
             )
 
-            if canonical and direct_match and canonical not in direct_names:
+            if article_type != "playlist" and canonical and direct_match and canonical not in direct_names:
                 direct_names.append(canonical)
 
             if canonical and label != canonical:

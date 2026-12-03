@@ -25,6 +25,36 @@ def entry(title, labels, date="2026-01-01", image=None):
 
 
 class ContentIndexTests(unittest.TestCase):
+    def test_playlist_metadata_never_creates_artist_identity(self):
+        for title, section in [
+            ("Friday's Playlist: Cubist Blues", "Playlists"),
+            ("Thursday's Playlist: Psycho Killer", "News"),
+            ("Friday'sMonday's Playlist: Canterbury", "Apple Music"),
+            ("Friday’s Playlists: Cabaret releases", "Playlist"),
+        ]:
+            with self.subTest(title=title):
+                labels = [section, "Cubist Blues", "Psycho Killer", "Canterbury", "Cabaret"]
+                item = entry(title, labels)
+                item["summary"] = {"$t": " ".join(labels)}
+                self.assertEqual("playlist", classify_article(title, labels))
+                self.assertEqual({}, content_index.seed_artist_labels([item]))
+                index = build_index([item])
+                self.assertEqual([], index["articles"][0]["a"])
+                self.assertEqual(labels, index["articles"][0]["l"])
+
+    def test_playlist_can_associate_independently_established_and_reviewed_artists(self):
+        review = entry("Example Band @ Bataclan, Paris - January 1st, 2026",
+                       ["Concert Review", "Example Band"])
+        playlist = entry("Friday's Playlist: Cubist Blues",
+                         ["Playlists", "Cubist Blues", "Example Band", "Phil Spalding"],
+                         "2026-01-02")
+        index = build_index([review, playlist])
+        self.assertIn("example-band", index["artists"])
+        self.assertIn("phil-spalding", index["artists"])
+        self.assertNotIn("cubist-blues", index["artists"])
+        self.assertEqual({"example-band", "phil-spalding"}, set(index["articles"][1]["a"]))
+        self.assertEqual([0], index["artists"]["example-band"]["da"])
+
     def test_genre_taxonomy_does_not_seed_artists(self):
         labels = ["Doom Metal", "Experimental", "Outlaw Country",
                   "Hip Hop", "alternative country", "P-Funk"]
