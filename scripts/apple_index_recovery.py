@@ -523,3 +523,152 @@ def fetch_playlist_posts(fetch=get_text, max_pages=6):
                        "content": (entry.get("content") or {}).get("$t", "")}
             if len(entries) < 100:
                 break
+
+# Cross-media discovery: independent bounded queue, never replaces LISTEN.
+AFFILIATE_TOKEN = "1010lScn"
+MEDIA_WORKS = {
+    "bob dylan": [("A Complete Unknown", "James Mangold", "Biographical film"), ("I'm Not There", "Todd Haynes", "Film inspired by Bob Dylan")],
+    "david bowie": [("The Man Who Fell to Earth", "Nicolas Roeg", "Acting role"), ("Labyrinth", "Jim Henson", "Acting role and songs"), ("Moonage Daydream", "Brett Morgen", "Documentary subject")],
+    "talking heads": [("Stop Making Sense", "Jonathan Demme", "Concert film")],
+    "the rolling stones": [("Gimme Shelter", "Albert Maysles", "Documentary subject"), ("Shine a Light", "Martin Scorsese", "Concert film")],
+    "trent reznor": [("The Social Network", "David Fincher", "Co-composer"), ("Gone Girl", "David Fincher", "Co-composer")],
+    "iggy pop": [("Trainspotting", "Danny Boyle", "Soundtrack contribution")],
+    "queen": [("Bohemian Rhapsody", "Bryan Singer", "Biographical film")],
+    "elton john": [("Rocketman", "Dexter Fletcher", "Biographical film")],
+    "the beatles": [("A Hard Day's Night", "Richard Lester", "Performers"), ("Help!", "Richard Lester", "Performers")],
+    "prince": [("Purple Rain", "Albert Magnoli", "Acting role and soundtrack")],
+    "johnny cash": [("Walk the Line", "James Mangold", "Biographical film")],
+    "the doors": [("The Doors", "Oliver Stone", "Biographical film")],
+}
+
+def affiliate_link(url, category):
+    parsed = urllib.parse.urlsplit(str(url or ""))
+    host = parsed.hostname or ""
+    if parsed.scheme != "https" or parsed.username or parsed.password:
+        return None
+    if category == "READ":
+        if host not in {"books.apple.com", "itunes.apple.com"}:
+            return None
+        # Books requires Toolbox-generated links. Do not invent attribution.
+        return url if dict(urllib.parse.parse_qsl(parsed.query)).get("at") == AFFILIATE_TOKEN else None
+    if host not in {"music.apple.com", "geo.music.apple.com", "tv.apple.com", "itunes.apple.com"}:
+        return None
+    if category == "LISTEN" and host not in {"music.apple.com", "geo.music.apple.com", "itunes.apple.com"}:
+        return None
+    params = dict(urllib.parse.parse_qsl(parsed.query, keep_blank_values=True))
+    params.update(at=AFFILIATE_TOKEN, ct="ee-related")
+    if host in {"music.apple.com", "geo.music.apple.com"}:
+        params.update(app="music", ls="1")
+        host = "geo.music.apple.com"
+    return urllib.parse.urlunsplit(("https", host, parsed.path, urllib.parse.urlencode(params), parsed.fragment))
+
+
+def cross_media_item(row, name, entity, reviewed=None):
+    title = str(row.get("trackName") or row.get("collectionName") or "")
+    creator = str(row.get("artistName") or "")
+    description = str(row.get("longDescription") or row.get("description") or "")
+    url = row.get("trackViewUrl") or row.get("collectionViewUrl") or ""
+    category = "WATCH" if entity == "movie" else "READ"
+    kind = row.get("kind") or row.get("wrapperType") or ""
+    if entity == "movie" and kind != "feature-movie":
+        return None
+    if entity != "movie" and kind not in {"ebook", "audiobook"}:
+        return None
+    key = normalize(name)
+    if not key or not title:
+        return None
+    def has(text, term):
+        return bool(re.search(r"(?:^| )" + re.escape(normalize(term)) + r"(?: |$)", normalize(text)))
+    if reviewed:
+        work, director, reason = reviewed
+        if normalize(title) != normalize(work) or not has(creator, director):
+            return None
+    elif entity == "movie":
+        # Require explicit musical/film context, not a coincidental title.
+        if len(key) < 6 or not has(description, name):
+            return None
+        if not re.search(r"(?i)documentar|biograph|concert|musician|musicien|chanteur|singer|soundtrack|bande originale|compos|starring|interprete|interprète", description):
+            return None
+        reason = "Apple film synopsis explicitly mentions " + name
+    else:
+        if normalize(creator) == key and len(key) >= 6:
+            reason = "Book by " + name
+        elif len(key) >= 6 and has(title, name) and has(description, name) and re.search(r"(?i)music|musique|biograph|rock|album|musician", description):
+            reason = "Book about " + name
+        else:
+            return None
+    tracked = affiliate_link(url, category)
+    if not tracked:
+        return None
+    stable = row.get("trackId") or row.get("collectionId")
+    if not stable:
+        return None
+    return {"stableId": str(stable), "category": category, "title": title, "creator": creator,
+            "mediaType": "Film" if category == "WATCH" else ("Audiobook" if entity == "audiobook" else "Book"),
+            "url": tracked, "canonicalAppleUrl": url, "artworkUrl": row.get("artworkUrl100") or "",
+            "storefront": "FR", "relevanceTier": "DIRECT" if reviewed else "CLOSELY_RELATED",
+            "relevanceScore": 98 if reviewed else 85, "relevanceReason": reason,
+            "relationshipContext": name + ": " + reason, "discoverySource": "CROSS_MEDIA"}
+
+
+def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None):
+    now = int(time.time()) if now is None else now
+    calls = 0
+    changed = {}
+    # Reviewed works first, then all other eligible artists.
+    names = {}
+    for pid, (_, payload) in best.items():
+        identity = payload.get("identity") or {}
+        if identity.get("level") not in {"HIGH", "INDEX_VERIFIED"}:
+            continue
+        for name in (payload.get("subject") or {}).get("primaryArtists", [])[:24]:
+            if len(normalize(name)) >= 5:
+                names.setdefault(normalize(name), name)
+    for key, name in sorted(names.items(), key=lambda pair: (pair[0] not in MEDIA_WORKS, pair[0])):
+        specs = [(name, "movie", None), (name, "ebook", None), (name, "audiobook", None)]
+        specs = [(work[0], "movie", work) for work in MEDIA_WORKS.get(key, [])] + specs
+        for term, entity, reviewed in specs:
+            qkey = "|".join((key, entity, normalize(term)))
+            entry = state.get(qkey, {})
+            if now < entry.get("retryAt", 0) or calls >= max_lookups:
+                continue
+            calls += 1
+            try:
+                url = ITUNES_URL + "?" + urllib.parse.urlencode({"term": term, "country": "fr", "media": entity, "entity": entity, "limit": 25})
+                rows = json.loads(fetch(url)).get("results") or []
+                items = [i for row in rows if (i := cross_media_item(row, name, entity, reviewed))]
+                state[qkey] = {"retryAt": now + (30 if items else 7) * 86400, "items": items[:8]}
+            except Exception as exc:
+                print("Cross-media lookup unavailable:", name, entity, repr(exc))
+                state[qkey] = dict(entry, retryAt=now + 3600)
+    by_name = {}
+    for key, entry in state.items():
+        by_name.setdefault(key.split("|", 1)[0], []).extend(entry.get("items", []))
+    for pid, (_, payload) in best.items():
+        subject = payload.get("subject") or {}
+        identity = payload.get("identity") or {}
+        if identity.get("level") not in {"HIGH", "INDEX_VERIFIED"}:
+            continue
+        items = [i for name in subject.get("primaryArtists", []) for i in by_name.get(normalize(name), [])]
+        categories = []
+        existing = {g.get("category"): list(g.get("items", [])) for g in payload.get("categories", [])}
+        for category in ("LISTEN", "WATCH", "READ"):
+            rows = existing.get(category, [])
+            seen = {str(i.get("canonicalAppleUrl") or i.get("url") or "").split("?")[0] for i in rows}
+            additions = []
+            for item in sorted(items, key=lambda x: -x.get("relevanceScore", 0)):
+                if item.get("category") != category:
+                    continue
+                link = str(item.get("canonicalAppleUrl") or "").split("?")[0]
+                if not link or link in seen or not affiliate_link(item.get("url"), category):
+                    continue
+                seen.add(link)
+                additions.append(item)
+            # Put films ahead of music videos without deleting existing items.
+            merged = additions[:8] + rows
+            if merged:
+                categories.append({"category": category, "items": merged})
+        if categories != payload.get("categories"):
+            changed[pid] = dict(payload, categories=categories)
+    print(json.dumps({"crossMediaLookups": calls, "crossMediaQueue": len(state), "crossMediaArticles": len(changed)}))
+    return changed
