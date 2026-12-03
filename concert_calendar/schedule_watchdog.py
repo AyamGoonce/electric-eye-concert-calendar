@@ -55,13 +55,18 @@ def decide(pointer_text: str, runs_payload: dict, now: datetime) -> dict:
     if any(item.get("status") in ACTIVE_STATUSES for item in runs):
         summary.update(action="active", reason="Calendar run already queued or running")
         return summary
+    # A failed scheduled or push run is not a recovery attempt. Allow the
+    # watchdog to recover promptly, but throttle manual/dispatch retries and
+    # recent successful runs (whose Pages pointer may still be propagating).
     recent = [
         parse_utc(item["created_at"])
         for item in runs
         if item.get("created_at")
+        and (item.get("event") not in {"schedule", "push"}
+             or item.get("conclusion") not in {"failure", "cancelled", "timed_out"})
     ]
     if recent and now - max(recent) < RECOVERY_COOLDOWN:
-        summary.update(action="cooldown", reason="Calendar workflow started within the past two hours")
+        summary.update(action="cooldown", reason="Recovery attempt or non-failed calendar run started within the past two hours")
         return summary
     summary.update(action="recover", reason="Publication is stale; no active or recent calendar run")
     return summary
