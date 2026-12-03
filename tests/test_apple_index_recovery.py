@@ -188,6 +188,44 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(set(result), {"456"})
         self.assertEqual(calls, ["Unknown Artist", "Known Artist"])
 
+    def test_cross_media_reviewed_film_and_affiliate(self):
+        from scripts.apple_index_recovery import cross_media_item, affiliate_link
+        from urllib.parse import urlparse, parse_qs
+        row = {"kind": "feature-movie", "trackName": "The Man Who Fell to Earth",
+               "artistName": "Nicolas Roeg", "trackId": 123,
+               "trackViewUrl": "https://itunes.apple.com/fr/movie/test/id123?at=wrong&uo=4"}
+        item = cross_media_item(row, "David Bowie", "movie",
+                                ("The Man Who Fell to Earth", "Nicolas Roeg", "Acting role"))
+        self.assertEqual(item["mediaType"], "Film")
+        self.assertEqual(parse_qs(urlparse(item["url"]).query)["at"], ["1010lScn"])
+        self.assertIsNone(cross_media_item(dict(row, artistName="Different Director"), "David Bowie", "movie",
+                                ("The Man Who Fell to Earth", "Nicolas Roeg", "Acting role")))
+        self.assertIsNone(affiliate_link("https://books.apple.com/fr/book/test/id123", "READ"))
+        self.assertIsNone(affiliate_link("https://music.apple.com.evil.example/test", "LISTEN"))
+
+    def test_cross_media_cached_film_preserves_existing_music(self):
+        from scripts.apple_index_recovery import enrich_cross_media
+        row = {"kind": "feature-movie", "trackName": "Labyrinth",
+               "artistName": "Jim Henson", "trackId": 123,
+               "trackViewUrl": "https://itunes.apple.com/fr/movie/test/id123"}
+        from urllib.parse import urlparse, parse_qs
+        calls = []
+        def fetch(url):
+            term = parse_qs(urlparse(url).query)["term"][0]
+            calls.append(term)
+            return json.dumps({"results": [row] if term == "Labyrinth" else []})
+        music = {"category": "LISTEN", "items": [{"title": "Low"}]}
+        best = {"1": (("", 1), {"subject": {"primaryArtists": ["David Bowie"]},
+                "identity": {"level": "HIGH"}, "categories": [music]})}
+        state = {}
+        result = enrich_cross_media(best, state, fetch=fetch, now=1000)
+        self.assertEqual(result["1"]["categories"][0], music)
+        self.assertEqual(result["1"]["categories"][1]["items"][0]["title"], "Labyrinth")
+        count = len(calls)
+        result = enrich_cross_media(best, state, fetch=fetch, now=1900)
+        self.assertEqual(len(calls), count)
+        self.assertEqual(result["1"]["categories"][1]["items"][0]["title"], "Labyrinth")
+
 
 if __name__ == "__main__":
     unittest.main()
