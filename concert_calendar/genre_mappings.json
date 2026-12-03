@@ -2,6 +2,15 @@
   "version": 1,
   "artists": [
     {
+      "artist": "FFF",
+      "genre": "R&B / Soul / Funk",
+      "evidence_source": "Larousse; Electric Eye editorial classification",
+      "evidence_url": "https://www.larousse.fr/encyclopedie/groupe-musical/FFF/155154",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact French band identity; funk-rock fusion, with funk selected as the broad calendar bucket."
+    },
+    {
       "artist": "[Changement De Date] Ghøstkid",
       "genre": "Metal / Hard Rock",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -525,10 +534,11 @@
     {
       "artist": "Alma Rechtman",
       "genre": "Pop",
-      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_source": "Alias Production; La Seine Musicale",
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
-      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+      "notes": "Alternative pop, chanson and folk crossover; Pop is a reviewed broad category, not an exclusive style.",
+      "evidence_url": "https://alias-production.fr/artistes/alma-rechtman/"
     },
     {
       "artist": "ALPHA WOLF",
