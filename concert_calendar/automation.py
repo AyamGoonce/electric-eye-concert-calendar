@@ -905,6 +905,13 @@ def build(args) -> int:
             for source, snapshots in pipeline_report.retained_snapshots.items()
         }
         validate_retained_identities(events, candidate_state, valid_retained_snapshots)
+        from concert_calendar.genre_continuity import retain_prior_genres
+        pipeline_report = replace(
+            pipeline_report,
+            genre_report=retain_prior_genres(
+                events, pipeline_report.genre_report, published_events, candidate_state,
+            ),
+        )
         change_report = build_change_report(events, previous_state, candidate_state, now=now)
         state_digest = write_state(output_dir / STATE_FILENAME, candidate_state)
         candidate_source_state = build_source_state(
