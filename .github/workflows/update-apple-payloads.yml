@@ -70,6 +70,7 @@ jobs:
           cp output/automation/apple-payload-*.js archive-site/proof/
           cp output/automation/apple-payload-manifest.json archive-site/proof/
           cp output/automation/apple-recovery-queue.json archive-site/proof/
+          cp output/automation/apple-cross-media-queue.json archive-site/proof/
           cp output/automation/apple-publication-status.csv archive-site/proof/
           cd archive-site
           if git diff --quiet -- proof; then
