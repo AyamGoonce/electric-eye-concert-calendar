@@ -276,6 +276,16 @@ class GenreEnrichmentTests(unittest.TestCase):
                 self.assertEqual(expected[item.headliner], item.genre_public)
                 self.assertEqual("artist_mapping", item.genre_method)
 
+    def test_reviewed_secondary_genres_preserve_primary_and_source_precedence(self):
+        fff = event(headliner="FFF")
+        explicit = event(headliner="FFF", genre="Jazz / Blues")
+        enrich_event_genres([fff, explicit])
+        self.assertEqual("R&B / Soul / Funk", fff.genre_public)
+        self.assertEqual(["R&B / Soul / Funk", "Rock / Indie / Punk"], fff.genres_public)
+        self.assertEqual(set(fff.genres_public), set(event_to_data(fff)["x"]))
+        self.assertEqual("Jazz / Blues", explicit.genre_public)
+        self.assertFalse(explicit.genres_public)
+
     def test_reviewed_dominant_rock_identities_are_classified(self):
         items = [event(headliner=name) for name in ("Asaf Avidan", "Ben Harper")]
         enrich_event_genres(items)
