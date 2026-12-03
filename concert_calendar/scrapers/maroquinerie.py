@@ -103,8 +103,13 @@ def parse_card(card, year):
     if "annul" in booking_text or "annulation" in normalize_for_matching(headliner):
         return None
 
+    postponed = any(
+        re.search(r"(?<![a-z])(?:reporte(?:e)?|postponed)(?![a-z])", normalize_for_matching(value))
+        for value in (booking_text, original_headliner)
+    )
+
     headliner = re.sub(
-        r"\s+-\s+(?:COMPLET|REPORTÉ|REPORTE)$",
+        r"\s*(?:[-–—]\s*|[\[(]\s*)(?:COMPLET|REPORTÉE?|REPORTEE?|POSTPONED)\s*[\])]?$",
         "",
         headliner,
         flags=re.IGNORECASE,
@@ -163,7 +168,7 @@ def parse_card(card, year):
         genre=None,
         facebook_event_url=facebook_event_url,
         sold_out=sold_out,
-        ticket_status="sold_out" if sold_out else None,
+        ticket_status="postponed" if postponed else ("sold_out" if sold_out else None),
         ticket_url=(
             urljoin(SITE_URL, clean_text(available_link.get("href")))
             if available_link
