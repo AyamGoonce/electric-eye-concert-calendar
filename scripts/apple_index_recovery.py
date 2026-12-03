@@ -541,6 +541,30 @@ MEDIA_WORKS = {
     "the doors": [("The Doors", "Oliver Stone", "Biographical film")],
 }
 
+# Reviewed French Apple TV product URLs, verified against title and director.
+REVIEWED_TV = {
+    "bob dylan": [
+        ("Un Parfait Inconnu", "James Mangold", "Biographical film", "https://tv.apple.com/fr/movie/un-parfait-inconnu/umc.cmc.we0jdzdewvmgozco5vku821q"),
+        ("I'm Not There", "Todd Haynes", "Film inspired by Bob Dylan", "https://tv.apple.com/fr/movie/im-not-there/umc.cmc.5nd1b4gdogmyquvlcc2fawnrf"),
+    ],
+    "elton john": [("Rocketman", "Dexter Fletcher", "Biographical film", "https://tv.apple.com/fr/movie/rocketman/umc.cmc.38jktgokva0kk0hxrx0zc833f")],
+    "iggy pop": [("Trainspotting", "Danny Boyle", "Soundtrack contribution", "https://tv.apple.com/fr/movie/trainspotting/umc.cmc.7h6dams52clx8k350g3qhw1et")],
+    "prince": [("Purple Rain", "Albert Magnoli", "Acting role and soundtrack", "https://tv.apple.com/fr/movie/purple-rain/umc.cmc.5t7fv8d17cmaovpitpym25fek")],
+}
+
+def reviewed_tv_items(name):
+    result = []
+    for title, director, reason, url in REVIEWED_TV.get(normalize(name), []):
+        result.append({"stableId": url.rsplit("/", 1)[-1], "category": "WATCH",
+                       "title": title, "creator": director, "mediaType": "Film",
+                       "canonicalAppleUrl": url, "url": affiliate_link(url, "WATCH"),
+                       "artworkUrl": "", "storefront": "FR", "relevanceTier": "DIRECT",
+                       "relevanceScore": 99, "relevanceReason": reason,
+                       "relationshipContext": name + ": " + reason,
+                       "discoverySource": "REVIEWED_APPLE_TV"})
+    return result
+
+
 def affiliate_link(url, category):
     parsed = urllib.parse.urlsplit(str(url or ""))
     host = parsed.hostname or ""
@@ -581,7 +605,8 @@ def cross_media_item(row, name, entity, reviewed=None):
         return bool(re.search(r"(?:^| )" + re.escape(normalize(term)) + r"(?: |$)", normalize(text)))
     if reviewed:
         work, director, reason = reviewed
-        if normalize(title) != normalize(work) or not has(creator, director):
+        aliases = {"a complete unknown": {"un parfait inconnu"}, "the man who fell to earth": {"l homme qui venait d ailleurs"}, "walk the line": {"walk the line"}}
+        if normalize(title) not in ({normalize(work)} | aliases.get(normalize(work), set())) or not has(creator, director):
             return None
     elif entity == "movie":
         # Require explicit musical/film context, not a coincidental title.
@@ -629,12 +654,15 @@ def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None)
         specs = [(work[0], "movie", work) for work in MEDIA_WORKS.get(key, [])] + specs
         for term, entity, reviewed in specs:
             qkey = "|".join((key, entity, normalize(term)))
+            if entity == "movie":
+                qkey += "|v2"
             entry = state.get(qkey, {})
             if now < entry.get("retryAt", 0) or calls >= max_lookups:
                 continue
             calls += 1
             try:
-                url = ITUNES_URL + "?" + urllib.parse.urlencode({"term": term, "country": "fr", "media": entity, "entity": entity, "limit": 25})
+                query_term = {"A Complete Unknown": "Un Parfait Inconnu", "The Man Who Fell to Earth": "L homme qui venait d ailleurs"}.get(term, term)
+                url = ITUNES_URL + "?" + urllib.parse.urlencode({"term": query_term, "country": "fr", "media": entity, "entity": entity, "limit": 25})
                 rows = json.loads(fetch(url)).get("results") or []
                 items = [i for row in rows if (i := cross_media_item(row, name, entity, reviewed))]
                 state[qkey] = {"retryAt": now + (30 if items else 7) * 86400, "items": items[:8]}
@@ -649,7 +677,7 @@ def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None)
         identity = payload.get("identity") or {}
         if identity.get("level") not in {"HIGH", "INDEX_VERIFIED"}:
             continue
-        items = [i for name in subject.get("primaryArtists", []) for i in by_name.get(normalize(name), [])]
+        items = [i for name in subject.get("primaryArtists", []) for i in (reviewed_tv_items(name) + by_name.get(normalize(name), []))]
         categories = []
         existing = {g.get("category"): list(g.get("items", [])) for g in payload.get("categories", [])}
         for category in ("LISTEN", "WATCH", "READ"):
