@@ -9,6 +9,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from concert_calendar.models import ConcertEvent
+from concert_calendar.genres import map_raw_genres
 
 
 SOURCE_NAME = "Supersonic"
@@ -172,6 +173,19 @@ def load_detail_lineup(url):
     return []
 
 
+def explicit_card_genre(card):
+    """Use only dedicated genre fields, never arbitrary programme prose."""
+    values = []
+    for node in [card, *card.select("[data-genre], [itemprop='genre'], .event-genre, .agenda-item-genre")]:
+        raw = node.get("data-genre") or node.get("content")
+        if not raw and node is not card:
+            raw = node.get_text(" ", strip=True)
+        if isinstance(raw, str) and raw.strip() and map_raw_genres(raw):
+            values.append(raw.strip())
+    unique = list(dict.fromkeys(values))
+    return unique[0] if len(unique) == 1 else None
+
+
 def parse_event_row(row, page_url, *, lineup_names=None):
     venue_id = (row.get("data-venue") or "").strip()
 
@@ -221,7 +235,7 @@ def parse_event_row(row, page_url, *, lineup_names=None):
         city="Paris",
         department="75",
         promoters=["Supersonic"],
-        genre=None,
+        genre=explicit_card_genre(row),
         facebook_event_url=None,
         ticket_url=urljoin(page_url, href) if href else None,
     )
