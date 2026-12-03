@@ -117,6 +117,16 @@ jobs:
           restore-keys: |
             genre-resolution-${{ runner.os }}-${{ github.ref_name }}-
 
+      # Optional read-only handoff: a cache miss or unavailable research must
+      # never prevent ordinary calendar publication.
+      - name: Restore independent artist research evidence
+        uses: actions/cache/restore@1bd1e32a3bdc45362d1e726936510720a7c30a57
+        continue-on-error: true
+        with:
+          path: output/independent-genre-cache
+          key: independent-genre-research-v2-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: independent-genre-research-v2-${{ runner.os }}-
+
       # An identical push runs the same Python and Node regression suites.
       # Reuse its successful verdict only for the exact source revision.
       # If the API is unavailable, the result is missing, or the SHA differs,

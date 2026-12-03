@@ -875,6 +875,11 @@ def build(args) -> int:
             events, content_index, pipeline_report.genre_report,
         ),
     )
+    from concert_calendar.genre_research_cache import enrich_from_research_cache
+    pipeline_report = replace(
+        pipeline_report,
+        genre_report=enrich_from_research_cache(events, pipeline_report.genre_report),
+    )
     content_result = write_assets(output_dir, content_index)
     print(f"PHASE COMPLETE | content_index_enrichment | elapsed={max(0.0, time.perf_counter() - phase_started):.2f}s", flush=True)
     print("PHASE START | state_export", flush=True)

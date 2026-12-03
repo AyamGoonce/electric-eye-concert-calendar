@@ -12,6 +12,7 @@ EVIDENCE_METHODS = {
     "source_explicit", "source_mapping", "artist_mapping", "manual_override",
     "event_context", "bill_consensus", "artist_source_consensus",
     "editorial_reviewed_identity", "editorial_article_consensus",
+    "external_corroborated_identity",
 }
 
 
@@ -50,7 +51,8 @@ def genre_release_audit(events, genre_report: dict, candidate: list[dict],
             valid = valid and bool(e.genre_evidence)
         elif method in {"artist_mapping", "manual_override", "event_context",
                         "bill_consensus", "artist_source_consensus",
-                        "editorial_reviewed_identity", "editorial_article_consensus"}:
+                        "editorial_reviewed_identity", "editorial_article_consensus",
+                        "external_corroborated_identity"}:
             valid = valid and bool(e.genre_source)
         if not valid and len(provenance_defects) < 100:
             provenance_defects.append({
