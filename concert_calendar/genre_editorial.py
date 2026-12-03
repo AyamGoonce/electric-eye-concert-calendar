@@ -212,4 +212,6 @@ def enrich_unclassified_with_editorial_genres(events, content_index, report):
             "artist-specific articles; preserve source genre and concert roles"
         ),
     }
+    from concert_calendar.genres import genre_coverage_breakdowns
+    report.update(genre_coverage_breakdowns(events))
     return report

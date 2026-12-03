@@ -1,0 +1,45 @@
+name: Research unresolved calendar genres
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 2 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: electric-eye-independent-genre-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: supersonic-scraper
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install --requirement requirements.txt
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: published
+          persist-credentials: false
+      - uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57
+        with:
+          path: output/independent-genre-cache
+          key: independent-genre-research-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: independent-genre-research-${{ runner.os }}-
+      - name: Research current unresolved identities
+        shell: bash
+        run: |
+          asset="$(python -c 'import json,re,pathlib; p=pathlib.Path("published/proof/calendar-current.js"); m=json.loads(re.search(r"Object.freeze\((\{.*?\})\)",p.read_text()).group(1)); print(p.parent / pathlib.Path(m["data"]).name)')"
+          python scripts/resolve_genres.py "$asset" --consensus --limit 40 --cache-dir output/independent-genre-cache --output output/independent-genre-review.json
+      - name: Upload research evidence for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: independent-genre-review
+          path: output/independent-genre-review.json
+          retention-days: 30

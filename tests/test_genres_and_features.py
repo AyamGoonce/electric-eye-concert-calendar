@@ -88,6 +88,14 @@ class GenreEnrichmentTests(unittest.TestCase):
             with self.subTest(raw=raw):
                 self.assertEqual(expected, set(map_raw_genres(raw)))
 
+    def test_coverage_breakdowns_reconcile(self):
+        items = [event(headliner="FFF", promoters=["A"]), event(headliner="Unknown Example 71", promoters=["A", "B"])]
+        report = enrich_event_genres(items)
+        self.assertEqual(2, sum(row["total"] for row in report["coverage_by_venue"]))
+        self.assertEqual(1, sum(row["populated"] for row in report["coverage_by_artist_identity"]))
+        self.assertEqual(1, report["coverage_by_method"]["unclassified"])
+        self.assertEqual(2, next(row["total"] for row in report["coverage_by_promoter"] if row["name"] == "A"))
+
     def test_public_vocabulary_is_exactly_closed(self):
         self.assertEqual((
             "Comedy / Spoken Word", "Electronic", "Folk / Country", "Chanson Française / Variétés",

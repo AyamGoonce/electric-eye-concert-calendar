@@ -860,6 +860,9 @@ def resolve_calendar_consensus(
         artist = research_artist_identity(event.get("h") or "")
         if not artist:
             continue
+        from concert_calendar.genre_editorial import _safe_standalone_name
+        if not _safe_standalone_name(artist) or event.get("ch"):
+            continue
 
         # A reviewed mapping means this is not an unresolved research identity.
         if mapping_for_artist(artist, mappings):
