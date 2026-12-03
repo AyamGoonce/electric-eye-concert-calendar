@@ -68,6 +68,20 @@ class OfficialPostponementTests(unittest.TestCase):
         self.assertEqual(1, len(result))
         self.assertEqual("22:00", result[0].start_time)
 
+    def test_maroquinerie_postponement_and_replacement(self):
+        from concert_calendar.scrapers.maroquinerie import parse_card
+        for title, booking in (("Jayler - REPORTÉ", "Billetterie"), ("Jayler", "Concert reporté"), ("Jayler [REPORTÉ]", "Billetterie")):
+            with self.subTest(title=title, booking=booking):
+                html = f'<li class="event"><div class="thumbnail"><h2>{title}</h2></div><h3 class="date">28 février</h3><div class="booking">{booking}</div></li>'
+                old = parse_card(BeautifulSoup(html, "html.parser"), 2027)
+                self.assertEqual("Jayler", old.headliner)
+                self.assertEqual("postponed", old.ticket_status)
+                old.source_names = ["La Maroquinerie"]
+                stale = ConcertEvent(date="2027-02-28", headliner="Jayler", venue="La Maroquinerie", city="Paris", department="75", source_names=["Gérard Drouot Productions"])
+                replacement = ConcertEvent(date="2027-04-15", headliner="Jayler", venue="La Maroquinerie", city="Paris", department="75", source_names=["Gérard Drouot Productions"])
+                result = deduplicate_events([old, stale, replacement])
+                self.assertEqual(["2027-04-15"], [event.date for event in result])
+
 
 if __name__ == "__main__":
     unittest.main()
