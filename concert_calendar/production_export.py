@@ -12,7 +12,7 @@ import unicodedata
 from urllib.parse import urlparse
 
 from concert_calendar.models import ConcertEvent
-from concert_calendar.content_index import slugify
+from concert_calendar.content_index import slugify, _genre_only_identity
 from concert_calendar.event_images import repeated_generic_image_urls
 from concert_calendar.genres import PUBLIC_GENRES, map_raw_genre, map_raw_genres
 from concert_calendar.event_state import canonical_event_identity, assign_performance_identities
@@ -688,6 +688,7 @@ def write_clean_routes(
 
         if (
             name
+            and not _genre_only_identity(name)
             and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)
         ):
             artist_routes[slug] = name
@@ -700,6 +701,7 @@ def write_clean_routes(
 
             if (
                 name
+                and not _genre_only_identity(name)
                 and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)
             ):
                 artist_routes.setdefault(slug, name)

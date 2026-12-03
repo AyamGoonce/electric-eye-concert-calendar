@@ -6,6 +6,7 @@ from pathlib import Path
 
 from concert_calendar.content_index import (
     load_artist_identity_overrides,
+    _genre_only_identity,
     normalize_artist,
 )
 from concert_calendar.genre_external import (
@@ -181,6 +182,8 @@ def build_genre_index(
             by_genre.setdefault(genre, set()).add(source)
 
     for artist, override in (identity_overrides.get("artists") or {}).items():
+        if _genre_only_identity(artist):
+            continue
         direct_genres = set()
 
         for raw in override.get("genres") or []:
@@ -218,7 +221,7 @@ def build_genre_index(
 
     for record in mappings.get("artists", []):
         artist = (record.get("artist") or "").strip()
-        if not artist:
+        if not artist or _genre_only_identity(artist):
             continue
 
         direct_genres = set()
@@ -293,7 +296,7 @@ def build_genre_index(
 
         for slug, artist_record in content_artists.items():
             artist = (artist_record.get("n") or "").strip()
-            if not artist:
+            if not artist or _genre_only_identity(artist):
                 continue
 
             direct_genres = set()
@@ -408,7 +411,7 @@ def build_genre_index(
 
         for artist_record in content_artists.values():
             artist = (artist_record.get("n") or "").strip()
-            if not artist:
+            if not artist or _genre_only_identity(artist):
                 continue
 
             identity_key = normalize_artist(artist)
@@ -596,7 +599,7 @@ def build_genre_index(
 
         for artist_record in (content_index.get("artists") or {}).values():
             artist = (artist_record.get("n") or "").strip()
-            if not artist:
+            if not artist or _genre_only_identity(artist):
                 continue
 
             identity_key = normalize_artist(artist)

@@ -29,6 +29,20 @@ def article(title, labels, artists, article_type="other"):
 
 
 class GenreIndexEvidenceTests(unittest.TestCase):
+    def test_persistent_mappings_cannot_resurrect_genre_only_artists(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mappings = Path(tmp) / "genre_mappings.json"
+            mappings.write_text(json.dumps({"artists": [
+                {"artist": "Doom Metal", "genre": "Metal"},
+                {"artist": "Experimental", "genre": "Electronic"},
+                {"artist": "Jungle", "genre": "Electronic"},
+            ]}), encoding="utf-8")
+            index = build_genre_index(mappings_path=mappings)
+        names = {name for genre in index["genres"] for name in genre["artists"]}
+        self.assertNotIn("Doom Metal", names)
+        self.assertNotIn("Experimental", names)
+        self.assertIn("Jungle", names)
+
     def build(self, artists, articles):
         with tempfile.TemporaryDirectory() as tmp:
             mappings = Path(tmp) / "genre_mappings.json"

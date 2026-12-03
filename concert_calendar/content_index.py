@@ -121,7 +121,7 @@ GENRE_IDENTITIES = frozenset(
           for term in [record["name"], *record.get("aliases", [])]),
     ]
 )
-REVIEWED_GENRE_HOMONYMS = frozenset({"p funk"})
+REVIEWED_GENRE_HOMONYMS = frozenset({"p funk", "jungle"})
 
 
 def _genre_only_identity(value):
