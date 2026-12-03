@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 
 from concert_calendar.event_images import discard_repeated_generic_images, element_image_url
 from concert_calendar.models import ConcertEvent
+from concert_calendar.genres import map_raw_genres
 
 
 SOURCE_NAME = "Petit Bain"
@@ -123,6 +124,19 @@ def find_relocated_venue(soup):
     return ""
 
 
+def explicit_card_genre(card):
+    """Use only dedicated genre fields, never arbitrary programme prose."""
+    values = []
+    for node in [card, *card.select("[data-genre], [itemprop='genre'], .event-genre, .agenda-item-genre")]:
+        raw = node.get("data-genre") or node.get("content")
+        if not raw and node is not card:
+            raw = node.get_text(" ", strip=True)
+        if isinstance(raw, str) and raw.strip() and map_raw_genres(raw):
+            values.append(raw.strip())
+    unique = list(dict.fromkeys(values))
+    return unique[0] if len(unique) == 1 else None
+
+
 def parse_card(card, today=None):
     class_names = set(card.get("class", []))
 
@@ -189,7 +203,7 @@ def parse_card(card, today=None):
         department="75",
         openers=artists[1:] or None,
         promoters=None,
-        genre=None,
+        genre=explicit_card_genre(card),
         facebook_event_url=None,
         ticket_url=(
             clean_text(event_link.get("href"))
