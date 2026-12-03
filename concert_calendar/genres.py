@@ -603,6 +603,40 @@ def mapping_for_artist(name: str, mappings: dict) -> dict | None:
     return mappings["overrides"].get(identity) or mappings["artists"].get(identity)
 
 
+# Exact repertoire identities for the venue's explicitly live tribute series.
+# These describe the music performed, not the identity of the tribute band.
+TRIBUTE_REPERTOIRE = {
+    "queen": "Rock / Indie / Punk",
+    "david bowie": "Rock / Indie / Punk",
+    "led zeppelin": "Metal / Hard Rock",
+    "system of a down": "Metal / Hard Rock",
+    "red hot chili peppers": "Rock / Indie / Punk",
+    "arctic monkeys": "Rock / Indie / Punk",
+    "the beatles": "Rock / Indie / Punk",
+    "the strokes": "Rock / Indie / Punk",
+    "dire straits": "Rock / Indie / Punk",
+    "linkin park": "Metal / Hard Rock",
+    "lana del rey": "Pop",
+    "tame impala": "Rock / Indie / Punk",
+    "rock love breakup songs": "Rock / Indie / Punk",
+    "anniversaire du supersonic best of rock": "Rock / Indie / Punk",
+    "classic hard rock black sabbath motorhead iron maiden alice cooper": "Metal / Hard Rock",
+}
+
+def infer_tribute_genre(event: ConcertEvent, mappings: dict) -> str | None:
+    if normalize_raw(event.venue) not in {"supersonic", "supersonic records"}:
+        return None
+    match = re.fullmatch(r"(?:sunday|monday) tribute\s*[-–—:]\s*(.+)", event.headliner or "", re.I)
+    if not match:
+        return None
+    key = " ".join(re.findall(r"[a-z0-9]+", normalize_raw(match.group(1))))
+    reviewed = TRIBUTE_REPERTOIRE.get(key)
+    if reviewed:
+        return reviewed
+    record = mapping_for_artist(match.group(1), mappings)
+    return record["genre"] if record else None
+
+
 def infer_bill_genre(event: ConcertEvent, mappings: dict) -> str | None:
     if not event.co_headliners:
         return None
@@ -716,6 +750,11 @@ def enrich_event_genres(events: list[ConcertEvent], mapping_path: Path | None = 
             event.genre_method = "artist_mapping"
             event.genre_source = artist["evidence_source"]
             stats["artist_mapping"] += 1
+        elif not mapped and (tribute_genre := infer_tribute_genre(event, mappings)):
+            event.genre_public = tribute_genre
+            event.genre_method = "event_context"
+            event.genre_source = "official live tribute repertoire"
+            stats["event_context"] += 1
         elif venue_genre := infer_venue_genre(event, evidence):
             event.genre_public = venue_genre
             event.genre_method = "event_context"
