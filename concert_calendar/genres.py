@@ -616,6 +616,11 @@ def load_reviewed_mappings(path: Path | None = None) -> dict:
             )
             if genre not in PUBLIC_GENRES or not artist or not all(required_provenance):
                 raise ValueError("Malformed reviewed genre mapping")
+            secondary = record.get("secondary_genres", [])
+            if (not isinstance(secondary, list)
+                or any(not isinstance(value, str) or value not in PUBLIC_GENRES for value in secondary)
+                or genre in secondary or len(set(secondary)) != len(secondary)):
+                raise ValueError("Malformed reviewed secondary genres")
             identity = normalize_artist_component(artist)
             if identity in result[section]:
                 raise ValueError(f"Duplicate reviewed genre identity: {artist}")
@@ -832,6 +837,15 @@ def enrich_event_genres(events: list[ConcertEvent], mapping_path: Path | None = 
             for item in evidence:
                 if item.get("raw"):
                     unresolved_raw[item["raw"]] += 1
+
+        # Secondary reviewed genres describe the artist, not every event.
+        # Apply only when an exact artist mapping supplied the primary genre
+        # and no explicit event taxonomy competes with it.
+        if (event.genre_method == "artist_mapping" and artist
+            and not mapped and not evidence and not event.co_headliners
+            and event.genre_public == artist["genre"]
+            and artist.get("secondary_genres")):
+            event.genres_public = [event.genre_public, *artist["secondary_genres"]]
 
         if not event.genre_public:
             identity = normalize_artist_component(
