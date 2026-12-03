@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 import json
+from functools import lru_cache
 from pathlib import Path
 import re
 import unicodedata
@@ -117,6 +118,41 @@ PUBLIC_GENRES = (
 )
 
 EXACT_RAW_MAPPINGS = {
+    # Only exact taxonomy labels: never search arbitrary biography prose.
+    "drum and bass": "Electronic",
+    "drum & bass": "Electronic",
+    "dnb": "Electronic",
+    "breakbeat": "Electronic",
+    "darkwave": "Electronic",
+    "ebm": "Electronic",
+    "deep house": "Electronic",
+    "techno": "Electronic",
+    "ambient": "Electronic",
+    "dubstep": "Electronic",
+    "synthwave": "Electronic",
+    "shoegaze": "Rock / Indie / Punk",
+    "garage rock": "Rock / Indie / Punk",
+    "psychedelic rock": "Rock / Indie / Punk",
+    "noise rock": "Rock / Indie / Punk",
+    "gothic rock": "Rock / Indie / Punk",
+    "dream pop": "Pop",
+    "alternative pop": "Pop",
+    "art pop": "Pop",
+    "neo-soul": "R&B / Soul / Funk",
+    "disco": "R&B / Soul / Funk",
+    "funk rock": "R&B / Soul / Funk",
+    "afrobeat": "World / Latin",
+    "salsa": "World / Latin",
+    "flamenco": "World / Latin",
+    "bluegrass": "Folk / Country",
+    "americana": "Folk / Country",
+    "doom metal": "Metal / Hard Rock",
+    "death metal": "Metal / Hard Rock",
+    "power metal": "Metal / Hard Rock",
+    "industrial rock": "Rock / Indie / Punk",
+    "dancehall": "Reggae / Dub / Ska",
+    "ska": "Reggae / Dub / Ska",
+    "dub": "Reggae / Dub / Ska",
     # Structured source taxonomy observed 2026-09-07 (GDP, Alhambra,
     # Café de la Danse, Backstage). Exact labels only, not title substrings.
     "blues": "Jazz / Blues",
@@ -316,6 +352,7 @@ def normalize_raw(value: str) -> str:
     return re.sub(r"\s+", " ", normalized.casefold()).strip()
 
 
+@lru_cache(maxsize=4096)
 def map_raw_genre(value: str | None) -> str | None:
     normalized = normalize_raw(value or "")
     public = {normalize_raw(label): label for label in PUBLIC_GENRES}
@@ -332,7 +369,27 @@ def map_raw_genre(value: str | None) -> str | None:
         genre for genre, tokens in SAFE_TOKEN_RULES
         if any(re.search(r"(?<!\w)" + re.escape(token) + r"(?!\w)", normalized) for token in tokens)
     }
-    return next(iter(matches)) if len(matches) == 1 else None
+    if len(matches) == 1:
+        return next(iter(matches))
+    if matches:
+        return None
+    # Reuse the canonical taxonomy for exact reviewed subgenre names.
+    # Do not interpret ignored/review-only labels or arbitrary prose.
+    canonical = canonicalize_genre_term(normalized)
+    if not canonical:
+        return None
+    chain = genre_parent_chain(canonical)
+    roots = {
+        "Rock": "Rock / Indie / Punk", "Punk": "Rock / Indie / Punk",
+        "Metal": "Metal / Hard Rock", "Pop": "Pop", "Electronic": "Electronic",
+        "Hip-Hop": "Hip-hop / Rap", "R&B / Soul / Funk": "R&B / Soul / Funk",
+        "Jazz": "Jazz / Blues", "Blues": "Jazz / Blues",
+        "Folk": "Folk / Country", "Country": "Folk / Country",
+        "World": "World / Latin", "Chanson Française": "Chanson Française / Variétés",
+        "Reggae / Dub / Ska": "Reggae / Dub / Ska",
+        "Comedy / Spoken Word": "Comedy / Spoken Word",
+    }
+    return roots.get(chain[-1]) if chain else None
 
 
 def map_raw_genres(value: str | None) -> list[str]:
