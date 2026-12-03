@@ -908,9 +908,38 @@ def enrich_event_genres(events: list[ConcertEvent], mapping_path: Path | None = 
             if unresolved["affected_events"] <= 0:
                 del unresolved_artists[artist_key]
 
+    # Diagnostic breakdowns are additive and do not affect publication.
+    by_venue = defaultdict(lambda: Counter(total=0, populated=0))
+    by_promoter = defaultdict(lambda: Counter(total=0, populated=0))
+    by_identity = defaultdict(lambda: Counter(total=0, populated=0))
+    by_method = Counter()
+    for event in events:
+        populated_event = int(bool(event.genre_public))
+        identity = normalize_artist_component(genre_lookup_artist_identity(event.headliner))
+        for bucket in [by_venue[event.venue or "Unknown"], by_identity[identity or "Unknown"]]:
+            bucket["total"] += 1
+            bucket["populated"] += populated_event
+        for promoter in set(event.promoters or ["Unknown"]):
+            by_promoter[promoter]["total"] += 1
+            by_promoter[promoter]["populated"] += populated_event
+        by_method[event.genre_method or "unclassified"] += 1
+
+    def coverage_rows(buckets):
+        return [
+            {"name": name, "total": counts["total"], "populated": counts["populated"],
+             "blank": counts["total"] - counts["populated"],
+             "coverage_percentage": round(100 * counts["populated"] / counts["total"], 2)}
+            for name, counts in sorted(buckets.items(),
+                key=lambda pair: (-(pair[1]["total"] - pair[1]["populated"]), pair[0]))
+        ]
+
     populated = sum(bool(event.genre_public) for event in events)
     return {
         "total": len(events), "populated": populated, "blank": len(events) - populated,
+        "coverage_by_venue": coverage_rows(by_venue),
+        "coverage_by_promoter": coverage_rows(by_promoter),
+        "coverage_by_artist_identity": coverage_rows(by_identity),
+        "coverage_by_method": dict(by_method),
         "coverage_percentage": round(populated * 100 / len(events), 2) if events else 0,
         "source_explicit": stats["source_explicit"], "source_mapping": stats["source_mapping"],
         "artist_mapping": stats["artist_mapping"], "override": stats["override"],
