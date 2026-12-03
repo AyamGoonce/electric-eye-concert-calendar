@@ -2,6 +2,654 @@
   "version": 1,
   "artists": [
     {
+      "artist": "U.D.O",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "I Am Morbid",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Uncle Acid & The Deadbeats",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "THE DEAD DAISIES ft. KELLY HANSEN",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Oceans + Kassogtha + NDKH",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Pain Of Truth + Headbussa + Big Boy",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "MONKEYS ON MARS (Mars Red Sky + Monkey3) + WITCHORIOUS",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "King Gizzard & The Lizard Wizard",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Osees with Brigid Dawson",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Fake Names + The Tensions",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Jad Wio + Guerre Froide",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "The Tubs (Uk) + Kael Et Les Remous + Wum",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Downtown Boys (Us) + Prise Rapide + Antimoine",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Elliott Murphy & Band",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Girls in Hawaii + 1ère partie",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Bibi Club (Can)",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Jonathan Personne (Can)",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Depresión Sonora",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Calling All Captains",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Prima Queen",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Joker Out",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Palace",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Whitney",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Master Peace",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Gallus",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Banane Metalik + Ring Of Cash",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Cardiel (Mx)",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Paul Smith (Maxïmo Park)",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "The Wackids - Futur 2000",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Archive",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Leonid & Friends",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Nia Archives - Emotional World Tour + Silver Gore",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Kontravoid + Spike Hellis",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Xeno & Oaklander + Suzanne-LANDIER",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Saint Etienne",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Whethan | WAREHOUSE.WAVS tour",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Lacchesi & Mac Declos",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "DJ Bens",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Merzbow + VOMIR",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Ezra Collective + JOY (Anonymous)",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Greg Howe feat Dennis Chambers",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Thomas Naim Trio & guests",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Max Beesley ft. Omar & Christian Sands",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Shems Bendali",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Victor Wooten & The Wooten Brothers",
+      "genre": "R&B / Soul / Funk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Da Break",
+      "genre": "R&B / Soul / Funk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "No Mess ! The James Brown Tribute",
+      "genre": "R&B / Soul / Funk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "MUSIC IS OUR SANCTUARY : TRIBUTE TO MIZELL BROTHERS by ALDORANDE & Friends",
+      "genre": "R&B / Soul / Funk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Seun Kuti & Egypt 80",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Angelique Kidjo And Youssou Ndour",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Ali Amran",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Tribute To La Sonora Ponceña",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "David Krakauer's Klezmer NY",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Saint Levant",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Stormy",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Saul Williams",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Al'Tarba + Yoshi Meets S.O.A.P + Lewca",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "L'Uzine X Deadi",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Melan / 10Vers / Abrazif / Luigi Vino",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "NES + premiere partie",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Marc Almond",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Jay-Jay Johanson",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Justin Nozuka",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "RY X",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Valery Meladze",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Abba Gold",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Mania The Abba Tribute",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "K-Pop Sensations",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Joshua Radin + Burr island",
+      "genre": "Folk / Country",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Safia Nolin + Trente",
+      "genre": "Folk / Country",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Lynda Lemay & Jean-Felix Lalanne",
+      "genre": "Chanson Française / Variétés",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Garou « Solo »",
+      "genre": "Chanson Française / Variétés",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Génération Céline",
+      "genre": "Chanson Française / Variétés",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Goldmen",
+      "genre": "Chanson Française / Variétés",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Legende Balavoine",
+      "genre": "Chanson Française / Variétés",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "CAMILLE - The sound of milk",
+      "genre": "Chanson Française / Variétés",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Dub Silence, Faya Pyd & Cozik et Grezou",
+      "genre": "Reggae / Dub / Ska",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Fabrice Éboué",
+      "genre": "Comedy / Spoken Word",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Mustapha El Atrassi",
+      "genre": "Comedy / Spoken Word",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Jarry",
+      "genre": "Comedy / Spoken Word",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
+      "artist": "Alex Vizorek",
+      "genre": "Comedy / Spoken Word",
+      "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+    },
+    {
       "artist": "FFF",
       "genre": "R&B / Soul / Funk",
       "evidence_source": "Larousse; Electric Eye editorial classification",
