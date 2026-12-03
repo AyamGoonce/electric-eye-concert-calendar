@@ -3026,6 +3026,7 @@ def _wrapper_identity_evidence(event):
 REVIEWED_CALENDAR_HEADLINER_ALIASES = {
     "bootleg beatles": "The Bootleg Beatles",
     "the bootleg beatles": "The Bootleg Beatles",
+    "xena & oaklander": "Xeno & Oaklander",
 }
 
 REVIEWED_CALENDAR_MULTI_ARTIST_BILLS = {
@@ -3056,6 +3057,19 @@ def _apply_reviewed_calendar_identity_fixes(
                     original_headliner,
                 ])
             event.headliner = reviewed_display
+            # A typo sometimes arrives as an extra artist in the same bill.
+            # Remove only exact reviewed aliases of the now canonical artist.
+            principal = normalize_artist_component(reviewed_display)
+            for role in ("co_headliners", "openers"):
+                values = getattr(event, role) or []
+                setattr(event, role, [
+                    name for name in values
+                    if normalize_artist_component(
+                        REVIEWED_CALENDAR_HEADLINER_ALIASES.get(
+                            normalize_artist_component(name), name
+                        )
+                    ) != principal
+                ] or None)
 
         billing_key = (
             event.date,
@@ -3310,6 +3324,38 @@ def _reconcile_verified_publication_survivors(events: list[ConcertEvent]) -> lis
             event.performers = ["ACCEPT"]
             event.co_headliners = None
             event.openers = ["DYNAZTY", "ENFORCER"]
+
+    # Published venue and DICE copies of the same single advertised show.
+    # Require the exact known source URLs and date, plus absence of conflicting
+    # timing, lineups, or independent performance discriminators.
+    candidates = [
+        e for e in events
+        if e.date[:10] == "2027-04-21"
+        and normalize_venue_key(e.venue) == normalize_venue_key("Le Zénith Paris – La Villette")
+        and normalize_artist_component(e.headliner) == "2hollis"
+    ]
+    if len(candidates) == 2:
+        official = [
+            e for e in candidates
+            if urlparse(e.ticket_url or "").hostname in {"le-zenith.com", "www.le-zenith.com"}
+            and urlparse(e.ticket_url or "").path.rstrip("/") == "/shows/2hollis-22706"
+        ]
+        aggregate = [
+            e for e in candidates
+            if urlparse(e.ticket_url or "").hostname == "dice.fm"
+            and urlparse(e.ticket_url or "").path.rstrip("/") == "/event/6ae21aebc173cf00013a36cc"
+        ]
+        if len(official) == len(aggregate) == 1:
+            base, additional = official[0], aggregate[0]
+            if (
+                not _distinct_performance_evidence(base, additional)
+                and not _has_consensus_performance_discriminator(base)
+                and not _has_consensus_performance_discriminator(additional)
+            ):
+                official_url = base.ticket_url
+                merge_events(base, additional)
+                base.ticket_url = official_url
+                events = [e for e in events if e is not additional]
 
     complete = [
         "Baby Berserk", "No Sex Last Night", "Exchpoptrue",

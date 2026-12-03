@@ -16,6 +16,26 @@ def serialized(events):
 
 
 class ProductionIdentityBugsTests(unittest.TestCase):
+    def test_xeno_typo_does_not_create_a_duplicate_artist(self):
+        item = ConcertEvent("2026-12-03", "Xena & Oaklander", "Le Chinois", "Montreuil", "93",
+                            co_headliners=["Xeno & Oaklander", "Another Artist"])
+        result = deduplicate_events([item])[0]
+        self.assertEqual("Xeno & Oaklander", result.headliner)
+        self.assertEqual(["Another Artist"], result.co_headliners)
+        self.assertIn("Xena & Oaklander", result.identity_aliases)
+
+    def test_reviewed_2hollis_duplicate_preserves_venue_ticket(self):
+        from concert_calendar.deduplication import _reconcile_verified_publication_survivors
+        venue = "Le Zénith Paris – La Villette"
+        official = ConcertEvent("2027-04-21", "2hollis", venue, "Paris", "75",
+                                ticket_url="https://le-zenith.com/shows/2hollis-22706")
+        dice = ConcertEvent("2027-04-21", "2hollis", venue, "Paris", "75",
+                            ticket_url="https://dice.fm/event/6ae21aebc173cf00013a36cc", start_time="20:00")
+        result = _reconcile_verified_publication_survivors([official, dice])
+        self.assertEqual(1, len(result))
+        self.assertEqual("https://le-zenith.com/shows/2hollis-22706", result[0].ticket_url)
+        self.assertEqual("20:00", result[0].start_time)
+
     def test_exact_support_title_through_parsers_dedup_and_export(self):
         title = "Eivør | 1ère Partie : Rabbitology"
         official = olympia.parse_item({

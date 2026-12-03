@@ -334,6 +334,15 @@ def _explicit_nonconcert_activity(event):
         value = " ".join(normalize_text_for_matching(title).split())
         if not value:
             continue
+        # Exact published non-concert programmes; do not reject musical
+        # performances simply because their titles contain ice or Christmas.
+        venue = normalize_venue_key(event.venue)
+        if value == "holiday on ice" and venue == normalize_venue_key("Le Zénith Paris – La Villette"):
+            return "non_music_ice_show"
+        if value == "la braderie de noel" and venue == normalize_venue_key("La Felicità"):
+            return "non_music_market"
+        if re.match(r"^\s*\[\s*annule(?:e)?\s*\]\s*\S", value):
+            return "explicit_cancelled_title"
         # Independently reviewed theatrical murder-mystery cabaret (not a
         # musical concert). Constrain to the actual event/date/venue: musical
         # cabarets and performers named "Bad Biches" remain eligible elsewhere.

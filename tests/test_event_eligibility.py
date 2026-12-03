@@ -9,6 +9,18 @@ def event(**kwargs):
 
 
 class EventEligibilityTests(unittest.TestCase):
+    def test_reviewed_nonconcert_programmes_and_cancelled_titles(self):
+        for venue, title, reason in (
+            ("Le Zénith Paris – La Villette", "Holiday On Ice", "non_music_ice_show"),
+            ("La Felicità", "La Braderie De Noël", "non_music_market"),
+            ("La Gaîté Lyrique", "[ANNULÉ] 34murphy", "explicit_cancelled_title"),
+        ):
+            item = ConcertEvent("2027-01-01", title, venue, "Paris", "75")
+            self.assertEqual((False, reason), classify_event_eligibility(item))
+        for title in ("Iceage", "Christmas Concert", "Annulé Records Live"):
+            item = ConcertEvent("2027-01-01", title, "Venue", "Paris", "75")
+            self.assertTrue(classify_event_eligibility(item)[0])
+
     def test_speed_dating_social_listing_is_not_a_concert(self):
         for title in (
             "Le plus grand speed-dating de Paris #3",
