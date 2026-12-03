@@ -10,6 +10,14 @@
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
+      "artist": "¥ØU$UK€ ¥UK1MAT$U (Yousuke Yukimatsu) – Paris",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "1000Mods",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "Apple Music + Bandcamp",
@@ -33,6 +41,14 @@
       "evidence_type": "exact artist/profile or release tag consensus",
       "review_date": "2026-08-24",
       "notes": "Exact Bandcamp artist match; tags: Rock, rock and roll, art rock, psychedelic pop, symphonic pop, glam rock"
+    },
+    {
+      "artist": "26Keuss",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "2L",
@@ -263,6 +279,14 @@
       "notes": "Danish chamber folk singer-songwriter"
     },
     {
+      "artist": "Agriculture",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Ahmed Soultan",
       "genre": "World / Latin",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -285,6 +309,14 @@
       "evidence_type": "exact artist/profile or release tag consensus",
       "review_date": "2026-08-24",
       "notes": "Exact Bandcamp artist match; tags: Ambient, Rock, instrumental, psychedelic rock, experimental rock, fusion, progressive rock, Punk, metal, emo, hardcore, sludge, skramz, Electronic, dance music, Experimental, math rock, post-rock, avant-garde, Progressive Rock, Jazz, jazz, saxophone, Jazz Fusion, noise, sounddesign, psychedelic, Forest Darkpsy, Acoustic, Hip-Hop/Rap, Hip Hop"
+    },
+    {
+      "artist": "Akata Kolo Orchestra",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "AKIYO",
@@ -397,6 +429,22 @@
       "notes": "Exact artist identity reviewed; Apple Music primary genre: Variété française."
     },
     {
+      "artist": "Alexis Tay · Trio",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Alice Faye",
+      "genre": "Folk / Country",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "ALICE ON THE ROOF",
       "genre": "Pop",
       "evidence_source": "NRJ artist biography",
@@ -475,12 +523,28 @@
       "notes": "Exact Bandcamp artist match; tags: Metal, progressive metal, Metalcore, djent, progressive metalcore, post-metalcore"
     },
     {
+      "artist": "Alma Rechtman",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "ALPHA WOLF",
       "genre": "Metal / Hard Rock",
       "evidence_source": "Bandcamp",
       "evidence_type": "exact artist/profile or release tag consensus",
       "review_date": "2026-08-24",
       "notes": "Exact Bandcamp artist match; tags: Metal, Metalcore, Hardcore, Deathcore, Moshcore, nu-metalcore"
+    },
+    {
+      "artist": "Altego",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Amenra",
@@ -592,6 +656,14 @@
       "evidence_type": "weighted exact-artist tag consensus",
       "review_date": "2026-08-24",
       "notes": "Exact artist match; dominant MusicBrainz tags: rock, post-rock, progressive rock, math rock, post-punk, psychedelic rock, art rock, experimental rock, art punk, alternative/indie rock, mantra rock"
+    },
+    {
+      "artist": "Anna Farrow",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Annabelle Chairlegs",
@@ -731,6 +803,14 @@
       "notes": "Exact artist identity reviewed; Apple Music primary genre: Alternative."
     },
     {
+      "artist": "Arp Frique & The Perpetual Singers",
+      "genre": "R&B / Soul / Funk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Art Garfunkel",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "Wikidata genre statements (P136)",
@@ -834,6 +914,22 @@
       "notes": "Exact current event identity; description explicitly names the reviewed genre/style."
     },
     {
+      "artist": "Atheist",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Atrip",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Au Pairs",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "MusicBrainz artist tags",
@@ -882,6 +978,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support Rock / Indie / Punk as the defensible broad presentation bucket."
+    },
+    {
+      "artist": "Autumn!",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Ava Mendoza",
@@ -1139,6 +1243,14 @@
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support R&B / Soul / Funk as the defensible broad presentation bucket."
     },
     {
+      "artist": "Bells Larsen",
+      "genre": "Folk / Country",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Ben Ellis",
       "genre": "Electronic",
       "evidence_source": "Bandcamp",
@@ -1369,6 +1481,14 @@
       "evidence_type": "multi_source_genre_consensus",
       "review_date": "2026-09-10",
       "notes": "Exact-label identity reviewed; Apple Music and Bandcamp independently resolve to Reggae / Dub / Ska."
+    },
+    {
+      "artist": "Blasé",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Bleachers",
@@ -1727,6 +1847,14 @@
       "notes": "Exact British band identity; metal evidence is dominant."
     },
     {
+      "artist": "Camilla Sparksss",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Camille",
       "genre": "Chanson Française / Variétés",
       "evidence_source": "Reviewed current source and authoritative catalog evidence",
@@ -1848,6 +1976,14 @@
       "notes": "Exact artist identity; weighted tags: {'French chanson': 4, 'Pop': 11, 'R&B / Soul / Funk': 2, 'Rock / Indie / Punk': 3}."
     },
     {
+      "artist": "Cem Adrian",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Chamos",
       "genre": "Electronic",
       "evidence_source": "Official/current event description and reviewed exact artist catalog",
@@ -1863,6 +1999,14 @@
       "evidence_type": "exact artist/profile or release tag consensus",
       "review_date": "2026-08-24",
       "notes": "Exact Bandcamp artist match; tags: Experimental, ambient, drinking liquid"
+    },
+    {
+      "artist": "Changeline",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Chapelier Fou",
@@ -1946,6 +2090,14 @@
       "evidence_type": "exact artist/profile or release tag consensus",
       "review_date": "2026-08-24",
       "notes": "Exact Bandcamp artist match; tags: Rock, goth rock, symphonic rock, alternative rock, art pop"
+    },
+    {
+      "artist": "Chase & Status",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Chasing Abbey",
@@ -2049,6 +2201,14 @@
       "notes": "Exact Apple Music artist identity; primary genre Alternative."
     },
     {
+      "artist": "Chlorine Free",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — jazz-funk group",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "French jazz-funk ensemble; broad jazz classification for the New Morning performance."
+    },
+    {
       "artist": "Chris Potter Trio",
       "genre": "Jazz / Blues",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -2119,6 +2279,14 @@
       "notes": "Single exact Apple Music artist identity; Pop."
     },
     {
+      "artist": "Cigarillos En El Shtruddle",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Clarion",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "Apple Music exact artist catalog",
@@ -2150,6 +2318,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Clinton Fearon",
+      "genre": "Reggae / Dub / Ska",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Clinton Fearon sings The Gladiators",
@@ -2228,6 +2404,14 @@
       "notes": "Exact Montreal post-punk band identity."
     },
     {
+      "artist": "Cold Venus Revisited",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Colours In The Street",
       "genre": "Pop",
       "evidence_source": "Reviewed stable artist classification, 2026-08-23",
@@ -2278,6 +2462,14 @@
       "evidence_type": "weighted exact-artist tag consensus",
       "review_date": "2026-08-24",
       "notes": "Exact artist match; dominant MusicBrainz tags: garage punk, egg punk"
+    },
+    {
+      "artist": "Cooper T",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "CORALIE FISCHER",
@@ -2341,6 +2533,14 @@
       "notes": "Exact current identity re-reviewed in the final blank queue; official billing/description and exact catalog context support Pop without relying on an opener."
     },
     {
+      "artist": "Cucamaras",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Cult of Luna",
       "genre": "Metal / Hard Rock",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -2398,6 +2598,14 @@
       "evidence_type": "exact_artist_platform_genre",
       "review_date": "2026-08-26",
       "notes": "Single exact Bandcamp profile; alternative and indie tags."
+    },
+    {
+      "artist": "Dalí",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Damien Rice",
@@ -2510,6 +2718,14 @@
       "notes": "Exact-label identity reviewed; Apple Music and Bandcamp independently resolve to Jazz / Blues."
     },
     {
+      "artist": "David shea",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "David Walters",
       "genre": "Electronic",
       "evidence_source": "Wikidata genre statements (P136)",
@@ -2561,6 +2777,14 @@
       "evidence_type": "weighted exact-artist tag consensus",
       "review_date": "2026-08-25",
       "notes": "Exact musical-artist identity reviewed; broad-bucket evidence: rock, alternative rock, indie, indie rock."
+    },
+    {
+      "artist": "Dead Pioneers",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Dead Poet Society",
@@ -2970,6 +3194,14 @@
       "notes": "Electronic/house music."
     },
     {
+      "artist": "DJ_Dave",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Django Django",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -3002,6 +3234,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support Rock / Indie / Punk as the defensible broad presentation bucket."
+    },
+    {
+      "artist": "Domadora",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "DOMINUM",
@@ -3105,6 +3345,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Dressed Like Boys",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Drug Church",
@@ -3297,6 +3545,14 @@
       "evidence_type": "authoritative_event_genre_description",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; description explicitly names the reviewed genre/style."
+    },
+    {
+      "artist": "El príncipe idiota",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "El Tri",
@@ -3675,6 +3931,14 @@
       "notes": "Exact current event identity; description explicitly names the reviewed genre/style."
     },
     {
+      "artist": "Farveblind",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Fat Dog",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "MusicBrainz artist tags via exact Wikidata identity",
@@ -3949,6 +4213,22 @@
       "notes": "Exact Dutch singer identity; symphonic metal."
     },
     {
+      "artist": "Flora Hibberd",
+      "genre": "Folk / Country",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Flora Rose",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "FLORE BENGUIGUI & THE SENSIBLE NOTES",
       "genre": "Jazz / Blues",
       "evidence_source": "Official/current event description",
@@ -3956,6 +4236,14 @@
       "evidence_type": "authoritative_event_genre_description",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; description explicitly names the reviewed genre/style."
+    },
+    {
+      "artist": "Florence Road",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Flower Face",
@@ -4033,6 +4321,14 @@
       "evidence_type": "wikidata_structured_genre",
       "review_date": "2026-08-23",
       "notes": "Exact-label identity reviewed; Wikidata genres: rock music."
+    },
+    {
+      "artist": "Frankie Stew & Harvey Gunn",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "FREDZ",
@@ -4192,6 +4488,14 @@
       "notes": "Exact-label identity reviewed; Wikidata genres: indie rock."
     },
     {
+      "artist": "Gans",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Garçon Printemps",
       "genre": "Hip-hop / Rap",
       "evidence_source": "Apple Music exact artist record",
@@ -4243,6 +4547,22 @@
       "evidence_type": "authoritative_event_genre_description",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; description explicitly identifies the reviewed genre/style for the artist or coherent bill."
+    },
+    {
+      "artist": "Georges Fitzgerald",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Getdown Services",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "GHØSTKID",
@@ -4348,6 +4668,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support Rock / Indie / Punk as the defensible broad presentation bucket."
+    },
+    {
+      "artist": "Gloria de Oliveira",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Goblyns",
@@ -4670,6 +4998,14 @@
       "notes": "Exact current event identity; description explicitly identifies the reviewed genre/style for the artist or coherent bill."
     },
     {
+      "artist": "Haila y su orquesta",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Hajib",
       "genre": "World / Latin",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -4843,6 +5179,14 @@
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
+      "artist": "Henge",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Henri Des",
       "genre": "Chanson Française / Variétés",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -4900,6 +5244,14 @@
       "evidence_type": "exact_artist_catalog_genre_consensus",
       "review_date": "2026-08-27",
       "notes": "Exact normalized artist match; dominant catalog genre evidence maps coherently to Rock / Indie / Punk. Raw catalog distribution: {'Alternative': 20, 'Folk': 7, 'Folk alternatif': 6, 'Rock': 6}."
+    },
+    {
+      "artist": "High Hi",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Hip Hop Talents 2026",
@@ -4980,6 +5332,22 @@
       "notes": "Exact normalized artist match; dominant catalog genre evidence maps coherently to Pop. Raw catalog distribution: {'Alternative': 3, 'Bande originale': 1, 'Breakbeat': 1, 'Dance': 1, 'Pop': 44}."
     },
     {
+      "artist": "Horace Andy",
+      "genre": "Reggae / Dub / Ska",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Horace Andy & The Dub Asante Band",
+      "genre": "Reggae / Dub / Ska",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "horsegiirL",
       "genre": "Electronic",
       "evidence_source": "Apple Music + Bandcamp",
@@ -5046,6 +5414,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
       "notes": "French chanson and rock singer-songwriter"
+    },
+    {
+      "artist": "Hudson Freeman",
+      "genre": "Folk / Country",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "HYL",
@@ -5133,6 +5509,14 @@
       "notes": "Exact-label identity reviewed; Wikidata genres: punk rock."
     },
     {
+      "artist": "IDER",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "IGO",
       "genre": "Hip-hop / Rap",
       "evidence_source": "Official/current event description",
@@ -5149,6 +5533,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support Electronic as the defensible broad presentation bucket."
+    },
+    {
+      "artist": "il:lo",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Imany",
@@ -5263,6 +5655,14 @@
       "notes": "Exact normalized artist identity; reviewed profile/release tags map coherently to Jazz / Blues."
     },
     {
+      "artist": "ISÏA",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "ISIMARIA",
       "genre": "Pop",
       "evidence_source": "Official/current event description and reviewed exact artist catalog",
@@ -5356,6 +5756,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-23",
       "notes": "Jazz-centered artist; broad calendar bucket: Jazz / Blues."
+    },
+    {
+      "artist": "Jadu Heart",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Jaguar Sun",
@@ -5668,6 +6076,22 @@
       "notes": "Single exact Deezer artist identity; 19 of 20 categorized current albums resolve to Rock."
     },
     {
+      "artist": "Jigitz",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Jimena Amarillo",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Jinjer",
       "genre": "Metal / Hard Rock",
       "evidence_source": "Wikidata genre statements (P136)",
@@ -5700,6 +6124,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support Reggae / Dub / Ska as the defensible broad presentation bucket."
+    },
+    {
+      "artist": "Johan Papaconstantino",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "John Bush",
@@ -5916,6 +6348,14 @@
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
+      "artist": "Juan Arenosa",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Julia Jacklin",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "Official/current event billing and source genre evidence",
@@ -5966,6 +6406,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "June Mcdoom",
+      "genre": "Folk / Country",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Jungle",
@@ -6063,6 +6511,14 @@
       "notes": "Exact musical-artist identity reviewed; broad-bucket evidence: melodic death metal, metal, death metal, black metal, melodic black metal, blackened death metal, post-metal, atmospheric black metal, post black metal."
     },
     {
+      "artist": "Karaocake",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Karate Boogaloo",
       "genre": "R&B / Soul / Funk",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -6115,6 +6571,14 @@
       "notes": "Exact normalized artist identity; reviewed profile/release tags map coherently to Pop."
     },
     {
+      "artist": "Katherine Li",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Katie Gregson-MacLeod",
       "genre": "Pop",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -6155,6 +6619,14 @@
       "evidence_type": "weighted exact-artist tag consensus",
       "review_date": "2026-08-24",
       "notes": "Exact artist match; dominant MusicBrainz tags: soul, r&b"
+    },
+    {
+      "artist": "Keshavara",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Kevin Atwater",
@@ -6343,6 +6815,14 @@
       "notes": "Exact-label identity reviewed; Apple Music and Bandcamp independently resolve to Electronic."
     },
     {
+      "artist": "Kool & The Gang",
+      "genre": "R&B / Soul / Funk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Korn",
       "genre": "Metal / Hard Rock",
       "evidence_source": "Wikidata genre statements (P136)",
@@ -6359,6 +6839,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support Electronic as the defensible broad presentation bucket."
+    },
+    {
+      "artist": "Kourou Fia",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Kristin Hersh",
@@ -6526,6 +7014,14 @@
       "notes": "Exact-label identity reviewed; Wikidata genres: jazz."
     },
     {
+      "artist": "Lakna",
+      "genre": "R&B / Soul / Funk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Lambrini Girls",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "https://www.allmusic.com/artist/lambrini-girls-mn0004549798",
@@ -6687,6 +7183,14 @@
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
+      "artist": "Ledbyher",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Lee Fields",
       "genre": "R&B / Soul / Funk",
       "evidence_source": "Apple Music + Bandcamp",
@@ -6747,6 +7251,14 @@
       "evidence_type": "exact_artist_catalog_consensus",
       "review_date": "2026-08-27",
       "notes": "Exact artist identity; Apple catalog genre agrees with the exact Deezer artist catalog bucket."
+    },
+    {
+      "artist": "Leo Gassmann",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Léon Phal",
@@ -7406,6 +7918,14 @@
       "notes": "Exact current event identity; description explicitly identifies the reviewed genre/style for the artist or coherent bill."
     },
     {
+      "artist": "Man/Woman/Chainsaw",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "MANARËM",
       "genre": "Electronic",
       "evidence_source": "Apple Music exact artist record",
@@ -7432,6 +7952,14 @@
       "notes": "Exact Italian singer-songwriter identity; folk evidence."
     },
     {
+      "artist": "Mansur Brown",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Marc Broussard",
       "genre": "R&B / Soul / Funk",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -7446,6 +7974,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Marcin",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Marco Castello | EU Tour",
@@ -7559,6 +8095,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-23",
       "notes": "Mediterranean/world music."
+    },
+    {
+      "artist": "Maria Iskariot",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Marillion",
@@ -7711,6 +8255,14 @@
       "notes": "Exact normalized artist identity; Apple primary genre 'Rock' maps to Rock / Indie / Punk."
     },
     {
+      "artist": "Mathieu Boogaerts",
+      "genre": "Chanson Française / Variétés",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "MATHIEU BOOGAERTS (en groupe)",
       "genre": "Chanson Française / Variétés",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -7743,6 +8295,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support French chanson as the defensible broad presentation bucket."
+    },
+    {
+      "artist": "Matic Horns",
+      "genre": "Reggae / Dub / Ska",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Matt Maeson",
@@ -7780,6 +8340,30 @@
       "notes": "Exact normalized artist identity; Apple primary genre 'Alternative' maps to Rock / Indie / Punk."
     },
     {
+      "artist": "Maxime Denuc",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Mazingo",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Mc Anuff Family & The Ligerians",
+      "genre": "Reggae / Dub / Ska",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "MCANUFF FAMILY & THE LIGERIANS",
       "genre": "Reggae / Dub / Ska",
       "evidence_source": "Official/current event description",
@@ -7804,6 +8388,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support World / Latin as the defensible broad presentation bucket."
+    },
+    {
+      "artist": "Medium Build",
+      "genre": "Folk / Country",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Megan Moroney",
@@ -7850,6 +8442,22 @@
       "notes": "Exact French musical-group identity; folk music."
     },
     {
+      "artist": "Memorials",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Mengers",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Mental Cruelty",
       "genre": "Metal / Hard Rock",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -7873,6 +8481,14 @@
       "evidence_type": "wikidata_structured_genre",
       "review_date": "2026-08-23",
       "notes": "Exact-label identity reviewed; Wikidata genres: alternative rock."
+    },
+    {
+      "artist": "Mercy Girl",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "MERYL STREEK",
@@ -7988,6 +8604,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current identity re-reviewed in the final blank queue; official billing/description and exact catalog context support Hip-hop / Rap without relying on an opener."
+    },
+    {
+      "artist": "Milhan \"Latino triste\"",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Milo Korbenski",
@@ -8208,6 +8832,22 @@
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
+      "artist": "Moyka",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "MPH",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Ms. Lauryn Hill",
       "genre": "R&B / Soul / Funk",
       "evidence_source": "Apple Music exact artist record",
@@ -8294,6 +8934,14 @@
       "evidence_type": "exact_artist_catalog_genre_consensus",
       "review_date": "2026-08-27",
       "notes": "Exact normalized artist identity; reviewed track catalog maps coherently to Pop."
+    },
+    {
+      "artist": "Mynolia",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Myrath",
@@ -8408,6 +9056,14 @@
       "notes": "Exact-label identity reviewed; subgenres map to one defensible public bucket: electronic music, progressive house."
     },
     {
+      "artist": "NCY Milky Band",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "NECTAR WOODE",
       "genre": "R&B / Soul / Funk",
       "evidence_source": "Apple Music exact artist record",
@@ -8450,6 +9106,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support Metal / Hard Rock as the defensible broad presentation bucket."
+    },
+    {
+      "artist": "Nia Archives",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Nia Archives - Emotional World Tour",
@@ -8682,6 +9346,14 @@
       "evidence_type": "exact_artist_catalog_consensus",
       "review_date": "2026-08-27",
       "notes": "Exact artist identity; Apple catalog genre agrees with the exact Deezer artist catalog bucket."
+    },
+    {
+      "artist": "NSQK",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Nubiyan Twist",
@@ -8934,6 +9606,14 @@
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
+      "artist": "Oskar Haag",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Otha, Luxie",
       "genre": "Electronic",
       "evidence_source": "Official/current event description and reviewed exact artist catalog",
@@ -8975,6 +9655,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Paco Versailles",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "PAERISH",
@@ -9417,6 +10105,14 @@
       "notes": "Heavy metal and power metal."
     },
     {
+      "artist": "Priya Ragu",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Prolapse",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -9484,6 +10180,14 @@
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
+      "artist": "Quinn Oulton",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "QWEST TV:A. VALET•GROWL!•TIME IS COLOR",
       "genre": "Jazz / Blues",
       "evidence_source": "Official/current event description and reviewed exact artist catalog",
@@ -9536,6 +10240,14 @@
       "evidence_type": "authoritative_event_genre_description",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; official/current description explicitly identifies a coherent style in this public bucket."
+    },
+    {
+      "artist": "Raï Sentimental",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Raul Midón",
@@ -9817,6 +10529,14 @@
       "evidence_url": "http://www.wikidata.org/entity/Q727884"
     },
     {
+      "artist": "Rue Oberkampf",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Ruel",
       "genre": "Pop",
       "evidence_source": "Wikidata genre statements (P136)",
@@ -9871,6 +10591,14 @@
       "notes": "Exact French musical-group identity; reggae."
     },
     {
+      "artist": "Saam Sultan",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "SAAZBUZZ JAZZ FESTIVAL | 2nd édition",
       "genre": "Jazz / Blues",
       "evidence_source": "Official/current event description",
@@ -9887,6 +10615,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current identity re-reviewed in the final blank queue; official billing/description and exact catalog context support Pop without relying on an opener."
+    },
+    {
+      "artist": "Sad Lovers & Giants",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Saez",
@@ -9921,6 +10657,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Salin",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "SAM GENDEL & SAM WILKES",
@@ -10089,6 +10833,14 @@
       "notes": "French rapper"
     },
     {
+      "artist": "Seafret",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Seb Lowe",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "Official/current event description and reviewed exact artist catalog",
@@ -10149,6 +10901,14 @@
       "review_date": "2026-09-10",
       "notes": "Exact-label identity reviewed; Wikidata genres: world music.",
       "evidence_url": "http://www.wikidata.org/entity/Q472027"
+    },
+    {
+      "artist": "Sérvo",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "SEX SHOP MUSHROOM",
@@ -10358,6 +11118,14 @@
       "notes": "Reviewed before structured-provenance migration."
     },
     {
+      "artist": "Silver Gore",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "SIM",
       "genre": "Metal / Hard Rock",
       "evidence_source": "Apple Music exact artist catalog",
@@ -10469,6 +11237,14 @@
       "notes": "Reviewed before structured-provenance migration."
     },
     {
+      "artist": "Slow Fiction",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Slow Mass",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -10484,6 +11260,14 @@
       "evidence_type": "wikidata_structured_genre",
       "review_date": "2026-08-23",
       "notes": "Exact-label identity reviewed; Wikidata genres: indie rock."
+    },
+    {
+      "artist": "Snayx",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "SNIPER",
@@ -10526,6 +11310,14 @@
       "evidence_type": "authoritative_event_genre_description",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; description explicitly identifies the reviewed genre/style for the artist or coherent bill."
+    },
+    {
+      "artist": "SOFY",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "SOLAL ROUBINE",
@@ -10753,6 +11545,14 @@
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
+      "artist": "Stefan Filey",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Stelios Petrakis",
       "genre": "World / Latin",
       "evidence_source": "Official/current event description and reviewed exact artist catalog",
@@ -10760,6 +11560,30 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current identity re-reviewed in the final blank queue; official billing/description and exact catalog context support World / Latin without relying on an opener."
+    },
+    {
+      "artist": "Stella Lefty",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Stellvris",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Stéphane",
+      "genre": "Chanson Française / Variétés",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Steve Coleman & The Five Elements",
@@ -11240,6 +12064,14 @@
       "notes": "Exact-label identity reviewed; Apple Music and Bandcamp independently resolve to Electronic."
     },
     {
+      "artist": "The Cinematic Orchestra",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "The Clockworks",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "Official/current event description and reviewed exact artist catalog",
@@ -11298,6 +12130,14 @@
       "evidence_type": "authoritative_event_genre_description",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; description explicitly identifies the reviewed genre/style for the artist or coherent bill."
+    },
+    {
+      "artist": "The Gladiators",
+      "genre": "Reggae / Dub / Ska",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "THE HARDKISS",
@@ -11731,6 +12571,14 @@
       "notes": "Exact-label identity reviewed; Wikidata genres: dream pop."
     },
     {
+      "artist": "The WLDLFE",
+      "genre": "Pop",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "The Wombats",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -11762,6 +12610,14 @@
       "evidence_type": "weighted exact-artist tag consensus",
       "review_date": "2026-08-25",
       "notes": "Exact musical-artist identity reviewed; broad-bucket evidence: r&b, soul."
+    },
+    {
+      "artist": "Them Flying Monkeys",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Then Comes Silence",
@@ -11891,6 +12747,14 @@
       "notes": "Exact British musical-group identity explicitly described as a rock band."
     },
     {
+      "artist": "Tigrane Kazazian",
+      "genre": "World / Latin",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Tiken Jah Fakoly",
       "genre": "Reggae / Dub / Ska",
       "evidence_source": "Wikidata genre statements (P136)",
@@ -11956,6 +12820,14 @@
       "evidence_type": "exact artist/profile or release tag consensus",
       "review_date": "2026-08-24",
       "notes": "Exact Bandcamp artist match; tags: Electronic, Experimental, ambient, singer-songwriter, new age, Tudor"
+    },
+    {
+      "artist": "Tommy Lefroy",
+      "genre": "Folk / Country",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Tonic Walter II Tour 2026",
@@ -12107,6 +12979,14 @@
       "notes": "Exact musical-artist identity reviewed; broad-bucket evidence: pop, shoegaze, indie rock, indie, indie pop, pop punk, dream pop."
     },
     {
+      "artist": "Twat Union",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Twin Blade",
       "genre": "Pop",
       "evidence_source": "Apple Music + Bandcamp",
@@ -12252,6 +13132,14 @@
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support Rock / Indie / Punk as the defensible broad presentation bucket."
     },
     {
+      "artist": "Underground Canopy",
+      "genre": "Jazz / Blues",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Underoath",
       "genre": "Metal / Hard Rock",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -12266,6 +13154,14 @@
       "evidence_type": "weighted exact-artist tag consensus",
       "review_date": "2026-08-24",
       "notes": "Exact artist match; dominant MusicBrainz tags: pop, hyperpop, hyper-pop"
+    },
+    {
+      "artist": "Unpeople",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "UNPROCESSED",
@@ -12334,6 +13230,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Official event description identifies French chanson/pop songwriting."
+    },
+    {
+      "artist": "Velvet Two Stripes",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Venna",
@@ -12437,6 +13341,14 @@
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
+      "artist": "Vitess (Live Band)",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Vive La Fête",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -12477,6 +13389,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Wake The Dead",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Walk off the Earth",
@@ -12626,6 +13546,14 @@
       "notes": "Exact current event identity; reviewed official billing, source evidence and stable artist classification, and catalog context support Rock / Indie / Punk."
     },
     {
+      "artist": "Winona Riders",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Witchorious",
       "genre": "Metal / Hard Rock",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
@@ -12693,6 +13621,14 @@
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
+      "artist": "Worries and Other Plants",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Wu Lyf",
       "genre": "Rock / Indie / Punk",
       "evidence_source": "MusicBrainz artist tags",
@@ -12717,6 +13653,14 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support Metal / Hard Rock as the defensible broad presentation bucket."
+    },
+    {
+      "artist": "Xena & Oaklander",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Xeno & Oakland",
@@ -12858,12 +13802,28 @@
       "notes": "Official biography explicitly describes her current sound as pop."
     },
     {
+      "artist": "Yuko Araki",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
       "artist": "Yuston Xiii",
       "genre": "Hip-hop / Rap",
       "evidence_source": "Electric Eye editorial classification — established recording artist",
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
       "notes": "Exact published billing identity; broad established musical genre. Explicit source taxonomy retains precedence."
+    },
+    {
+      "artist": "Zalbecino",
+      "genre": "Hip-hop / Rap",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Exact artist identity; broad established musical genre. Explicit source taxonomy retains precedence."
     },
     {
       "artist": "Zamdane",
