@@ -195,10 +195,13 @@ class EditorialGenreTests(unittest.TestCase):
             + result["conflict_count"],
         )
 
+    def test_classical_source_label_now_resolves(self):
+        self.assertEqual(map_raw_genres("MUSIQUE CLASSIQUE"), ["Classical / Orchestral"])
+
     def test_non_genre_and_cross_bucket_labels_still_unresolved(self):
         for raw in (
             "Ciné concert", "Conférence", "Tribute", "Danse",
-            "MUSIQUE CLASSIQUE", "POP ROCK FOLK",
+            "POP ROCK FOLK",
             "#folk #rock", "Indie / Folk",
         ):
             with self.subTest(raw=raw):
