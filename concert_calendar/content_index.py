@@ -109,6 +109,26 @@ def normalize_artist(value):
     return re.sub(r"[^a-z0-9]+", " ", value).strip()
 
 
+# Shared taxonomy vocabulary; only explicitly reviewed artist homonyms survive.
+GENRE_TAXONOMY = json.loads(
+    Path(__file__).with_name("genre_taxonomy.json").read_text(encoding="utf-8")
+)
+GENRE_IDENTITIES = frozenset(
+    normalize_artist(term)
+    for term in [
+        *GENRE_TAXONOMY["roots"],
+        *(term for record in GENRE_TAXONOMY["genres"]
+          for term in [record["name"], *record.get("aliases", [])]),
+    ]
+)
+REVIEWED_GENRE_HOMONYMS = frozenset({"p funk"})
+
+
+def _genre_only_identity(value):
+    identity = normalize_artist(value)
+    return identity in GENRE_IDENTITIES and identity not in REVIEWED_GENRE_HOMONYMS
+
+
 def _non_artist_identities(overrides):
     """Return exact reviewed pseudo-identities, normalized for comparison."""
     return {
@@ -519,6 +539,14 @@ def _artist_label_allowed(label, title, article_type=None):
     if label.casefold() == "friday's playlist":
         return False
 
+    identity = normalize_artist(label)
+    if identity in GENRE_IDENTITIES:
+        if identity not in REVIEWED_GENRE_HOMONYMS:
+            return False
+        kind = article_type or classify_article(title, [label])
+        return kind != "playlist" and identity == normalize_artist(
+            _title_artist_candidate(title, kind)
+        )
     if label.casefold() not in GENERIC_LABELS:
         return True
     candidate = _title_artist_candidate(
@@ -646,7 +674,7 @@ def _concert_review_artist_can_seed(value):
     value = re.sub(r"\s+", " ", str(value or "")).strip()
     identity = normalize_artist(value)
 
-    if not identity or identity in GENERIC_LABELS:
+    if not identity or identity in GENERIC_LABELS or _genre_only_identity(value):
         return False
 
     # Old archive rows occasionally stored part of the venue/title in artist.
@@ -672,7 +700,7 @@ def _concert_review_artist_can_seed(value):
 def build_index(entries, *, generated_at=None, concert_review_associations=None):
     overrides = load_artist_identity_overrides()
     reviewed_artists = overrides.get("artists") or {}
-    non_artist_identities = _non_artist_identities(overrides)
+    non_artist_identities = _non_artist_identities(overrides) | (GENRE_IDENTITIES - REVIEWED_GENRE_HOMONYMS)
     concert_review_associations = concert_review_associations or {}
     seeds = seed_artist_labels(entries)
     canonical_by_identity = {}
@@ -724,7 +752,7 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
 
     for alias, canonical in EXPLICIT_ALIASES.items():
         canonical_identity = normalize_artist(canonical)
-        if canonical_identity in canonical_by_identity:
+        if canonical_identity in canonical_by_identity and not _genre_only_identity(alias):
             canonical_by_identity[normalize_artist(alias)] = canonical_by_identity[canonical_identity]
 
     concert_review_canonicals = {}
@@ -788,6 +816,7 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
             for canonical in sorted(set(canonical_by_identity.values()), key=normalize_artist):
                 identity = normalize_artist(canonical)
                 if (not identity or identity in non_artist_identities
+                    or identity in GENRE_IDENTITIES
                     or canonical.casefold() in GENERIC_LABELS):
                     continue
                 labeled = any(canonical_by_identity.get(normalize_artist(label)) == canonical for label in labels)
@@ -847,6 +876,11 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
         if picture and article_type == "concert_review":
             article["im"] = picture
         article_id = len(articles)
+        # Apply the same exclusion to all association sources.
+        matched_names = [name for name in matched_names
+                         if normalize_artist(name) not in non_artist_identities]
+        direct_names = [name for name in direct_names
+                        if normalize_artist(name) not in non_artist_identities]
         for canonical in matched_names:
             slug = slugify(canonical)
             article["a"].append(slug)
@@ -874,7 +908,7 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
         slug_owners[slug] = canonical
         aliases = sorted(aliases_by_canonical[canonical], key=normalize_artist)
         for alias, target in EXPLICIT_ALIASES.items():
-            if normalize_artist(target) == normalize_artist(canonical):
+            if normalize_artist(target) == normalize_artist(canonical) and not _genre_only_identity(alias):
                 aliases.append(alias)
         item = {
             "n": canonical,
@@ -980,7 +1014,7 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
     relationship_nodes = {}
 
     for canonical, reviewed in reviewed_artists.items():
-        if normalize_artist(canonical) in artist_names:
+        if normalize_artist(canonical) in artist_names or normalize_artist(canonical) in non_artist_identities:
             continue
 
         if not any(reviewed.get(field) for field in relationship_fields):
@@ -992,7 +1026,7 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
                 {
                     alias
                     for alias, target in EXPLICIT_ALIASES.items()
-                    if normalize_artist(target) == normalize_artist(canonical)
+                    if normalize_artist(target) == normalize_artist(canonical) and not _genre_only_identity(alias)
                 },
                 key=normalize_artist,
             ),
@@ -1122,7 +1156,7 @@ def write_artist_exports(output_dir, index):
         "schemaVersion": 1,
         "contentIndexSchema": index["schema"],
         "generatedAt": index["generatedAt"],
-        "structuralLabels": sorted(GENERIC_LABELS),
+        "structuralLabels": sorted(GENERIC_LABELS | (GENRE_IDENTITIES - REVIEWED_GENRE_HOMONYMS)),
         "artists": records,
         "articleOverrides": load_artist_identity_overrides().get("articleOverrides", {}),
     }

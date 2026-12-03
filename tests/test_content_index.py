@@ -25,6 +25,39 @@ def entry(title, labels, date="2026-01-01", image=None):
 
 
 class ContentIndexTests(unittest.TestCase):
+    def test_genre_taxonomy_does_not_seed_artists(self):
+        labels = ["Doom Metal", "Experimental", "Outlaw Country",
+                  "Hip Hop", "alternative country", "P-Funk"]
+        article = entry("Friday's Playlist: " + " / ".join(labels),
+                        ["Friday's Playlist", *labels])
+        article["summary"] = {"$t": " ".join(labels)}
+        index = build_index([article])
+        for label in labels:
+            self.assertNotIn(content_index.slugify(label), index["artists"])
+        self.assertEqual([], index["articles"][0]["a"])
+        self.assertEqual(labels, index["articles"][0]["l"][1:])
+
+    def test_genre_cannot_seed_from_structured_review_or_exact_title(self):
+        article = entry("Doom Metal @ Bataclan, Paris - January 1st, 2026",
+                        ["Concert Review", "Doom Metal"])
+        index = build_index([article], concert_review_associations={
+            article["link"][0]["href"]: ["Doom Metal", "Experimental"],
+        })
+        self.assertNotIn("doom-metal", index["artists"])
+        self.assertNotIn("experimental", index["artists"])
+
+    def test_reviewed_p_funk_artist_homonym_survives(self):
+        article = entry("P-Funk @ Bataclan, Paris - January 1st, 2026",
+                        ["Concert Review", "P-Funk"])
+        index = build_index([article])
+        self.assertIn("p-funk", index["artists"])
+        self.assertIn("Parliament Funkadelic", index["artists"]["p-funk"]["al"])
+
+    def test_artist_name_not_genre_alias(self):
+        from concert_calendar.genres import canonicalize_genre_term
+        self.assertIsNone(canonicalize_genre_term("Parliament-Funkadelic"))
+        self.assertEqual("P-Funk", canonicalize_genre_term("P Funk"))
+
     def test_revisit_collaboration_seeds_both_labeled_artists(self):
         article = entry(
             "Keb' Mo' and Pynk Beard Revisit Bring It On Home",
