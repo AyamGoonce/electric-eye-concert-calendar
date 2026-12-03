@@ -62,7 +62,8 @@ def _provider_id(provider, record, identity):
     return None
 
 
-def load_corroborated_cache(cache_dir=CACHE_DIR):
+def load_corroborated_cache(cache_dir=CACHE_DIR, *, diagnostics=None):
+    rejected = Counter()
     caches = {provider: _read_cache(Path(cache_dir) / f"{provider}.json")
               for provider in PROVIDERS}
     identities = set().union(*(cache.keys() for cache in caches.values()))
@@ -71,8 +72,10 @@ def load_corroborated_cache(cache_dir=CACHE_DIR):
         # Distinctive, exact names only. Short/common single words need
         # stronger identity linkage than independent genre agreement.
         if not isinstance(identity, str) or not _safe_standalone_name(identity):
+            rejected['unsafe_identity'] += 1
             continue
         if len(identity) < 6 or len(identity.split()) < 2:
+            rejected['insufficient_name_distinctiveness'] += 1
             continue
         records = {p: cache.get(identity) for p, cache in caches.items()}
         votes = {}
@@ -102,28 +105,51 @@ def load_corroborated_cache(cache_dir=CACHE_DIR):
                 conflict = True
                 break
             votes[provider] = {"genre": genre, "id": provider_id}
-        if conflict or len(votes) < 2 or len({v["genre"] for v in votes.values()}) != 1:
+        if conflict:
+            rejected['invalid_or_ambiguous_evidence'] += 1
+            continue
+        if len(votes) < 2:
+            rejected['insufficient_provider_votes'] += 1
+            continue
+        if len({v['genre'] for v in votes.values()}) != 1:
+            rejected['provider_genre_disagreement'] += 1
             continue
         accepted[identity] = {"genre": next(iter(votes.values()))["genre"],
                               "providers": votes}
+    if diagnostics is not None:
+        diagnostics.update(candidate_identities=len(identities),
+                           provider_records={p: len(c) for p, c in caches.items()},
+                           rejected_identities=dict(sorted(rejected.items())))
     return accepted
 
 
 def enrich_from_research_cache(events, report, cache_dir=CACHE_DIR):
     """Fill only genuine no-evidence standalone rows; keep audit accounting exact."""
-    records = load_corroborated_cache(cache_dir)
+    diagnostics = {}
+    records = load_corroborated_cache(cache_dir, diagnostics=diagnostics)
+    event_rejections = Counter()
     reviewed = load_reviewed_mappings() if records else None
     assignments = []
     counts = Counter()
     for event in events:
-        if (event.genre_public or event.genre or event.genre_evidence
-            or event.festival_name or event.co_headliners or event.openers
-            or not _safe_standalone_name(event.headliner)
-            or (event.event_title and _identity(event.event_title) != _identity(event.headliner))):
-            continue
         key = _identity(event.headliner)
         record = records.get(key)
-        if not record or mapping_for_artist(event.headliner, reviewed):
+        if not record:
+            continue
+        if event.genre_public or event.genre or event.genre_evidence:
+            event_rejections['existing_genre_evidence'] += 1
+            continue
+        if event.festival_name or event.co_headliners or event.openers:
+            event_rejections['multiartist_or_festival'] += 1
+            continue
+        if not _safe_standalone_name(event.headliner):
+            event_rejections['unsafe_headliner'] += 1
+            continue
+        if event.event_title and _identity(event.event_title) != key:
+            event_rejections['different_event_title'] += 1
+            continue
+        if mapping_for_artist(event.headliner, reviewed):
+            event_rejections['reviewed_mapping'] += 1
             continue
         event.genre_public = record["genre"]
         event.genre_method = METHOD
@@ -147,7 +173,9 @@ def enrich_from_research_cache(events, report, cache_dir=CACHE_DIR):
         report.update(genre_coverage_breakdowns(events))
     report[METHOD] = count
     report["external_research_cache"] = {
+        **diagnostics,
         "eligible_identities": len(records), "assigned_events": count,
+        "matched_event_rejections": dict(sorted(event_rejections.items())),
         "assignments": assignments,
         "policy": "exact distinctive multiword identity; two agreeing provider IDs; no ambiguity or existing evidence",
     }

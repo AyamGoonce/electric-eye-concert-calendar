@@ -37,6 +37,10 @@ class IndependentGenreCacheTests(unittest.TestCase):
             self.assertEqual(METHOD, items[0].genre_method)
             self.assertEqual("Rock / Indie / Punk", items[1].genre_public)
             self.assertEqual(0, report["blank"])
+            diagnostics = report["external_research_cache"]
+            self.assertEqual(1, diagnostics["candidate_identities"])
+            self.assertEqual({"existing_genre_evidence": 1}, diagnostics["matched_event_rejections"])
+            self.assertEqual({}, diagnostics["rejected_identities"])
             audit = genre_release_audit(items, report, [])
             self.assertEqual([], audit["provenance_defects"])
 
@@ -45,7 +49,9 @@ class IndependentGenreCacheTests(unittest.TestCase):
             root = Path(directory)
             self.seed(root)
             self.write(root, "wikidata", {"artist": "Example Artist", "status": "ambiguous_identity"})
-            self.assertEqual({}, load_corroborated_cache(root))
+            diagnostics = {}
+            self.assertEqual({}, load_corroborated_cache(root, diagnostics=diagnostics))
+            self.assertEqual({"invalid_or_ambiguous_evidence": 1}, diagnostics["rejected_identities"])
 
     def test_missing_corrupt_or_single_provider_cache_is_optional(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -64,3 +70,5 @@ class IndependentGenreCacheTests(unittest.TestCase):
             report = {"total": 1, "populated": 0, "blank": 1, "blank_no_raw": 1}
             enrich_from_research_cache([event], report, root)
             self.assertIsNone(event.genre_public)
+            self.assertEqual({"multiartist_or_festival": 1},
+                             report["external_research_cache"]["matched_event_rejections"])
