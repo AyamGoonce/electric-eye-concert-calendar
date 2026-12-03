@@ -1081,6 +1081,12 @@ def build(args) -> int:
         "published_at": published_at,
         "state_bootstrapped": previous_state is None,
         "genre_report": pipeline_report.genre_report,
+        "published_genre_report": {
+            "total": len(events_data),
+            "populated": sum(bool(event.get("x")) for event in events_data),
+            "blank": sum(not event.get("x") for event in events_data),
+            "coverage_percentage": round(100 * sum(bool(event.get("x")) for event in events_data) / len(events_data), 2) if events_data else 0,
+        },
         "change_report": change_report,
         "content_index": {
             **content_result,
@@ -1136,7 +1142,8 @@ def write_github_outputs(report: dict) -> None:
             if key != "details":
                 output.write(f"{key}={value}\n")
         for key in ("populated", "blank", "coverage_percentage", "conflict_count"):
-            output.write(f"genre_{key}={report['genre_report'][key]}\n")
+            genre_metrics = report.get("published_genre_report", report["genre_report"]) if key != "conflict_count" else report["genre_report"]
+            output.write(f"genre_{key}={genre_metrics[key]}\n")
 
 
 def git_timestamp(repository: Path, relative_path: Path) -> int:
