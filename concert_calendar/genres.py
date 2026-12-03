@@ -557,6 +557,16 @@ REVIEWED_MAPPING_ALIASES = {
     normalize_artist_component("2026 LE SSERAFIM TOUR ‘PUREFLOW’ IN PARIS"): "le sserafim",
     normalize_artist_component("DEXYS MIDNIGHT RUNNERS"): "dexys",
     normalize_artist_component("Renan Luce - Joue Repenti"): "renan luce",
+    normalize_artist_component("Baptiste Ventadour - Le Petit Bain, Paris"): normalize_artist_component("Baptiste Ventadour"),
+    normalize_artist_component("Hugo Barriol - Le Trabendo, Paris"): normalize_artist_component("Hugo Barriol"),
+    normalize_artist_component("Camel Power Club in Paris"): normalize_artist_component("Camel Power Club"),
+    normalize_artist_component("sophia stel: the greatest tour of all time"): normalize_artist_component("Sophia Stel"),
+    normalize_artist_component("Whethan | WAREHOUSE.WAVS tour"): normalize_artist_component("Whethan"),
+    normalize_artist_component("Girls in Hawaii + 1ère partie"): normalize_artist_component("Girls in Hawaii"),
+    normalize_artist_component("Elliott Murphy & Band"): normalize_artist_component("Elliott Murphy"),
+    normalize_artist_component("U.D.O"): normalize_artist_component("U.D.O."),
+    normalize_artist_component("Bibi Club (Can)"): normalize_artist_component("Bibi Club"),
+    normalize_artist_component("Jonathan Personne (Can)"): normalize_artist_component("Jonathan Personne"),
 }
 
 
@@ -661,6 +671,9 @@ def mapping_for_artist(name: str, mappings: dict) -> dict | None:
     identity = normalize_artist_component(
         genre_lookup_artist_identity(name)
     )
+    direct = mappings["overrides"].get(identity) or mappings["artists"].get(identity)
+    if direct:
+        return direct
     identity = REVIEWED_MAPPING_ALIASES.get(identity, identity)
     return mappings["overrides"].get(identity) or mappings["artists"].get(identity)
 
@@ -753,7 +766,8 @@ def enrich_event_genres(events: list[ConcertEvent], mapping_path: Path | None = 
         artist_id = normalize_artist_component(
             genre_lookup_artist_identity(event.headliner)
         )
-        mapped_artist_id = REVIEWED_MAPPING_ALIASES.get(artist_id, artist_id)
+        mapped_artist_id = (artist_id if artist_id in mappings["artists"] or artist_id in mappings["overrides"]
+                            else REVIEWED_MAPPING_ALIASES.get(artist_id, artist_id))
         override = mappings["overrides"].get(mapped_artist_id)
         artist = mappings["artists"].get(mapped_artist_id)
 
