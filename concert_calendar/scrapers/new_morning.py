@@ -11,6 +11,7 @@ from concert_calendar.event_images import (
     element_image_url,
 )
 from concert_calendar.models import ConcertEvent
+from concert_calendar.genres import map_raw_genres
 
 
 SOURCE_NAME = "New Morning"
@@ -302,6 +303,19 @@ def _detail_performers(session, detail_url, raw_title):
     )
 
 
+def explicit_card_genre(card):
+    """Use only dedicated genre fields, never arbitrary programme prose."""
+    values = []
+    for node in [card, *card.select("[data-genre], [itemprop='genre'], .event-genre, .agenda-item-genre")]:
+        raw = node.get("data-genre") or node.get("content")
+        if not raw and node is not card:
+            raw = node.get_text(" ", strip=True)
+        if isinstance(raw, str) and raw.strip() and map_raw_genres(raw):
+            values.append(raw.strip())
+    unique = list(dict.fromkeys(values))
+    return unique[0] if len(unique) == 1 else None
+
+
 def parse_card(link, session=None):
     href = clean_text(link.get("href"))
     match = EVENT_PATH_PATTERN.match(href)
@@ -382,7 +396,7 @@ def parse_card(link, session=None):
         openers=None,
         co_headliners=None,
         promoters=None,
-        genre=None,
+        genre=explicit_card_genre(card),
         facebook_event_url=None,
         ticket_url=detail_url,
         festival_name=festival_name,
