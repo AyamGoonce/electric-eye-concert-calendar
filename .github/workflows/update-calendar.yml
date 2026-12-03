@@ -1,6 +1,7 @@
 name: Update Electric Eye Concert Calendar
 
 on:
+  # 2026-12-03: trigger guarded recovery after verified playlist-index regression correction.
   # 2026-12-02: verified AEG Zenith La Villette venue parsing and retained-ID diagnostics.
   # 2026-12-02: rerun verified retained-route recovery after complete test-fixture accounting.
   # 2026-12-02: guarded retry with verified cross-source retained-route continuity.
