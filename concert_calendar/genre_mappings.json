@@ -14648,6 +14648,15 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
       "notes": "Electronic recording artist whose production spans electronic music and hyperpop."
+    },
+    {
+      "artist": "Acid Gras",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Apple Music and MusicBrainz independent research run 47207002563",
+      "evidence_type": "corroborated_structured_genre",
+      "review_date": "2026-12-03",
+      "evidence_url": "https://musicbrainz.org/artist/57d42a12-972d-492d-9877-905be66b29de",
+      "notes": "Exact artist name; Apple artist ID 1661086400 (Rock); MusicBrainz garage punk. Research artifact 15775943006; Bandcamp unavailable, Wikidata unresolved."
     }
   ],
   "overrides": [

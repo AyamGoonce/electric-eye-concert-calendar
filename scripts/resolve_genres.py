@@ -926,7 +926,10 @@ def resolve_calendar_consensus(
     if cache_paths:
         provider_caches = [_load_provider_cache(path) for path in cache_paths.values()]
         # Unqueried identities come first; cached results still inform the report.
-        ordered.sort(key=lambda identity: all(identity in cache for cache in provider_caches))
+        ordered.sort(key=lambda identity: (
+            sum(identity in cache for cache in provider_caches),
+            -counts[identity], names[identity].casefold(),
+        ))
     if limit is not None:
         ordered = ordered[:limit]
 

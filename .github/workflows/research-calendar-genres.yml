@@ -39,7 +39,7 @@ jobs:
         shell: bash
         run: |
           asset="$(python -c 'import json,re,pathlib; p=pathlib.Path("published/proof/calendar-current.js"); m=json.loads(re.search(r"Object.freeze\((\{.*?\})\)",p.read_text()).group(1)); print(p.parent / pathlib.Path(m["data"]).name)')"
-          python scripts/resolve_genres.py "$asset" --consensus --limit 40 --cache-dir output/independent-genre-cache --output output/independent-genre-review.json
+          python scripts/resolve_genres.py "$asset" --consensus --providers musicbrainz,apple,wikidata --limit 40 --cache-dir output/independent-genre-cache --output output/independent-genre-review.json
       - name: Upload research evidence for review
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

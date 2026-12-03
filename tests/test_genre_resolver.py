@@ -372,6 +372,22 @@ class GenreResolverTests(unittest.TestCase):
                 "apple,definitely-not-a-provider"
             )
 
+    def test_research_queue_prioritizes_unattempted_over_partial_cache(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            asset = root / "calendar.js"
+            asset.write_text("window.ElectricEyeConcertData = Object.freeze(" +
+                json.dumps([{"h": "High Impact", "x": []}] * 5 +
+                           [{"h": "New Artist", "x": []}]) + ");", encoding="utf-8")
+            (root / "apple.json").write_text(json.dumps({"high impact": {"status": "unresolved"}}))
+            with patch("concert_calendar.genres.mapping_for_artist", return_value=None), patch.object(
+                resolver, "resolve_artist_consensus",
+                return_value={"artist": "New Artist", "status": "unresolved", "genre": None}
+            ) as research:
+                resolver.resolve_calendar_consensus(asset, providers=("apple", "bandcamp"),
+                                                     cache_dir=root, limit=1)
+            self.assertEqual("New Artist", research.call_args.args[0])
+
     def test_bulk_consensus_ranks_high_impact_identities_first(self):
         import tempfile
 
