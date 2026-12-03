@@ -431,7 +431,10 @@
       "evidence_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
-      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule."
+      "notes": "Exact published billing; broad genre selected from established artist identity or explicit repertoire. Not a general substring rule.",
+      "secondary_genres": [
+        "World / Latin"
+      ]
     },
     {
       "artist": "Stormy",
@@ -656,7 +659,10 @@
       "evidence_url": "https://www.larousse.fr/encyclopedie/groupe-musical/FFF/155154",
       "evidence_type": "editorial_review",
       "review_date": "2026-12-03",
-      "notes": "Exact French band identity; funk-rock fusion, with funk selected as the broad calendar bucket."
+      "notes": "Exact French band identity; funk-rock fusion, with funk selected as the broad calendar bucket.",
+      "secondary_genres": [
+        "Rock / Indie / Punk"
+      ]
     },
     {
       "artist": "[Changement De Date] Ghøstkid",
@@ -1923,7 +1929,11 @@
       "evidence_url": "https://musicbrainz.org/artist/1582a5b8-538e-45e7-9ae4-4099439a0e79",
       "evidence_type": "weighted_exact_artist_tag_consensus",
       "review_date": "2026-08-27",
-      "notes": "Exact artist identity; weighted tags: {'Folk / Country': 1, 'Pop': 1, 'R&B / Soul / Funk': 1, 'Rock / Indie / Punk': 3}."
+      "notes": "Exact artist identity; weighted tags: {'Folk / Country': 1, 'Pop': 1, 'R&B / Soul / Funk': 1, 'Rock / Indie / Punk': 3}.",
+      "secondary_genres": [
+        "Folk / Country",
+        "R&B / Soul / Funk"
+      ]
     },
     {
       "artist": "BEN L'ONCLE SOUL",
