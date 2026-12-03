@@ -40,6 +40,19 @@ class WatchdogTests(unittest.TestCase):
     def test_recent_failed_run_starts_cooldown(self):
         self.assertEqual(decide(pointer(8), runs(run("completed", 1)), NOW)["action"], "cooldown")
 
+    def test_failed_scheduled_run_does_not_delay_stale_recovery(self):
+        failed = dict(run("completed", 0.5), event="schedule", conclusion="failure")
+        self.assertEqual(decide(pointer(8), runs(failed), NOW)["action"], "recover")
+
+    def test_failed_push_run_does_not_delay_stale_recovery(self):
+        failed = dict(run("completed", 0.5), event="push", conclusion="failure")
+        self.assertEqual(decide(pointer(8), runs(failed), NOW)["action"], "recover")
+
+    def test_failed_dispatch_still_throttles_recovery(self):
+        failed = dict(run("completed", 0.5), event="workflow_dispatch", conclusion="failure")
+        scheduled = dict(run("completed", 0.1), event="schedule", conclusion="failure")
+        self.assertEqual(decide(pointer(8), runs(failed, scheduled), NOW)["action"], "cooldown")
+
     def test_recent_success_with_unmoved_pointer_starts_cooldown(self):
         self.assertEqual(decide(pointer(8), runs(run("completed", 1.5)), NOW)["action"], "cooldown")
 
