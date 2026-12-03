@@ -14632,6 +14632,22 @@
       "evidence_type": "editorial_review",
       "review_date": "2026-08-27",
       "notes": "Exact current event identity; official/current billing description and reviewed catalog support World / Latin as the defensible broad presentation bucket."
+    },
+    {
+      "artist": "Bryan Adams",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Established Canadian rock singer-songwriter; broad rock classification."
+    },
+    {
+      "artist": "2hollis",
+      "genre": "Electronic",
+      "evidence_source": "Electric Eye editorial classification — established recording artist",
+      "evidence_type": "editorial_review",
+      "review_date": "2026-12-03",
+      "notes": "Electronic recording artist whose production spans electronic music and hyperpop."
     }
   ],
   "overrides": [

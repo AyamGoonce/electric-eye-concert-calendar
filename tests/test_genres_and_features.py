@@ -96,6 +96,19 @@ class GenreEnrichmentTests(unittest.TestCase):
         self.assertEqual(1, report["coverage_by_method"]["unclassified"])
         self.assertEqual(2, next(row["total"] for row in report["coverage_by_promoter"] if row["name"] == "A"))
 
+    def test_reviewed_programme_repertoire_is_venue_scoped(self):
+        items = [
+            event(headliner="Disney en Concert", venue="Le Zénith Paris – La Villette"),
+            event(headliner="Mardi Jazz!", venue="Le Pop-Up du Label"),
+            event(headliner="Disney en Concert", venue="Unrelated Venue"),
+            event(headliner="Interstellar Live", venue="Adidas Arena", genre="Rock"),
+        ]
+        enrich_event_genres(items)
+        self.assertEqual("Soundtracks / Film & Gaming", items[0].genre_public)
+        self.assertEqual("Jazz / Blues", items[1].genre_public)
+        self.assertIsNone(items[2].genre_public)
+        self.assertEqual("Rock / Indie / Punk", items[3].genre_public)
+
     def test_public_vocabulary_is_exactly_closed(self):
         self.assertEqual((
             "Comedy / Spoken Word", "Electronic", "Folk / Country", "Chanson Française / Variétés",

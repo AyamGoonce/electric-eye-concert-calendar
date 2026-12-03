@@ -590,6 +590,7 @@ REVIEWED_MAPPING_ALIASES = {
     normalize_artist_component("Girls in Hawaii + 1ère partie"): normalize_artist_component("Girls in Hawaii"),
     normalize_artist_component("Elliott Murphy & Band"): normalize_artist_component("Elliott Murphy"),
     normalize_artist_component("U.D.O"): normalize_artist_component("U.D.O."),
+    normalize_artist_component("Xena & Oaklander"): normalize_artist_component("Xeno & Oaklander"),
     normalize_artist_component("Bibi Club (Can)"): normalize_artist_component("Bibi Club"),
     normalize_artist_component("Jonathan Personne (Can)"): normalize_artist_component("Jonathan Personne"),
 }
@@ -616,6 +617,29 @@ def infer_venue_genre(event: ConcertEvent, evidence: list[dict] | None = None) -
         return "Jazz / Blues"
 
     return None
+
+
+# Exact programme titles observed in the published inventory. These describe
+# repertoire rather than artist identities. Venue scoping avoids homonyms.
+REVIEWED_PROGRAMME_GENRES = {
+    ("le zenith paris – la villette", "disney en concert"): "Soundtracks / Film & Gaming",
+    ("adidas arena", "interstellar live"): "Soundtracks / Film & Gaming",
+    ("salle pleyel", "intouchables en cine-concert"): "Soundtracks / Film & Gaming",
+    ("salle pleyel", "louis de funes en cine-concert"): "Soundtracks / Film & Gaming",
+    ("le pop-up du label", "mardi jazz!"): "Jazz / Blues",
+    ("maison de l'ocean", "candlelight : hommage a hans zimmer"): "Soundtracks / Film & Gaming",
+    ("institut national des jeunes aveugles", "candlelight : mozart & chopin"): "Classical / Orchestral",
+}
+
+
+def infer_reviewed_programme_genre(event: ConcertEvent) -> str | None:
+    venue = normalize_raw(event.venue or "")
+    titles = {normalize_raw(value) for value in (event.event_title, event.headliner) if value}
+    matches = {
+        REVIEWED_PROGRAMME_GENRES[(venue, title)]
+        for title in titles if (venue, title) in REVIEWED_PROGRAMME_GENRES
+    }
+    return next(iter(matches)) if len(matches) == 1 else None
 
 
 def infer_context_genre(event: ConcertEvent) -> str | None:
@@ -889,6 +913,11 @@ def enrich_event_genres(events: list[ConcertEvent], mapping_path: Path | None = 
             event.genre_public = tribute_genre
             event.genre_method = "event_context"
             event.genre_source = "official live tribute repertoire"
+            stats["event_context"] += 1
+        elif programme_genre := infer_reviewed_programme_genre(event):
+            event.genre_public = programme_genre
+            event.genre_method = "event_context"
+            event.genre_source = "reviewed venue-scoped programme repertoire"
             stats["event_context"] += 1
         elif venue_genre := infer_venue_genre(event, evidence):
             event.genre_public = venue_genre

@@ -131,6 +131,10 @@ GENRE_RULES = {
     "Rock / Indie / Punk": ("rock", "punk", "indie", "shoegaze", "grunge", "new wave", "goth"),
     "Pop": ("pop", "hyperpop", "k-pop"),
     "Comedy / Spoken Word": ("comedy",),
+    "Classical / Orchestral": ("classical music", "classical", "opera"),
+    "Soundtracks / Film & Gaming": ("soundtrack", "film music", "video game music"),
+    "Musicals / Musical Theatre": ("musical theatre", "musical theater", "show tunes"),
+    "Experimental / Avant-Garde": ("experimental music", "avant-garde"),
 }
 
 
@@ -883,15 +887,19 @@ def resolve_calendar_consensus(
         ),
     )
 
-    if limit is not None:
-        ordered = ordered[:limit]
-
     cache_paths = None
     if cache_dir is not None:
         cache_paths = {
             provider: cache_dir / f"{provider}.json"
             for provider in providers
         }
+
+    if cache_paths:
+        provider_caches = [_load_provider_cache(path) for path in cache_paths.values()]
+        # Unqueried identities come first; cached results still inform the report.
+        ordered.sort(key=lambda identity: all(identity in cache for cache in provider_caches))
+    if limit is not None:
+        ordered = ordered[:limit]
 
     rows = []
 
