@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-03T17:56:26Z",
+  "generatedAt": "2026-12-03T20:56:51Z",
   "structuralLabels": [
     "ad",
     "advertisement",
@@ -18976,9 +18976,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse Ed Davis",
         "Jesse ‘Ed’ Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse \"Ed\" Davis",
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -30355,10 +30355,10 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L",
         "P.I.L.",
-        "PIL",
+        "P.I.L",
         "PiL",
+        "PIL",
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
@@ -34200,8 +34200,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -38391,8 +38391,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E Street Band",
         "E-Street Band",
+        "E Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
