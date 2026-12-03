@@ -253,12 +253,19 @@ class GenreEnrichmentTests(unittest.TestCase):
         enrich_event_genres([item])
         self.assertIsNone(item.genre_public)
 
-    def test_known_cross_bucket_identities_remain_blank(self):
+    def test_unresolved_cross_bucket_identities_remain_blank(self):
         items = [event(headliner=name) for name in (
-            "Gildaa", "Alma Rechtman", "Saint Levant", "FFF",
+            "Gildaa", "Saint Levant",
         )]
         enrich_event_genres(items)
         self.assertTrue(all(item.genre_public is None for item in items))
+
+    def test_reviewed_crossover_identities_are_classified(self):
+        items = [event(headliner=name) for name in ("FFF", "Alma Rechtman")]
+        enrich_event_genres(items)
+        self.assertEqual("R&B / Soul / Funk", items[0].genre_public)
+        self.assertEqual("Pop", items[1].genre_public)
+        self.assertTrue(all(item.genre_method == "artist_mapping" for item in items))
 
     def test_reviewed_dominant_rock_identities_are_classified(self):
         items = [event(headliner=name) for name in ("Asaf Avidan", "Ben Harper")]
