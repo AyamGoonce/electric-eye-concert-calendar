@@ -1,6 +1,6 @@
 (function(){
   "use strict";
-  var manifest = Object.freeze({"data":"venue-data.e803e73a13e36e1a.js","sha256":"e803e73a13e36e1af43ed01d9e159ccd08bea06caa956bdd4e0852a52ca1f197","count":180});
+  var manifest = Object.freeze({"data":"venue-data.d99d6a24febae17d.js","sha256":"d99d6a24febae17d9bed57dee6166ddd4c66a70e0a66b692b5fa46de73253eb3","count":179});
   var currentSource = document.currentScript && document.currentScript.src;
   window.ElectricEyeVenueManifest = manifest;
   document.dispatchEvent(new CustomEvent("ee:venue-manifest-ready", {detail:manifest}));
