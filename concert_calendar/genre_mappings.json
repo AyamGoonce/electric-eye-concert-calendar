@@ -14657,6 +14657,36 @@
       "review_date": "2026-12-03",
       "evidence_url": "https://musicbrainz.org/artist/57d42a12-972d-492d-9877-905be66b29de",
       "notes": "Exact artist name; Apple artist ID 1661086400 (Rock); MusicBrainz garage punk. Research artifact 15775943006; Bandcamp unavailable, Wikidata unresolved."
+    },
+    {
+      "artist": "Cowboy Hunters",
+      "genre": "Rock / Indie / Punk",
+      "evidence_source": "MusicBrainz and Apple Music; InfoConcert confirms Glasgow punk duo and Paris performance",
+      "evidence_url": "https://www.infoconcert.com/concerts/concert-cowboy-hunters-paris-1978863",
+      "evidence_type": "corroborated_structured_genre",
+      "notes": "Research artifact 15778455127: MBID 67f4da94-37f3-4355-8b4e-f84d7d596857; Apple 1642494064.",
+      "review_date": "2026-12-03"
+    },
+    {
+      "artist": "Crossed Feelings",
+      "genre": "Pop",
+      "evidence_source": "MusicBrainz, Apple Music and FGO-Barbara programme",
+      "evidence_url": "https://shotgun.live/fr/events/crossed-feelings-release-party",
+      "evidence_type": "corroborated_structured_genre",
+      "notes": "Research artifact 15778455127: MBID d5c5f375-f414-40c1-9954-f18cec2d4242; Apple 1850154605. Official programme describes pop and electronic music.",
+      "review_date": "2026-12-03",
+      "secondary_genres": [
+        "Electronic"
+      ]
+    },
+    {
+      "artist": "Blooming Discord",
+      "genre": "Metal / Hard Rock",
+      "evidence_source": "La Boule Noire official programme and Apple Music",
+      "evidence_url": "https://laboule-noire.fr/blooming-discord/",
+      "evidence_type": "official_programme",
+      "notes": "Official programme explicitly describes modern alternative metal; Apple artist 1427442320.",
+      "review_date": "2026-12-03"
     }
   ],
   "overrides": [
