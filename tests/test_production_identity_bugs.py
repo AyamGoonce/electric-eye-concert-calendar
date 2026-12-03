@@ -24,6 +24,14 @@ class ProductionIdentityBugsTests(unittest.TestCase):
         self.assertEqual(["Another Artist"], result.co_headliners)
         self.assertIn("Xena & Oaklander", result.identity_aliases)
 
+    def test_digit_h_artist_name_is_not_performance_time(self):
+        from concert_calendar.deduplication import _performance_times, _performance_conflict
+        a = ConcertEvent("2027-04-21", "2hollis", "Venue", "Paris", "75")
+        b = ConcertEvent("2027-04-21", "2hollis", "Venue", "Paris", "75", start_time="20:00")
+        self.assertEqual(set(), _performance_times(a))
+        self.assertEqual({1200}, _performance_times(b))
+        self.assertFalse(_performance_conflict(a, b))
+
     def test_reviewed_2hollis_duplicate_preserves_venue_ticket(self):
         from concert_calendar.deduplication import _reconcile_verified_publication_survivors
         venue = "Le Zénith Paris – La Villette"

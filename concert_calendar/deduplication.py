@@ -1880,7 +1880,7 @@ def _performance_times(event: ConcertEvent) -> set[int]:
     return {int(m[1]) * 60 + int(m[2] or 0)
             for value in values
             for m in re.finditer(
-                r"(?<!\w)([01]?\d|2[0-3])\s*[:h]\s*([0-5]\d)?(?!\d)",
+                r"(?<!\w)([01]?\d|2[0-3])\s*[:h]\s*([0-5]\d)?(?!\w)",
                 value,
                 re.IGNORECASE,
             )}
@@ -3026,7 +3026,7 @@ def _wrapper_identity_evidence(event):
 REVIEWED_CALENDAR_HEADLINER_ALIASES = {
     "bootleg beatles": "The Bootleg Beatles",
     "the bootleg beatles": "The Bootleg Beatles",
-    "xena & oaklander": "Xeno & Oaklander",
+    "xena and oaklander": "Xeno & Oaklander",
 }
 
 REVIEWED_CALENDAR_MULTI_ARTIST_BILLS = {
