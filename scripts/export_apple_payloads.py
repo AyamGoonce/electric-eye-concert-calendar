@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -326,6 +326,32 @@ def main() -> int:
     except Exception as error:
         print("Archive recovery unavailable:", error, file=sys.stderr)
 
+    media_path = Path("archive-site/proof/apple-cross-media-queue.json")
+    media_state = {}
+    if media_path.exists():
+        try:
+            media_state = json.loads(media_path.read_text(encoding="utf-8")).get("queries", {})
+            if not isinstance(media_state, dict):
+                media_state = {}
+        except (OSError, ValueError, AttributeError):
+            print("Cross-media state unreadable", file=sys.stderr)
+    try:
+        for pid, payload in enrich_cross_media(best, media_state).items():
+            best[pid] = (best[pid][0], payload)
+            methods[pid] = methods.get(pid, "Apps Script export") + " + cross-media"
+    except Exception as error:
+        print("Cross-media enrichment unavailable:", error, file=sys.stderr)
+
+    # Audit all outgoing Apple music and movie links, including recovered ones.
+    # Preserve pre-existing READ links; no unverified book link is added.
+    for _, payload in best.values():
+        for group in payload.get("categories", []):
+            for item in group.get("items", []):
+                if group.get("category") in {"LISTEN", "WATCH"}:
+                    tracked = affiliate_link(item.get("url") or item.get("canonicalAppleUrl"), group["category"])
+                    if tracked:
+                        item["url"] = tracked
+
     output_dir = OUTPUT_DIR
     output_dir.mkdir(parents=True, exist_ok=True)
     temp_dir = output_dir / ".apple-payloads.tmp"
@@ -378,6 +404,11 @@ def main() -> int:
 
     (temp_dir / "apple-recovery-queue.json").write_text(
         json.dumps({"schemaVersion": 1, "artists": queue}, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+
+    (temp_dir / "apple-cross-media-queue.json").write_text(
+        json.dumps({"schemaVersion": 1, "queries": media_state}, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
 
