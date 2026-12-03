@@ -36,6 +36,11 @@ ROOT_TO_PUBLIC = {
     "World": "World / Latin",
     "Chanson Française": "Chanson Française / Variétés",
     "Comedy / Spoken Word": "Comedy / Spoken Word",
+    "Classical": "Classical / Orchestral",
+    "Soundtrack": "Soundtracks / Film & Gaming",
+    "Musical Theatre": "Musicals / Musical Theatre",
+    "Experimental": "Experimental / Avant-Garde",
+    "Avant-Garde": "Experimental / Avant-Garde",
 }
 
 

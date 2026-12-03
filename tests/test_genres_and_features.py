@@ -102,6 +102,7 @@ class GenreEnrichmentTests(unittest.TestCase):
             "Hip-hop / Rap", "Jazz / Blues", "Metal / Hard Rock", "Pop",
             "R&B / Soul / Funk", "Reggae / Dub / Ska",
             "Rock / Indie / Punk", "World / Latin",
+            "Classical / Orchestral", "Soundtracks / Film & Gaming", "Musicals / Musical Theatre", "Experimental / Avant-Garde",
         ), PUBLIC_GENRES)
         self.assertEqual(len(PUBLIC_GENRES), len(set(PUBLIC_GENRES)))
 

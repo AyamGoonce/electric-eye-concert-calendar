@@ -32,6 +32,10 @@ SAFE_BROAD_FALLBACKS = {
     "Chanson Française / Variétés": "Chanson Française",
     "Reggae / Dub / Ska": "Reggae / Dub / Ska",
     "Comedy / Spoken Word": "Comedy / Spoken Word",
+    "Classical / Orchestral": "Classical",
+    "Soundtracks / Film & Gaming": "Soundtrack",
+    "Musicals / Musical Theatre": "Musical Theatre",
+    "Experimental / Avant-Garde": "Experimental",
 }
 
 

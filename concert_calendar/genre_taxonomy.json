@@ -20,7 +20,10 @@
     "Avant-Garde",
     "Experimental",
     "Lo-Fi",
-    "New Age"
+    "New Age",
+    "Classical",
+    "Soundtrack",
+    "Musical Theatre"
   ],
   "genres": [
     {
@@ -624,7 +627,9 @@
     {
       "name": "Experimental",
       "parent": null,
-      "aliases": []
+      "aliases": [
+        "Experimental / Avant-Garde"
+      ]
     },
     {
       "name": "Experimental Hip-Hop",
@@ -1737,7 +1742,8 @@
       "parent": null,
       "aliases": [
         "Classical Music",
-        "Musique classique"
+        "Musique classique",
+        "Classical / Orchestral"
       ]
     },
     {
@@ -1747,7 +1753,8 @@
         "Soundtracks",
         "Bande originale",
         "Original Soundtrack",
-        "Original Motion Picture Soundtrack"
+        "Original Motion Picture Soundtrack",
+        "Soundtracks / Film & Gaming"
       ]
     },
     {
@@ -1761,12 +1768,13 @@
     },
     {
       "name": "Musical Theatre",
-      "parent": "Soundtrack",
+      "parent": null,
       "aliases": [
         "Musical",
         "Musicals",
         "Musical Theater",
-        "Show Tunes"
+        "Show Tunes",
+        "Musicals / Musical Theatre"
       ]
     }
   ],

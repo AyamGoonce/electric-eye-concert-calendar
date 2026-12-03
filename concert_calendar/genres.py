@@ -115,9 +115,31 @@ PUBLIC_GENRES = (
     "Hip-hop / Rap", "Jazz / Blues", "Metal / Hard Rock", "Pop",
     "R&B / Soul / Funk", "Reggae / Dub / Ska", "Rock / Indie / Punk",
     "World / Latin",
+    "Classical / Orchestral", "Soundtracks / Film & Gaming", "Musicals / Musical Theatre", "Experimental / Avant-Garde",
 )
 
 EXACT_RAW_MAPPINGS = {
+    "classique": "Classical / Orchestral",
+    "musique classique": "Classical / Orchestral",
+    "classical": "Classical / Orchestral",
+    "classical music": "Classical / Orchestral",
+    "musique symphonique": "Classical / Orchestral",
+    "opera": "Classical / Orchestral",
+    "musique de films": "Soundtracks / Film & Gaming",
+    "musique de film": "Soundtracks / Film & Gaming",
+    "film music": "Soundtracks / Film & Gaming",
+    "soundtrack": "Soundtracks / Film & Gaming",
+    "soundtracks": "Soundtracks / Film & Gaming",
+    "video game music": "Soundtracks / Film & Gaming",
+    "musique de jeux video": "Soundtracks / Film & Gaming",
+    "musical theatre": "Musicals / Musical Theatre",
+    "musical theater": "Musicals / Musical Theatre",
+    "comedie musicale": "Musicals / Musical Theatre",
+    "musical": "Musicals / Musical Theatre",
+    "experimental": "Experimental / Avant-Garde",
+    "musique experimentale": "Experimental / Avant-Garde",
+    "avant-garde": "Experimental / Avant-Garde",
+    "avant garde": "Experimental / Avant-Garde",
     # Only exact taxonomy labels: never search arbitrary biography prose.
     "drum and bass": "Electronic",
     "drum & bass": "Electronic",
@@ -388,6 +410,9 @@ def map_raw_genre(value: str | None) -> str | None:
         "World": "World / Latin", "Chanson Française": "Chanson Française / Variétés",
         "Reggae / Dub / Ska": "Reggae / Dub / Ska",
         "Comedy / Spoken Word": "Comedy / Spoken Word",
+        "Classical": "Classical / Orchestral", "Soundtrack": "Soundtracks / Film & Gaming",
+        "Musical Theatre": "Musicals / Musical Theatre",
+        "Experimental": "Experimental / Avant-Garde", "Avant-Garde": "Experimental / Avant-Garde",
     }
     return roots.get(chain[-1]) if chain else None
 

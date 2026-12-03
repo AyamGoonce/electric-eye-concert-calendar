@@ -14,6 +14,11 @@ class GenreRawGapCompletionTests(unittest.TestCase):
             "Musique orientale": ["World / Latin"],
             "Musique celtique": ["World / Latin"],
             "Zouk": ["World / Latin"],
+            "Musique de Films": ["Soundtracks / Film & Gaming"],
+            "MUSIQUE CLASSIQUE": ["Classical / Orchestral"],
+            "Classique": ["Classical / Orchestral"],
+            "Comédie musicale": ["Musicals / Musical Theatre"],
+            "Musique expérimentale": ["Experimental / Avant-Garde"],
         }
 
         for raw, expected in cases.items():
@@ -23,9 +28,6 @@ class GenreRawGapCompletionTests(unittest.TestCase):
     def test_ambiguous_or_non_genre_labels_remain_unresolved(self):
         for raw in (
             "POP ROCK FOLK",
-            "Musique de Films",
-            "MUSIQUE CLASSIQUE",
-            "Classique",
             "Néo Classique",
             "Tribute",
             "Événement",
