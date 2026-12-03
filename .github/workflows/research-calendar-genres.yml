@@ -33,8 +33,8 @@ jobs:
       - uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57
         with:
           path: output/independent-genre-cache
-          key: independent-genre-research-${{ runner.os }}-${{ github.run_id }}
-          restore-keys: independent-genre-research-${{ runner.os }}-
+          key: independent-genre-research-v2-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: independent-genre-research-v2-${{ runner.os }}-
       - name: Research current unresolved identities
         shell: bash
         run: |

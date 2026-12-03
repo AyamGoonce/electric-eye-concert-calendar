@@ -73,6 +73,14 @@ def combine_provider_results(provider_results: dict[str, dict | None]) -> dict:
             "result": result,
         })
 
+    # Matching genres do not establish that providers mean the same artist.
+    if any(isinstance(result, dict) and result.get("status") == "ambiguous_identity"
+           for result in provider_results.values()):
+        return {"genre": None, "status": "ambiguous",
+                "providers": sorted({p for values in votes.values() for p in values}),
+                "votes": votes, "evidence": evidence,
+                "reason": "ambiguous_artist_identity"}
+
     if not votes:
         return {
             "genre": None,
@@ -328,6 +336,15 @@ def bandcamp_lookup(artist: str) -> dict | None:
     if not matched:
         return None
 
+    # Album results may share a name but belong to different Bandcamp artists.
+    from urllib.parse import urlparse
+    identities = {str(item.get("band_id")) for item in matched if item.get("band_id")}
+    hosts = {urlparse(item.get("item_url_root") or "").hostname for item in matched}
+    hosts.discard(None)
+    if len(identities) > 1 or len(hosts) > 1:
+        return {"artist": artist, "genre": None, "status": "ambiguous_identity",
+                "band_ids": sorted(identities), "hosts": sorted(hosts)}
+
     raw = []
     urls = []
     for item in matched:
@@ -439,6 +456,13 @@ ITUNES_GENRE_MAP = {
     "latin": "World / Latin",
     "chanson française": "Chanson Française / Variétés",
     "variété française": "Chanson Française / Variétés",
+    "classical": "Classical / Orchestral",
+    "classique": "Classical / Orchestral",
+    "soundtrack": "Soundtracks / Film & Gaming",
+    "bandes originales": "Soundtracks / Film & Gaming",
+    "musical theatre": "Musicals / Musical Theatre",
+    "show tunes": "Musicals / Musical Theatre",
+    "experimental": "Experimental / Avant-Garde",
 }
 
 def itunes_lookup(artist: str) -> dict | None:
@@ -456,6 +480,10 @@ def itunes_lookup(artist: str) -> dict | None:
     ]
     if not exact:
         return None
+    artist_ids = {item.get("artistId") for item in exact if item.get("artistId") is not None}
+    if len(artist_ids) > 1:
+        return {"artist": artist, "genre": None, "status": "ambiguous_identity",
+                "artist_ids": sorted(artist_ids)}
 
     mapped = []
     evidence = []
@@ -555,12 +583,13 @@ def wikidata_lookup(artist: str) -> dict | None:
         desc = (item.get("description") or "").casefold()
         label_match = normalize_artist_component(label) == target
         music_match = any(token in desc for token in MUSIC_DESCRIPTORS)
-        if music_match and (label_match or target in normalize_artist_component(label) or normalize_artist_component(label) in target):
+        if music_match and label_match:
             candidates.append(item)
     if not candidates:
-        candidates = [item for item in search.json().get("search", []) if any(token in (item.get("description") or "").casefold() for token in MUSIC_DESCRIPTORS)]
-    if not candidates:
         return None
+    if len({item["id"] for item in candidates}) != 1:
+        return {"artist": artist, "genre": None, "status": "ambiguous_identity",
+                "candidate_ids": sorted({item["id"] for item in candidates})}
     entity = candidates[0]
     qid = entity["id"]
     data = requests.get(

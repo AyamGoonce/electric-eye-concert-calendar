@@ -136,6 +136,49 @@ class GenreResolverTests(unittest.TestCase):
         self.assertEqual("R&B / Soul / Funk", result["genre"])
         self.assertEqual(["apple", "musicbrainz"], result["providers"])
 
+    def test_identity_conflict_blocks_even_two_agreeing_providers(self):
+        result = resolver.combine_provider_results({
+            "apple": {"status": "resolved", "genre": "Pop"},
+            "bandcamp": {"status": "resolved", "genre": "Pop"},
+            "musicbrainz": {"status": "ambiguous_identity", "genre": None},
+        })
+        self.assertEqual("ambiguous", result["status"])
+        self.assertIsNone(result["genre"])
+
+    def test_apple_same_name_distinct_ids_do_not_vote(self):
+        with patch.object(resolver.requests, "get") as get:
+            get.return_value.json.return_value = {"results": [
+                {"artistName": "Example", "artistId": 1, "primaryGenreName": "Pop"},
+                {"artistName": "Example", "artistId": 2, "primaryGenreName": "Pop"},
+            ]}
+            result = resolver.itunes_lookup("Example")
+        self.assertEqual("ambiguous_identity", result["status"])
+
+    def test_wikidata_does_not_fall_back_to_unrelated_musician(self):
+        with patch.object(resolver.requests, "get") as get:
+            get.return_value.json.return_value = {"search": [
+                {"id": "Q1", "label": "Example Tribute", "description": "musical group"},
+            ]}
+            self.assertIsNone(resolver.wikidata_lookup("Example"))
+            self.assertEqual(1, get.call_count)
+
+    def test_wikidata_rejects_multiple_exact_musical_identities(self):
+        with patch.object(resolver.requests, "get") as get:
+            get.return_value.json.return_value = {"search": [
+                {"id": "Q1", "label": "Example", "description": "musician"},
+                {"id": "Q2", "label": "Example", "description": "band"},
+            ]}
+            self.assertEqual("ambiguous_identity", resolver.wikidata_lookup("Example")["status"])
+            self.assertEqual(1, get.call_count)
+
+    def test_bandcamp_rejects_distinct_same_name_artist_pages(self):
+        with patch.object(resolver.requests, "post") as post:
+            post.return_value.json.return_value = {"auto": {"results": [
+                {"name": "Example", "band_id": 1, "item_url_root": "https://example1.bandcamp.com"},
+                {"name": "Example", "band_id": 2, "item_url_root": "https://example2.bandcamp.com"},
+            ]}}
+            self.assertEqual("ambiguous_identity", resolver.bandcamp_lookup("Example")["status"])
+
     def test_single_source_requires_review(self):
         result = resolver.combine_provider_results({
             "apple": {
