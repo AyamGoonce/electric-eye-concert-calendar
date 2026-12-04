@@ -304,6 +304,9 @@ def event_key(event):
 def load_events():
     global _DIAGNOSTICS
     _DIAGNOSTICS = []
+    _LAST_LOAD_METADATA.clear()
+    _LAST_LOAD_METADATA.update({'path': 'primary', 'fallback_source': None})
+    incomplete = False
     session = requests.Session()
     events_by_key = {}
 
