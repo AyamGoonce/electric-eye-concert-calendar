@@ -173,7 +173,7 @@ def official_page_genres(html):
 
 
 def recover_item_taxonomy(item):
-    if item_genres(item) and performance_dates(item.get("meta") or {}):
+    if item_genres(item) and (not item_genres(item).intersection(MUSIC_GENRES) or performance_dates(item.get("meta") or {})):
         return item
     url = clean_text(item.get("permalink"))
     parsed = urlparse(url)
@@ -381,7 +381,7 @@ def load_events():
         rejection_counts = Counter()
 
         # Missing taxonomy is a source defect, not evidence of nonmusic.
-        if any(not item_genres(item) for item in items):
+        if any(not item_genres(item) or (item_genres(item).intersection(MUSIC_GENRES) and not performance_dates(item.get("meta") or {})) for item in items):
             with ThreadPoolExecutor(max_workers=8) as executor:
                 items = list(executor.map(recover_item_taxonomy, items))
         for item in items:
