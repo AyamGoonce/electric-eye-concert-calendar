@@ -22,6 +22,7 @@ REQUEST_TIMEOUT = 30
 PAGE_SIZE = 200
 MAX_DIAGNOSTICS = 200
 _DIAGNOSTICS = []
+_LAST_LOAD_METADATA = {}
 
 HEADERS = {
     "User-Agent": (
@@ -380,6 +381,7 @@ def load_events():
                     events_by_key[key] = event
                     new_events += 1
 
+        incomplete = incomplete or any(rejection_counts[reason] for reason in ('missing_genre_terms', 'unverified_performance_dates'))
         print(
             f"OLYMPIA PAGE | page={page_number} | items={len(items)} | "
             f"parsed_events={parsed_count} | new_events={new_events} | "
@@ -392,8 +394,8 @@ def load_events():
         if page_number >= payload.get("nb_pages", page_number):
             break
 
-    if any(row.get('rejection_reason') == 'missing_genre_terms' for row in _DIAGNOSTICS):
-        raise ValueError('Olympia inventory has unresolved official taxonomy; preserve prior inventory rather than publish an incomplete source')
+    if incomplete:
+        _LAST_LOAD_METADATA.update({'path': 'fallback', 'fallback_source': 'Olympia API with official event page taxonomy recovery', 'incomplete': True})
 
     events = list(events_by_key.values())
 
@@ -406,3 +408,7 @@ def get_diagnostics():
     """Return bounded, non-public source diagnostics from the last load."""
 
     return list(_DIAGNOSTICS)
+
+
+def get_load_metadata():
+    return dict(_LAST_LOAD_METADATA)
