@@ -135,6 +135,25 @@ class OlympiaDiagnosticsTests(unittest.TestCase):
                          olympia.rejection_reason(no_dates))
         self.assertEqual([], olympia.parse_item(no_dates))
 
+    def test_official_page_taxonomy_recovery(self):
+        for title, expected in (
+            ("Vincent Delerm | Concert Variété française à L'Olympia, Paris | Billets & places", {"Variété française"}),
+            ("Marine Leonardi | Spectacle Humour à L'Olympia, Paris | Billets & places", {"Humour"}),
+            ("Unknown | L'Olympia", set()),
+        ):
+            with self.subTest(title=title):
+                self.assertEqual(expected, olympia.official_page_genres(f"<title>{title}</title>"))
+
+    def test_missing_api_taxonomy_recovers_music_but_not_comedy(self):
+        item = {"post_title": "Example", "permalink": "https://www.olympiahall.com/agenda/example/",
+                "meta": {"begin_date_ymd": "2027-01-03", "end_date_ymd": "2027-01-03"}}
+        response = Mock()
+        with patch.object(olympia.requests, "get", return_value=response):
+            response.text = "<title>Example | Concert Rock à L'Olympia, Paris</title>"
+            self.assertEqual(1, len(olympia.parse_item(olympia.recover_item_taxonomy(item))))
+            response.text = "<title>Example | Spectacle Humour à L'Olympia, Paris</title>"
+            self.assertEqual([], olympia.parse_item(olympia.recover_item_taxonomy(item)))
+
     def test_raw_item_diagnostics_do_not_change_parsed_events(self):
         item = {
             "ID": 123,
