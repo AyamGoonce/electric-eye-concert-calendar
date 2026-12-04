@@ -388,6 +388,29 @@ class GenreResolverTests(unittest.TestCase):
                                                      cache_dir=root, limit=1)
             self.assertEqual("New Artist", research.call_args.args[0])
 
+    def test_rotation_advances_even_when_all_providers_unavailable(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            asset = root / "calendar.js"
+            asset.write_text("window.ElectricEyeConcertData = Object.freeze(" +
+                json.dumps([{"h": "High Impact", "x": []}] * 5 +
+                           [{"h": "New Artist", "x": []}]) + ");", encoding="utf-8")
+            with patch("concert_calendar.genres.mapping_for_artist", return_value=None), patch.object(
+                resolver, "resolve_artist_consensus",
+                side_effect=lambda artist, **kwargs: {
+                    "artist": artist, "status": "unresolved", "genre": None,
+                    "provider_results": {"apple": {"status": "unavailable"}},
+                },
+            ) as research:
+                for _ in range(3):
+                    resolver.resolve_calendar_consensus(asset, providers=("apple",),
+                                                         cache_dir=root, limit=1)
+            self.assertEqual(["High Impact", "New Artist", "High Impact"],
+                             [call.args[0] for call in research.call_args_list])
+            self.assertFalse((root / "apple.json").exists())
+            self.assertEqual({"high impact": 3, "new artist": 2},
+                             json.loads((root / "research-rotation.json").read_text()))
+
     def test_bulk_consensus_ranks_high_impact_identities_first(self):
         import tempfile
 

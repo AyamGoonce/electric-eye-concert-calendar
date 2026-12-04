@@ -923,10 +923,16 @@ def resolve_calendar_consensus(
             for provider in providers
         }
 
+    queue_path = cache_dir / 'research-rotation.json' if cache_dir is not None else None
+    rotation = _load_provider_cache(queue_path) if queue_path else {}
+    rotation = {key: value for key, value in rotation.items()
+                if key in names and type(value) is int and value >= 0}
+    sequence = max(rotation.values(), default=0)
     if cache_paths:
         provider_caches = [_load_provider_cache(path) for path in cache_paths.values()]
         # Unqueried identities come first; cached results still inform the report.
         ordered.sort(key=lambda identity: (
+            rotation.get(identity, 0),
             sum(identity in cache for cache in provider_caches),
             -counts[identity], names[identity].casefold(),
         ))
@@ -951,6 +957,10 @@ def resolve_calendar_consensus(
         )
         result["affected_events"] = counts[identity]
         rows.append(result)
+        if queue_path:
+            sequence += 1
+            rotation[identity] = sequence
+            _save_provider_cache(queue_path, rotation)
 
     def bucket(status):
         return [
@@ -973,6 +983,8 @@ def resolve_calendar_consensus(
     return {
         "blank_rows_before_reviewed_filter": len(events),
         "research_identities": len(ordered),
+        "eligible_research_identities": len(names),
+        "rotation_tracked_identities": len(rotation),
         "research_rows": sum(counts[i] for i in ordered),
         "providers": list(providers),
 
