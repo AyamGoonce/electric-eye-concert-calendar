@@ -77,6 +77,44 @@ class OlympiaDiagnosticsTests(unittest.TestCase):
                     (title, None), olympia.separate_official_tour_suffix(title, url),
                 )
 
+    def test_nonmusic_first_page_does_not_hide_later_concerts(self):
+        from datetime import date, timedelta
+        future = (date.today() + timedelta(days=14)).isoformat()
+        nonmusic = {
+            "ID": 1, "post_title": "A Comedy Show",
+            "permalink": "https://www.olympiahall.com/agenda/comedy/",
+            "terms": {"genre": [{"name": "Humour"}]},
+            "meta": {"begin_date_ymd": future, "end_date_ymd": future,
+                     "show_statuses": ["open"]},
+        }
+        music = {
+            "ID": 2, "post_title": "Example Concert",
+            "permalink": "https://www.olympiahall.com/agenda/example/",
+            "terms": {"genre": [{"name": "Rock"}]},
+            "meta": {"begin_date_ymd": future, "end_date_ymd": future,
+                     "show_statuses": ["open"]},
+        }
+        page_one = Mock()
+        page_one.json.return_value = {"items": [nonmusic], "nb_pages": 2}
+        page_two = Mock()
+        page_two.json.return_value = {"items": [music], "nb_pages": 2}
+        session = Mock()
+        session.get.side_effect = [page_one, page_two]
+        with patch.object(olympia.requests, "Session", return_value=session):
+            events = olympia.load_events()
+        self.assertEqual(["Example Concert"], [event.headliner for event in events])
+        self.assertEqual(2, session.get.call_count)
+
+    def test_genuinely_empty_first_api_page_never_creates_inventory(self):
+        response = Mock()
+        response.json.return_value = {"items": [], "nb_pages": 7}
+        session = Mock()
+        session.get.return_value = response
+        with patch.object(olympia.requests, "Session", return_value=session):
+            events = olympia.load_events()
+        self.assertEqual([], events)
+        self.assertEqual(1, session.get.call_count)
+
     def test_raw_item_diagnostics_do_not_change_parsed_events(self):
         item = {
             "ID": 123,

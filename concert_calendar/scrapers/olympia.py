@@ -267,11 +267,21 @@ def load_events():
         response.raise_for_status()
         payload = response.json()
         items = payload.get("items", [])
-
+        if not isinstance(items, list):
+            raise ValueError("Olympia API items must be a list")
+        # A successful HTTP response can still contain no usable inventory.
+        # Log its shape before the source retry/retention guard takes over.
         if not items:
+            print(
+                f"OLYMPIA PAGE | page={page_number} | items=0 | "
+                f"nb_pages={payload.get('nb_pages')!r} | "
+                f"response_keys={sorted(payload)[:12]!r}",
+                flush=True,
+            )
             break
 
         new_events = 0
+        parsed_count = 0
 
         for item in items:
             meta = item.get("meta") or {}
@@ -290,6 +300,7 @@ def load_events():
                     "parsed_dates": [d.isoformat() for d in performance_dates(meta)],
                 })
             parsed_events = parse_item(item)
+            parsed_count += len(parsed_events)
             if _DIAGNOSTICS and _DIAGNOSTICS[-1].get("source_url") == clean_text(item.get("permalink")):
                 _DIAGNOSTICS[-1]["parsed_events"] = [
                     {"date": event.date, "headliner": event.headliner, "venue": event.venue}
@@ -302,9 +313,14 @@ def load_events():
                     events_by_key[key] = event
                     new_events += 1
 
-        if new_events == 0:
-            break
-
+        print(
+            f"OLYMPIA PAGE | page={page_number} | items={len(items)} | "
+            f"parsed_events={parsed_count} | new_events={new_events} | "
+            f"nb_pages={payload.get('nb_pages')!r}",
+            flush=True,
+        )
+        # A nonempty page may contain only excluded non-music shows or
+        # duplicates. Do not lose later pages with legitimate concerts.
         if page_number >= payload.get("nb_pages", page_number):
             break
 
