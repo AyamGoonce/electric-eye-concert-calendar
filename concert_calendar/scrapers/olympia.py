@@ -5,6 +5,8 @@ from datetime import date, datetime, timedelta
 from urllib.parse import urlparse
 
 import requests
+from bs4 import BeautifulSoup
+from concurrent.futures import ThreadPoolExecutor
 
 from concert_calendar.event_images import official_image_url, discard_repeated_generic_images
 from concert_calendar.models import ConcertEvent
@@ -144,6 +146,43 @@ def item_genres(item):
         for term in (item.get("terms") or {}).get("genre", [])
         if clean_text(term.get("name"))
     }
+
+
+
+def official_page_genres(html):
+    """Use official page title categories, never description keywords."""
+    soup = BeautifulSoup(html, "html.parser")
+    titles = [soup.title.get_text(" ", strip=True)] if soup.title else []
+    for tag in soup.select('meta[property="og:title"]'):
+        titles.append(tag.get("content", ""))
+    for title in titles:
+        match = re.search(r"\b(?:Concert|Spectacle)\s+(.+?)\s+à\s+L[’']Olympia", title, re.I)
+        if match:
+            category = re.sub(r"^de\s+", "", clean_text(match.group(1)), flags=re.I)
+            for genre in MUSIC_GENRES | {"Humour", "Magie", "Danse", "Podcast", "Enfants", "Autres genres"}:
+                if genre.casefold() == category.casefold():
+                    return {genre}
+    return set()
+
+
+def recover_item_taxonomy(item):
+    if item_genres(item):
+        return item
+    url = clean_text(item.get("permalink"))
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.hostname not in {"www.olympiahall.com", "olympiahall.com"} or not parsed.path.startswith("/agenda/"):
+        return item
+    try:
+        response = requests.get(url, headers=HEADERS, timeout=12)
+        response.raise_for_status()
+        genres = official_page_genres(response.text)
+    except requests.RequestException:
+        return item
+    if not genres:
+        return item
+    return {**item, "terms": {**(item.get("terms") or {}), "genre": [
+        {"name": genre} for genre in sorted(genres)
+    ]}}
 
 
 def rejection_reason(item):
@@ -302,6 +341,10 @@ def load_events():
         parsed_count = 0
         rejection_counts = Counter()
 
+        # Missing taxonomy is a source defect, not evidence of nonmusic.
+        if any(not item_genres(item) for item in items):
+            with ThreadPoolExecutor(max_workers=8) as executor:
+                items = list(executor.map(recover_item_taxonomy, items))
         for item in items:
             meta = item.get("meta") or {}
             if len(_DIAGNOSTICS) < MAX_DIAGNOSTICS:
@@ -348,6 +391,9 @@ def load_events():
         # duplicates. Do not lose later pages with legitimate concerts.
         if page_number >= payload.get("nb_pages", page_number):
             break
+
+    if any(row.get('rejection_reason') == 'missing_genre_terms' for row in _DIAGNOSTICS):
+        raise ValueError('Olympia inventory has unresolved official taxonomy; preserve prior inventory rather than publish an incomplete source')
 
     events = list(events_by_key.values())
 
