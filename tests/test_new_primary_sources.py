@@ -206,6 +206,43 @@ class NewPrimarySourceTests(TestCase):
         self.assertEqual("19:30", event.start_time)
         self.assertEqual(["La Marbrerie"], event.promoters)
 
+    def test_bal_chavaux_structured_keywords_preserve_official_inventory(self):
+        # The upstream Event JSON-LD can supply an object instead of a
+        # keyword string. The official agenda listing remains valid evidence;
+        # rejecting every detail would cause retained-ID publication failures.
+        from bs4 import BeautifulSoup
+        listing = bal_chavaux.parse_listing_row(
+            BeautifulSoup(BAL_LISTING, "html.parser").select_one(".views-row")
+        )
+        payload = {
+            "@type": "Event", "name": "L.A. GUNS",
+            "startDate": "2026-11-24T19:30:00+01:00",
+            "keywords": {"@type": "DefinedTerm", "name": "Rock"},
+            "location": {"@type": "Place", "name": "Bal Chavaux",
+                         "address": {"addressLocality": "Montreuil",
+                                     "postalCode": "93100"}},
+        }
+        html = '<script type="application/ld+json">' + json.dumps(payload) + '</script>'
+        event = bal_chavaux.parse_detail_page(
+            html, listing, today=date(2026, 9, 1),
+        )
+        self.assertEqual("L.A. GUNS", event.headliner)
+        self.assertEqual("2026-11-24", event.date)
+        self.assertEqual("19:30", event.start_time)
+        self.assertEqual("Rock", event.category)
+        self.assertEqual("Bal Chavaux", event.venue)
+        session = Mock()
+        session.get.side_effect = [Response(BAL_LISTING), Response(html)]
+        with patch.object(bal_chavaux.requests, "Session", return_value=session):
+            loaded = bal_chavaux.load_events(today=date(2026, 9, 1))
+        self.assertEqual(1, len(loaded))
+        self.assertEqual("19:30", loaded[0].start_time)
+
+    def test_bal_chavaux_nontext_optional_fields_do_not_become_artist_names(self):
+        self.assertEqual("", bal_chavaux.clean_text({"name": "Fake"}))
+        self.assertEqual("", bal_chavaux.clean_text(["Fake"]))
+        self.assertEqual("Normal title", bal_chavaux.clean_text(" Normal  title "))
+
     def test_persona_and_bal_chavaux_reconcile_to_one_la_guns_event(self):
         persona = persona_grata.parse_events(PERSONA_HTML, today=date(2026, 9, 1))[0]
         listing = bal_chavaux.parse_listing_row(

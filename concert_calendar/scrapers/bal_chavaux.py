@@ -35,7 +35,15 @@ class BalChavauxScraperError(RuntimeError):
 
 
 def clean_text(value):
-    return re.sub(r"\s+", " ", value or "").strip()
+    """Treat optional JSON-LD metadata as text only when actually textual.
+
+    Venue JSON-LD sometimes exposes dictionaries/lists in optional properties
+    (notably keywords). Never stringify an object into fabricated artist,
+    venue or genre evidence; fall back to the official listing instead.
+    """
+    if not isinstance(value, str):
+        return ""
+    return re.sub(r"\s+", " ", value).strip()
 
 
 def get_diagnostics():
