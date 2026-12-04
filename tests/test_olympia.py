@@ -144,6 +144,17 @@ class OlympiaDiagnosticsTests(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertEqual(expected, olympia.official_page_genres(f"<title>{title}</title>"))
 
+    def test_official_header_taxonomy_and_discrete_performance_dates(self):
+        html = """<html><title>Artist | Olympia</title><h1>Artist</h1>
+        <ul><li>Metal / Hard Rock</li></ul>
+        <ul><li>Vendredi 04 déc. 2026 à 20h00 - Complet</li>
+        <li>Dimanche 06 déc. 2026 à 20h00 - En vente</li></ul>
+        <h2>L'agenda</h2><li>Samedi 05 déc. 2026 à 20h00</li></html>"""
+        meta = {"begin_date_ymd": "2026-12-04", "end_date_ymd": "2026-12-06"}
+        self.assertEqual({"Metal / Hard Rock"}, olympia.official_page_genres(html))
+        self.assertEqual(["2026-12-04", "2026-12-06"],
+                         [d.isoformat() for d in olympia.official_page_dates(html, meta)])
+
     def test_missing_api_taxonomy_recovers_music_but_not_comedy(self):
         item = {"post_title": "Example", "permalink": "https://www.olympiahall.com/agenda/example/",
                 "meta": {"begin_date_ymd": "2027-01-03", "end_date_ymd": "2027-01-03"}}
