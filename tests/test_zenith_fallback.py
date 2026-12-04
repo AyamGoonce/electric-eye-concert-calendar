@@ -41,13 +41,14 @@ class ZenithFallbackTests(unittest.TestCase):
             self.assertIs(primary, zenith_paris.load_events())
         fallback.assert_not_called()
         self.assertEqual(
-            {"path": "primary", "fallback_source": None},
+            {"path": "primary", "fallback_source": None, "incomplete": False},
             zenith_paris.get_load_metadata(),
         )
 
     def test_primary_timeout_uses_successful_fallback(self):
         recovered = [event()]
         with (
+            patch.object(zenith_paris, "load_programme_details", return_value=[]),
             patch.object(
                 zenith_paris,
                 "load_primary_events",
@@ -59,9 +60,20 @@ class ZenithFallbackTests(unittest.TestCase):
         ):
             self.assertEqual(recovered, zenith_paris.load_events())
         self.assertEqual(
-            {"path": "fallback", "fallback_source": "Live Nation"},
+            {"path": "fallback", "fallback_source": "Official programme and Live Nation", "incomplete": True},
             zenith_paris.get_load_metadata(),
         )
+
+    def test_official_programme_adds_non_livenation_events(self):
+        official = event("Official only", zenith_paris.SOURCE_NAME)
+        independent = event("Independent", zenith_paris.SOURCE_NAME)
+        with (
+            patch.object(zenith_paris, "load_primary_events", return_value=[]),
+            patch.object(zenith_paris, "load_programme_details", return_value=[official]),
+            patch.object(zenith_paris, "load_fallback_events", return_value=[independent]),
+        ):
+            self.assertEqual({"Official only", "Independent"}, {e.headliner for e in zenith_paris.load_events()})
+            self.assertTrue(zenith_paris.get_load_metadata()["incomplete"])
 
     def test_materially_incomplete_fallback_is_partial_in_central_pipeline(self):
         now = datetime(2026, 9, 22, 10, tzinfo=timezone.utc)
@@ -94,6 +106,7 @@ class ZenithFallbackTests(unittest.TestCase):
                 "concert_calendar.sources.discover_scrapers_with_issues",
                 return_value=([zenith_paris], {}),
             ),
+            patch.object(zenith_paris, "load_programme_details", return_value=[]),
             patch.object(
                 zenith_paris,
                 "load_primary_events",
@@ -127,6 +140,7 @@ class ZenithFallbackTests(unittest.TestCase):
                 "concert_calendar.sources.discover_scrapers_with_issues",
                 return_value=([zenith_paris], {}),
             ),
+            patch.object(zenith_paris, "load_programme_details", return_value=[]),
             patch.object(
                 zenith_paris,
                 "load_primary_events",
