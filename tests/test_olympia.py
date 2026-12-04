@@ -154,6 +154,23 @@ class OlympiaDiagnosticsTests(unittest.TestCase):
             response.text = "<title>Example | Spectacle Humour à L'Olympia, Paris</title>"
             self.assertEqual([], olympia.parse_item(olympia.recover_item_taxonomy(item)))
 
+    def test_partial_taxonomy_returns_fresh_events_with_retention_metadata(self):
+        item = {"post_title": "Example Concert", "terms": {"genre": [{"name": "Rock"}]},
+                "meta": {"begin_date_ymd": "2027-01-03", "end_date_ymd": "2027-01-03"}}
+        unknown = {**item, "post_title": "Unknown", "terms": {}}
+        response = Mock()
+        response.json.return_value = {"items": [item, unknown], "nb_pages": 1}
+        session = Mock()
+        session.get.return_value = response
+        with patch.object(olympia.requests, "Session", return_value=session):
+            events = olympia.load_events()
+            self.assertEqual(["Example Concert"], [event.headliner for event in events])
+            self.assertTrue(olympia.get_load_metadata()["incomplete"])
+            self.assertEqual("fallback", olympia.get_load_metadata()["path"])
+            response.json.return_value = {"items": [item], "nb_pages": 1}
+            olympia.load_events()
+            self.assertEqual("primary", olympia.get_load_metadata()["path"])
+
     def test_raw_item_diagnostics_do_not_change_parsed_events(self):
         item = {
             "ID": 123,
