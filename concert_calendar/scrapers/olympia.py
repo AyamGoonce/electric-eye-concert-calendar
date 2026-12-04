@@ -169,6 +169,16 @@ def official_page_genres(html):
                     matches.add(genre)
             if matches:
                 return matches
+    # The event header itself lists taxonomy independently of the SEO title.
+    heading = soup.find("h1")
+    if heading:
+        for node in heading.find_all_next(["li", "h2"], limit=15):
+            if node.name == "h2":
+                break
+            category = clean_text(node.get_text(" ", strip=True))
+            for genre in MUSIC_GENRES | {"Humour", "Danse", "Podcast", "Enfants", "Autres genres", "Magie"}:
+                if category.casefold() == genre.casefold():
+                    return {genre}
     return set()
 
 
@@ -215,24 +225,33 @@ def rejection_reason(item):
 
 
 def official_page_dates(html, meta):
-    """Only recover dates explicitly advertised as a consecutive date pair."""
+    """Read explicit weekday/date/time rows within the official event range."""
     begin = parse_date(meta.get("begin_date_ymd"))
     end = parse_date(meta.get("end_date_ymd"))
-    if not begin or not end or (end - begin).days != 1:
+    if not begin or not end:
         return []
     soup = BeautifulSoup(html, "html.parser")
-    for node in soup.select("header, h1, h2, p, time"):
-        text = clean_text(node.get_text(" ", strip=True))
-        if len(text) > 1600:
+    heading = soup.find("h1")
+    if heading is None:
+        return []
+    months = ("jan", "fev", "mar", "avr", "mai", "juin", "juil",
+              "aou", "sep", "oct", "nov", "dec")
+    text = " ".join(heading.find_all_next(string=True))
+    text = re.split(r"L.agenda|Être alerté", text, maxsplit=1, flags=re.I)[0][:5000]
+    text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+    dates = set()
+    for match in re.finditer(r"\b(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\s+(\d{1,2})\s+([a-z]+)\.?\s+(20\d{2})\s+a\s+\d{1,2}h\d{2}", text, re.I):
+        month = next((i for i, prefix in enumerate(months, 1)
+                      if match[2].casefold().startswith(prefix)), None)
+        if month is None:
             continue
-        months = ("janvier", "février", "mars", "avril", "mai", "juin",
-                  "juillet", "août", "septembre", "octobre", "novembre", "décembre")
-        if begin.month == end.month and begin.year == end.year:
-            pattern = rf"\b{begin.day:02d}\s*(?:et|[-–])\s*{end.day:02d}\s+{months[begin.month-1]}\s+{begin.year}\b"
-            pattern = pattern.replace(r"\b0", r"\b0?").replace("et|[-–])\\s*0", "et|[-–])\\s*0?")
-            if re.search(pattern, text, re.I):
-                return [begin, end]
-    return []
+        try:
+            day = date(int(match[3]), month, int(match[1]))
+        except ValueError:
+            continue
+        if begin <= day <= end:
+            dates.add(day)
+    return sorted(dates) if begin in dates and end in dates else []
 
 
 def performance_dates(meta):
