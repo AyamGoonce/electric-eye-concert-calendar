@@ -2,8 +2,10 @@ name: Watch Electric Eye Calendar Publication
 
 on:
   schedule:
-    # Independent hourly check; the calendar itself remains on its three-hour schedule.
-    - cron: "43 * * * *"
+    # Staggered checks reduce the chance of a dropped/delayed GitHub cron
+    # leaving a missed three-hour publication unnoticed for several hours.
+    # Recovery remains guarded by age, active-run detection and cooldown.
+    - cron: "13,43 * * * *"
   workflow_dispatch:
 
 permissions:

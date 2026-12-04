@@ -16,7 +16,9 @@ import smtplib
 import ssl
 
 ACTIVE_STATUSES = {"queued", "in_progress", "waiting", "pending", "requested"}
-STALE_AFTER = timedelta(hours=5)
+# A 3-hour publication cycle gets one hour of grace before recovery.
+# A late GitHub cron trigger must not silently extend the outage to 5+ hours.
+STALE_AFTER = timedelta(hours=4)
 RECOVERY_COOLDOWN = timedelta(hours=2)
 
 
@@ -48,7 +50,7 @@ def decide(pointer_text: str, runs_payload: dict, now: datetime) -> dict:
         "published_at": timestamp.isoformat(),
         "age_minutes": int(age.total_seconds() // 60),
         "action": "fresh",
-        "reason": "Verified publication is within five hours",
+        "reason": "Verified publication is within four hours",
     }
     if age <= STALE_AFTER:
         return summary

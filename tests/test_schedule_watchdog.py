@@ -25,8 +25,12 @@ class WatchdogTests(unittest.TestCase):
     def test_fresh_publication_never_dispatches(self):
         self.assertEqual(decide(pointer(3), runs(), NOW)["action"], "fresh")
 
-    def test_exact_five_hours_not_stale(self):
-        self.assertEqual(decide(pointer(5), runs(), NOW)["action"], "fresh")
+    def test_exact_four_hours_not_stale(self):
+        self.assertEqual(decide(pointer(4), runs(), NOW)["action"], "fresh")
+
+    def test_four_hours_plus_one_minute_requests_recovery(self):
+        age = 4 + 1 / 60
+        self.assertEqual(decide(pointer(age), runs(), NOW)["action"], "recover")
 
     def test_stale_and_idle_requests_recovery(self):
         self.assertEqual(decide(pointer(6), runs(run("completed", 4)), NOW)["action"], "recover")

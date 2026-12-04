@@ -1,3 +1,4 @@
+from collections import Counter
 import re
 import unicodedata
 from datetime import date, datetime, timedelta
@@ -145,6 +146,23 @@ def item_genres(item):
     }
 
 
+def rejection_reason(item):
+    """Diagnose upstream exclusions without relaxing concert eligibility."""
+    genres = item_genres(item)
+    if not genres:
+        return "missing_genre_terms"
+    if not genres.intersection(MUSIC_GENRES):
+        return "nonmusic_or_unrecognized_genre"
+    meta = item.get("meta") or {}
+    if "annul" in clean_text(meta.get("infos_text_status")).casefold():
+        return "cancelled"
+    if not clean_text(item.get("post_title")).strip(" -"):
+        return "missing_title"
+    if not performance_dates(meta):
+        return "unverified_performance_dates"
+    return None
+
+
 def performance_dates(meta):
     begin_date = parse_date(meta.get("begin_date_ymd"))
     end_date = parse_date(meta.get("end_date_ymd"))
@@ -282,6 +300,7 @@ def load_events():
 
         new_events = 0
         parsed_count = 0
+        rejection_counts = Counter()
 
         for item in items:
             meta = item.get("meta") or {}
@@ -298,9 +317,14 @@ def load_events():
                     "raw_venue": meta.get("venue") or meta.get("venue_name") or "",
                     "relocation_text": meta.get("infos_text_status") or "",
                     "parsed_dates": [d.isoformat() for d in performance_dates(meta)],
+                    "raw_genres": sorted(item_genres(item))[:20],
+                    "taxonomy_keys": sorted((item.get("terms") or {}).keys())[:20],
+                    "rejection_reason": rejection_reason(item),
                 })
             parsed_events = parse_item(item)
             parsed_count += len(parsed_events)
+            if not parsed_events:
+                rejection_counts[rejection_reason(item) or "other_parser_rejection"] += 1
             if _DIAGNOSTICS and _DIAGNOSTICS[-1].get("source_url") == clean_text(item.get("permalink")):
                 _DIAGNOSTICS[-1]["parsed_events"] = [
                     {"date": event.date, "headliner": event.headliner, "venue": event.venue}
@@ -316,7 +340,8 @@ def load_events():
         print(
             f"OLYMPIA PAGE | page={page_number} | items={len(items)} | "
             f"parsed_events={parsed_count} | new_events={new_events} | "
-            f"nb_pages={payload.get('nb_pages')!r}",
+            f"nb_pages={payload.get('nb_pages')!r} | "
+            f"rejection_reasons={dict(sorted(rejection_counts.items()))}",
             flush=True,
         )
         # A nonempty page may contain only excluded non-music shows or

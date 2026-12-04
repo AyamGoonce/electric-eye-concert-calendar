@@ -115,6 +115,26 @@ class OlympiaDiagnosticsTests(unittest.TestCase):
         self.assertEqual([], events)
         self.assertEqual(1, session.get.call_count)
 
+    def test_rejection_diagnostics_distinguish_genre_and_date_failures(self):
+        item = {
+            "ID": 23, "post_title": "Example Concert",
+            "permalink": "https://www.olympiahall.com/agenda/example/",
+            "meta": {"begin_date_ymd": "2027-01-03",
+                     "end_date_ymd": "2027-01-03"},
+            "terms": {"genre": [{"name": "Rock"}]},
+        }
+        self.assertIsNone(olympia.rejection_reason(item))
+        no_genre = {**item, "terms": {}}
+        self.assertEqual("missing_genre_terms", olympia.rejection_reason(no_genre))
+        nonmusic = {**item, "terms": {"genre": [{"name": "Humour"}]}}
+        self.assertEqual("nonmusic_or_unrecognized_genre", olympia.rejection_reason(nonmusic))
+        no_dates = {**item, "meta": {"begin_date_ymd": "2027-01-03",
+                                     "end_date_ymd": "2027-01-05",
+                                     "show_statuses": []}}
+        self.assertEqual("unverified_performance_dates",
+                         olympia.rejection_reason(no_dates))
+        self.assertEqual([], olympia.parse_item(no_dates))
+
     def test_raw_item_diagnostics_do_not_change_parsed_events(self):
         item = {
             "ID": 123,
@@ -145,6 +165,9 @@ class OlympiaDiagnosticsTests(unittest.TestCase):
         self.assertEqual("2026-09-06", diagnostic["raw_end_date"])
         self.assertEqual(["2026-09-05", "2026-09-06"], diagnostic["parsed_dates"])
         self.assertEqual("https://example.test/ronnie-wood", diagnostic["source_url"])
+        self.assertEqual(["Rock"], diagnostic["raw_genres"])
+        self.assertEqual(["genre"], diagnostic["taxonomy_keys"])
+        self.assertIsNone(diagnostic["rejection_reason"])
 
 
 if __name__ == "__main__":
