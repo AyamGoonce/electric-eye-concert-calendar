@@ -157,17 +157,23 @@ def official_page_genres(html):
     for tag in soup.select('meta[property="og:title"]'):
         titles.append(tag.get("content", ""))
     for title in titles:
-        match = re.search(r"\b(?:Concert|Spectacle)\s+(.+?)\s+à\s+L[’']Olympia", title, re.I)
+        match = re.search(r"\b(?:Concert|Spectacle)\s+(.+?)(?:\s+à\s+L[’']Olympia|\s+Paris\s*[｜|])", title, re.I)
         if match:
             category = re.sub(r"^de\s+", "", clean_text(match.group(1)), flags=re.I)
+            aliases = {"metal": "Metal / Hard Rock", "hard rock": "Metal / Hard Rock", "r&b": "RnB"}
+            category = aliases.get(category.casefold(), category)
+            categories = [clean_text(c) for c in category.split(",")]
+            matches = set()
             for genre in MUSIC_GENRES | {"Humour", "Magie", "Danse", "Podcast", "Enfants", "Autres genres"}:
-                if genre.casefold() == category.casefold():
-                    return {genre}
+                if genre.casefold() in {c.casefold() for c in categories}:
+                    matches.add(genre)
+            if matches:
+                return matches
     return set()
 
 
 def recover_item_taxonomy(item):
-    if item_genres(item):
+    if item_genres(item) and performance_dates(item.get("meta") or {}):
         return item
     url = clean_text(item.get("permalink"))
     parsed = urlparse(url)
@@ -176,12 +182,17 @@ def recover_item_taxonomy(item):
     try:
         response = requests.get(url, headers=HEADERS, timeout=12)
         response.raise_for_status()
-        genres = official_page_genres(response.text)
+        genres = item_genres(item) or official_page_genres(response.text)
+        meta = dict(item.get("meta") or {})
+        if not performance_dates(meta):
+            dates = official_page_dates(response.text, meta)
+            if dates:
+                meta["_verified_dates"] = [d.isoformat() for d in dates]
     except requests.RequestException:
         return item
     if not genres:
         return item
-    return {**item, "terms": {**(item.get("terms") or {}), "genre": [
+    return {**item, "meta": meta, "terms": {**(item.get("terms") or {}), "genre": [
         {"name": genre} for genre in sorted(genres)
     ]}}
 
@@ -203,7 +214,31 @@ def rejection_reason(item):
     return None
 
 
+def official_page_dates(html, meta):
+    """Only recover dates explicitly advertised as a consecutive date pair."""
+    begin = parse_date(meta.get("begin_date_ymd"))
+    end = parse_date(meta.get("end_date_ymd"))
+    if not begin or not end or (end - begin).days != 1:
+        return []
+    soup = BeautifulSoup(html, "html.parser")
+    for node in soup.select("header, h1, h2, p, time"):
+        text = clean_text(node.get_text(" ", strip=True))
+        if len(text) > 1600:
+            continue
+        months = ("janvier", "février", "mars", "avril", "mai", "juin",
+                  "juillet", "août", "septembre", "octobre", "novembre", "décembre")
+        if begin.month == end.month and begin.year == end.year:
+            pattern = rf"\b{begin.day:02d}\s*(?:et|[-–])\s*{end.day:02d}\s+{months[begin.month-1]}\s+{begin.year}\b"
+            pattern = pattern.replace(r"\b0", r"\b0?").replace("et|[-–])\\s*0", "et|[-–])\\s*0?")
+            if re.search(pattern, text, re.I):
+                return [begin, end]
+    return []
+
+
 def performance_dates(meta):
+    if meta.get("_verified_dates"):
+        return [d for value in meta["_verified_dates"] if (d := parse_date(value))]
+
     begin_date = parse_date(meta.get("begin_date_ymd"))
     end_date = parse_date(meta.get("end_date_ymd"))
 
