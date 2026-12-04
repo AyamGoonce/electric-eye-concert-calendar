@@ -223,12 +223,12 @@ def add_months(year, month, amount):
     return divmod(month_index, 12)[0], divmod(month_index, 12)[1] + 1
 
 
-def get_initial_cards(session):
-    print(f"Downloading {EVENTS_URL}...")
+def get_initial_cards(session, url=EVENTS_URL):
+    print(f"Downloading {url}...")
 
     response = _fetch(
         session,
-        EVENTS_URL,
+        url,
         headers=HEADERS,
         timeout=REQUEST_TIMEOUT,
     )
@@ -240,6 +240,11 @@ def get_initial_cards(session):
         ".template-concerts.concert-page .sec2"
     )
 
+    if events_section is None:
+        # The same public agenda is embedded outside the ticketing template.
+        first = soup.select_one("div.concert[data-month]")
+        if first is not None:
+            events_section = first.find_parent(attrs={"data-count": True})
     if events_section is None:
         raise RuntimeError(
             "Could not find Alias concert listings"
@@ -312,12 +317,9 @@ def event_key(event):
     )
 
 
-def load_events():
-    _ACCESS_DIAGNOSTICS.clear()
+def _load_inventory(initial_url):
     session = requests.Session()
-    cards, advertised_count = get_initial_cards(
-        session
-    )
+    cards, advertised_count = get_initial_cards(session, initial_url)
 
     events_by_key = {}
     last_month = None
@@ -402,3 +404,12 @@ def load_events():
     )
 
     return events
+
+
+def load_events():
+    _ACCESS_DIAGNOSTICS.clear()
+    try:
+        return _load_inventory(EVENTS_URL)
+    except (requests.RequestException, RuntimeError) as error:
+        print(f"Alias ticket listing unavailable: {error}; trying official homepage agenda")
+        return _load_inventory("https://alias-production.fr/")
