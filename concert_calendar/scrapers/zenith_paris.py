@@ -1,5 +1,6 @@
 import re
 from threading import local
+from concurrent.futures import ThreadPoolExecutor
 import unicodedata
 from datetime import date
 from urllib.parse import urljoin
@@ -20,10 +21,11 @@ MONTHS = {"janv": 1, "fevr": 2, "mars": 3, "avr": 4, "mai": 5, "juin": 6, "juil"
 _LOAD_CONTEXT = local()
 
 
-def _set_load_metadata(path, fallback_source=None):
+def _set_load_metadata(path, fallback_source=None, incomplete=False):
     _LOAD_CONTEXT.metadata = {
         "path": path,
         "fallback_source": fallback_source,
+        "incomplete": incomplete,
     }
 
 
@@ -189,6 +191,36 @@ def load_fallback_events():
     return discard_repeated_generic_images(list(events.values()))
 
 
+
+def load_programme_details():
+    """Recover officially linked performances without relying on homepage card CSS."""
+    response = requests.get(urljoin(PROGRAMME_URL, "program"), headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    links = sorted({urljoin(PROGRAMME_URL, a["href"]) for a in soup.select("a[href*='/shows/']")
+                    if urljoin(PROGRAMME_URL, a["href"]).startswith(PROGRAMME_URL + "shows/")})
+
+    def read_show(url):
+        try:
+            response = requests.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+            response.raise_for_status()
+        except requests.RequestException:
+            return []
+        page = BeautifulSoup(response.text, "html.parser")
+        heading = page.select_one("h1")
+        if not heading or explicit_nonconcert_category(page):
+            return []
+        title = clean(heading.get_text(" ", strip=True))
+        if not title:
+            return []
+        return [ConcertEvent(date=day.isoformat(), headliner=title, venue=SOURCE_NAME,
+                             city="Paris", department="75", ticket_url=url)
+                for day in parse_performance_dates(page)]
+
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        return [event for batch in executor.map(read_show, links) for event in batch]
+
+
 def load_events():
     try:
         events = load_primary_events()
@@ -199,21 +231,33 @@ def load_events():
     except requests.RequestException as error:
         primary_error = error
 
-    print("Le Zénith primary source unavailable; using fallback Live Nation")
+    print(f"Le Zénith primary unavailable: {primary_error}; using official programme and Live Nation")
+    try:
+        official = load_programme_details()
+    except requests.RequestException as error:
+        print(f"Le Zénith programme unavailable: {error}")
+        official = []
     try:
         events = load_fallback_events()
     except Exception as fallback_error:
+        if official:
+            _set_load_metadata("fallback", "Official programme (limited listing)", True)
+            return official
         raise RuntimeError(
             "Le Zénith primary and Live Nation fallback failed: "
             f"primary={type(primary_error).__name__}: {primary_error}; "
             f"fallback={type(fallback_error).__name__}: {fallback_error}"
         ) from fallback_error
 
+    combined = {(event.date, event.headliner.casefold(), event.venue.casefold()): event for event in events}
+    for event in official:
+        combined[(event.date, event.headliner.casefold(), event.venue.casefold())] = event
+    events = list(combined.values())
     if not events:
         raise RuntimeError(
             "Le Zénith primary was unavailable and Live Nation fallback "
             "returned zero future Zénith Paris events"
         )
     print(f"Le Zénith fallback Live Nation recovered {len(events)} events")
-    _set_load_metadata("fallback", "Live Nation")
+    _set_load_metadata("fallback", "Official programme and Live Nation", True)
     return events
