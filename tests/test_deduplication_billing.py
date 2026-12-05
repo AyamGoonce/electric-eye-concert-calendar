@@ -82,8 +82,10 @@ class CrossSourceBillingDeduplicationTests(unittest.TestCase):
         result = deduplicate_events([poor, rich])
 
         self.assertEqual(1, len(result))
-        self.assertEqual("Behemoth & Dimmu Borgir", result[0].headliner)
+        self.assertEqual("Behemoth", result[0].headliner)
+        self.assertEqual(["Dimmu Borgir"], result[0].co_headliners)
         self.assertEqual(["Dark Funeral"], result[0].openers)
+        self.assertEqual({"Behemoth", "Dimmu Borgir"}, set(result[0].performers or []))
         self.assertEqual("Metal / Hard Rock", result[0].genre_public)
         self.assertEqual(["Live Nation"], result[0].promoters)
         self.assertEqual(

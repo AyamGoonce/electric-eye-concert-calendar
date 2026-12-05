@@ -91,6 +91,24 @@ class ExplicitBillingResolverTests(unittest.TestCase):
                 self.assertEqual(1, audit["stillUnresolved"])
                 self.assertEqual(title, audit["unresolved"][0]["billing"])
 
+    def test_independent_roles_resolve_mixed_billing(self):
+        from concert_calendar.artist_billings import resolve_artist_billings
+        item = event("Unknown A & Unknown B / Unknown C")
+        item.openers = ["Unknown C"]
+        item.co_headliners = ["Unknown B"]
+        resolve_artist_billings([item], identity_catalog={}, reviews={"schemaVersion": 1})
+        self.assertEqual("Unknown A", item.headliner)
+        self.assertEqual(["Unknown A", "Unknown B", "Unknown C"], item.performers)
+        self.assertEqual(["Unknown C"], item.openers)
+        self.assertEqual(["Unknown B"], item.co_headliners)
+
+    def test_incomplete_roles_do_not_resolve_opaque_prefix(self):
+        from concert_calendar.artist_billings import resolve_artist_billings
+        item = event("Unknown A & Unknown B / Unknown C")
+        item.openers = ["Unknown C"]
+        resolve_artist_billings([item], identity_catalog={}, reviews={"schemaVersion": 1})
+        self.assertEqual("Unknown A & Unknown B / Unknown C", item.headliner)
+
     def test_album_context_spacing_variants(self):
         from concert_calendar.artist_billings import _presentation_context
         for separator in (" - ", " -", "- ", " – ", "—"):
