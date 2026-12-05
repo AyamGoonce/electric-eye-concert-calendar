@@ -343,7 +343,7 @@ def normalize_event_semantics(event):
     album_context = None if reviewed_wrapper_lock else re.fullmatch(
         r"(?P<artist>.+?)\s+[-–—]\s+"
         r"(?P<context>(?:nouvel\s+album|nouveau\s+album|new\s+album|"
-        r"album\s+release|record\s+release)\b.+)",
+        r"album\s+release|record\s+release)\b(?:\s+.+)?)",
         value,
         re.IGNORECASE,
     )
