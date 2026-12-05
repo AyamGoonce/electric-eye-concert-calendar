@@ -27,7 +27,7 @@ CONTEXT_RE = re.compile(
 )
 GENERIC_PART_RE = re.compile(
     r"^(?:guest|guests|special guest|special guests|invité|invitée|invités|"
-    r"invitées|1(?:re|ère) partie|première partie|tba|tbc|@)$",
+    r"invitées|1(?:re|ère) partie|première partie|(?:support|opener|guest)\s+(?:tba|tbc|to be announced)|tba|tbc|@)$",
     re.I,
 )
 
@@ -124,6 +124,7 @@ def current_official_standalone_artist_evidence(events: list[ConcertEvent]) -> d
         if (
             not name
             or _looks_like_flat_billing(name)
+            or _presentation_context(name)[1]
             or re.search(r"\b(?:release\s+party|premi[èe]re\s+partie|festival)\b", name, re.I)
             or event.event_title and _key(event.event_title) == _key(name)
             or event.performers and any(_key(artist) != _key(name) for artist in event.performers)
@@ -154,6 +155,7 @@ def current_structured_standalone_artist_evidence(events: list[ConcertEvent]) ->
         if (
             not event.source_names
             or _looks_like_flat_billing(name)
+            or _presentation_context(name)[1]
             or re.search(r"\b(?:release party|festival|concert|programme)\b", name, re.I)
         ):
             continue
@@ -321,7 +323,7 @@ def _presentation_context(value: str) -> tuple[str, str | None]:
     if festival:
         return _clean(festival["billing"]), _clean(festival["context"])
     album = re.fullmatch(
-        r"(?P<billing>.+?)\s+[-–—]\s+(?P<context>nouvel\s+album(?:\s+.+)?)",
+        r"(?P<billing>.+?)\s*[-–—]\s*(?P<context>nouvel\s+album(?:\s+.+)?)",
         billing,
         re.I,
     )
@@ -689,6 +691,18 @@ def resolve_artist_billings(
         else:
             billing, description = _presentation_context(original)
 
+        # Explicit trailing placeholders are billing notes, not identities.
+        placeholder = re.fullmatch(r"(.+?)\s+\+\s+((?:support|opener|guest)\s+(?:tba|tbc|to be announced))", billing, re.I)
+        if placeholder and identity not in identities:
+            candidate = _clean(placeholder.group(1))
+            if candidate and not _looks_like_flat_billing(candidate):
+                _set_resolution(event, [identities.get(_key(candidate), candidate)],
+                    method="explicit_title_context", confidence=95,
+                    evidence=["explicit trailing support placeholder"],
+                    description=_clean(placeholder.group(2)))
+                _record(audit, event)
+                continue
+
         # A complete known project identity always protects its delimiters.
         if identity in identities or _key(billing) in identities:
             _apply_profile_context(
@@ -775,7 +789,7 @@ def resolve_artist_billings(
     method_names = (
         "structured_source", "reviewed_registry", "cross_source",
         "same_source", "canonical_identity", "external_corroboration",
-        "source_profile",
+        "source_profile", "explicit_title_context",
     )
     automatic = [item["confidence"] for item in records if item["confidence"] < 100]
     resolved_artists = _stable_unique([
