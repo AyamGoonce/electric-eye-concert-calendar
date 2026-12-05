@@ -417,15 +417,37 @@ def _same_source_evidence(event: ConcertEvent, billing: str) -> tuple[list[str],
         )
 
     parts = _split_spaced_plus(billing)
-    if not _valid_parts(parts):
-        return [], []
-    role_names = {
-        _key(name)
-        for name in [*(event.openers or []), *(event.co_headliners or [])]
-        if _key(name)
-    }
-    if role_names and all(_key(part) in role_names for part in parts[1:]):
+    role_names = {_key(name) for name in [*(event.openers or []), *(event.co_headliners or [])] if _key(name)}
+    if _valid_parts(parts) and role_names and all(_key(part) in role_names for part in parts[1:]):
         return parts, ["source supplied separate current-event roles for every trailing billing constituent"]
+
+    # Work backwards from independently supplied role names. This preserves
+    # punctuation within the headliner or a support act, and requires a
+    # unique complete suffix rather than guessing boundaries from punctuation.
+    roles = _stable_unique([*(event.openers or []), *(event.co_headliners or [])])
+    separator = r"\s+(?:\+|/|•|&|et|x|×|with|avec|[–—-]|invitent?|invites?)\s+"
+    solutions = []
+    def visit(remaining, trailing, unused):
+        if len(solutions) > 1:
+            return
+        matches = []
+        for name in unused:
+            pattern = separator + re.escape(name).replace(r"\ ", r"\s+") + r"$"
+            match = re.search(pattern, remaining, re.I)
+            if match:
+                matches.append((name, match.start()))
+        if not matches:
+            if trailing and _valid_parts([remaining, *trailing]) and not _looks_like_flat_billing(remaining):
+                solutions.append([remaining, *trailing])
+            return
+        for name, start in matches:
+            prefix = _clean(remaining[:start])
+            if prefix:
+                visit(prefix, [name, *trailing], [n for n in unused if n != name])
+    if roles and len(roles) <= 8:
+        visit(billing, [], roles)
+    if len(solutions) == 1:
+        return solutions[0], ["source supplied separate current-event roles matching the trailing billing constituents"]
     return [], []
 
 
