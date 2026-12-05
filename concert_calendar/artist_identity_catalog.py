@@ -15,16 +15,16 @@ import unicodedata
 NON_IDENTITY = re.compile(
     r"^(?:guest|guests?|special guests?|support|opening act|"
     r"premi[eè]re partie|invitées?|invit[eé]s?|tba|tbc|"
-    r"various artists|lineup|artistes?|unknown)$",
+    r"various artists|lineup|artistes?|unknown|(?:support|opener|guest)\s+(?:tba|tbc|to be announced))$",
     re.I,
 )
 CONTEXT = re.compile(
-    r"\b(?:release party|album release|billetterie|en concert|"
+    r"\b(?:release party|album release|nouvel album|billetterie|en concert|"
     r"premi[eè]re partie|festival pass|afterparty|blind[\s-]?test|"
     r"quiz musical|concert gratuit)\b",
     re.I,
 )
-SEPARATORS = re.compile(r"\s+(?:\+|/|•|&|x|×|vs\.?|versus|with|avec|ft\.?|feat\.?|featuring)\s+", re.I)
+SEPARATORS = re.compile(r"\s+(?:\+|/|•|&|x|×|vs\.?|versus|with|avec|invitent?|invites?|ft\.?|feat\.?|featuring)\s+", re.I)
 
 
 def identity_key(value):
@@ -141,6 +141,15 @@ def collect_structured_artist_evidence(events, *, existing=None):
             " ".join(str(name or "").split())
             for name in (event.performers or [])
         ))
+        evidence_type = "separate_source_performer_field"
+        if len(performers) < 2 and event.co_headliners:
+            # Explicitly named co-headliners are independent source fields.
+            # Do not harvest the principal from a flat or contextual title,
+            # or mix generic support credits into this identity catalogue.
+            if not artist_candidate(event.headliner):
+                continue
+            performers = [event.headliner, *event.co_headliners]
+            evidence_type = "separate_source_coheadliner_field"
         if len(performers) < 2:
             continue
         if len({identity_key(name) for name in performers}) != len(performers):
@@ -170,7 +179,7 @@ def collect_structured_artist_evidence(events, *, existing=None):
                 "date": event.date[:10],
                 "venue": event.venue,
                 "ticket_url": event.ticket_url,
-                "evidence_type": "separate_source_performer_field",
+                "evidence_type": evidence_type,
             })
 
     additions = {}
@@ -193,6 +202,20 @@ def collect_structured_artist_evidence(events, *, existing=None):
         if key in existing:
             canonical = existing[key]
             status = "already_known"
+        elif (
+            all(row["evidence_type"] == "separate_source_coheadliner_field" for row in rows)
+            and len({(row["date"], identity_key(row["venue"])) for row in rows}) < 2
+        ):
+            # A single structured co-bill is useful local evidence, but
+            # promoting its names globally before deduplication can change
+            # the shape of another representation of the same performance.
+            # Require a second engagement for this new evidence class.
+            unresolved.append({
+                "identity": key, "display_names": display_names,
+                "reason": "coheadliner_requires_distinct_engagements",
+                "sources": source_set, "events": len(rows),
+            })
+            continue
         elif len(key) < 4 and len(source_set) < 2:
             unresolved.append({
                 "identity": key, "display_names": display_names,
