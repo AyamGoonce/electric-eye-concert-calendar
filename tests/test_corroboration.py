@@ -46,6 +46,38 @@ class CorroborationTests(TestCase):
         self.assertIsNone(current.start_time)
         self.assertEqual("https://official.example/tickets", current.ticket_url)
 
+    def test_matching_external_roster_is_observed_without_mutating_billing(self):
+        from concert_calendar.corroboration import apply_corroboration, parse_public_event_metadata
+        html = """<script type="application/ld+json">{
+          "@type":"Event","name":"First Artist + Second Artist",
+          "performer":[{"name":"First Artist"},{"name":"Second Artist"}],
+          "startDate":"2026-11-24T21:00:00+01:00",
+          "location":{"name":"Bal Chavaux","address":{"addressLocality":"Montreuil"}}
+        }</script>"""
+        current = event()
+        current.headliner = "First Artist + Second Artist"
+        metadata = parse_public_event_metadata(html)
+        result = apply_corroboration(current, metadata, source="Facebook Events")
+        self.assertEqual(["First Artist", "Second Artist"], result["roster_evidence"]["artists"])
+        self.assertEqual("observed_not_promoted", result["roster_evidence"]["status"])
+        self.assertEqual("First Artist + Second Artist", current.headliner)
+        self.assertFalse(current.co_headliners)
+
+    def test_partial_or_wrong_time_external_roster_is_not_evidence(self):
+        from concert_calendar.corroboration import apply_corroboration
+        for roster, time in ((["First Artist", "Other Artist"], "21:00"),
+                             (["First Artist", "Second Artist"], "19:00")):
+            with self.subTest(roster=roster, time=time):
+                current = event()
+                current.headliner = "First Artist + Second Artist"
+                current.start_time = "21:00"
+                result = apply_corroboration(current, {
+                    "artist": current.headliner, "performers": roster,
+                    "date": current.date, "venue": current.venue, "start_time": time,
+                }, source="Facebook Events")
+                self.assertNotIn("roster_evidence", result)
+                self.assertEqual("21:00", current.start_time)
+
     def test_facebook_failure_is_non_fatal(self):
         session = Mock()
         session.get.side_effect = RuntimeError("login wall")
