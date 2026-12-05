@@ -184,7 +184,10 @@ class SourceIdentityHarvestTests(unittest.TestCase):
     def test_explicit_coheadliners_expand_catalogue(self):
         structured = record("First Artist")
         structured.co_headliners = ["Second Artist"]
-        additions, audit = collect_structured_artist_evidence([structured])
+        self.assertEqual({}, collect_structured_artist_evidence([structured])[0])
+        second = record("First Artist", source="Second source", day="2026-12-19")
+        second.co_headliners = ["Second Artist"]
+        additions, audit = collect_structured_artist_evidence([structured, second])
         self.assertEqual({"first artist": "First Artist", "second artist": "Second Artist"}, additions)
         self.assertTrue(all(
             row["evidence"][0]["evidence_type"] == "separate_source_coheadliner_field"
@@ -205,8 +208,10 @@ class SourceIdentityHarvestTests(unittest.TestCase):
     def test_coheadliner_evidence_resolves_another_engagement(self):
         structured = record("First Artist", source="Venue", day="2026-12-18")
         structured.co_headliners = ["Second Artist"]
-        opaque = record("First Artist + Second Artist", source="Promoter", day="2026-12-19")
-        apply_reviewed_artist_billings([structured, opaque], identity_catalog={})
+        second = record("First Artist", source="Second venue", day="2026-12-19")
+        second.co_headliners = ["Second Artist"]
+        opaque = record("First Artist + Second Artist", source="Promoter", day="2026-12-20")
+        apply_reviewed_artist_billings([structured, second, opaque], identity_catalog={})
         self.assertEqual("First Artist", opaque.headliner)
         self.assertEqual(["Second Artist"], opaque.co_headliners)
 
