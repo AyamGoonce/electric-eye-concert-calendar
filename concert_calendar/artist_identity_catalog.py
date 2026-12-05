@@ -202,6 +202,20 @@ def collect_structured_artist_evidence(events, *, existing=None):
         if key in existing:
             canonical = existing[key]
             status = "already_known"
+        elif (
+            all(row["evidence_type"] == "separate_source_coheadliner_field" for row in rows)
+            and len({(row["date"], identity_key(row["venue"])) for row in rows}) < 2
+        ):
+            # A single structured co-bill is useful local evidence, but
+            # promoting its names globally before deduplication can change
+            # the shape of another representation of the same performance.
+            # Require a second engagement for this new evidence class.
+            unresolved.append({
+                "identity": key, "display_names": display_names,
+                "reason": "coheadliner_requires_distinct_engagements",
+                "sources": source_set, "events": len(rows),
+            })
+            continue
         elif len(key) < 4 and len(source_set) < 2:
             unresolved.append({
                 "identity": key, "display_names": display_names,
