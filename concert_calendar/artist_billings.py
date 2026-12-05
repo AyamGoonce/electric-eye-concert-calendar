@@ -105,7 +105,7 @@ def identity_catalog_from_content_index(index: dict) -> dict[str, str]:
 def _looks_like_flat_billing(value: str) -> bool:
     """Exclude apparent multi-act bills from standalone evidence."""
     return bool(re.search(
-        r"\s+(?:\+|/|•|&|et|x|×|vs\.?|with|avec|ft\.?|feat\.?|featuring|[–—])\s+",
+        r"\s+(?:\+|/|•|&|et|x|×|vs\.?|with|avec|invitent?|invites?|ft\.?|feat\.?|featuring|[–—])\s+",
         value, re.I,
     ))
 
@@ -209,7 +209,7 @@ def _exact_catalog_bill_candidates(value: str, identities: dict[str, str]) -> li
         return []
 
     separators = list(re.finditer(
-        r"\s+(?:\+|/|•|&|et|x|×|with|avec|[–—-])\s+|\s+w/\s*", title, flags=re.I
+        r"\s+(?:\+|/|•|&|et|x|×|with|avec|invitent?|invites?|ft\.?|feat\.?|featuring|[–—-])\s+|\s+w/\s*", title, flags=re.I
     ))
     if not separators or len(separators) > 8:
         return []
@@ -372,7 +372,7 @@ def _billing_matches_roster(billing: str, artists: list[str]) -> bool:
     """Verify that the complete displayed bill matches every roster member."""
     if len(artists) < 2:
         return False
-    separator = r"(?:\s+(?:\+|/|•|&|et|x|×|with|avec|[–—-])\s+|\s+w/\s*)"
+    separator = r"(?:\s+(?:\+|/|•|&|et|x|×|with|avec|invitent?|invites?|ft\.?|feat\.?|featuring|[–—-])\s+|\s+w/\s*)"
     pattern = "^" + separator.join(
         re.escape(name).replace(r"\ ", r"\s+") for name in artists
     ) + "$"
@@ -386,16 +386,23 @@ def _cross_source_artists(
 ) -> list[str]:
     """Accept independent roster evidence only for the *entire* billing."""
     event_sources = set(event.source_names or [])
+    matches = {}
     for candidate in group:
-        artists = _stable_unique(candidate.performers or [])
-        if candidate is event or len(artists) < 2:
+        candidate_sources = set(candidate.source_names or [])
+        if candidate is event or not event_sources or not candidate_sources - event_sources:
             continue
-        if event_sources and set(candidate.source_names or []) == event_sources:
+        if event.start_time and candidate.start_time and event.start_time != candidate.start_time:
             continue
-        # An anchored match prevents a partial roster swallowing extra acts.
-        if _billing_matches_roster(billing, artists):
-            return artists
-    return []
+        rosters = [_stable_unique(candidate.performers or [])]
+        # An independently structured headline and explicit co-headliners
+        # are also roster evidence, even when performers is not populated.
+        if candidate.co_headliners:
+            rosters.append(_stable_unique([candidate.headliner, *candidate.co_headliners]))
+        for artists in rosters:
+            # An anchored match prevents a partial roster swallowing extra acts.
+            if _valid_parts(artists) and _billing_matches_roster(billing, artists):
+                matches.setdefault(tuple(map(_key, artists)), artists)
+    return next(iter(matches.values())) if len(matches) == 1 else []
 
 
 def _same_source_evidence(event: ConcertEvent, billing: str) -> tuple[list[str], list[str]]:
