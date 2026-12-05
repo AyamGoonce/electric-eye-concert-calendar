@@ -59,5 +59,35 @@ class ExplicitTitleContextTests(unittest.TestCase):
                 self.assertEqual(value, a.headliner)
 
 
+class ExplicitBillingResolverTests(unittest.TestCase):
+    def resolve(self, title, catalog=None):
+        from concert_calendar.artist_billings import resolve_artist_billings
+        item = event(title)
+        diagnostics = {}
+        resolve_artist_billings([item], diagnostics, identity_catalog=catalog or {},
+            reviews={"schemaVersion": 1})
+        return item, diagnostics
+
+    def test_support_tba_is_not_an_artist(self):
+        item, diagnostics = self.resolve("Ivy Knight + Support tba")
+        self.assertEqual("Ivy Knight", item.headliner)
+        self.assertEqual(["Ivy Knight"], item.performers)
+        self.assertEqual("Support tba", item.event_title)
+        self.assertEqual("Ivy Knight + Support tba", item.raw_title)
+        self.assertEqual(1, diagnostics["artist_billing_resolution"]["eventsResolved"])
+
+    def test_known_compound_identity_is_protected(self):
+        title = "Florence + The Machine"
+        item, _ = self.resolve(title, {"florence the machine": title})
+        self.assertEqual(title, item.headliner)
+
+    def test_album_context_spacing_variants(self):
+        from concert_calendar.artist_billings import _presentation_context
+        for separator in (" - ", " -", "- ", " – ", "—"):
+            with self.subTest(separator=separator):
+                self.assertEqual(("Clément Dodray Quintet", "Nouvel album"),
+                    _presentation_context("Clément Dodray Quintet" + separator + "Nouvel album"))
+
+
 if __name__ == "__main__":
     unittest.main()
