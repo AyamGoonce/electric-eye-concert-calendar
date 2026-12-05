@@ -198,6 +198,7 @@ def corroborate_bandsintown_event(event, *, session=None, app_id=None):
                 continue
             metadata = {
                 "artist": event.headliner,
+                "performers": item.get("lineup") or [],
                 "date": parsed_start.date().isoformat(),
                 "start_time": parsed_start.strftime("%H:%M"),
                 "venue": venue.get("name") if isinstance(venue, dict) else None,
@@ -225,6 +226,8 @@ def corroborate_events(events):
         for event in candidates[:MAX_FACEBOOK_EVENTS_PER_RUN]:
             diagnostics.append(corroborate_facebook_event(event, enabled=True))
     if bandsintown_enabled:
+        # Keep existing bounded request budget. A compound title is not a
+        # reliable artist endpoint, so do not add requests for flat bills.
         candidates = [event for event in events if not event.start_time or not event.ticket_url]
         for event in candidates[:MAX_BANDSINTOWN_EVENTS_PER_RUN]:
             diagnostics.append(corroborate_bandsintown_event(event))
