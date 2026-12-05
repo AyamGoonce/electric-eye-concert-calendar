@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-05T14:03:11Z",
+  "generatedAt": "2026-12-05T18:12:39Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -17273,9 +17273,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse \"Ed\" Davis",
+        "Jesse Ed Davis",
         "Jesse ‘Ed’ Davis",
-        "Jesse Ed Davis"
+        "Jesse \"Ed\" Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -20616,8 +20616,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Téléphone",
-        "Telephone"
+        "Telephone",
+        "Téléphone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -23467,8 +23467,8 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
+        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee & Friends Play Motörhead",
         "Mikkey Dee & Friends play Motörhead"
       ],
@@ -26555,15 +26555,17 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 1,
-      "directSubjectArticleCount": 0,
+      "articleCount": 2,
+      "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "4782570102949704217",
         "627495749006323358"
       ],
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/watch-michael-stipe-reunite-with-peter.html",
         "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -27425,16 +27427,16 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L",
         "P.I.L.",
-        "PiL",
+        "P.I.L",
         "PIL",
+        "PiL",
         "Public Image",
         "Public Image Limited",
         "Public Image Limited.",
         "Public Image, Ltd.",
-        "Public Image Ltd",
-        "Public Image, Ltd"
+        "Public Image, Ltd",
+        "Public Image Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -30925,8 +30927,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & the Conspirators",
-        "Slash feat. Myles Kennedy & The Conspirators"
+        "Slash feat. Myles Kennedy & The Conspirators",
+        "Slash feat. Myles Kennedy & the Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -36800,8 +36802,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
