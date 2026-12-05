@@ -81,6 +81,16 @@ class ExplicitBillingResolverTests(unittest.TestCase):
         item, _ = self.resolve(title, {"florence the machine": title})
         self.assertEqual(title, item.headliner)
 
+    def test_unresolved_mixed_separators_are_audited_not_split(self):
+        for title in ("Unknown A & Unknown B", "Unknown A / Unknown B",
+                      "Unknown A invite Unknown B", "Unknown A invitent Unknown B"):
+            with self.subTest(title=title):
+                item, diagnostics = self.resolve(title)
+                self.assertEqual(title, item.headliner)
+                audit = diagnostics["artist_billing_resolution"]
+                self.assertEqual(1, audit["stillUnresolved"])
+                self.assertEqual(title, audit["unresolved"][0]["billing"])
+
     def test_album_context_spacing_variants(self):
         from concert_calendar.artist_billings import _presentation_context
         for separator in (" - ", " -", "- ", " – ", "—"):

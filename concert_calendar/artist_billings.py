@@ -763,7 +763,11 @@ def resolve_artist_billings(
                 continue
 
         _apply_profile_context(event, original, billing, presenter, description)
-        diagnostic_parts = profile_parts or parts
+        # Audit ambiguous separators beyond plus without treating them as proof.
+        diagnostic_parts = profile_parts or parts or re.split(
+            r"\s+(?:/|•|&|et|x|×|with|avec|[–—-]|invitent?|invites?)\s+",
+            billing, flags=re.I,
+        )
         if _valid_parts(diagnostic_parts):
             contextual = CONTEXT_RE.search(" ".join(diagnostic_parts)) or "|" in billing
             audit["unresolved"].append({
