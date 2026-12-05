@@ -126,6 +126,22 @@ def quoted_tour_title_parts(value: str) -> tuple[str, str] | None:
     return artist, title
 
 
+# Explicitly unnamed support is a booking status, never an artist.
+_UNNAMED_SUPPORT = r"(?:tba|tbc|to\s+be\s+announced|[àa]\s+annoncer|non\s+annonc[ée]e?)"
+_SUPPORT_ROLE = r"(?:support(?:\s+act)?|opening\s+act|premi[èe]re\s+partie|guest)"
+_UNNAMED_SUPPORT_SUFFIX = re.compile(
+    r"^(?P<artist>.+?)\s+\+\s+" + _SUPPORT_ROLE + r"\s*:?\s+" + _UNNAMED_SUPPORT + r"$",
+    re.I,
+)
+_UNNAMED_PERFORMER = re.compile(
+    r"(?:" + _SUPPORT_ROLE + r"\s*:?\s+)?" + _UNNAMED_SUPPORT, re.I,
+)
+
+
+def _is_unnamed_performer(value):
+    return bool(_UNNAMED_PERFORMER.fullmatch(_clean(value)))
+
+
 def explicit_title_role_context(event: ConcertEvent) -> bool:
     """Normalize marked support, release and exact-venue prose only.
 
@@ -133,6 +149,11 @@ def explicit_title_role_context(event: ConcertEvent) -> bool:
     the support role, an artist-specific release, or its own venue suffix.
     """
     title = _clean(event.headliner)
+    unnamed = _UNNAMED_SUPPORT_SUFFIX.fullmatch(title)
+    if unnamed:
+        _retain_original(event, title)
+        event.headliner = _clean(unnamed.group("artist"))
+        return True
     support = re.fullmatch(
         r"(?P<artist>.+?)\s*\(\s*(?:premi[èe]re\s+partie|"
         r"1(?:[èe]re|re|ere)\s+partie|opening\s+act|support\s+act)"
@@ -145,7 +166,8 @@ def explicit_title_role_context(event: ConcertEvent) -> bool:
         if artist and guest:
             _retain_original(event, title)
             event.headliner = artist
-            event.openers = _stable_unique([*(event.openers or []), guest])
+            if not _is_unnamed_performer(guest):
+                event.openers = _stable_unique([*(event.openers or []), guest])
             return True
 
     # "Artist à Venue": compare against this record's independently supplied
@@ -420,7 +442,13 @@ def apply_structured_performer_semantics(
     """
     for event in events:
         normalize_event_semantics(event)
-        performers = _stable_unique(event.performers or [])
+        performers = _stable_unique(name for name in (event.performers or []) if not _is_unnamed_performer(name))
+        if event.performers:
+            event.performers = performers or None
+        if event.openers:
+            event.openers = _stable_unique(name for name in event.openers if not _is_unnamed_performer(name)) or None
+        if event.co_headliners:
+            event.co_headliners = _stable_unique(name for name in event.co_headliners if not _is_unnamed_performer(name)) or None
         # Some upstream records repeat their complete raw *event title* as a
         # single 'performer'. That is not independent artist metadata. Do not
         # allow it to reverse a verified title-wrapper correction above.
