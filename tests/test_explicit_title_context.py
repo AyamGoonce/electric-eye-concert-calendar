@@ -109,6 +109,30 @@ class ExplicitBillingResolverTests(unittest.TestCase):
         resolve_artist_billings([item], identity_catalog={}, reviews={"schemaVersion": 1})
         self.assertEqual("Unknown A & Unknown B / Unknown C", item.headliner)
 
+    def test_independent_coheadliner_roster_resolves_guest_billing(self):
+        from concert_calendar.artist_billings import _cross_source_artists
+        flat = event("Unknown A invitent Unknown B")
+        structured = event("Unknown A", source="Official venue")
+        structured.co_headliners = ["Unknown B"]
+        self.assertEqual(["Unknown A", "Unknown B"],
+            _cross_source_artists(flat, [flat, structured], flat.headliner))
+
+    def test_independent_roster_rejects_conflicting_performance_times(self):
+        from concert_calendar.artist_billings import _cross_source_artists
+        flat = event("Unknown A & Unknown B")
+        structured = event("Unknown A", source="Official venue")
+        structured.co_headliners = ["Unknown B"]
+        flat.start_time, structured.start_time = "19:00", "21:00"
+        self.assertEqual([], _cross_source_artists(flat, [flat, structured], flat.headliner))
+
+    def test_guest_catalog_requires_complete_independent_identities(self):
+        from concert_calendar.artist_billings import _exact_catalog_bill_candidates
+        catalog = {"unknown a": "Unknown A", "unknown b": "Unknown B"}
+        self.assertEqual(["Unknown A", "Unknown B"],
+            _exact_catalog_bill_candidates("Unknown A invite Unknown B", catalog))
+        self.assertEqual([], _exact_catalog_bill_candidates(
+            "Unknown A invite Unknown B", {"unknown a": "Unknown A"}))
+
     def test_album_context_spacing_variants(self):
         from concert_calendar.artist_billings import _presentation_context
         for separator in (" - ", " -", "- ", " – ", "—"):
