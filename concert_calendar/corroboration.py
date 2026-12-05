@@ -62,6 +62,14 @@ def parse_public_event_metadata(html):
     if not payload:
         return {}
     performer = payload.get("performer") or {}
+    performer_items = performer if isinstance(performer, list) else [performer]
+    roster = []
+    for item in performer_items:
+        name = item.get("name") if isinstance(item, dict) else None
+        if not isinstance(name, str) or not name.strip():
+            roster = []
+            break
+        roster.append(name.strip())
     if isinstance(performer, list):
         performer = performer[0] if len(performer) == 1 else {}
     location = payload.get("location") or {}
@@ -78,6 +86,7 @@ def parse_public_event_metadata(html):
         "artist": (
             performer.get("name") if isinstance(performer, dict) else None
         ) or payload.get("name"),
+        "performers": roster,
         "date": parsed_start.date().isoformat() if parsed_start else None,
         "start_time": parsed_start.strftime("%H:%M") if parsed_start else None,
         "venue": location.get("name") if isinstance(location, dict) else None,
@@ -102,6 +111,24 @@ def apply_corroboration(event, metadata, *, source):
             "reason": "canonical_identity_mismatch",
         }
     applied = []
+    # Record external roster evidence for inspection only. No role inference,
+    # publication mutation or new network requests are authorized by this field.
+    from concert_calendar.artist_billings import _billing_matches_roster, _valid_parts
+    roster = metadata.get("performers") or []
+    roster_evidence = None
+    if (
+        isinstance(roster, list) and all(isinstance(name, str) for name in roster)
+        and _valid_parts(roster)
+        and len({normalize(name) for name in roster}) == len(roster)
+        and _billing_matches_roster(event.headliner, roster)
+        and not (event.start_time and metadata.get("start_time")
+                 and event.start_time != metadata["start_time"])
+    ):
+        roster_evidence = {
+            "artists": roster, "billing": event.headliner,
+            "date": event.date[:10], "venue": event.venue,
+            "status": "observed_not_promoted",
+        }
     if not event.start_time and metadata.get("start_time"):
         event.start_time = metadata["start_time"]
         applied.append("start_time")
@@ -112,6 +139,7 @@ def apply_corroboration(event, metadata, *, source):
         "source": source,
         "status": "applied" if applied else "corroborated",
         "fields": applied,
+        **({"roster_evidence": roster_evidence} if roster_evidence else {}),
     }
 
 
