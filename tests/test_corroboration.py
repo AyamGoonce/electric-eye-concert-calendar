@@ -102,6 +102,23 @@ class CorroborationTests(TestCase):
         self.assertEqual("https://official.example/tickets", current.ticket_url)
         self.assertEqual("L.A. GUNS", current.headliner)
 
+    def test_bandsintown_lineup_observed_without_changing_artist_roles(self):
+        session = Mock()
+        session.get.return_value = Response(payload=[{
+            "datetime": "2026-11-24T19:30:00+01:00",
+            "venue": {"name": "Bal Chavaux", "city": "Montreuil"},
+            "lineup": ["First Artist", "Second Artist"],
+        }])
+        current = event()
+        current.headliner = "First Artist + Second Artist"
+        result = corroborate_bandsintown_event(
+            current, session=session, app_id="authorized-test-app",
+        )
+        self.assertEqual(["First Artist", "Second Artist"], result["roster_evidence"]["artists"])
+        self.assertEqual("observed_not_promoted", result["roster_evidence"]["status"])
+        self.assertEqual("First Artist + Second Artist", current.headliner)
+        self.assertFalse(current.co_headliners)
+
     def test_bandsintown_unavailable_or_uncredentialed_is_non_fatal(self):
         current = event()
         self.assertEqual(
