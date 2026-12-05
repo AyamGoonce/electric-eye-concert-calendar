@@ -63,6 +63,22 @@ class CorroborationTests(TestCase):
         self.assertEqual("First Artist + Second Artist", current.headliner)
         self.assertFalse(current.co_headliners)
 
+    def test_music_event_promotional_title_does_not_discard_exact_roster(self):
+        from concert_calendar.corroboration import apply_corroboration, parse_public_event_metadata
+        html = """<script type="application/ld+json">{
+          "@type":["Event","MusicEvent"],"name":"Festival Showcase",
+          "performer":[{"name":"First Artist"},{"name":"Second Artist"}],
+          "startDate":"2026-11-24T21:00:00+01:00",
+          "location":{"name":"Bal Chavaux","address":{"addressLocality":"Montreuil"}}
+        }</script>"""
+        current = event()
+        current.headliner = "First Artist + Second Artist"
+        result = apply_corroboration(current, parse_public_event_metadata(html), source="Facebook Events")
+        self.assertEqual("not_applied", result["status"])
+        self.assertEqual(["First Artist", "Second Artist"], result["roster_evidence"]["artists"])
+        self.assertIsNone(current.start_time)
+        self.assertEqual("First Artist + Second Artist", current.headliner)
+
     def test_partial_or_wrong_time_external_roster_is_not_evidence(self):
         from concert_calendar.corroboration import apply_corroboration
         for roster, time in ((["First Artist", "Other Artist"], "21:00"),
