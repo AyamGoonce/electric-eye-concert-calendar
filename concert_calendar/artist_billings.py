@@ -750,6 +750,27 @@ def resolve_artist_billings(
 
         same_source, same_source_evidence = _same_source_evidence(event, billing)
         if same_source:
+            # Some providers put the entire roster in the support field.
+            # When the primary itself is in that field and the complete
+            # displayed bill uses neutral separators, its named principals
+            # are co-billed, not support. Preserve all unbilled supports.
+            opener_keys = {_key(name) for name in (event.openers or [])}
+            principal_keys = {_key(name) for name in same_source}
+            neutral_separator = r"\s+(?:&|x|×|\+|/|•|et)\s+"
+            neutral_pattern = neutral_separator.join(
+                re.escape(name).replace(r"\ ", r"\s+") for name in same_source
+            )
+            if (
+                principal_keys <= opener_keys
+                and re.fullmatch(neutral_pattern, billing, re.I)
+            ):
+                event.openers = [
+                    name for name in (event.openers or [])
+                    if _key(name) not in principal_keys
+                ] or None
+                event.co_headliners = _stable_unique([
+                    *(event.co_headliners or []), *same_source[1:]
+                ]) or None
             _set_resolution(
                 event, same_source, method="same_source", confidence=95,
                 evidence=same_source_evidence,
