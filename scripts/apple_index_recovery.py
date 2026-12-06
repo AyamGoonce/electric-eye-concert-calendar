@@ -216,7 +216,65 @@ def repair_reviewed_ready(best: dict, *, fetch=get_text) -> dict[str, dict]:
         if not replacement or not valid(replacement):
             raise RuntimeError("Cannot safely repair reviewed Apple identity for post " + post_id)
         repairs[post_id] = replacement
+    repairs.update(repair_contextual_reunions(best, fetch=fetch))
     return repairs
+
+
+# Verified artist relationships, not per-article overrides. Require both
+# members in the headline before replacing a standalone recovered catalogue.
+CONTEXTUAL_GROUPS = (
+    ("R.E.M.", "311145", ("Peter Buck", "Michael Stipe")),
+)
+
+
+def repair_contextual_reunions(best, *, fetch=get_text):
+    repairs = {}
+    for pid, (_, old) in best.items():
+        subject = old.get("subject") or {}
+        title = old.get("title") or subject.get("title") or ""
+        names = {normalize(n) for n in subject.get("primaryArtists") or []}
+        for band, band_id, members in CONTEXTUAL_GROUPS:
+            member_keys = {normalize(n) for n in members}
+            if not names.intersection(member_keys | {normalize(band)}):
+                continue
+            headline = " " + normalize(title) + " "
+            if not all(" " + n + " " in headline for n in member_keys):
+                continue
+            # Reuse a verified band catalogue if available; otherwise look up
+            # the verified artist ID directly, never a same-name search hit.
+            items = {}
+            for _, candidate in best.values():
+                for group in candidate.get("categories") or []:
+                    if group.get("category") != "LISTEN":
+                        continue
+                    for item in group.get("items") or []:
+                        if str(item.get("appleArtistId") or "") == band_id and normalize(item.get("creator")) == normalize(band):
+                            items[item.get("url") or item.get("title")] = item
+            if not items:
+                try:
+                    url = "https://itunes.apple.com/lookup?" + urllib.parse.urlencode(
+                        {"id": band_id, "country": "fr", "entity": "album", "limit": 100})
+                    for row in json.loads(fetch(url)).get("results") or []:
+                        if (row.get("wrapperType") != "collection" or str(row.get("artistId")) != band_id
+                            or normalize(row.get("artistName")) != normalize(band)):
+                            continue
+                        link, artwork, name = row.get("collectionViewUrl"), row.get("artworkUrl100"), row.get("collectionName")
+                        if link and artwork and name:
+                            items[link] = {"category": "LISTEN", "title": name, "creator": band,
+                                           "mediaType": "Album", "url": link, "canonicalAppleUrl": link,
+                                           "artworkUrl": artwork.replace("100x100bb", "300x300bb"),
+                                           "appleArtistId": band_id, "relevanceTier": "DIRECT"}
+                except Exception as exc:
+                    print("Contextual group lookup unavailable:", band, repr(exc))
+            rows = [dict(item, relevanceReason="Recording by the band shared by the article's subjects.",
+                         relationshipContext="Shared band of headline artists") for item in items.values()][:24]
+            # Do not keep an unrelated standalone catalogue if lookup fails.
+            repairs[pid] = dict(old, title=title,
+                subject=dict(subject, title=title, primaryArtists=[band], people=list(members)),
+                identity={"level": "HIGH", "artistIds": {band: band_id}},
+                categories=[{"category": "LISTEN", "items": rows}] if rows else [])
+    return repairs
+
 
 ARTIST_ASSOCIATIONS_URL = "https://archive.electriceyerock.com/proof/artist-index.json"
 
