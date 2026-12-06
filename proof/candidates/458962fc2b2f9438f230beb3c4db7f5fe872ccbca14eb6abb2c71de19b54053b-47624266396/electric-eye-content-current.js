@@ -1,2 +1,0 @@
-window.ElectricEyeContentManifest=Object.freeze({"data":"electric-eye-content.eacdfe73e790940b.js","sha256":"eacdfe73e790940b86b77fe823dc8afed133a66040e3dadcfa0b1077f26e36bc","artists":913,"articles":1643});
-(function(){var s=document.createElement('script'),c=document.currentScript;s.src=new URL(window.ElectricEyeContentManifest.data,c&&c.src||location.href).href;document.head.appendChild(s);}());
