@@ -107,6 +107,7 @@ VENUE_ALIASES = {
     "philharmonie de paris": "Philharmonie de Paris",
     "rock en seine": "Rock en Seine",
     "festival rock en seine": "Rock en Seine",
+    "pleyel": "Salle Pleyel",
     "salle pleyel": "Salle Pleyel",
     "festival clash salle gaveau": "Salle Gaveau",
     "salle gaveau": "Salle Gaveau",
