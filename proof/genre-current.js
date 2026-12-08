@@ -1,6 +1,6 @@
 (function(){
   "use strict";
-  var manifest = Object.freeze({"data":"genre-data.2c05502401c9b09f.js","sha256":"2c05502401c9b09fca9bf06ab4700d82b48ff48dcce61d00a76d9217bce2a7d3","count":247});
+  var manifest = Object.freeze({"data":"genre-data.1ddc409248318239.js","sha256":"1ddc40924831823944f0cefedf293f0d94627b208fdcb1964f5995700f759056","count":247});
   var currentSource = document.currentScript && document.currentScript.src;
   window.ElectricEyeGenreManifest = manifest;
   document.dispatchEvent(new CustomEvent("ee:genre-manifest-ready", {detail:manifest}));
