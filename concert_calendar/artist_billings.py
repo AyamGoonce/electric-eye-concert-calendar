@@ -376,7 +376,7 @@ def _billing_matches_roster(billing: str, artists: list[str]) -> bool:
     """Verify that the complete displayed bill matches every roster member."""
     if len(artists) < 2:
         return False
-    separator = r"(?:\s+(?:\+|/|•|&|and|et|x|×|with|avec|invitent?|invites?|ft\.?|feat\.?|featuring|[–—-])\s+|\s+w/\s*)"
+    separator = r"(?:\s+(?:\+|/|•|&|and|et|x|×|with|avec|invitent?|invites?|ft\.?|feat\.?|featuring|[–—-])\s+|,\s+|\s+w/\s*)"
     pattern = "^" + separator.join(
         re.escape(name).replace(r"\ ", r"\s+") for name in artists
     ) + "$"
@@ -402,6 +402,8 @@ def _cross_source_artists(
         # are also roster evidence, even when performers is not populated.
         if candidate.co_headliners:
             rosters.append(_stable_unique([candidate.headliner, *candidate.co_headliners]))
+        if candidate.openers:
+            rosters.append(_stable_unique([candidate.headliner, *(candidate.co_headliners or []), *candidate.openers]))
         for artists in rosters:
             # An anchored match prevents a partial roster swallowing extra acts.
             if _valid_parts(artists) and _billing_matches_roster(billing, artists):
