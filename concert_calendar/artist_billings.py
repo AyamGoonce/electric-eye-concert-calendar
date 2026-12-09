@@ -330,6 +330,9 @@ def _presentation_context(value: str) -> tuple[str, str | None]:
     )
     if album:
         return _clean(album["billing"]), _clean(album["context"])
+    cleaned = re.sub(r"\s*\((?:release party|album release)\)", "", billing, flags=re.I)
+    if cleaned != billing:
+        return _clean(cleaned), "Release party"
     return billing, None
 
 
@@ -732,6 +735,22 @@ def resolve_artist_billings(
                     description=_clean(placeholder.group(2)))
                 _record(audit, event)
                 continue
+
+        # Remove explicit venue and performance-format wrappers.
+        if identity not in identities:
+            prefix = re.match(r"^(.+?)\s+·\s+(.+)$", billing)
+            if prefix:
+                venue_key = _key(event.venue)
+                prefix_key = _key(prefix.group(1))
+                if prefix_key and (prefix_key == venue_key or (
+                    len(prefix_key.split()) >= 2
+                    and all(word in venue_key.split() for word in prefix_key.split())
+                )):
+                    billing = _clean(prefix.group(2))
+            suffix = re.fullmatch(r"(.+?)\s+·\s+(Solo|Duo|Trio|Quartet|Quintet)", billing, re.I)
+            if suffix:
+                billing = _clean(suffix.group(1))
+                description = description or suffix.group(2)
 
         # A complete known project identity always protects its delimiters.
         if identity in identities or _key(billing) in identities:
