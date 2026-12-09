@@ -2758,6 +2758,29 @@ def _reconcile_exact_ticket_constituent_bills(
 
             if len(constituents) < 2:
                 continue
+
+            # A prior evidence-backed billing resolution can already have
+            # replaced the flat headline with its first artist. Preserve the
+            # original advertised bill as display context only after at least
+            # two distinct, independently sourced constituent cards sharing
+            # the exact event-specific ticket corroborate the complete text.
+            # Do not infer artist identities or overwrite a genuine show title.
+            if (
+                not richer.event_title
+                and richer.raw_title
+                and _billing_evidence_key(richer.raw_title) != richer_headliner
+                and all(
+                    _evidence_contains_artist(
+                        _billing_evidence_key(richer.raw_title), name
+                    )
+                    for name in [
+                        richer.headliner,
+                        *(card.headliner for card in constituents),
+                    ]
+                )
+            ):
+                richer.event_title = richer.raw_title
+
             retained_performers = deepcopy(richer.performers)
             for constituent in constituents:
                 merge_events(richer, constituent)
