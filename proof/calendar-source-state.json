@@ -2587,7 +2587,7 @@
             "sold_out": false,
             "start_time": "20:30",
             "tags": null,
-            "ticket_status": null,
+            "ticket_status": "tickets",
             "ticket_url": "https://bit.ly/Grade2-AEG27",
             "venue": "Supersonic Records"
           },
@@ -3160,19 +3160,21 @@
             "genre_source": "Electric Eye editorial classification — established recording artist",
             "genres_public": null,
             "headliner": "Basht.",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "Basht."
+            ],
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-11-06/6547f0c5-fc31-4222-abfd-64dc45a3e0a5.jpg?rect=0%2C546%2C4362%2C4362",
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": [
               "AEG Presents France"
             ],
-            "raw_title": null,
+            "raw_title": "Basht.",
             "series_name": null,
             "sold_out": false,
-            "start_time": null,
+            "start_time": "20:00",
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://bit.ly/Basht-LesEtoiles-AEG27",
@@ -3295,9 +3297,11 @@
             "genre_source": null,
             "genres_public": null,
             "headliner": "Solemn Brigham",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "Solemn Brigham"
+            ],
+            "image_source": "Le Pop-Up du Label",
+            "image_url": "https://www.popup.paris/wp-content/uploads/2026/12/1.-Press-Photo-1-Landscape--1200x800.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -3309,8 +3313,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://bit.ly/SolemnBrigham-AEG27",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.aegpresents.fr/event/solemn-brigham/",
             "venue": "Le Pop-Up du Label"
           },
           "first_seen": "2026-12-09T10:49:10Z",
@@ -6483,10 +6487,10 @@
             "promoters": [
               "AEG Presents France"
             ],
-            "raw_title": null,
+            "raw_title": "Daughtry",
             "series_name": null,
             "sold_out": false,
-            "start_time": null,
+            "start_time": "20:00",
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://www.letrabendo.net/programmation/daughtry/",
@@ -6723,7 +6727,7 @@
           "state_identity": "becf5dd8288a6ecf58a23f47257984919b84dce4e6c394aa772a7d929faef567"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "AEG Presents France"
     },
     "Accor Arena": {
@@ -11513,7 +11517,7 @@
           "state_identity": "0791fd02308344dabbfbacf0b567a566a1deecb5cb159a64b821dbcd240c2f00"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Accor Arena"
     },
     "Adidas Arena": {
@@ -12310,7 +12314,7 @@
           "state_identity": "b26877f7482ad5bf7258eb8bb88cd47ff5a792218c0125c59796095b7efc2a93"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Adidas Arena"
     },
     "Alhambra": {
@@ -14577,7 +14581,7 @@
           "state_identity": "223a217a3f952f1dc7319c29e92a1a99082a9a7c7b469d215a9ec2d5ba4a2113"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Alhambra"
     },
     "Alias Production": {
@@ -16441,7 +16445,7 @@
           "state_identity": "e9a0fbb1d5985cbb83c6e7dd1b876ee691de0c665b1a510177b4afc96f7c5e7c"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Alias Production"
     },
     "Azimuth Productions": {
@@ -16755,7 +16759,7 @@
           "state_identity": "17257d5ba04f5b94532dec5063cc23b558cc53e5a1c695ea935732b816a38bc5"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Azimuth Productions"
     },
     "Backstage By The Mill": {
@@ -18196,7 +18200,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Backstage By The Mill"
     },
     "Bal Chavaux": {
@@ -19674,7 +19678,7 @@
             "department": "93",
             "event_title": null,
             "event_type": "concert",
-            "facebook_event_url": null,
+            "facebook_event_url": "https://www.facebook.com/events/1197364582796292/",
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
@@ -19682,15 +19686,17 @@
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Independent cached evidence: musicbrainz:a6aba45c-2f09-4e0e-82b3-bdcc0aa3aab0, wikidata:Q84358759",
             "genres_public": null,
-            "headliner": "En attendant Ana",
+            "headliner": "EN ATTENDANT ANA",
             "identity_aliases": [
-              "En attendant Ana"
+              "EN ATTENDANT ANA"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-11-29/edf0462b-0f46-41f4-b81a-02604ef43991.jpg?rect=0%2C465%2C3718%2C3718",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "EN ATTENDANT ANA"
+            ],
             "promoters": [
               "La Marbrerie"
             ],
@@ -19980,7 +19986,7 @@
           "state_identity": "965f059e630298333563bafd6aca29d1bc9bd92644f34ba1cede935da3d52370"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Bal Chavaux"
     },
     "Base Productions": {
@@ -21147,7 +21153,7 @@
           "state_identity": "707e4563cb44d14fd06c83ac37220cad835b0ecb71f20e0bbaf2c790c0ca471b"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Base Productions"
     },
     "Bataclan": {
@@ -22979,7 +22985,7 @@
           "state_identity": "ccfed868c351be14f25c5708f8b73366f0093c0ebf968bda68f3ee71184db23a"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Bataclan"
     },
     "Cabaret Sauvage": {
@@ -23847,7 +23853,7 @@
           "state_identity": "d25f998430bdbd55d555d641ae749048a1f06760789441fe6aee28dcd0e7a9cc"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Cabaret Sauvage"
     },
     "Café de la Danse": {
@@ -24222,7 +24228,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": "Pop/Rock",
+            "category": "Pop, Variété",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-01-13",
@@ -24231,20 +24237,17 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Pop/Rock",
+            "genre": "Pop, Variété",
             "genre_evidence": [
               {
-                "raw": "Pop/Rock",
+                "raw": "Pop, Variété",
                 "source": "Café de la Danse"
               }
             ],
-            "genre_method": "source_mapping",
-            "genre_public": "Pop",
+            "genre_method": null,
+            "genre_public": null,
             "genre_source": "Café de la Danse",
-            "genres_public": [
-              "Pop",
-              "Rock / Indie / Punk"
-            ],
+            "genres_public": null,
             "headliner": "JEY KHEMEYA",
             "identity_aliases": [
               "JEY KHEMEYA – RELEASE PARTY « INDEPENDENCE » + CAREL"
@@ -24317,7 +24320,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": "Chanson",
+            "category": "Pop, Variété",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-01-20",
@@ -24326,15 +24329,15 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Chanson",
+            "genre": "Pop, Variété",
             "genre_evidence": [
               {
-                "raw": "Chanson",
+                "raw": "Pop, Variété",
                 "source": "Café de la Danse"
               }
             ],
-            "genre_method": "source_mapping",
-            "genre_public": "Chanson Française / Variétés",
+            "genre_method": null,
+            "genre_public": null,
             "genre_source": "Café de la Danse",
             "genres_public": null,
             "headliner": "BASTIEN DEVILLES",
@@ -25095,6 +25098,53 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
+            "category": "Jazz",
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-03-17",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz",
+            "genre_evidence": [
+              {
+                "raw": "Jazz",
+                "source": "Café de la Danse"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Café de la Danse",
+            "genres_public": null,
+            "headliner": "Kiefer",
+            "identity_aliases": [
+              "Kiefer"
+            ],
+            "image_source": "Café de la Danse",
+            "image_url": "https://www.cafedeladanse.com/app/uploads/2026/12/kiefer_952x579_v6.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": "Kiefer",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "20:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://shotgun.live/events/kiefer-le-cafe-de-la-danse",
+            "venue": "Café de la Danse"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "0bea61bbcf38a410",
+          "state_identity": "0bea61bbcf38a4102ecc8e176de4a264971d00703fd337bce3c9963a97450548"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
             "category": "Chanson",
             "city": "Paris",
             "co_headliners": null,
@@ -25414,54 +25464,9 @@
           "first_seen": "2026-10-23T10:31:02Z",
           "public_id": "e317868c2658353f",
           "state_identity": "e317868c2658353fb32590f8f5189dd0d1b12c8effd3a1e25979a82eadfae80a"
-        },
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": "Néo Classique",
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2027-04-23",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": "Néo Classique",
-            "genre_evidence": [
-              {
-                "raw": "Néo Classique",
-                "source": "Café de la Danse"
-              }
-            ],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": "Café de la Danse",
-            "genres_public": null,
-            "headliner": "LIVE NIO FAR – YAYA MINTÉ",
-            "identity_aliases": null,
-            "image_source": "Café de la Danse",
-            "image_url": "https://www.cafedeladanse.com/app/uploads/2026/09/Photos-Concert-Yaya-4384-NET-675-952x579.jpg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "20:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://billetterie.seetickets.fr/live-nio-far-yaya-minte-concert-cafe-de-la-danse-paris-23-avril-2027-css5-lecafedeladanse-pg101-ri11969787.html",
-            "venue": "Café de la Danse"
-          },
-          "first_seen": "2026-09-10T16:32:40Z",
-          "public_id": "ea633a4aecc3aefa",
-          "state_identity": "ea633a4aecc3aefa07cdb5d4e90e2263fd72e485eea5a7a81a19a80af402f318"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Café de la Danse"
     },
     "Casino de Paris": {
@@ -25794,6 +25799,46 @@
           "first_seen": "2026-12-03T12:18:59Z",
           "public_id": "ee83ca676df435ef",
           "state_identity": "ee83ca676df435ef3d4fa9921c05877d5cf32dacb06a23b49421865ffa77bc5a"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": "concert",
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-02-14",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "DANS LES RÊVES DE MIYAZAKI",
+            "identity_aliases": null,
+            "image_source": "Casino de Paris",
+            "image_url": "https://www.casinodeparis.fr/sites/hubber_site_casinodeparis8/files/styles/vignette_card_image/public/2026-12/01-casino-de-paris-vignette-web-1920x1080-miyazaki.jpg?itok=2hZGu7GQ",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.casinodeparis.fr/fr/Dans-Les-R%C3%AAves-De-Miyazaki-14-F%C3%A9vrier-2027-Billetterie-Paris",
+            "venue": "Casino de Paris"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "2454146f610591cf",
+          "state_identity": "2454146f610591cf00ce805492cbc4cd1406c31879d276f4291f07eac170fae4"
         },
         {
           "event": {
@@ -26500,7 +26545,7 @@
           "state_identity": "908e6b0114a35298248e0acc7a1338bc31e399be3164ebfca5a03bb25c5e182d"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Casino de Paris"
     },
     "Corida": {
@@ -27287,7 +27332,7 @@
           "state_identity": "a152b45f230852730effc306675d42b2f745a3e9e506cdfc6f861f36d1502e8c"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Corida"
     },
     "DICE": {
@@ -27842,7 +27887,7 @@
           "state_identity": "8c9aad0e475087911f0973fea2061308222b78b22ae5baa867c01754fba977b7"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "File7"
     },
     "Garmonbozia": {
@@ -29914,7 +29959,7 @@
           "state_identity": "96758d87facf9a2f648aa33d3484e895ab0edb9778c45c957558d75d93b34a70"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Garmonbozia"
     },
     "Glazart": {
@@ -30237,7 +30282,7 @@
           "state_identity": "72fdf2a3d86c798de81bb2c9d96b06aa98425c2c4aa59e0008b3581077482bdf"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Glazart"
     },
     "Gérard Drouot Productions": {
@@ -33454,7 +33499,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": null,
-            "ticket_url": null,
+            "ticket_url": "https://billetterie.laseinemusicale.com/fr/product/7675/grande_seine/josh_groban",
             "venue": "La Seine Musicale"
           },
           "first_seen": "2026-12-08T18:41:01Z",
@@ -33462,7 +33507,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Gérard Drouot Productions"
     },
     "La Bellevilloise": {
@@ -33974,6 +34019,46 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-03-14",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "SANFARA RAP NIGHT",
+            "identity_aliases": null,
+            "image_source": "La Bellevilloise",
+            "image_url": "https://www.labellevilloise.com/uploads/2026/12/80ab7fae-952d-4ab0-8b66-0a83fe2194a5.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.labellevilloise.com/evenement/sanfara-rap-night/",
+            "venue": "La Bellevilloise"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "54477ee38c103454",
+          "state_identity": "54477ee38c103454744237d9e66f596b9c4711e2a2aa360bcf550e444a529c7d"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-03-24",
             "department": "75",
             "event_title": null,
@@ -34225,7 +34310,7 @@
           "state_identity": "08c50870fdf77a3e26b618cefd768f21a79d74ca622bd644706faf82f686bf75"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "La Bellevilloise"
     },
     "La Boule Noire": {
@@ -36993,7 +37078,7 @@
           "state_identity": "50c6ed751addec3fc629859a4b7125b8763ae07680ad357d7454ca4a6071d864"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "La Boule Noire"
     },
     "La Cigale": {
@@ -41622,7 +41707,7 @@
           "state_identity": "6a7120bd0f5b9f36c0d105327e86569f56d3fd96fc8e90aff3654783348b0426"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "La Cigale"
     },
     "La Gaîté Lyrique": {
@@ -42980,7 +43065,7 @@
           "state_identity": "27918942fa4f4630752bd4631ae2a74887c7a67208f6770dd2f47657beefe874"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "La Gaîté Lyrique"
     },
     "La Machine du Moulin Rouge": {
@@ -43839,7 +43924,7 @@
           "state_identity": "ad7ccaf6b6a026b3a1c89d0d50512b155686b8baf06dc90b8ccbffb0ad257cc8"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "La Machine du Moulin Rouge"
     },
     "La Maroquinerie": {
@@ -49066,7 +49151,7 @@
           "state_identity": "b98f020651af0910698e2db4911b874ac13c2dc6f5e2e146f643d935f9a66a2a"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "La Maroquinerie"
     },
     "La Seine Musicale": {
@@ -50688,7 +50773,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": null,
-            "ticket_url": null,
+            "ticket_url": "https://billetterie.laseinemusicale.com/fr/product/7675/grande_seine/josh_groban",
             "venue": "La Seine Musicale"
           },
           "first_seen": "2026-12-08T18:41:01Z",
@@ -50696,7 +50781,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "La Seine Musicale"
     },
     "Le Dôme de Paris": {
@@ -51466,7 +51551,7 @@
           "state_identity": "42ce6ecc71b5a21cb3f8044d688005ffaf6a510841923ed24bcd66059bf44579"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Le Dôme de Paris"
     },
     "Le Grand Rex": {
@@ -52439,7 +52524,7 @@
           "state_identity": "245f36a78698f2f3b5d8b70b33302765c24288686196cf25b548027f0464af68"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Le Grand Rex"
     },
     "Le Hasard Ludique": {
@@ -52631,6 +52716,51 @@
           "first_seen": "2026-11-27T11:32:10Z",
           "public_id": "bb76632bf99caf78",
           "state_identity": "bb76632bf99caf7890f6ae30dbe2c64d9681674e4288abe8d0d4664783ae6a5a"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-01-15",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "#standup #dragshow #djset",
+            "genre_evidence": [
+              {
+                "raw": "#standup #dragshow #djset",
+                "source": "Le Hasard Ludique"
+              }
+            ],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": "Le Hasard Ludique",
+            "genres_public": null,
+            "headliner": "Fem'Artistik queer fête ses 4 ans !",
+            "identity_aliases": null,
+            "image_source": "Le Hasard Ludique",
+            "image_url": "https://s3.eu-central-1.amazonaws.com/lehasardludique/images/17416/header_site_hl(2).jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.lehasardludique.paris/concert/2026-12-09/fem-artistik-queer-f%C3%AAte-ses-4-ans#reservation",
+            "venue": "Le Hasard Ludique"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "676a9a2143ae43ae",
+          "state_identity": "676a9a2143ae43ae86e3a307c1be119fd9c99069f976894ded62716c50219ed8"
         },
         {
           "event": {
@@ -53222,7 +53352,7 @@
           "state_identity": "309744a76f0e10b24499bcf4ef42e2a5b5f46c80f7c87c43ae083a9bf140347e"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Le Hasard Ludique"
     },
     "Le Pop-Up du Label": {
@@ -54958,6 +55088,50 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-03-17",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Solemn Brigham",
+            "identity_aliases": [
+              "Solemn Brigham"
+            ],
+            "image_source": "Le Pop-Up du Label",
+            "image_url": "https://www.popup.paris/wp-content/uploads/2026/12/1.-Press-Photo-1-Landscape--1200x800.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "AEG Presents France"
+            ],
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.aegpresents.fr/event/solemn-brigham/",
+            "venue": "Le Pop-Up du Label"
+          },
+          "first_seen": "2026-12-09T10:49:10Z",
+          "public_id": "4aec23ea1489efc1",
+          "state_identity": "4aec23ea1489efc1d78829801f2a125251c5c5f4523bfad177ae24712fac19e6"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-03-18",
             "department": "75",
             "event_title": null,
@@ -55421,6 +55595,48 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-04-22",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Shallow Alcove",
+            "identity_aliases": [
+              "Shallow Alcove"
+            ],
+            "image_source": "Le Pop-Up du Label",
+            "image_url": "https://www.popup.paris/wp-content/uploads/2026/12/Shallow-Alcove-Press-2-Credit_-Thomas-Smith-scaled-e1796815986344-1200x1030.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": "Shallow Alcove",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "20:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://link.dice.fm/shallow-alcove-popup",
+            "venue": "Le Pop-Up du Label"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "c83e6de1f59e2082",
+          "state_identity": "c83e6de1f59e2082cbfb3c50a01654475e74752ad2926fb487e21968b71e987c"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-04-26",
             "department": "75",
             "event_title": null,
@@ -55625,7 +55841,7 @@
           "state_identity": "c2396beaffe1863cbb1fb448c4bb3db8155de03327687736bdc1b4e3cd99414c"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Le Pop-Up du Label"
     },
     "Le Trabendo": {
@@ -58405,10 +58621,10 @@
             "promoters": [
               "AEG Presents France"
             ],
-            "raw_title": null,
+            "raw_title": "Daughtry",
             "series_name": null,
             "sold_out": false,
-            "start_time": null,
+            "start_time": "20:00",
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://www.letrabendo.net/programmation/daughtry/",
@@ -58603,7 +58819,7 @@
           "state_identity": "250822907a34fc8dcd456c67e001552244e4aff75488792fa9d2c75bb822c5e7"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Le Trabendo"
     },
     "Le Trianon": {
@@ -60107,7 +60323,7 @@
           "state_identity": "fca2b51f74033ccd010dfcae499ae2e66eea35b058c1fd3694de5c9d0564b1fa"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Le Trianon"
     },
     "Le Zénith Paris – La Villette": {
@@ -60749,10 +60965,10 @@
             "promoters": null,
             "raw_title": "BEN plg",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://le-zenith.com/shows/BEN%20plg-21624",
             "venue": "Le Zénith Paris – La Villette"
           },
@@ -64873,7 +65089,7 @@
           "state_identity": "8b24a0b3948ec592a4568d2a06afb90b308e8d87b9a527b00dbd2e1ae2698069"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Le Zénith Paris – La Villette"
     },
     "Les Étoiles": {
@@ -65538,7 +65754,7 @@
           "state_identity": "5c17e917d53ff55441590b3c276d81eb562f4b31e31e629e057680730d462cb9"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Les Étoiles"
     },
     "Live Nation": {
@@ -74730,7 +74946,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Live Nation"
     },
     "Los Production": {
@@ -74820,48 +75036,6 @@
           "first_seen": "2026-09-30T12:01:31Z",
           "public_id": "72289fba0e7f85e1",
           "state_identity": "72289fba0e7f85e1ef5d82fd40e67e18082ab8872d092d4969ead966acbc396b"
-        },
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-20",
-            "department": "75",
-            "event_title": null,
-            "event_type": "concert",
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
-            "genre_public": "R&B / Soul / Funk",
-            "genre_source": "Electric Eye editorial classification — established recording artist",
-            "genres_public": null,
-            "headliner": "Soweto Gospel Choir",
-            "identity_aliases": null,
-            "image_source": "Los Production",
-            "image_url": "https://www.losproduction.com/wp-content/uploads/1080x1080-soweto-paris-380x380.jpg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": [
-              "Soweto Gospel Choir"
-            ],
-            "promoters": null,
-            "raw_title": "Soweto Gospel Choir",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": null,
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://losproduction.trium.fr/fr/t/-/event/68091",
-            "venue": "Casino de Paris"
-          },
-          "first_seen": "2026-09-30T12:01:31Z",
-          "public_id": "6e0e4ed3108df78e",
-          "state_identity": "6e0e4ed3108df78eeddefcdf13a9b8adc322a0ec4b9213b95c7429ca2eed658d"
         },
         {
           "event": {
@@ -75420,7 +75594,7 @@
           "state_identity": "10b5046bc7192c38a5f22bfa6d6552c7fd82bc1705f9661b0fcf1e4711fcc009"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Los Production"
     },
     "L’Olympia Bruno Coquatrix": {
@@ -81056,7 +81230,7 @@
           "state_identity": "969e86060bfbf69c27623ad1cfb4d34f5a06fde44def11821fe6e64804044054"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "L’Olympia Bruno Coquatrix"
     },
     "New Morning": {
@@ -83650,7 +83824,7 @@
           "state_identity": "dce024f996b368980f6514da374e1132ab2c621777e45f3b8201bf96471b10bb"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "New Morning"
     },
     "Nouveau Casino": {
@@ -84483,7 +84657,7 @@
           "state_identity": "b6291222780cff48081e6aefb17268c0cafc16f614c378b26bed7ffb276db8f5"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Nouveau Casino"
     },
     "On the RoaD Again / ORDA": {
@@ -84531,7 +84705,7 @@
           "state_identity": "baf16b1e0fb38384a2c95841644bf8b1aa09b90d4e5a7c88cb8321915371d2d1"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "On the RoaD Again / ORDA"
     },
     "Persona Grata": {
@@ -85281,15 +85455,15 @@
             "raw_title": "Tempers",
             "series_name": null,
             "sold_out": false,
-            "start_time": "00:00",
+            "start_time": "19:30",
             "tags": null,
             "ticket_status": "tickets",
             "ticket_url": "https://dice.fm/event/6b12cde2463e4f0001a444c1",
             "venue": "Le Chinois"
           },
-          "first_seen": "2026-12-08T22:49:07Z",
-          "public_id": "50c772cbada39059",
-          "state_identity": "50c772cbada390593559eca296185d0ef0802d79f9dc9810f5f9a0934614adbe"
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "d170f0068901ca12",
+          "state_identity": "d170f0068901ca12a47446d1d14196f5d3e29d3d3e4aa88fec2ec8b93f6dadcb"
         },
         {
           "event": {
@@ -85332,6 +85506,52 @@
           "first_seen": "2026-11-25T17:09:56Z",
           "public_id": "ce9a3af4361cfdfa",
           "state_identity": "ce9a3af4361cfdfa1193dceeb4de087d38d331f8381629f493309693262d1718"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": "Rock",
+            "city": "Montreuil",
+            "co_headliners": null,
+            "date": "2027-04-10",
+            "department": "93",
+            "event_title": null,
+            "event_type": "concert",
+            "facebook_event_url": "https://www.facebook.com/events/1197364582796292/",
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": "external_corroborated_identity",
+            "genre_public": "Rock / Indie / Punk",
+            "genre_source": "Independent cached evidence: musicbrainz:a6aba45c-2f09-4e0e-82b3-bdcc0aa3aab0, wikidata:Q84358759",
+            "genres_public": null,
+            "headliner": "EN ATTENDANT ANA",
+            "identity_aliases": [
+              "EN ATTENDANT ANA"
+            ],
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-11-29/edf0462b-0f46-41f4-b81a-02604ef43991.jpg?rect=0%2C465%2C3718%2C3718",
+            "openers": null,
+            "performance_marker": null,
+            "performers": [
+              "EN ATTENDANT ANA"
+            ],
+            "promoters": [
+              "La Marbrerie"
+            ],
+            "raw_title": "EN ATTENDANT ANA",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:30",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://balchavaux.fr/agenda/en-attendant-ana",
+            "venue": "Bal Chavaux"
+          },
+          "first_seen": "2026-12-04T12:11:19Z",
+          "public_id": "b43d6ec6c414379e",
+          "state_identity": "b43d6ec6c414379e412201019ac56122831308e752ff75fae5a78fe1398a1417"
         },
         {
           "event": {
@@ -85661,6 +85881,136 @@
             "category": null,
             "city": "Montreuil",
             "co_headliners": null,
+            "date": "2027-06-17",
+            "department": "93",
+            "event_title": null,
+            "event_type": "concert",
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Murderdolls",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
+            "openers": null,
+            "performance_marker": null,
+            "performers": [
+              "Murderdolls"
+            ],
+            "promoters": null,
+            "raw_title": "Murderdolls",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://dice.fm/event/6b0fc677e8770d0001f6f7e6",
+            "venue": "Bla Chavaux"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "d19ed1bba66dfe76",
+          "state_identity": "d19ed1bba66dfe76b51964e503d95a5936c2bd8bc8fd8b48556b8691932c0114"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Montreuil",
+            "co_headliners": null,
+            "date": "2027-06-18",
+            "department": "93",
+            "event_title": null,
+            "event_type": "concert",
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "METAL CHURCH & ARMORED SAINT",
+            "identity_aliases": [
+              "METAL CHURCH & ARMORED SAINT"
+            ],
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-12-02/d72ef5fa-04bd-4976-a21a-3fa84081ff87.jpg?rect=0%2C281%2C5279%2C5279",
+            "openers": null,
+            "performance_marker": null,
+            "performers": [
+              "METAL CHURCH & ARMORED SAINT"
+            ],
+            "promoters": null,
+            "raw_title": "METAL CHURCH & ARMORED SAINT",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:30",
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://dice.fm/event/6b0fc3363af9c5000119b28a",
+            "venue": "Bal Chavaux"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "7ba1c0a0dbb1ea1c",
+          "state_identity": "7ba1c0a0dbb1ea1c2a472e52060e0106094acdda95a7fb858c0ee6170f597f80"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-06-19",
+            "department": "75",
+            "event_title": null,
+            "event_type": "concert",
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Static-X",
+            "identity_aliases": [
+              "Static-X"
+            ],
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-12-02/161eb192-d13d-4d06-993f-d633465c7d60.jpg?rect=0%2C314%2C2250%2C2250",
+            "openers": null,
+            "performance_marker": null,
+            "performers": [
+              "Static-X"
+            ],
+            "promoters": null,
+            "raw_title": "Static-X",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:00",
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://dice.fm/event/6b0fc9e50d806a000162d6fa",
+            "venue": "La Machine du Moulin Rouge"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "3102ae84da737642",
+          "state_identity": "3102ae84da73764271a5aa02fc045909ce25961e4a7905d48430952931097d25"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Montreuil",
+            "co_headliners": null,
             "date": "2027-06-27",
             "department": "93",
             "event_title": null,
@@ -85792,7 +86142,7 @@
           "state_identity": "ed00cbfbaea9e2243c56a3210ff6c2e1f2aff9315c913ff5d1ff53d0c596e79c"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Persona Grata"
     },
     "Petit Bain": {
@@ -86694,7 +87044,9 @@
             "authoritative_billing": false,
             "category": null,
             "city": "Paris",
-            "co_headliners": null,
+            "co_headliners": [
+              "Le Ren"
+            ],
             "date": "2027-02-26",
             "department": "75",
             "event_title": null,
@@ -86703,9 +87055,9 @@
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
-            "genre_method": "artist_mapping",
+            "genre_method": "bill_consensus",
             "genre_public": "Folk / Country",
-            "genre_source": "Electric Eye editorial classification — established recording artist",
+            "genre_source": "mapped_bill_artists",
             "genres_public": null,
             "headliner": "Helena Deland",
             "identity_aliases": [
@@ -86717,7 +87069,7 @@
             "performance_marker": null,
             "performers": null,
             "promoters": null,
-            "raw_title": "Helena Deland",
+            "raw_title": "Helena Deland + Le Ren",
             "series_name": null,
             "sold_out": false,
             "start_time": "19:30",
@@ -87432,7 +87784,7 @@
           "state_identity": "3cbf96e7494e795a621cc40800f07b27bd8507d069aa2752b62009ca7fef9654"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Petit Bain"
     },
     "Plénitude Arena": {
@@ -88082,7 +88434,7 @@
           "state_identity": "5519fa10dcaf536ce3f152137b781a0f78ca010070a4f4b772ac15ebdbd6ad60"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Plénitude Arena"
     },
     "Point Éphémère": {
@@ -89035,7 +89387,7 @@
           "state_identity": "01b1619e1b0a228693f59fe2d467ae03f85e1b79acf971572c62a4f75910cda7"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Point Éphémère"
     },
     "Radical Production": {
@@ -90023,12 +90375,12 @@
           "state_identity": "10f5008cd9e90ce8b8d8ea477bc5e6799d1cc88d7cf683b7329f67bd9e110628"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Radical Production"
     },
     "Rock en Seine": {
       "events": [],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Rock en Seine"
     },
     "Salle Pleyel": {
@@ -93777,7 +94129,7 @@
           "state_identity": "f5c12e948f2e3ff6d86869592dac086d4e5221fcc624c9e14f1e3754f923f599"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Salle Pleyel"
     },
     "Stade de France": {
@@ -94693,7 +95045,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Stade de France"
     },
     "Sunset/Sunside": {
@@ -97067,7 +97419,7 @@
               "Hommage à Sting avec Julie Erikssen Quintet"
             ],
             "image_source": "Sunset/Sunside",
-            "image_url": "https://img.mapado.net/2026/10/28/6ae1cfb7e91d2-images.jpeg_thumbs/340-340.jpeg",
+            "image_url": "https://img.mapado.net/2026/12/9/6b193e7c8c312-julie-erikssen-press-there-carre.png_thumbs/340-340.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -98627,6 +98979,51 @@
           "first_seen": "2026-11-18T00:01:00Z",
           "public_id": "6502d9df3c5afc7b",
           "state_identity": "6502d9df3c5afc7b2a3cfaf00d0824d8ded1fe580a44292111ce27d33982dbff"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-01-08",
+            "department": "75",
+            "event_title": "Rouge Café",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz vocal",
+            "genre_evidence": [
+              {
+                "raw": "Jazz vocal",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Rouge Café",
+            "identity_aliases": null,
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b194a9b2f1e1-capture-d-e-cran-2026-12-09-a-13-33-22.png_thumbs/340-340.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:30",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881609-rouge-cafe",
+            "venue": "Sunset/Sunside — Sunside"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "420c77f2780ccd8d",
+          "state_identity": "420c77f2780ccd8df0bf0d02e0fe71de1a6b9c4243fb5b13b6bda44411091469"
         },
         {
           "event": {
@@ -101489,6 +101886,53 @@
             "co_headliners": null,
             "date": "2027-02-02",
             "department": "75",
+            "event_title": "Rossitza Milevska \"Double vision\"",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz world",
+            "genre_evidence": [
+              {
+                "raw": "Jazz world",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Rossitza Milevska",
+            "identity_aliases": [
+              "Rossitza Milevska \"Double vision\""
+            ],
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b19440f7767a-capture-d-e-cran-2026-12-09-a-13-05-26.png_thumbs/340-340.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": "Rossitza Milevska \"Double vision\"",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881574-rossitza-milevska-double-vision",
+            "venue": "Sunset/Sunside — Sunside"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "fc098aac596a1c18",
+          "state_identity": "fc098aac596a1c18ba37a9d1598acb0acd7aa19e00c7d71f5cf7625f3688fe24"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-02-02",
+            "department": "75",
             "event_title": "Snap XP \"Transition\"",
             "event_type": null,
             "facebook_event_url": null,
@@ -101534,6 +101978,98 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-02-03",
+            "department": "75",
+            "event_title": "Georges Hassler",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz actuel",
+            "genre_evidence": [
+              {
+                "raw": "Jazz actuel",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Georges Hassler",
+            "identity_aliases": null,
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b1947c550197-capture-d-e-cran-2026-12-09-a-13-21-17.png_thumbs/340-340.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881595-georges-hassler",
+            "venue": "Sunset/Sunside — Sunside"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "acf12b513e972685",
+          "state_identity": "acf12b513e972685d3a6efcb678d566b00376a9719e7da7ca6e78278d2643f7c"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-02-04",
+            "department": "75",
+            "event_title": "The Fourpenny songbook",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz actuel",
+            "genre_evidence": [
+              {
+                "raw": "Jazz actuel",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Pablo Held meets Guilhem Flouzat",
+            "identity_aliases": [
+              "Pablo Held meets Guilhem Flouzat \"The Fourpenny songbook\""
+            ],
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b1955509f696-capture-d-e-cran-2026-12-09-a-14-18-57.png_thumbs/340-340.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": "Pablo Held meets Guilhem Flouzat \"The Fourpenny songbook\"",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "21:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881658-pablo-held-meets-guilhem-flouzat-the-fourpenny-songbook",
+            "venue": "Sunset/Sunside — Sunside"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "cdc12093dcb5d880",
+          "state_identity": "cdc12093dcb5d880d8fadce1d1340415098cae06e67a282ad83b5a764706e77a"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-02-04",
             "department": "75",
             "event_title": "Miramar",
@@ -101569,6 +102105,51 @@
           "first_seen": "2026-11-18T11:20:57Z",
           "public_id": "b6bf689b09470f7d",
           "state_identity": "b6bf689b09470f7d7b6c8d11fc0d13f2d9b84f3e1e4af39e6f30a70a8a5cc586"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-02-06",
+            "department": "75",
+            "event_title": "Laurent Epstein Trio invite Sébastien Giniaux",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz actuel",
+            "genre_evidence": [
+              {
+                "raw": "Jazz actuel",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Laurent Epstein Trio invite Sébastien Giniaux",
+            "identity_aliases": null,
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b1945ef82ce0-laurent-epstein-hd-2.jpeg_thumbs/340-340.jpeg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "21:30",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881581-laurent-epstein-trio-invite-sebastien-giniaux",
+            "venue": "Sunset/Sunside — Sunside"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "b25256d94f7aa727",
+          "state_identity": "b25256d94f7aa727e9fd267af824deff0166c0c02fb2b8aca0f48bdfcf5658c9"
         },
         {
           "event": {
@@ -101768,6 +102349,100 @@
             "co_headliners": null,
             "date": "2027-02-14",
             "department": "75",
+            "event_title": "Love Songs",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz vocal",
+            "genre_evidence": [
+              {
+                "raw": "Jazz vocal",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Estelle Perrault Quintet",
+            "identity_aliases": [
+              "Estelle Perrault Quintet \"Love Songs\""
+            ],
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b1959168a7ee-capture-d-e-cran-2026-12-09-a-14-35-10.png_thumbs/340-340.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": "Estelle Perrault Quintet \"Love Songs\"",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "18:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881693-estelle-perrault-quintet-love-songs",
+            "venue": "Sunset/Sunside — Sunside"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "56ddf75b469e16d1",
+          "state_identity": "56ddf75b469e16d195af2eef92fec6b73fb376b936c43466ddd101843c552eb4"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-02-14",
+            "department": "75",
+            "event_title": "Love Songs",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz vocal",
+            "genre_evidence": [
+              {
+                "raw": "Jazz vocal",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Estelle Perrault Quintet",
+            "identity_aliases": [
+              "Estelle Perrault Quintet \"Love Songs\""
+            ],
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b1959168a7ee-capture-d-e-cran-2026-12-09-a-14-35-10.png_thumbs/340-340.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": "Estelle Perrault Quintet \"Love Songs\"",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "21:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881693-estelle-perrault-quintet-love-songs",
+            "venue": "Sunset/Sunside — Sunside"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "d8cd43c6128157e6",
+          "state_identity": "d8cd43c6128157e6b75c9411fb294a9215f8f69789ca2d7d2dde7e776da5f6f9"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-02-14",
+            "department": "75",
             "event_title": "Jazz & Goûter fête l’Amour \"de Nina Simone à Madonna\"",
             "event_type": null,
             "facebook_event_url": null,
@@ -101897,6 +102572,51 @@
           "first_seen": "2026-12-05T13:58:45Z",
           "public_id": "4e29abee147a75ab",
           "state_identity": "4e29abee147a75abaf8f3006c423f9bbaaa97a5dc79aaa58828603be359725e5"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-02-18",
+            "department": "75",
+            "event_title": "Petros Klampanis ft Ziv Ravitz & Kirstjan Randalu",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz actuel",
+            "genre_evidence": [
+              {
+                "raw": "Jazz actuel",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Petros Klampanis ft Ziv Ravitz & Kirstjan Randalu",
+            "identity_aliases": null,
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b19540a063ba-capture-d-e-cran-2026-12-09-a-14-07-39.png_thumbs/340-340.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "21:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881644-petros-klampanis-ft-ziv-ravitz-kirstjan-randalu",
+            "venue": "Sunset/Sunside — Sunside"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "e9ab25220e69e06e",
+          "state_identity": "e9ab25220e69e06e7f0b385ef7510043a5503d8f88f6fa32574e61d1c9b09d6f"
         },
         {
           "event": {
@@ -102181,6 +102901,51 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-02-25",
+            "department": "75",
+            "event_title": "Grazzia Giu Trio",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz vocal",
+            "genre_evidence": [
+              {
+                "raw": "Jazz vocal",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Grazzia Giu Trio",
+            "identity_aliases": null,
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b1950c08cd5e-format-carre.webp.jpeg_thumbs/340-340.jpeg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881630-grazzia-giu-trio",
+            "venue": "Sunset/Sunside — Sunside"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "27437e4cea6443b1",
+          "state_identity": "27437e4cea6443b15c6bf6fe925ac04153101ecc5dfdfe56a47248c8877679fe"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-02-28",
             "department": "75",
             "event_title": "Jazz & Goûter fête les Comptines",
@@ -102322,6 +103087,51 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-03-03",
+            "department": "75",
+            "event_title": "Renaud Palisseaux Trio",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Latin jazz",
+            "genre_evidence": [
+              {
+                "raw": "Latin jazz",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Renaud Palisseaux Trio",
+            "identity_aliases": null,
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b195f931020d-capture-d-e-cran-2026-12-09-a-15-02-48.png_thumbs/340-340.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "21:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881784-renaud-palisseaux-trio",
+            "venue": "Sunset/Sunside — Sunside"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "4590c30cb054648e",
+          "state_identity": "4590c30cb054648e1a56ea7a6d2842aa438d376922a38d165367a894f807dfca"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-03-04",
             "department": "75",
             "event_title": "Naïssam Jalal \" Rhythms of Resistance \"",
@@ -102453,6 +103263,96 @@
           "first_seen": "2026-12-01T18:15:48Z",
           "public_id": "cb46f1883cac38a2",
           "state_identity": "cb46f1883cac38a2b63fd7448040daf6ee7ae0e805265f6815d302cca59caac7"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-03-06",
+            "department": "75",
+            "event_title": "Dennis Chambers / Torsten Goods / Brian Charette",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz legend",
+            "genre_evidence": [
+              {
+                "raw": "Jazz legend",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Dennis Chambers / Torsten Goods / Brian Charette",
+            "identity_aliases": null,
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b19621f30eec-capture-d-e-cran-2026-12-09-a-15-13-42.png_thumbs/340-340.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "19:30",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881805-dennis-chambers-torsten-goods-brian-charette",
+            "venue": "Sunset/Sunside — Sunset"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "1ec9be731648577e",
+          "state_identity": "1ec9be731648577e89078d685d902c1cc8004451c4f299b2e9ab987a80fecb5e"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-03-06",
+            "department": "75",
+            "event_title": "Dennis Chambers / Torsten Goods / Brian Charette",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz legend",
+            "genre_evidence": [
+              {
+                "raw": "Jazz legend",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Dennis Chambers / Torsten Goods / Brian Charette",
+            "identity_aliases": null,
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b19621f30eec-capture-d-e-cran-2026-12-09-a-15-13-42.png_thumbs/340-340.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "22:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881805-dennis-chambers-torsten-goods-brian-charette",
+            "venue": "Sunset/Sunside — Sunset"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "96429113aef32ae9",
+          "state_identity": "96429113aef32ae93e86b2fa2d7a56f33bfc9d6ea3b5222fe93af2f9d1efca39"
         },
         {
           "event": {
@@ -102734,6 +103634,51 @@
           "first_seen": "2026-10-06T18:40:31Z",
           "public_id": "61fab919ac344b3e",
           "state_identity": "61fab919ac344b3ece354224c73d5f70dc74e4f68f3b56ab717e2caf86b02c09"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-03-12",
+            "department": "75",
+            "event_title": "Gary Brunton Trio",
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Jazz actuel",
+            "genre_evidence": [
+              {
+                "raw": "Jazz actuel",
+                "source": "Sunset/Sunside"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "Sunset/Sunside",
+            "genres_public": null,
+            "headliner": "Gary Brunton Trio",
+            "identity_aliases": null,
+            "image_source": "Sunset/Sunside",
+            "image_url": "https://img.mapado.net/2026/12/9/6b195c3b61476-capture-d-e-cran-2026-12-09-a-14-48-34.png_thumbs/340-340.png",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "21:30",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.sunset-sunside.com/event/881735-gary-brunton-trio",
+            "venue": "Sunset/Sunside — Sunside"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "3426be94cba82600",
+          "state_identity": "3426be94cba82600462e91b33cf2f15dfabb8d4a160d2ba1c2255f85b6449ba3"
         },
         {
           "event": {
@@ -103253,7 +104198,7 @@
           "state_identity": "248a3b367b983a7188b14c2ba8c4cd53ec4b5d3849338294086b5b98f8e7cb17"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Sunset/Sunside"
     },
     "Supersonic": {
@@ -107438,7 +108383,7 @@
           "state_identity": "e6bfc357b4055091699757db7bcc3a4725152866e3bb65bf27de71fb0e269753"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Supersonic"
     },
     "U-Turn Touring": {
@@ -107493,7 +108438,7 @@
           "state_identity": "18f75479f16e8020c8a62da7d4eee79a00f21d63912fc044a5ec7aff2f0d45db"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "U-Turn Touring"
     },
     "Vedettes": {
@@ -108266,6 +109211,50 @@
             "authoritative_billing": false,
             "category": null,
             "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-03-31",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": "https://www.facebook.com/events/1509714491224540/",
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Fujiya & Miyagi",
+            "identity_aliases": [
+              "FUJIYA & MIYAGI"
+            ],
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-12-04/4f66f3a1-dad8-4fc2-b4a8-012d440b1610.jpg?rect=789%2C0%2C2028%2C2028",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "Vedettes"
+            ],
+            "raw_title": "FUJIYA & MIYAGI",
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "20:00",
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://link.dice.fm/Ef3e7d267b54",
+            "venue": "Point Éphémère"
+          },
+          "first_seen": "2026-12-09T14:21:22Z",
+          "public_id": "0a08501c79f84530",
+          "state_identity": "0a08501c79f845300575231805398a9f6e13c2140d8234a13f062787a507bca1"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
             "co_headliners": [
               "Rhododendron"
             ],
@@ -108625,7 +109614,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Vedettes"
     },
     "VeryShow": {
@@ -111593,7 +112582,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "VeryShow"
     },
     "Zouave": {
@@ -112301,7 +113290,7 @@
           "state_identity": "e96c1d0fda86f8b9579182bfbfd454bea279d4a77166c480a7de5ee0cbc18b54"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Zouave"
     },
     "Élysée Montmartre": {
@@ -112774,10 +113763,10 @@
             "promoters": null,
             "raw_title": "Ecco2k",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "18:30",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "tickets",
             "ticket_url": "https://www.elyseemontmartre.com/fr/programmation/ecco2k/",
             "venue": "Élysée Montmartre"
           },
@@ -114596,10 +115585,10 @@
           "state_identity": "b17be160cdf51b4b9dd4e4a2222d2a7356891f0f4c960b7279f9780ee487eb97"
         }
       ],
-      "last_successful_at": "2026-12-09T10:49:10Z",
+      "last_successful_at": "2026-12-09T14:21:22Z",
       "source_name": "Élysée Montmartre"
     }
   },
-  "updated_at": "2026-12-09T10:49:10Z",
+  "updated_at": "2026-12-09T14:21:22Z",
   "version": 1
 }

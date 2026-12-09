@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-09T10:54:02Z",
+  "generatedAt": "2026-12-09T14:25:59Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -12424,10 +12424,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 4,
-      "directSubjectArticleCount": 4,
+      "articleCount": 5,
+      "directSubjectArticleCount": 5,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "4567529386762191932",
         "6791410201906520068",
         "3238188428152261263",
         "8384960900160449170",
@@ -12440,6 +12441,7 @@
         "9123153530844571684"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/fantastic-negrito-alive-and-back-at-la.html",
         "https://www.electriceyerock.com/2024/11/an-interview-with-fantastic-negrito.html",
         "https://www.electriceyerock.com/2024/10/fantastic-negrito-la-cigale-paris.html",
         "https://www.electriceyerock.com/2023/02/fantastic-negrito-cafe-de-la-danse.html",
@@ -17392,9 +17394,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
+        "Jesse \"Ed\" Davis",
         "Jesse Ed Davis",
-        "Jesse ‘Ed’ Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse ‘Ed’ Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21135,8 +21137,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -27624,13 +27626,13 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L",
         "P.I.L.",
-        "PIL",
+        "P.I.L",
         "PiL",
+        "PIL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
+        "Public Image Limited.",
         "Public Image, Ltd",
         "Public Image, Ltd.",
         "Public Image Ltd"
