@@ -121,6 +121,13 @@
       "aliases": [],
       "evidence": "Distinct advertised artist name in user-reviewed calendar billing; name boundary only, not external account verification",
       "reviewDate": "2026-12-09"
+    },
+    "Murderdolls": {
+      "aliases": [
+        "Muderdolls"
+      ],
+      "evidence": "User-reviewed duplicate calendar listing with one-letter omission; canonical spelling Murderdolls",
+      "reviewDate": "2026-12-09"
     }
   },
   "reviewedBillings": {
