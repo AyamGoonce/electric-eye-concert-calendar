@@ -519,7 +519,7 @@ class NewPrimarySourceTests(TestCase):
         self.assertIsNone(result[0].co_headliners)
         self.assertEqual("19:00", result[0].start_time)
 
-    def test_persona_constituent_cards_collapse_after_late_ticket_reconciliation(self):
+    def test_persona_constituent_cards_resolve_complete_structured_bill(self):
         persona_ticket = (
             "https://dice.fm/event/mx7xdw-ultra-sunn-sydney-valette-"
             "et-sad-madona-7th-nov-la-marbrerie-paris-tickets"
@@ -546,9 +546,7 @@ class NewPrimarySourceTests(TestCase):
         )
         diagnostics = {}
 
-        # Persona cards precede the complete DICE bill, matching the live
-        # ordering: the Ultra Sunn identity/title merge occurs only after the
-        # first exact-ticket constituent scan has already examined the cards.
+        # Independently supplied performer identities resolve the complete bill.
         result = deduplicate_events(
             [*components, full_bill],
             diagnostics=diagnostics,
@@ -556,16 +554,14 @@ class NewPrimarySourceTests(TestCase):
 
         self.assertEqual(1, len(result))
         self.assertEqual("Ultra Sunn", result[0].headliner)
-        self.assertEqual(
-            "Ultra Sunn, Sydney Valette et Sad Madona",
-            result[0].event_title,
-        )
+        self.assertIsNone(result[0].event_title)
+        self.assertEqual(["Ultra Sunn", "Sydney Valette", "Sad Madona"], result[0].performers)
+        self.assertEqual(["Sydney Valette", "Sad Madona"], result[0].co_headliners)
         self.assertEqual("19:00", result[0].start_time)
         self.assertEqual(
             {"DICE", "Persona Grata"},
             set(result[0].source_names or []),
         )
-        self.assertEqual(2, diagnostics["late_ticket_constituents_merged"])
 
     def test_shared_ticket_without_complete_constituent_bill_stays_separate(self):
         ticket = "https://tickets.example.test/event/shared"
