@@ -133,5 +133,37 @@ class CurrentArtistBillingDisplayRegressions(unittest.TestCase):
         self.assert_bill("Muderdolls", "2027-04-01", "Bal Chavaux", ["Murderdolls"])
 
 
+
+    def test_reviewed_alias_and_independent_support_roster(self):
+        flat = event("Example Artist + Example Support", "2027-01-19",
+                     "Petit Bain", source="DICE")
+        official = event("Example Artst", "2027-01-19",
+                         "Petit Bain", source="Petit Bain")
+        official.openers = ["Example Support"]
+        flat.start_time = "19:30"
+        reviews = {"canonicalIdentities": {
+            "Example Artist": {"aliases": ["Example Artst"]}}}
+        resolve_artist_billings([flat, official], reviews=reviews, identity_catalog={})
+        self.assertEqual("Example Artist", flat.headliner)
+        self.assertEqual("Example Artist", official.headliner)
+        self.assertEqual(["Example Support"], flat.openers)
+        self.assertFalse(flat.co_headliners)
+
+    def test_matt_elliott_published_duplicate(self):
+        from concert_calendar.deduplication import deduplicate_events
+        official = event("Matt Eliott", "2027-01-19", "Petit Bain")
+        official.openers = ["Zoe Heselton"]
+        official.ticket_url = "https://petitbain.org/evenement/matt-eliott/"
+        flat = event("Matt Elliott + Zoe Heselton", "2027-01-19",
+                     "Petit Bain", source="DICE")
+        flat.start_time = "19:30"
+        flat.ticket_url = "https://dice.fm/event/6b1820ae3b70ad00014b4d70"
+        result = deduplicate_events([official, flat])
+        self.assertEqual(1, len(result))
+        self.assertEqual("Matt Elliott", result[0].headliner)
+        self.assertEqual(["Zoe Heselton"], result[0].openers)
+        self.assertEqual("19:30", result[0].start_time)
+
+
 if __name__ == "__main__":
     unittest.main()
