@@ -387,6 +387,7 @@ def _cross_source_artists(
     event: ConcertEvent,
     group: list[ConcertEvent],
     billing: str,
+    canonical: dict[str, str] | None = None,
 ) -> list[str]:
     """Accept independent roster evidence only for the *entire* billing."""
     event_sources = set(event.source_names or [])
@@ -405,6 +406,7 @@ def _cross_source_artists(
         if candidate.openers:
             rosters.append(_stable_unique([candidate.headliner, *(candidate.co_headliners or []), *candidate.openers]))
         for artists in rosters:
+            artists = _stable_unique([(canonical or {}).get(_key(name), name) for name in artists])
             # An anchored match prevents a partial roster swallowing extra acts.
             if _valid_parts(artists) and _billing_matches_roster(billing, artists):
                 matches.setdefault(tuple(map(_key, artists)), artists)
@@ -478,6 +480,8 @@ def _apply_profile_context(
             [*(event.identity_aliases or []), original]
         ) or None
         event.headliner = billing
+        if len(event.performers or []) == 1 and _key(event.performers[0]) == _key(original):
+            event.performers = [billing]
     if presenter:
         event.promoters = _stable_unique([*(event.promoters or []), presenter]) or None
     if description and (not event.event_title or _key(event.event_title) == _key(original)):
@@ -767,6 +771,7 @@ def resolve_artist_billings(
             event,
             groups[(event.date[:10], _key(event.venue))],
             billing,
+            canonical,
         )
         if corroborated:
             # Preserve explicitly credited support from matching independent rosters.
@@ -777,8 +782,9 @@ def resolve_artist_billings(
                 if event.start_time and candidate.start_time and event.start_time != candidate.start_time:
                     continue
                 roster = _stable_unique([candidate.headliner, *(candidate.co_headliners or []), *(candidate.openers or [])])
+                roster = _stable_unique([canonical.get(_key(name), name) for name in roster])
                 if _billing_matches_roster(billing, roster):
-                    support_keys.update(_key(name) for name in (candidate.openers or []))
+                    support_keys.update(_key(canonical.get(_key(name), name)) for name in (candidate.openers or []))
             event.openers = _stable_unique([*(event.openers or []), *(name for name in corroborated[1:] if _key(name) in support_keys)]) or None
             _set_resolution(
                 event, corroborated, method="cross_source", confidence=95,
