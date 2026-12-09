@@ -18,6 +18,7 @@ VENUE_ALIASES = {
     "backstage": "Backstage By The Mill",
     "le backstage by the mill": "Backstage By The Mill",
     "bal chavaux": "Bal Chavaux",
+    "bla chavaux": "Bal Chavaux",
     "bal chaveaux": "Bal Chavaux",
     "bataclan": "Bataclan",
     "le bataclan": "Bataclan",
