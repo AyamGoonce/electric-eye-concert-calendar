@@ -128,6 +128,13 @@
       ],
       "evidence": "User-reviewed duplicate calendar listing with one-letter omission; canonical spelling Murderdolls",
       "reviewDate": "2026-12-09"
+    },
+    "Matt Elliott": {
+      "aliases": [
+        "Matt Eliott"
+      ],
+      "evidence": "Published Petit Bain listing misspells name; its official poster filename matt-elliott-format-insta and independent DICE billing corroborate spelling and Zoe Heselton support on 2027-01-19",
+      "reviewDate": "2026-12-09"
     }
   },
   "reviewedBillings": {
@@ -337,6 +344,19 @@
       "openers": [
         "Majestica"
       ]
+    },
+    "Matt Elliott + Zoe Heselton": {
+      "artists": [
+        "Matt Elliott",
+        "Zoe Heselton"
+      ],
+      "openers": [
+        "Zoe Heselton"
+      ],
+      "eventDate": "2027-01-19",
+      "venue": "Petit Bain",
+      "evidence": "Petit Bain official listing separately credits Zoe Heselton as support; DICE full billing same date and venue",
+      "reviewDate": "2026-12-09"
     }
   },
   "reviewedDescriptions": {
