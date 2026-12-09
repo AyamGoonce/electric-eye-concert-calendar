@@ -5,6 +5,13 @@ This module contains presentation/geographic metadata only.
 """
 
 VENUE_METADATA_ADDITIONS = {
+    "FNAC Bercy Village": {
+        "city": "Paris", "department": "75",
+        "address": "49-53 Cour Saint-Émilion, 75012 Paris",
+        "lat": None, "lng": None,
+        "website": "https://www.fnac.com/Paris-Bercy-Village/Fnac-Bercy-Village/cl277/w-4",
+        "type": "store",
+    },
     "Cité du Cinéma": {
         "city": "Saint-Denis",
         "department": "93",
