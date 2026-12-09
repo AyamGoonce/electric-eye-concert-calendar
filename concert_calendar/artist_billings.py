@@ -26,7 +26,7 @@ CONTEXT_RE = re.compile(
     re.IGNORECASE,
 )
 GENERIC_PART_RE = re.compile(
-    r"^(?:guest|guests|special guest|special guests|invité|invitée|invités|"
+    r"^(?:solo|duo|trio|quartet|quintet|release party|carte blanche|guest|guests|special guest|special guests|invité|invitée|invités|"
     r"invitées|1(?:re|ère) partie|première partie|(?:support|opener|guest)\s+(?:tba|tbc|to be announced)|tba|tbc|@)$",
     re.I,
 )
@@ -105,7 +105,7 @@ def identity_catalog_from_content_index(index: dict) -> dict[str, str]:
 def _looks_like_flat_billing(value: str) -> bool:
     """Exclude apparent multi-act bills from standalone evidence."""
     return bool(re.search(
-        r"\s+(?:\+|/|•|&|et|x|×|vs\.?|with|avec|invitent?|invites?|ft\.?|feat\.?|featuring|[–—])\s+",
+        r"\s+(?:\+|/|•|&|and|et|x|×|vs\.?|with|avec|invitent?|invites?|ft\.?|feat\.?|featuring|[–—])\s+",
         value, re.I,
     ))
 
@@ -124,6 +124,7 @@ def current_official_standalone_artist_evidence(events: list[ConcertEvent]) -> d
         if (
             not name
             or _looks_like_flat_billing(name)
+            or re.search(r",\s+|\s+·\s+|\s+@|\b(?:carte blanche|fan-club|goûter-concert)\b", name, re.I)
             or _presentation_context(name)[1]
             or re.search(r"\b(?:release\s+party|premi[èe]re\s+partie|festival)\b", name, re.I)
             or event.event_title and _key(event.event_title) == _key(name)
@@ -209,7 +210,7 @@ def _exact_catalog_bill_candidates(value: str, identities: dict[str, str]) -> li
         return []
 
     separators = list(re.finditer(
-        r"\s+(?:\+|/|•|&|et|x|×|with|avec|invitent?|invites?|ft\.?|feat\.?|featuring|[–—-])\s+|\s+w/\s*", title, flags=re.I
+        r"\s+(?:\+|/|•|&|and|et|x|×|with|avec|invitent?|invites?|ft\.?|feat\.?|featuring|[–—-])\s+|,\s+|\s+w/\s*", title, flags=re.I
     ))
     if not separators or len(separators) > 8:
         return []
@@ -372,7 +373,7 @@ def _billing_matches_roster(billing: str, artists: list[str]) -> bool:
     """Verify that the complete displayed bill matches every roster member."""
     if len(artists) < 2:
         return False
-    separator = r"(?:\s+(?:\+|/|•|&|et|x|×|with|avec|invitent?|invites?|ft\.?|feat\.?|featuring|[–—-])\s+|\s+w/\s*)"
+    separator = r"(?:\s+(?:\+|/|•|&|and|et|x|×|with|avec|invitent?|invites?|ft\.?|feat\.?|featuring|[–—-])\s+|\s+w/\s*)"
     pattern = "^" + separator.join(
         re.escape(name).replace(r"\ ", r"\s+") for name in artists
     ) + "$"
@@ -415,7 +416,7 @@ def _same_source_evidence(event: ConcertEvent, billing: str) -> tuple[list[str],
         # A flat bill with recognized separators must account for *every*
         # listed act, even when the provider also sends a separate roster.
         and (
-            not re.search(r"\s+(?:\+|/|•|&|et|x|×|with|avec|[–—-])\s+", billing, re.I)
+            not re.search(r"\s+(?:\+|/|•|&|and|et|x|×|with|avec|[–—-])\s+", billing, re.I)
             or _billing_matches_roster(billing, supplied_artists)
         )
     ):
@@ -432,7 +433,7 @@ def _same_source_evidence(event: ConcertEvent, billing: str) -> tuple[list[str],
     # punctuation within the headliner or a support act, and requires a
     # unique complete suffix rather than guessing boundaries from punctuation.
     roles = _stable_unique([*(event.openers or []), *(event.co_headliners or [])])
-    separator = r"\s+(?:\+|/|•|&|et|x|×|with|avec|[–—-]|invitent?|invites?)\s+"
+    separator = r"\s+(?:\+|/|•|&|and|et|x|×|with|avec|[–—-]|invitent?|invites?)\s+"
     solutions = []
     def visit(remaining, trailing, unused):
         if len(solutions) > 1:
@@ -815,7 +816,7 @@ def resolve_artist_billings(
         _apply_profile_context(event, original, billing, presenter, description)
         # Audit ambiguous separators beyond plus without treating them as proof.
         diagnostic_parts = profile_parts or parts or re.split(
-            r"\s+(?:/|•|&|et|x|×|with|avec|[–—-]|invitent?|invites?)\s+",
+            r"\s+(?:/|•|&|and|et|x|×|with|avec|[–—-]|invitent?|invites?)\s+",
             billing, flags=re.I,
         )
         if _valid_parts(diagnostic_parts):
