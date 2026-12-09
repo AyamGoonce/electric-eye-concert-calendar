@@ -769,6 +769,17 @@ def resolve_artist_billings(
             billing,
         )
         if corroborated:
+            # Preserve explicitly credited support from matching independent rosters.
+            support_keys = set()
+            for candidate in groups[(event.date[:10], _key(event.venue))]:
+                if candidate is event or not (set(candidate.source_names or []) - set(event.source_names or [])):
+                    continue
+                if event.start_time and candidate.start_time and event.start_time != candidate.start_time:
+                    continue
+                roster = _stable_unique([candidate.headliner, *(candidate.co_headliners or []), *(candidate.openers or [])])
+                if _billing_matches_roster(billing, roster):
+                    support_keys.update(_key(name) for name in (candidate.openers or []))
+            event.openers = _stable_unique([*(event.openers or []), *(name for name in corroborated[1:] if _key(name) in support_keys)]) or None
             _set_resolution(
                 event, corroborated, method="cross_source", confidence=95,
                 evidence=["another source supplied separate performers for the same date and venue"],
