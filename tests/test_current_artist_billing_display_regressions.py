@@ -98,5 +98,40 @@ class CurrentArtistBillingDisplayRegressions(unittest.TestCase):
         self.assertEqual("Some Festival", item.event_title)
 
 
+
+    def test_december_metal_and_glazart_bills(self):
+        self.assert_bill("Metal Church & Armored Saint", "2027-04-01",
+                         "Bal Chavaux", ["Metal Church", "Armored Saint"])
+        self.assert_bill("Sadness + Teardrinker + Lorsque Les Volcans Dorment",
+                         "2027-04-28", "Glazart",
+                         ["Sadness", "Teardrinker", "Lorsque Les Volcans Dorment"])
+
+    def test_independent_support_roster_resolves_unknown_names_without_catalog(self):
+        flat = event("Example Unknown + Another Unknown", "2027-04-01",
+                     "Petit Bain", source="Ticket provider")
+        structured = event("Example Unknown", "2027-04-01",
+                           "Petit Bain", source="Venue")
+        structured.openers = ["Another Unknown"]
+        resolve_artist_billings([flat, structured], identity_catalog={})
+        self.assertEqual("Example Unknown", flat.headliner)
+        self.assertEqual(["Another Unknown"], flat.openers)
+        self.assertFalse(flat.co_headliners)
+        self.assertEqual(["Example Unknown", "Another Unknown"], flat.performers)
+
+    def test_conflicting_performance_times_do_not_corroborate(self):
+        flat = event("Example Unknown + Another Unknown", "2027-04-01",
+                     "Petit Bain", source="Ticket provider")
+        structured = event("Example Unknown", "2027-04-01",
+                           "Petit Bain", source="Venue")
+        structured.openers = ["Another Unknown"]
+        flat.start_time = "19:00"
+        structured.start_time = "22:00"
+        resolve_artist_billings([flat, structured], identity_catalog={})
+        self.assertEqual("Example Unknown + Another Unknown", flat.headliner)
+
+    def test_murderdolls_reviewed_typo(self):
+        self.assert_bill("Muderdolls", "2027-04-01", "Bal Chavaux", ["Murderdolls"])
+
+
 if __name__ == "__main__":
     unittest.main()
