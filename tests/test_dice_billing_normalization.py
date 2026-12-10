@@ -14,6 +14,13 @@ def event(title):
 
 
 class DiceBillingNormalizationTests(TestCase):
+    def test_graphic_novel_launch_is_not_a_concert(self):
+        self.assertIsNone(event("Brune et la Nuit : lancement du roman graphique"))
+        self.assertIsNone(event("Lancement d'un roman graphique"))
+        # Distinguish publication events from actual release concerts.
+        self.assertIsNotNone(event("La Nuit Brune + Guests (release party)"))
+        self.assertIsNotNone(event("Le Roman Graphique"))
+
     def test_essaim_main_room_requires_the_reviewed_dice_venue_id(self):
         payload = {
             "id": "essaim-event",
