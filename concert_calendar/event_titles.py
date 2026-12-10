@@ -51,6 +51,16 @@ def is_non_artist_event_title(value):
     if re.match(r"^(?:ecoute|écoute)\s+immersive\s+de\s+disque\b", normalized):
         return True
 
+    # Book/graphic-novel launches are editorial events, not concerts. DICE
+    # can surface them in its nominal music:gig results even when ambient
+    # music is mentioned. Match the explicit activity, not the title of a
+    # work or the mere presence of the words "book" or "roman".
+    if re.search(
+        r"\\blancement\\s+(?:du|d['’]un)\\s+roman\\s+graphique\\b",
+        normalized,
+    ):
+        return True
+
     # Dating/social matchmaking listings have no music billing even when
     # surfaced in DICE's public music:gig category.
     if re.search(r"\bspeed[\s-]?dating\b", normalized):
