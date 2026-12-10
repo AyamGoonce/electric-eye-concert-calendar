@@ -256,6 +256,19 @@ REVIEWED_EVENT_MOVES = (
 # date, canonical venue, and the complete set of source-card artist identities.
 REVIEWED_EVENT_BILLS = (
     {
+        # The official Gaîté Lyrique listing and DICE #58 are one performance.
+        # The venue's 15 December 2026 programme explicitly names La Fève,
+        # 63KLUF and Bedry. The two exact source titles must BOTH be present;
+        # this cannot collapse other ARTE Dans le Club editions.
+        "date": "2026-12-15",
+        "venue": "La Gaîté Lyrique",
+        "artists": ("arte dans le club", "dans le club #58 : carte blanche la feve"),
+        "headliner": "La Fève",
+        "verified_lineup": ["La Fève", "63KLUF", "Bedry"],
+        "event_title": "ARTE Dans le Club #58 : Carte Blanche La Fève",
+        "series_name": "ARTE Dans le Club",
+    },
+    {
         # La Machine lists the festival brand while Garmonbozia supplies the
         # explicit artist hierarchy for the same physical concert.
         "date": "2026-12-13",
@@ -1941,6 +1954,12 @@ def _reconcile_reviewed_event_bills(events: list[ConcertEvent]) -> list[ConcertE
             continue
         if rule.get("verified_performers") and not matches:
             continue
+        if rule.get("verified_lineup") and any(
+            _performance_conflict(left, right)
+            for left, right in combinations(matches, 2)
+        ):
+            # Never conflate different performances of a recurring series.
+            continue
 
         preferred = normalize_artist_component(rule["headliner"])
         base = next(
@@ -1951,6 +1970,10 @@ def _reconcile_reviewed_event_bills(events: list[ConcertEvent]) -> list[ConcertE
             if event is not base and not _performance_conflict(base, event):
                 merge_events(base, event)
                 removed.add(id(event))
+        if rule.get("verified_lineup"):
+            base.identity_aliases = _stable_unique([
+                *(base.identity_aliases or []), base.headliner,
+            ])
         base.headliner = rule["headliner"]
         base.openers = _stable_unique([
             *(base.openers or []), *(rule.get("openers", [])),
@@ -1970,6 +1993,15 @@ def _reconcile_reviewed_event_bills(events: list[ConcertEvent]) -> list[ConcertE
                 for name in rule["verified_performers"]
             ):
                 base.event_title = None
+            _remove_billed_artists_from_support(base)
+        if rule.get("verified_lineup"):
+            # A source-confirmed complete roster is stronger than either
+            # opaque programme heading. Keep individual artists linkable,
+            # while retaining the series and editorial title separately.
+            base.performers = list(rule["verified_lineup"])
+            base.co_headliners = list(rule["verified_lineup"][1:]) or None
+            base.event_title = rule.get("event_title") or base.event_title
+            base.series_name = rule.get("series_name") or base.series_name
             _remove_billed_artists_from_support(base)
         if rule.get("festival_name"):
             base.festival_name = rule["festival_name"]
