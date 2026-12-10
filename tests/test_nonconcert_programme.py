@@ -22,6 +22,23 @@ def event(headliner, **changes):
 
 
 class NonConcertProgrammeTests(unittest.TestCase):
+    def test_graphic_novel_launch_is_rejected_from_fresh_and_retained_inventories(self):
+        launch = event(
+            "Brune et la Nuit : lancement du roman graphique",
+            date="2026-12-17", venue="Point Éphémère",
+            source_names=["DICE"],
+            ticket_url="https://dice.fm/event/6af5bf655f61d60001045286",
+        )
+        self.assertEqual(
+            (False, "non_music_publication_launch"),
+            classify_event_eligibility(launch),
+        )
+        self.assertEqual([], filter_eligible_retained_events([launch]))
+        # Keep artist-related release nights and works named for a graphic novel.
+        for title in ("Brune et la Nuit - Concert", "Le Roman Graphique", "Album release party"):
+            with self.subTest(title=title):
+                self.assertTrue(classify_event_eligibility(event(title))[0])
+
     def test_off_air_political_discussion_without_specific_brand_exception(self):
         row = event(
             "Hors Antenne : Socialter & Au Poste - Face à l'extrême droite, "
