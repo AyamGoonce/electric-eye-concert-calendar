@@ -370,6 +370,8 @@ def _explicit_nonconcert_activity(event):
             return "non_music_comedy"
         if re.search(r"\becoute\s+immersive\s+de\s+disque\b", value):
             return "non_music_listening_session"
+        if re.search(r"\blancement\s+(?:du|d['’]un)\s+roman\s+graphique\b", value):
+            return "non_music_publication_launch"
     return None
 
 
