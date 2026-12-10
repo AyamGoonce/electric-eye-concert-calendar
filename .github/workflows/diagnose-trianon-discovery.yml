@@ -15,39 +15,21 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests beautifulsoup4
-      - name: Inspect public programme and event markup
-        run: |
+      - run: |
           python - <<'PY'
-          import requests
+          import requests, time
           from bs4 import BeautifulSoup
-          from urllib.parse import urljoin, urlsplit
           base = 'https://www.letrianon.fr/fr/programmation/'
-          for url in (base, base+'the-white-buffalo/', 'https://www.letrianon.fr/robots.txt', 'https://www.letrianon.fr/sitemap.xml'):
-              try:
-                  r = requests.get(url, timeout=30)
-                  print('URL', url, r.status_code, r.url, len(r.content))
-                  soup = BeautifulSoup(r.text, 'html.parser')
-                  if url == base:
-                      cards = soup.select('.bloc_extrait.evenement')
-                      print('CARDS', len(cards))
-                      for card in cards:
-                          print('CARD', card.get_text(' ', strip=True)[:250], [(a.get('class'), a.get('href')) for a in card.select('a[href]')])
-                      for form in soup.select('form'):
-                          print('FORM', str(form)[:12000])
-                      for script in soup.select('script[src]'):
-                          src = urljoin(url, script['src'])
-                          if urlsplit(src).hostname == urlsplit(base).hostname:
-                              js = requests.get(src, timeout=15)
-                              import re
-                              for m in list(re.finditer(r'ajax|pagination|load.more|programmation|filtre', js.text, re.I))[:30]:
-                                  print('JS', src, js.text[max(0,m.start()-120):m.end()+180])
-                  elif 'white-buffalo' in url:
-                      print('TITLE', soup.title)
-                      print('BODY', soup.get_text(' ', strip=True)[:10000])
-                      for node in soup.select('script[type="application/ld+json"], meta[property^="og:"], time, .date, .titre'):
-                          print('METADATA', str(node)[:3000])
-                  else:
-                      print(r.text[:12000])
-              except requests.RequestException as exc:
-                  print('REQUEST ERROR', exc)
+          for params in ([], [('date[]','0527')], [('date[]','0527'),('date[]','0627'),('date[]','0727')], [('date[]','0328')]):
+              r = requests.get(base, params=params, timeout=30)
+              r.raise_for_status()
+              soup = BeautifulSoup(r.text, 'html.parser')
+              cards = soup.select('.bloc_extrait.evenement')
+              print('QUERY', r.url, 'COUNT', len(cards))
+              print('CHECKED', [(x.get('value'), x.has_attr('checked')) for x in soup.select('input[name="date[]"]')])
+              for card in cards:
+                  print('CARD', card.get_text(' ', strip=True), card.get('class'), [(a.get('class'),a.get('href')) for a in card.select('a[href]')])
+              if not cards:
+                  print('EMPTY PAGE', soup.get_text(' ', strip=True)[:3000])
+              time.sleep(10)
           PY
