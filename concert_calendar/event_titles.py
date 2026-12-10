@@ -56,7 +56,7 @@ def is_non_artist_event_title(value):
     # music is mentioned. Match the explicit activity, not the title of a
     # work or the mere presence of the words "book" or "roman".
     if re.search(
-        r"\\blancement\\s+(?:du|d['’]un)\\s+roman\\s+graphique\\b",
+        r"\blancement\s+(?:du|de\s+la|d['’]un|d['’]une)\s+(?:roman\s+graphique|bd|bande\s+dessinee)\b",
         normalized,
     ):
         return True
