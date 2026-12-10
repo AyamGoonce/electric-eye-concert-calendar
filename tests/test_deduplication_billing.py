@@ -24,6 +24,62 @@ def event(
 
 
 class CrossSourceBillingDeduplicationTests(unittest.TestCase):
+    def test_gaite_lyrique_dans_le_club_58_official_dice_merge(self):
+        official = event(
+            "ARTE Dans le club", venue="La Gaîté Lyrique",
+            source="La Gaîté Lyrique", date="2026-12-15",
+        )
+        official.ticket_url = "https://www.gaite-lyrique.net/agenda/2026/arte-dans-le-club-1-1-2-2/"
+        official.image_url = "https://venue.example/arte.jpg"
+        official.image_source = "La Gaîté Lyrique"
+        official.first_seen = "2026-12-08T18:41:01Z"
+        external = event(
+            "Dans le Club #58 : Carte Blanche La Fève",
+            venue="La Gaîté Lyrique", source="DICE", date="2026-12-15",
+        )
+        external.ticket_url = "https://dice.fm/event/6b12dd26bc7c9300017a68ab"
+        external.start_time = "19:30"
+        external.sold_out = True
+        external.ticket_status = "sold_out"
+        external.first_seen = "2026-12-08T22:49:07Z"
+
+        result = deduplicate_events([official, external])
+
+        self.assertEqual(1, len(result))
+        merged = result[0]
+        self.assertEqual("La Fève", merged.headliner)
+        self.assertEqual(["La Fève", "63KLUF", "Bedry"], merged.performers)
+        self.assertEqual(["63KLUF", "Bedry"], merged.co_headliners)
+        self.assertEqual("ARTE Dans le Club", merged.series_name)
+        self.assertEqual("19:30", merged.start_time)
+        self.assertTrue(merged.sold_out)
+        self.assertEqual("sold_out", merged.ticket_status)
+        self.assertEqual({"La Gaîté Lyrique", "DICE"}, set(merged.source_names))
+        self.assertEqual(official.first_seen, merged.first_seen)
+        self.assertEqual(official.ticket_url, merged.ticket_url)
+        self.assertEqual(official.image_url, merged.image_url)
+
+    def test_gaite_lyrique_other_editions_and_distinct_times_remain_separate(self):
+        def pair(day, official_time=None, external_time=None):
+            official = event(
+                "ARTE Dans le club", venue="La Gaîté Lyrique",
+                source="La Gaîté Lyrique", date=day,
+            )
+            external = event(
+                "Dans le Club #58 : Carte Blanche La Fève",
+                venue="La Gaîté Lyrique", source="DICE", date=day,
+            )
+            official.start_time = official_time
+            external.start_time = external_time
+            return deduplicate_events([official, external])
+        self.assertEqual(2, len(pair("2027-01-15")))
+        separate = pair("2026-12-15", "18:00", "22:30")
+        self.assertEqual(2, len(separate))
+        self.assertEqual(
+            {"ARTE Dans le club", "Dans le Club #58 : Carte Blanche La Fève"},
+            {item.headliner for item in separate},
+        )
+
     def test_reviewed_graveyard_bill_roles(self):
         item = event("GRAVEYARD & BLUES PILLS", venue="Élysée Montmartre", date="2027-03-09")
         result = deduplicate_events([item])
