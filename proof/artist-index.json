@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-10T12:07:37Z",
+  "generatedAt": "2026-12-10T13:20:29Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -6543,20 +6543,18 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 3,
+      "articleCount": 2,
       "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
         "4150677811369885457",
-        "352112205585716231",
-        "6738311452493419943"
+        "352112205585716231"
       ],
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2021/09/fridays-playlist-rhythm-in-peace.html",
-        "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html",
-        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
+        "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -11696,7 +11694,7 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 13,
+      "articleCount": 12,
       "directSubjectArticleCount": 6,
       "hideFromArtistIndex": false,
       "articleIds": [
@@ -11711,8 +11709,7 @@
         "5232616791650033278",
         "2438256936409907234",
         "2390240941853052409",
-        "4842623793717574221",
-        "7829326842414138496"
+        "4842623793717574221"
       ],
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [
@@ -11732,8 +11729,7 @@
         "https://www.electriceyerock.com/2021/10/fridays-playlist-mixing-desk-hero-tom.html",
         "https://www.electriceyerock.com/2020/03/fridays-playlist-eric-clapton-sessions.html",
         "https://www.electriceyerock.com/2020/02/fridays-playlist-awesome-guitar-solos.html",
-        "https://www.electriceyerock.com/2020/01/fridays-playlist-layla-and-assorted.html",
-        "https://www.electriceyerock.com/2019/08/play-it-loud-metropolitan-museum-of-art.html"
+        "https://www.electriceyerock.com/2020/01/fridays-playlist-layla-and-assorted.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -12144,7 +12140,7 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 7,
+      "articleCount": 6,
       "directSubjectArticleCount": 6,
       "hideFromArtistIndex": true,
       "articleIds": [
@@ -12152,7 +12148,6 @@
         "37726129496199704",
         "9218351681080916069",
         "5956057993592769065",
-        "8936115794068836505",
         "7829326842414138496",
         "6738311452493419943"
       ],
@@ -12163,7 +12158,6 @@
         "https://www.electriceyerock.com/2024/05/roger-dean-artwork-of-yes-salle-pleyel.html",
         "https://www.electriceyerock.com/2022/10/black-indians-of-new-orlean-musee-quai.html",
         "https://www.electriceyerock.com/2020/10/musee-de-la-musique-paris.html",
-        "https://www.electriceyerock.com/2020/10/renaud-putain-dexpo-la-cite-de-la.html",
         "https://www.electriceyerock.com/2019/08/play-it-loud-metropolitan-museum-of-art.html",
         "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
       ],
@@ -12172,8 +12166,8 @@
     },
     {
       "schemaVersion": 1,
-      "canonicalName": "Exhibition",
-      "slug": "exhibition",
+      "canonicalName": "Exhibitionism",
+      "slug": "exhibitionism",
       "aliases": [],
       "alternateSpellings": [],
       "members": [],
@@ -12195,25 +12189,15 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 6,
-      "directSubjectArticleCount": 0,
-      "hideFromArtistIndex": true,
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
       "articleIds": [
-        "1487827650377782818",
-        "9218351681080916069",
-        "5956057993592769065",
-        "8936115794068836505",
-        "7829326842414138496",
         "6738311452493419943"
       ],
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
-        "https://www.electriceyerock.com/2024/07/metal-diabolus-in-musica.html",
-        "https://www.electriceyerock.com/2022/10/black-indians-of-new-orlean-musee-quai.html",
-        "https://www.electriceyerock.com/2020/10/musee-de-la-musique-paris.html",
-        "https://www.electriceyerock.com/2020/10/renaud-putain-dexpo-la-cite-de-la.html",
-        "https://www.electriceyerock.com/2019/08/play-it-loud-metropolitan-museum-of-art.html",
         "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -12350,6 +12334,84 @@
       "articleUrls": [
         "https://www.electriceyerock.com/2026/03/exodus-le-zenith-paris-march-24th-2026.html",
         "https://www.electriceyerock.com/2025/09/extreme-metal-summit-at-le-zenith-in.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Expo",
+      "slug": "expo",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "8936115794068836505"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2020/10/renaud-putain-dexpo-la-cite-de-la.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Exposition",
+      "slug": "exposition",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "8936115794068836505"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2020/10/renaud-putain-dexpo-la-cite-de-la.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -14120,8 +14182,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -17394,9 +17456,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse ‘Ed’ Davis",
         "Jesse Ed Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse \"Ed\" Davis",
+        "Jesse ‘Ed’ Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -19261,15 +19323,14 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 5,
+      "articleCount": 4,
       "directSubjectArticleCount": 0,
       "hideFromArtistIndex": false,
       "articleIds": [
         "2894364394187213454",
         "5627431620676614447",
         "352112205585716231",
-        "138781247809978800",
-        "6738311452493419943"
+        "138781247809978800"
       ],
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
@@ -19277,8 +19338,7 @@
         "https://www.electriceyerock.com/2026/09/fender-celebrates-75-years-of.html",
         "https://www.electriceyerock.com/2023/10/listen-to-hackney-diamonds-new-album-by.html",
         "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html",
-        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html",
-        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
+        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -23438,15 +23498,14 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 5,
+      "articleCount": 4,
       "directSubjectArticleCount": 0,
       "hideFromArtistIndex": false,
       "articleIds": [
         "8590369735103407303",
         "5627431620676614447",
         "352112205585716231",
-        "138781247809978800",
-        "6738311452493419943"
+        "138781247809978800"
       ],
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
@@ -23454,8 +23513,7 @@
         "https://www.electriceyerock.com/2026/05/ronnie-wood-at-olympia-with-imelda-may.html",
         "https://www.electriceyerock.com/2023/10/listen-to-hackney-diamonds-new-album-by.html",
         "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html",
-        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html",
-        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
+        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -23588,10 +23646,10 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee and Friends play Motörhead",
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -27628,11 +27686,11 @@
       "aliases": [
         "P.I.L.",
         "P.I.L",
-        "PIL",
         "PiL",
+        "PIL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
+        "Public Image Limited.",
         "Public Image, Ltd",
         "Public Image, Ltd.",
         "Public Image Ltd"
@@ -27796,6 +27854,47 @@
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2025/11/pure-reason-revolution-to-celebrate-20.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Putain d'Expo",
+      "slug": "putain-d-expo",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "8936115794068836505"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [
+        "8936115794068836505"
+      ],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2020/10/renaud-putain-dexpo-la-cite-de-la.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -28170,7 +28269,6 @@
       ],
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [
-        "8936115794068836505",
         "8148178070063673120",
         "7162705483818491789"
       ],
@@ -29307,7 +29405,7 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 6,
+      "articleCount": 5,
       "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
@@ -29315,8 +29413,7 @@
         "4580191959139692605",
         "8590369735103407303",
         "5627431620676614447",
-        "138781247809978800",
-        "6738311452493419943"
+        "138781247809978800"
       ],
       "reviewedArticleIds": [
         "4580191959139692605"
@@ -29327,8 +29424,7 @@
         "https://www.electriceyerock.com/2026/09/ronnie-wood-and-his-band-featuring.html",
         "https://www.electriceyerock.com/2026/05/ronnie-wood-at-olympia-with-imelda-may.html",
         "https://www.electriceyerock.com/2023/10/listen-to-hackney-diamonds-new-album-by.html",
-        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html",
-        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
+        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -31167,8 +31263,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -37128,8 +37224,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi/Trucks Band",
-        "Tedeschi Trucks Band"
+        "Tedeschi Trucks Band",
+        "Tedeschi/Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
