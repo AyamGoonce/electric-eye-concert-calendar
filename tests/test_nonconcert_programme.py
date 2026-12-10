@@ -34,6 +34,9 @@ class NonConcertProgrammeTests(unittest.TestCase):
             classify_event_eligibility(launch),
         )
         self.assertEqual([], filter_eligible_retained_events([launch]))
+        bd = event("Lancement de la BD Valentin amour de Club de bridge", date="2027-01-13", venue="Point Éphémère")
+        self.assertEqual((False, "non_music_publication_launch"), classify_event_eligibility(bd))
+        self.assertEqual([], filter_eligible_retained_events([bd]))
         # Keep artist-related release nights and works named for a graphic novel.
         for title in ("Brune et la Nuit - Concert", "Le Roman Graphique", "Album release party"):
             with self.subTest(title=title):
