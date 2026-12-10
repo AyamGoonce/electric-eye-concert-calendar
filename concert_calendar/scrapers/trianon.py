@@ -1,4 +1,5 @@
 import re
+import time
 from datetime import date, datetime
 
 import requests
@@ -106,6 +107,32 @@ def event_key(event):
     return event.date, event.headliner.casefold(), event.venue.casefold()
 
 
+def discover_cards(session, soup):
+    cards = list(soup.select('.bloc_extrait.evenement'))
+    months = list(dict.fromkeys(node.get('value') for node in soup.select('input[name="date[]"]') if re.fullmatch(r'(?:0[1-9]|1[0-2])\d{2}', node.get('value', ''))))
+    if not months:
+        raise RuntimeError('Le Trianon month filter missing; inventory completeness unknown')
+    # Submit the site's own multi-select GET form in small batches.
+    for offset in range(0, len(months), 3):
+        batch = months[offset:offset+3]
+        time.sleep(10)
+        response = session.get(PROGRAMME_URL, params=[('date[]', month) for month in batch], headers=HEADERS, timeout=REQUEST_TIMEOUT)
+        response.raise_for_status()
+        filtered = BeautifulSoup(response.text, 'html.parser')
+        checked = {node.get('value') for node in filtered.select('input[name="date[]"][checked]')}
+        if not set(batch).issubset(checked):
+            raise RuntimeError('Le Trianon month filter response not confirmed')
+        cards.extend(filtered.select('.bloc_extrait.evenement'))
+    seen = set()
+    for card in cards:
+        link = card.select_one('a.link[href]')
+        date_node = card.select_one('.date')
+        key = (link.get('href') if link else None, date_node.get_text(' ', strip=True) if date_node else None)
+        if key not in seen:
+            seen.add(key)
+            yield card
+
+
 def load_events():
     session = requests.Session()
     print("Downloading Le Trianon programme...")
@@ -113,7 +140,8 @@ def load_events():
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
     events_by_key = {}
-    for card in soup.select(".bloc_extrait.evenement"):
+    for card in discover_cards(session, soup):
+        time.sleep(10)
         event = parse_card(card, session)
         if event:
             events_by_key.setdefault(event_key(event), event)
