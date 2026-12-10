@@ -17,6 +17,7 @@ class DiceBillingNormalizationTests(TestCase):
     def test_graphic_novel_launch_is_not_a_concert(self):
         self.assertIsNone(event("Brune et la Nuit : lancement du roman graphique"))
         self.assertIsNone(event("Lancement d'un roman graphique"))
+        self.assertIsNone(event("Lancement de la BD Valentin amour de Club de bridge"))
         # Distinguish publication events from actual release concerts.
         self.assertIsNotNone(event("La Nuit Brune + Guests (release party)"))
         self.assertIsNotNone(event("Le Roman Graphique"))
