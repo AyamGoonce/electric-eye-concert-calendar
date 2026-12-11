@@ -19,6 +19,26 @@ def event(title, date, venue, *, source=None, event_title=None):
 
 
 class CurrentArtistBillingDisplayRegressions(unittest.TestCase):
+    def test_nested_metal_billing_preserves_support_roles(self):
+        for field in ("openers", "co_headliners"):
+            with self.subTest(field=field):
+                item = event("Cannibal Corpse", "2027-09-22", "L'Olympia Bruno Coquatrix")
+                setattr(item, field, ["Deicide & Kataklysm"])
+                item.performers = ["Cannibal Corpse", "Deicide & Kataklysm"]
+                resolve_artist_billings([item])
+                self.assertEqual(["Deicide", "Kataklysm"], getattr(item, field))
+                self.assertEqual(["Cannibal Corpse", "Deicide", "Kataklysm"], item.performers)
+                self.assertFalse(getattr(item, "co_headliners" if field == "openers" else "openers"))
+                self.assertEqual(["Deicide", "Kataklysm"], event_to_data(item)["o" if field == "openers" else "ch"])
+
+    def test_nested_known_compound_and_unknown_names_are_protected(self):
+        item = event("Example", "2027-09-22", "Venue")
+        item.openers = ["Earth, Wind & Fire", "Unknown A & Unknown B"]
+        resolve_artist_billings([item], identity_catalog={
+            "earth wind fire": "Earth, Wind & Fire",
+        })
+        self.assertEqual(["Earth, Wind & Fire", "Unknown A & Unknown B"], item.openers)
+
     def assert_bill(self, title, date, venue, expected, *, source=None, context=None, event_title=None):
         item = event(title, date, venue, source=source, event_title=event_title)
         resolve_artist_billings([item])
