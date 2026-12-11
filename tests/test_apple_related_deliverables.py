@@ -773,6 +773,92 @@ JSON.stringify({
             '"unrelatedNeedsResolution":false}',
             result,
         )
+    def test_registry_artist_id_conflict_requires_revalidation(self):
+        result = self.run_apps_script(r'''
+var registry={
+  schemaVersion:1,
+  articleOverrides:{},
+  artists:[{
+    canonicalName:"Cannibal Corpse",
+    slug:"cannibal-corpse",
+    appleArtistId:"28692971"
+  }]
+};
+eeArtistRegistry_=function(){return registry;};
+eeIdentityMappings_=function(){return [];};
+
+var wrong={
+  artistKey:"cannibal-corpse",
+  canonicalName:"Cannibal Corpse",
+  appleArtistId:"28917807",
+  status:"RESOLVED",
+  identityResolverVersion:EE_APPLE_IDENTITY_RESOLVER_VERSION
+};
+
+var correct={
+  artistKey:"cannibal-corpse",
+  canonicalName:"Cannibal Corpse",
+  appleArtistId:"28692971",
+  status:"RESOLVED",
+  identityResolverVersion:EE_APPLE_IDENTITY_RESOLVER_VERSION
+};
+
+JSON.stringify({
+  wrongConflict:eeArtistHasConflictingApprovedId_(wrong),
+  wrongNeedsResolution:eeArtistNeedsIdentityResolution_(wrong),
+  correctConflict:eeArtistHasConflictingApprovedId_(correct),
+  correctNeedsResolution:eeArtistNeedsIdentityResolution_(correct)
+});
+''')
+        self.assertEqual(
+            '{"wrongConflict":true,"wrongNeedsResolution":true,'
+            '"correctConflict":false,"correctNeedsResolution":false}',
+            result,
+        )
+
+    def test_direct_multi_primary_payload_can_replace_stale_single_subject(self):
+        result = self.run_apps_script(r'''
+var candidate={
+  subject:{
+    title:"Cannibal Corpse and Deicide at L’Olympia: A Night of Death and Blasphemy",
+    primaryArtists:["Cannibal Corpse","Deicide"]
+  },
+  identity:{level:"HIGH",artistId:null},
+  categories:[{
+    category:"LISTEN",
+    items:[{stableId:"deicide",creator:"Deicide"}]
+  }]
+};
+
+var existing={
+  subject:{
+    title:"Cannibal Corpse and Deicide at L’Olympia: A Night of Death and Blasphemy",
+    primaryArtists:["Cannibal Corpse"]
+  },
+  identity:{level:"HIGH",artistId:"28917807"},
+  categories:[{
+    category:"WATCH",
+    items:[{stableId:"six-feet-under",creator:"Six Feet Under"}]
+  }]
+};
+
+JSON.stringify({
+  correction:eePayloadIdentityCorrection_(candidate,existing)
+});
+''')
+        self.assertEqual('{"correction":true}', result)
+
+    def test_direct_multi_primary_generation_is_not_collapsed_to_first_artist(self):
+        self.assertIn("function eeDirectMultiPrimaryArticle_", self.code)
+        self.assertIn(
+            "directMultiPrimary=eeDirectMultiPrimaryArticle_(post,analysis)",
+            self.code,
+        )
+        self.assertIn(
+            "!catalogues.length||\n        directMultiPrimary",
+            self.code,
+        )
+
     def test_resolved_catalogue_requires_nonempty_apple_artist_id(self):
         result = self.run_apps_script(r'''
 JSON.stringify({
