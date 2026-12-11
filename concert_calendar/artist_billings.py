@@ -517,6 +517,9 @@ def resolve_artist_billings(
         else identity_catalog
     )
     identities.update(canonical)
+    # Nested structured credits require established identities, not names
+    # inferred from unrelated engagements in this scrape.
+    nested_identities = dict(identities)
     # Official venue listings of standalone artists provide current, scoped
     # identity evidence for corroborating a longer source's separated bill.
     # Reviewed identities and aliases always take precedence.
@@ -572,7 +575,7 @@ def resolve_artist_billings(
                 names = getattr(event, field) or []
                 expanded = []
                 for name in names:
-                    parts = _exact_catalog_bill_candidates(name, identities)
+                    parts = _exact_catalog_bill_candidates(name, nested_identities)
                     expanded.extend(parts or [name])
                 if expanded != names:
                     setattr(event, field, _stable_unique(expanded) or None)
