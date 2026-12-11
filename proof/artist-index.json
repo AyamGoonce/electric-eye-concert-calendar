@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-11T06:12:19Z",
+  "generatedAt": "2026-12-11T11:27:26Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -6155,10 +6155,11 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "4673798082435005767",
         "6167876746069636348"
       ],
       "reviewedArticleIds": [],
@@ -6166,6 +6167,7 @@
         "6167876746069636348"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/cannibal-corpse-and-deicide-at-lolympia.html",
         "https://www.electriceyerock.com/2023/03/cannibal-corpse-elysee-montmartre-paris.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -8940,10 +8942,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "4673798082435005767",
         "3623628330413719749"
       ],
       "reviewedArticleIds": [],
@@ -8951,6 +8954,7 @@
         "3623628330413719749"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/cannibal-corpse-and-deicide-at-lolympia.html",
         "https://www.electriceyerock.com/2026/06/deicide-hellfest-clisson-june-20th-2026.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -17458,9 +17462,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
+        "Jesse ‘Ed’ Davis",
         "Jesse \"Ed\" Davis",
-        "Jesse Ed Davis",
-        "Jesse ‘Ed’ Davis"
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -20799,8 +20803,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Téléphone",
-        "Telephone"
+        "Telephone",
+        "Téléphone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -23648,10 +23652,10 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee and Friends play Motörhead",
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -25231,8 +25235,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason’s Saucerful of Secrets",
         "Nick Mason's Saucerful of Secrets",
+        "Nick Mason’s Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -27686,16 +27690,16 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L.",
         "P.I.L",
+        "P.I.L.",
         "PIL",
         "PiL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
-        "Public Image, Ltd.",
+        "Public Image Limited.",
+        "Public Image Ltd",
         "Public Image, Ltd",
-        "Public Image Ltd"
+        "Public Image, Ltd."
       ],
       "alternateSpellings": [],
       "members": [
@@ -31265,8 +31269,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & the Conspirators",
-        "Slash feat. Myles Kennedy & The Conspirators"
+        "Slash feat. Myles Kennedy & The Conspirators",
+        "Slash feat. Myles Kennedy & the Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -37226,8 +37230,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
