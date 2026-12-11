@@ -2768,7 +2768,9 @@
       ],
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
-      ]
+      ],
+      "appleArtistId": "28692971",
+      "appleIdentityConfidence": "HIGH"
     },
     "George Fisher": {
       "identityEvidence": [
@@ -3021,8 +3023,13 @@
   },
   "articleOverrides": {
     "2449100182166302159": {
-      "primaryArtists": ["The Darts", "Killer Kin"],
-      "identityEvidence": ["Reviewed joint billing of US garage punk band and Killer Kin"]
+      "primaryArtists": [
+        "The Darts",
+        "Killer Kin"
+      ],
+      "identityEvidence": [
+        "Reviewed joint billing of US garage punk band and Killer Kin"
+      ]
     },
     "1990071812697989870": {
       "excludedArtists": [
