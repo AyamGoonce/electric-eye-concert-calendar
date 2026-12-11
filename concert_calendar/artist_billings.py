@@ -564,6 +564,18 @@ def resolve_artist_billings(
     for event in events:
         original = _clean(event.headliner)
         identity = _key(original)
+        # A structured slot can itself contain a flat multi-artist credit.
+        # Apply the same unique exact-catalogue partition to each role,
+        # without promoting support acts or splitting known joint projects.
+        if allow_inference:
+            for field in ("openers", "co_headliners", "performers"):
+                names = getattr(event, field) or []
+                expanded = []
+                for name in names:
+                    parts = _exact_catalog_bill_candidates(name, identities)
+                    expanded.extend(parts or [name])
+                if expanded != names:
+                    setattr(event, field, _stable_unique(expanded) or None)
         structured = _stable_unique(event.performers or [])
         structured_is_flat = len(structured) == 1 and _key(structured[0]) == identity
 
