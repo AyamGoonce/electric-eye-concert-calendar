@@ -920,6 +920,33 @@ function eePayloadIdentityCorrection_(candidate,existing) {
 
   if(!eePayloadHasRecommendations_(candidate))return false;
 
+  var candidateSubject=(candidate||{}).subject||{},
+      existingSubject=(existing||{}).subject||{},
+      candidateArtistNames=eeUnique_(
+        candidateSubject.primaryArtists||[]
+      ),
+      existingArtistNames=eeUnique_(
+        existingSubject.primaryArtists||[]
+      ),
+      candidateArtists=candidateArtistNames
+        .map(eeNorm_)
+        .sort(),
+      existingArtists=existingArtistNames
+        .map(eeNorm_)
+        .sort(),
+      primaryArtistsChanged=
+        candidateArtists.join("|")!==
+        existingArtists.join("|"),
+      candidateTitle=String(candidateSubject.title||""),
+      directMultiPrimaryCorrection=
+        candidateArtistNames.length>1 &&
+        primaryArtistsChanged &&
+        candidateArtistNames.every(function(name){
+          return eeExactEntityInText_(candidateTitle,name);
+        });
+
+  if(directMultiPrimaryCorrection)return true;
+
   var candidateIdentity=(candidate||{}).identity||{},
       existingIdentity=(existing||{}).identity||{},
       candidateId=String(candidateIdentity.artistId||""),
@@ -930,18 +957,8 @@ function eePayloadIdentityCorrection_(candidate,existing) {
     !candidateId
   )return false;
 
-  var candidateArtists=eeUnique_(
-        ((candidate||{}).subject||{}).primaryArtists||[]
-      ).map(eeNorm_).sort(),
-      existingArtists=eeUnique_(
-        ((existing||{}).subject||{}).primaryArtists||[]
-      ).map(eeNorm_).sort();
-
   var identityChanged=
-        candidateId!==existingId,
-      primaryArtistsChanged=
-        candidateArtists.join("|")!==
-        existingArtists.join("|");
+        candidateId!==existingId;
 
   return identityChanged||primaryArtistsChanged;
 }
@@ -1839,7 +1856,18 @@ function eeArtistClearCanonical_(artist){return String((artist||{}).ambiguityCla
 function eeArtistHasConflictingApprovedId_(record) {
   if(!record || !record.appleArtistId) return false;
 
-  var subject=eeNorm_(record.canonicalName||"");
+  var subject=eeNorm_(record.canonicalName||""),
+      registryArtist=(eeArtistRegistry_().artists||[]).filter(function(artist){
+        return String(artist.slug||"")===String(record.artistKey||"") ||
+          eeNorm_(artist.canonicalName||"")===subject;
+      })[0]||null,
+      registryId=String((registryArtist||{}).appleArtistId||"");
+
+  if(
+    registryId &&
+    registryId!==String(record.appleArtistId)
+  )return true;
+
   var approved=eeUnique_(
     eeIdentityMappings_().filter(function(mapping){
       return eeNorm_(mapping.alias)===subject &&
@@ -4738,7 +4766,9 @@ function eeHistoricalArtistCatalogueRecovery_(artist) {
 
 function eeGeneratePayload_(post) {
   var registry=eeArtistRegistry_(),
-      analysis=eeFastArticleIdentity_(post,registry);
+      analysis=eeFastArticleIdentity_(post,registry),
+      directMultiPrimary=
+        eeDirectMultiPrimaryArticle_(post,analysis);
   eePutArticleIdentity_(analysis);
 
   if(!analysis.primaryArtistKeys.length)
@@ -4805,7 +4835,10 @@ function eeGeneratePayload_(post) {
      */
     if(
       (needsResolution||needsCatalogueRecovery) &&
-      !catalogues.length
+      (
+        !catalogues.length||
+        directMultiPrimary
+      )
     ){
       if(typeof EE_APPLE_READ_ONLY_GENERATION!=="undefined"&&EE_APPLE_READ_ONLY_GENERATION)
         record=eeDiscoverArtistCatalogueReadOnly_(artist,post);
@@ -5610,10 +5643,29 @@ def build_code() -> str:
     )
 
     BACKEND_OWNERSHIP_ASSEMBLER = r'''
+    function eeDirectMultiPrimaryArticle_(post,analysis) {
+      var names=eeUnique_(
+        ((analysis||{}).primaryArtists||[])
+          .map(function(name){return String(name||"").trim();})
+          .filter(Boolean)
+      );
+
+      if(names.length<2)return false;
+
+      var title=String((post||{}).title||"");
+
+      return names.every(function(name){
+        return eeExactEntityInText_(title,name);
+      });
+    }
+
     function eeAssemblePayloadFromCatalogues_(post,analysis,catalogues) {
       var sourceKeys=(analysis.primaryArtistKeys||[]).slice(),
           sourceNames=(analysis.primaryArtists||[]).slice(),
-          multiPrimary=analysis.articleType==="playlist",
+          directMultiPrimary=eeDirectMultiPrimaryArticle_(post,analysis),
+          multiPrimary=
+            analysis.articleType==="playlist"||
+            directMultiPrimary,
           authoritativeKeys=multiPrimary?sourceKeys:sourceKeys.slice(0,1),
           authoritativeNames=multiPrimary?sourceNames:sourceNames.slice(0,1),
           allowedCatalogues={};
