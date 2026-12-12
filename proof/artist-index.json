@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-12T09:44:03Z",
+  "generatedAt": "2026-12-12T15:10:08Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -14190,8 +14190,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk All Stars",
+        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -17464,9 +17464,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse \"Ed\" Davis",
         "Jesse ‘Ed’ Davis",
-        "Jesse Ed Davis"
+        "Jesse Ed Davis",
+        "Jesse \"Ed\" Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21205,8 +21205,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -23654,8 +23654,8 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
+        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee & Friends play Motörhead",
         "Mikkey Dee & Friends Play Motörhead"
       ],
@@ -27701,11 +27701,11 @@
         "PiL",
         "PIL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
+        "Public Image Limited.",
+        "Public Image, Ltd.",
         "Public Image Ltd",
-        "Public Image, Ltd",
-        "Public Image, Ltd."
+        "Public Image, Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -31300,10 +31300,11 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 4,
-      "directSubjectArticleCount": 2,
+      "articleCount": 5,
+      "directSubjectArticleCount": 3,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "1027372029403019995",
         "1152215553558985372",
         "5345421111066808879",
         "8645067505329569502",
@@ -31312,6 +31313,7 @@
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/bid-on-slashs-guitars.html",
         "https://www.electriceyerock.com/2026/10/slash-feat-myles-kennedy-conspirators.html",
         "https://www.electriceyerock.com/2025/02/black-sabbath-reunites-again.html",
         "https://www.electriceyerock.com/2024/04/slash-feat-myles-kennedy-conspirators.html",
@@ -35097,8 +35099,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E-Street Band",
         "E Street Band",
+        "E-Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
