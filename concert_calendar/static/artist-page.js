@@ -267,10 +267,86 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", render);
-  document.addEventListener("ee:content-index-ready", render);
-  document.addEventListener("ee:concert-data-ready", render);
-  document.addEventListener("ee:genre-data-ready", render);
+  // Album data is an optional, independent public feed. Never block archive rendering.
+  var albumFeed = "https://raw.githubusercontent.com/AyamGoonce/electric-eye-album-releases/test-publication/preview/public/";
+  var albumRequest;
+  function loadAlbums() {
+    if (!albumRequest) albumRequest = (async function () {
+      var response = await fetch(albumFeed + "current.json", {cache: "no-cache"});
+      if (!response.ok) throw new Error("Album manifest unavailable");
+      var manifest = await response.json();
+      if (manifest.schema_version !== 1 || !/^[a-f0-9]{64}$/.test(manifest.sha256) ||
+          manifest.asset !== "releases-" + manifest.sha256 + ".json") throw new Error("Invalid album manifest");
+      response = await fetch(albumFeed + manifest.asset);
+      if (!response.ok) throw new Error("Album asset unavailable");
+      var bytes = await response.arrayBuffer();
+      var digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)))
+        .map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      if (digest !== manifest.sha256) throw new Error("Album checksum mismatch");
+      var payload = JSON.parse(new TextDecoder().decode(bytes));
+      if (payload.schema_version !== 1 || payload.mode !== "public-test" ||
+          !Array.isArray(payload.releases) || payload.count !== manifest.count ||
+          payload.releases.length !== manifest.count) throw new Error("Invalid album payload");
+      return payload.releases;
+    }());
+    return albumRequest;
+  }
 
-  render();
+  function renderAlbums() {
+    var mount = document.getElementById("ee-artist-results");
+    if (!mount || !mount.dataset.ready || !mount.querySelector("h1") ||
+        mount.dataset.albumsRequested) return;
+    mount.dataset.albumsRequested = "1";
+    var slug = new URLSearchParams(location.search).get("artist") ||
+      (location.pathname.match(/\/artist\/([^/]+)\/?$/) || [])[1] || "";
+    try { slug = decodeURIComponent(slug); } catch (_) { return; }
+    loadAlbums().then(function (rows) {
+      var today = new Intl.DateTimeFormat("en-CA", {timeZone:"Europe/Paris",
+        year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+      var parts = {};
+      today.forEach(function (p) { parts[p.type] = p.value; });
+      var cutoff = parts.year + "-" + parts.month + "-" + parts.day;
+      var seen = new Set();
+      var matches = rows.filter(function (row) {
+        if (!row || typeof row.id !== "string" || typeof row.title !== "string" ||
+            typeof row.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) ||
+            row.date < cutoff || seen.has(row.id)) return false;
+        // Use the verified Electric Eye crosswalk, not fuzzy names or ambiguous slugs.
+        try {
+          var url = new URL(row.artist_url);
+          if (url.origin !== "https://archive.electriceyerock.com" ||
+              decodeURIComponent(url.pathname.replace(/\/$/, "")) !== "/artist/" + slug) return false;
+        } catch (_) { return false; }
+        seen.add(row.id);
+        return true;
+      }).sort(function (a,b) { return a.date.localeCompare(b.date) || a.title.localeCompare(b.title); });
+      if (!matches.length) return;
+      var section = document.createElement("section");
+      text(section, "h2", "Upcoming Albums");
+      var list = document.createElement("ul");
+      matches.forEach(function (row) {
+        var item = document.createElement("li");
+        item.className = "ee-article-card";
+        var link = document.createElement("a");
+        link.href = "https://www.electriceyerock.com/p/album-reviews.html#ee-upcoming";
+        link.textContent = humanDate(row.date) + " — " + row.title;
+        item.append(link);
+        list.append(item);
+      });
+      section.append(list);
+      mount.append(section);
+    }).catch(function () { /* Album feed failure must not affect existing coverage. */ });
+  }
+
+  function renderWithAlbums() {
+    render();
+    renderAlbums();
+  }
+
+  document.addEventListener("DOMContentLoaded", renderWithAlbums);
+  document.addEventListener("ee:content-index-ready", renderWithAlbums);
+  document.addEventListener("ee:concert-data-ready", renderWithAlbums);
+  document.addEventListener("ee:genre-data-ready", renderWithAlbums);
+
+  renderWithAlbums();
 }());
