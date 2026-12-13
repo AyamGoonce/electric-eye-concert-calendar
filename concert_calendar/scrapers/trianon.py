@@ -141,7 +141,6 @@ def load_events():
     soup = BeautifulSoup(response.text, "html.parser")
     events_by_key = {}
     for card in discover_cards(session, soup):
-        time.sleep(10)
         event = parse_card(card, session)
         if event:
             events_by_key.setdefault(event_key(event), event)
