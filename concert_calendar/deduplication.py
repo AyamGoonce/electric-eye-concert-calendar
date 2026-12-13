@@ -636,6 +636,17 @@ def _apply_reviewed_event_rules(events: list[ConcertEvent]) -> None:
         ):
             event.date = "2027-04-25"
 
+        # Artist and French promoter both announce one Paris engagement on
+        # September 11; the venue's structured date conflicts with its prose.
+        if (
+            event.date == "2027-09-19"
+            and normalize_artist_component(event.headliner) == "francis rossi"
+            and normalize_venue_key(event.venue) == "la cigale"
+        ):
+            event.date = "2027-09-11"
+            # The conflicting date's advertised clock is not corroborated.
+            event.start_time = None
+
         move_artist = normalize_artist_component(event.headliner)
         for date, artist, old_venue, new_venue in REVIEWED_EVENT_MOVES:
             if (
