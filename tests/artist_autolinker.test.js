@@ -132,3 +132,32 @@ test("Blogger Blog widget article is linked while sidebar and protected content 
   assert.equal(optOutText.replacement, null, "explicit opt-out is untouched");
   assert.equal(sidebarText.replacement, null, "sidebar widget outside the article root is untouched");
 });
+
+
+test("artist page waits for delayed concert feed and renders concert once", () => {
+  const handlers = {};
+  const mount = new Element("main");
+  mount.dataset = {};
+  mount.querySelector = selector => mount.children.find(node => node.tagName === selector);
+  const document = {
+    getElementById: () => mount,
+    createElement: tag => new Element(tag),
+    addEventListener: (name, fn) => { handlers[name] = fn; }
+  };
+  const window = {
+    ElectricEyeContentIndex: {artists: {"floor-jansen": {n: "Floor Jansen", ar: ["news"]}}, articles: {news: {y: "news", d: "2026-10-15", t: "News article", u: "/news"}}},
+    ElectricEyeGenreData: {genres: []}
+  };
+  const source = fs.readFileSync("concert_calendar/static/artist-page.js", "utf8");
+  vm.runInNewContext(source, {
+    window, document, URLSearchParams, location: {search: "", pathname: "/artist/floor-jansen/"},
+    fetch: async () => ({ok: false})
+  });
+  assert.equal(mount.dataset.ready, undefined);
+  window.ElectricEyeConcertData = [{h: "Floor Jansen", d: "2027-01-15", v: "Bataclan", i: "example"}];
+  handlers["ee:concert-data-ready"]();
+  handlers["DOMContentLoaded"]();
+  const sections = mount.children.filter(node => node.tagName === "section");
+  assert.deepEqual(sections.map(section => section.children[0].textContent), ["News", "Upcoming Concerts"]);
+  assert.match(sections[1].children[1].children[0].children[0].textContent, /Bataclan/);
+});
