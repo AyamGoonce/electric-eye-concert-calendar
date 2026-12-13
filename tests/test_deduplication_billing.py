@@ -24,6 +24,21 @@ def event(
 
 
 class CrossSourceBillingDeduplicationTests(unittest.TestCase):
+    def test_artist_confirmed_conflicting_dates(self):
+        for artist, venue, wrong, correct in (
+            ("Francis Rossi", "La Cigale", "2027-09-19", "2027-09-11"),
+            ("Netherwilds", "Petit Bain", "2027-06-14", "2027-06-15"),
+        ):
+            with self.subTest(artist=artist):
+                official = event(artist, venue=venue, date=wrong, source=venue)
+                official.start_time = "20:00"
+                confirmed = event(artist, venue=venue, date=correct, source="DICE")
+                confirmed.start_time = "19:30"
+                result = deduplicate_events([official, confirmed])
+                self.assertEqual(1, len(result))
+                self.assertEqual(correct, result[0].date)
+                self.assertEqual("19:30", result[0].start_time)
+
     def test_gaite_lyrique_dans_le_club_58_official_dice_merge(self):
         official = event(
             "ARTE Dans le club", venue="La Gaîté Lyrique",
