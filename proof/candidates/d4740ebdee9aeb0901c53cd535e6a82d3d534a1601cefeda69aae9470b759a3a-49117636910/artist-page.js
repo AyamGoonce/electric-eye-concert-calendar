@@ -1,0 +1,352 @@
+(function () {
+  "use strict";
+
+  var calendarUrl =
+    "https://www.electriceyerock.com/p/paris-area-concert-calendar.html";
+
+  var headings = {
+    concert_review: "Concert Reviews",
+    interview: "Interviews",
+    album_review: "Album Reviews",
+    news: "News",
+    playlist: "Playlists",
+    other: "More from Electric Eye"
+  };
+
+  function text(parent, tag, value, cls) {
+    var node = document.createElement(tag);
+    node.textContent = value;
+    if (cls) node.className = cls;
+    parent.append(node);
+    return node;
+  }
+
+  function humanDate(value) {
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC"
+    }).format(new Date(value + "T12:00:00Z"));
+  }
+
+  function slugify(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase()
+      .replace(/['’]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function eventNames(event) {
+    return [event.h]
+      .concat(event.ch || [])
+      .concat(event.o || []);
+  }
+
+  function findGenreArtistName(slug, genreData) {
+    var found = "";
+
+    (genreData && genreData.genres || []).some(function (genre) {
+      return (genre.artists || []).some(function (name) {
+        if (slugify(name) === slug) {
+          found = name;
+          return true;
+        }
+        return false;
+      });
+    });
+
+    return found;
+  }
+
+  function findCalendarArtistName(slug, events) {
+    var found = "";
+
+    events.some(function (event) {
+      return eventNames(event).some(function (name) {
+        if (slugify(name) === slug) {
+          found = name;
+          return true;
+        }
+        return false;
+      });
+    });
+
+    return found;
+  }
+
+  function render() {
+    var mount = document.getElementById("ee-artist-results");
+    var index = window.ElectricEyeContentIndex;
+    var events = window.ElectricEyeConcertData || [];
+    var genreData = window.ElectricEyeGenreData;
+
+    if (
+      !mount ||
+      !index ||
+      !genreData ||
+      mount.dataset.ready
+    ) {
+      return;
+    }
+
+    var slug =
+      new URLSearchParams(location.search).get("artist") ||
+      (location.pathname.match(/\/artist\/([^/]+)\/?$/) || [])[1] ||
+      "";
+
+    slug = decodeURIComponent(slug);
+
+    var artist = index.artists[slug] || null;
+
+    var artistName =
+      (artist && artist.n) ||
+      findGenreArtistName(slug, genreData) ||
+      findCalendarArtistName(slug, events);
+
+    var matchedEvents = events.filter(function (event) {
+      var linkedThroughCoverage = (event.ee || []).some(function (link) {
+        return link.slug === slug;
+      });
+
+      var linkedThroughBill = eventNames(event).some(function (name) {
+        return slugify(name) === slug;
+      });
+
+      return linkedThroughCoverage || linkedThroughBill;
+    });
+
+    if (!artistName) {
+      mount.dataset.ready = "1";
+      text(
+        mount,
+        "p",
+        "No Electric Eye artist record was found.",
+        "ee-artist-empty"
+      );
+      return;
+    }
+
+    mount.dataset.ready = "1";
+
+    var home=document.createElement("a");home.href="https://www.electriceyerock.com/p/welcome-to-electric-eye.html";home.textContent="Electric Eye";home.className="ee-page-kicker ee-home-link";mount.append(home);
+    text(mount, "h1", artistName, "ee-artist-title");
+
+    var articleIds = artist ? (artist.ar || []) : [];
+
+    if (articleIds.length) {
+      text(
+        mount,
+        "p",
+        "Reviews, interviews, news and archive coverage.",
+        "ee-page-context"
+      );
+    } else if (matchedEvents.length) {
+      text(
+        mount,
+        "p",
+        "Concert dates and Electric Eye archive connections.",
+        "ee-page-context"
+      );
+    } else {
+      text(
+        mount,
+        "p",
+        "Electric Eye artist archive.",
+        "ee-page-context"
+      );
+    }
+
+    if (artist && artist.os) {
+      var actions = document.createElement("div");
+      actions.className = "ee-page-actions";
+
+      var official = document.createElement("a");
+      official.href = artist.os;
+      official.target = "_blank";
+      official.rel = "noopener noreferrer";
+      official.textContent = "Official Site";
+
+      actions.append(official);
+      mount.append(actions);
+    }
+
+    if (articleIds.length) {
+      var groups = {};
+
+      articleIds
+        .map(function (id) {
+          return index.articles[id];
+        })
+        .filter(Boolean)
+        .forEach(function (article) {
+          (groups[article.y] || (groups[article.y] = [])).push(article);
+        });
+
+      Object.keys(headings).forEach(function (kind) {
+        if (!groups[kind]) return;
+
+        var section = document.createElement("section");
+        text(section, "h2", headings[kind]);
+
+        var list = document.createElement("ul");
+
+        groups[kind]
+          .sort(function (a, b) {
+            return b.d.localeCompare(a.d);
+          })
+          .forEach(function (article) {
+            var item = document.createElement("li");
+            item.className = "ee-article-card";
+
+            if (article.im) {
+              var image = document.createElement("img");
+              image.src = article.im;
+              image.alt = "";
+              image.loading = "lazy";
+              image.decoding = "async";
+              image.width = 96;
+              image.height = 72;
+              item.append(image);
+            }
+
+            var copy = document.createElement("div");
+
+            var link = document.createElement("a");
+            link.href = article.u;
+            link.textContent = article.t;
+            copy.append(link);
+
+            var time = document.createElement("time");
+            time.dateTime = article.d;
+            time.textContent = humanDate(article.d);
+            copy.append(time);
+
+            item.append(copy);
+            list.append(item);
+          });
+
+        section.append(list);
+        mount.append(section);
+      });
+    }
+
+    if (matchedEvents.length) {
+      var concertSection = document.createElement("section");
+      text(concertSection, "h2", "Upcoming Concerts");
+
+      var concertList = document.createElement("ul");
+
+      matchedEvents
+        .slice()
+        .sort(function (a, b) {
+          return a.d.localeCompare(b.d);
+        })
+        .forEach(function (event) {
+          var item = document.createElement("li");
+          item.className = "ee-article-card";
+
+          var link = document.createElement("a");
+          link.href = calendarUrl+"#event-"+event.i;
+          link.textContent =
+            humanDate(event.d) +
+            " — " +
+            event.h +
+            " — " +
+            event.v;
+
+          item.append(link);
+          concertList.append(item);
+        });
+
+      concertSection.append(concertList);
+      mount.append(concertSection);
+    }
+  }
+
+  // Album data is an optional, independent public feed. Never block archive rendering.
+  var albumFeed = "https://raw.githubusercontent.com/AyamGoonce/electric-eye-album-releases/test-publication/preview/public/";
+  var albumRequest;
+  function loadAlbums() {
+    if (!albumRequest) albumRequest = (async function () {
+      var response = await fetch(albumFeed + "current.json", {cache: "no-cache"});
+      if (!response.ok) throw new Error("Album manifest unavailable");
+      var manifest = await response.json();
+      if (manifest.schema_version !== 1 || !/^[a-f0-9]{64}$/.test(manifest.sha256) ||
+          manifest.asset !== "releases-" + manifest.sha256 + ".json") throw new Error("Invalid album manifest");
+      response = await fetch(albumFeed + manifest.asset);
+      if (!response.ok) throw new Error("Album asset unavailable");
+      var bytes = await response.arrayBuffer();
+      var digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)))
+        .map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      if (digest !== manifest.sha256) throw new Error("Album checksum mismatch");
+      var payload = JSON.parse(new TextDecoder().decode(bytes));
+      if (payload.schema_version !== 1 || payload.mode !== "public-test" ||
+          !Array.isArray(payload.releases) || payload.count !== manifest.count ||
+          payload.releases.length !== manifest.count) throw new Error("Invalid album payload");
+      return payload.releases;
+    }());
+    return albumRequest;
+  }
+
+  function renderAlbums() {
+    var mount = document.getElementById("ee-artist-results");
+    if (!mount || !mount.dataset.ready || !mount.querySelector("h1") ||
+        mount.dataset.albumsRequested) return;
+    mount.dataset.albumsRequested = "1";
+    var slug = new URLSearchParams(location.search).get("artist") ||
+      (location.pathname.match(/\/artist\/([^/]+)\/?$/) || [])[1] || "";
+    try { slug = decodeURIComponent(slug); } catch (_) { return; }
+    loadAlbums().then(function (rows) {
+      var today = new Intl.DateTimeFormat("en-CA", {timeZone:"Europe/Paris",
+        year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+      var parts = {};
+      today.forEach(function (p) { parts[p.type] = p.value; });
+      var cutoff = parts.year + "-" + parts.month + "-" + parts.day;
+      var seen = new Set();
+      var matches = rows.filter(function (row) {
+        if (!row || typeof row.id !== "string" || typeof row.title !== "string" ||
+            typeof row.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(row.date) ||
+            row.date < cutoff || seen.has(row.id)) return false;
+        // Use the verified Electric Eye crosswalk, not fuzzy names or ambiguous slugs.
+        try {
+          var url = new URL(row.artist_url);
+          if (url.origin !== "https://archive.electriceyerock.com" ||
+              decodeURIComponent(url.pathname.replace(/\/$/, "")) !== "/artist/" + slug) return false;
+        } catch (_) { return false; }
+        seen.add(row.id);
+        return true;
+      }).sort(function (a,b) { return a.date.localeCompare(b.date) || a.title.localeCompare(b.title); });
+      if (!matches.length) return;
+      var section = document.createElement("section");
+      text(section, "h2", "Upcoming Albums");
+      var list = document.createElement("ul");
+      matches.forEach(function (row) {
+        var item = document.createElement("li");
+        item.className = "ee-article-card";
+        var link = document.createElement("a");
+        link.href = "https://www.electriceyerock.com/p/album-reviews.html#ee-upcoming";
+        link.textContent = humanDate(row.date) + " — " + row.title;
+        item.append(link);
+        list.append(item);
+      });
+      section.append(list);
+      mount.append(section);
+    }).catch(function () { /* Album feed failure must not affect existing coverage. */ });
+  }
+
+  function renderWithAlbums() {
+    render();
+    renderAlbums();
+  }
+
+  document.addEventListener("DOMContentLoaded", renderWithAlbums);
+  document.addEventListener("ee:content-index-ready", renderWithAlbums);
+  document.addEventListener("ee:concert-data-ready", renderWithAlbums);
+  document.addEventListener("ee:genre-data-ready", renderWithAlbums);
+
+  renderWithAlbums();
+}());
