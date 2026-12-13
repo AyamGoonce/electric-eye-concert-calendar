@@ -1,5 +1,7 @@
+import json
 import re
 import time
+from pathlib import Path
 from datetime import date, datetime
 
 import requests
@@ -11,6 +13,10 @@ from concert_calendar.models import ConcertEvent
 SOURCE_NAME = "Le Trianon"
 PROGRAMME_URL = "https://www.letrianon.fr/fr/programmation/"
 REQUEST_TIMEOUT = 30
+CRAWL_DELAY = 10
+DETAIL_CACHE_PATH = Path('output/trianon-detail-cache-v1.json')
+DETAIL_CACHE_TTL = 24 * 60 * 60
+NEAR_EVENT_CACHE_TTL = 3 * 60 * 60
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -61,7 +67,60 @@ def parse_detail(session, url):
     return {"start_time": start_time}
 
 
-def parse_card(card, session):
+class ThrottledSession:
+    """Serial requests with a delay after every request, including failures."""
+    def __init__(self, session):
+        self.session = session
+        self.last_finished = None
+
+    def get(self, *args, **kwargs):
+        if self.last_finished is not None:
+            remaining = CRAWL_DELAY - (time.monotonic() - self.last_finished)
+            if remaining > 0:
+                time.sleep(remaining)
+        try:
+            return self.session.get(*args, **kwargs)
+        finally:
+            self.last_finished = time.monotonic()
+
+
+def read_detail_cache(path):
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        return payload if isinstance(payload, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def write_detail_cache(path, entries):
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(entries, sort_keys=True), encoding="utf-8")
+        temporary.replace(path)
+    except OSError as exc:
+        print(f"Le Trianon detail cache write failed: {exc}")
+
+
+def cached_detail(session, url, key, event_date, cache, fresh_cache):
+    now = time.time()
+    entry = cache.get(key)
+    ttl = NEAR_EVENT_CACHE_TTL if (event_date - date.today()).days <= 2 else DETAIL_CACHE_TTL
+    if isinstance(entry, dict):
+        stamp = entry.get("fetched_at")
+        value = entry.get("start_time")
+        if (type(stamp) in (int, float) and 0 <= now - stamp < ttl
+                and isinstance(value, str) and re.fullmatch(r"(?:[01]\\d|2[0-3]):[0-5]\\d", value)):
+            fresh_cache[key] = entry
+            return {"start_time": value}
+    detail = parse_detail(session, url)
+    value = detail.get("start_time")
+    if isinstance(value, str) and re.fullmatch(r"(?:[01]\\d|2[0-3]):[0-5]\\d", value):
+        fresh_cache[key] = {"fetched_at": time.time(), "start_time": value}
+    return detail
+
+
+def parse_card(card, session, *, cache=None, fresh_cache=None):
     title = card.select_one(".titre")
     date_node = card.select_one(".date")
     link = card.select_one("a.link[href]")
@@ -76,7 +135,11 @@ def parse_card(card, session):
     ticket_status = "cancelled" if "cancel" in classes else None
     sold_out = "full" in classes
     try:
-        detail = parse_detail(session, detail_url)
+        if cache is None or fresh_cache is None:
+            detail = parse_detail(session, detail_url)
+        else:
+            key = json.dumps([detail_url, event_date.isoformat(), headliner, sorted(classes)], ensure_ascii=False)
+            detail = cached_detail(session, detail_url, key, event_date, cache, fresh_cache)
     except requests.RequestException as exc:
         print(f"Le Trianon detail fetch failed for {detail_url}: {exc}")
         detail = {}
@@ -115,7 +178,6 @@ def discover_cards(session, soup):
     # Submit the site's own multi-select GET form in small batches.
     for offset in range(0, len(months), 3):
         batch = months[offset:offset+3]
-        time.sleep(10)
         response = session.get(PROGRAMME_URL, params=[('date[]', month) for month in batch], headers=HEADERS, timeout=REQUEST_TIMEOUT)
         response.raise_for_status()
         filtered = BeautifulSoup(response.text, 'html.parser')
@@ -134,15 +196,20 @@ def discover_cards(session, soup):
 
 
 def load_events():
-    session = requests.Session()
+    with requests.Session() as raw_session:
+        return _load_events(ThrottledSession(raw_session), DETAIL_CACHE_PATH)
+
+
+def _load_events(session, cache_path):
+    cache = read_detail_cache(cache_path)
+    fresh_cache = {}
     print("Downloading Le Trianon programme...")
     response = session.get(PROGRAMME_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
     events_by_key = {}
     for card in discover_cards(session, soup):
-        time.sleep(10)
-        event = parse_card(card, session)
+        event = parse_card(card, session, cache=cache, fresh_cache=fresh_cache)
         if event:
             events_by_key.setdefault(event_key(event), event)
     events = list(events_by_key.values())
@@ -151,5 +218,6 @@ def load_events():
             "Le Trianon returned no future events; treat as source failure "
             "and retain bounded previously published source records"
         )
+    write_detail_cache(cache_path, fresh_cache)
     print(f"Created {len(events)} Le Trianon ConcertEvent records")
     return events
