@@ -1,6 +1,7 @@
 import json
 import re
 import time
+import threading
 from pathlib import Path
 from datetime import date, datetime
 
@@ -14,6 +15,8 @@ SOURCE_NAME = "Le Trianon"
 PROGRAMME_URL = "https://www.letrianon.fr/fr/programmation/"
 REQUEST_TIMEOUT = 30
 CRAWL_DELAY = 10
+_REQUEST_LOCK = threading.Lock()
+_LAST_REQUEST_FINISHED = None
 DETAIL_CACHE_PATH = Path('output/trianon-detail-cache-v1.json')
 DETAIL_CACHE_TTL = 24 * 60 * 60
 NEAR_EVENT_CACHE_TTL = 3 * 60 * 60
@@ -71,17 +74,26 @@ class ThrottledSession:
     """Serial requests with a delay after every request, including failures."""
     def __init__(self, session):
         self.session = session
-        self.last_finished = None
 
     def get(self, *args, **kwargs):
-        if self.last_finished is not None:
-            remaining = CRAWL_DELAY - (time.monotonic() - self.last_finished)
-            if remaining > 0:
-                time.sleep(remaining)
-        try:
-            return self.session.get(*args, **kwargs)
-        finally:
-            self.last_finished = time.monotonic()
+        global _LAST_REQUEST_FINISHED
+        # The source retry loop creates a new session. Keep the delay across
+        # those attempts too, not only between requests within one session.
+        with _REQUEST_LOCK:
+            last = _LAST_REQUEST_FINISHED
+            if last is not None:
+                remaining = CRAWL_DELAY - (time.monotonic() - last)
+                if remaining > 0:
+                    time.sleep(remaining)
+            try:
+                # Avoid reusing a connection the upstream may close during
+                # the mandatory idle interval.
+                headers = dict(kwargs.get("headers") or {})
+                headers["Connection"] = "close"
+                kwargs["headers"] = headers
+                return self.session.get(*args, **kwargs)
+            finally:
+                _LAST_REQUEST_FINISHED = time.monotonic()
 
 
 def read_detail_cache(path):
@@ -219,5 +231,6 @@ def _load_events(session, cache_path):
             "and retain bounded previously published source records"
         )
     write_detail_cache(cache_path, fresh_cache)
+    print(f"Le Trianon detail cache | previous={len(cache)} | saved={len(fresh_cache)}")
     print(f"Created {len(events)} Le Trianon ConcertEvent records")
     return events
