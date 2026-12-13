@@ -110,12 +110,12 @@ def cached_detail(session, url, key, event_date, cache, fresh_cache):
         stamp = entry.get("fetched_at")
         value = entry.get("start_time")
         if (type(stamp) in (int, float) and 0 <= now - stamp < ttl
-                and isinstance(value, str) and re.fullmatch(r"(?:[01]\\d|2[0-3]):[0-5]\\d", value)):
+                and isinstance(value, str) and re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", value)):
             fresh_cache[key] = entry
             return {"start_time": value}
     detail = parse_detail(session, url)
     value = detail.get("start_time")
-    if isinstance(value, str) and re.fullmatch(r"(?:[01]\\d|2[0-3]):[0-5]\\d", value):
+    if isinstance(value, str) and re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", value):
         fresh_cache[key] = {"fetched_at": time.time(), "start_time": value}
     return detail
 
