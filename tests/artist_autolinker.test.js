@@ -161,3 +161,31 @@ test("artist page waits for delayed concert feed and renders concert once", () =
   assert.deepEqual(sections.map(section => section.children[0].textContent), ["News", "Upcoming Concerts"]);
   assert.match(sections[1].children[1].children[0].children[0].textContent, /Bataclan/);
 });
+
+
+test("artist page displays available news and concert thumbnails without placeholders", () => {
+  const mount = new Element("main");
+  mount.dataset = {};
+  mount.querySelector = selector => mount.children.find(node => node.tagName === selector);
+  const document = {getElementById: () => mount, createElement: tag => new Element(tag), addEventListener() {}};
+  const window = {
+    ElectricEyeContentIndex: {artists: {"floor-jansen": {n: "Floor Jansen", ar: ["news", "other"]}}, articles: {
+      news: {y: "news", d: "2026-10-15", t: "News", u: "/news", im: "https://example.test/news.jpg"},
+      other: {y: "news", d: "2026-10-14", t: "Other", u: "/other"}
+    }},
+    ElectricEyeGenreData: {genres: []},
+    ElectricEyeConcertData: [{h: "Floor Jansen", d: "2027-01-15", v: "Bataclan", i: "example", im: "https://example.test/concert.jpg"}]
+  };
+  vm.runInNewContext(fs.readFileSync("concert_calendar/static/artist-page.js", "utf8"), {
+    window, document, URL, URLSearchParams, location: {search: "", pathname: "/artist/floor-jansen/"},
+    fetch: async () => ({ok: false})
+  });
+  const sections = mount.children.filter(node => node.tagName === "section");
+  const news = sections[0].children[1].children;
+  const concert = sections[1].children[1].children[0];
+  assert.equal(news[0].children[0].src, "https://example.test/news.jpg");
+  assert.equal(news[0].children[0].loading, "lazy");
+  assert.equal(news[1].children[0].tagName, "div");
+  assert.equal(concert.children[0].src, "https://example.test/concert.jpg");
+  assert.match(concert.children[1].href, /#event-example$/);
+});

@@ -21,6 +21,28 @@
     return node;
   }
 
+  function safeImage(value) {
+    try {
+      var url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password ? url : null;
+    } catch (_) { return null; }
+  }
+
+  function thumbnail(parent, value, square) {
+    var url = safeImage(value);
+    if (!url) return;
+    var image = document.createElement("img");
+    image.src = url.href;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.width = 96;
+    image.height = square ? 96 : 72;
+    if (square) image.className = "ee-album-thumb";
+    image.onerror = function () { image.remove(); };
+    parent.append(image);
+  }
+
   function humanDate(value) {
     return new Intl.DateTimeFormat("en-GB", {
       day: "numeric",
@@ -206,16 +228,7 @@
             var item = document.createElement("li");
             item.className = "ee-article-card";
 
-            if (article.im) {
-              var image = document.createElement("img");
-              image.src = article.im;
-              image.alt = "";
-              image.loading = "lazy";
-              image.decoding = "async";
-              image.width = 96;
-              image.height = 72;
-              item.append(image);
-            }
+            thumbnail(item, article.im, false);
 
             var copy = document.createElement("div");
 
@@ -254,6 +267,7 @@
           item.className = "ee-article-card";
 
           var link = document.createElement("a");
+          thumbnail(item, event.im, false);
           link.href = calendarUrl+"#event-"+event.i;
           link.textContent =
             humanDate(event.d) +
@@ -331,6 +345,26 @@
       matches.forEach(function (row) {
         var item = document.createElement("li");
         item.className = "ee-article-card";
+        var art = safeImage(row.artwork_url);
+        var apple = safeImage(row.album_url);
+        // Apple-sourced artwork requires the promotional link and badge.
+        if (art && apple && art.hostname.endsWith(".mzstatic.com") &&
+            apple.hostname === "music.apple.com" && /^\/fr\/album\//.test(apple.pathname) &&
+            row.artwork_usage === "apple_promotional_badge_required") {
+          var artLink = document.createElement("a");
+          artLink.href = apple.href;
+          artLink.className = "ee-album-art-link";
+          artLink.setAttribute("aria-label", "View " + row.title + " on Apple Music");
+          thumbnail(artLink, art.href, true);
+          var badge = document.createElement("img");
+          badge.src = "https://tools.applemediaservices.com/api/badges/listen-on-apple-music/badge/en-us?size=250x83";
+          badge.alt = "Listen on Apple Music";
+          badge.className = "ee-apple-badge";
+          badge.loading = "lazy";
+          badge.onerror = function () { artLink.remove(); };
+          artLink.append(badge);
+          item.append(artLink);
+        }
         var link = document.createElement("a");
         link.href = "https://www.electriceyerock.com/p/album-reviews.html#ee-upcoming";
         link.textContent = humanDate(row.date) + " — " + row.title;
