@@ -1,5 +1,8 @@
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+from datetime import timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from bs4 import BeautifulSoup
 from tests.clock_helpers import freeze_date
@@ -10,6 +13,7 @@ from concert_calendar.scrapers.sunset_sunside import (
     programme_items,
 )
 from concert_calendar.scrapers.trianon import parse_card
+from concert_calendar.scrapers import trianon
 
 
 class TrianonScraperTests(unittest.TestCase):
@@ -60,6 +64,53 @@ class TrianonScraperTests(unittest.TestCase):
         self.assertEqual(event.headliner, "Hasan Minhaj")
         self.assertEqual(event.co_headliners, ["Ronny Chieng"])
         self.assertEqual(event.event_title, "HASAN HATES RONNY | RONNY HATES HASAN")
+
+
+class TrianonCacheTests(unittest.TestCase):
+    def test_requests_are_spaced_even_after_failure(self):
+        session = Mock()
+        session.get.side_effect = [trianon.requests.Timeout(), Mock()]
+        wrapped = trianon.ThrottledSession(session)
+        with patch.object(trianon.time, "monotonic", side_effect=[100, 103, 113]), patch.object(trianon.time, "sleep") as sleep:
+            with self.assertRaises(trianon.requests.Timeout):
+                wrapped.get("first")
+            wrapped.get("second")
+        sleep.assert_called_once_with(7)
+
+    def test_fresh_entry_avoids_request_and_does_not_extend_age(self):
+        entry = {"fetched_at": 100, "start_time": "19:30"}
+        output = {}
+        session = Mock()
+        with patch.object(trianon.time, "time", return_value=200):
+            result = trianon.cached_detail(session, "url", "key", trianon.date.today() + timedelta(days=10), {"key": entry}, output)
+        self.assertEqual(result, {"start_time": "19:30"})
+        self.assertEqual(output, {"key": entry})
+        session.get.assert_not_called()
+
+    def test_expired_or_invalid_entry_is_refetched(self):
+        for entry in ({"fetched_at": 100, "start_time": "19:30"}, {"fetched_at": 100000, "start_time": "99:99"}):
+            with self.subTest(entry=entry):
+                output = {}
+                with patch.object(trianon.time, "time", return_value=100000), patch.object(trianon, "parse_detail", return_value={"start_time": "20:00"}) as fetch:
+                    result = trianon.cached_detail(Mock(), "url", "key", trianon.date.today() + timedelta(days=10), {"key": entry}, output)
+                fetch.assert_called_once()
+                self.assertEqual(result["start_time"], "20:00")
+                self.assertEqual(output["key"]["fetched_at"], 100000)
+
+    def test_near_event_refreshes_after_three_hours(self):
+        with patch.object(trianon.time, "time", return_value=12000), patch.object(trianon, "parse_detail", return_value={"start_time": None}) as fetch:
+            output = {}
+            trianon.cached_detail(Mock(), "url", "key", trianon.date.today(), {"key": {"fetched_at": 100, "start_time": "19:30"}}, output)
+        fetch.assert_called_once()
+        self.assertEqual(output, {})
+
+    def test_corrupt_cache_is_optional(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "cache.json"
+            path.write_text("invalid json")
+            self.assertEqual(trianon.read_detail_cache(path), {})
+            trianon.write_detail_cache(path, {"key": {"start_time": "19:30"}})
+            self.assertEqual(trianon.read_detail_cache(path)["key"]["start_time"], "19:30")
 
 
 class SunsetSunsideScraperTests(unittest.TestCase):
