@@ -73,5 +73,22 @@ class HistoricalStateKeyReclaimTests(unittest.TestCase):
             )
 
 
+class RetainedRoutePriorityTests(unittest.TestCase):
+    def test_explicit_retained_lineage_wins_over_competing_alias(self):
+        now = datetime(2026, 12, 13, tzinfo=timezone.utc)
+        def row(name):
+            return ConcertEvent(date="2027-03-03", headliner=name,
+                                venue="Le Trianon", city="Paris", department="75")
+        original = row("Cult of Luna")
+        previous = reconcile_state([original], None, now=now)
+        retained = row("Cult of Luna")
+        retained._retained_predecessor_identities = [original._state_identity]
+        competitor = row("BRUIT ≤")
+        competitor.identity_aliases = ["Cult of Luna"]
+        reconcile_state([competitor, retained], previous, now=now + timedelta(hours=3))
+        self.assertEqual(retained._public_id, original._public_id)
+        self.assertNotEqual(competitor._public_id, original._public_id)
+
+
 if __name__ == "__main__":
     unittest.main()

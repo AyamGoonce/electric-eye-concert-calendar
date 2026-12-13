@@ -452,9 +452,22 @@ def _published_continuity_keys(
         if identity:
             published_ticket_counts[identity] += 1
 
+    published_by_date = defaultdict(list)
+    published_by_ticket = defaultdict(list)
+    for published in previous_public_events:
+        published_by_date[published.get("d", "")[:10]].append(published)
+        ticket = _public_ticket_identity(published.get("t"))
+        if ticket:
+            published_by_ticket[ticket].append(published)
     edges = []
     for event in events:
-        for published in previous_public_events:
+        event_date = event.date[:10]
+        ticket = _public_ticket_identity(event.ticket_url)
+        candidate_rows = list(published_by_date[event_date])
+        if ticket and current_ticket_counts[ticket] == 1 and published_ticket_counts[ticket] == 1:
+            candidate_rows.extend(row for row in published_by_ticket[ticket]
+                                  if row.get("d", "")[:10] != event_date)
+        for published in candidate_rows:
             if published.get("d", "")[:10] != event.date[:10]:
                 identity = _public_ticket_identity(event.ticket_url)
                 if not identity or identity != _public_ticket_identity(published.get("t")):
@@ -622,6 +635,7 @@ def assign_performance_identities(
     reserved_ids = {record.get('public_id', key[:16]) for key, record in previous.items()}
     used_keys, used_ids = set(), set()
     ordered = sorted(events, key=lambda e: (
+        not bool(getattr(e, "_retained_predecessor_identities", ())),
         canonical_event_identity(e),
         e.first_seen or '9999',
         0 if not regular_discriminators[id(e)] else 1,
@@ -653,7 +667,9 @@ def assign_performance_identities(
             ):
                 candidates.setdefault(base, historical)
 
+        retained_keys = set(getattr(event, "_retained_predecessor_identities", ()))
         ranked = sorted(candidates, key=lambda key: (
+            key not in retained_keys if retained_keys else False,
             bool(continuity_key) and key != continuity_key,
             -parse_timestamp(candidates[key]['last_seen']).timestamp(),
             candidates[key].get('performance') != discriminator,

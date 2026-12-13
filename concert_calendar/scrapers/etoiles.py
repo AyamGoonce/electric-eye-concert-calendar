@@ -267,6 +267,14 @@ def load_events(today=None):
             raise EtoilesScraperError(f"Malformed Les Étoiles status data for post {post['id']}")
         if cancelled_id in statuses:
             continue
+        # The existing date resolver only admits publication year through
+        # publication year + 2. Older posts cannot yield future events.
+        try:
+            published_year = datetime.fromisoformat(str(post.get("date")).replace("Z", "+00:00")).year
+        except (TypeError, ValueError):
+            published_year = None
+        if published_year is not None and published_year + 2 < today.year:
+            continue
         detail_url = post.get("link")
         if not isinstance(detail_url, str) or not detail_url.startswith(f"{BASE_URL}evenement/"):
             raise EtoilesScraperError(f"Malformed Les Étoiles detail URL for post {post['id']}")

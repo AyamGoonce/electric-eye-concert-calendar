@@ -71,10 +71,10 @@ class TrianonCacheTests(unittest.TestCase):
         session = Mock()
         session.get.side_effect = [trianon.requests.Timeout(), Mock()]
         wrapped = trianon.ThrottledSession(session)
-        with patch.object(trianon.time, "monotonic", side_effect=[100, 103, 113]), patch.object(trianon.time, "sleep") as sleep:
+        with patch.object(trianon, "_LAST_REQUEST_FINISHED", None), patch.object(trianon.time, "monotonic", side_effect=[100, 103, 113]), patch.object(trianon.time, "sleep") as sleep:
             with self.assertRaises(trianon.requests.Timeout):
                 wrapped.get("first")
-            wrapped.get("second")
+            trianon.ThrottledSession(session).get("second")
         sleep.assert_called_once_with(7)
 
     def test_fresh_entry_avoids_request_and_does_not_extend_age(self):

@@ -201,3 +201,21 @@ class EtoilesRestTests(TestCase):
         )
         with self.assertRaises(etoiles.EtoilesScraperError):
             etoiles.fetch_rest_posts(session)
+
+
+    def test_only_posts_outside_supported_year_horizon_are_skipped(self):
+        session = Mock()
+        session.get.side_effect = [
+            response(payload=[{"id": 42, "slug": "concert"}]),
+            response(payload=[{"id": 12, "slug": "annule"}]),
+            response(payload=[
+                post(1, "OLD", formats=(42,), published="2023-01-01T12:00:00"),
+                post(2, "BOUNDARY", formats=(42,), published="2024-01-01T12:00:00"),
+            ], headers={"X-WP-TotalPages": "1", "X-WP-Total": "2"}),
+            response(text=detail("BOUNDARY", "2 oct.", "19:00", ("Ven 2 oct",))),
+        ]
+        with patch.object(etoiles.requests, "Session", return_value=session):
+            events = etoiles.load_events(today=date(2026, 9, 23))
+        self.assertEqual(["BOUNDARY"], [event.headliner for event in events])
+        self.assertNotIn("https://www.etoiles.paris/evenement/old/",
+                         [call.args[0] for call in session.get.call_args_list])
