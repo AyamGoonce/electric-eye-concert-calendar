@@ -81,17 +81,21 @@
   function render() {
     var mount = document.getElementById("ee-artist-results");
     var index = window.ElectricEyeContentIndex;
-    var events = window.ElectricEyeConcertData || [];
+    var events = window.ElectricEyeConcertData;
+    var concertDataFailed = mount && mount.dataset.concertDataFailed === "1";
     var genreData = window.ElectricEyeGenreData;
 
     if (
       !mount ||
       !index ||
       !genreData ||
+      (!Array.isArray(events) && !concertDataFailed) ||
       mount.dataset.ready
     ) {
       return;
     }
+
+    events = Array.isArray(events) ? events : [];
 
     var slug =
       new URLSearchParams(location.search).get("artist") ||
@@ -347,6 +351,11 @@
   document.addEventListener("ee:content-index-ready", renderWithAlbums);
   document.addEventListener("ee:concert-data-ready", renderWithAlbums);
   document.addEventListener("ee:genre-data-ready", renderWithAlbums);
+  document.addEventListener("ee:concert-data-error", function () {
+    var mount = document.getElementById("ee-artist-results");
+    if (mount) mount.dataset.concertDataFailed = "1";
+    renderWithAlbums();
+  });
 
   renderWithAlbums();
 }());
