@@ -647,6 +647,16 @@ def _apply_reviewed_event_rules(events: list[ConcertEvent]) -> None:
             # The conflicting date's advertised clock is not corroborated.
             event.start_time = None
 
+        # Artist's official Facebook announcement confirms June 15,
+        # corroborating the ticketing listing rather than the venue date.
+        if (
+            event.date == "2027-06-14"
+            and normalize_artist_component(event.headliner) == "netherwilds"
+            and normalize_venue_key(event.venue) == "petit bain"
+        ):
+            event.date = "2027-06-15"
+            event.start_time = None
+
         move_artist = normalize_artist_component(event.headliner)
         for date, artist, old_venue, new_venue in REVIEWED_EVENT_MOVES:
             if (
