@@ -452,9 +452,22 @@ def _published_continuity_keys(
         if identity:
             published_ticket_counts[identity] += 1
 
+    published_by_date = defaultdict(list)
+    published_by_ticket = defaultdict(list)
+    for published in previous_public_events:
+        published_by_date[published.get("d", "")[:10]].append(published)
+        ticket = _public_ticket_identity(published.get("t"))
+        if ticket:
+            published_by_ticket[ticket].append(published)
     edges = []
     for event in events:
-        for published in previous_public_events:
+        event_date = event.date[:10]
+        ticket = _public_ticket_identity(event.ticket_url)
+        candidate_rows = list(published_by_date[event_date])
+        if ticket and current_ticket_counts[ticket] == 1 and published_ticket_counts[ticket] == 1:
+            candidate_rows.extend(row for row in published_by_ticket[ticket]
+                                  if row.get("d", "")[:10] != event_date)
+        for published in candidate_rows:
             if published.get("d", "")[:10] != event.date[:10]:
                 identity = _public_ticket_identity(event.ticket_url)
                 if not identity or identity != _public_ticket_identity(published.get("t")):
