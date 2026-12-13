@@ -635,6 +635,7 @@ def assign_performance_identities(
     reserved_ids = {record.get('public_id', key[:16]) for key, record in previous.items()}
     used_keys, used_ids = set(), set()
     ordered = sorted(events, key=lambda e: (
+        not bool(getattr(e, "_retained_predecessor_identities", ())),
         canonical_event_identity(e),
         e.first_seen or '9999',
         0 if not regular_discriminators[id(e)] else 1,
@@ -666,7 +667,9 @@ def assign_performance_identities(
             ):
                 candidates.setdefault(base, historical)
 
+        retained_keys = set(getattr(event, "_retained_predecessor_identities", ()))
         ranked = sorted(candidates, key=lambda key: (
+            key not in retained_keys if retained_keys else False,
             bool(continuity_key) and key != continuity_key,
             -parse_timestamp(candidates[key]['last_seen']).timestamp(),
             candidates[key].get('performance') != discriminator,
