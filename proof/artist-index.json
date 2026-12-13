@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-13T12:36:52Z",
+  "generatedAt": "2026-12-13T14:06:18Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7067,8 +7067,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -17464,8 +17464,8 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse \"Ed\" Davis",
         "Jesse Ed Davis",
+        "Jesse \"Ed\" Davis",
         "Jesse ‘Ed’ Davis"
       ],
       "alternateSpellings": [],
@@ -23656,8 +23656,8 @@
       "aliases": [
         "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead"
+        "Mikkey Dee & Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -27698,14 +27698,14 @@
       "aliases": [
         "P.I.L",
         "P.I.L.",
-        "PIL",
         "PiL",
+        "PIL",
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
-        "Public Image, Ltd",
         "Public Image, Ltd.",
-        "Public Image Ltd"
+        "Public Image Ltd",
+        "Public Image, Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -37240,8 +37240,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
