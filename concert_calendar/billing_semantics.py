@@ -186,7 +186,7 @@ def explicit_title_role_context(event: ConcertEvent) -> bool:
 
     release = re.fullmatch(
         r"(?P<artist>.+?)\s+[–—-]\s+"
-        r"(?P<context>(?:album\s+)?release\s+party\b.+)",
+        r"(?P<context>(?:(?:album\s+)?release|launch)\s+party\b.*)",
         title, re.IGNORECASE,
     )
     if release and _clean(release.group("artist")):
@@ -208,6 +208,19 @@ def normalize_event_semantics(event):
         "_reviewed_wrapper_semantics_locked",
         False,
     )
+
+    # Repair already-normalized retained rows only when the original show
+    # title proves that the final dash was a release-party separator.
+    old = _clean(event.headliner)
+    dangling = re.fullmatch(r"(?P<artist>.+?)\s+[-–—]", old)
+    if dangling and not reviewed_wrapper_lock:
+        artist = _clean(dangling.group("artist"))
+        evidence = re.compile(re.escape(artist) + r"\s+[-–—]\s+(?:(?:album\s+)?release|launch)\s+party\b.*", re.I)
+        if any(evidence.fullmatch(_clean(title)) for title in (event.raw_title, event.event_title, *(event.identity_aliases or []))):
+            _retain_original(event, old)
+            event.headliner = artist
+            if event.performers:
+                event.performers = _stable_unique([artist if _key(name) == _key(old) else name for name in event.performers])
 
     explicit_title_role_context(event)
     # Source listing stamps such as "Artist I 14.11.26" identify the
