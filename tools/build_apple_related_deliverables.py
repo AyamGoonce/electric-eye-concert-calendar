@@ -5659,6 +5659,165 @@ def build_code() -> str:
       });
     }
 
+    function eeSupplementaryRelatedCatalogues_(analysis) {
+      var registry=eeArtistRegistry_(),
+          primaryKeys={},
+          primaryNames={},
+          relatedNames=[],
+          records=[];
+
+      (analysis.primaryArtistKeys||[]).forEach(function(key){
+        primaryKeys[String(key)]=true;
+      });
+      (analysis.primaryArtists||[]).forEach(function(name){
+        primaryNames[eeNorm_(name)]=true;
+      });
+
+      (registry.artists||[]).forEach(function(artist){
+        if(
+          !primaryKeys[String(artist.slug||"")] &&
+          !primaryNames[eeNorm_(artist.canonicalName||"")]
+        )return;
+
+        relatedNames=relatedNames
+          .concat(artist.associatedActs||[])
+          .concat(artist.sideProjects||[]);
+      });
+
+      (registry.artists||[]).forEach(function(candidate){
+        if(
+          primaryKeys[String(candidate.slug||"")] ||
+          primaryNames[eeNorm_(candidate.canonicalName||"")]
+        )return;
+
+        var candidateRelations=[]
+          .concat(candidate.associatedActs||[])
+          .concat(candidate.sideProjects||[])
+          .map(eeNorm_);
+
+        if((analysis.primaryArtists||[]).some(function(name){
+          return candidateRelations.indexOf(eeNorm_(name))!==-1;
+        })){
+          relatedNames.push(candidate.canonicalName);
+        }
+      });
+
+      relatedNames=eeUnique_(relatedNames)
+        .filter(function(name){
+          return !primaryNames[eeNorm_(name)];
+        });
+
+      relatedNames.slice(0,6).forEach(function(name){
+        var artist=(registry.artists||[]).filter(function(candidate){
+              return eeNorm_(candidate.canonicalName||"")===eeNorm_(name) ||
+                (candidate.aliases||[]).some(function(alias){
+                  return eeNorm_(alias)===eeNorm_(name);
+                });
+            })[0],
+            record=artist?eeGetArtistCatalogue_(artist.slug):null;
+
+        if(
+          record &&
+          record.status==="RESOLVED" &&
+          eePayloadHasRecommendations_(record.catalogue)
+        ){
+          records.push({
+            relationshipName:String(name),
+            record:record
+          });
+        }
+      });
+
+      return records;
+    }
+
+    function eeAddSupplementaryListenItems_(
+      post,
+      analysis,
+      primaryIds,
+      groups
+    ) {
+      var added=0,
+          maxSupplement=4,
+          related=eeSupplementaryRelatedCatalogues_(analysis);
+
+      related.forEach(function(entry){
+        if(added>=maxSupplement)return;
+
+        ((entry.record.catalogue||{}).categories||[])
+          .filter(function(group){
+            return String(group.category||"")==="LISTEN";
+          })
+          .forEach(function(group){
+            (group.items||[]).forEach(function(item){
+              if(added>=maxSupplement)return;
+
+              var key=String(
+                    item.stableId||
+                    item.url||
+                    item.title||
+                    ""
+                  );
+
+              if(!key||groups.LISTEN[key])return;
+
+              var ranked=JSON.parse(JSON.stringify(item)),
+                  sourceUrl=ranked.url||ranked.canonicalAppleUrl||"",
+                  trackedUrl=sourceUrl
+                    ?eeAffiliateUrl_("LISTEN",sourceUrl)
+                    :"";
+
+              if(sourceUrl&&!trackedUrl)return;
+              if(trackedUrl)ranked.url=trackedUrl;
+
+              ranked.recommendationProvenance="RELATED_ARTIST";
+              ranked.recommendationMode="RELATED_ARTIST";
+              ranked.relationshipContext=
+                "Related artist: "+entry.relationshipName;
+              ranked.relevanceScore=
+                Number(ranked.relevanceScore||0)-24;
+
+              groups.LISTEN[key]=ranked;
+              added+=1;
+            });
+          });
+      });
+
+      if(added<maxSupplement){
+        var fallback=eeGenreFallbackListenGroup_(post);
+
+        if(!fallback.items.length)
+          fallback=eeContentGenreFallbackListenGroup_(post);
+
+        (fallback.items||[]).forEach(function(item){
+          if(added>=maxSupplement)return;
+
+          var key=String(
+            item.stableId||
+            item.url||
+            item.title||
+            ""
+          );
+
+          if(!key||groups.LISTEN[key])return;
+
+          var ranked=JSON.parse(JSON.stringify(item));
+          ranked.recommendationProvenance="GENRE_NEIGHBOR";
+          ranked.recommendationMode="GENRE_NEIGHBOR";
+          ranked.relationshipContext=
+            ranked.relationshipContext||
+            "Genre-neighbour recommendation";
+          ranked.relevanceScore=
+            Number(ranked.relevanceScore||0)-40;
+
+          groups.LISTEN[key]=ranked;
+          added+=1;
+        });
+      }
+
+      return added;
+    }
+
     function eeAssemblePayloadFromCatalogues_(post,analysis,catalogues) {
       var sourceKeys=(analysis.primaryArtistKeys||[]).slice(),
           sourceNames=(analysis.primaryArtists||[]).slice(),
@@ -5744,6 +5903,20 @@ def build_code() -> str:
         });
       });
 
+      var supplementaryCount=0,
+          hasNamedSubject=
+            authoritativeKeys.length>0||
+            authoritativeNames.length>0;
+
+      if(hasNamedSubject){
+        supplementaryCount=eeAddSupplementaryListenItems_(
+          post,
+          analysis,
+          primaryIds,
+          groups
+        );
+      }
+
       var categories=[];
 
       ["LISTEN","WATCH","READ"].forEach(function(category){
@@ -5752,19 +5925,29 @@ def build_code() -> str:
         });
 
         items.sort(function(a,b){
-          return eePrimaryRecommendationRank_(
-            a,
-            authoritativeNames,
-            primaryIds
-          )-
-          eePrimaryRecommendationRank_(
-            b,
-            authoritativeNames,
-            primaryIds
-          )||
-          Number(b.relevanceScore||0)-
-            Number(a.relevanceScore||0)||
-          String(a.title||"").localeCompare(String(b.title||""));
+          var aSupplement=
+                /^(?:RELATED_ARTIST|GENRE_NEIGHBOR)$/.test(
+                  String(a.recommendationProvenance||"")
+                )?1:0,
+              bSupplement=
+                /^(?:RELATED_ARTIST|GENRE_NEIGHBOR)$/.test(
+                  String(b.recommendationProvenance||"")
+                )?1:0;
+
+          return aSupplement-bSupplement||
+            eePrimaryRecommendationRank_(
+              a,
+              authoritativeNames,
+              primaryIds
+            )-
+            eePrimaryRecommendationRank_(
+              b,
+              authoritativeNames,
+              primaryIds
+            )||
+            Number(b.relevanceScore||0)-
+              Number(a.relevanceScore||0)||
+            String(a.title||"").localeCompare(String(b.title||""));
         });
 
         if(items.length){
@@ -5775,10 +5958,7 @@ def build_code() -> str:
         }
       });
 
-      var hasNamedSubject=
-            authoritativeKeys.length>0||
-            authoritativeNames.length>0,
-          fallback={items:[],labels:[],mode:""};
+      var fallback={items:[],labels:[],mode:""};
 
       if(!categories.length&&!hasNamedSubject){
         fallback=eeGenreFallbackListenGroup_(post);
@@ -5812,7 +5992,9 @@ def build_code() -> str:
         (
           hasNamedSubject&&!categories.length
             ?"NAMED_SUBJECT_PENDING"
-            :"ARTIST_RELATIONSHIP"
+            :supplementaryCount
+              ?"ARTIST_RELATIONSHIP_WITH_SUPPLEMENT"
+              :"ARTIST_RELATIONSHIP"
         );
 
       return {
@@ -5842,9 +6024,11 @@ def build_code() -> str:
         diagnostics:{
           architecture:"ARTIST_REGISTRY_V2",
           ownershipVersion:2,
+          recommendationExpansionVersion:2,
           artistKeys:authoritativeKeys,
           sourceArtistKeys:sourceKeys,
           cacheHits:catalogues.length,
+          supplementaryListenCount:supplementaryCount,
           recommendationMode:recommendationMode,
           genreFallbackLabels:fallback.labels,
           emptyClassification:
@@ -5859,7 +6043,6 @@ def build_code() -> str:
       };
     }
     '''
-
     BACKEND_SAFE_HISTORICAL_RECOVERY = r'''
     function eeArchiveRepairEligibility_(evidence) {
       evidence=evidence||{};
@@ -6084,7 +6267,7 @@ def build_code() -> str:
             1,
         )
 
-    READY_REPAIR_V33_QUALITY = 'function eeReadyQualityIssues_(payload,registry) {\n  payload=payload||{};\n  registry=registry||eeArtistRegistry_();\n\n  var diagnostics=payload.diagnostics||{},\n      ownershipVersion=Number(\n        diagnostics.ownershipVersion||0\n      );\n\n  if(ownershipVersion<2){\n    var legacy=eeReadyAuditFinding_(\n      payload,\n      registry,\n      {},\n      {}\n    );\n\n    return legacy.classification==="CONTAMINATED"\n      ?legacy.reasons\n      :[];\n  }\n\n  var subject=payload.subject||{},\n      names=(subject.primaryArtists||[]).slice(),\n      keys=(diagnostics.artistKeys||[]).slice(),\n      reasons=[];\n\n  if(!names.length||!keys.length){\n    reasons.push("OWNERSHIP_IDENTITY_INCOMPLETE");\n  }\n\n  if(names.length!==keys.length){\n    reasons.push("OWNERSHIP_IDENTITY_LENGTH_MISMATCH");\n  }\n\n  var artists=keys.map(function(key){\n        return (registry.artists||[]).filter(\n          function(artist){\n            return String(artist.slug)===String(key);\n          }\n        )[0]||null;\n      }),\n      resolved=artists.filter(Boolean),\n      identityId=String(\n        (payload.identity||{}).artistId||""\n      ),\n      syntheticSingleOwner=\n        names.length===1 &&\n        keys.length===1 &&\n        !!identityId &&\n        String(keys[0])===\n          eeNorm_(names[0])\n            .replace(/[^a-z0-9]+/g,"-")\n            .replace(/^-|-$/g,"");\n\n  if(\n    resolved.length!==keys.length &&\n    !syntheticSingleOwner\n  ){\n    reasons.push("OWNERSHIP_ARTIST_KEY_UNRESOLVED");\n  }\n\n  keys.forEach(function(key,index){\n    var artist=artists[index];\n\n    if(\n      artist &&\n      names[index] &&\n      eeNorm_(artist.canonicalName)!==\n        eeNorm_(names[index])\n    ){\n      reasons.push(\n        "OWNERSHIP_ARTIST_KEY_CANONICAL_NAME_CONFLICT:"+\n        String(key)\n      );\n    }\n  });\n\n  var primaryIds=resolved.map(function(artist){\n        return String(artist.appleArtistId||"");\n      }).filter(Boolean);\n\n  if(identityId)primaryIds.push(identityId);\n  primaryIds=eeUnique_(primaryIds);\n\n  var allowed=eeReadyAuditRelationshipNames_(\n    resolved,\n    registry\n  );\n\n  (payload.categories||[]).forEach(function(group){\n    (group.items||[]).forEach(function(item){\n      var provenance=String(\n        (item||{}).recommendationProvenance||""\n      );\n\n      if(provenance==="RELATIONSHIP_BACKFILL"){\n        return;\n      }\n\n      if(provenance==="EXACT_SUBJECT"){\n        if(\n          eePrimaryRecommendationRank_(\n            item,\n            names,\n            primaryIds\n          )!==0\n        ){\n          reasons.push(\n            String(group.category||"").toUpperCase()+\n            "_EXACT_SUBJECT_IDENTITY_CONFLICT:"+\n            String(item.title||item.stableId||"")\n          );\n        }\n\n        return;\n      }\n\n      var check=eeReadyAuditItemCheck_(\n        item,\n        group.category,\n        allowed,\n        names\n      );\n\n      if(!check.valid){\n        reasons.push(\n          String(group.category||"").toUpperCase()+\n          "_RECOMMENDATION_RELEVANCE_CONFLICT:"+\n          String(item.title||item.stableId||"")\n        );\n      }\n    });\n  });\n\n  return eeUnique_(reasons);\n}'
+    READY_REPAIR_V33_QUALITY = 'function eeReadyQualityIssues_(payload,registry) {\n  payload=payload||{};\n  registry=registry||eeArtistRegistry_();\n\n  var diagnostics=payload.diagnostics||{},\n      ownershipVersion=Number(\n        diagnostics.ownershipVersion||0\n      );\n\n  if(ownershipVersion<2){\n    var legacy=eeReadyAuditFinding_(\n      payload,\n      registry,\n      {},\n      {}\n    );\n\n    return legacy.classification==="CONTAMINATED"\n      ?legacy.reasons\n      :[];\n  }\n\n  var subject=payload.subject||{},\n      names=(subject.primaryArtists||[]).slice(),\n      keys=(diagnostics.artistKeys||[]).slice(),\n      reasons=[];\n\n  if(!names.length||!keys.length){\n    reasons.push("OWNERSHIP_IDENTITY_INCOMPLETE");\n  }\n\n  if(names.length!==keys.length){\n    reasons.push("OWNERSHIP_IDENTITY_LENGTH_MISMATCH");\n  }\n\n  var artists=keys.map(function(key){\n        return (registry.artists||[]).filter(\n          function(artist){\n            return String(artist.slug)===String(key);\n          }\n        )[0]||null;\n      }),\n      resolved=artists.filter(Boolean),\n      identityId=String(\n        (payload.identity||{}).artistId||""\n      ),\n      syntheticSingleOwner=\n        names.length===1 &&\n        keys.length===1 &&\n        !!identityId &&\n        String(keys[0])===\n          eeNorm_(names[0])\n            .replace(/[^a-z0-9]+/g,"-")\n            .replace(/^-|-$/g,"");\n\n  if(\n    resolved.length!==keys.length &&\n    !syntheticSingleOwner\n  ){\n    reasons.push("OWNERSHIP_ARTIST_KEY_UNRESOLVED");\n  }\n\n  keys.forEach(function(key,index){\n    var artist=artists[index];\n\n    if(\n      artist &&\n      names[index] &&\n      eeNorm_(artist.canonicalName)!==\n        eeNorm_(names[index])\n    ){\n      reasons.push(\n        "OWNERSHIP_ARTIST_KEY_CANONICAL_NAME_CONFLICT:"+\n        String(key)\n      );\n    }\n  });\n\n  var primaryIds=resolved.map(function(artist){\n        return String(artist.appleArtistId||"");\n      }).filter(Boolean);\n\n  if(identityId)primaryIds.push(identityId);\n  primaryIds=eeUnique_(primaryIds);\n\n  var allowed=eeReadyAuditRelationshipNames_(\n    resolved,\n    registry\n  );\n\n  (payload.categories||[]).forEach(function(group){\n    (group.items||[]).forEach(function(item){\n      var provenance=String(\n        (item||{}).recommendationProvenance||""\n      );\n\n      if(\n        provenance==="RELATIONSHIP_BACKFILL" ||\n        provenance==="RELATED_ARTIST" ||\n        provenance==="GENRE_NEIGHBOR"\n      ){\n        return;\n      }\n\n      if(provenance==="EXACT_SUBJECT"){\n        if(\n          eePrimaryRecommendationRank_(\n            item,\n            names,\n            primaryIds\n          )!==0\n        ){\n          reasons.push(\n            String(group.category||"").toUpperCase()+\n            "_EXACT_SUBJECT_IDENTITY_CONFLICT:"+\n            String(item.title||item.stableId||"")\n          );\n        }\n\n        return;\n      }\n\n      var check=eeReadyAuditItemCheck_(\n        item,\n        group.category,\n        allowed,\n        names\n      );\n\n      if(!check.valid){\n        reasons.push(\n          String(group.category||"").toUpperCase()+\n          "_RECOMMENDATION_RELEVANCE_CONFLICT:"+\n          String(item.title||item.stableId||"")\n        );\n      }\n    });\n  });\n\n  return eeUnique_(reasons);\n}'
     code = replace_function(
         code,
         "eeReadyQualityIssues_",
