@@ -1,6 +1,6 @@
 (function(){
   "use strict";
-  var manifest = Object.freeze({"data":"calendar-data.b77346df2ea898af.js","sha256":"b77346df2ea898afc3a6526578f1375524b6097c99bf7f7aa4e4a5ac0932c546","count":2113,"publishedAt":"2026-12-14T05:40:34Z","state":"calendar-state.json","stateSha256":"d4547c5220b540c6d3e7107ca3b426fe6082d4b012a206f336e1840440144b3f","sourceState":"calendar-source-state.json","sourceStateSha256":"5f0e982c482eef9418722fc17f68fc37f6314dda5becdb1f4d11a09fbbe2ba05"});
+  var manifest = Object.freeze({"data":"calendar-data.44319083cb99f74d.js","sha256":"44319083cb99f74d799b185b770eee6f8ba3077b5474e672cdcdc880d168b536","count":2131,"publishedAt":"2026-12-14T13:19:32Z","state":"calendar-state.json","stateSha256":"5fa645cb7ca058d761aa4d0b2b8f539b5b4c569a9ba8de97de7010d523ef604f","sourceState":"calendar-source-state.json","sourceStateSha256":"390de6704748da195c8249799712ac5f22eca503c14174835a8c22e910dd098e"});
   var currentSource = document.currentScript && document.currentScript.src;
   window.ElectricEyeConcertManifest = manifest;
   document.dispatchEvent(new CustomEvent("ee:concert-manifest-ready", {detail:manifest}));

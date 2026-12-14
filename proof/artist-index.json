@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-14T05:45:43Z",
+  "generatedAt": "2026-12-14T13:26:08Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -2798,6 +2798,51 @@
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2026/10/album-review-asia-indigo.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Atheist",
+      "slug": "atheist",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 4,
+      "directSubjectArticleCount": 3,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "3750876521017871710",
+        "4456129023561130691",
+        "5000929518503021410",
+        "7066072694141534433"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/atheist-conversation-with-kelly-shaefer.html",
+        "https://www.electriceyerock.com/2026/12/atheist-la-machine-du-moulin-rouge.html",
+        "https://www.electriceyerock.com/2026/09/morbidfest-2026-line-up-announced.html",
+        "https://www.electriceyerock.com/2025/06/atheist-to-embark-on-piece-of-time-35th.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -6087,6 +6132,51 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Cancer",
+      "slug": "cancer",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 4,
+      "directSubjectArticleCount": 3,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "3216213392644999714",
+        "5000929518503021410",
+        "1430847515270941768",
+        "4676265132935819652"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/cancer-la-machine-du-moulin-rouge-paris.html",
+        "https://www.electriceyerock.com/2026/09/morbidfest-2026-line-up-announced.html",
+        "https://www.electriceyerock.com/2026/07/jennifer-finch-diagnosed-with-brain.html",
+        "https://www.electriceyerock.com/2026/03/ginger-wildheart-diagnosed-with-cancer.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Candlemass",
       "slug": "candlemass",
       "aliases": [],
@@ -7067,8 +7157,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -7488,6 +7578,47 @@
         "https://www.electriceyerock.com/2025/04/comic-con-france-2025.html",
         "https://www.electriceyerock.com/2025/02/mondial-du-tatouage-grande-halle-de-la.html",
         "https://www.electriceyerock.com/2019/10/comic-con-paris-2019.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Conversation",
+      "slug": "conversation",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "3750876521017871710",
+        "1192072344279455854"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/atheist-conversation-with-kelly-shaefer.html",
+        "https://www.electriceyerock.com/2025/10/a-conversation-with-eugene-hutz-of.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -16203,15 +16334,17 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "669326903085124859",
         "5000929518503021410"
       ],
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/i-am-morbid-la-machine-du-moulin-rouge.html",
         "https://www.electriceyerock.com/2026/09/morbidfest-2026-line-up-announced.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -17464,8 +17597,8 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse ‘Ed’ Davis",
         "Jesse \"Ed\" Davis",
+        "Jesse ‘Ed’ Davis",
         "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
@@ -19392,6 +19525,45 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Kelly Shaefer",
+      "slug": "kelly-shaefer",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "3750876521017871710"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/atheist-conversation-with-kelly-shaefer.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Kenny Mason",
       "slug": "kenny-mason",
       "aliases": [],
@@ -20805,8 +20977,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -21205,8 +21377,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -23656,8 +23828,8 @@
       "aliases": [
         "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -27696,16 +27868,16 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L.",
         "P.I.L",
+        "P.I.L.",
         "PIL",
         "PiL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
+        "Public Image Limited.",
         "Public Image, Ltd",
-        "Public Image Ltd",
-        "Public Image, Ltd."
+        "Public Image, Ltd.",
+        "Public Image Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -31275,8 +31447,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
