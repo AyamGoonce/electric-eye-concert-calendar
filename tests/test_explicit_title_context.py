@@ -50,6 +50,37 @@ class ExplicitTitleContextTests(unittest.TestCase):
         self.assertEqual("RELEASE PARTY Girly Punk Event", a.event_title)
         self.assertEqual("MELO XXX – RELEASE PARTY Girly Punk Event", a.raw_title)
 
+    def test_exact_release_party_separator_not_part_of_artist(self):
+        for separator in (" - ", " – ", " — "):
+            with self.subTest(separator=separator):
+                item = event("Pythies" + separator + "Release Party", venue="Petit Bain")
+                result = deduplicate_events([item])
+                self.assertEqual("Pythies", result[0].headliner)
+                self.assertEqual("Release Party", result[0].event_title)
+                self.assertIn("Pythies" + separator + "Release Party", result[0].identity_aliases)
+
+    def test_retained_malformed_release_party_keeps_old_identity_alias(self):
+        from concert_calendar.event_state import reconcile_state
+        from datetime import datetime, timezone, timedelta
+        old = event("Pythies -", venue="Petit Bain", date="2027-02-17")
+        now = datetime(2026, 12, 14, tzinfo=timezone.utc)
+        state = reconcile_state([old], None, now=now)
+        retained = event("Pythies -", venue="Petit Bain", date="2027-02-17")
+        retained.event_title = "Pythies - Release Party"
+        retained.performers = ["Pythies -"]
+        normalize_event_semantics(retained)
+        self.assertEqual("Pythies", retained.headliner)
+        self.assertEqual(["Pythies"], retained.performers)
+        self.assertIn("Pythies -", retained.identity_aliases)
+        reconcile_state([retained], state, now=now + timedelta(hours=1))
+        self.assertEqual(old._public_id, retained._public_id)
+        self.assertEqual(old.first_seen, retained.first_seen)
+
+    def test_dash_without_release_context_is_not_removed(self):
+        item = event("Example -")
+        normalize_event_semantics(item)
+        self.assertEqual("Example -", item.headliner)
+
     def test_opaque_artist_quoted_title_and_plus_remain_untouched(self):
         for value in ("Florence + The Machine", "Belle et Sebastian",
                       "The (Opening Act)", "La Femme à la Mode"):
