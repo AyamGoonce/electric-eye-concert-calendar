@@ -859,6 +859,42 @@ JSON.stringify({
             self.code,
         )
 
+    def test_related_and_genre_supplements_are_capped_and_ranked_after_exact_subject(self):
+        self.assertIn("function eeSupplementaryRelatedCatalogues_", self.code)
+        self.assertIn("function eeAddSupplementaryListenItems_", self.code)
+        self.assertIn("maxSupplement=4", self.code)
+        self.assertIn('ranked.recommendationProvenance="RELATED_ARTIST"', self.code)
+        self.assertIn('ranked.recommendationProvenance="GENRE_NEIGHBOR"', self.code)
+        self.assertIn("recommendationExpansionVersion:2", self.code)
+        self.assertIn("aSupplement-bSupplement", self.code)
+
+    def test_ready_quality_accepts_explicit_supplement_provenance(self):
+        self.assertIn('provenance==="RELATED_ARTIST"', self.code)
+        self.assertIn('provenance==="GENRE_NEIGHBOR"', self.code)
+
+    def test_i_am_morbid_and_cancer_are_pinned_to_reviewed_apple_ids(self):
+        import json
+        from pathlib import Path
+
+        data=json.loads(
+            (Path(__file__).parents[1]/
+             "concert_calendar"/
+             "artist_identity_overrides.json").read_text()
+        )
+
+        self.assertEqual(
+            "1532401153",
+            str(data["artists"]["I Am Morbid"]["appleArtistId"]),
+        )
+        self.assertEqual(
+            "1434563614",
+            str(data["artists"]["Cancer"]["appleArtistId"]),
+        )
+        self.assertIn(
+            "Morbid Angel",
+            data["artists"]["I Am Morbid"]["associatedActs"],
+        )
+
     def test_resolved_catalogue_requires_nonempty_apple_artist_id(self):
         result = self.run_apps_script(r'''
 JSON.stringify({
