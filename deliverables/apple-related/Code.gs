@@ -3545,205 +3545,389 @@ function eeSiteFallbackListenGroup_(post) {
   });
 }
 
-function eeAssemblePayloadFromCatalogues_(post,analysis,catalogues) {
-      var sourceKeys=(analysis.primaryArtistKeys||[]).slice(),
-          sourceNames=(analysis.primaryArtists||[]).slice(),
-          directMultiPrimary=eeDirectMultiPrimaryArticle_(post,analysis),
-          multiPrimary=
-            analysis.articleType==="playlist"||
-            directMultiPrimary,
-          authoritativeKeys=multiPrimary?sourceKeys:sourceKeys.slice(0,1),
-          authoritativeNames=multiPrimary?sourceNames:sourceNames.slice(0,1),
-          allowedCatalogues={};
+function eeSupplementaryRelatedCatalogues_(analysis) {
+  var registry=eeArtistRegistry_(),
+      primaryKeys={},
+      primaryNames={},
+      relatedNames=[],
+      records=[];
 
-      authoritativeKeys.forEach(function(key,index){
-        allowedCatalogues[String(key)]=eeNorm_(authoritativeNames[index]||"");
-      });
+  (analysis.primaryArtistKeys||[]).forEach(function(key){
+    primaryKeys[String(key)]=true;
+  });
+  (analysis.primaryArtists||[]).forEach(function(name){
+    primaryNames[eeNorm_(name)]=true;
+  });
 
-      catalogues=(catalogues||[]).filter(function(record){
-        var expected=allowedCatalogues[String(record.artistKey||"")];
-        return !!expected&&expected===eeNorm_(record.canonicalName||"");
-      });
+  (registry.artists||[]).forEach(function(artist){
+    if(
+      !primaryKeys[String(artist.slug||"")] &&
+      !primaryNames[eeNorm_(artist.canonicalName||"")]
+    )return;
 
-      var primaryIds=catalogues.map(function(record){
-            return String(record.appleArtistId||"");
-          }).filter(Boolean),
-          groups={LISTEN:{},WATCH:{},READ:{}},
-          articleText=
-            String(post.title||"")+" "+
-            String(post.content||"").replace(/<[^>]+>/g," ");
+    relatedNames=relatedNames
+      .concat(artist.associatedActs||[])
+      .concat(artist.sideProjects||[]);
+  });
 
-      catalogues.forEach(function(record){
-        ((record.catalogue||{}).categories||[]).forEach(function(group){
-          if(!groups[group.category])return;
+  (registry.artists||[]).forEach(function(candidate){
+    if(
+      primaryKeys[String(candidate.slug||"")] ||
+      primaryNames[eeNorm_(candidate.canonicalName||"")]
+    )return;
 
-          (group.items||[]).forEach(function(item){
-            var ranked=JSON.parse(JSON.stringify(item)),
-                sourceUrl=ranked.url||ranked.canonicalAppleUrl||"",
-                trackedUrl=sourceUrl
-                  ?eeAffiliateUrl_(group.category,sourceUrl)
-                  :"";
+    var candidateRelations=[]
+      .concat(candidate.associatedActs||[])
+      .concat(candidate.sideProjects||[])
+      .map(eeNorm_);
 
-            if(sourceUrl&&!trackedUrl)return;
-            if(trackedUrl)ranked.url=trackedUrl;
-
-            ranked.recommendationProvenance=
-              eePrimaryRecommendationRank_(
-                ranked,
-                authoritativeNames,
-                primaryIds
-              )===0
-                ?"EXACT_SUBJECT"
-                :"RELATIONSHIP_BACKFILL";
-
-            var boost=0;
-
-            if(
-              ranked.title&&
-              eeExactEntityInText_(articleText,ranked.title)
-            )boost+=6;
-
-            if(
-              analysis.articleType==="interview"&&
-              ranked.creator&&
-              eeExactEntityInText_(post.title||"",ranked.creator)
-            )boost+=3;
-
-            ranked.relevanceScore=Number(ranked.relevanceScore||0)+boost;
-
-            var key=String(
-                  ranked.stableId||
-                  ranked.url||
-                  ranked.title||
-                  ""
-                ),
-                existing=groups[group.category][key];
-
-            if(
-              !existing||
-              Number(ranked.relevanceScore||0)>
-                Number(existing.relevanceScore||0)
-            ){
-              groups[group.category][key]=ranked;
-            }
-          });
-        });
-      });
-
-      var categories=[];
-
-      ["LISTEN","WATCH","READ"].forEach(function(category){
-        var items=Object.keys(groups[category]).map(function(key){
-          return groups[category][key];
-        });
-
-        items.sort(function(a,b){
-          return eePrimaryRecommendationRank_(
-            a,
-            authoritativeNames,
-            primaryIds
-          )-
-          eePrimaryRecommendationRank_(
-            b,
-            authoritativeNames,
-            primaryIds
-          )||
-          Number(b.relevanceScore||0)-
-            Number(a.relevanceScore||0)||
-          String(a.title||"").localeCompare(String(b.title||""));
-        });
-
-        if(items.length){
-          categories.push({
-            category:category,
-            items:items
-          });
-        }
-      });
-
-      var hasNamedSubject=
-            authoritativeKeys.length>0||
-            authoritativeNames.length>0,
-          fallback={items:[],labels:[],mode:""};
-
-      if(!categories.length&&!hasNamedSubject){
-        fallback=eeGenreFallbackListenGroup_(post);
-      }
-
-      if(
-        !categories.length&&
-        !hasNamedSubject&&
-        !fallback.items.length
-      ){
-        fallback=eeContentGenreFallbackListenGroup_(post);
-      }
-
-      if(
-        !categories.length&&
-        !hasNamedSubject&&
-        !fallback.items.length
-      ){
-        fallback=eeSiteFallbackListenGroup_(post);
-      }
-
-      if(!categories.length&&fallback.items.length){
-        categories.push({
-          category:"LISTEN",
-          items:fallback.items
-        });
-      }
-
-      var recommendationMode=
-        fallback.mode||
-        (
-          hasNamedSubject&&!categories.length
-            ?"NAMED_SUBJECT_PENDING"
-            :"ARTIST_RELATIONSHIP"
-        );
-
-      return {
-        schemaVersion:1,
-        generationVersion:EE_APPLE_CONFIG.generationVersion,
-        generatedAt:new Date().toISOString(),
-        postId:String(post.id),
-        canonicalUrl:post.url||"",
-        storefront:eeAppleSettings_().storefront,
-        subject:{
-          title:post.title||"",
-          primaryArtists:authoritativeNames,
-          people:analysis.people||[]
-        },
-        identity:{
-          level:analysis.identityConfidence,
-          artistId:
-            primaryIds.length===1
-              ?primaryIds[0]
-              :null,
-          confidenceScore:
-            analysis.identityConfidence==="HIGH"
-              ?100
-              :75
-        },
-        categories:categories,
-        diagnostics:{
-          architecture:"ARTIST_REGISTRY_V2",
-          ownershipVersion:2,
-          artistKeys:authoritativeKeys,
-          sourceArtistKeys:sourceKeys,
-          cacheHits:catalogues.length,
-          recommendationMode:recommendationMode,
-          genreFallbackLabels:fallback.labels,
-          emptyClassification:
-            categories.length
-              ?null
-              :(
-                hasNamedSubject
-                  ?"EMPTY_NAMED_SUBJECT_PENDING"
-                  :"EMPTY_FALLBACK_INVARIANT_BREACH"
-              )
-        }
-      };
+    if((analysis.primaryArtists||[]).some(function(name){
+      return candidateRelations.indexOf(eeNorm_(name))!==-1;
+    })){
+      relatedNames.push(candidate.canonicalName);
     }
+  });
+
+  relatedNames=eeUnique_(relatedNames)
+    .filter(function(name){
+      return !primaryNames[eeNorm_(name)];
+    });
+
+  relatedNames.slice(0,6).forEach(function(name){
+    var artist=(registry.artists||[]).filter(function(candidate){
+          return eeNorm_(candidate.canonicalName||"")===eeNorm_(name) ||
+            (candidate.aliases||[]).some(function(alias){
+              return eeNorm_(alias)===eeNorm_(name);
+            });
+        })[0],
+        record=artist?eeGetArtistCatalogue_(artist.slug):null;
+
+    if(
+      record &&
+      record.status==="RESOLVED" &&
+      eePayloadHasRecommendations_(record.catalogue)
+    ){
+      records.push({
+        relationshipName:String(name),
+        record:record
+      });
+    }
+  });
+
+  return records;
+}
+
+function eeAddSupplementaryListenItems_(
+  post,
+  analysis,
+  primaryIds,
+  groups
+) {
+  var added=0,
+      maxSupplement=4,
+      related=eeSupplementaryRelatedCatalogues_(analysis);
+
+  related.forEach(function(entry){
+    if(added>=maxSupplement)return;
+
+    ((entry.record.catalogue||{}).categories||[])
+      .filter(function(group){
+        return String(group.category||"")==="LISTEN";
+      })
+      .forEach(function(group){
+        (group.items||[]).forEach(function(item){
+          if(added>=maxSupplement)return;
+
+          var key=String(
+                item.stableId||
+                item.url||
+                item.title||
+                ""
+              );
+
+          if(!key||groups.LISTEN[key])return;
+
+          var ranked=JSON.parse(JSON.stringify(item)),
+              sourceUrl=ranked.url||ranked.canonicalAppleUrl||"",
+              trackedUrl=sourceUrl
+                ?eeAffiliateUrl_("LISTEN",sourceUrl)
+                :"";
+
+          if(sourceUrl&&!trackedUrl)return;
+          if(trackedUrl)ranked.url=trackedUrl;
+
+          ranked.recommendationProvenance="RELATED_ARTIST";
+          ranked.recommendationMode="RELATED_ARTIST";
+          ranked.relationshipContext=
+            "Related artist: "+entry.relationshipName;
+          ranked.relevanceScore=
+            Number(ranked.relevanceScore||0)-24;
+
+          groups.LISTEN[key]=ranked;
+          added+=1;
+        });
+      });
+  });
+
+  if(added<maxSupplement){
+    var fallback=eeGenreFallbackListenGroup_(post);
+
+    if(!fallback.items.length)
+      fallback=eeContentGenreFallbackListenGroup_(post);
+
+    (fallback.items||[]).forEach(function(item){
+      if(added>=maxSupplement)return;
+
+      var key=String(
+        item.stableId||
+        item.url||
+        item.title||
+        ""
+      );
+
+      if(!key||groups.LISTEN[key])return;
+
+      var ranked=JSON.parse(JSON.stringify(item));
+      ranked.recommendationProvenance="GENRE_NEIGHBOR";
+      ranked.recommendationMode="GENRE_NEIGHBOR";
+      ranked.relationshipContext=
+        ranked.relationshipContext||
+        "Genre-neighbour recommendation";
+      ranked.relevanceScore=
+        Number(ranked.relevanceScore||0)-40;
+
+      groups.LISTEN[key]=ranked;
+      added+=1;
+    });
+  }
+
+  return added;
+}
+
+function eeAssemblePayloadFromCatalogues_(post,analysis,catalogues) {
+  var sourceKeys=(analysis.primaryArtistKeys||[]).slice(),
+      sourceNames=(analysis.primaryArtists||[]).slice(),
+      directMultiPrimary=eeDirectMultiPrimaryArticle_(post,analysis),
+      multiPrimary=
+        analysis.articleType==="playlist"||
+        directMultiPrimary,
+      authoritativeKeys=multiPrimary?sourceKeys:sourceKeys.slice(0,1),
+      authoritativeNames=multiPrimary?sourceNames:sourceNames.slice(0,1),
+      allowedCatalogues={};
+
+  authoritativeKeys.forEach(function(key,index){
+    allowedCatalogues[String(key)]=eeNorm_(authoritativeNames[index]||"");
+  });
+
+  catalogues=(catalogues||[]).filter(function(record){
+    var expected=allowedCatalogues[String(record.artistKey||"")];
+    return !!expected&&expected===eeNorm_(record.canonicalName||"");
+  });
+
+  var primaryIds=catalogues.map(function(record){
+        return String(record.appleArtistId||"");
+      }).filter(Boolean),
+      groups={LISTEN:{},WATCH:{},READ:{}},
+      articleText=
+        String(post.title||"")+" "+
+        String(post.content||"").replace(/<[^>]+>/g," ");
+
+  catalogues.forEach(function(record){
+    ((record.catalogue||{}).categories||[]).forEach(function(group){
+      if(!groups[group.category])return;
+
+      (group.items||[]).forEach(function(item){
+        var ranked=JSON.parse(JSON.stringify(item)),
+            sourceUrl=ranked.url||ranked.canonicalAppleUrl||"",
+            trackedUrl=sourceUrl
+              ?eeAffiliateUrl_(group.category,sourceUrl)
+              :"";
+
+        if(sourceUrl&&!trackedUrl)return;
+        if(trackedUrl)ranked.url=trackedUrl;
+
+        ranked.recommendationProvenance=
+          eePrimaryRecommendationRank_(
+            ranked,
+            authoritativeNames,
+            primaryIds
+          )===0
+            ?"EXACT_SUBJECT"
+            :"RELATIONSHIP_BACKFILL";
+
+        var boost=0;
+
+        if(
+          ranked.title&&
+          eeExactEntityInText_(articleText,ranked.title)
+        )boost+=6;
+
+        if(
+          analysis.articleType==="interview"&&
+          ranked.creator&&
+          eeExactEntityInText_(post.title||"",ranked.creator)
+        )boost+=3;
+
+        ranked.relevanceScore=Number(ranked.relevanceScore||0)+boost;
+
+        var key=String(
+              ranked.stableId||
+              ranked.url||
+              ranked.title||
+              ""
+            ),
+            existing=groups[group.category][key];
+
+        if(
+          !existing||
+          Number(ranked.relevanceScore||0)>
+            Number(existing.relevanceScore||0)
+        ){
+          groups[group.category][key]=ranked;
+        }
+      });
+    });
+  });
+
+  var supplementaryCount=0,
+      hasNamedSubject=
+        authoritativeKeys.length>0||
+        authoritativeNames.length>0;
+
+  if(hasNamedSubject){
+    supplementaryCount=eeAddSupplementaryListenItems_(
+      post,
+      analysis,
+      primaryIds,
+      groups
+    );
+  }
+
+  var categories=[];
+
+  ["LISTEN","WATCH","READ"].forEach(function(category){
+    var items=Object.keys(groups[category]).map(function(key){
+      return groups[category][key];
+    });
+
+    items.sort(function(a,b){
+      var aSupplement=
+            /^(?:RELATED_ARTIST|GENRE_NEIGHBOR)$/.test(
+              String(a.recommendationProvenance||"")
+            )?1:0,
+          bSupplement=
+            /^(?:RELATED_ARTIST|GENRE_NEIGHBOR)$/.test(
+              String(b.recommendationProvenance||"")
+            )?1:0;
+
+      return aSupplement-bSupplement||
+        eePrimaryRecommendationRank_(
+          a,
+          authoritativeNames,
+          primaryIds
+        )-
+        eePrimaryRecommendationRank_(
+          b,
+          authoritativeNames,
+          primaryIds
+        )||
+        Number(b.relevanceScore||0)-
+          Number(a.relevanceScore||0)||
+        String(a.title||"").localeCompare(String(b.title||""));
+    });
+
+    if(items.length){
+      categories.push({
+        category:category,
+        items:items
+      });
+    }
+  });
+
+  var fallback={items:[],labels:[],mode:""};
+
+  if(!categories.length&&!hasNamedSubject){
+    fallback=eeGenreFallbackListenGroup_(post);
+  }
+
+  if(
+    !categories.length&&
+    !hasNamedSubject&&
+    !fallback.items.length
+  ){
+    fallback=eeContentGenreFallbackListenGroup_(post);
+  }
+
+  if(
+    !categories.length&&
+    !hasNamedSubject&&
+    !fallback.items.length
+  ){
+    fallback=eeSiteFallbackListenGroup_(post);
+  }
+
+  if(!categories.length&&fallback.items.length){
+    categories.push({
+      category:"LISTEN",
+      items:fallback.items
+    });
+  }
+
+  var recommendationMode=
+    fallback.mode||
+    (
+      hasNamedSubject&&!categories.length
+        ?"NAMED_SUBJECT_PENDING"
+        :supplementaryCount
+          ?"ARTIST_RELATIONSHIP_WITH_SUPPLEMENT"
+          :"ARTIST_RELATIONSHIP"
+    );
+
+  return {
+    schemaVersion:1,
+    generationVersion:EE_APPLE_CONFIG.generationVersion,
+    generatedAt:new Date().toISOString(),
+    postId:String(post.id),
+    canonicalUrl:post.url||"",
+    storefront:eeAppleSettings_().storefront,
+    subject:{
+      title:post.title||"",
+      primaryArtists:authoritativeNames,
+      people:analysis.people||[]
+    },
+    identity:{
+      level:analysis.identityConfidence,
+      artistId:
+        primaryIds.length===1
+          ?primaryIds[0]
+          :null,
+      confidenceScore:
+        analysis.identityConfidence==="HIGH"
+          ?100
+          :75
+    },
+    categories:categories,
+    diagnostics:{
+      architecture:"ARTIST_REGISTRY_V2",
+      ownershipVersion:2,
+      recommendationExpansionVersion:2,
+      artistKeys:authoritativeKeys,
+      sourceArtistKeys:sourceKeys,
+      cacheHits:catalogues.length,
+      supplementaryListenCount:supplementaryCount,
+      recommendationMode:recommendationMode,
+      genreFallbackLabels:fallback.labels,
+      emptyClassification:
+        categories.length
+          ?null
+          :(
+            hasNamedSubject
+              ?"EMPTY_NAMED_SUBJECT_PENDING"
+              :"EMPTY_FALLBACK_INVARIANT_BREACH"
+          )
+    }
+  };
+}
 
 function eeReadyAuditArtistByName_(name,registry) {var needle=eeNorm_(name),matches=((registry||{}).artists||[]).filter(function(artist){return [artist.canonicalName].concat(artist.aliases||[],artist.alternateSpellings||[]).some(function(value){return eeNorm_(value)===needle;});});return matches.length===1?matches[0]:null;}
 
@@ -4496,7 +4680,11 @@ function eeReadyQualityIssues_(payload,registry) {
         (item||{}).recommendationProvenance||""
       );
 
-      if(provenance==="RELATIONSHIP_BACKFILL"){
+      if(
+        provenance==="RELATIONSHIP_BACKFILL" ||
+        provenance==="RELATED_ARTIST" ||
+        provenance==="GENRE_NEIGHBOR"
+      ){
         return;
       }
 
