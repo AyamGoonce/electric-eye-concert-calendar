@@ -343,14 +343,17 @@
     },
     "I Am Morbid": {
       "associatedActs": [
-        "David Vincent"
+        "David Vincent",
+        "Morbid Angel"
       ],
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
       "members": [
         "David Vincent"
-      ]
+      ],
+      "appleArtistId": "1532401153",
+      "appleIdentityConfidence": "HIGH"
     },
     "Terrorizer": {
       "associatedActs": [
@@ -3018,6 +3021,16 @@
       ],
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
+      ]
+    },
+    "Cancer": {
+      "appleArtistId": "1434563614",
+      "appleIdentityConfidence": "HIGH",
+      "genres": [
+        "Death Metal"
+      ],
+      "identityEvidence": [
+        "Reviewed Electric Eye artist identity"
       ]
     }
   },
