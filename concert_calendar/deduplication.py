@@ -236,6 +236,12 @@ REVIEWED_EVENT_TITLES = {
 # These relocations were individually reviewed against current authoritative
 # listings.  The key is deliberately date + artist + old/new canonical venue.
 REVIEWED_EVENT_MOVES = (
+    # Current official Point Éphémère programme confirms the December 17 bill.
+    ("2026-12-17", "bragolin + carrellee", "Le Chinois", "Point Éphémère"),
+    # Both venues explicitly confirm transfer to Olympia on the same date.
+    ("2027-03-07", "sasha keable", "Élysée Montmartre", "L'Olympia Bruno Coquatrix"),
+    # AEG and La Bellevilloise confirm transfer from sold-out Supersonic.
+    ("2027-03-27", "brooke combe", "Supersonic Records", "La Bellevilloise"),
     ("2026-10-06", "father of peace", "L'Alhambra", "La Maroquinerie"),
     ("2026-10-10", "paris jackson", "L'Alhambra", "La Bellevilloise"),
     ("2026-10-19", "my new band believe", "Point Éphémère", "La Maroquinerie"),
