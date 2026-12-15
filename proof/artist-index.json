@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-15T08:54:05Z",
+  "generatedAt": "2026-12-15T12:09:48Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7161,8 +7161,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14325,8 +14325,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -20982,8 +20982,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -27875,14 +27875,14 @@
       "aliases": [
         "P.I.L",
         "P.I.L.",
-        "PiL",
         "PIL",
+        "PiL",
         "Public Image",
-        "Public Image Limited",
         "Public Image Limited.",
+        "Public Image Limited",
+        "Public Image, Ltd.",
         "Public Image Ltd",
-        "Public Image, Ltd",
-        "Public Image, Ltd."
+        "Public Image, Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -28719,10 +28719,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 3,
-      "directSubjectArticleCount": 3,
+      "articleCount": 4,
+      "directSubjectArticleCount": 4,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "2818364132432796731",
         "8073918413940093285",
         "4324272061475764831",
         "1107178132607246754"
@@ -28732,6 +28733,7 @@
         "1107178132607246754"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/richie-kotzen-nomad-in-paris.html",
         "https://www.electriceyerock.com/2026/10/richie-kotzen-joins-big-money-club.html",
         "https://www.electriceyerock.com/2025/06/adrian-smith-richie-kotzen-in-paris.html",
         "https://www.electriceyerock.com/2019/06/richie-kotzen-seine-musicale-boulogne.html"
