@@ -205,7 +205,7 @@
               "JGRREY"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-2-1.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-2-1.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -926,7 +926,7 @@
               "ALEXANDER STEWART"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/12/Event-Grid-Image.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/12/Event-Grid-Image.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -3782,10 +3782,10 @@
             ],
             "raw_title": "SOFY",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "tickets",
             "ticket_url": "https://laboule-noire.fr/sofy-3/",
             "venue": "La Boule Noire"
           },
@@ -6759,7 +6759,7 @@
           "state_identity": "4350ad9c116121227e51d5bc6a2514d6e2bd64590ca033553e6fd772e3174af1"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "AEG Presents France"
     },
     "Accor Arena": {
@@ -11501,7 +11501,7 @@
           "state_identity": "0791fd02308344dabbfbacf0b567a566a1deecb5cb159a64b821dbcd240c2f00"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Accor Arena"
     },
     "Adidas Arena": {
@@ -12298,7 +12298,7 @@
           "state_identity": "b26877f7482ad5bf7258eb8bb88cd47ff5a792218c0125c59796095b7efc2a93"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Adidas Arena"
     },
     "Alhambra": {
@@ -14615,7 +14615,7 @@
           "state_identity": "9aeab491abd48561bf3028e64b027924386b93795c3b6ba7dc003c400559dc69"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Alhambra"
     },
     "Alias Production": {
@@ -14710,9 +14710,7 @@
             "authoritative_billing": false,
             "category": null,
             "city": "Paris",
-            "co_headliners": [
-              "paō"
-            ],
+            "co_headliners": null,
             "date": "2027-02-13",
             "department": "75",
             "event_title": null,
@@ -14738,7 +14736,7 @@
               "Alias Production",
               "Supersonic"
             ],
-            "raw_title": "Oscar Lindsey + paō",
+            "raw_title": "Oscar Lindsey",
             "series_name": null,
             "sold_out": false,
             "start_time": "19:00",
@@ -16488,7 +16486,7 @@
           "state_identity": "e9a0fbb1d5985cbb83c6e7dd1b876ee691de0c665b1a510177b4afc96f7c5e7c"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Alias Production"
     },
     "Azimuth Productions": {
@@ -16802,7 +16800,7 @@
           "state_identity": "17257d5ba04f5b94532dec5063cc23b558cc53e5a1c695ea935732b816a38bc5"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Azimuth Productions"
     },
     "Backstage By The Mill": {
@@ -18172,7 +18170,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Backstage By The Mill"
     },
     "Bal Chavaux": {
@@ -18681,11 +18679,9 @@
             "genre_source": "Apple Music + Bandcamp",
             "genres_public": null,
             "headliner": "BANDIT BANDIT",
-            "identity_aliases": [
-              "BANDIT BANDIT"
-            ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-12-15/579c53da-29bd-4417-8bc0-6f51fe945b6e.jpg?rect=0%2C135%2C1080%2C1080",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -20048,7 +20044,7 @@
           "state_identity": "b74e7c08910d66cef00d963f1e10c785e0992488601f165f0cc8bdb76000b0d8"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Bal Chavaux"
     },
     "Base Productions": {
@@ -21014,10 +21010,10 @@
             "promoters": [
               "Base Productions"
             ],
-            "raw_title": "SUPERSOBRE",
+            "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": null,
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://billetterie.seetickets.fr/supersobre-la-maroquinerie-paris-06-mai-2027-css5-baseproductions-pg101-ri12106389.html",
@@ -21299,7 +21295,7 @@
           "state_identity": "707e4563cb44d14fd06c83ac37220cad835b0ecb71f20e0bbaf2c790c0ca471b"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Base Productions"
     },
     "Bataclan": {
@@ -21812,7 +21808,7 @@
             "genre_public": "Hip-hop / Rap",
             "genre_source": "Electric Eye editorial classification — established recording artist",
             "genres_public": null,
-            "headliner": "SINIK",
+            "headliner": "Sinik",
             "identity_aliases": null,
             "image_source": "Bataclan",
             "image_url": "https://bataclan-medias.s3.eu-west-3.amazonaws.com/list_1080x1080_6_b39c2fe76e.jpg",
@@ -23223,7 +23219,7 @@
           "state_identity": "ccfed868c351be14f25c5708f8b73366f0093c0ebf968bda68f3ee71184db23a"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Bataclan"
     },
     "Cabaret Sauvage": {
@@ -24171,7 +24167,7 @@
           "state_identity": "d25f998430bdbd55d555d641ae749048a1f06760789441fe6aee28dcd0e7a9cc"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Cabaret Sauvage"
     },
     "Café de la Danse": {
@@ -25731,51 +25727,11 @@
           "state_identity": "1fc0ab40c4b5f2aca9b7d638cc339278b780562baffa57b6beca3fd32509e4a4"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Café de la Danse"
     },
     "Casino de Paris": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": "concert",
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-15",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
-            "genres_public": null,
-            "headliner": "SERGIO CORTÈS",
-            "identity_aliases": null,
-            "image_source": "Casino de Paris",
-            "image_url": "https://www.casinodeparis.fr/sites/hubber_site_casinodeparis8/files/styles/vignette_card_image/public/2026-02/sc_1920x1080.jpg?itok=ysiqZ4p0",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "20:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://www.casinodeparis.fr/fr/Sergio-Cortes-Presents-Michael-Celebration-15-Decembre-2026-Billetterie-Paris",
-            "venue": "Casino de Paris"
-          },
-          "first_seen": "2026-09-03T11:32:28Z",
-          "public_id": "e469e352cbce08c4",
-          "state_identity": "e469e352cbce08c42831ef0a3f0b38efc7adce08d81c51eb89206a7f16a3a322"
-        },
         {
           "event": {
             "announced_at": null,
@@ -26890,7 +26846,7 @@
           "state_identity": "908e6b0114a35298248e0acc7a1338bc31e399be3164ebfca5a03bb25c5e182d"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Casino de Paris"
     },
     "Corida": {
@@ -26908,26 +26864,18 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Electro Pop",
-            "genre_evidence": [
-              {
-                "raw": "Electro Pop",
-                "source": "Salle Pleyel"
-              }
-            ],
-            "genre_method": "source_mapping",
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": "artist_mapping",
             "genre_public": "Electronic",
-            "genre_source": "Salle Pleyel",
-            "genres_public": [
-              "Electronic",
-              "Pop"
-            ],
+            "genre_source": "Reviewed stable electronic artist classification, 2026-08-23",
+            "genres_public": null,
             "headliner": "Sebastien Tellier",
             "identity_aliases": [
-              "SEBASTIEN TELLIER"
+              "Sébastien Tellier"
             ],
-            "image_source": "Salle Pleyel",
-            "image_url": "https://www.sallepleyel.com/app/uploads/2026/06/SEBASTIEN-TELLIER-SITE-4-DATES-333x483.jpg",
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-06-08/2f09f37f-e59a-4f54-9be1-471da03743e8.jpg?rect=0%2C11%2C4569%2C4569",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -26960,18 +26908,26 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
+            "genre": "Electro Pop",
+            "genre_evidence": [
+              {
+                "raw": "Electro Pop",
+                "source": "Salle Pleyel"
+              }
+            ],
+            "genre_method": "source_mapping",
             "genre_public": "Electronic",
-            "genre_source": "Reviewed stable electronic artist classification, 2026-08-23",
-            "genres_public": null,
+            "genre_source": "Salle Pleyel",
+            "genres_public": [
+              "Electronic",
+              "Pop"
+            ],
             "headliner": "Sebastien Tellier",
             "identity_aliases": [
-              "Sébastien Tellier"
+              "SEBASTIEN TELLIER"
             ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-06-08/2f09f37f-e59a-4f54-9be1-471da03743e8.jpg?rect=0%2C11%2C4569%2C4569",
+            "image_source": "Salle Pleyel",
+            "image_url": "https://www.sallepleyel.com/app/uploads/2026/06/SEBASTIEN-TELLIER-SITE-4-DATES-333x483.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -27586,7 +27542,7 @@
           "state_identity": "a152b45f230852730effc306675d42b2f745a3e9e506cdfc6f861f36d1502e8c"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Corida"
     },
     "DICE": {
@@ -28103,7 +28059,7 @@
           "state_identity": "8c9aad0e475087911f0973fea2061308222b78b22ae5baa867c01754fba977b7"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "File7"
     },
     "Garmonbozia": {
@@ -30168,7 +30124,7 @@
           "state_identity": "96758d87facf9a2f648aa33d3484e895ab0edb9778c45c957558d75d93b34a70"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Garmonbozia"
     },
     "Glazart": {
@@ -30500,7 +30456,7 @@
           "state_identity": "72fdf2a3d86c798de81bb2c9d96b06aa98425c2c4aa59e0008b3581077482bdf"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Glazart"
     },
     "Gérard Drouot Productions": {
@@ -33690,7 +33646,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Gérard Drouot Productions"
     },
     "La Bellevilloise": {
@@ -34546,7 +34502,7 @@
           "state_identity": "08c50870fdf77a3e26b618cefd768f21a79d74ca622bd644706faf82f686bf75"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "La Bellevilloise"
     },
     "La Boule Noire": {
@@ -34615,7 +34571,7 @@
             "headliner": "SOLAL ROUBINE",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/06/Solal_Roubine_1800x1800.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/06/Solal_Roubine_1800x1800.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -34655,7 +34611,7 @@
             "headliner": "FRIZZY P & MR COLE",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/04/1800x1800-2.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/04/1800x1800-2.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -34695,7 +34651,7 @@
             "headliner": "BRARDA",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/06/Format-Site-brarda.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/06/Format-Site-brarda.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -34735,7 +34691,7 @@
             "headliner": "YANAMKO",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/09/1800X1800-3.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/09/1800X1800-3.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -34775,7 +34731,7 @@
             "headliner": "CHAKA & GUESTS",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-1-2048x2048.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-1-2048x2048.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -34815,7 +34771,7 @@
             "headliner": "FEEL IT",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/CARRE_FEEL-IT-4.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/CARRE_FEEL-IT-4.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -34895,7 +34851,7 @@
             "headliner": "5 EME ETAGE SANS ASCENSEUR",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-1.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-1.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35057,7 +35013,7 @@
               "JGRREY"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-2-1.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-2-1.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35099,7 +35055,7 @@
             "headliner": "BLUE KATRICE + ANAYSA",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-7-1.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-7-1.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35141,7 +35097,7 @@
               "OUIDAD"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/Ouidad-1800x1800-1.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/Ouidad-1800x1800-1.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35183,7 +35139,7 @@
             "headliner": "ZALBECINO",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800-x-1800-site-web-.1.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800-x-1800-site-web-.1.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35223,7 +35179,7 @@
             "headliner": "RUOMA",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-3.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-3.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35263,7 +35219,7 @@
             "headliner": "ACID GRAS",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-6.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-6.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35303,7 +35259,7 @@
             "headliner": "SAMSON",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/samson_boule_noire_1800x1800.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/samson_boule_noire_1800x1800.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35343,7 +35299,7 @@
             "headliner": "D2R + ELYAQUIM",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800X180099.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800X180099.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35385,7 +35341,7 @@
               "ALEXANDER STEWART"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/12/Event-Grid-Image.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/12/Event-Grid-Image.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -36634,10 +36590,10 @@
             ],
             "raw_title": "SOFY",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "tickets",
             "ticket_url": "https://laboule-noire.fr/sofy-3/",
             "venue": "La Boule Noire"
           },
@@ -37352,7 +37308,7 @@
           "state_identity": "50c6ed751addec3fc629859a4b7125b8763ae07680ad357d7454ca4a6071d864"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "La Boule Noire"
     },
     "La Cigale": {
@@ -37483,10 +37439,10 @@
             "promoters": null,
             "raw_title": "Renan Luce - Joue Repenti",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:50",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "tickets",
             "ticket_url": "https://lacigale.fr/evenements/renan-luce-3/",
             "venue": "La Cigale"
           },
@@ -41325,7 +41281,7 @@
             "sold_out": false,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": null,
             "ticket_url": "https://lacigale.fr/evenements/bleu-nuage/",
             "venue": "La Cigale"
           },
@@ -41897,7 +41853,7 @@
           "state_identity": "6a7120bd0f5b9f36c0d105327e86569f56d3fd96fc8e90aff3654783348b0426"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "La Cigale"
     },
     "La Gaîté Lyrique": {
@@ -43216,7 +43172,7 @@
           "state_identity": "27918942fa4f4630752bd4631ae2a74887c7a67208f6770dd2f47657beefe874"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "La Gaîté Lyrique"
     },
     "La Machine du Moulin Rouge": {
@@ -44061,7 +44017,7 @@
           "state_identity": "3102ae84da73764271a5aa02fc045909ce25961e4a7905d48430952931097d25"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "La Machine du Moulin Rouge"
     },
     "La Maroquinerie": {
@@ -47532,21 +47488,19 @@
             "genre_source": null,
             "genres_public": null,
             "headliner": "PETER VON POEHL",
-            "identity_aliases": [
-              "PETER VON POEHL"
-            ],
+            "identity_aliases": null,
             "image_source": "La Maroquinerie",
             "image_url": "https://www.lamaroquinerie.fr/files/event_thumbnail_2454.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": null,
-            "raw_title": "PETER VON POEHL",
+            "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": null,
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": null,
             "ticket_url": "https://lule.trium.fr/fr/s/petervonpoehlmaro/event/71736",
             "venue": "La Maroquinerie"
           },
@@ -47749,10 +47703,10 @@
             "promoters": [
               "Base Productions"
             ],
-            "raw_title": "SUPERSOBRE",
+            "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": null,
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://billetterie.seetickets.fr/supersobre-la-maroquinerie-paris-06-mai-2027-css5-baseproductions-pg101-ri12106389.html",
@@ -47958,10 +47912,10 @@
             "promoters": null,
             "raw_title": "ODEZENNE",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "tickets",
             "ticket_url": "https://www.seetickets.com/fr/tg/tour/odezenne/429",
             "venue": "La Maroquinerie"
           },
@@ -48120,10 +48074,10 @@
             "promoters": null,
             "raw_title": "ODEZENNE",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "tickets",
             "ticket_url": "https://www.seetickets.com/fr/tg/tour/odezenne/429",
             "venue": "La Maroquinerie"
           },
@@ -48202,10 +48156,10 @@
             "promoters": null,
             "raw_title": "ODEZENNE",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "tickets",
             "ticket_url": "https://www.seetickets.com/fr/tg/tour/odezenne/429",
             "venue": "La Maroquinerie"
           },
@@ -48324,10 +48278,10 @@
             "promoters": null,
             "raw_title": "ODEZENNE",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "tickets",
             "ticket_url": "https://www.seetickets.com/fr/tg/tour/odezenne/429",
             "venue": "La Maroquinerie"
           },
@@ -48366,10 +48320,10 @@
             "promoters": null,
             "raw_title": "ODEZENNE",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "tickets",
             "ticket_url": "https://www.seetickets.com/fr/tg/tour/odezenne/429",
             "venue": "La Maroquinerie"
           },
@@ -48448,10 +48402,10 @@
             "promoters": null,
             "raw_title": "ODEZENNE",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "tickets",
             "ticket_url": "https://www.seetickets.com/fr/tg/tour/odezenne/429",
             "venue": "La Maroquinerie"
           },
@@ -49396,7 +49350,7 @@
           "state_identity": "b98f020651af0910698e2db4911b874ac13c2dc6f5e2e146f643d935f9a66a2a"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "La Maroquinerie"
     },
     "La Seine Musicale": {
@@ -50973,7 +50927,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "La Seine Musicale"
     },
     "Le Dôme de Paris": {
@@ -51943,7 +51897,7 @@
           "state_identity": "42ce6ecc71b5a21cb3f8044d688005ffaf6a510841923ed24bcd66059bf44579"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Le Dôme de Paris"
     },
     "Le Grand Rex": {
@@ -52867,7 +52821,7 @@
           "state_identity": "245f36a78698f2f3b5d8b70b33302765c24288686196cf25b548027f0464af68"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Le Grand Rex"
     },
     "Le Hasard Ludique": {
@@ -53552,7 +53506,7 @@
           "state_identity": "309744a76f0e10b24499bcf4ef42e2a5b5f46c80f7c87c43ae083a9bf140347e"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Le Hasard Ludique"
     },
     "Le Pop-Up du Label": {
@@ -56011,7 +55965,7 @@
           "state_identity": "c2396beaffe1863cbb1fb448c4bb3db8155de03327687736bdc1b4e3cd99414c"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Le Pop-Up du Label"
     },
     "Le Trabendo": {
@@ -58997,7 +58951,7 @@
           "state_identity": "250822907a34fc8dcd456c67e001552244e4aff75488792fa9d2c75bb822c5e7"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Le Trabendo"
     },
     "Le Trianon": {
@@ -61875,7 +61829,7 @@
           "state_identity": "c7d98a1ac4f3a24d62ae31c12e4e3c0e52d6cc7705a869963c7ece6d0a438341"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Le Trianon"
     },
     "Le Zénith Paris – La Villette": {
@@ -66441,6 +66395,46 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2028-04-07",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": "artist_mapping",
+            "genre_public": "Hip-hop / Rap",
+            "genre_source": "Electric Eye editorial classification — established recording artist",
+            "genres_public": null,
+            "headliner": "Sinik",
+            "identity_aliases": null,
+            "image_source": "Le Zénith Paris – La Villette",
+            "image_url": "https://le-zenith.com/media/cache/show_cover/media/uploads/show-banner/6b1c377f4b48b391253543.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://le-zenith.com/shows/Sinik-23069",
+            "venue": "Le Zénith Paris – La Villette"
+          },
+          "first_seen": "2026-12-15T19:06:57Z",
+          "public_id": "ffae3f4c3c33a0b3",
+          "state_identity": "ffae3f4c3c33a0b34ff5efe246786183fff6d354af07a1ccc3a68469170637a2"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2028-04-16",
             "department": "75",
             "event_title": null,
@@ -66475,7 +66469,7 @@
           "state_identity": "8b24a0b3948ec592a4568d2a06afb90b308e8d87b9a527b00dbd2e1ae2698069"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Le Zénith Paris – La Villette"
     },
     "Les Étoiles": {
@@ -67140,7 +67134,7 @@
           "state_identity": "5c17e917d53ff55441590b3c276d81eb562f4b31e31e629e057680730d462cb9"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Les Étoiles"
     },
     "Live Nation": {
@@ -76658,7 +76652,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Live Nation"
     },
     "Los Production": {
@@ -77352,7 +77346,7 @@
           "state_identity": "10b5046bc7192c38a5f22bfa6d6552c7fd82bc1705f9661b0fcf1e4711fcc009"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Los Production"
     },
     "L’Olympia Bruno Coquatrix": {
@@ -77530,10 +77524,10 @@
             "promoters": null,
             "raw_title": "DAKEEZ",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "20:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://www.olympiahall.com/agenda/dakeez/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
@@ -82196,19 +82190,17 @@
             "genre_source": "L’Olympia Bruno Coquatrix",
             "genres_public": null,
             "headliner": "Bon Entendeur",
-            "identity_aliases": [
-              "Bon Entendeur"
-            ],
+            "identity_aliases": null,
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2023/11/bon-entendeur-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": null,
-            "raw_title": "Bon Entendeur",
+            "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": null,
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://www.olympiahall.com/agenda/bon-entendeur/",
@@ -82243,19 +82235,17 @@
             "genre_source": "L’Olympia Bruno Coquatrix",
             "genres_public": null,
             "headliner": "Bon Entendeur",
-            "identity_aliases": [
-              "Bon Entendeur"
-            ],
+            "identity_aliases": null,
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2023/11/bon-entendeur-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": null,
-            "raw_title": "Bon Entendeur",
+            "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": null,
             "tags": null,
             "ticket_status": null,
             "ticket_url": "https://www.olympiahall.com/agenda/bon-entendeur/",
@@ -83416,7 +83406,7 @@
           "state_identity": "969e86060bfbf69c27623ad1cfb4d34f5a06fde44def11821fe6e64804044054"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "L’Olympia Bruno Coquatrix"
     },
     "New Morning": {
@@ -86090,7 +86080,7 @@
           "state_identity": "15f6177c1bb725b36bb1d9f9bebedc1db0a0991ff746a259bacc025af276d208"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "New Morning"
     },
     "Nouveau Casino": {
@@ -86883,7 +86873,7 @@
           "state_identity": "b6291222780cff48081e6aefb17268c0cafc16f614c378b26bed7ffb276db8f5"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Nouveau Casino"
     },
     "On the RoaD Again / ORDA": {
@@ -86973,7 +86963,7 @@
           "state_identity": "baf16b1e0fb38384a2c95841644bf8b1aa09b90d4e5a7c88cb8321915371d2d1"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "On the RoaD Again / ORDA"
     },
     "Persona Grata": {
@@ -88422,7 +88412,7 @@
           "state_identity": "ed00cbfbaea9e2243c56a3210ff6c2e1f2aff9315c913ff5d1ff53d0c596e79c"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Persona Grata"
     },
     "Petit Bain": {
@@ -90037,7 +90027,7 @@
           "state_identity": "05aba48b57093eaf7ca5a22bf67e185c0ae09f9c376bfe45003a2d493b9a5937"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Petit Bain"
     },
     "Plénitude Arena": {
@@ -90687,7 +90677,7 @@
           "state_identity": "5519fa10dcaf536ce3f152137b781a0f78ca010070a4f4b772ac15ebdbd6ad60"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Plénitude Arena"
     },
     "Point Éphémère": {
@@ -91525,7 +91515,6 @@
             "genres_public": null,
             "headliner": "LAEL NEALE",
             "identity_aliases": [
-              "LAEL NEALE + Cate Kennan",
               "LAEL NEALE"
             ],
             "image_source": "Point Éphémère",
@@ -91536,7 +91525,7 @@
             "promoters": [
               "Vedettes"
             ],
-            "raw_title": "LAEL NEALE + Cate Kennan",
+            "raw_title": "LAEL NEALE",
             "series_name": null,
             "sold_out": false,
             "start_time": "20:00",
@@ -91741,7 +91730,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Point Éphémère"
     },
     "Radical Production": {
@@ -91963,7 +91952,7 @@
               "The Tallest Man On Earth"
             ],
             "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-12-15/f5a61616-6f05-4364-ba8e-7c8a1680dcd7.jpg?rect=0%2C0%2C1080%2C1080",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-09-04/dad5b7a2-20de-4c02-9620-4c508d72d6c7.jpg?rect=0%2C0%2C1080%2C1080",
             "openers": [
               "Sofia HK"
             ],
@@ -92731,12 +92720,12 @@
           "state_identity": "10f5008cd9e90ce8b8d8ea477bc5e6799d1cc88d7cf683b7329f67bd9e110628"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Radical Production"
     },
     "Rock en Seine": {
       "events": [],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Rock en Seine"
     },
     "Salle Pleyel": {
@@ -92748,7 +92737,7 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "department": "75",
             "event_title": null,
             "event_type": null,
@@ -92789,9 +92778,9 @@
             "ticket_url": "https://www.sallepleyel.com/evenement/sebastien-tellier/",
             "venue": "Salle Pleyel"
           },
-          "first_seen": "2026-08-20T11:02:59Z",
-          "public_id": "0fdeed1e21f91dc5",
-          "state_identity": "0fdeed1e21f91dc536f71289ce52955f226e0cd7774165c965acdc8aa18110dc"
+          "first_seen": "2026-09-01T13:15:20Z",
+          "public_id": "4d45c1c8cb07698b",
+          "state_identity": "4d45c1c8cb07698b915f9f4a5571dd5343115f8462bb8168a6c6cd58a80d1733"
         },
         {
           "event": {
@@ -96444,7 +96433,7 @@
           "state_identity": "f5c12e948f2e3ff6d86869592dac086d4e5221fcc624c9e14f1e3754f923f599"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Salle Pleyel"
     },
     "Stade de France": {
@@ -97400,7 +97389,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Stade de France"
     },
     "Sunset/Sunside": {
@@ -97452,53 +97441,6 @@
           "first_seen": "2026-10-30T18:06:11Z",
           "public_id": "bb9b3c51489aa653",
           "state_identity": "bb9b3c51489aa653c3b9a6364b6b3e1ddcb34f360e6e0becfc9836dc8ab3a1b9"
-        },
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-15",
-            "department": "75",
-            "event_title": "Thomas Echols « Hommage à Barry Harris\"",
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": "Jazz Be Bop",
-            "genre_evidence": [
-              {
-                "raw": "Jazz Be Bop",
-                "source": "Sunset/Sunside"
-              }
-            ],
-            "genre_method": "source_mapping",
-            "genre_public": "Jazz / Blues",
-            "genre_source": "Sunset/Sunside",
-            "genres_public": null,
-            "headliner": "Thomas Echols",
-            "identity_aliases": [
-              "Thomas Echols « Hommage à Barry Harris\""
-            ],
-            "image_source": "Sunset/Sunside",
-            "image_url": "https://img.mapado.net/2026/10/30/6ae47519e8ad5-ov-00432.jpeg_thumbs/340-340.jpeg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": "Thomas Echols « Hommage à Barry Harris\"",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "19:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://billetterie.sunset-sunside.com/event/866461-thomas-echols-hommage-a-barry-harris",
-            "venue": "Sunset/Sunside — Sunside"
-          },
-          "first_seen": "2026-10-30T18:06:11Z",
-          "public_id": "fccbe7b92af8569e",
-          "state_identity": "fccbe7b92af8569e4d03e22607f3b5e2a358bf169be91b239f658ca3079beb49"
         },
         {
           "event": {
@@ -106194,7 +106136,7 @@
           "state_identity": "248a3b367b983a7188b14c2ba8c4cd53ec4b5d3849338294086b5b98f8e7cb17"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Sunset/Sunside"
     },
     "Supersonic": {
@@ -108686,7 +108628,7 @@
             "headliner": "Revolution Above Disorder",
             "identity_aliases": [
               "Revolution Above Disorder + SIZ",
-              "Revolution Above Disorder + SIZ + Marée Haute"
+              "Revolution Above Disorder"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-12-04/71fde2d8-4f6f-4f66-ab28-0ae42bfacafa.jpg?rect=342%2C0%2C1365%2C1365",
@@ -108768,9 +108710,7 @@
             "authoritative_billing": false,
             "category": null,
             "city": "Paris",
-            "co_headliners": [
-              "paō"
-            ],
+            "co_headliners": null,
             "date": "2027-02-13",
             "department": "75",
             "event_title": null,
@@ -108796,7 +108736,7 @@
               "Alias Production",
               "Supersonic"
             ],
-            "raw_title": "Oscar Lindsey + paō",
+            "raw_title": "Oscar Lindsey",
             "series_name": null,
             "sold_out": false,
             "start_time": "19:00",
@@ -110644,7 +110584,7 @@
           "state_identity": "e6bfc357b4055091699757db7bcc3a4725152866e3bb65bf27de71fb0e269753"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Supersonic"
     },
     "U-Turn Touring": {
@@ -110699,7 +110639,7 @@
           "state_identity": "18f75479f16e8020c8a62da7d4eee79a00f21d63912fc044a5ec7aff2f0d45db"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "U-Turn Touring"
     },
     "Vedettes": {
@@ -111349,7 +111289,6 @@
             "genres_public": null,
             "headliner": "LAEL NEALE",
             "identity_aliases": [
-              "LAEL NEALE + Cate Kennan",
               "LAEL NEALE"
             ],
             "image_source": "Point Éphémère",
@@ -111360,7 +111299,7 @@
             "promoters": [
               "Vedettes"
             ],
-            "raw_title": "LAEL NEALE + Cate Kennan",
+            "raw_title": "LAEL NEALE",
             "series_name": null,
             "sold_out": false,
             "start_time": "20:00",
@@ -111832,7 +111771,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Vedettes"
     },
     "VeryShow": {
@@ -112043,7 +111982,7 @@
               "OUIDAD"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/Ouidad-1800x1800-1.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/Ouidad-1800x1800-1.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -114574,7 +114513,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "VeryShow"
     },
     "Zouave": {
@@ -115282,7 +115221,7 @@
           "state_identity": "e96c1d0fda86f8b9579182bfbfd454bea279d4a77166c480a7de5ee0cbc18b54"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Zouave"
     },
     "Élysée Montmartre": {
@@ -116016,22 +115955,20 @@
             "genre_public": "Electronic",
             "genre_source": "Bandcamp",
             "genres_public": null,
-            "headliner": "Charlotte Adigéry & Bolis Pupul",
-            "identity_aliases": [
-              "Charlotte Adigéry & Bolis Pupul"
-            ],
+            "headliner": "CHARLOTTE ADIGÉRY & BOLIS PUPUL",
+            "identity_aliases": null,
             "image_source": "Élysée Montmartre",
             "image_url": "https://www.elyseemontmartre.com/wp-content/uploads/sites/2/bolis-charlotte-adigery-elysee-montmartre.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": null,
-            "raw_title": "Charlotte Adigéry & Bolis Pupul",
+            "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "18:30",
+            "start_time": null,
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": null,
             "ticket_url": "https://www.elyseemontmartre.com/fr/programmation/charlotte-adigery-bolis-pupul/",
             "venue": "Élysée Montmartre"
           },
@@ -117583,10 +117520,10 @@
           "state_identity": "b17be160cdf51b4b9dd4e4a2222d2a7356891f0f4c960b7279f9780ee487eb97"
         }
       ],
-      "last_successful_at": "2026-12-15T17:03:32Z",
+      "last_successful_at": "2026-12-15T19:06:57Z",
       "source_name": "Élysée Montmartre"
     }
   },
-  "updated_at": "2026-12-15T17:03:32Z",
+  "updated_at": "2026-12-15T19:06:57Z",
   "version": 1
 }
