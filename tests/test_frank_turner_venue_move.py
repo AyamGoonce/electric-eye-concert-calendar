@@ -63,6 +63,27 @@ class VenueMoveTests(unittest.TestCase):
             },
         )
 
+    def test_reviewed_same_day_venue_duplicates(self):
+        for date, bill, old, new in (
+            ("2026-12-17", "Bragolin + Carrellee", "Le Chinois", "Point Éphémère"),
+            ("2027-03-07", "Sasha Keable", "Élysée Montmartre", "L'Olympia Bruno Coquatrix"),
+            ("2027-03-27", "Brooke Combe", "Supersonic Records", "La Bellevilloise"),
+            ("2027-01-21", "You Said Strange", "Le Bal Chavaux", "Bal Chavaux"),
+            ("2027-06-06", "Phoebe Bridgers", "Festival We Love Green", "We Love Green"),
+            ("2027-07-15", "The Strokes", "OFF TRACK - Hippodrome ParisLongchamp", "Hippodrome de Longchamp"),
+        ):
+            with self.subTest(bill=bill):
+                rows = [event(date=date, bill=bill, venue=old, source="DICE"),
+                        event(date=date, bill=bill, venue=new, source=new)]
+                result = deduplicate_events(rows)
+                self.assertEqual(len(result), 1)
+                self.assertEqual(result[0].venue, new)
+
+    def test_unverified_cross_venue_pair_remains_separate(self):
+        rows = [event(date="2027-02-06", bill="Tommy Lefroy", venue=venue)
+                for venue in ("Les Étoiles", "Le Hasard Ludique")]
+        self.assertEqual(len(deduplicate_events(rows)), 2)
+
     def test_repeat_runs_and_duplicate_stale_sources_are_idempotent(self):
         result = deduplicate_events([
             event(), event(source="Alhambra"), event(venue="Bataclan", source="Bataclan"),
