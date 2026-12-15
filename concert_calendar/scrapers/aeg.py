@@ -287,6 +287,31 @@ def find_ticket_url(event_details, detail_url):
     return detail_url
 
 
+def normalize_reviewed_festival(event):
+    """Correct a verified festival sold through an artist-specific AEG page."""
+    from urllib.parse import urlparse
+    url = urlparse(event.ticket_url or "")
+    if (event.date[:10] == "2026-12-19"
+            and url.hostname in {"shotgun.live", "www.shotgun.live", "r.shotgun.live"}
+            and url.path.rstrip("/").split("/")[-1] == "organik-xxl-2026-indoor"):
+        event.identity_aliases = list(dict.fromkeys([*(event.identity_aliases or []), event.headliner]))
+        event.headliner = "Organïk XXL 2026 – Indoor"
+        event.festival_name = event.headliner
+        event.event_title = event.headliner
+        event.venue = "Parc des Expositions Paris Nord Villepinte"
+        event.city, event.department = "Villepinte", "93"
+        event.start_time = "18:00"
+        event.genre = "Electronic"
+        event.performers = ["6EJOU", "AISHA", "ANXHELA", "ECZODIA", "HYSTA",
+                            "KROWDEXX", "TOZA", "LESSSS", "DJ Mad Dog", "OMAKS",
+                            "Todiefor", "NØNAME", "Toxic Machinery", "Emma Ollivary",
+                            "DJ RATZ", "IOSIO", "MEDUSA", "PEAKSOU", "Varya Karpova"]
+        event.co_headliners = list(event.performers)
+        event.openers = None
+        event.authoritative_billing = True
+    return event
+
+
 def parse_detail_page(detail_url, headliner):
     """
     Expand one AEG artist/event page into individual ConcertEvent
@@ -386,6 +411,7 @@ def parse_detail_page(detail_url, headliner):
             image_source=SOURCE_NAME if image_url else None,
         )
 
+        normalize_reviewed_festival(event)
         events.append(event)
 
     return events
