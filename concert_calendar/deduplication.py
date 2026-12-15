@@ -236,6 +236,8 @@ REVIEWED_EVENT_TITLES = {
 # These relocations were individually reviewed against current authoritative
 # listings.  The key is deliberately date + artist + old/new canonical venue.
 REVIEWED_EVENT_MOVES = (
+    # Live Nation event and Eventim/Fnac all confirm Hasard Ludique.
+    ("2027-02-06", "tommy lefroy", "Les Étoiles", "Le Hasard Ludique"),
     # Current official Point Éphémère programme confirms the December 17 bill.
     ("2026-12-17", "bragolin + carrellee", "Le Chinois", "Point Éphémère"),
     # Both venues explicitly confirm transfer to Olympia on the same date.
@@ -261,6 +263,14 @@ REVIEWED_EVENT_MOVES = (
 # Individually reviewed same-event bills.  These are deliberately scoped by
 # date, canonical venue, and the complete set of source-card artist identities.
 REVIEWED_EVENT_BILLS = (
+    {
+        # POPUP agenda and organizer Shotgun listing confirm one programme.
+        "date": "2026-12-19",
+        "venue": "Le Pop-Up du Label",
+        "artists": ("obsessions moon", "obsessionsmoon: a night of synth au popup!"),
+        "headliner": "Obsessions Moon",
+        "openers": ["Polyphone", "Bleue", "BUBS", "Yamajoy", "Dorian Flagrant"],
+    },
     {
         # The official Gaîté Lyrique listing and DICE #58 are one performance.
         # The venue's 15 December 2026 programme explicitly names La Fève,
