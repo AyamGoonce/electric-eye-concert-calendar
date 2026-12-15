@@ -72,6 +72,30 @@ class QuarantineTests(unittest.TestCase):
         self.assertEqual(audit["populated"], 1)
         self.assertEqual(sum(audit["blank_reasons"].values()), 0)
 
+    def test_genre_sync_respects_expired_state_but_rejects_missing_live_identity(self):
+        from concert_calendar.event_state import synchronize_state_genres, PAST_RETENTION
+        now = datetime(2026, 12, 15, tzinfo=timezone.utc)
+        expired = event("Historical Artist")
+        expired.date = (now.date() - PAST_RETENTION - timedelta(days=1)).isoformat()
+        boundary = event("Boundary Artist")
+        boundary.date = (now.date() - PAST_RETENTION).isoformat()
+        future = event("Future Artist")
+        future.date = "2027-02-25"
+        events = [expired, boundary, future]
+        state, quarantined = reconcile_state_quarantining_collisions(events, None, now=now)
+        self.assertFalse(quarantined)
+        self.assertNotIn(expired._state_identity, state["events"])
+        self.assertIn(boundary._state_identity, state["events"])
+        for item in events:
+            item.genre_public = "Jazz"
+        synchronize_state_genres(events, state, now=now)
+        self.assertNotIn(expired._state_identity, state["events"])
+        self.assertEqual(state["events"][boundary._state_identity]["genre"], "Jazz")
+        self.assertEqual(state["events"][future._state_identity]["genre"], "Jazz")
+        del state["events"][future._state_identity]
+        with self.assertRaisesRegex(EventStateError, "Missing in-window state record"):
+            synchronize_state_genres(events, state, now=now)
+
     def test_empty_after_quarantine_is_fatal(self):
         now=datetime(2026,10,16,tzinfo=timezone.utc)
         with self.assertRaisesRegex(EventStateError, "All events were quarantined"):

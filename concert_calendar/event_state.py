@@ -802,6 +802,21 @@ def reconcile_state(
     return validate_state(state)
 
 
+def synchronize_state_genres(events, candidate_state, *, now):
+    """Update genres for records inside the existing state retention window."""
+    cutoff = (now.astimezone(timezone.utc).date() - PAST_RETENTION).isoformat()
+    for event in events:
+        key = event._state_identity
+        record = candidate_state["events"].get(key)
+        if record is None:
+            if event.date[:10] < cutoff:
+                continue
+            raise EventStateError(f"Missing in-window state record for {event.headliner}: {key}")
+        if record["public_id"] != event._public_id or record["date"] != event.date[:10]:
+            raise EventStateError(f"State identity mismatch for {event.headliner}: {key}")
+        record["genre"] = event.genre_public or ""
+
+
 def build_change_report(
     events: list[ConcertEvent], previous: dict | None, current: dict, *, now: datetime
 ) -> dict:
