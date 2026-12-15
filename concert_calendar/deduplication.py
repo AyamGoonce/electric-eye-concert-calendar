@@ -3240,6 +3240,10 @@ def deduplicate_events(
 ) -> list[ConcertEvent]:
     """Collapse exact and explicitly reconcilable duplicate concerts."""
 
+    # Canonicalize reviewed venue aliases before constructing exact event keys.
+    for event in events:
+        if resolve_venue_name(event.venue, event.city) is not None:
+            normalize_event_venue(event)
     _mark_reviewed_wrapper_semantics(events)
     apply_structured_performer_semantics(events)
     apply_reviewed_artist_billings(
