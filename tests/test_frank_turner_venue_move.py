@@ -79,10 +79,33 @@ class VenueMoveTests(unittest.TestCase):
                 self.assertEqual(len(result), 1)
                 self.assertEqual(result[0].venue, new)
 
-    def test_unverified_cross_venue_pair_remains_separate(self):
+    def test_reviewed_tommy_lefroy_venue_conflict(self):
         rows = [event(date="2027-02-06", bill="Tommy Lefroy", venue=venue)
                 for venue in ("Les Étoiles", "Le Hasard Ludique")]
+        result = deduplicate_events(rows)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0].venue, "Le Hasard Ludique")
+
+    def test_unverified_cross_venue_pair_remains_separate(self):
+        rows = [event(date="2027-02-07", bill="Tommy Lefroy", venue=venue)
+                for venue in ("Les Étoiles", "Le Hasard Ludique")]
         self.assertEqual(len(deduplicate_events(rows)), 2)
+
+    def test_reviewed_title_and_clock_duplicates(self):
+        for day, venue, first, second, clock in (
+            ("2026-12-19", "Le Pop-Up du Label", "Obsessions Moon", "ObsessionsMoon: A Night Of Synth au Popup!", "20:00"),
+            ("2026-12-18", "Le Pop-Up du Label", "mstrklsh #1", "MSTRKLSH #1 avec The Velvet Brothers + Ppin Platine", "23:00"),
+            ("2027-02-15", "La Gaîté Lyrique", "The Tallest Man On Earth", "The Tallest Man On Earth (Just Beyond Endless Mountain)", "19:30"),
+            ("2027-12-11", "Le Trianon", "Camel Power Club", "Camel Power Club in Paris", "20:00"),
+            ("2027-03-20", "La Maroquinerie", "Burning Heads", "Burning Heads", "20:00"),
+        ):
+            with self.subTest(bill=first):
+                a = event(date=day, venue=venue, bill=first, source=venue)
+                b = event(date=day, venue=venue, bill=second, source="DICE")
+                a.start_time, b.start_time = "19:30", "20:00"
+                result = deduplicate_events([a,b])
+                self.assertEqual(len(result), 1)
+                self.assertEqual(result[0].start_time, clock)
 
     def test_repeat_runs_and_duplicate_stale_sources_are_idempotent(self):
         result = deduplicate_events([
