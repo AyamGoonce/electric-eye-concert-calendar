@@ -907,8 +907,8 @@ def build(args) -> int:
         )
         # State reconciliation assigned routes before final genre enrichment.
         # Synchronize only the genre field; keep all identity metadata intact.
-        for event in events:
-            candidate_state["events"][event._state_identity]["genre"] = event.genre_public or ""
+        from concert_calendar.event_state import synchronize_state_genres
+        synchronize_state_genres(events, candidate_state, now=now)
         # Quarantine applies to retained-source checks as well as fresh data.
         valid_retained_snapshots = {
             source: [
