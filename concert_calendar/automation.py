@@ -865,21 +865,6 @@ def build(args) -> int:
     print("PHASE START | content_index_enrichment", flush=True)
     phase_started = time.perf_counter()
     enrich_events(events, content_index)
-    # Artist-specific editorial genre evidence is available only after the
-    # Blogger index is built. It may fill empty genres, but never rewrite
-    # explicit source taxonomy or event billing roles.
-    from concert_calendar.genre_editorial import enrich_unclassified_with_editorial_genres
-    pipeline_report = replace(
-        pipeline_report,
-        genre_report=enrich_unclassified_with_editorial_genres(
-            events, content_index, pipeline_report.genre_report,
-        ),
-    )
-    from concert_calendar.genre_research_cache import enrich_from_research_cache
-    pipeline_report = replace(
-        pipeline_report,
-        genre_report=enrich_from_research_cache(events, pipeline_report.genre_report),
-    )
     content_result = write_assets(output_dir, content_index)
     print(f"PHASE COMPLETE | content_index_enrichment | elapsed={max(0.0, time.perf_counter() - phase_started):.2f}s", flush=True)
     print("PHASE START | state_export", flush=True)
@@ -896,6 +881,34 @@ def build(args) -> int:
             events, previous_state, now=now,
             previous_public_events=published_events,
         )
+        # Rebuild genre evidence on the surviving inventory after quarantine.
+        # This also prevents an excluded performance from supplying consensus
+        # evidence to a different surviving performance.
+        if quarantined:
+            from concert_calendar.genres import enrich_event_genres
+            pipeline_report = replace(
+                pipeline_report, final_count=len(events),
+                genre_report=enrich_event_genres(events),
+            )
+        # Artist-specific editorial genre evidence is available only after the
+        # Blogger index is built. It may fill empty genres, but never rewrite
+        # explicit source taxonomy or event billing roles.
+        from concert_calendar.genre_editorial import enrich_unclassified_with_editorial_genres
+        pipeline_report = replace(
+            pipeline_report,
+            genre_report=enrich_unclassified_with_editorial_genres(
+                events, content_index, pipeline_report.genre_report,
+            ),
+        )
+        from concert_calendar.genre_research_cache import enrich_from_research_cache
+        pipeline_report = replace(
+            pipeline_report,
+            genre_report=enrich_from_research_cache(events, pipeline_report.genre_report),
+        )
+        # State reconciliation assigned routes before final genre enrichment.
+        # Synchronize only the genre field; keep all identity metadata intact.
+        for event in events:
+            candidate_state["events"][event._state_identity]["genre"] = event.genre_public or ""
         # Quarantine applies to retained-source checks as well as fresh data.
         valid_retained_snapshots = {
             source: [

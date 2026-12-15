@@ -53,6 +53,25 @@ class QuarantineTests(unittest.TestCase):
         with self.assertRaises(SourceStateError):
             validate_retained_identities([current], state, {"WRONG_SOURCE":[snapshot]})
 
+    def test_genre_accounting_rebuilt_after_quarantine(self):
+        from concert_calendar.genres import enrich_event_genres
+        from concert_calendar.genre_release_audit import genre_release_audit
+        now = datetime(2026, 10, 16, tzinfo=timezone.utc)
+        events = [event("Erykah Badu"), event("Erykah Badu"), event("Other Artist")]
+        events[0].genre = "Jazz"
+        events[2].genre = "Rock"
+        stale = enrich_event_genres(events)
+        state, quarantined = reconcile_state_quarantining_collisions(events, None, now=now)
+        self.assertTrue(quarantined)
+        self.assertEqual(len(events), 1)
+        with self.assertRaisesRegex(ValueError, "Genre accounting mismatch"):
+            genre_release_audit(events, stale, [])
+        report = enrich_event_genres(events)
+        audit = genre_release_audit(events, report, [])
+        self.assertEqual(audit["total"], 1)
+        self.assertEqual(audit["populated"], 1)
+        self.assertEqual(sum(audit["blank_reasons"].values()), 0)
+
     def test_empty_after_quarantine_is_fatal(self):
         now=datetime(2026,10,16,tzinfo=timezone.utc)
         with self.assertRaisesRegex(EventStateError, "All events were quarantined"):
