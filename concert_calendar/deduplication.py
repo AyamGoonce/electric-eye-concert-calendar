@@ -3240,8 +3240,12 @@ def deduplicate_events(
 ) -> list[ConcertEvent]:
     """Collapse exact and explicitly reconcilable duplicate concerts."""
 
+    # Apply the same reviewed festival correction to retained source rows.
+    from concert_calendar.scrapers.aeg import normalize_reviewed_festival
     # Canonicalize reviewed venue aliases before constructing exact event keys.
     for event in events:
+        if "AEG Presents France" in (event.source_names or []):
+            normalize_reviewed_festival(event)
         if resolve_venue_name(event.venue, event.city) is not None:
             normalize_event_venue(event)
     _mark_reviewed_wrapper_semantics(events)
