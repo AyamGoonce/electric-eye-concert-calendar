@@ -1,4 +1,8 @@
 import re
+import json
+import time
+from pathlib import Path
+from dataclasses import asdict
 import unicodedata
 from datetime import date, datetime
 
@@ -19,7 +23,10 @@ REQUEST_TIMEOUT = 30
 REST_PER_PAGE = 100
 MAX_REST_PAGES = 10
 HEADERS = {"User-Agent": "Mozilla/5.0 AppleWebKit/537.36 Safari/537.36"}
-REST_FIELDS = "id,slug,link,date,format,genre,status-event,title"
+REST_FIELDS = "id,slug,link,date,modified,format,genre,status-event,title"
+DETAIL_CACHE_PATH = Path("output/etoiles-detail-cache-v1.json")
+DETAIL_CACHE_TTL = 24 * 60 * 60
+NEAR_DETAIL_CACHE_TTL = 3 * 60 * 60
 
 MONTHS = {
     "jan": 1, "janv": 1, "janvier": 1,
@@ -250,8 +257,70 @@ def parse_detail_page(html, post, *, today=None):
     return events
 
 
-def load_events(today=None):
+
+def _read_detail_cache(path):
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+        return value if isinstance(value, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _write_detail_cache(path, value):
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+        temporary.replace(path)
+    except OSError as exc:
+        print(f"Les Étoiles detail cache write failed: {exc}")
+
+
+def _detail_cache_key(post):
+    modified = post.get("modified")
+    if not isinstance(modified, str):
+        return None
+    try:
+        datetime.fromisoformat(modified.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return json.dumps([post["id"], post.get("date"), modified, post.get("link"),
+                       post.get("title"), post.get("format"), post.get("status-event")],
+                      sort_keys=True, ensure_ascii=False)
+
+
+def _cached_detail_events(entry, post, today):
+    if not isinstance(entry, dict):
+        return None
+    stamp, rows = entry.get("fetched_at"), entry.get("events")
+    if type(stamp) not in (int, float) or not isinstance(rows, list) or not rows:
+        return None
+    try:
+        events = [ConcertEvent(**row) for row in rows]
+        dates = [date.fromisoformat(event.date) for event in events]
+        if len(set(dates)) != len(dates) or any(
+            event.venue != SOURCE_NAME or event.city != "Paris"
+            or event.department != "75" or event.ticket_url != post["link"]
+            or not isinstance(event.headliner, str) or not event.headliner
+            or not re.fullmatch(r"\d{1,2}:\d{2}", event.start_time or "")
+            for event in events
+        ):
+            return None
+    except (TypeError, ValueError, AttributeError):
+        return None
+    near = any(0 <= (day - today).days <= 2 for day in dates)
+    ttl = NEAR_DETAIL_CACHE_TTL if near else DETAIL_CACHE_TTL
+    if not 0 <= time.time() - stamp < ttl:
+        return None
+    return events
+
+
+def load_events(today=None, *, cache_path=None):
     today = today or date.today()
+    cache_path = DETAIL_CACHE_PATH if cache_path is None else cache_path
+    cache = _read_detail_cache(cache_path)
+    fresh_cache = {}
+    hits = requests_made = 0
     session = requests.Session()
     format_terms = _fetch_terms(session, REST_FORMATS_URL, context="format taxonomy")
     concert_id = _term_id(format_terms, "concert", required=True)
@@ -278,15 +347,25 @@ def load_events(today=None):
         detail_url = post.get("link")
         if not isinstance(detail_url, str) or not detail_url.startswith(f"{BASE_URL}evenement/"):
             raise EtoilesScraperError(f"Malformed Les Étoiles detail URL for post {post['id']}")
-        print(f"Downloading Les Étoiles concert detail: {detail_url}")
-        response = session.get(detail_url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
-        response.raise_for_status()
-        parsed = parse_detail_page(
-            response.text,
-            post,
-            today=today,
-        )
+        cache_key = _detail_cache_key(post)
+        entry = cache.get(cache_key) if cache_key else None
+        parsed = _cached_detail_events(entry, post, today)
+        if parsed is not None:
+            hits += 1
+            fresh_cache[cache_key] = entry
+        else:
+            requests_made += 1
+            print(f"Downloading Les Étoiles concert detail: {detail_url}")
+            response = session.get(detail_url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+            response.raise_for_status()
+            # Retain all validated dates so historical posts can be cached too.
+            parsed = parse_detail_page(response.text, post, today=date.min)
+            if cache_key and parsed:
+                fresh_cache[cache_key] = {"fetched_at": time.time(),
+                                          "events": [asdict(event) for event in parsed]}
         for event in parsed:
+            if date.fromisoformat(event.date) < today:
+                continue
             key = (event.date, fold(event.headliner), event.start_time)
             events.setdefault(key, event)
 
@@ -295,5 +374,8 @@ def load_events(today=None):
         key=lambda event: (event.date, fold(event.headliner), event.start_time or ""),
     )
     result = discard_repeated_generic_images(result)
+    if fresh_cache or cache:
+        _write_detail_cache(cache_path, fresh_cache)
+    print(f"Les Étoiles detail cache | hits={hits} | requests={requests_made} | saved={len(fresh_cache)}")
     print(f"Created {len(result)} Les Étoiles ConcertEvent records")
     return result
