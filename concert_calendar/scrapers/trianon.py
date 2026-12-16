@@ -254,8 +254,12 @@ def _load_events(session, cache_path):
         entry = cache.get(key)
         stamp = entry.get("fetched_at") if isinstance(entry, dict) else None
         return stamp if type(stamp) in (int, float) else 0
-    for card in sorted(cards, key=refresh_order):
-        event = parse_card(card, session, cache=cache, fresh_cache=fresh_cache, stats=stats)
+    parsed = {}
+    for index in sorted(range(len(cards)), key=lambda index: refresh_order(cards[index])):
+        parsed[index] = parse_card(cards[index], session, cache=cache, fresh_cache=fresh_cache, stats=stats)
+    # Preserve the programme's original ordering and duplicate precedence.
+    for index in range(len(cards)):
+        event = parsed[index]
         if event:
             events_by_key.setdefault(event_key(event), event)
     events = list(events_by_key.values())
