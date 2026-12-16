@@ -686,8 +686,28 @@ def build_genre_index(
                     "sources": sorted(sources),
                 })
 
+    # Compact canonical artist crosswalk for review archives. Keep direct
+    # display genres separate from hierarchical filter membership.
+    review_genres = {}
+    for slug, entry in (content_index or {}).get("artists", {}).items():
+        name = (entry.get("n") or "").strip()
+        key = normalize_artist(name)
+        if not key or key in hidden_artist_keys or key in ambiguous_names:
+            continue
+        direct = sorted(
+            (row["name"] for row in output_genres
+             if name in row["directArtists"]),
+            key=str.casefold,
+        )
+        membership = sorted(
+            (row["name"] for row in output_genres if name in row["artists"]),
+            key=str.casefold,
+        )
+        review_genres[slug] = {"direct": direct, "filter": membership}
+
     return {
         "version": 1,
+        "reviewGenres": review_genres,
         "source": "concert_calendar/genre_mappings.json",
         "genreCount": len(output_genres),
         "resolvedArtistCount": len(resolved_identity_keys),
