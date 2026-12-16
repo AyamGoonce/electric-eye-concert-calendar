@@ -490,6 +490,26 @@ class GenreIndexEvidenceTests(unittest.TestCase):
             relationships.assert_not_called()
         self.assertEqual({"Jazz"}, self.genres_for(index, "Relationship Example"))
 
+    def test_mapping_capitalization_uses_canonical_editorial_name(self):
+        artists = {"mathieu-des-longchamps": {
+            "n": "Mathieu des Longchamps", "ar": [0], "identity": {},
+        }}
+        articles = [article("Mathieu des Longchamps @ Venue",
+                            ["Chanson Française"], ["mathieu-des-longchamps"],
+                            "concert_review")]
+        with tempfile.TemporaryDirectory() as tmp:
+            mappings = Path(tmp) / "mappings.json"
+            mappings.write_text(json.dumps({"artists": [{
+                "artist": "MATHIEU DES LONGCHAMPS",
+                "genre": "Chanson Française / Variétés",
+            }]}), encoding="utf-8")
+            with patch("concert_calendar.genre_index.resolve_musicbrainz_genres",
+                       return_value={}):
+                index = build_genre_index(mappings_path=mappings,
+                                          content_index=make_content_index(artists, articles))
+        self.assertIn("Chanson Française", self.genres_for(index, "Mathieu des Longchamps"))
+        self.assertFalse(self.genres_for(index, "MATHIEU DES LONGCHAMPS"))
+
     def test_phrase_matching_uses_token_boundaries(self):
         self.assertTrue(
             normalized_phrase_in_text(
