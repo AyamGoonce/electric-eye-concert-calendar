@@ -415,6 +415,101 @@ class GenreIndexEvidenceTests(unittest.TestCase):
         self.assertIn("Punk", nyhc_parents)
 
 
+    def test_single_artist_review_accepts_canonical_alias_billing(self):
+        artists = {
+            "little-steven-van-zandt": {
+                "n": '"Little" Steven Van Zandt',
+                "al": ["Little Steven and The Disciples of Soul"],
+                "ar": [0],
+                "identity": {"genres": []},
+            },
+        }
+        articles = [article(
+            "Little Steven and The Disciples of Soul @ La Cigale",
+            ["Garage Rock", "Soul"],
+            ["little-steven-van-zandt"],
+            "concert_review",
+        )]
+        index = self.build(artists, articles)
+        self.assertIn("Garage Rock", self.genres_for(index, '"Little" Steven Van Zandt'))
+        self.assertIn("Soul", self.genres_for(index, '"Little" Steven Van Zandt'))
+
+    def test_alias_does_not_bypass_multi_artist_or_playlist_guard(self):
+        artists = {
+            "alias-example": {
+                "n": "Canonical Example",
+                "al": ["Alternate Billing"],
+                "ar": [0, 1],
+                "identity": {"genres": []},
+            },
+        }
+        articles = [
+            article("Alternate Billing @ Venue", ["Country"],
+                    ["alias-example", "other-act"], "concert_review"),
+            article("Alternate Billing playlist", ["Metal"],
+                    ["alias-example"], "playlist"),
+        ]
+        index = self.build(artists, articles)
+        self.assertNotIn("Country", self.genres_for(index, "Canonical Example"))
+        self.assertNotIn("Metal", self.genres_for(index, "Canonical Example"))
+
+    def test_genre_provenance_distinguishes_identity_and_article_labels(self):
+        artist = "Provenance Example"
+        artists = {"provenance-example": {
+            "n": artist, "ar": [0], "identity": {"genres": ["Rock"]},
+        }}
+        articles = [article("Provenance Example @ Venue", ["Soul"],
+                            ["provenance-example"], "concert_review")]
+        evidence = self.build(artists, articles)["diagnostics"]["genreEvidence"][artist]
+        self.assertEqual(["content_identity"], evidence["Rock"])
+        self.assertEqual(["electric_eye_article"], evidence["Soul"])
+        articles[0]["l"] = []
+        evidence = self.build(artists, articles)["diagnostics"]["genreEvidence"][artist]
+        self.assertNotIn("Soul", evidence)
+
+    def test_relationship_genres_do_not_replace_exact_artist_evidence(self):
+        artists = {"relationship-example": {
+            "n": "Relationship Example", "ar": [], "identity": {},
+        }}
+        with tempfile.TemporaryDirectory() as tmp:
+            mappings = Path(tmp) / "mappings.json"
+            mappings.write_text(json.dumps({"artists": []}), encoding="utf-8")
+            with (
+                patch("concert_calendar.genre_index.resolve_musicbrainz_genres",
+                      return_value={"relationship example": {
+                          "genres": [], "musicbrainz_id": "test-id"}}),
+                patch("concert_calendar.genre_index.musicbrainz_relationship_genres",
+                      return_value={"genres": ["Metal"]}) as relationships,
+                patch("concert_calendar.genre_index.wikidata_detailed_lookup",
+                      return_value={"genres": ["Jazz"]}),
+                patch("concert_calendar.genre_index.apple_detailed_lookup",
+                      return_value={}),
+            ):
+                index = build_genre_index(mappings_path=mappings,
+                                          content_index=make_content_index(artists, []))
+            relationships.assert_not_called()
+        self.assertEqual({"Jazz"}, self.genres_for(index, "Relationship Example"))
+
+    def test_mapping_capitalization_uses_canonical_editorial_name(self):
+        artists = {"mathieu-des-longchamps": {
+            "n": "Mathieu des Longchamps", "ar": [0], "identity": {},
+        }}
+        articles = [article("Mathieu des Longchamps @ Venue",
+                            ["Chanson Française"], ["mathieu-des-longchamps"],
+                            "concert_review")]
+        with tempfile.TemporaryDirectory() as tmp:
+            mappings = Path(tmp) / "mappings.json"
+            mappings.write_text(json.dumps({"artists": [{
+                "artist": "MATHIEU DES LONGCHAMPS",
+                "genre": "Chanson Française / Variétés",
+            }]}), encoding="utf-8")
+            with patch("concert_calendar.genre_index.resolve_musicbrainz_genres",
+                       return_value={}):
+                index = build_genre_index(mappings_path=mappings,
+                                          content_index=make_content_index(artists, articles))
+        self.assertIn("Chanson Française", self.genres_for(index, "Mathieu des Longchamps"))
+        self.assertFalse(self.genres_for(index, "MATHIEU DES LONGCHAMPS"))
+
     def test_phrase_matching_uses_token_boundaries(self):
         self.assertTrue(
             normalized_phrase_in_text(

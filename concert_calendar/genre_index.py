@@ -251,7 +251,10 @@ def build_genre_index(
         identity_key = normalize_artist(artist)
         artist_names_by_identity.setdefault(identity_key, artist)
         artist_genres.setdefault(identity_key, set()).update(direct_genres)
-        record_sources(artist, direct_genres, "reviewed_mapping")
+        record_sources(
+            artist, direct_genres,
+            "mapping:" + (record.get("evidence_type") or "unspecified"),
+        )
 
         for direct in direct_genres:
             if direct not in genres:
@@ -302,10 +305,12 @@ def build_genre_index(
             direct_genres = set()
 
             identity = artist_record.get("identity") or {}
+            identity_genres = set()
+            article_genres = set()
             for raw in identity.get("genres") or []:
                 canonical = canonicalize_genre_term(raw, taxonomy)
                 if canonical:
-                    direct_genres.add(canonical)
+                    identity_genres.add(canonical)
 
             for article_id in artist_record.get("ar") or []:
                 if not isinstance(article_id, int):
@@ -336,18 +341,32 @@ def build_genre_index(
                     article_artist_count,
                 )
 
+                # Only reviewed aliases belonging to this identity may match
+                # the title. Do not expand through collaborators or members.
+                title_names = [artist, *(artist_record.get("al") or []),
+                               *(identity.get("aliases") or [])]
                 artist_specific = (
                     associated_artist_count == 1
-                    and normalized_phrase_in_text(artist, title)
+                    and article.get("y") != "playlist"
+                    and any(normalized_phrase_in_text(name, title)
+                            for name in title_names if name)
                 )
 
                 if artist_specific:
                     for raw in article.get("l") or []:
-                        if genre_term_is_artist_name_fragment(raw, artist):
+                        # Preserve the canonical-name fragment safeguard.
+                        # A genre occurring inside a longer billing alias
+                        # (e.g. Soul in Disciples of Soul) is not by itself
+                        # evidence that the standalone label names an artist.
+                        if (
+                            genre_term_is_artist_name_fragment(raw, artist)
+                            or any(normalize_artist(raw) == normalize_artist(name)
+                                   for name in title_names if name)
+                        ):
                             continue
                         canonical = canonicalize_genre_term(raw, taxonomy)
                         if canonical:
-                            direct_genres.add(canonical)
+                            article_genres.add(canonical)
                     continue
 
                 # Non-artist-specific articles cannot establish an
@@ -357,10 +376,9 @@ def build_genre_index(
                 # artist.
                 continue
 
-            if not direct_genres:
-                continue
-
-            direct_genres = filter_reviewed_exclusions(artist, direct_genres)
+            identity_genres = filter_reviewed_exclusions(artist, identity_genres)
+            article_genres = filter_reviewed_exclusions(artist, article_genres)
+            direct_genres = identity_genres | article_genres
             if not direct_genres:
                 continue
 
@@ -376,7 +394,8 @@ def build_genre_index(
                 artist_names_by_identity.setdefault(identity_key, artist)
 
             artist_genres[identity_key].update(direct_genres)
-            record_sources(artist, direct_genres, "electric_eye_article")
+            record_sources(artist, identity_genres, "content_identity")
+            record_sources(artist, article_genres, "electric_eye_article")
 
             for direct in new_genres:
                 if direct not in genres:
@@ -392,7 +411,6 @@ def build_genre_index(
     #
     #   Electric Eye evidence
     #       -> MusicBrainz direct
-    #       -> MusicBrainz relationship inheritance
     #       -> Wikidata
     #       -> Apple/iTunes
     #
@@ -495,30 +513,9 @@ def build_genre_index(
 
             remaining.append(artist)
 
-        # 2. MusicBrainz relationship inheritance.
-        next_remaining = []
-
-        for artist in remaining:
-            identity_key = normalize_artist(artist)
-            direct_result = musicbrainz_results.get(identity_key) or {}
-            mbid = direct_result.get("musicbrainz_id")
-
-            if not mbid:
-                next_remaining.append(artist)
-                continue
-
-            relationship_result = musicbrainz_relationship_genres(mbid)
-
-            if apply_external_genres(
-                artist,
-                set(relationship_result.get("genres") or []),
-                "musicbrainz_relationship",
-            ):
-                continue
-
-            next_remaining.append(artist)
-
-        remaining = next_remaining
+        # Relationship metadata is not direct artist genre evidence.
+        # Continue to exact-artist providers instead of inheriting genres
+        # from bandmates, collaborators or associated acts.
 
         # 3. Wikidata.
         next_remaining = []
@@ -553,18 +550,37 @@ def build_genre_index(
         if override.get("hideFromArtistIndex") is True
     }
 
+    # Persistent mappings may use promoter capitalization rather than the
+    # canonical editorial spelling. Emit the indexed name for exact normalized
+    # matches, without merging distinct identities or guessing aliases.
+    canonical_names = {}
+    ambiguous_names = set()
+    for entry in (content_index or {}).get("artists", {}).values():
+        name = (entry.get("n") or "").strip()
+        key = normalize_artist(name)
+        if key in canonical_names and canonical_names[key] != name:
+            ambiguous_names.add(key)
+        elif key:
+            canonical_names[key] = name
+
+    def public_artist_name(name):
+        key = normalize_artist(name)
+        if key in ambiguous_names:
+            return name
+        return canonical_names.get(key, name)
+
     output_genres = []
 
     for name in sorted(genres, key=str.casefold):
         record = genres[name]
 
         public_artists = {
-            artist
+            public_artist_name(artist)
             for artist in record["artists"]
             if normalize_artist(artist) not in hidden_artist_keys
         }
         public_direct_artists = {
-            artist
+            public_artist_name(artist)
             for artist in record["directArtists"]
             if normalize_artist(artist) not in hidden_artist_keys
         }
@@ -680,5 +696,13 @@ def build_genre_index(
         "unresolvedArtists": final_unresolved_artists,
         "diagnostics": {
             "genreOutliers": genre_outliers,
+            "genreEvidence": {
+                artist_names_by_identity[key]: {
+                    genre: sorted(sources)
+                    for genre, sources in sorted(by_genre.items())
+                }
+                for key, by_genre in sorted(artist_genre_sources.items())
+                if key in artist_names_by_identity and key not in hidden_artist_keys
+            },
         },
     }
