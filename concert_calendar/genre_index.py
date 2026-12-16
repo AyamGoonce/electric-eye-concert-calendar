@@ -302,10 +302,12 @@ def build_genre_index(
             direct_genres = set()
 
             identity = artist_record.get("identity") or {}
+            identity_genres = set()
+            article_genres = set()
             for raw in identity.get("genres") or []:
                 canonical = canonicalize_genre_term(raw, taxonomy)
                 if canonical:
-                    direct_genres.add(canonical)
+                    identity_genres.add(canonical)
 
             for article_id in artist_record.get("ar") or []:
                 if not isinstance(article_id, int):
@@ -354,7 +356,7 @@ def build_genre_index(
                             continue
                         canonical = canonicalize_genre_term(raw, taxonomy)
                         if canonical:
-                            direct_genres.add(canonical)
+                            article_genres.add(canonical)
                     continue
 
                 # Non-artist-specific articles cannot establish an
@@ -364,10 +366,9 @@ def build_genre_index(
                 # artist.
                 continue
 
-            if not direct_genres:
-                continue
-
-            direct_genres = filter_reviewed_exclusions(artist, direct_genres)
+            identity_genres = filter_reviewed_exclusions(artist, identity_genres)
+            article_genres = filter_reviewed_exclusions(artist, article_genres)
+            direct_genres = identity_genres | article_genres
             if not direct_genres:
                 continue
 
@@ -383,7 +384,8 @@ def build_genre_index(
                 artist_names_by_identity.setdefault(identity_key, artist)
 
             artist_genres[identity_key].update(direct_genres)
-            record_sources(artist, direct_genres, "electric_eye_article")
+            record_sources(artist, identity_genres, "content_identity")
+            record_sources(artist, article_genres, "electric_eye_article")
 
             for direct in new_genres:
                 if direct not in genres:
