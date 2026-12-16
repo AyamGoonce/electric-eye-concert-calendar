@@ -1,4 +1,6 @@
 from datetime import date
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import Mock, patch
 
@@ -219,3 +221,40 @@ class EtoilesRestTests(TestCase):
         self.assertEqual(["BOUNDARY"], [event.headliner for event in events])
         self.assertNotIn("https://www.etoiles.paris/evenement/old/",
                          [call.args[0] for call in session.get.call_args_list])
+
+
+class EtoilesCacheTests(TestCase):
+    def _modified_responses(self, modified="2026-09-20T12:00:00"):
+        responses = EtoilesRestTests()._load_responses()
+        for item in responses[2:4]:
+            for row in item.json.return_value:
+                row["modified"] = modified
+        return responses
+
+    def test_cache_reuses_details_but_reloads_inventory_and_expires_past_dates(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "cache.json"
+            first = Mock()
+            first.get.side_effect = self._modified_responses()
+            with patch.object(etoiles.requests, "Session", return_value=first):
+                initial = etoiles.load_events(today=date(2026, 9, 23), cache_path=path)
+            second = Mock()
+            second.get.side_effect = self._modified_responses()[:4]
+            with patch.object(etoiles.requests, "Session", return_value=second):
+                current = etoiles.load_events(today=date(2026, 10, 3), cache_path=path)
+            self.assertEqual(len(initial), 5)
+            self.assertEqual(len(current), 4)
+            self.assertEqual(second.get.call_count, 4)
+            self.assertNotIn("SOULIDIFIED", [row.headliner for row in current])
+
+    def test_modified_timestamp_invalidates_cached_detail(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "cache.json"
+            first = Mock()
+            first.get.side_effect = self._modified_responses()
+            second = Mock()
+            second.get.side_effect = self._modified_responses("2026-09-21T12:00:00")
+            with patch.object(etoiles.requests, "Session", side_effect=[first, second]):
+                etoiles.load_events(today=date(2026, 9, 23), cache_path=path)
+                etoiles.load_events(today=date(2026, 9, 23), cache_path=path)
+            self.assertEqual(second.get.call_count, 8)
