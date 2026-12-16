@@ -11,6 +11,8 @@ from concert_calendar.models import ConcertEvent
 SOURCE_NAME = "Persona Grata"
 EVENTS_URL = "https://personagrataagency.com/events/"
 REQUEST_TIMEOUT = 30
+# Fail unreachable connections promptly; keep the existing response-read budget.
+CONNECT_READ_TIMEOUT = (8, REQUEST_TIMEOUT)
 DICE_SHORT_LINK_SAFETY_CEILING = 50
 DICE_SHORT_LINK_ATTEMPTS = 2
 
@@ -153,7 +155,7 @@ def resolve_dice_short_links(events):
                 response = requests.get(
                     event.ticket_url,
                     headers=HEADERS,
-                    timeout=REQUEST_TIMEOUT,
+                    timeout=CONNECT_READ_TIMEOUT,
                     allow_redirects=True,
                 )
                 response.raise_for_status()
@@ -173,7 +175,7 @@ def resolve_dice_short_links(events):
 
 
 def load_events(today=None):
-    response = requests.get(EVENTS_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    response = requests.get(EVENTS_URL, headers=HEADERS, timeout=CONNECT_READ_TIMEOUT)
     response.raise_for_status()
     events = resolve_dice_short_links(parse_events(response.text, today=today))
     print(f"Created {len(events)} Persona Grata ConcertEvent records")
