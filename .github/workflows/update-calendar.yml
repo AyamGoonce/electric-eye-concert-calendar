@@ -1,6 +1,7 @@
 name: Update Electric Eye Concert Calendar
 
 on:
+  # 2026-12-16: publish validated two-level genre browsing and verified calendar details.
   # 2026-12-16: publish validated URL-keyed concert review genre metadata.
   # 2026-12-03: guarded publication of genre coverage and watchdog recovery improvements.
   # 2026-12-03: trigger guarded recovery after verified playlist-index regression correction.
