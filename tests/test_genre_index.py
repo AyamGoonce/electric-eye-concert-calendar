@@ -521,6 +521,35 @@ class GenreIndexEvidenceTests(unittest.TestCase):
         self.assertNotIn("Metal", row["direct"])
         self.assertIn("Metal", row["filter"])
 
+    def test_review_article_labels_do_not_depend_on_artist_genre_membership(self):
+        artists = {
+            "collaboration-a": {"n": "Collaboration A", "ar": [0], "identity": {}},
+            "collaboration-b": {"n": "Collaboration B", "ar": [0], "identity": {}},
+            "jungle": {"n": "Jungle", "ar": [3], "identity": {}},
+        }
+        articles = [
+            article("Different Billing @ Venue", ["Trip-Hop", "Rock"],
+                    ["collaboration-a", "collaboration-b"], "concert_review"),
+            article("Unmatched Artist @ Venue", ["Riot Grrrl", "Concerts", "Unknown"],
+                    [], "concert_review"),
+            article("Playlist", ["Metal"], [], "playlist"),
+            article("Jungle @ Venue", ["Jungle", "Funk"], ["jungle"],
+                    "concert_review"),
+        ]
+        for i, row in enumerate(articles):
+            row["u"] = f"http://electriceyerock.com/2026/01/review-{i}.html?m=1"
+        index = self.build(artists, articles)
+        review = index["reviewArticleGenres"]
+        base = "https://www.electriceyerock.com/2026/01/review-"
+        self.assertEqual(["Rock", "Trip Hop"], review[base + "0.html"]["direct"])
+        self.assertIn("Electronic", review[base + "0.html"]["filter"])
+        self.assertEqual(["Riot Grrrl"], review[base + "1.html"]["direct"])
+        self.assertIn("Punk", review[base + "1.html"]["filter"])
+        self.assertNotIn(base + "2.html", review)
+        self.assertEqual(["Funk"], review[base + "3.html"]["direct"])
+        for name in ("Collaboration A", "Collaboration B"):
+            self.assertNotIn("Trip Hop", self.genres_for(index, name))
+
     def test_phrase_matching_uses_token_boundaries(self):
         self.assertTrue(
             normalized_phrase_in_text(

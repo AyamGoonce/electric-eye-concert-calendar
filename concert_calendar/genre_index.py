@@ -7,6 +7,7 @@ from pathlib import Path
 from concert_calendar.content_index import (
     load_artist_identity_overrides,
     _genre_only_identity,
+    _canonical_electric_eye_article_url,
     normalize_artist,
 )
 from concert_calendar.genre_external import (
@@ -119,6 +120,62 @@ def public_genre_names(
         return keep
 
     return {name for name in by_name if should_keep(name)}
+
+
+def build_review_article_genres(content_index: dict, taxonomy: dict) -> dict:
+    """Canonical genre labels on individual concert reviews, not artist evidence.
+
+    Key by stable Electric Eye article URL because the Blogger page has its
+    own independent ordering and billing names. Do not assign any of these
+    labels to artists or change the public artist/genre catalogue.
+    """
+    artists = content_index.get("artists") or {}
+    direct_by_url: dict[str, set[str]] = {}
+    canonical_labels: dict[str, str | None] = {}
+
+    for article in content_index.get("articles") or []:
+        if article.get("y") != "concert_review":
+            continue
+        url = _canonical_electric_eye_article_url(article.get("u"))
+        if not url:
+            continue
+
+        # A Blogger label identical to a credited artist's name/alias may
+        # denote that artist instead of a genre (e.g. Jungle). Keep the
+        # exact-name ambiguity safeguard, not the artist-in-title or
+        # single-artist requirement used for artist-level inference.
+        artist_labels = set()
+        for slug in article.get("a") or []:
+            entry = artists.get(slug) or {}
+            identity = entry.get("identity") or {}
+            artist_labels.update(
+                normalize_artist(name)
+                for name in [entry.get("n"), *(entry.get("al") or []),
+                             *(identity.get("aliases") or [])]
+                if name
+            )
+
+        direct = direct_by_url.setdefault(url, set())
+        for label in article.get("l") or []:
+            if not isinstance(label, str) or normalize_artist(label) in artist_labels:
+                continue
+            if label not in canonical_labels:
+                canonical_labels[label] = canonicalize_genre_term(label, taxonomy)
+            if canonical := canonical_labels[label]:
+                direct.add(canonical)
+
+    return {
+        url: {
+            "direct": sorted(direct, key=str.casefold),
+            "filter": sorted(
+                {parent for genre in direct
+                 for parent in genre_parent_chain(genre, taxonomy)},
+                key=str.casefold,
+            ),
+        }
+        for url, direct in sorted(direct_by_url.items())
+        if direct
+    }
 
 
 def build_genre_index(
@@ -708,6 +765,7 @@ def build_genre_index(
     return {
         "version": 1,
         "reviewGenres": review_genres,
+        "reviewArticleGenres": build_review_article_genres(content_index or {}, taxonomy),
         "source": "concert_calendar/genre_mappings.json",
         "genreCount": len(output_genres),
         "resolvedArtistCount": len(resolved_identity_keys),
