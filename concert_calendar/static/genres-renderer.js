@@ -138,6 +138,14 @@
       filter.append(option);
     });
 
+    var browseGroups = data.browseGenreGroups || {};
+    Object.keys(browseGroups).forEach(function (name) {
+      if (!records.some(function (record) { return browseGroups[name].includes(record.name); })) return;
+      var option = el("option", "", name);
+      option.value = "family:" + name;
+      filter.append(option);
+    });
+
     var sort = el("select", "ee-g-sort");
     sort.setAttribute("aria-label", "Sort genres");
 
@@ -328,6 +336,10 @@
     var filtered = records.filter(function (record) {
       if (mode === "roots" && record.parent) return false;
       if (mode === "subgenres" && !record.parent) return false;
+      if (mode.indexOf("family:") === 0) {
+        var groups = window.ElectricEyeGenreData.browseGenreGroups || {};
+        if (!(groups[mode.slice(7)] || []).includes(record.name)) return false;
+      }
 
       if (!query) return true;
 

@@ -77,6 +77,7 @@ REQUIRED_EVENT_KEYS = {
 }
 
 OPTIONAL_EVENT_KEYS = {
+    "gx",
     "an",
     "ch",
     "et",
@@ -531,6 +532,8 @@ def validate_events(events: list[dict]) -> None:
             f"Only {len(events)} final events; minimum is {MINIMUM_EVENT_COUNT}"
         )
 
+    from concert_calendar.genres import load_genre_taxonomy
+    allowed_details = {row["name"] for row in load_genre_taxonomy()["genres"]}
     allowed_genres = set(PUBLIC_GENRES)
     fingerprints = set()
     public_ids = {}
@@ -593,6 +596,12 @@ def validate_events(events: list[dict]) -> None:
             raise ProductionValidationError(
                 f"Event {index} has duplicate public genres"
             )
+        if "gx" in event:
+            details = event["gx"]
+            if (not isinstance(details, list) or not event["x"] or
+                    any(not isinstance(genre, str) or genre not in allowed_details for genre in details) or
+                    len(details) != len(set(details))):
+                raise ProductionValidationError(f"Event {index} has invalid detailed genres")
         if event["t"] is not None and safe_ticket_url(event["t"]) is None:
             raise ProductionValidationError(f"Event {index} has an unsafe ticket URL")
         if not isinstance(event["f"], bool) or not isinstance(event["so"], bool):

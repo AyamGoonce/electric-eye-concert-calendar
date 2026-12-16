@@ -110,6 +110,37 @@ def genre_parent_chain(
     return chain
 
 
+def build_browse_genre_groups(taxonomy: dict | None = None) -> dict[str, list[str]]:
+    """Editorial browse families, separate from canonical inference and URLs.
+
+    All descendants of a root or secondary association are included. A hybrid
+    can therefore appear in more than one family without changing its evidence,
+    direct genre or canonical parent.
+    """
+    taxonomy = taxonomy or load_genre_taxonomy()
+    names = {row["name"] for row in taxonomy["genres"]}
+    groups = taxonomy.get("browse_groups") or {
+        root: [root] for root in taxonomy.get("roots", [])
+    }
+    overlaps = taxonomy.get("browse_overlaps", {})
+    if set(overlaps) - set(groups):
+        raise ValueError("Unknown genre browse group")
+    chains = {name: set(genre_parent_chain(name, taxonomy)) for name in names}
+    result = {}
+    for group, roots in groups.items():
+        seeds = set(roots) | set(overlaps.get(group, []))
+        if seeds - names:
+            raise ValueError(f"Unknown genre browse member: {seeds - names}")
+        result[group] = sorted(
+            (name for name, chain in chains.items() if chain & seeds),
+            key=str.casefold,
+        )
+    missing = names - {name for members in result.values() for name in members}
+    if missing:
+        raise ValueError(f"Genres missing from browse groups: {missing}")
+    return result
+
+
 PUBLIC_GENRES = (
     "Comedy / Spoken Word", "Electronic", "Folk / Country", "Chanson Française / Variétés",
     "Hip-hop / Rap", "Jazz / Blues", "Metal / Hard Rock", "Pop",
@@ -415,6 +446,34 @@ def map_raw_genre(value: str | None) -> str | None:
         "Experimental": "Experimental / Avant-Garde", "Avant-Garde": "Experimental / Avant-Garde",
     }
     return roots.get(chain[-1]) if chain else None
+
+
+@lru_cache(maxsize=1)
+def _detail_taxonomy() -> dict:
+    return load_genre_taxonomy()
+
+
+def event_detail_genres(event: ConcertEvent) -> list[str]:
+    """Publish only exact source taxonomy consistent with the accepted buckets.
+
+    An unresolved/mixed festival, artist inference or continuity-only result
+    cannot establish an event's more specific genre.
+    """
+    categories = set(event.genres_public or ([event.genre_public] if event.genre_public else []))
+    if (not categories or event.festival_name or
+            event.genre_method not in {"source_explicit", "source_mapping"}):
+        return []
+    taxonomy = _detail_taxonomy()
+    result = set()
+    for evidence in event.genre_evidence or []:
+        raw = evidence.get("raw")
+        if not raw or evidence.get("classification") == "official_multi_select_taxonomy" or evidence.get("source") == "La Seine Musicale":
+            continue
+        canonical = canonicalize_genre_term(raw, taxonomy)
+        buckets = set(map_raw_genres(raw))
+        if canonical and buckets and buckets <= categories:
+            result.update(genre_parent_chain(canonical, taxonomy))
+    return sorted(result, key=str.casefold)
 
 
 def map_raw_genres(value: str | None) -> list[str]:

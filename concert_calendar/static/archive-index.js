@@ -1690,12 +1690,33 @@
       items.length.toLocaleString("en") +
       (items.length === 1 ? " genre" : " genres");
 
-    renderGenreTree(section, items, tree, "");
-    setupCollapsible(section);
-
-    input.addEventListener("input", function () {
-      renderGenreTree(section, items, tree, input.value);
+    var groups = window.ElectricEyeGenreData.browseGenreGroups || {};
+    var family = document.createElement("select");
+    family.className = "ee-index-search";
+    family.setAttribute("aria-label", "Filter by broad genre");
+    function addOption(value, label) {
+      var option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      family.appendChild(option);
+    }
+    addOption("", "All genres");
+    Object.keys(groups).forEach(function (name) {
+      if (items.some(function (item) { return groups[name].includes(item.name); })) {
+        addOption(name, name);
+      }
     });
+    if (family.options.length > 1) input.parentNode.insertBefore(family, input);
+    function refresh() {
+      var visible = family.value
+        ? items.filter(function (item) { return groups[family.value].includes(item.name); })
+        : items;
+      renderGenreTree(section, visible, family.value ? buildGenreTree(visible) : tree, input.value);
+    }
+    refresh();
+    setupCollapsible(section);
+    input.addEventListener("input", refresh);
+    family.addEventListener("change", refresh);
   }
 
   function attemptRender() {

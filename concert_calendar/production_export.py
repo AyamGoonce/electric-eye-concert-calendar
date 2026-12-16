@@ -14,7 +14,7 @@ from urllib.parse import urlparse
 from concert_calendar.models import ConcertEvent
 from concert_calendar.content_index import slugify, _genre_only_identity
 from concert_calendar.event_images import repeated_generic_image_urls
-from concert_calendar.genres import PUBLIC_GENRES, map_raw_genre, map_raw_genres
+from concert_calendar.genres import PUBLIC_GENRES, map_raw_genre, map_raw_genres, event_detail_genres
 from concert_calendar.event_state import canonical_event_identity, assign_performance_identities
 
 
@@ -186,6 +186,8 @@ def event_to_data(event: ConcertEvent, rejected_images: set[str] | None = None, 
         not in display_bill_components
     ]
 
+    detail_genres = event_detail_genres(event)
+
     return {
         "d": event.date[:10],
         "h": display_headliner,
@@ -198,6 +200,7 @@ def event_to_data(event: ConcertEvent, rejected_images: set[str] | None = None, 
             [event.genre_public] if event.genre_public else
             ([] if event.genre_evidence is not None or event.festival_name else genre_categories(event.genre))
         ),
+        **({"gx": detail_genres} if detail_genres else {}),
         "p": event.promoters or [],
         "t": safe_ticket_url(event.ticket_url),
         "f": bool(event.festival_name),

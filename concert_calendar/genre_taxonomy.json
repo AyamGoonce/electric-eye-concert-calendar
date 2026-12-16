@@ -25,6 +25,172 @@
     "Soundtrack",
     "Musical Theatre"
   ],
+  "browse_groups": {
+    "Rock": [
+      "Rock"
+    ],
+    "Metal": [
+      "Metal"
+    ],
+    "Punk": [
+      "Punk"
+    ],
+    "Pop": [
+      "Pop"
+    ],
+    "Electronic": [
+      "Electronic"
+    ],
+    "Blues": [
+      "Blues"
+    ],
+    "Country / Americana": [
+      "Country"
+    ],
+    "Folk": [
+      "Folk"
+    ],
+    "Jazz": [
+      "Jazz"
+    ],
+    "Hip-Hop / Rap": [
+      "Hip-Hop"
+    ],
+    "R&B / Soul / Funk": [
+      "R&B / Soul / Funk"
+    ],
+    "Reggae / Dub / Ska": [
+      "Reggae / Dub / Ska"
+    ],
+    "World": [
+      "World"
+    ],
+    "Chanson Française": [
+      "Chanson Française"
+    ],
+    "Experimental / Avant-Garde": [
+      "Avant-Garde",
+      "Experimental",
+      "Lo-Fi"
+    ],
+    "Classical / Soundtracks": [
+      "Classical",
+      "Soundtrack",
+      "New Age"
+    ],
+    "Musical Theatre / Spoken Word": [
+      "Musical Theatre",
+      "Comedy / Spoken Word"
+    ]
+  },
+  "browse_overlaps": {
+    "Rock": [
+      "Blues Rock",
+      "Country Rock",
+      "Folk Rock",
+      "Punk Rock",
+      "Rap Rock",
+      "Electronic Rock",
+      "Industrial Rock",
+      "Funk Rock",
+      "Pop Rock",
+      "Folk Punk",
+      "Stoner Rock",
+      "New Wave"
+    ],
+    "Metal": [
+      "Hard Rock",
+      "Grindcore",
+      "Crossover Thrash",
+      "Rap Metal",
+      "Mathcore"
+    ],
+    "Punk": [
+      "Garage Punk",
+      "Folk Punk",
+      "Ska Punk",
+      "Synth Punk",
+      "Crossover Thrash",
+      "Grindcore",
+      "Post-Punk",
+      "Pop Punk",
+      "Riot Grrrl",
+      "Gypsy Punk"
+    ],
+    "Pop": [
+      "Britpop",
+      "Dream Pop",
+      "Electropop",
+      "Folk Pop",
+      "Pop Punk",
+      "Pop Rap",
+      "Pop Rock",
+      "Jazz Pop",
+      "Power Pop",
+      "Synth-Pop"
+    ],
+    "Electronic": [
+      "Industrial Metal",
+      "Industrial Rock",
+      "Electronic Rock",
+      "Electropop",
+      "Synth-Pop",
+      "Synth Punk",
+      "Jazz-Funk",
+      "Funktronica",
+      "Indietronica"
+    ],
+    "Blues": [
+      "Blues Rock",
+      "Desert Blues"
+    ],
+    "Country / Americana": [
+      "Country Rock",
+      "Roots Rock",
+      "Southern Rock"
+    ],
+    "Folk": [
+      "Celtic",
+      "Folk Metal",
+      "Folk Punk",
+      "Folk Rock",
+      "Folk Pop",
+      "Singer-Songwriter"
+    ],
+    "Jazz": [
+      "Jazz Rap",
+      "Acid Jazz",
+      "Jazz-Funk"
+    ],
+    "Hip-Hop / Rap": [
+      "Rap Metal",
+      "Rap Rock",
+      "Jazz Rap",
+      "Trip Hop"
+    ],
+    "R&B / Soul / Funk": [
+      "Funk Rock",
+      "Jazz-Funk",
+      "Disco",
+      "Disco-Funk",
+      "Electro-Soul"
+    ],
+    "Reggae / Dub / Ska": [
+      "Ska Punk"
+    ],
+    "World": [
+      "Celtic Folk",
+      "Gypsy Jazz",
+      "Gypsy Punk",
+      "Latin Soul"
+    ],
+    "Experimental / Avant-Garde": [
+      "Avant-Garde Metal",
+      "Avant-Garde Jazz",
+      "Experimental Rock",
+      "Experimental Hip-Hop"
+    ]
+  },
   "genres": [
     {
       "name": "Acid Jazz",

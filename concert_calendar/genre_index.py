@@ -18,6 +18,7 @@ from concert_calendar.genre_external import (
 )
 from concert_calendar.genres import (
     canonicalize_genre_term,
+    build_browse_genre_groups,
     genre_parent_chain,
     load_genre_taxonomy,
 )
@@ -764,6 +765,7 @@ def build_genre_index(
 
     return {
         "version": 1,
+        "browseGenreGroups": build_browse_genre_groups(taxonomy),
         "reviewGenres": review_genres,
         "reviewArticleGenres": build_review_article_genres(content_index or {}, taxonomy),
         "source": "concert_calendar/genre_mappings.json",
