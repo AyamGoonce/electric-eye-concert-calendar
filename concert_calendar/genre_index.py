@@ -404,7 +404,6 @@ def build_genre_index(
     #
     #   Electric Eye evidence
     #       -> MusicBrainz direct
-    #       -> MusicBrainz relationship inheritance
     #       -> Wikidata
     #       -> Apple/iTunes
     #
@@ -507,30 +506,9 @@ def build_genre_index(
 
             remaining.append(artist)
 
-        # 2. MusicBrainz relationship inheritance.
-        next_remaining = []
-
-        for artist in remaining:
-            identity_key = normalize_artist(artist)
-            direct_result = musicbrainz_results.get(identity_key) or {}
-            mbid = direct_result.get("musicbrainz_id")
-
-            if not mbid:
-                next_remaining.append(artist)
-                continue
-
-            relationship_result = musicbrainz_relationship_genres(mbid)
-
-            if apply_external_genres(
-                artist,
-                set(relationship_result.get("genres") or []),
-                "musicbrainz_relationship",
-            ):
-                continue
-
-            next_remaining.append(artist)
-
-        remaining = next_remaining
+        # Relationship metadata is not direct artist genre evidence.
+        # Continue to exact-artist providers instead of inheriting genres
+        # from bandmates, collaborators or associated acts.
 
         # 3. Wikidata.
         next_remaining = []
