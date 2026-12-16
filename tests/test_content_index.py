@@ -25,6 +25,44 @@ def entry(title, labels, date="2026-01-01", image=None):
 
 
 class ContentIndexTests(unittest.TestCase):
+    def test_missing_review_label_recovers_from_independent_editorial_label(self):
+        review = entry("Example Gnome @ Bataclan, Paris - December 14th, 2026",
+                       ["Concert Review", "Bataclan", "Stoner Metal"], "2026-12-14")
+        news = entry("Another Band Announces Tour",
+                     ["News", "Another Band", "Example Gnome"], "2026-09-13")
+        index = build_index([review, news])
+        self.assertEqual(["example-gnome"], index["articles"][0]["a"])
+        self.assertEqual([0], index["artists"]["example-gnome"]["da"])
+        self.assertNotIn("example-gnome", index["articles"][1]["a"])
+        self.assertEqual(1, index["diagnostics"]["missingReviewArtistLabels"]["recovered"])
+
+    def test_missing_review_label_recovers_existing_exact_artist(self):
+        news = entry("Example Trio Releases New Album", ["News", "Example Trio"])
+        review = entry("Example Trio @ Bataclan, Paris - December 14th, 2026",
+                       ["Concert Review"], "2026-12-14")
+        index = build_index([news, review])
+        self.assertEqual(["example-trio"], index["articles"][1]["a"])
+        self.assertEqual([0, 1], index["artists"]["example-trio"]["da"])
+
+    def test_missing_review_label_requires_independent_non_playlist_evidence(self):
+        review = entry("Unverified Quartet @ Bataclan, Paris - December 14th, 2026",
+                       ["Concert Review"], "2026-12-14")
+        playlist = entry("Friday's Playlist: Example", ["Playlist", "Unverified Quartet"])
+        index = build_index([review, playlist])
+        self.assertNotIn("unverified-quartet", index["artists"])
+        self.assertEqual([], index["articles"][0]["a"])
+        self.assertEqual(1, index["diagnostics"]["missingReviewArtistLabels"]["unresolved"])
+
+    def test_missing_review_label_does_not_create_composite_or_genre_identity(self):
+        for subject in ("Example One + Example Two", "Doom Metal"):
+            with self.subTest(subject=subject):
+                review = entry(f"{subject} @ Bataclan, Paris - December 14th, 2026",
+                               ["Concert Review"], "2026-12-14")
+                news = entry("Another Band Announces Tour", ["News", subject])
+                index = build_index([review, news])
+                self.assertNotIn(content_index.slugify(subject), index["artists"])
+                self.assertEqual([], index["articles"][0]["a"])
+
     def test_playlist_metadata_never_creates_artist_identity(self):
         for title, section in [
             ("Friday's Playlist: Cubist Blues", "Playlists"),
