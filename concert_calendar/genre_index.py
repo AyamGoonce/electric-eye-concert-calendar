@@ -251,7 +251,10 @@ def build_genre_index(
         identity_key = normalize_artist(artist)
         artist_names_by_identity.setdefault(identity_key, artist)
         artist_genres.setdefault(identity_key, set()).update(direct_genres)
-        record_sources(artist, direct_genres, "reviewed_mapping")
+        record_sources(
+            artist, direct_genres,
+            "mapping:" + (record.get("evidence_type") or "unspecified"),
+        )
 
         for direct in direct_genres:
             if direct not in genres:
