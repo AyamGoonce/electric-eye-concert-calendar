@@ -20,6 +20,10 @@ _LAST_REQUEST_FINISHED = None
 DETAIL_CACHE_PATH = Path('output/trianon-detail-cache-v1.json')
 DETAIL_CACHE_TTL = 24 * 60 * 60
 NEAR_EVENT_CACHE_TTL = 3 * 60 * 60
+# Refresh far-future times gradually; never extend the original timestamp.
+DETAIL_SOFT_TTL = 12 * 60 * 60
+DETAIL_HARD_TTL = 48 * 60 * 60
+DETAIL_REFRESH_BUDGET = 16
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -114,17 +118,30 @@ def write_detail_cache(path, entries):
         print(f"Le Trianon detail cache write failed: {exc}")
 
 
-def cached_detail(session, url, key, event_date, cache, fresh_cache):
+def cached_detail(session, url, key, event_date, cache, fresh_cache, *, stats=None):
     now = time.time()
     entry = cache.get(key)
-    ttl = NEAR_EVENT_CACHE_TTL if (event_date - date.today()).days <= 2 else DETAIL_CACHE_TTL
+    near = (event_date - date.today()).days <= 2
+    ttl = NEAR_EVENT_CACHE_TTL if near else (DETAIL_SOFT_TTL if stats is not None else DETAIL_CACHE_TTL)
     if isinstance(entry, dict):
         stamp = entry.get("fetched_at")
         value = entry.get("start_time")
-        if (type(stamp) in (int, float) and 0 <= now - stamp < ttl
+        if (type(stamp) in (int, float) and 0 <= now - stamp
                 and isinstance(value, str) and re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", value)):
-            fresh_cache[key] = entry
-            return {"start_time": value}
+            age = now - stamp
+            if age < ttl:
+                if stats is not None:
+                    stats["hits"] += 1
+                fresh_cache[key] = entry
+                return {"start_time": value}
+            if stats is not None and not near and age < DETAIL_HARD_TTL:
+                if stats["scheduled_refreshes"] >= DETAIL_REFRESH_BUDGET:
+                    stats["deferred"] += 1
+                    fresh_cache[key] = entry
+                    return {"start_time": value}
+                stats["scheduled_refreshes"] += 1
+    if stats is not None:
+        stats["requests"] += 1
     detail = parse_detail(session, url)
     value = detail.get("start_time")
     if isinstance(value, str) and re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", value):
@@ -132,7 +149,7 @@ def cached_detail(session, url, key, event_date, cache, fresh_cache):
     return detail
 
 
-def parse_card(card, session, *, cache=None, fresh_cache=None):
+def parse_card(card, session, *, cache=None, fresh_cache=None, stats=None):
     title = card.select_one(".titre")
     date_node = card.select_one(".date")
     link = card.select_one("a.link[href]")
@@ -151,7 +168,7 @@ def parse_card(card, session, *, cache=None, fresh_cache=None):
             detail = parse_detail(session, detail_url)
         else:
             key = json.dumps([detail_url, event_date.isoformat(), headliner, sorted(classes)], ensure_ascii=False)
-            detail = cached_detail(session, detail_url, key, event_date, cache, fresh_cache)
+            detail = cached_detail(session, detail_url, key, event_date, cache, fresh_cache, stats=stats)
     except requests.RequestException as exc:
         print(f"Le Trianon detail fetch failed for {detail_url}: {exc}")
         detail = {}
@@ -215,13 +232,30 @@ def load_events():
 def _load_events(session, cache_path):
     cache = read_detail_cache(cache_path)
     fresh_cache = {}
+    stats = dict(hits=0, deferred=0, requests=0, scheduled_refreshes=0)
     print("Downloading Le Trianon programme...")
     response = session.get(PROGRAMME_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
     events_by_key = {}
-    for card in discover_cards(session, soup):
-        event = parse_card(card, session, cache=cache, fresh_cache=fresh_cache)
+    cards = list(discover_cards(session, soup))
+    # Oldest cached entries first prevents a fixed programme order from
+    # starving later entries of their scheduled refresh.
+    def refresh_order(card):
+        title = card.select_one(".titre")
+        date_node = card.select_one(".date")
+        link = card.select_one("a.link[href]")
+        day = parse_french_date(date_node.get_text(" ", strip=True) if date_node else "")
+        if not title or not day or not link:
+            return 0
+        classes = sorted({clean_text(value).casefold() for value in card.get("class", [])})
+        key = json.dumps([clean_text(link.get("href")), day.isoformat(),
+                          clean_text(title.get_text(" ", strip=True)), classes], ensure_ascii=False)
+        entry = cache.get(key)
+        stamp = entry.get("fetched_at") if isinstance(entry, dict) else None
+        return stamp if type(stamp) in (int, float) else 0
+    for card in sorted(cards, key=refresh_order):
+        event = parse_card(card, session, cache=cache, fresh_cache=fresh_cache, stats=stats)
         if event:
             events_by_key.setdefault(event_key(event), event)
     events = list(events_by_key.values())
@@ -231,6 +265,6 @@ def _load_events(session, cache_path):
             "and retain bounded previously published source records"
         )
     write_detail_cache(cache_path, fresh_cache)
-    print(f"Le Trianon detail cache | previous={len(cache)} | saved={len(fresh_cache)}")
+    print(f"Le Trianon detail cache | previous={len(cache)} | saved={len(fresh_cache)} | {stats}")
     print(f"Created {len(events)} Le Trianon ConcertEvent records")
     return events
