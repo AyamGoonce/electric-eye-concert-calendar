@@ -415,6 +415,44 @@ class GenreIndexEvidenceTests(unittest.TestCase):
         self.assertIn("Punk", nyhc_parents)
 
 
+    def test_single_artist_review_accepts_canonical_alias_billing(self):
+        artists = {
+            "little-steven-van-zandt": {
+                "n": '"Little" Steven Van Zandt',
+                "al": ["Little Steven and The Disciples of Soul"],
+                "ar": [0],
+                "identity": {"genres": []},
+            },
+        }
+        articles = [article(
+            "Little Steven and The Disciples of Soul @ La Cigale",
+            ["Garage Rock", "Soul"],
+            ["little-steven-van-zandt"],
+            "concert_review",
+        )]
+        index = self.build(artists, articles)
+        self.assertIn("Garage Rock", self.genres_for(index, '"Little" Steven Van Zandt'))
+        self.assertIn("Soul", self.genres_for(index, '"Little" Steven Van Zandt'))
+
+    def test_alias_does_not_bypass_multi_artist_or_playlist_guard(self):
+        artists = {
+            "alias-example": {
+                "n": "Canonical Example",
+                "al": ["Alternate Billing"],
+                "ar": [0, 1],
+                "identity": {"genres": []},
+            },
+        }
+        articles = [
+            article("Alternate Billing @ Venue", ["Country"],
+                    ["alias-example", "other-act"], "concert_review"),
+            article("Alternate Billing playlist", ["Metal"],
+                    ["alias-example"], "playlist"),
+        ]
+        index = self.build(artists, articles)
+        self.assertNotIn("Country", self.genres_for(index, "Canonical Example"))
+        self.assertNotIn("Metal", self.genres_for(index, "Canonical Example"))
+
     def test_phrase_matching_uses_token_boundaries(self):
         self.assertTrue(
             normalized_phrase_in_text(
