@@ -11,6 +11,8 @@ SOURCE_NAME = "On the RoaD Again / ORDA"
 CONCERTS_URL = "https://ontheroad-again.eu/concerts/"
 REST_EVENTS_URL = "https://ontheroad-again.eu/wp-json/wp/v2/events"
 REQUEST_TIMEOUT = 30
+# Fail unreachable connections promptly; keep the existing response-read budget.
+CONNECT_READ_TIMEOUT = (8, REQUEST_TIMEOUT)
 REST_PAGE_SIZE = 100
 REST_PAGE_SAFETY_CEILING = 100
 
@@ -134,7 +136,7 @@ def fetch_event_metadata(session):
             REST_EVENTS_URL,
             params={"per_page": REST_PAGE_SIZE, "page": page},
             headers=HEADERS,
-            timeout=REQUEST_TIMEOUT,
+            timeout=CONNECT_READ_TIMEOUT,
         )
         response.raise_for_status()
         payload = response.json()
@@ -244,7 +246,7 @@ def parse_events(html, metadata, *, today=None):
 
 def load_events(today=None):
     session = requests.Session()
-    response = session.get(CONCERTS_URL, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    response = session.get(CONCERTS_URL, headers=HEADERS, timeout=CONNECT_READ_TIMEOUT)
     response.raise_for_status()
     metadata = fetch_event_metadata(session)
     events = parse_events(response.text, metadata, today=today)
