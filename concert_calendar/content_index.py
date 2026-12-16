@@ -78,7 +78,7 @@ PROSE_AUTOLINK_EXCLUSIONS = {
     # identities. They remain indexed and usable in structured calendar bills.
     "Accept", "Air", "Answer", "Ash", "Asia", "Beat", "Circle",
     "Conversation", "Down", "Earth", "Europe", "Fish", "Garbage",
-    "Ghost", "Kiss", "Live", "Nails", "Ride", "Seal", "Spoon",
+    "Ghost", "Gnome", "Kiss", "Live", "Nails", "Ride", "Seal", "Spoon",
     "Sugar", "Trust", "Winter", "Yes",
 }
 GENERIC_LABELS = {
@@ -698,6 +698,61 @@ def _concert_review_artist_can_seed(value):
     return True
 
 
+
+def _missing_review_label_candidates(entries, canonical_by_identity, non_artist_identities):
+    """Use exact house-title subjects and independent editorial labels only."""
+    editorial_labels = defaultdict(set)
+    reviews = []
+    for entry in entries:
+        title = (entry.get("title") or {}).get("$t", "").strip()
+        labels = [item.get("term", "").strip() for item in entry.get("category", [])]
+        kind = classify_article(title, labels)
+        url = alternate_url(entry)
+        if not url:
+            continue
+        if kind in {"news", "concert_review", "album_review", "interview"}:
+            for label in labels:
+                if label and _artist_label_allowed(label, title, kind):
+                    editorial_labels[normalize_content_identity(label)].add(url)
+        if kind != "concert_review":
+            continue
+        match = re.fullmatch(
+            r"(.+?)\s@\s[^@]+,\s[^@]+\s[-–—]\s"
+            r"(?:january|february|march|april|may|june|july|august|"
+            r"september|october|november|december)\s+\d{1,2}(?:st|nd|rd|th)?,\s+20\d{2}",
+            title, re.I,
+        )
+        if not match:
+            continue
+        subject = match.group(1).strip()
+        identity = normalize_artist(subject)
+        if (not _concert_review_artist_can_seed(subject)
+                or identity in non_artist_identities
+                or _is_suspicious_billing_identity(subject)
+                or any(normalize_content_identity(label) == normalize_content_identity(subject)
+                       for label in labels)):
+            continue
+        reviews.append((url, subject, identity))
+
+    associations = {}
+    unresolved = []
+    for url, subject, identity in reviews:
+        canonical = canonical_by_identity.get(identity)
+        # Exact Unicode spelling prevents an accidental accent/punctuation
+        # collision from granting title-only article associations.
+        if canonical and normalize_content_identity(canonical) != normalize_content_identity(subject):
+            canonical = None
+        if not canonical and identity not in canonical_by_identity:
+            if editorial_labels[normalize_content_identity(subject)] - {url}:
+                canonical = subject
+                canonical_by_identity[identity] = canonical
+        if canonical:
+            associations[url] = canonical
+        else:
+            unresolved.append({"url": url, "subject": subject})
+    return associations, unresolved
+
+
 def build_index(entries, *, generated_at=None, concert_review_associations=None):
     overrides = load_artist_identity_overrides()
     reviewed_artists = overrides.get("artists") or {}
@@ -775,6 +830,9 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
         if matched:
             concert_review_canonicals[canonical_url] = matched
 
+    missing_review_labels, unresolved_review_labels = _missing_review_label_candidates(
+        entries, canonical_by_identity, non_artist_identities,
+    )
     articles = []
     artist_article_ids = defaultdict(list)
     artist_direct_article_ids = defaultdict(list)
@@ -842,6 +900,13 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
                 matched_names.append(canonical)
             if canonical not in direct_names:
                 direct_names.append(canonical)
+
+        recovered = missing_review_labels.get(url)
+        if recovered:
+            if recovered not in matched_names:
+                matched_names.append(recovered)
+            if recovered not in direct_names:
+                direct_names.append(recovered)
 
         reviewed_article = (overrides.get("articleOverrides") or {}).get(post_id or "") or {}
 
@@ -1090,6 +1155,11 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
                 key=normalize_artist,
             ),
             "unresolvedArticles": sum(not article["a"] for article in articles),
+            "missingReviewArtistLabels": {
+                "recovered": len(missing_review_labels),
+                "unresolved": len(unresolved_review_labels),
+                "examples": unresolved_review_labels[:50],
+            },
         },
         "lookup": lookup,
     }
