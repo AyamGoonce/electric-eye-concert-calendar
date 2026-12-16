@@ -354,8 +354,15 @@ def build_genre_index(
 
                 if artist_specific:
                     for raw in article.get("l") or []:
-                        if any(genre_term_is_artist_name_fragment(raw, name)
-                               for name in title_names if name):
+                        # Preserve the canonical-name fragment safeguard.
+                        # A genre occurring inside a longer billing alias
+                        # (e.g. Soul in Disciples of Soul) is not by itself
+                        # evidence that the standalone label names an artist.
+                        if (
+                            genre_term_is_artist_name_fragment(raw, artist)
+                            or any(normalize_artist(raw) == normalize_artist(name)
+                                   for name in title_names if name)
+                        ):
                             continue
                         canonical = canonicalize_genre_term(raw, taxonomy)
                         if canonical:
