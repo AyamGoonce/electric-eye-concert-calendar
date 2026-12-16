@@ -453,6 +453,20 @@ class GenreIndexEvidenceTests(unittest.TestCase):
         self.assertNotIn("Country", self.genres_for(index, "Canonical Example"))
         self.assertNotIn("Metal", self.genres_for(index, "Canonical Example"))
 
+    def test_genre_provenance_distinguishes_identity_and_article_labels(self):
+        artist = "Provenance Example"
+        artists = {"provenance-example": {
+            "n": artist, "ar": [0], "identity": {"genres": ["Rock"]},
+        }}
+        articles = [article("Provenance Example @ Venue", ["Soul"],
+                            ["provenance-example"], "concert_review")]
+        evidence = self.build(artists, articles)["diagnostics"]["genreEvidence"][artist]
+        self.assertEqual(["content_identity"], evidence["Rock"])
+        self.assertEqual(["electric_eye_article"], evidence["Soul"])
+        articles[0]["l"] = []
+        evidence = self.build(artists, articles)["diagnostics"]["genreEvidence"][artist]
+        self.assertNotIn("Soul", evidence)
+
     def test_phrase_matching_uses_token_boundaries(self):
         self.assertTrue(
             normalized_phrase_in_text(
