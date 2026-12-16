@@ -1775,6 +1775,91 @@
         "Show Tunes",
         "Musicals / Musical Theatre"
       ]
+    },
+    {
+      "name": "AOR",
+      "parent": "Rock",
+      "aliases": []
+    },
+    {
+      "name": "Avant-Garde Metal",
+      "parent": "Metal",
+      "aliases": []
+    },
+    {
+      "name": "Brutal Death Metal",
+      "parent": "Death Metal",
+      "aliases": []
+    },
+    {
+      "name": "Crossover Thrash",
+      "parent": "Thrash Metal",
+      "aliases": []
+    },
+    {
+      "name": "Dark Cabaret",
+      "parent": "Art Pop",
+      "aliases": []
+    },
+    {
+      "name": "Deathgrind",
+      "parent": "Grindcore",
+      "aliases": []
+    },
+    {
+      "name": "Instrumental Rock",
+      "parent": "Rock",
+      "aliases": []
+    },
+    {
+      "name": "Jam Band",
+      "parent": "Rock",
+      "aliases": []
+    },
+    {
+      "name": "Mathcore",
+      "parent": "Metalcore",
+      "aliases": []
+    },
+    {
+      "name": "NWOBHM",
+      "parent": "Heavy Metal",
+      "aliases": []
+    },
+    {
+      "name": "Street Punk",
+      "parent": "Punk Rock",
+      "aliases": []
+    },
+    {
+      "name": "Swamp Rock",
+      "parent": "Roots Rock",
+      "aliases": []
+    },
+    {
+      "name": "Symphonic Black Metal",
+      "parent": "Black Metal",
+      "aliases": []
+    },
+    {
+      "name": "Symphonic Death Metal",
+      "parent": "Death Metal",
+      "aliases": []
+    },
+    {
+      "name": "Symphonic Deathcore",
+      "parent": "Deathcore",
+      "aliases": []
+    },
+    {
+      "name": "Technical Thrash Metal",
+      "parent": "Thrash Metal",
+      "aliases": []
+    },
+    {
+      "name": "Traditional Heavy Metal",
+      "parent": "Heavy Metal",
+      "aliases": []
     }
   ],
   "review_terms": [
