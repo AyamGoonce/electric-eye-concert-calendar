@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-16T11:39:03Z",
+  "generatedAt": "2026-12-16T12:09:08Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7161,8 +7161,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14721,6 +14721,47 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Gnome",
+      "slug": "gnome",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 2,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "5826083036544477967",
+        "805696197317024340"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/gnome-bataclan-paris-december-14th-2026.html",
+        "https://www.electriceyerock.com/2026/09/green-lung-bring-necropolitan-to.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Godsleep",
       "slug": "godsleep",
       "aliases": [],
@@ -17724,8 +17765,8 @@
       "slug": "jesse-ed-davis",
       "aliases": [
         "Jesse ‘Ed’ Davis",
-        "Jesse \"Ed\" Davis",
-        "Jesse Ed Davis"
+        "Jesse Ed Davis",
+        "Jesse \"Ed\" Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -23258,10 +23299,11 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 4,
-      "directSubjectArticleCount": 3,
+      "articleCount": 5,
+      "directSubjectArticleCount": 4,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "5030318925595741228",
         "4432062965152404256",
         "5273518328769851896",
         "2702510854733369571",
@@ -23273,6 +23315,7 @@
         "3345923602393911710"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/06/mayhem-hellfest-clisson-june-21st-2026.html",
         "https://www.electriceyerock.com/2026/02/mayhem-elysee-montmartre-paris-february.html",
         "https://www.electriceyerock.com/2025/10/mayhem-marduk-and-immolation-join.html",
         "https://www.electriceyerock.com/2025/07/attila-csihar-and-iggor-cavalera-team.html",
@@ -23954,10 +23997,10 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead"
+        "Mikkey Dee and Friends Play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -25537,8 +25580,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason’s Saucerful of Secrets",
         "Nick Mason's Saucerful of Secrets",
+        "Nick Mason’s Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -28001,11 +28044,11 @@
         "PiL",
         "PIL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
-        "Public Image, Ltd.",
+        "Public Image Limited.",
+        "Public Image, Ltd",
         "Public Image Ltd",
-        "Public Image, Ltd"
+        "Public Image, Ltd."
       ],
       "alternateSpellings": [],
       "members": [
@@ -31577,8 +31620,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & the Conspirators",
-        "Slash feat. Myles Kennedy & The Conspirators"
+        "Slash feat. Myles Kennedy & The Conspirators",
+        "Slash feat. Myles Kennedy & the Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -36664,17 +36707,19 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 2,
-      "directSubjectArticleCount": 2,
+      "articleCount": 3,
+      "directSubjectArticleCount": 3,
       "hideFromArtistIndex": false,
       "articleIds": [
         "7658183583300743419",
+        "4912738280583484399",
         "1449716375692518163"
       ],
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2026/11/a-conversation-with-obsesseds-scott.html",
+        "https://www.electriceyerock.com/2026/11/the-obsessed-glazart-paris-november-1st.html",
         "https://www.electriceyerock.com/2026/05/doom-metal-legends-obsessed-in-paris-in.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -37542,8 +37587,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
