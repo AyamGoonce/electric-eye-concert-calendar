@@ -336,14 +336,21 @@ def build_genre_index(
                     article_artist_count,
                 )
 
+                # Only reviewed aliases belonging to this identity may match
+                # the title. Do not expand through collaborators or members.
+                title_names = [artist, *(artist_record.get("al") or []),
+                               *(identity.get("aliases") or [])]
                 artist_specific = (
                     associated_artist_count == 1
-                    and normalized_phrase_in_text(artist, title)
+                    and article.get("y") != "playlist"
+                    and any(normalized_phrase_in_text(name, title)
+                            for name in title_names if name)
                 )
 
                 if artist_specific:
                     for raw in article.get("l") or []:
-                        if genre_term_is_artist_name_fragment(raw, artist):
+                        if any(genre_term_is_artist_name_fragment(raw, name)
+                               for name in title_names if name):
                             continue
                         canonical = canonicalize_genre_term(raw, taxonomy)
                         if canonical:
