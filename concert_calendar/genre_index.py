@@ -543,18 +543,37 @@ def build_genre_index(
         if override.get("hideFromArtistIndex") is True
     }
 
+    # Persistent mappings may use promoter capitalization rather than the
+    # canonical editorial spelling. Emit the indexed name for exact normalized
+    # matches, without merging distinct identities or guessing aliases.
+    canonical_names = {}
+    ambiguous_names = set()
+    for entry in (content_index or {}).get("artists", {}).values():
+        name = (entry.get("n") or "").strip()
+        key = normalize_artist(name)
+        if key in canonical_names and canonical_names[key] != name:
+            ambiguous_names.add(key)
+        elif key:
+            canonical_names[key] = name
+
+    def public_artist_name(name):
+        key = normalize_artist(name)
+        if key in ambiguous_names:
+            return name
+        return canonical_names.get(key, name)
+
     output_genres = []
 
     for name in sorted(genres, key=str.casefold):
         record = genres[name]
 
         public_artists = {
-            artist
+            public_artist_name(artist)
             for artist in record["artists"]
             if normalize_artist(artist) not in hidden_artist_keys
         }
         public_direct_artists = {
-            artist
+            public_artist_name(artist)
             for artist in record["directArtists"]
             if normalize_artist(artist) not in hidden_artist_keys
         }
