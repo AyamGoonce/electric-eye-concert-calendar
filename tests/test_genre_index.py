@@ -467,6 +467,29 @@ class GenreIndexEvidenceTests(unittest.TestCase):
         evidence = self.build(artists, articles)["diagnostics"]["genreEvidence"][artist]
         self.assertNotIn("Soul", evidence)
 
+    def test_relationship_genres_do_not_replace_exact_artist_evidence(self):
+        artists = {"relationship-example": {
+            "n": "Relationship Example", "ar": [], "identity": {},
+        }}
+        with tempfile.TemporaryDirectory() as tmp:
+            mappings = Path(tmp) / "mappings.json"
+            mappings.write_text(json.dumps({"artists": []}), encoding="utf-8")
+            with (
+                patch("concert_calendar.genre_index.resolve_musicbrainz_genres",
+                      return_value={"relationship example": {
+                          "genres": [], "musicbrainz_id": "test-id"}}),
+                patch("concert_calendar.genre_index.musicbrainz_relationship_genres",
+                      return_value={"genres": ["Metal"]}) as relationships,
+                patch("concert_calendar.genre_index.wikidata_detailed_lookup",
+                      return_value={"genres": ["Jazz"]}),
+                patch("concert_calendar.genre_index.apple_detailed_lookup",
+                      return_value={}),
+            ):
+                index = build_genre_index(mappings_path=mappings,
+                                          content_index=make_content_index(artists, []))
+            relationships.assert_not_called()
+        self.assertEqual({"Jazz"}, self.genres_for(index, "Relationship Example"))
+
     def test_phrase_matching_uses_token_boundaries(self):
         self.assertTrue(
             normalized_phrase_in_text(
