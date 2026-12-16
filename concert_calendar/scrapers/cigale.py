@@ -113,6 +113,10 @@ def parse_card(card, session):
         if parsed >= date.today():
             event_dates.append(parsed)
 
+    # Historical cards cannot yield any public event. Avoid fetching their
+    # detail pages, including cards with no valid programme date.
+    if not event_dates:
+        return []
     if event_type == "festival" and len(event_dates) > 1:
         return []
 
