@@ -510,6 +510,17 @@ class GenreIndexEvidenceTests(unittest.TestCase):
         self.assertIn("Chanson Française", self.genres_for(index, "Mathieu des Longchamps"))
         self.assertFalse(self.genres_for(index, "MATHIEU DES LONGCHAMPS"))
 
+    def test_review_crosswalk_separates_direct_and_parent_genres(self):
+        artists = {"crosswalk-example": {
+            "n": "Crosswalk Example", "ar": [0], "identity": {},
+        }}
+        articles = [article("Crosswalk Example @ Venue", ["Death Metal"],
+                            ["crosswalk-example"], "concert_review")]
+        row = self.build(artists, articles)["reviewGenres"]["crosswalk-example"]
+        self.assertIn("Death Metal", row["direct"])
+        self.assertNotIn("Metal", row["direct"])
+        self.assertIn("Metal", row["filter"])
+
     def test_phrase_matching_uses_token_boundaries(self):
         self.assertTrue(
             normalized_phrase_in_text(
