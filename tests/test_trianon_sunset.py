@@ -104,6 +104,33 @@ class TrianonCacheTests(unittest.TestCase):
         fetch.assert_called_once()
         self.assertEqual(output, {})
 
+    def test_scheduled_refresh_budget_defers_only_bounded_far_future_times(self):
+        entry = {"fetched_at": 100, "start_time": "19:30"}
+        stats = dict(hits=0, deferred=0, requests=0,
+                     scheduled_refreshes=trianon.DETAIL_REFRESH_BUDGET)
+        output = {}
+        with patch.object(trianon.time, "time", return_value=60000), patch.object(trianon, "parse_detail") as fetch:
+            result = trianon.cached_detail(
+                Mock(), "url", "key", trianon.date.today() + timedelta(days=10),
+                {"key": entry}, output, stats=stats)
+            fetch.assert_not_called()
+        self.assertEqual(result, {"start_time": "19:30"})
+        self.assertEqual(output["key"]["fetched_at"], 100)
+        self.assertEqual(stats["deferred"], 1)
+
+    def test_hard_expiry_and_near_events_override_budget(self):
+        for day_offset, now in [(10, 200000), (0, 12000)]:
+            stats = dict(hits=0, deferred=0, requests=0,
+                         scheduled_refreshes=trianon.DETAIL_REFRESH_BUDGET)
+            with patch.object(trianon.time, "time", return_value=now), patch.object(
+                    trianon, "parse_detail", return_value={"start_time": "20:00"}) as fetch:
+                result = trianon.cached_detail(
+                    Mock(), "url", "key", trianon.date.today() + timedelta(days=day_offset),
+                    {"key": {"fetched_at": 100, "start_time": "19:30"}}, {}, stats=stats)
+            fetch.assert_called_once()
+            self.assertEqual(result["start_time"], "20:00")
+            self.assertEqual(stats["requests"], 1)
+
     def test_corrupt_cache_is_optional(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "cache.json"
