@@ -637,6 +637,8 @@ def _load_public_browse_events(*, today=None):
     except (requests.RequestException, ValueError, KeyError, json.JSONDecodeError) as error:
         print(f"DICE public city page unavailable: {type(error).__name__}: {error}", flush=True)
 
+    pending_splits = []
+
     def load_window(start, end):
         nonlocal unavailable, saturated, additional_pages
         if visits >= PUBLIC_MAX_REQUESTS:
@@ -674,16 +676,21 @@ def _load_public_browse_events(*, today=None):
         merge(relevant)
         if has_more and start < end:
             middle = start + timedelta(days=(end - start).days // 2)
-            load_window(start, middle)
-            load_window(middle + timedelta(days=1), end)
+            pending_splits.extend([(start, middle), (middle + timedelta(days=1), end)])
         elif has_more:
             # Even one day may contain more listings than a single browse
             # page returns. A saturated day must not be considered complete.
             saturated += 1
             additional_pages = True
 
+    # Cover every coarse date partition before spending the remaining budget
+    # splitting busy weeks. Otherwise early dense weeks can starve the tail.
     for start, end in _public_browse_windows(today):
         load_window(start, end)
+    while pending_splits and visits < PUBLIC_MAX_REQUESTS:
+        start, end = pending_splits.pop(0)
+        load_window(start, end)
+    saturated += len(pending_splits)
 
     if not by_key:
         raise ValueError("DICE public browse discovery returned no concerts")
