@@ -358,5 +358,34 @@ class DicePublicBrowseRecoveryTests(unittest.TestCase):
 
 
 
+
+    def test_request_ceiling_does_not_starve_later_coarse_windows(self):
+        early = raw_event("Early", event_id="early", start="2026-11-09T20:00:00+01:00")
+        late = raw_event("Late", event_id="late", start="2027-01-23T20:00:00+01:00")
+
+        def page_for_url(url, timeout):
+            if "from=2026-11-09" in url:
+                body = html_page([early], cursor="more")
+            elif "from=2027-01-23" in url:
+                body = html_page([late], cursor=None)
+            else:
+                body = html_page([], cursor=None)
+            return Mock(text=body, raise_for_status=Mock())
+
+        with (
+            patch.object(dice.requests, "Session") as session,
+            patch.object(dice, "_public_browse_windows", return_value=[
+                (date(2026, 11, 9), date(2026, 11, 15)),
+                (date(2027, 1, 23), date(2027, 1, 29)),
+            ]),
+            patch.object(dice, "PUBLIC_MAX_REQUESTS", 3),
+            patch.object(dice, "PUBLIC_REQUEST_PAUSE_SECONDS", 0),
+        ):
+            session.return_value.get.side_effect = page_for_url
+            rows, incomplete = dice._load_public_browse_events(today=date(2026, 11, 9))
+        self.assertEqual({"Early", "Late"}, {row.headliner for row in rows})
+        self.assertTrue(incomplete)
+        self.assertEqual(3, session.return_value.get.call_count)
+
 if __name__ == "__main__":
     unittest.main()
