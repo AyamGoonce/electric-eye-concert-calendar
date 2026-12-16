@@ -687,5 +687,13 @@ def build_genre_index(
         "unresolvedArtists": final_unresolved_artists,
         "diagnostics": {
             "genreOutliers": genre_outliers,
+            "genreEvidence": {
+                artist_names_by_identity[key]: {
+                    genre: sorted(sources)
+                    for genre, sources in sorted(by_genre.items())
+                }
+                for key, by_genre in sorted(artist_genre_sources.items())
+                if key in artist_names_by_identity and key not in hidden_artist_keys
+            },
         },
     }
