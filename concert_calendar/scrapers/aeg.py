@@ -12,6 +12,7 @@ from concert_calendar.event_images import (
     structured_image_url,
 )
 from concert_calendar.models import ConcertEvent
+from concert_calendar.support_billing import support_from_soup
 
 
 SOURCE_NAME = "AEG Presents France"
@@ -313,6 +314,8 @@ def parse_detail_page(detail_url, headliner):
 
     event_rows = soup.select(".event-details")
     structured_venue, structured_city = json_ld_location(json_ld)
+    # Row-specific support must not leak into other cities/dates on a tour.
+    page_support = support_from_soup(soup.select_one("main, article") or soup, headliner) if len(event_rows) == 1 else []
 
     events = []
 
@@ -377,7 +380,7 @@ def parse_detail_page(detail_url, headliner):
             venue=venue,
             city=city,
             department="",
-            openers=None,
+            openers=support_from_soup(row, headliner) or page_support or None,
             promoters=["AEG Presents France"],
             genre=None,
             facebook_event_url=None,

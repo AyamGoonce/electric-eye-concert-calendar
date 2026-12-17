@@ -100,7 +100,7 @@ class OlympiaDiagnosticsTests(unittest.TestCase):
         page_two.json.return_value = {"items": [music], "nb_pages": 2}
         session = Mock()
         session.get.side_effect = [page_one, page_two]
-        with patch.object(olympia.requests, "Session", return_value=session):
+        with patch.object(olympia.requests, "Session", return_value=session), patch.object(olympia, "recover_item_support", side_effect=lambda item: item):
             events = olympia.load_events()
         self.assertEqual(["Example Concert"], [event.headliner for event in events])
         self.assertEqual(2, session.get.call_count)

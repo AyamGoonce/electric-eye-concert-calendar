@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from concert_calendar.event_images import official_image_url, discard_repeated_generic_images
 from concert_calendar.models import ConcertEvent
+from concert_calendar.support_billing import support_from_soup
 
 
 SOURCE_NAME = "L’Olympia Bruno Coquatrix"
@@ -194,6 +195,9 @@ def recover_item_taxonomy(item):
         response.raise_for_status()
         genres = item_genres(item) or official_page_genres(response.text)
         meta = dict(item.get("meta") or {})
+        detail_soup = BeautifulSoup(response.text, "html.parser")
+        meta["_verified_detail_support"] = support_from_soup(detail_soup.select_one("main, article") or detail_soup, clean_text(item.get("post_title")))
+        meta["_support_detail_checked"] = True
         if not performance_dates(meta):
             dates = official_page_dates(response.text, meta)
             if dates:
@@ -314,6 +318,13 @@ def parse_item(item):
 
     openers = split_support(meta.get("artistes_premiere_partie"))
     openers = list(dict.fromkeys([*(openers or []), *(title_openers or [])])) or None
+    if not openers and len(dates) == 1:
+        openers = meta.get("_verified_detail_support") or None
+        content = item.get("post_content")
+        if isinstance(content, dict):
+            content = content.get("rendered")
+        if not openers and isinstance(content, str) and content.strip():
+            openers = support_from_soup(BeautifulSoup(content, "html.parser"), headliner) or None
     genre = ", ".join(sorted(genres.intersection(MUSIC_GENRES))) or None
     ticket_url = clean_text(item.get("permalink")) or None
     image = meta.get("image") or {}
@@ -345,6 +356,30 @@ def parse_item(item):
         )
         for event_date in dates
     ]
+
+
+def recover_item_support(item):
+    """Use the exact official event page if structured billing was absent."""
+    meta = item.get("meta") or {}
+    if meta.get("_support_detail_checked"):
+        return item
+    events = parse_item(item)
+    if len(events) != 1 or events[0].openers:
+        return item
+    url = clean_text(item.get("permalink"))
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.hostname not in {"www.olympiahall.com", "olympiahall.com"} or not parsed.path.startswith("/agenda/"):
+        return item
+    try:
+        response = requests.get(url, headers=HEADERS, timeout=(3, 6))
+        response.raise_for_status()
+    except requests.RequestException:
+        return item
+    if not isinstance(response.text, str):
+        return item
+    soup = BeautifulSoup(response.text, "html.parser")
+    support = support_from_soup(soup.select_one("main, article") or soup, events[0].headliner)
+    return {**item, "meta": {**meta, "_verified_detail_support": support, "_support_detail_checked": True}}
 
 
 def event_key(event):
@@ -403,6 +438,10 @@ def load_events():
         if any(not item_genres(item) or (item_genres(item).intersection(MUSIC_GENRES) and not performance_dates(item.get("meta") or {})) for item in items):
             with ThreadPoolExecutor(max_workers=8) as executor:
                 items = list(executor.map(recover_item_taxonomy, items))
+        # Bounded concurrent fallback, only for eligible single-performance
+        # events lacking known support. Preserve inventory on detail failure.
+        with ThreadPoolExecutor(max_workers=8) as executor:
+            items = list(executor.map(recover_item_support, items))
         for item in items:
             meta = item.get("meta") or {}
             if len(_DIAGNOSTICS) < MAX_DIAGNOSTICS:
