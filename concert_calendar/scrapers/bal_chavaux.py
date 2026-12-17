@@ -129,6 +129,8 @@ def corroborated_official_lineup(title, structured):
     Require individually named JSON-LD performers to match whole, separately
     printed names in the official heading. A '+' character alone is not enough
     to split a band identity, and no inference is made without the JSON-LD.
+    The missing act may be the first-listed headliner: two independently
+    identified matching performers corroborate the complete official bill.
     """
     if not structured or len(structured) < 2:
         return structured
@@ -151,7 +153,6 @@ def corroborated_official_lineup(title, structured):
     if (
         len(set(normalized)) != len(normalized)
         or not evidence.issubset(set(normalized))
-        or normalized[0] not in evidence
     ):
         return structured
     return names
