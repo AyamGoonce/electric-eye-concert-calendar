@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-17T13:26:59Z",
+  "generatedAt": "2026-12-17T18:43:51Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7174,6 +7174,45 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Clap Your Hands Say Yeah",
+      "slug": "clap-your-hands-say-yeah",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "1081138545468277419"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/album-review-clap-your-hands-say-yeah.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
@@ -7921,17 +7960,21 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "490131",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
-      "identityEvidence": [],
+      "identityEvidence": [
+        "Official Apple Music catalogue: Crowded House, Woodface"
+      ],
       "articleCount": 1,
       "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
         "4243991900755554"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "4243991900755554"
+      ],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2026/12/crowded-house-return-to-paris-after.html"
@@ -14335,8 +14378,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk All Stars",
+        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -14559,6 +14602,53 @@
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2019/10/fridays-playlist-rip-ginger-baker.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Ginger Wildheart",
+      "slug": "ginger-wildheart",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [
+        "The Wildhearts"
+      ],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": "530308904",
+      "appleIdentityConfidence": "HIGH",
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [
+        "Official Apple Music solo catalogue"
+      ],
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "395780271459016878",
+        "4676265132935819652"
+      ],
+      "reviewedArticleIds": [
+        "4676265132935819652"
+      ],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/ginger-wildhearts-birthday-gift.html",
+        "https://www.electriceyerock.com/2026/03/ginger-wildheart-diagnosed-with-cancer.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -16479,7 +16569,9 @@
         "669326903085124859",
         "5000929518503021410"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "669326903085124859"
+      ],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2026/12/i-am-morbid-la-machine-du-moulin-rouge.html",
@@ -17736,8 +17828,8 @@
       "slug": "jesse-ed-davis",
       "aliases": [
         "Jesse \"Ed\" Davis",
-        "Jesse ‘Ed’ Davis",
-        "Jesse Ed Davis"
+        "Jesse Ed Davis",
+        "Jesse ‘Ed’ Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21517,8 +21609,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and The Disciples of Soul",
         "Little Steven and the Disciples of Soul",
+        "Little Steven and The Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -23970,8 +24062,8 @@
       "aliases": [
         "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -24378,11 +24470,12 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "40582828",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
+        "Reviewed Electric Eye artist relationship",
+        "Official Apple Music catalogue of the Florida death metal band"
       ],
       "articleCount": 2,
       "directSubjectArticleCount": 1,
@@ -28017,9 +28110,9 @@
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
-        "Public Image Ltd",
+        "Public Image, Ltd",
         "Public Image, Ltd.",
-        "Public Image, Ltd"
+        "Public Image Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -31058,6 +31151,54 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Sex Pistols",
+      "slug": "sex-pistols",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [
+        "Steve Jones",
+        "Paul Cook",
+        "Glen Matlock",
+        "John Lydon"
+      ],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": "3184277",
+      "appleIdentityConfidence": "HIGH",
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [
+        "Official Apple Music catalogue: Never Mind the Bollocks"
+      ],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "5940833609556051244"
+      ],
+      "reviewedArticleIds": [
+        "5940833609556051244"
+      ],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/sex-pistols-uk-tour-cut-short-by-steve.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Shadow of Intent",
       "slug": "shadow-of-intent",
       "aliases": [],
@@ -32929,59 +33070,24 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
-      "ambiguityClass": "distinctive",
-      "identityEvidence": [],
+      "appleArtistId": "1297652829",
+      "appleIdentityConfidence": "HIGH",
+      "ambiguityClass": "ambiguous",
+      "identityEvidence": [
+        "Canadian blues-rock guitarist: Dear Illusion, Solo Recordings, official Apple Music catalogue"
+      ],
       "articleCount": 1,
       "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
         "5443223905135030483"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "5443223905135030483"
+      ],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2026/12/steve-hill-trabendo-paris-december-9th.html"
-      ],
-      "lastIdentityUpdatedAt": null,
-      "lastAppleCatalogueUpdatedAt": null
-    },
-    {
-      "schemaVersion": 1,
-      "canonicalName": "Steve Jones",
-      "slug": "steve-jones",
-      "aliases": [],
-      "alternateSpellings": [],
-      "members": [],
-      "formerMembers": [],
-      "associatedActs": [],
-      "sideProjects": [],
-      "collaborators": [],
-      "searchLinks": [],
-      "searchAssociations": [],
-      "searchAliasLinks": {},
-      "searchArticleIds": [],
-      "articleSearchTerms": [],
-      "producers": [],
-      "songwriters": [],
-      "genres": [],
-      "keywords": [],
-      "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
-      "ambiguityClass": "distinctive",
-      "identityEvidence": [],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
-      "hideFromArtistIndex": false,
-      "articleIds": [
-        "5940833609556051244"
-      ],
-      "reviewedArticleIds": [],
-      "concertReviewArchiveArticleIds": [],
-      "articleUrls": [
-        "https://www.electriceyerock.com/2026/12/sex-pistols-uk-tour-cut-short-by-steve.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -35415,8 +35521,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E-Street Band",
         "E Street Band",
+        "E-Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -38065,9 +38171,13 @@
       "schemaVersion": 1,
       "canonicalName": "The Wildhearts",
       "slug": "the-wildhearts",
-      "aliases": [],
+      "aliases": [
+        "Wildhearts"
+      ],
       "alternateSpellings": [],
-      "members": [],
+      "members": [
+        "Ginger Wildheart"
+      ],
       "formerMembers": [],
       "associatedActs": [],
       "sideProjects": [],
@@ -38082,23 +38192,32 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "5046417",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
-      "identityEvidence": [],
-      "articleCount": 3,
-      "directSubjectArticleCount": 2,
+      "identityEvidence": [
+        "Official Apple Music catalogue: Earth vs the Wildhearts"
+      ],
+      "articleCount": 4,
+      "directSubjectArticleCount": 4,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "395780271459016878",
         "4676265132935819652",
         "8280876693990233978",
         "3547654057648432326"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "395780271459016878",
+        "4676265132935819652",
+        "8280876693990233978",
+        "3547654057648432326"
+      ],
       "concertReviewArchiveArticleIds": [
         "8280876693990233978"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/ginger-wildhearts-birthday-gift.html",
         "https://www.electriceyerock.com/2026/03/ginger-wildheart-diagnosed-with-cancer.html",
         "https://www.electriceyerock.com/2019/10/the-wildhearts-o-sullivans-backstage-by.html",
         "https://www.electriceyerock.com/2019/05/album-review-wildhearts-renaissance-men.html"
@@ -41618,6 +41737,109 @@
       "identityEvidence": [
         "Reviewed show-specific guest association"
       ]
+    },
+    "4243991900755554": {
+      "primaryArtists": [
+        "Crowded House"
+      ],
+      "identityEvidence": [
+        "Reviewed article subject, confirmed from article and Apple artist catalogue"
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/12/crowded-house-return-to-paris-after.html",
+        "title": "Crowded House Return to Paris After Nearly Twenty Years"
+      }
+    },
+    "669326903085124859": {
+      "primaryArtists": [
+        "I Am Morbid"
+      ],
+      "identityEvidence": [
+        "Reviewed article subject, confirmed from article and Apple artist catalogue"
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/12/i-am-morbid-la-machine-du-moulin-rouge.html",
+        "title": "I Am Morbid @ La Machine du Moulin Rouge, Paris - December 13th, 2026"
+      }
+    },
+    "5940833609556051244": {
+      "primaryArtists": [
+        "Sex Pistols"
+      ],
+      "identityEvidence": [
+        "Reviewed article subject, confirmed from article and Apple artist catalogue"
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/12/sex-pistols-uk-tour-cut-short-by-steve.html",
+        "title": "Sex Pistols’ UK Tour Cut Short by Steve Jones’ Hospitalisation"
+      },
+      "excludedArtists": [
+        "Steve Jones"
+      ]
+    },
+    "5443223905135030483": {
+      "primaryArtists": [
+        "Steve Hill"
+      ],
+      "identityEvidence": [
+        "Reviewed article subject, confirmed from article and Apple artist catalogue"
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/12/steve-hill-trabendo-paris-december-9th.html",
+        "title": "Steve Hill @ Trabendo, Paris - December 9th, 2026"
+      }
+    },
+    "395780271459016878": {
+      "primaryArtists": [
+        "The Wildhearts"
+      ],
+      "identityEvidence": [
+        "Reviewed article subject, confirmed from article and Apple artist catalogue"
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/12/ginger-wildhearts-birthday-gift.html",
+        "title": "Ginger Wildheart’s Birthday Gift: Northern Spirit"
+      }
+    },
+    "4676265132935819652": {
+      "primaryArtists": [
+        "Ginger Wildheart",
+        "The Wildhearts"
+      ],
+      "identityEvidence": [
+        "Reviewed article subject, confirmed from article and Apple artist catalogue"
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/03/ginger-wildheart-diagnosed-with-cancer.html",
+        "title": "Ginger Wildheart diagnosed with cancer"
+      },
+      "excludedArtists": [
+        "Kris Barras Band"
+      ]
+    },
+    "8280876693990233978": {
+      "primaryArtists": [
+        "The Wildhearts"
+      ],
+      "identityEvidence": [
+        "Reviewed article subject, confirmed from article and Apple artist catalogue"
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2019/10/the-wildhearts-o-sullivans-backstage-by.html",
+        "title": "The Wildhearts @ O’ Sullivans Backstage By The Mill, Paris - October 26th, 2019"
+      }
+    },
+    "3547654057648432326": {
+      "primaryArtists": [
+        "The Wildhearts"
+      ],
+      "identityEvidence": [
+        "Reviewed article subject, confirmed from article and Apple artist catalogue"
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2019/05/album-review-wildhearts-renaissance-men.html",
+        "title": "Album Review: The Wildhearts - Renaissance Men"
+      }
     }
   }
 }
