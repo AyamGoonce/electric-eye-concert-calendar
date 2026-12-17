@@ -62,6 +62,7 @@ ARTIST_ALIASES = {
     "ms. lauryn hill": "lauryn hill",
     "noe preszow": "noé preszow",
     "kiwi jr.": "kiwi jr",
+    "jessica 93": "jessica93",
     "sebastien tellier": "sébastien tellier",
     "westside cowboys": "westside cowboy",
     "two door cinema": "two door cinema club",
@@ -3306,6 +3307,9 @@ def deduplicate_events(
     reconciled = _reconcile_unique_subset_venue_bills(
         reconciled, diagnostics,
     )
+    reconciled = _reconcile_unique_venue_subtitle_programmes(
+        reconciled, diagnostics,
+    )
     reconciled = _reconcile_unique_cross_source_name_variants(
         reconciled, diagnostics,
     )
@@ -3506,91 +3510,191 @@ def _reconcile_verified_publication_survivors(events: list[ConcertEvent]) -> lis
     return events
 
 
+def _independent_dice_listing(official, other):
+    """Include promoter records which carry a direct DICE event ticket."""
+    official_sources = set(official.source_names or [])
+    other_sources = set(other.source_names or [])
+    ticket = urlparse(other.ticket_url or "")
+    return bool(
+        official_sources and other_sources
+        and not official_sources.intersection(other_sources)
+        and "DICE" not in official_sources
+        and (
+            other_sources == {"DICE"}
+            or (ticket.hostname in {"dice.fm", "www.dice.fm"}
+                and ticket.path.startswith("/event/")
+                and ticket.path.rstrip("/") != "/event")
+        )
+    )
+
+
 def _reconcile_unique_subset_venue_bills(
     events: list[ConcertEvent], diagnostics: dict | None = None,
 ) -> list[ConcertEvent]:
-    """Resolve overlapping venue/DICE lineups with independent corroboration.
+    """Reconcile a unique venue bill and corroborating ticket-platform bill.
 
-    Only one venue listing and one DICE record for an identical dated, timed
-    performance qualify. Three or more overlapping, complete artist names
-    support the official venue's individual artist billing; no general split
-    of one source's punctuation is permitted.
+    Three exact, distinct, whole names (including the primary artist) must
+    agree. The official roster may be longer or have one changed trailing
+    performer. Allow a small doors/show clock discrepancy, not separate sets.
+    Commas are interpreted only against the independently supplied venue bill.
     """
     grouped = defaultdict(list)
     for event in events:
         grouped[(event.date, normalize_venue_key(event.venue))].append(event)
+
+    def roster(event, *, allow_commas=False):
+        separator = r"\s+\+\s+"
+        if allow_commas and not re.search(separator, event.headliner or ""):
+            separator = r",\s+"
+        names = [name.strip() for name in re.split(separator, event.headliner or "")]
+        if len(names) == 1 and event.co_headliners:
+            names += event.co_headliners
+        keys = [_normalized_billing_component(name) for name in names]
+        if len(keys) < 3 or not all(keys) or len(set(keys)) != len(keys):
+            return [], []
+        # Never overwrite independently credited artists or support roles
+        # on the strength of punctuation in an event title.
+        if event.openers or any(
+            _normalized_billing_component(name) not in keys
+            for name in (event.co_headliners or [])
+        ):
+            return [], []
+        performers = event.performers or []
+        if len(performers) == 1 and (
+            _normalized_billing_component(performers[0])
+            in {_normalized_billing_component(value) for value in
+                [event.headliner, event.raw_title, *(event.identity_aliases or [])]}
+        ):
+            performers = []
+        if any(_normalized_billing_component(name) not in keys for name in performers):
+            return [], []
+        return names, keys
 
     removed = set()
     count = 0
     for group in grouped.values():
         if len(group) != 2:
             continue
-        official = next(
-            (event for event in group if _has_official_venue_source(event)), None
-        )
-        if official is None:
+        officials = [event for event in group if _has_official_venue_source(event)]
+        if len(officials) != 1:
             continue
+        official = officials[0]
         other = next(event for event in group if event is not official)
         if (
-            set(other.source_names or []) != {"DICE"}
-            or "DICE" in set(official.source_names or [])
-            or not official.start_time
-            or official.start_time != other.start_time
-            or _distinct_performance_evidence(official, other)
+            not _independent_dice_listing(official, other)
             or _has_consensus_performance_discriminator(official)
             or _has_consensus_performance_discriminator(other)
             or official.festival_name or other.festival_name
             or not _tour_normalization_allows_merge(official, other)
         ):
             continue
-
-        # Compare only distinct, whole, explicitly separated sections, never
-        # individual punctuation-delimited fragments of a single artist.
-        def parts(event):
-            values = [
-                _normalized_billing_component(part)
-                for part in re.split(r"\s+\+\s+", event.headliner or "")
-            ]
-            return values if len(values) >= 3 and all(values) and len(set(values)) == len(values) else []
-
-        venue_parts, dice_parts = parts(official), parts(other)
-        if (
-            not venue_parts or not dice_parts
-            or venue_parts[0] != dice_parts[0]
-            or len(venue_parts) <= len(dice_parts)
-            or not set(dice_parts).issubset(set(venue_parts))
-            or len(venue_parts) - len(dice_parts) > 2
+        first, second = _time_minutes(official.start_time), _time_minutes(other.start_time)
+        if first is None or second is None or abs(first - second) > 30:
+            continue
+        # Do not bypass explicit, conflicting programme distinctions.
+        if official.event_title and other.event_title and (
+            title_identity(official.event_title) != title_identity(other.event_title)
         ):
             continue
+        venue_names, venue_parts = roster(official)
+        other_names, other_parts = roster(other, allow_commas=True)
+        if not venue_parts or not other_parts or venue_parts[0] != other_parts[0]:
+            continue
+        shared = set(venue_parts) & set(other_parts)
+        if len(shared) < 3:
+            continue
+        subset = (
+            set(other_parts) < set(venue_parts)
+            and len(venue_parts) - len(other_parts) <= 2
+        )
+        changed_trailing_act = (
+            len(venue_parts) == len(other_parts) >= 4
+            and len(shared) == len(venue_parts) - 1
+            and len(other.performers or []) <= 1
+        )
+        if not (subset or changed_trailing_act):
+            continue
 
-        # The independent DICE bill confirms three of the four artist
-        # sections. Prefer the fuller official venue bill, retaining the
-        # original complete title as a searchable alias and stable state cue.
         venue_title = official.headliner
-        venue_artist_names = [
-            name.strip() for name in re.split(r"\s+\+\s+", venue_title)
-        ]
         merge_events(official, other)
         official.raw_title = official.raw_title or venue_title
         official.identity_aliases = _stable_unique([
             *(official.identity_aliases or []), venue_title,
         ])
-        official.headliner = venue_artist_names[0]
-        official.co_headliners = venue_artist_names[1:]
-        official.performers = venue_artist_names
-        if _normalized_billing_component(official.event_title or "") == (
-            _normalized_billing_component(venue_title)
-        ):
+        official.headliner = venue_names[0]
+        official.co_headliners = venue_names[1:]
+        official.performers = venue_names
+        if _normalized_billing_component(official.event_title or "") in {
+            _normalized_billing_component(venue_title),
+            _normalized_billing_component(other.headliner),
+        }:
             official.event_title = None
-        full_bill_names = set(venue_parts)
-        official.openers = [
-            artist for artist in (official.openers or [])
-            if _normalized_billing_component(artist) not in full_bill_names
-        ] or None
         removed.add(id(other))
         count += 1
     if diagnostics is not None:
         diagnostics["unique_subset_venue_bills_merged"] = count
+    return [event for event in events if id(event) not in removed]
+
+
+def _reconcile_unique_venue_subtitle_programmes(events, diagnostics=None):
+    """Match a venue's short programme brand to its ticketing subtitle.
+
+    Require a unique same-day venue record with explicit performer credits,
+    a separately sourced ticket record, an exact compact brand match and a
+    subtitle explicitly ending in the registered physical venue name.
+    """
+    grouped = defaultdict(list)
+    for event in events:
+        grouped[(event.date, normalize_venue_key(event.venue))].append(event)
+    removed = set()
+    for group in grouped.values():
+        if len(group) != 2:
+            continue
+        officials = [event for event in group if _has_official_venue_source(event)]
+        if len(officials) != 1:
+            continue
+        official = officials[0]
+        other = next(event for event in group if event is not official)
+        if (
+            not _independent_dice_listing(official, other)
+            or len(official.openers or []) < 2
+            or other.openers or other.co_headliners
+            or official.festival_name or other.festival_name
+            or _has_consensus_performance_discriminator(official)
+            or _has_consensus_performance_discriminator(other)
+            or _distinct_performance_evidence(official, other)
+            or not _tour_normalization_allows_merge(official, other)
+        ):
+            continue
+        match = re.fullmatch(
+            r"(?P<brand>[^:]+):\s+(?P<subtitle>.+?)\s+(?:au|aux|à|at)\s+(?P<venue>.+?)\s*!?",
+            other.headliner or "", re.I,
+        )
+        if not match:
+            continue
+        def compact(value):
+            return re.sub(r"\s+", "", _billing_evidence_key(value))
+        if not compact(official.headliner) or compact(match["brand"]) != compact(official.headliner):
+            continue
+        if resolve_venue_name(match["venue"].rstrip("!"), other.city) != resolve_venue_name(official.venue, official.city):
+            continue
+        if other.performers and any(
+            title_identity(name) != title_identity(other.headliner)
+            for name in other.performers
+        ):
+            continue
+        if official.event_title and other.event_title and (
+            title_identity(official.event_title) != title_identity(other.event_title)
+        ):
+            continue
+        # Preserve the venue's programme title and named performers. The
+        # expanded ticketing title is only a searchable source alias.
+        original_performers = official.performers
+        merge_events(official, other)
+        official.performers = original_performers
+        removed.add(id(other))
+    if diagnostics is not None:
+        diagnostics["unique_venue_subtitle_programmes_merged"] = len(removed)
     return [event for event in events if id(event) not in removed]
 
 
