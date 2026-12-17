@@ -14,6 +14,7 @@ import urllib.request
 import unicodedata
 import time
 from html.parser import HTMLParser
+from pathlib import Path
 
 ARTIST_INDEX_URL = "https://archive.electriceyerock.com/proof/electric-eye-artist-lookup.js"
 BLOG_FEED_URL = "https://www.electriceyerock.com/feeds/posts/default"
@@ -24,6 +25,11 @@ REVIEWED_ARTIST_IDS = {"wargasm": "1476730259", "wargasm uk": "1476730259",
                        "darts": "1146114068", "the darts": "1146114068",
                        "darts us": "1146114068", "the darts us": "1146114068",
                        "darts u s": "1146114068", "the darts u s": "1146114068"}
+
+
+# Preserve the established READY repair scope; newly reviewed subjects are
+# corrected by the explicit article repair, not a bulk rewrite of READY rows.
+LEGACY_READY_REPAIR_IDS = dict(REVIEWED_ARTIST_IDS)
 
 
 def get_text(url: str) -> str:
@@ -37,6 +43,22 @@ def get_text(url: str) -> str:
 def normalize(value: str) -> str:
     # Normalize punctuation without removing meaningful words such as "The".
     return " ".join(re.findall(r"[a-z0-9]+", unicodedata.normalize("NFKD", str(value or "").casefold()).encode("ascii", "ignore").decode()))
+
+
+# Read the same reviewed identities used by the content-index builder. Local
+# source deliberately takes precedence over a stale published index.
+IDENTITY_OVERRIDES = json.loads((Path(__file__).resolve().parents[1] / "concert_calendar" / "artist_identity_overrides.json").read_text(encoding="utf-8"))
+REVIEWED_ARTISTS = IDENTITY_OVERRIDES["artists"]
+for _name, _record in REVIEWED_ARTISTS.items():
+    if _record.get("appleIdentityConfidence") == "HIGH" and str(_record.get("appleArtistId", "")).isdigit():
+        REVIEWED_ARTIST_IDS[normalize(_name)] = str(_record["appleArtistId"])
+for _alias, _canonical in IDENTITY_OVERRIDES.get("aliases", {}).items():
+    if normalize(_canonical) in REVIEWED_ARTIST_IDS:
+        REVIEWED_ARTIST_IDS[normalize(_alias)] = REVIEWED_ARTIST_IDS[normalize(_canonical)]
+REVIEWED_ARTICLE_REPAIRS = {
+    pid: record for pid, record in IDENTITY_OVERRIDES.get("articleOverrides", {}).items()
+    if record.get("appleRecommendationRepair")
+}
 
 
 def load_artist_terms(fetch=get_text) -> dict[str, str]:
@@ -159,8 +181,108 @@ def generate_artist_payload(post: dict, artist: str, fetch=get_text, *, minimum_
     }
 
 
+def _album_allowed(item, albums):
+    title = normalize(item.get("title"))
+    return any(title == normalize(name) or title.startswith(normalize(name) + " ") for name in albums)
+
+
+def repair_reviewed_articles(best, *, fetch=get_text, previous=None):
+    """Rebuild reviewed article subjects independently of stale index/sheet rows.
+
+    Apply only explicitly reviewed associations. An existing correctly owned
+    payload is retained; contaminated rows are never augmented with unrelated
+    items. A reviewed repertoire fallback keeps catalogue and subject identities
+    distinct. Prefer the previous verified public payload on temporary failure.
+    """
+    previous = previous or {}
+    repairs = {}
+    catalogues = {}
+
+    def catalogue(name):
+        if name not in catalogues:
+            pinned = REVIEWED_ARTIST_IDS.get(normalize(name))
+            if not pinned:
+                raise ValueError("Missing reviewed Apple identity for " + name)
+            # Exact ID lookup; reuse only a verified recording catalogue.
+            payload = generate_artist_payload({"id": "0", "title": name}, name, fetch, minimum_albums=1)
+            rows = [i for g in (payload or {}).get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", []) if str(i.get("appleArtistId")) == pinned]
+            catalogues[name] = rows
+        return catalogues[name]
+
+    for pid, record in REVIEWED_ARTICLE_REPAIRS.items():
+        names = record["primaryArtists"]
+        metadata = record["appleRecommendationRepair"]
+        # For a reviewed no-recordings case, require the explicitly related
+        # repertoire; ordinary artist relationships never grant ownership.
+        expected = {}
+        for name in names:
+            fallback = REVIEWED_ARTISTS.get(name, {}).get("appleRecordingFallback")
+            owner = fallback["artist"] if fallback else name
+            expected[str(REVIEWED_ARTIST_IDS[normalize(owner)])] = (name, owner, fallback)
+
+        def valid(payload):
+            if not payload or str(payload.get("postId")) != pid:
+                return False
+            if {normalize(n) for n in (payload.get("subject") or {}).get("primaryArtists", [])} != {normalize(n) for n in names}:
+                return False
+            items = [i for g in payload.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])]
+            if not items or {str(i.get("appleArtistId")) for i in items} != set(expected):
+                return False
+            for aid, (_, _, fallback) in expected.items():
+                if fallback and not all(any(str(i.get("appleArtistId")) == aid and _album_allowed(i, [title]) for i in items) for title in fallback["albums"]):
+                    return False
+            return all(not expected[str(i.get("appleArtistId"))][2] or (
+                _album_allowed(i, expected[str(i.get("appleArtistId"))][2]["albums"]) and i.get("recommendationProvenance") == "RELATIONSHIP_BACKFILL"
+            ) for i in items)
+
+        current = best.get(pid, (None, {}))[1]
+        if valid(current):
+            continue
+        retained = previous.get(pid)
+        if valid(retained):
+            repairs[pid] = retained
+            continue
+        # Never pass an objectively wrong existing payload through when the
+        # exact replacement cannot be fetched. Retry on the next export.
+        try:
+            pools, ids = [], {}
+            for aid, (name, owner, fallback) in expected.items():
+                rows = catalogue(owner)
+                if fallback:
+                    selected = []
+                    for album in fallback["albums"]:
+                        matches = [i for i in rows if _album_allowed(i, [album])]
+                        if not matches:
+                            raise ValueError("Missing reviewed repertoire album " + album)
+                        item = min(matches, key=lambda i: (normalize(i["title"]) != normalize(album), len(i["title"])))
+                        selected.append(dict(item, relevanceTier="RELATED", recommendationProvenance="RELATIONSHIP_BACKFILL", relevanceReason=fallback["reason"], relationshipContext=fallback["reason"]))
+                    rows = selected
+                if not rows:
+                    raise ValueError("No eligible recordings for " + owner)
+                pools.append(rows)
+                ids[owner] = aid
+            items = [rows[n] for n in range(max(map(len, pools))) for rows in pools if n < len(rows)][:24]
+            payload = {"schemaVersion": 1, "postId": pid, "title": metadata["title"], "url": metadata["url"], "storefront": "FR",
+                       "subject": {"title": metadata["title"], "primaryArtists": names, "people": []},
+                       "identity": {"level": "INDEX_VERIFIED", "artistIds": ids,
+                                    "subjectArtistIds": {name: REVIEWED_ARTIST_IDS[normalize(name)] for name in names}},
+                       "categories": [{"category": "LISTEN", "items": items}]}
+            if not valid(payload):
+                raise ValueError("Reviewed payload validation failed")
+            repairs[pid] = payload
+        except Exception as exc:
+            print("Reviewed article recovery unavailable:", pid, repr(exc))
+            # Remove only this known-invalid payload, not the healthy archive.
+            repairs[pid] = None
+    return repairs
+
+
 def recover_missing(best: dict, *, fetch=get_text, max_recovered=12) -> dict[str, dict]:
-    terms = load_artist_terms(fetch)
+    terms = dict(load_artist_terms(fetch))
+    # Newly reviewed names are safe even before the next content-index publication.
+    for name in REVIEWED_ARTISTS:
+        if normalize(name) in REVIEWED_ARTIST_IDS:
+            terms.setdefault(name, normalize(name).replace(" ", "-"))
     recovered = {}
     for post in recent_posts(fetch):
         if post["id"] in best:
@@ -188,10 +310,12 @@ def repair_reviewed_ready(best: dict, *, fetch=get_text) -> dict[str, dict]:
     """
     repairs = {}
     for post_id, (_, payload) in best.items():
+        if post_id in REVIEWED_ARTICLE_REPAIRS:
+            continue  # explicit reviewed subject repair runs separately
         names = (payload.get("subject") or {}).get("primaryArtists") or []
-        if len(names) != 1:
+        if len(names) != 1 or REVIEWED_ARTISTS.get(names[0], {}).get("appleRecordingFallback"):
             continue
-        pinned = REVIEWED_ARTIST_IDS.get(normalize(names[0]))
+        pinned = LEGACY_READY_REPAIR_IDS.get(normalize(names[0]))
         if not pinned:
             continue
         def valid(candidate):
@@ -205,7 +329,7 @@ def repair_reviewed_ready(best: dict, *, fetch=get_text) -> dict[str, dict]:
             continue
         historical = [other for _, other in best.values()
                       if valid(other) and len((other.get("subject") or {}).get("primaryArtists") or []) == 1
-                      and REVIEWED_ARTIST_IDS.get(normalize(other["subject"]["primaryArtists"][0])) == pinned]
+                      and LEGACY_READY_REPAIR_IDS.get(normalize(other["subject"]["primaryArtists"][0])) == pinned]
         if historical:
             source = max(historical, key=lambda x: sum(len(g.get("items") or []) for g in x.get("categories") or []))
             replacement = dict(payload)

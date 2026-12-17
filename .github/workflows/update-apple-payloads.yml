@@ -10,6 +10,7 @@ on:
       - ".github/workflows/update-apple-payloads.yml"
       - "scripts/export_apple_payloads.py"
       - "scripts/apple_index_recovery.py"
+      - "concert_calendar/artist_identity_overrides.json"
       - "tests/test_apple_index_recovery.py"
   # Normal 15-minute refresh, offset away from the top-of-hour load peak.
   schedule:

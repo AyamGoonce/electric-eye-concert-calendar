@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -341,6 +341,24 @@ def main() -> int:
             methods[pid] = methods.get(pid, "Apps Script export") + " + cross-media"
     except Exception as error:
         print("Cross-media enrichment unavailable:", error, file=sys.stderr)
+
+    # Reviewed corrections supersede even a stale READY Apps Script row. Read
+    # the previous published payload independently so retryable lookup errors
+    # do not cause a verified correction to disappear again.
+    previous_reviewed = {}
+    for pid in REVIEWED_ARTICLE_REPAIRS:
+        try:
+            raw = (Path("archive-site/proof") / f"apple-payload-{pid}.js").read_text(encoding="utf-8")
+            previous_reviewed[pid] = json.JSONDecoder().raw_decode(raw.split("window.__EE_APPLE_STATIC_PAYLOAD__=", 1)[1])[0]
+        except (OSError, ValueError, IndexError):
+            pass
+    for pid, payload in repair_reviewed_articles(best, previous=previous_reviewed).items():
+        if payload is None:
+            best.pop(pid, None)
+            methods.pop(pid, None)
+        else:
+            best[pid] = (("reviewed-article", 0), payload)
+            methods[pid] = "Reviewed article identity / repertoire"
 
     # Audit all outgoing Apple music and movie links, including recovered ones.
     # Preserve pre-existing READ links; no unverified book link is added.
