@@ -105,10 +105,12 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
             if "artist-index.json" in url:
                 return json.dumps(index)
             params = parse_qs(urlparse(url).query)
-            name = "The Darts (U.S.)" if params.get("id") == ["1146114068"] else params["term"][0]
+            pinned_names = {"1146114068": "The Darts (U.S.)", "40582828": "Morbid Angel", "1532401153": "I Am Morbid"}
+            pinned = (params.get("id") or [None])[0]
+            name = pinned_names[pinned] if pinned else params["term"][0]
             self.assertNotEqual(name, "Chicago Blues Festival")
             return json.dumps({"results": [{"wrapperType": "collection", "artistName": name,
-                "artistId": 1146114068 if name == "The Darts (U.S.)" else 123, "collectionId": 456, "collectionName": "Record",
+                "artistId": int(pinned) if pinned else 123, "collectionId": 456, "collectionName": "Record",
                 "collectionViewUrl": "https://music.apple.com/fr/album/456",
                 "artworkUrl100": "https://example.com/100x100bb.jpg"}]})
         old = {"subject": {"primaryArtists": ["Paris"]}, "categories": [{"category": "WATCH", "items": [{"creator": "Charli xcx"}]}]}
@@ -120,6 +122,33 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(set(repaired[ids[0]]["subject"]["primaryArtists"]), {"Selwyn Birchwood", "Carly Harvey"})
         self.assertEqual({i["creator"] for i in repaired[ids[1]]["categories"][0]["items"]}, {"Zac Harmon", "Lady Adrena", "Kingston Livingston"})
         self.assertEqual(repair_indexed_festivals({pid: (("", 1), p) for pid, p in repaired.items()}, fetch=fetch), {})
+
+    def test_reviewed_articles_replace_wrong_ready_and_reuse_catalogues(self):
+        from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS
+        from urllib.parse import urlparse, parse_qs
+        names = {"490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel"}
+        calls = []
+        def fetch(url):
+            aid = parse_qs(urlparse(url).query)["id"][0]
+            calls.append(aid)
+            albums = ["Altars of Madness", "Blessed Are the Sick", "Covenant", "Domination", "Heretic"] if aid == "40582828" else ["Verified Album"]
+            return json.dumps({"results": [{"wrapperType": "collection", "artistId": aid, "artistName": names[aid], "collectionId": aid + str(i), "collectionName": album, "collectionViewUrl": "https://music.apple.com/fr/album/" + aid + str(i), "artworkUrl100": "https://example.com/100x100bb.jpg"} for i, album in enumerate(albums)] + [{"wrapperType": "collection", "artistId": "999", "artistName": names[aid], "collectionId": 999, "collectionName": "Wrong same-name artist", "collectionViewUrl": "https://music.apple.com/fr/album/999", "artworkUrl100": "https://example.com/100x100bb.jpg"}]})
+        wrong_pid = "4676265132935819652"
+        wrong = {"postId": wrong_pid, "subject": {"primaryArtists": ["Kris Barras Band"]}, "categories": [{"category": "LISTEN", "items": [{"creator": "Kris Barras Band", "appleArtistId": "985349425"}]}]}
+        result = repair_reviewed_articles({wrong_pid: (("", 1), wrong)}, fetch=fetch)
+        self.assertEqual(set(result), set(REVIEWED_ARTICLE_REPAIRS))
+        self.assertTrue(all(result.values()))
+        self.assertEqual(set(calls), set(names))
+        self.assertEqual(len(calls), len(names))
+        self.assertEqual(REVIEWED_ARTIST_IDS["wildhearts"], "5046417")
+        self.assertEqual({i["appleArtistId"] for i in result[wrong_pid]["categories"][0]["items"]}, {"5046417", "530308904"})
+        morbid = result["669326903085124859"]
+        self.assertEqual(morbid["subject"]["primaryArtists"], ["I Am Morbid"])
+        self.assertEqual(morbid["identity"]["subjectArtistIds"], {"I Am Morbid": "1532401153"})
+        self.assertEqual({i["title"] for i in morbid["categories"][0]["items"]}, {"Altars of Madness", "Blessed Are the Sick", "Covenant", "Domination"})
+        self.assertTrue(all(i["recommendationProvenance"] == "RELATIONSHIP_BACKFILL" for i in morbid["categories"][0]["items"]))
+        self.assertEqual(repair_reviewed_articles({p: (("", 1), v) for p, v in result.items()}, fetch=lambda _: self.fail("Valid payload should be retained")), {})
+        self.assertEqual(repair_reviewed_articles({wrong_pid: (("", 1), wrong)}, previous=result, fetch=lambda _: self.fail("Verified history should be retained")), result)
 
     def test_darts_aliases_use_us_id(self):
         from scripts.apple_index_recovery import REVIEWED_ARTIST_IDS, normalize
