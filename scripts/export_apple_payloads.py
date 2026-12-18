@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -156,7 +156,8 @@ def load_previous_recoveries(directory: Path, best: dict) -> int:
             ids = {str(v) for v in (identity.get("artistIds") or {}).values() if v}
             if identity.get("artistId"):
                 ids.add(str(identity["artistId"]))
-            items = [i for g in payload.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])]
+            items = [i for g in payload.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])
+                     if i.get("recommendationProvenance") not in {"THEME_LISTEN", "GENRE_LISTEN"}]
             if not ids or not items or any(str(i.get("appleArtistId") or "") not in ids for i in items):
                 continue
             if any(REVIEWED_ARTIST_IDS.get(normalize(i.get("creator"))) not in (None, str(i.get("appleArtistId"))) for i in items):
@@ -389,11 +390,22 @@ def main() -> int:
             best[pid] = (("reviewed-article", 0), payload)
             methods[pid] = "Reviewed article identity / repertoire"
 
-    # A reviewed theme is authoritative over all upstream artist recoveries,
-    # including stale artist associations in the published index.
+    # Reviewed theme items receive top placement, not exclusive ownership.
     for pid, payload in reviewed_theme_payloads(best, media_state).items():
         best[pid] = (best[pid][0], payload)
-        methods[pid] = "Reviewed editorial theme"
+        methods[pid] = methods.get(pid, "Apps Script export") + " + reviewed editorial theme"
+
+    # Genre context is supplemental, and artist film credits are independent
+    # of the source of the music recommendations.
+    for pid, payload in enrich_genre_music(best).items():
+        best[pid] = (best[pid][0], payload)
+        methods[pid] = methods.get(pid, "Apps Script export") + " + genre context"
+    try:
+        for pid, payload in enrich_film_graph(best, media_state).items():
+            best[pid] = (best[pid][0], payload)
+            methods[pid] = methods.get(pid, "Apps Script export") + " + verified film relationships"
+    except Exception as error:
+        print("Film relationship enrichment unavailable:", error, file=sys.stderr)
 
     # Reviewed exclusions apply to both fresh and retained payloads.
     for pid, (rank, payload) in list(best.items()):
