@@ -281,7 +281,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         payload = result[pid]
         self.assertEqual(set(payload["subject"]["primaryArtists"]), set(artists.values()))
         items = payload["categories"][0]["items"]
-        self.assertEqual(len(items), 24)
+        self.assertEqual(len(items), 36)
         self.assertEqual({i["creator"] for i in items[:4]}, set(artists.values()))
         self.assertEqual(set(payload["identity"]["artistIds"].values()), set(artists))
 
@@ -484,6 +484,88 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual([i["title"] for i in result["2"]["categories"][0]["items"]], ["Existing", "Jazz Album"])
         self.assertEqual(result["2"]["categories"][0]["items"][-1]["recommendationProvenance"], "GENRE_LISTEN")
 
+    def test_historical_ready_requires_exact_published_label_and_reuses_repair(self):
+        from scripts.apple_index_recovery import historical_ready_repairs
+        old = {"title": "School Is Back in Session for Madonna", "subject": {"primaryArtists": ["School Is"]},
+               "identity": {"level": "HIGH", "artistId": None}, "categories": []}
+        posts = {pid: {"id": pid, "url": "https://www.electriceyerock.com/2020/01/" + pid + ".html", "names": ["Madonna"]} for pid in ("1", "2")}
+        best = {pid: (None, old) for pid in posts}
+        def fetch(url):
+            if url.endswith("/1.html"):
+                return '<span class="ee-schema-label" data-label="Madonna"></span>'
+            if url.endswith("/2.html"):
+                return '<a data-label="Madonna">Madonna</a>'
+            self.assertIn("id=20044", url)
+            return json.dumps({"results": [{"wrapperType": "collection", "artistId": "20044", "artistName": "Madonna",
+                "collectionId": 99, "collectionName": "Album", "collectionViewUrl": "https://music.apple.com/fr/album/99",
+                "artworkUrl100": "https://example.com/art.jpg"}]})
+        state = {}
+        repaired = historical_ready_repairs(best, posts, state, fetch=fetch, now=10)
+        self.assertEqual(set(repaired), {"1"})
+        self.assertEqual(repaired["1"]["subject"]["primaryArtists"], ["Madonna"])
+        self.assertEqual(historical_ready_repairs(best, posts, state, fetch=lambda _: self.fail("cache should win"), now=20), repaired)
+
+    def test_direct_catalogue_expansion_is_uncapped_and_shared_across_archive(self):
+        from scripts.apple_index_recovery import enrich_direct_catalogues
+        def row(i, aid="20044", artist="Madonna"):
+            return {"wrapperType": "collection", "artistId": aid, "artistName": artist,
+                    "collectionId": 1000+i, "collectionName": "Album " + str(i),
+                    "collectionViewUrl": "https://music.apple.com/fr/album/" + str(1000+i),
+                    "artworkUrl100": "https://example.com/art.jpg"}
+        old = {"subject": {"primaryArtists": ["Madonna"]}, "identity": {"level": "HIGH", "artistId": "20044"},
+               "categories": [{"category": "WATCH", "items": [{"title": "Madame X"}]}]}
+        invalid = dict(old, subject={"primaryArtists": ["School Is"]}, identity={"level": "HIGH"})
+        best = {"1": (None, old), "2": (None, old), "3": (None, invalid)}
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            self.assertIn("id=20044", url)
+            return json.dumps({"results": [row(i) for i in range(80)] + [row(100, "999", "Other")]})
+        state = {}
+        result = enrich_direct_catalogues(best, state, fetch=fetch, now=10)
+        self.assertEqual(set(result), {"1", "2"})
+        self.assertEqual(len(result["1"]["categories"][0]["items"]), 80)
+        self.assertEqual(result["1"]["categories"][1], old["categories"][0])
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(enrich_direct_catalogues(best, state, fetch=lambda _: self.fail("cache should win"), now=20), result)
+
+    def test_related_film_uses_documented_two_band_hops_not_new_primary_artist(self):
+        from scripts.apple_index_recovery import discover_related_artists, enrich_film_graph
+        old = {"subject": {"primaryArtists": ["Primal Fear"]},
+               "identity": {"level": "HIGH", "artistId": "1450453039"}, "categories": []}
+        best = {"1": (None, old)}
+        edges = discover_related_artists(best, {}, fetch=None, now=10)["1"]
+        edge = next(e for e in edges if e["name"] == "Helloween")
+        self.assertEqual(edge["path"], ["Primal Fear", "Ralf Scheepers", "Gamma Ray", "Kai Hansen", "Helloween"])
+        tv = "umc.cmc.1234567890123456789012"
+        def graph(url):
+            return json.dumps({"results":{"bindings":[{"key":{"value":"2320560"},"tv":{"value":tv},"role":{"value":"Soundtrack performer"}}]}})
+        def film(url):
+            return '<meta property="og:title" content="Helloween Film - Apple TV"><meta property="og:image" content="https://is1-ssl.mzstatic.com/image/600x900.jpg">'
+        result = enrich_film_graph(best, {}, graph_fetch=graph, film_fetch=film, now=10)
+        self.assertEqual(result["1"]["subject"], old["subject"])
+        cards = result["1"]["categories"][0]["items"]
+        card = next(i for i in cards if i.get("stableId") == tv)
+        self.assertIn("Gamma Ray", card["relationshipContext"])
+        self.assertEqual(card["discoverySource"], "RELATED_ARTIST_FILM")
+        self.assertLessEqual(card["relevanceScore"], 79)
+
+    def test_film_merge_has_no_36_card_ceiling_and_bad_subject_is_not_queried(self):
+        from scripts.apple_index_recovery import enrich_cross_media
+        def row(i):
+            return {"kind":"feature-movie","trackName":"Film " + str(i), "artistName":"Director",
+                    "longDescription":"A documentary about Madonna", "trackId":1000+i,
+                    "trackViewUrl":"https://itunes.apple.com/fr/movie/test/id" + str(1000+i),
+                    "artworkUrl100":"https://example.com/art.jpg"}
+        valid = {"subject":{"primaryArtists":["Madonna"]}, "identity":{"level":"HIGH","artistId":"20044"}, "categories":[]}
+        invalid = {"subject":{"primaryArtists":["School Is"]}, "identity":{"level":"HIGH","artistId":None}, "categories":[]}
+        def fetch(url):
+            self.assertNotIn("School+Is",url)
+            return json.dumps({"results":[row(i) for i in range(60)]})
+        result = enrich_cross_media({"1":(None,valid),"2":(None,invalid)}, {}, fetch=fetch, now=10)
+        self.assertNotIn("2",result)
+        self.assertGreaterEqual(len(result["1"]["categories"][0]["items"]),60)
+
     def test_madonna_reviewed_concert_films_have_artwork(self):
         from scripts.apple_index_recovery import reviewed_tv_items
         state = {}
@@ -511,7 +593,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         from scripts.apple_index_recovery import enrich_cross_media
         row = {"kind": "feature-movie", "trackName": "Labyrinth",
                "artistName": "Jim Henson", "trackId": 123,
-               "trackViewUrl": "https://itunes.apple.com/fr/movie/test/id123"}
+               "trackViewUrl": "https://itunes.apple.com/fr/movie/test/id123", "artworkUrl100": "https://example.com/art.jpg"}
         from urllib.parse import urlparse, parse_qs
         calls = []
         def fetch(url):
@@ -520,7 +602,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
             return json.dumps({"results": [row] if term == "Labyrinth" else []})
         music = {"category": "LISTEN", "items": [{"title": "Low"}]}
         best = {"1": (("", 1), {"subject": {"primaryArtists": ["David Bowie"]},
-                "identity": {"level": "HIGH"}, "categories": [music]})}
+                "identity": {"level": "HIGH", "artistId": "551695"}, "categories": [music]})}
         state = {}
         result = enrich_cross_media(best, state, fetch=fetch, now=1000)
         self.assertEqual(result["1"]["categories"][0], music)

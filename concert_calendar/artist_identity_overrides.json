@@ -193,6 +193,28 @@
       "appleIdentityConfidence": "HIGH",
       "identityEvidence": ["Verified Apple Music artist catalogue for Madonna"]
     },
+    "Primal Fear": {
+      "appleArtistId": "1450453039",
+      "appleIdentityConfidence": "HIGH",
+      "members": ["Ralf Scheepers", "Mat Sinner"],
+      "genres": ["Power Metal"],
+      "identityEvidence": ["Official Primal Fear biography and Apple Music artist page"]
+    },
+    "Gamma Ray": {
+      "appleArtistId": "3264233",
+      "appleIdentityConfidence": "HIGH",
+      "members": ["Kai Hansen"],
+      "formerMembers": ["Ralf Scheepers"],
+      "genres": ["Power Metal"],
+      "identityEvidence": ["Official Gamma Ray biography and Apple Music Power Plant album artist credit"]
+    },
+    "Helloween": {
+      "appleArtistId": "2320560",
+      "appleIdentityConfidence": "HIGH",
+      "members": ["Kai Hansen"],
+      "genres": ["Power Metal"],
+      "identityEvidence": ["Official Gamma Ray biography establishes Kai Hansen's Helloween membership; Apple Music artist page"]
+    },
     "Allen Toussaint": {
       "identityEvidence": [
         "Reviewed genuine music artist, composer or record producer in Electric Eye playlist coverage"
@@ -335,6 +357,8 @@
       ]
     },
     "The Rolling Stones": {
+      "appleArtistId": "1249595",
+      "appleIdentityConfidence": "HIGH",
       "members": [
         "Ronnie Wood",
         "Keith Richards",
@@ -1068,6 +1092,8 @@
       ]
     },
     "Keith Richards": {
+      "appleArtistId": "241666",
+      "appleIdentityConfidence": "HIGH",
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
@@ -1076,6 +1102,8 @@
       ]
     },
     "Mick Jagger": {
+      "appleArtistId": "365667",
+      "appleIdentityConfidence": "HIGH",
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],

@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -383,6 +383,12 @@ def main() -> int:
                 media_state = {}
         except (OSError, ValueError, AttributeError):
             print("Cross-media state unreadable", file=sys.stderr)
+    try:
+        for pid, payload in enrich_direct_catalogues(best, media_state).items():
+            best[pid] = (best[pid][0], payload)
+            methods[pid] = methods.get(pid, "Apps Script export") + " + direct catalogue"
+    except Exception as error:
+        print("Direct catalogue enrichment unavailable:", error, file=sys.stderr)
     try:
         for pid, payload in enrich_cross_media(best, media_state).items():
             best[pid] = (best[pid][0], payload)
