@@ -304,8 +304,16 @@ function eeAppleTvItemsFromHtml_(html, storefront, term) {
 function eeAppleTvSearch_(term, storefront) {
   var url="https://tv.apple.com/"+String(storefront||"FR").toLowerCase()+"/search?term="+encodeURIComponent(term);
   var cache=CacheService.getScriptCache();
+  var themeCacheSuffix=
+    typeof EE_APPLE_THEME_EXACT_TITLE!=="undefined" &&
+    EE_APPLE_THEME_EXACT_TITLE
+      ?"|theme:"+eeNorm_(EE_APPLE_THEME_EXACT_TITLE)
+      :"|artist";
   var key="apple-tv:"+Utilities.base64EncodeWebSafe(
-    Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,url)
+    Utilities.computeDigest(
+      Utilities.DigestAlgorithm.SHA_256,
+      url+themeCacheSuffix
+    )
   ).slice(0,36);
 
   var cached=cache.get(key);
