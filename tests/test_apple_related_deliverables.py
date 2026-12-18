@@ -1019,7 +1019,10 @@ JSON.stringify(items.map(function(item){
         )
         override=data["articleOverrides"]["5991223662652039773"]
 
-        self.assertIn("Marvel", override["excludedArtists"])
+        self.assertEqual(
+            {"Marvel", "Black Sabbath", "Manowar", "Ozzy Osbourne"},
+            set(override["excludedArtists"]),
+        )
         self.assertEqual(
             ["Avengers","Iron Man","Black Panther"],
             override["recommendationTheme"]["watchQueries"],
