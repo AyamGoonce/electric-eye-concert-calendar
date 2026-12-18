@@ -327,7 +327,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
             calls.append(ref)
             return self._playlist_html(ref)
         result = recover_playlist_tracklists({pid: (None, old)}, [article, theme], state, fetch=fetch, now=10)
-        self.assertEqual(set(result), {pid})
+        self.assertEqual(set(result), {pid, theme["id"]})
         items = result[pid]["categories"][0]["items"]
         self.assertEqual([i["title"] for i in items], ["First Album", "Second Album"])
         self.assertEqual(result[pid]["categories"][1], old["categories"][0])
@@ -400,6 +400,63 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertTrue(all(i["artworkUrl"] for i in groups["WATCH"]))
         self.assertTrue(all("at=1010lScn" in i["url"] for items in groups.values() for i in items))
         self.assertFalse(any(i.get("creator") == "Black Sabbath" for i in groups["LISTEN"]))
+
+    def test_reviewed_theme_merges_verified_playlist_and_music_genre(self):
+        from scripts.apple_index_recovery import reviewed_theme_payloads, playlist_tracklist_payload
+        pid = "5991223662652039773"
+        article = {"id": pid, "title": "With Great Power", "url": "https://example.com/playlist"}
+        tracks = [{"albumId": "123", "albumTitle": "Featured album", "trackTitle": "Featured song",
+                   "credit": "Valid Artist", "artists": [{"name": "Valid Artist", "id": "456"}],
+                   "albumUrl": "https://music.apple.com/fr/album/featured/123",
+                   "artworkUrl": "https://is1-ssl.mzstatic.com/image/600x600bb.jpg"}]
+        payload = playlist_tracklist_payload(article, tracks, {})
+        films = reviewed_theme_payloads({pid: (None, payload)}, {}, fetch=lambda url:
+                    '<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/600x900.jpg">')[pid]
+        groups = {g["category"]: g["items"] for g in films["categories"]}
+        self.assertEqual(len(groups["LISTEN"]), 4)
+        self.assertEqual(groups["LISTEN"][-1]["title"], "Featured album")
+        self.assertEqual(len(groups["WATCH"]), 9)
+        self.assertEqual(films["identity"]["artistIds"], {"Valid Artist": "456"})
+
+    def test_film_graph_verifies_french_product_combines_credit_and_caches(self):
+        from scripts.apple_index_recovery import enrich_film_graph
+        tv = "umc.cmc.1234567890123456789012"
+        other = "umc.cmc.2222222222222222222222"
+        music = {"category": "LISTEN", "items": [{"title": "Album"}]}
+        old = {"subject": {"primaryArtists": ["Artist"]}, "identity": {"level": "HIGH", "artistId": "12"},
+               "categories": [music]}
+        calls = []
+        def graph(url):
+            calls.append(url)
+            return json.dumps({"results": {"bindings": [
+                {"key": {"value": "12"}, "tv": {"value": tv}, "role": {"value": "Film composer"}},
+                {"key": {"value": "12"}, "tv": {"value": tv}, "role": {"value": "Cast credit"}},
+                {"key": {"value": "12"}, "tv": {"value": other}, "role": {"value": "Performance"}},
+                {"key": {"value": "999"}, "tv": {"value": tv}, "role": {"value": "Film subject"}}]}})
+        def film(url):
+            if other in url:
+                return '<meta property="og:title" content="Unverified">'
+            return '<meta property="og:title" content="A Film - Apple TV"><meta property="og:image" content="https://is1-ssl.mzstatic.com/image/600x900.jpg">'
+        state = {}
+        result = enrich_film_graph({"1": (None, old)}, state, graph_fetch=graph, film_fetch=film, now=10)
+        self.assertEqual(result["1"]["categories"][0], music)
+        cards = result["1"]["categories"][1]["items"]
+        self.assertEqual(len(cards), 1)
+        self.assertIn("Film composer", cards[0]["relevanceReason"])
+        self.assertIn("Cast credit", cards[0]["relevanceReason"])
+        self.assertTrue(cards[0]["artworkUrl"])
+        enrich_film_graph({"1": (None, old)}, state, graph_fetch=graph, film_fetch=film, now=20)
+        self.assertEqual(len(calls), 1)
+
+    def test_genre_evidence_supplements_music_without_claiming_artist_identity(self):
+        from scripts.apple_index_recovery import enrich_genre_music, playlist_genres
+        self.assertIn("jazz", playlist_genres({"title": "Jazz/Funk Fusion", "labels": ["Jazz"]}))
+        source = {"subject": {"genres": ["jazz"]}, "categories": [{"category": "LISTEN", "items": [
+            {"title": "Jazz Album", "creator": "A Jazz Artist", "stableId": "42", "recommendationProvenance": "PLAYLIST_TRACKLIST"}]}]}
+        target = {"title": "Jazz", "categories": [{"category":"LISTEN","items":[{"title":"Existing"}]}]}
+        result = enrich_genre_music({"1": (None, source), "2": (None, target)})
+        self.assertEqual([i["title"] for i in result["2"]["categories"][0]["items"]], ["Existing", "Jazz Album"])
+        self.assertEqual(result["2"]["categories"][0]["items"][-1]["recommendationProvenance"], "GENRE_LISTEN")
 
     def test_madonna_reviewed_concert_films_have_artwork(self):
         from scripts.apple_index_recovery import reviewed_tv_items
