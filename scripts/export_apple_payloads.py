@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -320,15 +320,34 @@ def main() -> int:
 
     queue_path = Path("archive-site/proof/apple-recovery-queue.json")
     queue = {}
+    playlist_state = {}
     if queue_path.exists():
         try:
             state = json.loads(queue_path.read_text(encoding="utf-8"))
             if state.get("schemaVersion") == 1 and isinstance(state.get("artists"), dict):
                 queue = {k: v for k, v in state["artists"].items() if isinstance(v, dict) and isinstance(v.get("retryAt"), int)}
+                raw_playlist_state = state.get("playlistTracklists") or {}
+                if (isinstance(raw_playlist_state, dict)
+                        and isinstance(raw_playlist_state.get("playlists", {}), dict)
+                        and isinstance(raw_playlist_state.get("articles", {}), dict)):
+                    playlist_state = raw_playlist_state
         except (OSError, ValueError, TypeError, AttributeError) as error:
             print("Recovery queue unreadable:", error, file=sys.stderr)
+    # Discover playlist articles once, sharing the feed between the
+    # tracklist-based recovery and the older text/index fallback.
+    playlist_posts = []
     try:
-        archive_repairs = recover_archive(best, queue=queue)
+        playlist_posts.extend(fetch_playlist_posts())
+    except Exception as error:
+        print("Playlist feed incomplete:", error, file=sys.stderr)
+    try:
+        for pid, payload in recover_playlist_tracklists(best, playlist_posts, playlist_state).items():
+            best[pid] = (best.get(pid, (("playlist-tracklist", 0), {}))[0], payload)
+            methods[pid] = "Verified public Apple playlist tracklist"
+    except Exception as error:
+        print("Playlist tracklist recovery unavailable:", error, file=sys.stderr)
+    try:
+        archive_repairs = recover_archive(best, queue=queue, playlist_posts=playlist_posts)
         for post_id, payload in archive_repairs.items():
             best[post_id] = (best.get(post_id, (("archive-recovered", 0), {}))[0], payload)
             methods[post_id] = "Archive / playlist recovery"
@@ -447,7 +466,7 @@ def main() -> int:
     )
 
     (temp_dir / "apple-recovery-queue.json").write_text(
-        json.dumps({"schemaVersion": 1, "artists": queue}, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n",
+        json.dumps({"schemaVersion": 1, "artists": queue, "playlistTracklists": playlist_state}, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
 
