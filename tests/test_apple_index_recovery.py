@@ -190,6 +190,33 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         names = playlist_cited_names(post, artists, ["Playlist"])
         self.assertEqual(set(names), {"Seal", "Elton John", "The Who", "Phil Spalding"})
 
+    def test_common_noun_is_not_artist_and_reviewed_exclusion_wins(self):
+        from scripts.apple_index_recovery import playlist_cited_names
+        artists = [{"canonicalName": n} for n in ("Architects", "Herbie Hancock", "Madonna")]
+        post = {"id": "123", "title": "Jazz/Funk Fusion",
+                "content": "Expanded through architects like Herbie Hancock. Madonna recorded a song."}
+        self.assertEqual(set(playlist_cited_names(post, artists)), {"Herbie Hancock", "Madonna"})
+        post["content"] = "Architects recorded a new album."
+        self.assertEqual(playlist_cited_names(post, artists), ["Architects"])
+        post["id"] = "2073130613575012966"
+        post["labels"] = ["Architects"]
+        self.assertEqual(playlist_cited_names(post, artists), [])
+
+    def test_reviewed_exclusion_cleans_retained_payload_by_name_and_id(self):
+        from scripts.apple_index_recovery import filter_article_exclusions
+        payload = {"postId": "2073130613575012966",
+                   "subject": {"primaryArtists": ["Architects", "Herbie Hancock"]},
+                   "identity": {"level": "INDEX_VERIFIED", "artistIds": {"Architects": "12", "Herbie Hancock": "34"}},
+                   "categories": [{"category": "LISTEN", "items": [
+                       {"creator": "Architects", "appleArtistId": "12"},
+                       {"creator": "Alias", "appleArtistId": "12"},
+                       {"creator": "Herbie Hancock", "appleArtistId": "34"}]}]}
+        result = filter_article_exclusions(payload)
+        self.assertEqual(result["subject"]["primaryArtists"], ["Herbie Hancock"])
+        self.assertEqual(result["identity"]["artistIds"], {"Herbie Hancock": "34"})
+        self.assertEqual(result["categories"][0]["items"], [{"creator": "Herbie Hancock", "appleArtistId": "34"}])
+        self.assertEqual(filter_article_exclusions(dict(payload, postId="other"))["categories"], payload["categories"])
+
     def test_persistent_archive_queue_advances_past_unresolved(self):
         from scripts.apple_index_recovery import recover_archive
         index = {"artists": [
