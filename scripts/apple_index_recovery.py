@@ -523,7 +523,7 @@ def repair_indexed_festivals(best: dict, *, fetch=get_text) -> dict[str, dict]:
 
 # Recover archive omissions without replacing healthy READY concert reviews.
 # Playlist evidence is kept separate from direct editorial subject identity.
-def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=None):
+def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=None, playlist_posts=None):
     queue = queue if queue is not None else {}
     now = int(time.time()) if now is None else now
     index = json.loads(fetch(ARTIST_ASSOCIATIONS_URL))
@@ -540,20 +540,41 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
                     p["names"].append(name)
     # Full-text playlist discovery is optional: an unavailable feed must not
     # interrupt the already working archive recovery or publication.
-    if fetch is get_text:
+    if playlist_posts is not None or fetch is get_text:
         try:
-            for article in fetch_playlist_posts(fetch):
+            # Merge the reviewed registry with the published index; the latter
+            # only contains artists already associated with Electric Eye posts.
+            artist_registry = list(index.get("artists", []))
+            indexed_names = {normalize(a["canonicalName"]) for a in artist_registry}
+            artist_registry.extend({"canonicalName": name} for name in REVIEWED_ARTISTS
+                                   if normalize(name) not in indexed_names)
+            for article in (playlist_posts if playlist_posts is not None else fetch_playlist_posts(fetch)):
                 if not article["url"]:
                     continue
-                names = playlist_cited_names(article, index.get("artists", []), index.get("structuralLabels", []))
+                names = playlist_cited_names(article, artist_registry, index.get("structuralLabels", []))
                 if not names:
                     continue
                 p = posts.setdefault(article["id"], {"id": article["id"], "url": article["url"], "names": []})
                 p["playlist"] = True
                 p["title"] = article["title"]
-                p["names"] = list(dict.fromkeys(p["names"] + names))
+                p["names"] = list(dict.fromkeys(names + p["names"]))
         except Exception as exc:
             print("Full-text playlist discovery unavailable:", repr(exc))
+    # Reviewed playlist subjects remain available even if the Blogger feed or
+    # published index temporarily fails to supply every named artist.
+    for pid, override in IDENTITY_OVERRIDES.get("articleOverrides", {}).items():
+        reviewed = override.get("playlistArtists") or []
+        if not reviewed:
+            continue
+        old = best.get(pid, (None, {}))[1]
+        url = (posts.get(pid) or {}).get("url") or old.get("url")
+        if not url:
+            continue
+        p = posts.setdefault(pid, {"id": pid, "url": url, "names": []})
+        p["playlist"] = True
+        p["reviewedPlaylist"] = True
+        p["names"] = list(dict.fromkeys(reviewed + p["names"]))
+
     # Reuse only independently consistent direct catalogue items, never a
     # name-only match whose artist IDs conflict.
     for _, payload in best.values():
@@ -570,7 +591,8 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
     # entries. Reused catalogues do not consume the network budget.
     priority = {"8373703717852838003": 0, "901705768580208745": 1}
     ordered = sorted(posts.values(), key=lambda p: p["url"], reverse=True)
-    ordered.sort(key=lambda p: priority.get(p["id"], 2 if p.get("playlist") or "fridays-playlist" in p["url"] else 3))
+    ordered.sort(key=lambda p: (-1 if p.get("reviewedPlaylist") else
+                               priority.get(p["id"], 2 if p.get("playlist") or "fridays-playlist" in p["url"] else 3)))
     repairs = {}
     queried = {}
     calls = 0
@@ -643,14 +665,18 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
                 rows = candidate["categories"][0]["items"]
             ids[name] = aid
             if playlist:
-                rows = [dict(i, relevanceReason="Recording by an artist indexed for this playlist; session credit not verified.", relationshipContext="Artist featured in the article") for i in rows]
+                rows = [dict(i, relevanceReason="Recording by an artist featured in this playlist article; session credit not verified.", relationshipContext="Artist featured in the article") for i in rows]
             pools.append(rows)
         if not pools:
             continue
         if playlist and existing:
             for creator in sorted(covered):
                 if not any(normalize(n).removeprefix("the ") == creator for n in ids):
-                    pools.append([i for i in existing if normalize(i.get("creator")).removeprefix("the ") == creator])
+                    rows = [i for i in existing if normalize(i.get("creator")).removeprefix("the ") == creator]
+                    retained_ids = {str(i.get("appleArtistId") or "") for i in rows}
+                    if len(retained_ids) == 1 and "" not in retained_ids:
+                        ids[rows[0]["creator"]] = next(iter(retained_ids))
+                        pools.append(rows)
         combined = []
         seen = set()
         for n in range(max(map(len, pools))):
@@ -665,7 +691,7 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
         categories = [{"category": "LISTEN", "items": combined[:24]}]
         categories.extend(g for g in old.get("categories", []) if g.get("category") != "LISTEN")
         repairs[pid] = dict(old, schemaVersion=1, postId=pid, title=title, url=post["url"], storefront="FR",
-                            subject={"title": title, "primaryArtists": names, "people": []},
+                            subject={"title": title, "primaryArtists": list(ids), "people": []},
                             identity={"level": "INDEX_VERIFIED", "artistIds": ids}, categories=categories)
     print(json.dumps({"archiveLookups": calls, "queueEntries": len(queue)}))
     return repairs
@@ -687,6 +713,30 @@ class _PlaylistText(HTMLParser):
     def handle_data(self, data):
         if not self.hidden:
             self.parts.append(data)
+
+
+# Only infer previously unknown names from explicit musical relationships,
+# not arbitrary capitalized phrases (e.g. venues, cities, film titles).
+_MUSIC_NAME_CUE = re.compile(
+    r"\b(?:the work of|(?:artists|musicians|bands|pioneers|architects|performers|composers|singers|guitarists|bassists|drummers|vocalists)\s+(?:like|such as|including)|(?:recorded|played|performed|toured|collaborated|worked)\s+with)\s+",
+    re.IGNORECASE,
+)
+_NAME_TOKEN = r"[A-ZÀ-ÖØ-Þ][^\W\d_]*(?:[’'\-][^\W\d_]+)*"
+_PERSON_NAME = re.compile(_NAME_TOKEN + r"(?:[ \t]+" + _NAME_TOKEN + r"){1,3}(?![\w’'])")
+_NAME_SEPARATOR = re.compile(r"\s*(?:,\s*(?:and\s+)?|(?:and|&)\s+)")
+
+def music_context_names(body):
+    for cue in _MUSIC_NAME_CUE.finditer(body):
+        position = cue.end()
+        for _ in range(12):
+            match = _PERSON_NAME.match(body, position)
+            if not match:
+                break
+            yield match.group()
+            separator = _NAME_SEPARATOR.match(body, match.end())
+            if not separator:
+                break
+            position = separator.end()
 
 
 def playlist_cited_names(post, artists, structural_labels=()):
@@ -743,6 +793,13 @@ def playlist_cited_names(post, artists, structural_labels=()):
         key = normalize(label)
         if key not in blocked and key not in excluded and key not in known and len(key) >= 5 and (occurs(key, title) or occurs(key, normalized_body)):
             result.append(label)
+            known.add(key)
+    # Apple catalog resolution subsequently rejects ambiguous or unmatched
+    # names, so this is discovery only, not a confirmed artist identity.
+    for name in music_context_names(body):
+        key = normalize(name)
+        if key not in blocked and key not in excluded and key not in known:
+            result.append(name)
             known.add(key)
     return list(dict.fromkeys(result))
 
