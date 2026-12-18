@@ -218,6 +218,21 @@
         "Reviewed genuine music artist, composer or record producer in Electric Eye playlist coverage"
       ]
     },
+    "Miles Davis": {
+      "appleArtistId": "44984",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": ["Reviewed Apple Music artist page and explicit Jazz/Funk Fusion playlist mention"]
+    },
+    "Donald Byrd": {
+      "appleArtistId": "44684",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": ["Reviewed Apple Music artist page and explicit Jazz/Funk Fusion playlist mention"]
+    },
+    "Roy Ayers": {
+      "appleArtistId": "1373769335",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": ["Reviewed Apple Music artist page and explicit Jazz/Funk Fusion playlist mention"]
+    },
     "Herbie Hancock": {
       "identityEvidence": [
         "Reviewed genuine music artist, composer or record producer in Electric Eye playlist coverage"
@@ -3105,6 +3120,7 @@
   },
   "articleOverrides": {
     "2073130613575012966": {
+      "playlistArtists": ["Miles Davis", "Herbie Hancock", "Donald Byrd", "Roy Ayers"],
       "excludedArtists": ["Architects"],
       "identityEvidence": ["Reviewed ordinary-word false positive: architects in the jazz-funk playlist is not the metalcore band"]
     },
