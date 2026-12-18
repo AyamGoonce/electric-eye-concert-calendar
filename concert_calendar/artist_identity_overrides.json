@@ -3400,22 +3400,78 @@
           "Iron Man",
           "Black Panther"
         ],
-        "maxWatchItems": 6,
+        "maxWatchItems": 9,
         "watchItems": [
+          {
+            "title": "Avengers: 4-Film Collection",
+            "url": "https://tv.apple.com/fr/movie-bundle/avengers-1-a-4/umc.cmr.its.bun.zzqlnbupwmszfgn4htbpbq8e",
+            "mediaType": "Movie Bundle"
+          },
           {
             "title": "Avengers",
             "year": 2012,
-            "url": "https://tv.apple.com/fr/movie/avengers/umc.cmc.7i757ymuvffa02onn3uva0emx"
+            "url": "https://tv.apple.com/fr/movie/avengers/umc.cmc.7i757ymuvffa02onn3uva0emx",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video113/v4/e2/51/ce/e251ce7b-37d8-3bf2-4d67-6920e9121aa2/DIS_AVENGERS_THE_WW_ARTWORK_FR-FR_EN_3840x2160_1MP7RO00000127.lsr/1200x675.jpg"
           },
           {
             "title": "Iron Man",
             "year": 2008,
-            "url": "https://tv.apple.com/fr/movie/iron-man/umc.cmc.219lnb4s678o8roez3o905h7r"
+            "url": "https://tv.apple.com/fr/movie/iron-man/umc.cmc.219lnb4s678o8roez3o905h7r",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video124/v4/8c/62/0f/8c620f07-822e-f1cb-0303-f216dd55626d/pr_source.png/1200x675.jpg"
           },
           {
             "title": "Black Panther",
             "year": 2018,
-            "url": "https://tv.apple.com/fr/movie/black-panther/umc.cmc.53u1tdqk891nlpuvdh8ne00pb"
+            "url": "https://tv.apple.com/fr/movie/black-panther/umc.cmc.53u1tdqk891nlpuvdh8ne00pb",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/qrXaM2IKIFl-_TgBFbpzww/1200x675.jpg"
+          },
+          {
+            "title": "Avengers: Infinity War",
+            "year": 2018,
+            "url": "https://tv.apple.com/fr/movie/avengers--infinity-war/umc.cmc.2do0xuo1u4tjmqbfz1p42a0p9"
+          },
+          {
+            "title": "Avengers: Endgame",
+            "year": 2019,
+            "url": "https://tv.apple.com/fr/movie/avengers--endgame/umc.cmc.4ao9tm6b6rz4sy7yj5v13ltf8"
+          },
+          {
+            "title": "Spider-Man: No Way Home",
+            "year": 2021,
+            "url": "https://tv.apple.com/fr/movie/spider-man--no-way-home/umc.cmc.2qf7xc5hds0m5jgx4roago580"
+          },
+          {
+            "title": "Captain America: 4-Film Collection",
+            "url": "https://tv.apple.com/fr/movie-bundle/captain-america-collection-de-4-films/umc.cmr.its.bun.4opu4wgq29xwqkid6dn6xvc8s",
+            "mediaType": "Movie Bundle"
+          },
+          {
+            "title": "Thor: 4-Film Collection",
+            "url": "https://tv.apple.com/fr/movie-bundle/thor-collection-de-4-films/umc.cmr.its.bun.5pek4b2j6ytn24pmyvu85asbb",
+            "mediaType": "Movie Bundle"
+          }
+        ],
+        "listenItems": [
+          {
+            "title": "Avengers Assemble (Music from and Inspired By the Motion Picture)",
+            "creator": "Various Artists",
+            "year": 2012,
+            "url": "https://music.apple.com/fr/album/avengers-assemble-music-from-and-inspired-by-the/1443203108?l=en-GB",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/62/b7/20/62b720c8-4503-ced4-cdd6-573ccfdebf32/00050087283209.rgb.jpg/600x600bb.jpg"
+          },
+          {
+            "title": "Black Panther: The Album",
+            "creator": "Kendrick Lamar",
+            "year": 2018,
+            "url": "https://music.apple.com/fr/album/black-panther-the-album/1440906927?l=en-GB",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/0f/7c/f9/0f7cf9a6-651f-53ae-e374-6be14630bfae/18UMGIM00001.rgb.jpg/600x600bb.jpg"
+          },
+          {
+            "title": "The Avengers (Original Motion Picture Soundtrack)",
+            "creator": "Alan Silvestri",
+            "year": 2012,
+            "url": "https://music.apple.com/fr/album/the-avengers-original-motion-picture-soundtrack/1440663549?l=en-GB",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/67/26/1e/67261e17-cd3e-8448-77b5-3e38d3aa3766/00050087281557.rgb.jpg/600x600bb.jpg"
           }
         ]
       }
