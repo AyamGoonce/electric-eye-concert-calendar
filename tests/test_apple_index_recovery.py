@@ -217,6 +217,32 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(set(result), {"456"})
         self.assertEqual(calls, ["Unknown Artist", "Known Artist"])
 
+    def test_reviewed_theme_replaces_unrelated_listen_and_includes_bundles(self):
+        from scripts.apple_index_recovery import reviewed_theme_payloads
+        pid = "5991223662652039773"
+        old = {"postId": pid, "subject": {"title": "With Great Power", "primaryArtists": ["Black Sabbath"]},
+               "categories": [{"category": "LISTEN", "items": [{"title": "13", "creator": "Black Sabbath"}]}]}
+        state = {}
+        def fetch(url):
+            return '<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/thumb/test/600x900.jpg">'
+        payload = reviewed_theme_payloads({pid: (("old", 1), old)}, state, fetch=fetch, now=1000)[pid]
+        groups = {g["category"]: g["items"] for g in payload["categories"]}
+        self.assertEqual(payload["subject"]["primaryArtists"], [])
+        self.assertEqual(len(groups["LISTEN"]), 3)
+        self.assertEqual(len(groups["WATCH"]), 9)
+        self.assertEqual(sum(i["mediaType"] == "Movie Bundle" for i in groups["WATCH"]), 3)
+        self.assertTrue(all(i["artworkUrl"] for i in groups["WATCH"]))
+        self.assertTrue(all("at=1010lScn" in i["url"] for items in groups.values() for i in items))
+        self.assertFalse(any(i.get("creator") == "Black Sabbath" for i in groups["LISTEN"]))
+
+    def test_madonna_reviewed_concert_films_have_artwork(self):
+        from scripts.apple_index_recovery import reviewed_tv_items
+        state = {}
+        cards = reviewed_tv_items("Madonna", state=state, fetch=lambda url: '<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/thumb/test/600x900.jpg">', now=1000)
+        self.assertIn("Madame X", [i["title"] for i in cards])
+        self.assertIn("Rebel Heart Tour", [i["title"] for i in cards])
+        self.assertTrue(all(i["artworkUrl"] for i in cards))
+
     def test_cross_media_reviewed_film_and_affiliate(self):
         from scripts.apple_index_recovery import cross_media_item, affiliate_link
         from urllib.parse import urlparse, parse_qs
