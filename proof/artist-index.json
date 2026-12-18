@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-18T09:58:52Z",
+  "generatedAt": "2026-12-18T11:40:44Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7216,8 +7216,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14378,8 +14378,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -17828,8 +17828,8 @@
       "slug": "jesse-ed-davis",
       "aliases": [
         "Jesse Ed Davis",
-        "Jesse ‘Ed’ Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse \"Ed\" Davis",
+        "Jesse ‘Ed’ Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21209,8 +21209,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Téléphone",
-        "Telephone"
+        "Telephone",
+        "Téléphone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -21609,8 +21609,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and The Disciples of Soul",
         "Little Steven and the Disciples of Soul",
+        "Little Steven and The Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -24060,10 +24060,10 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead"
+        "Mikkey Dee and Friends Play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -28105,8 +28105,8 @@
       "aliases": [
         "P.I.L.",
         "P.I.L",
-        "PiL",
         "PIL",
+        "PiL",
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
@@ -37081,6 +37081,45 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "The Puppini Sisters",
+      "slug": "the-puppini-sisters",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "6312094548962937930"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/the-puppini-sisters-new-morning-paris.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "The Quireboys",
       "slug": "the-quireboys",
       "aliases": [],
@@ -37668,8 +37707,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi/Trucks Band",
-        "Tedeschi Trucks Band"
+        "Tedeschi Trucks Band",
+        "Tedeschi/Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
