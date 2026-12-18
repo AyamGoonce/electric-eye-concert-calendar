@@ -1455,6 +1455,25 @@ def distinctive_short_artist(name):
         or (re.search(r"[A-Za-z]", name) and re.search(r"[0-9]", name)))
 
 
+def synopsis_is_film_subject(name, synopsis):
+    """Match explicit subject language, not a mere artist-name mention.
+
+    The external film-subject discovery additionally requires an identity-
+    resolved Wikipedia film backlink and a verified French Apple product.
+    """
+    key = normalize(name)
+    if not key:
+        return False
+    n = r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])"
+    text = normalize(synopsis)
+    band = r"(?:(?:the|his|her|their|a|le|la|les|son|sa|un|une) )?(?:(?:norwegian|british|american|rock|black metal|heavy metal|punk|pop|musical|norvegien|norvegienne|britannique) )*(?:band|group|groupe|formation) (?:named |called |nomme |nommee |baptise |baptisee )?"
+    determiner = r"(?:(?:the|le|la|les|du|des|de la|de l) )?"
+    subject = r"(?:story|history|life|career|rise|portrait|biopic|documentary|biography|histoire|vie|carriere|parcours|ascension|documentaire|biographie) (?:of |about |on |de |d |du |des |sur )" + determiner + r"(?:" + band + r")?" + n
+    founding = r"(?:forms?|founds?|starts?|creates?|formed|founded|creating|forming|fonde|forme|cree|monte|lance) " + band + n
+    follows = r"(?:follows|chronicles|portrays|retraces|retrace|raconte|suit) " + determiner + r"(?:" + band + r")?" + n
+    return any(re.search(p, text) for p in (subject, founding, follows))
+
+
 def cross_media_item(row, name, entity, reviewed=None):
     title = str(row.get("trackName") or row.get("collectionName") or "")
     creator = str(row.get("artistName") or "")
@@ -1471,11 +1490,16 @@ def cross_media_item(row, name, entity, reviewed=None):
         return None
     def has(text, term):
         return bool(re.search(r"(?:^| )" + re.escape(normalize(term)) + r"(?: |$)", normalize(text)))
+    film_subject = (entity == "movie" and not reviewed and len(key) >= 6
+                    and synopsis_is_film_subject(name, description)
+                    and bool(re.search(r"(?i)\b(?:band|group|groupe|musician|musicien|singer|chanteur|music|musique|concert|rock|metal|rapper|rappeur|artist|artiste)\b", description)))
     if reviewed:
         work, director, reason = reviewed
         aliases = {"a complete unknown": {"un parfait inconnu"}, "the man who fell to earth": {"l homme qui venait d ailleurs"}, "walk the line": {"walk the line"}}
         if normalize(title) not in ({normalize(work)} | aliases.get(normalize(work), set())) or not has(creator, director):
             return None
+    elif film_subject:
+        reason = "Film subject — " + name
     elif entity == "movie":
         # Require explicit musical/film context, not a coincidental title.
         if len(key) < 6:
@@ -1505,9 +1529,10 @@ def cross_media_item(row, name, entity, reviewed=None):
     return {"stableId": str(stable), "category": category, "title": title, "creator": creator,
             "mediaType": "Film" if category == "WATCH" else ("Audiobook" if entity == "audiobook" else "Book"),
             "url": tracked, "canonicalAppleUrl": url, "artworkUrl": row.get("artworkUrl100") or "",
-            "storefront": "FR", "relevanceTier": "DIRECT" if reviewed else "CLOSELY_RELATED",
-            "relevanceScore": 98 if reviewed else 85, "relevanceReason": reason,
-            "relationshipContext": name + ": " + reason, "discoverySource": "CROSS_MEDIA"}
+            "storefront": "FR", "relevanceTier": "DIRECT" if reviewed or film_subject else "CLOSELY_RELATED",
+            "relevanceScore": 120 if film_subject else 98 if reviewed else 85, "relevanceReason": reason,
+            "relationshipContext": name + ": " + reason,
+            "discoverySource": "VERIFIED_FILM_SUBJECT" if film_subject else "CROSS_MEDIA"}
 
 
 # Verified film relationships keyed by Apple Music artist ID, rather than a
@@ -1585,7 +1610,7 @@ def query_film_graph(ids, genres, *, fetch=get_text):
             and re.fullmatch(r"umc\.cmc\.[a-z0-9]{15,32}", row["tv"]["value"])]
 
 
-def verify_french_film(tv_id, *, fetch=get_text):
+def verify_french_film(tv_id, *, fetch=get_text, subject_name=None):
     if not re.fullmatch(r"umc\.cmc\.[a-z0-9]{15,32}", tv_id):
         return None
     url = "https://tv.apple.com/fr/movie/" + tv_id
@@ -1603,13 +1628,18 @@ def verify_french_film(tv_id, *, fetch=get_text):
         def __init__(self):
             super().__init__()
             self.title = ""
+            self.descriptions = []
         def handle_starttag(self, tag, attrs):
             super().handle_starttag(tag, attrs)
             if tag == "meta" and dict(attrs).get("property") == "og:title":
                 self.title = (dict(attrs).get("content") or "").split(" - Apple")[0].strip()
+            if tag == "meta" and (dict(attrs).get("property") == "og:description" or dict(attrs).get("name") == "description"):
+                self.descriptions.append(dict(attrs).get("content") or "")
     parser = Metadata()
     parser.feed(html)
     if not parser.title or not parser.image or normalize(parser.title) in {"apple tv", "apple"}:
+        return None
+    if subject_name and not any(synopsis_is_film_subject(subject_name, d) for d in parser.descriptions):
         return None
     return {"stableId": tv_id, "category": "WATCH", "title": parser.title, "mediaType": "Film",
             "canonicalAppleUrl": url, "url": affiliate_link(url, "WATCH"), "artworkUrl": parser.image,
@@ -2196,7 +2226,7 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
                 continue
             for card in group.get("items", []):
                 source = card.get("discoverySource")
-                if source not in {"REVIEWED_APPLE_TV", "VERIFIED_FILM_GRAPH", "CROSS_MEDIA"}:
+                if source not in {"REVIEWED_APPLE_TV", "VERIFIED_FILM_GRAPH", "CROSS_MEDIA", "VERIFIED_FILM_SUBJECT"}:
                     continue
                 for name, aid in primary.items():
                     key = normalize(name)
@@ -2206,7 +2236,9 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
                     context = card.get("relationshipContext") or ""
                     if source == "REVIEWED_APPLE_TV":
                         matched = (normalize(context).startswith(key + " ") and
-                                   bool(re.search(r"concert|documentary|biograph|live performance", reason, re.I)))
+                                   bool(re.search(r"concert|documentary|biograph|live performance|film subject", reason, re.I)))
+                    elif source == "VERIFIED_FILM_SUBJECT":
+                        matched = normalize(context).startswith(key + " ") and "Film subject" in reason
                     elif source == "VERIFIED_FILM_GRAPH":
                         matched = normalize(card.get("creator")) == key and any(
                             r in reason for r in ("Film subject", "Performance"))
@@ -2445,3 +2477,178 @@ def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None,
             changed[pid] = dict(payload, categories=categories)
     print(json.dumps({"crossMediaLookups": calls, "crossMediaQueue": len(state), "crossMediaArticles": len(changed)}))
     return changed
+
+
+def _subject_json(base, params, fetch):
+    url = base + "?" + urllib.parse.urlencode(params)
+    if fetch is get_text:
+        request = urllib.request.Request(url,headers={"Accept":"application/json",
+            "User-Agent":"ElectricEyeFilmSubjectDiscovery/1.0 (https://www.electriceyerock.com)"})
+        with urllib.request.urlopen(request,timeout=20) as response:
+            data=json.load(response)
+    else:
+        data=json.loads(fetch(url))
+    if not isinstance(data, dict) or data.get("error"):
+        raise ValueError("Film subject source returned an error")
+    return data
+
+
+def query_artist_wiki_pages(ids, *, fetch=get_text):
+    """Exact Apple artist ID -> uniquely resolved English Wikipedia sitelink."""
+    ids = list(dict.fromkeys(str(i) for i in ids if str(i).isdigit()))
+    if not ids:
+        return {}
+    query = """SELECT DISTINCT ?key ?artist ?page WHERE {
+        VALUES ?key { """ + " ".join(json.dumps(i) for i in ids) + """ }
+        ?artist wdt:P2850 ?key .
+        ?page schema:about ?artist ; schema:isPartOf <https://en.wikipedia.org/> .
+    }"""
+    data = _subject_json("https://query.wikidata.org/sparql", {"query":query,"format":"json"}, fetch)
+    matches = {}
+    for row in data["results"]["bindings"]:
+        key, artist, page = (row[k]["value"] for k in ("key","artist","page"))
+        parsed = urllib.parse.urlsplit(page)
+        if key in ids and parsed.hostname == "en.wikipedia.org" and parsed.path.startswith("/wiki/"):
+            title = urllib.parse.unquote(parsed.path[6:]).replace("_"," ")
+            if title and not any(c in title for c in ('"', '\n', '\r')):
+                matches.setdefault(key,set()).add((artist,title))
+    return {key: next(iter(pairs))[1] for key,pairs in matches.items() if len(pairs)==1}
+
+
+def query_wiki_subject_candidates(title, *, fetch=get_text, offset=0):
+    """Find film articles linking to this exact artist page, not name search."""
+    result = _subject_json("https://en.wikipedia.org/w/api.php", {
+        "action":"query","generator":"search","gsrsearch":f'linksto:"{title}" hastemplate:"Infobox film"',
+        "gsrnamespace":0,"gsrlimit":50,"gsroffset":offset,"prop":"pageprops",
+        "ppprop":"wikibase_item","format":"json","formatversion":2,
+    }, fetch)
+    ids = sorted({p.get("pageprops",{}).get("wikibase_item","")
+                  for p in result.get("query",{}).get("pages",[])
+                  if re.fullmatch(r"Q[1-9][0-9]*",p.get("pageprops",{}).get("wikibase_item",""))})
+    movies = set()
+    if ids:
+        entities = _subject_json("https://www.wikidata.org/w/api.php",{
+            "action":"wbgetentities","ids":"|".join(ids),"props":"claims","format":"json",
+        },fetch).get("entities",{})
+        for qid, entity in entities.items():
+            if qid not in ids:
+                continue
+            for claim in entity.get("claims",{}).get("P9586",[]):
+                value=claim.get("mainsnak",{}).get("datavalue",{}).get("value")
+                if claim.get("rank") != "deprecated" and isinstance(value,str) and re.fullmatch(r"umc\.cmc\.[a-z0-9]{15,32}",value):
+                    movies.add(value)
+    next_offset=result.get("continue",{}).get("gsroffset")
+    return sorted(movies), next_offset if isinstance(next_offset,int) and next_offset>offset else None
+
+
+# Reviewed crosswalks are optional starting points, not article exceptions.
+# The same exact-ID and artwork-verified discovery logic applies to every artist.
+REVIEWED_FILM_SUBJECT_SEEDS = {
+    "48820563": [("Mayhem", "Lords of Chaos", "Jonas Åkerlund",
+                  "https://tv.apple.com/fr/movie/lords-of-chaos/umc.cmc.6owwtik57zo2swi3k764k4fdb")],
+}
+
+
+def enrich_film_subjects(best, state, *, fetch=get_text, film_fetch=get_text, now=None,
+                         max_lookups=3, max_films=8):
+    """Find dramatized/biographical artist films without manual title mappings.
+
+    A candidate must link to the exact artist's identity-resolved Wikipedia
+    article, have a Wikidata Apple TV movie identifier and pass the French
+    Apple synopsis and artwork check. Cache by artist ID, never by name.
+    """
+    now=int(time.time()) if now is None else now
+    artists={}
+    associations={}
+    for pid,(_,payload) in sorted(best.items(),key=lambda pair:pair[1][1].get("url") or "",reverse=True):
+        direct={n:aid for n,aid in verified_artist_ids(payload).items() if normalize(n) not in article_excluded_names(pid)}
+        associations[pid]=direct
+        for n,aid in direct.items():
+            artists.setdefault(aid,set()).add(n)
+    artists={aid:next(iter(names)) for aid,names in artists.items()
+             if len({normalize(n) for n in names})==1}
+    due=sorted((aid for aid in artists if now>=state.get("filmsubject|"+aid,{}).get("retryAt",0)),
+               key=lambda aid:state.get("filmsubject|"+aid,{}).get("retryAt",0))[:max_lookups]
+    unknown=[aid for aid in due if not state.get("filmsubject|"+aid,{}).get("wiki")]
+    pages={}
+    try:
+        if unknown:
+            pages=query_artist_wiki_pages(unknown,fetch=fetch)
+    except Exception as exc:
+        print("Film-subject identity discovery unavailable:",repr(exc))
+        for aid in unknown:
+            key="filmsubject|"+aid
+            state[key]=dict(state.get(key,{}),retryAt=now+3600)
+        due=[aid for aid in due if aid not in unknown]
+    for aid in due:
+        key="filmsubject|"+aid
+        old=state.get(key,{})
+        title=old.get("wiki") or pages.get(aid)
+        if not title:
+            state[key]=dict(old,retryAt=now+30*86400)
+            continue
+        try:
+            movies,offset=query_wiki_subject_candidates(title,fetch=fetch,offset=old.get("offset") or 0)
+            candidates=sorted(set(old.get("candidates",[]))|set(movies))
+            state[key]=dict(old,wiki=title,candidates=candidates,offset=offset,
+                            retryAt=now+30*86400 if offset is None else now)
+        except Exception as exc:
+            print("Film-subject candidate discovery unavailable:",aid,repr(exc))
+            state[key]=dict(old,wiki=title,retryAt=now+3600)
+    pending=[]
+    for aid,name in artists.items():
+        entry=state.get("filmsubject|"+aid,{})
+        for tv in entry.get("candidates",[]):
+            key="filmsubjectcard|"+aid+"|"+tv
+            if now>=state.get(key,{}).get("retryAt",0):
+                pending.append((state.get(key,{}).get("retryAt",0),aid,tv,name))
+    for _,aid,tv,name in sorted(pending)[:max_films]:
+        key="filmsubjectcard|"+aid+"|"+tv
+        try:
+            card=verify_french_film(tv,fetch=film_fetch,subject_name=name)
+            if card:
+                reason="Film subject — "+name
+                card=dict(card,creator=name,relevanceTier="DIRECT",relevanceScore=120,
+                          relevanceReason=reason,relationshipContext=name+": "+reason,
+                          discoverySource="VERIFIED_FILM_SUBJECT")
+            state[key]={"retryAt":now+(30 if card else 7)*86400,"card":card}
+        except Exception as exc:
+            print("French film-subject page unavailable:",tv,repr(exc))
+            state[key]=dict(state.get(key,{}),retryAt=now+(7*86400 if getattr(exc,"code",None)==404 else 3600))
+    seeds = {}
+    for aid,name in artists.items():
+        for seed_name,title,director,url in REVIEWED_FILM_SUBJECT_SEEDS.get(aid,[]):
+            if normalize(seed_name)!=normalize(name):
+                continue
+            artwork=apple_reviewed_artwork(url,state,fetch=film_fetch,now=now)
+            if artwork:
+                reason="Film subject — "+name
+                seeds.setdefault(aid,[]).append({
+                    "stableId":url.rsplit("/",1)[-1],"category":"WATCH","mediaType":"Film",
+                    "title":title,"creator":name,"canonicalAppleUrl":url,"url":affiliate_link(url,"WATCH"),
+                    "artworkUrl":artwork,"storefront":"FR","relevanceTier":"DIRECT","relevanceScore":120,
+                    "relevanceReason":reason,"relationshipContext":name+": "+reason,
+                    "discoverySource":"VERIFIED_FILM_SUBJECT",
+                })
+    repairs={}
+    for pid,direct in associations.items():
+        old=best[pid][1]
+        cards=[]
+        for name,aid in direct.items():
+            if aid not in artists:
+                continue
+            cards.extend(seeds.get(aid, []))
+            for tv in state.get("filmsubject|"+aid,{}).get("candidates",[]):
+                card=state.get("filmsubjectcard|"+aid+"|"+tv,{}).get("card")
+                if card and normalize(card.get("creator"))==normalize(name):
+                    cards.append(card)
+        if not cards:
+            continue
+        watch=[i for g in old.get("categories",[]) if g.get("category")=="WATCH" for i in g.get("items",[])]
+        rows=merge_cards(sorted(cards+watch,key=lambda i:-i.get("relevanceScore",90)))
+        if rows!=watch:
+            repairs[pid]=dict(old,categories=[g for g in old.get("categories",[]) if g.get("category")!="WATCH"]+
+                             [{"category":"WATCH","items":rows}])
+    print(json.dumps({"filmSubjectArtistsQueried":len(due),"filmSubjectCandidatesChecked":min(len(pending),max_films),
+                      "filmSubjectArticles":len(repairs)}))
+    return repairs

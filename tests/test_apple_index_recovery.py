@@ -715,5 +715,100 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(result["1"]["categories"][1]["items"][0]["title"], "Labyrinth")
 
 
+
+
+import json
+import unittest
+from unittest.mock import patch
+from urllib.parse import urlsplit, parse_qs
+
+from scripts.apple_index_recovery import (
+    enrich_film_subjects, synopsis_is_film_subject, query_artist_wiki_pages,
+    cross_media_item,
+)
+
+TV="umc.cmc.6owwtik57zo2swi3k764k4fdb"
+OTHER="umc.cmc.1111111111111111111111"
+SYNOPSIS="Dans la Norvège des années 1990, Euronymous fonde le groupe Mayhem et devient une figure du black metal."
+
+
+def article(name, aid):
+    return {"subject":{"primaryArtists":[name]}, "identity":{"level":"HIGH","artistId":aid},
+            "categories":[{"category":"LISTEN","items":[{"title":"Existing album"}]}]}
+
+
+def binding(key,artist,page):
+    return {k:{"value":v} for k,v in (("key",key),("artist",artist),("page",page))}
+
+
+def metadata(title,synopsis):
+    return f'<meta property="og:title" content="{title} - Apple TV"><meta property="og:description" content="{synopsis}"><meta property="og:image" content="https://is1-ssl.mzstatic.com/image/art.jpg">'
+
+
+class FilmSubjectTests(unittest.TestCase):
+    def test_exact_identity_backlink_catalogue_and_synopsis_without_seed(self):
+        requests=[]
+        def fetch(url):
+            requests.append(url)
+            host=urlsplit(url).hostname
+            if host=="query.wikidata.org":
+                return json.dumps({"results":{"bindings":[
+                    binding("48820563","http://www.wikidata.org/entity/Q485116","https://en.wikipedia.org/wiki/Mayhem_(band)")]}})
+            if host=="en.wikipedia.org":
+                self.assertIn('linksto:"Mayhem (band)"',parse_qs(urlsplit(url).query)["gsrsearch"][0])
+                return json.dumps({"query":{"pages":[{"pageprops":{"wikibase_item":"Q30765956"}},
+                    {"pageprops":{"wikibase_item":"Q123"}}]}})
+            if host=="www.wikidata.org":
+                def entity(tv):
+                    return {"claims":{"P9586":[{"mainsnak":{"datavalue":{"value":tv}}}]}}
+                return json.dumps({"entities":{"Q30765956":entity(TV),"Q123":entity(OTHER)}})
+            if host=="tv.apple.com":
+                if url.endswith(TV):
+                    return metadata("Lords of Chaos",SYNOPSIS)
+                return metadata("Unrelated Mayhem","A story of chaos and mayhem in a city.")
+            self.fail(url)
+        state={}
+        best={"1":(None,article("Mayhem","48820563")),"2":(None,article("Mayhem","9876"))}
+        with patch("scripts.apple_index_recovery.REVIEWED_FILM_SUBJECT_SEEDS",{}):
+            result=enrich_film_subjects(best,state,fetch=fetch,film_fetch=fetch,now=10,max_lookups=10)
+            self.assertEqual(set(result),{"1"})
+            cards=result["1"]["categories"][-1]["items"]
+            self.assertEqual([c["title"] for c in cards],["Lords of Chaos"])
+            self.assertEqual(cards[0]["relevanceTier"],"DIRECT")
+            self.assertEqual(cards[0]["discoverySource"],"VERIFIED_FILM_SUBJECT")
+            self.assertTrue(cards[0]["artworkUrl"])
+            self.assertIn("at=1010lScn",cards[0]["url"])
+            best["1"]=(None,result["1"])
+            before=len(requests)
+            self.assertEqual(enrich_film_subjects(best,state,fetch=fetch,film_fetch=fetch,now=20,max_lookups=10),{})
+            self.assertEqual(len(requests),before)
+
+    def test_identity_conflict_fails_closed(self):
+        records=[binding("10","Q1","https://en.wikipedia.org/wiki/A"),
+                 binding("10","Q2","https://en.wikipedia.org/wiki/B")]
+        self.assertEqual(query_artist_wiki_pages(["10"],fetch=lambda _:json.dumps({"results":{"bindings":records}})),{})
+
+    def test_subject_language_and_incidental_mention(self):
+        self.assertTrue(synopsis_is_film_subject("Mayhem",SYNOPSIS))
+        self.assertTrue(synopsis_is_film_subject("Joy Division","The story of Joy Division and its music."))
+        self.assertTrue(synopsis_is_film_subject("The Runaways","A biopic about The Runaways."))
+        self.assertFalse(synopsis_is_film_subject("Mayhem","The soundtrack includes a track by Mayhem."))
+        self.assertFalse(synopsis_is_film_subject("Mayhem","A concert takes place amid mayhem."))
+        row={"kind":"feature-movie","trackName":"Lords of Chaos","trackId":123,
+             "artistName":"Jonas Åkerlund","trackViewUrl":"https://itunes.apple.com/fr/movie/id123",
+             "longDescription":SYNOPSIS,"artworkUrl100":"https://is1-ssl.mzstatic.com/image/art.jpg"}
+        self.assertEqual(cross_media_item(row,"Mayhem","movie")["relevanceTier"],"DIRECT")
+        self.assertIsNone(cross_media_item(dict(row,longDescription="A story of mayhem in the city."),"Mayhem","movie"))
+
+    def test_verified_seed_is_id_specific(self):
+        best={"1":(None,article("Mayhem","48820563")),"2":(None,article("Mayhem","42"))}
+        result=enrich_film_subjects(best,{},max_lookups=0,max_films=0,now=10,
+            film_fetch=lambda _:metadata("Lords of Chaos",SYNOPSIS))
+        self.assertEqual(set(result),{"1"})
+        self.assertEqual(result["1"]["categories"][-1]["items"][0]["title"],"Lords of Chaos")
+
+
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -19,7 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 from scripts.apple_index_recovery import (
-    enrich_cross_media, enrich_direct_catalogues, enrich_film_graph,
+    enrich_cross_media, enrich_direct_catalogues, enrich_film_graph, enrich_film_subjects,
     enrich_genre_artist_films, fetch_playlist_posts, filter_article_exclusions,
     recover_archive, recover_playlist_tracklists, verified_artist_ids,
 )
@@ -232,9 +232,12 @@ def discover(proof, output, minutes, restart=False):
 
     # Each stage has its own time budget so no slow provider starves another.
     total = minutes * 60
-    stage("films-and-genres", total * .32, film)
+    stage("film-subjects", total * .12, lambda: update_articles(best,
+        enrich_film_subjects(best, cache["queries"], fetch=pacer, film_fetch=pacer,
+                             max_lookups=3 if pilot else 12, max_films=6 if pilot else 24)))
+    stage("films-and-genres", total * .24, film)
     stage("playlists", total * .12, playlists)
-    stage("archive", total * .16, archive)
+    stage("archive", total * .12, archive)
     stage("catalogues", total * .16, lambda: update_articles(best,
         enrich_direct_catalogues(best, cache["queries"], fetch=pacer,
                                  max_lookups=5 if pilot else 30)))
@@ -255,7 +258,7 @@ def discover(proof, output, minutes, restart=False):
               "verifiedArtistIds": len({aid for _, p in best.values() for aid in verified_artist_ids(p).values()}),
               "cacheEntries": {s: len(cache[s]) for s in SCOPES},
               "queryTypes": dict(Counter(k.split("|", 1)[0] if k.startswith(
-                  ("catalogue|", "filmgraph|", "artistrelations|", "genreprofile|", "filmcard|")) else "other"
+                  ("catalogue|", "filmgraph|", "artistrelations|", "genreprofile|", "filmcard|", "filmsubject|", "filmsubjectcard|")) else "other"
                    for k in cache["queries"])),
               "changedEntries": changed, "meaningfulChanges": meaningful,
               "requests": dict(pacer.calls), "requestErrors": dict(pacer.errors),
