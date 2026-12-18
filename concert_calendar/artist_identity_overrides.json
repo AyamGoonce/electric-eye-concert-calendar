@@ -3104,6 +3104,10 @@
     }
   },
   "articleOverrides": {
+    "2073130613575012966": {
+      "excludedArtists": ["Architects"],
+      "identityEvidence": ["Reviewed ordinary-word false positive: architects in the jazz-funk playlist is not the metalcore band"]
+    },
     "2449100182166302159": {
       "primaryArtists": [
         "The Darts",
