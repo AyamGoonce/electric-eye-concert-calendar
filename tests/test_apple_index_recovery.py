@@ -598,9 +598,9 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         result = enrich_genre_artist_films(best,state,index,profile_fetch=None,now=10)
         self.assertEqual(set(result),{"1"})
         cards = result["1"]["categories"][-1]["items"]
-        self.assertEqual([i["title"] for i in cards],["Iron Maiden Concert","Saxon Video"])
-        self.assertIn("NWOBHM",cards[0]["relationshipContext"])
-        self.assertEqual(cards[0]["discoverySource"],"GENRE_ARTIST_FILM")
+        self.assertEqual([i["title"] for i in cards],["Saxon Video","Iron Maiden Concert"])
+        self.assertIn("NWOBHM",cards[1]["relationshipContext"])
+        self.assertEqual(cards[1]["discoverySource"],"GENRE_ARTIST_FILM")
         self.assertEqual(result["1"]["subject"],best["1"][1]["subject"])
         self.assertEqual(result["1"]["identity"],best["1"][1]["identity"])
         # Repeated runs neither duplicate nor recursively propagate peer films.
@@ -664,6 +664,44 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(result["3"]["categories"][-1]["items"][0]["creator"],"AC/DC")
         self.assertNotIn("4",result)
         self.assertIn("Hard Rock",result["3"]["categories"][-1]["items"][0]["relationshipContext"])
+
+    def test_apple_tv_discovers_catalogue_from_organic_verified_credit(self):
+        from scripts.apple_index_recovery import enrich_apple_tv_catalogues
+        person="umc.cpc.54b2e0xotdcfnoy4h9tz8rqhc"
+        seed="umc.cmc.57x7tgjvpjeesswjdj7tcfz11"
+        movie="umc.cmc.1w7xc7qzk8qnkwxegc84obng3"
+        unrelated="umc.cmc.1111111111111111111111"
+        link='<a href="/fr/person/eric-clapton/'+person+'">Eric Clapton</a>'
+        art='<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/art.jpg">'
+        def graph(url):
+            return json.dumps({"results":{"bindings":[{"key":{"value":"123853"},"artist":{"value":"http://www.wikidata.org/entity/Q48187"}}]}})
+        def film(url):
+            if url.endswith("/"+person):
+                return '<meta property="og:title" content="Films avec Eric Clapton - Apple TV">' + ''.join('<a href="/fr/movie/film/'+tv+'">Film</a>' for tv in (movie,unrelated))
+            if url.endswith("/"+seed):
+                return link
+            if url.endswith("/"+movie):
+                return '<meta property="og:title" content="Eric Clapton: Planes, Trains and Eric - Apple TV">'+art+link
+            if url.endswith("/"+unrelated):
+                return '<meta property="og:title" content="Unrelated film - Apple TV">'+art
+            self.fail(url)
+        seed_card={"category":"WATCH","mediaType":"Film","title":"Existing verified film","creator":"Eric Clapton",
+                   "discoverySource":"VERIFIED_FILM_GRAPH","canonicalAppleUrl":"https://tv.apple.com/fr/movie/"+seed,
+                   "relationshipContext":"Eric Clapton — Performance"}
+        best={"1":(None,{"subject":{"primaryArtists":["Eric Clapton"]},"identity":{"level":"HIGH","artistId":"123853"},
+                    "categories":[{"category":"WATCH","items":[seed_card]}]})}
+        state={}
+        result=enrich_apple_tv_catalogues(best,state,graph_fetch=graph,film_fetch=film,now=10)
+        cards=result["1"]["categories"][-1]["items"]
+        self.assertEqual(cards[0]["title"],"Eric Clapton: Planes, Trains and Eric")
+        self.assertEqual(cards[0]["discoverySource"],"VERIFIED_APPLE_TV_CREDIT")
+        self.assertEqual(cards[0]["relevanceTier"],"DIRECT")
+        self.assertNotIn("Unrelated film",[c["title"] for c in cards])
+        self.assertEqual(state["tvperson|123853"]["person"],person)
+        self.assertIsNone(state["tvcredit|123853|"+unrelated]["card"])
+        best["1"]=(None,result["1"])
+        self.assertEqual(enrich_apple_tv_catalogues(best,state,graph_fetch=lambda _:self.fail("Unexpected lookup"),
+                         film_fetch=lambda _:self.fail("Unexpected fetch"),now=20),{})
 
     def test_acdc_short_name_requires_title_and_musical_context(self):
         from scripts.apple_index_recovery import cross_media_item, reviewed_tv_items

@@ -6662,6 +6662,7 @@ var EE_APPLE_PRODUCTION_POST_HEADROOM_MS=30000;
 var EE_APPLE_PRODUCTION_NEWEST_SCAN=12;
 
 function eeProductionCanStartPost_(deadline) {return Date.now()+EE_APPLE_PRODUCTION_POST_HEADROOM_MS<deadline;}
+function eeAppleExecutionHeadroom_(error){return String((error&&error.code)||(error&&error.message)||error||"")==="APPLE_SEARCH_EXECUTION_HEADROOM";}
 
 function eeStoredPayloadGeneration_(stored) {try{return Number((eeDecodePayloadCell_(stored)||{}).generationVersion||0);}catch(error){return 0;}}
 
@@ -6691,7 +6692,7 @@ function eeProductionMaintenanceStep_(properties,deadline) {
   else if(phase==="ENRICHMENT")result=eeRefreshStaleArtistsMaintenanceWorker_();
   else result=eeAssembleArticlePayloadsMaintenanceWorker_();
   var resultStatus=String((result||{}).status||"");
-  if(resultStatus!=="QUOTA_EXHAUSTED"){
+  if(resultStatus!=="QUOTA_EXHAUSTED"&&resultStatus!=="HEADROOM"){
     properties.setProperty(
       "EE_APPLE_PRODUCTION_MAINTENANCE_PHASE",
       String((index+1)%phases.length)
@@ -6729,6 +6730,7 @@ function eeAppleRecommendationsProductionWorker() {
     if(!stopRequested){
       totals.maintenance=eeProductionMaintenanceStep_(properties,deadline);
       var maintenanceResult=(totals.maintenance||{}).result||{};
+      if((totals.maintenance||{}).status==="HEADROOM"){totals.status="TIME_LIMIT";}
       if(maintenanceResult.status==="QUOTA_EXHAUSTED"){
         totals.status="QUOTA_EXHAUSTED";
         totals.retryLater+=1;
@@ -6739,6 +6741,13 @@ function eeAppleRecommendationsProductionWorker() {
     }
     totals.nextCursor=Math.max(1,Number(properties.getProperty("EE_APPLE_PRODUCTION_INDEX")||1));totals.elapsedMs=Date.now()-started;if(Date.now()>=deadline&&totals.status==="OK")totals.status="TIME_LIMIT";console.log(JSON.stringify(totals));return totals;
   }catch(error){
+    if(eeAppleExecutionHeadroom_(error)){
+      totals.status="TIME_LIMIT";
+      totals.nextCursor=Math.max(1,Number(properties.getProperty("EE_APPLE_PRODUCTION_INDEX")||1));
+      totals.elapsedMs=Date.now()-started;
+      console.log(JSON.stringify(totals));
+      return totals;
+    }
     if(eeAppleDailyQuotaCooldown_(error)){
       totals.status="QUOTA_EXHAUSTED";
       totals.retryLater+=1;
@@ -6791,6 +6800,10 @@ function eeDiscoverArtistsMaintenanceWorker_() {
         properties.setProperty("EE_APPLE_ARTIST_DISCOVERY_INDEX",String(row+1));
         if(catalogue.status==="ERROR")console.log(JSON.stringify({artistKey:artistKey,canonicalName:canonicalName,terminalStatus:"ERROR",errorReason:catalogue.error||"APPLE_ARTIST_DISCOVERY_EXHAUSTED",nextCursor:row+1}));
       }catch(error){
+        if(eeAppleExecutionHeadroom_(error)){
+          properties.setProperty("EE_APPLE_ARTIST_DISCOVERY_INDEX",String(row));
+          return {status:"HEADROOM",artistKey:artistKey,cursor:row};
+        }
         if(eeAppleDailyQuotaCooldown_(error)){
           properties.setProperty(
             "EE_APPLE_ARTIST_DISCOVERY_INDEX",String(row)
@@ -6845,6 +6858,10 @@ function eeRefreshStaleArtistsMaintenanceWorker_() {
       properties.setProperty("EE_APPLE_STALE_REFRESH_INDEX",String(row+1));
       return {status:isVerifiedResolved?"ENRICHMENT_REFRESHED":isDeferred?"DEFERRED_RETRIED":"IDENTITY_RETRIED",artistKey:artist.slug,terminalStatus:String(catalogue&&catalogue.status||""),cursor:row+1};
     }catch(error){
+      if(eeAppleExecutionHeadroom_(error)){
+        properties.setProperty("EE_APPLE_STALE_REFRESH_INDEX",String(row));
+        return {status:"HEADROOM",artistKey:artistKey,cursor:row};
+      }
       if(eeAppleDailyQuotaCooldown_(error)){
         properties.setProperty(
           "EE_APPLE_STALE_REFRESH_INDEX",String(row)

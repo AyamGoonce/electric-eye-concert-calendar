@@ -274,6 +274,33 @@ JSON.stringify({attempted:result.attempted,processed:processed,maintenance:resul
 ''')
         self.assertEqual('{"attempted":1,"processed":["one"],"maintenance":"DISCOVERY"}', result)
 
+    def test_production_maintenance_headroom_is_a_graceful_checkpoint(self):
+        result=self.run_apps_script(r''' 
+var props={EE_APPLE_PRODUCTION_GENERATION:String(EE_APPLE_CONFIG.generationVersion),EE_APPLE_PRODUCTION_INDEX:"37",EE_APPLE_PRODUCTION_MAINTENANCE_PHASE:"1"},released=false;
+PropertiesService={getScriptProperties:function(){return {getProperty:function(k){return props[k]||"";},setProperty:function(k,v){props[k]=v;}};}};
+eeAppleSettings_=function(){return {enabled:true};};
+eeAcquireWorkerLease_=function(){return true;};
+eeReleaseWorkerLease_=function(){released=true;};
+eeProductionPayloadState_=function(){return {};};
+eeFetchPosts_=function(cursor){return cursor===1?[]:[{id:"ready"}];};
+eeProductionNeedsPost_=function(){return false;};
+eeProductionCanStartPost_=function(){return false;};
+eeRefreshStaleArtistsMaintenanceWorker_=function(){var e=new Error("APPLE_SEARCH_EXECUTION_HEADROOM");e.code="APPLE_SEARCH_EXECUTION_HEADROOM";e.retryable=true;throw e;};
+var result=eeAppleRecommendationsProductionWorker();
+JSON.stringify({status:result.status,cursor:props.EE_APPLE_PRODUCTION_INDEX,phase:props.EE_APPLE_PRODUCTION_MAINTENANCE_PHASE,released:released,retryLater:result.retryLater});
+''')
+        self.assertEqual('{"status":"TIME_LIMIT","cursor":"37","phase":"1","released":true,"retryLater":0}',result)
+
+    def test_headroom_result_keeps_maintenance_phase(self):
+        result=self.run_apps_script(r'''
+var props={EE_APPLE_PRODUCTION_MAINTENANCE_PHASE:"1"};
+var properties={getProperty:function(k){return props[k]||"";},setProperty:function(k,v){props[k]=v;}};
+eeRefreshStaleArtistsMaintenanceWorker_=function(){return {status:"HEADROOM",cursor:42};};
+var result=eeProductionMaintenanceStep_(properties,Date.now()+60000);
+JSON.stringify({status:result.status,phase:props.EE_APPLE_PRODUCTION_MAINTENANCE_PHASE,cursor:result.result.cursor});
+''')
+        self.assertEqual('{"status":"HEADROOM","phase":"1","cursor":42}',result)
+
     def test_maintenance_quota_exhaustion_preserves_phase_until_success(self):
         result = self.run_apps_script(r'''
 var props = {EE_APPLE_PRODUCTION_MAINTENANCE_PHASE:"1"};

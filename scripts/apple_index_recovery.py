@@ -2280,7 +2280,7 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
                 continue
             for card in group.get("items", []):
                 source = card.get("discoverySource")
-                if source not in {"REVIEWED_APPLE_TV", "VERIFIED_FILM_GRAPH", "CROSS_MEDIA", "VERIFIED_FILM_SUBJECT"}:
+                if source not in {"REVIEWED_APPLE_TV", "VERIFIED_FILM_GRAPH", "CROSS_MEDIA", "VERIFIED_FILM_SUBJECT", "VERIFIED_APPLE_TV_CREDIT"}:
                     continue
                 for name, aid in primary.items():
                     key = normalize(name)
@@ -2291,7 +2291,7 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
                     if source == "REVIEWED_APPLE_TV":
                         matched = (normalize(context).startswith(key + " ") and
                                    bool(re.search(r"concert|documentary|biograph|live performance|film subject", reason, re.I)))
-                    elif source == "VERIFIED_FILM_SUBJECT":
+                    elif source in {"VERIFIED_FILM_SUBJECT", "VERIFIED_APPLE_TV_CREDIT"}:
                         matched = normalize(context).startswith(key + " ") and "Film subject" in reason
                     elif source == "VERIFIED_FILM_GRAPH":
                         matched = normalize(card.get("creator")) == key and any(
@@ -2368,7 +2368,7 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
         videos = [i for i in direct if i not in films]
         contextual = [i for i in films if i.get("discoverySource") in {"RELATED_ARTIST_FILM", "REVIEWED_GENRE"}]
         own = [i for i in films if i not in contextual]
-        rows = merge_cards(own, contextual, sorted(found.values(), key=lambda c: (-c["relevanceScore"], c.get("creator", ""), c.get("title", ""))), videos)
+        rows = merge_cards(own, videos, contextual, sorted(found.values(), key=lambda c: (-c["relevanceScore"], c.get("creator", ""), c.get("title", ""))))
         if rows == old_watch:
             continue
         groups = [g for g in old.get("categories", []) if g.get("category") != "WATCH"]
@@ -2715,4 +2715,186 @@ def enrich_film_subjects(best, state, *, fetch=get_text, film_fetch=get_text, no
                              [{"category":"WATCH","items":rows}])
     print(json.dumps({"filmSubjectArtistsQueried":len(due),"filmSubjectCandidatesChecked":min(len(pending),max_films),
                       "filmSubjectArticles":len(repairs)}))
+    return repairs
+
+
+def query_apple_tv_people(ids, *, fetch=get_text):
+    ids=list(dict.fromkeys(str(i) for i in ids if str(i).isdigit()))
+    if not ids:
+        return {}
+    rows=_wd_sparql("SELECT DISTINCT ?key ?artist ?person WHERE { VALUES ?key { " +
+                     " ".join(json.dumps(i) for i in ids) +
+                     " } ?artist wdt:P2850 ?key . OPTIONAL { ?artist wdt:P14436 ?person . } }",fetch=fetch)
+    entities={}
+    for row in rows:
+        key=row.get("key",{}).get("value")
+        artist=row.get("artist",{}).get("value")
+        person=row.get("person",{}).get("value","")
+        if key in ids and artist:
+            options=entities.setdefault(key,{}).setdefault(artist,set())
+            if re.fullmatch(r"umc\.cpc\.[a-z0-9]{15,32}",person):
+                options.add(person)
+    return {aid:next(iter(next(iter(records.values())))) for aid,records in entities.items()
+            if len(records)==1 and len(next(iter(records.values())))==1}
+
+
+class _TVLinks(_AppleArtwork):
+    def __init__(self):
+        super().__init__()
+        self.title=""
+        self.descriptions=[]
+        self.people={}
+        self.movies=set()
+    def handle_starttag(self,tag,attrs):
+        super().handle_starttag(tag,attrs)
+        a=dict(attrs)
+        if tag=="meta":
+            if a.get("property")=="og:title":
+                self.title=(a.get("content") or "").split(" - Apple")[0].strip()
+            if a.get("property")=="og:description" or a.get("name")=="description":
+                self.descriptions.append(a.get("content") or "")
+        if tag!="a":
+            return
+        link=urllib.parse.urlsplit(urllib.parse.urljoin("https://tv.apple.com",a.get("href") or ""))
+        if link.hostname!="tv.apple.com" or not link.path.startswith("/fr/"):
+            return
+        parts=link.path.strip("/").split("/")
+        if len(parts)<4:
+            return
+        if parts[1]=="person" and re.fullmatch(r"umc\.cpc\.[a-z0-9]{15,32}",parts[-1]):
+            self.people[parts[-1]]=normalize(urllib.parse.unquote(parts[-2]))
+        if parts[1]=="movie" and re.fullmatch(r"umc\.cmc\.[a-z0-9]{15,32}",parts[-1]):
+            self.movies.add(parts[-1])
+
+
+def _tv_catalogue_page(kind, ident, fetch):
+    url="https://tv.apple.com/fr/"+kind+"/"+ident
+    if fetch is get_text:
+        request=urllib.request.Request(url,headers={"Accept":"text/html","User-Agent":"Mozilla/5.0"})
+        with urllib.request.urlopen(request,timeout=12) as response:
+            final=urllib.parse.urlsplit(response.geturl())
+            if final.hostname!="tv.apple.com" or not final.path.startswith("/fr/"+kind+"/") or not final.path.endswith("/"+ident):
+                raise ValueError("Unexpected Apple TV storefront/product redirect")
+            html=response.read(12*1024*1024).decode("utf-8",errors="replace")
+    else:
+        html=fetch(url)
+    parser=_TVLinks()
+    parser.feed(html)
+    return parser
+
+
+def enrich_apple_tv_catalogues(best, state, *, graph_fetch=get_text, film_fetch=get_text,
+                               now=None, max_people=3, max_movies=10):
+    """Expand actual Apple TV artist filmographies, not manually listed movies.
+
+    Identity is corroborated by an exact Wikidata Apple ID crosswalk OR the
+    artist's named person credit on an already verified Apple TV product.
+    Every movie is checked individually for that exact person credit.
+    """
+    now=int(time.time()) if now is None else now
+    artists={}
+    associations={}
+    seeds={}
+    for pid,(_,payload) in best.items():
+        direct={n:aid for n,aid in verified_artist_ids(payload).items() if normalize(n) not in article_excluded_names(pid)}
+        associations[pid]=direct
+        for n,aid in direct.items():
+            artists.setdefault(aid,set()).add(n)
+            key=normalize(n)
+            for group in payload.get("categories",[]):
+                if group.get("category")!="WATCH":
+                    continue
+                for c in group.get("items",[]):
+                    if c.get("discoverySource") not in {"VERIFIED_FILM_GRAPH","VERIFIED_FILM_SUBJECT","REVIEWED_APPLE_TV","VERIFIED_APPLE_TV_CREDIT"}:
+                        continue
+                    if not (normalize(c.get("relationshipContext")).startswith(key+" ") or normalize(c.get("creator"))==key):
+                        continue
+                    tv=card_key(c)
+                    if isinstance(tv,str) and re.fullmatch(r"umc\.cmc\.[a-z0-9]{15,32}",tv):
+                        seeds.setdefault(aid,set()).add(tv)
+    artists={aid:next(iter(names)) for aid,names in artists.items() if len({normalize(n) for n in names})==1}
+    due=sorted((aid for aid in artists if now>=state.get("tvperson|"+aid,{}).get("retryAt",0)),
+               key=lambda a:(0 if seeds.get(a) else 1,state.get("tvperson|"+a,{}).get("retryAt",0)))[:max_people]
+    missing=[aid for aid in due if not state.get("tvperson|"+aid,{}).get("person")]
+    try:
+        people=query_apple_tv_people(missing,fetch=graph_fetch) if missing else {}
+    except Exception as exc:
+        print("Apple TV artist crosswalk unavailable:",repr(exc))
+        people={}
+    for aid in due:
+        key="tvperson|"+aid
+        old=state.get(key,{})
+        person=old.get("person") or people.get(aid)
+        try:
+            if not person:
+                # A film already proved to be directly related to this exact
+                # Apple Music artist can establish the corresponding TV credit.
+                # This is organic catalogue expansion, not a title exception.
+                candidates=set()
+                for tv in sorted(seeds.get(aid,set()))[:3]:
+                    page=_tv_catalogue_page("movie",tv,film_fetch)
+                    candidates.update(p for p,slug in page.people.items() if slug==normalize(artists[aid]))
+                    if len(candidates)>1:
+                        break
+                if len(candidates)==1:
+                    person=next(iter(candidates))
+            if not person:
+                # Revisit quickly when newly verified credits enter the cache.
+                state[key]=dict(old,retryAt=now+(86400 if seeds.get(aid) else 7*86400))
+                continue
+            page=_tv_catalogue_page("person",person,film_fetch)
+            # Do not accept a wrong person even if a crosswalk has gone stale.
+            title=normalize(page.title)
+            name=normalize(artists[aid])
+            if not re.search(r"(?<![a-z0-9])"+re.escape(name)+r"(?![a-z0-9])",title):
+                state[key]=dict(old,retryAt=now+7*86400)
+                continue
+            state[key]={"person":person,"movies":sorted(page.movies),"retryAt":now+30*86400}
+        except Exception as exc:
+            print("Apple TV filmography unavailable:",aid,repr(exc))
+            state[key]=dict(old,retryAt=now+3600)
+    pending=[]
+    for aid,name in artists.items():
+        entry=state.get("tvperson|"+aid,{})
+        for tv in entry.get("movies",[]):
+            key="tvcredit|"+aid+"|"+tv
+            if now>=state.get(key,{}).get("retryAt",0):
+                pending.append((state.get(key,{}).get("retryAt",0),aid,tv,name,entry["person"]))
+    for _,aid,tv,name,person in sorted(pending)[:max_movies]:
+        key="tvcredit|"+aid+"|"+tv
+        try:
+            p=_tv_catalogue_page("movie",tv,film_fetch)
+            card=None
+            if person in p.people and p.title and p.image:
+                # Own films first, individual verified credits next. A person
+                # appearing in a film is never falsely presented as its subject.
+                own=bool(re.search(r"(?<![a-z0-9])"+re.escape(normalize(name))+r"(?![a-z0-9])",normalize(p.title))) or any(synopsis_is_film_subject(name,d) for d in p.descriptions)
+                reason=("Film subject" if own else "Apple TV cast or crew credit")+" — "+name
+                url="https://tv.apple.com/fr/movie/"+tv
+                card={"stableId":tv,"category":"WATCH","mediaType":"Film","title":p.title,
+                      "creator":name,"canonicalAppleUrl":url,"url":affiliate_link(url,"WATCH"),
+                      "artworkUrl":p.image,"storefront":"FR","relevanceTier":"DIRECT",
+                      "relevanceScore":120 if own else 100,"relevanceReason":reason,
+                      "relationshipContext":name+": "+reason,"discoverySource":"VERIFIED_APPLE_TV_CREDIT"}
+            state[key]={"retryAt":now+(30 if card else 7)*86400,"card":card}
+        except Exception as exc:
+            print("Apple TV credit unavailable:",tv,repr(exc))
+            state[key]=dict(state.get(key,{}),retryAt=now+(7*86400 if getattr(exc,"code",None)==404 else 3600))
+    repairs={}
+    for pid,direct in associations.items():
+        old=best[pid][1]
+        cards=[]
+        for name,aid in direct.items():
+            for tv in state.get("tvperson|"+aid,{}).get("movies",[]):
+                card=state.get("tvcredit|"+aid+"|"+tv,{}).get("card")
+                if card and normalize(card.get("creator"))==normalize(name):
+                    cards.append(card)
+        if not cards:
+            continue
+        watch=[i for g in old.get("categories",[]) if g.get("category")=="WATCH" for i in g.get("items",[])]
+        rows=merge_cards(sorted(cards+watch,key=lambda i:-i.get("relevanceScore",90)))
+        if rows!=watch:
+            repairs[pid]=dict(old,categories=[g for g in old.get("categories",[]) if g.get("category")!="WATCH"]+
+                             [{"category":"WATCH","items":rows}])
+    print(json.dumps({"appleTvArtistFilmographiesQueried":len(due),"appleTvCreditsChecked":min(len(pending),max_movies),"appleTvCreditArticles":len(repairs)}))
     return repairs

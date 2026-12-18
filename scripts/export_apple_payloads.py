@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -419,6 +419,13 @@ def main() -> int:
             methods[pid] = methods.get(pid, "Apps Script export") + " + verified dramatized film subjects"
     except Exception as error:
         print("Film subject enrichment unavailable:", error, file=sys.stderr)
+
+    try:
+        for pid, payload in enrich_apple_tv_catalogues(best, media_state).items():
+            best[pid] = (best[pid][0], payload)
+            methods[pid] = methods.get(pid, "Apps Script export") + " + Apple TV verified filmography"
+    except Exception as error:
+        print("Apple TV filmography enrichment unavailable:", error, file=sys.stderr)
 
     # Transfer verified musical films across exact editorial genres. Use
     # the freshly checked-out content index; fail closed if it is unavailable.
