@@ -217,6 +217,65 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(result["categories"][0]["items"], [{"creator": "Herbie Hancock", "appleArtistId": "34"}])
         self.assertEqual(filter_article_exclusions(dict(payload, postId="other"))["categories"], payload["categories"])
 
+    def test_unindexed_playlist_names_from_musical_context(self):
+        from scripts.apple_index_recovery import playlist_cited_names
+        post = {"id": "123", "title": "Jazz/Funk Fusion",
+                "content": "<p>Defined in the work of Miles Davis and expanded through "
+                           "architects like Herbie Hancock, Donald Byrd and Roy Ayers.</p>"
+                           "<p>New York was influential.</p><img alt='Other Artist'>"}
+        names = playlist_cited_names(post, [{"canonicalName": "Herbie Hancock"},
+                                            {"canonicalName": "Architects"}])
+        self.assertEqual(set(names), {"Miles Davis", "Herbie Hancock", "Donald Byrd", "Roy Ayers"})
+
+    def test_reviewed_playlist_expands_retained_single_artist_and_balances(self):
+        from scripts.apple_index_recovery import recover_archive
+        from urllib.parse import urlparse, parse_qs
+        pid = "2073130613575012966"
+        url = "https://example.com/fridays-playlist-jazzfunk-fusion"
+        artists = {"51639": "Herbie Hancock", "44984": "Miles Davis",
+                   "44684": "Donald Byrd", "1373769335": "Roy Ayers"}
+        def row(aid, n):
+            return {"wrapperType": "collection", "artistName": artists[aid], "artistId": aid,
+                    "collectionId": aid + str(n), "collectionName": "Album " + str(n),
+                    "collectionViewUrl": "https://music.apple.com/fr/album/" + aid + str(n),
+                    "artworkUrl100": "https://example.com/100x100bb.jpg"}
+        old_items = [{"creator": "Herbie Hancock", "appleArtistId": "51639",
+                      "title": "Old album " + str(i), "url": "https://example.com/" + str(i),
+                      "relevanceTier": "DIRECT"} for i in range(12)]
+        old = {"postId": pid, "url": url, "subject": {"primaryArtists": ["Herbie Hancock"]},
+               "identity": {"level": "INDEX_VERIFIED", "artistIds": {"Herbie Hancock": "51639"}},
+               "categories": [{"category": "LISTEN", "items": old_items}]}
+        def fetch(url):
+            if "artist-index.json" in url:
+                return json.dumps({"artists": [{"canonicalName": "Herbie Hancock", "articleIds": [pid],
+                                                 "articleUrls": [old["url"]]}]})
+            aid = parse_qs(urlparse(url).query)["id"][0]
+            return json.dumps({"results": [row(aid, i) for i in range(8)]})
+        result = recover_archive({pid: (None, old)}, fetch=fetch, playlist_posts=[])
+        payload = result[pid]
+        self.assertEqual(set(payload["subject"]["primaryArtists"]), set(artists.values()))
+        items = payload["categories"][0]["items"]
+        self.assertEqual(len(items), 24)
+        self.assertEqual({i["creator"] for i in items[:4]}, set(artists.values()))
+        self.assertEqual(set(payload["identity"]["artistIds"].values()), set(artists))
+
+    def test_unindexed_playlist_artist_requires_catalogue_validation(self):
+        from scripts.apple_index_recovery import recover_archive
+        from urllib.parse import urlparse, parse_qs
+        article = {"id": "123", "url": "https://example.com/fridays-playlist-funk",
+                   "title": "Funk", "content": "Artists like Sample Singer and Unknown Musician."}
+        def fetch(url):
+            if "artist-index.json" in url:
+                return json.dumps({"artists": []})
+            name = parse_qs(urlparse(url).query)["term"][0]
+            return json.dumps({"results": [] if name == "Unknown Musician" else [{
+                "wrapperType": "collection", "artistName": name, "artistId": 10,
+                "collectionId": 20, "collectionName": "Album",
+                "collectionViewUrl": "https://music.apple.com/fr/album/20",
+                "artworkUrl100": "https://example.com/100x100bb.jpg"}]})
+        result = recover_archive({}, fetch=fetch, playlist_posts=[article])
+        self.assertEqual(result["123"]["subject"]["primaryArtists"], ["Sample Singer"])
+
     def test_persistent_archive_queue_advances_past_unresolved(self):
         from scripts.apple_index_recovery import recover_archive
         index = {"artists": [
