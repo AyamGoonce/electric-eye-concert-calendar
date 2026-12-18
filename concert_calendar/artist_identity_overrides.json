@@ -188,6 +188,11 @@
     "Cavalera"
   ],
   "artists": {
+    "Madonna": {
+      "appleArtistId": "20044",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": ["Verified Apple Music artist catalogue for Madonna"]
+    },
     "Allen Toussaint": {
       "identityEvidence": [
         "Reviewed genuine music artist, composer or record producer in Electric Eye playlist coverage"
@@ -3119,6 +3124,15 @@
     }
   },
   "articleOverrides": {
+    "5790701607339442535": {
+      "primaryArtists": ["Madonna"],
+      "excludedArtists": ["School Is"],
+      "identityEvidence": ["Reviewed headline, Madonna label and article about Madonna's School remix"],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/12/school-is-back-in-session-for-madonna.html",
+        "title": "School Is Back in Session for Madonna"
+      }
+    },
     "2073130613575012966": {
       "playlistArtists": ["Miles Davis", "Herbie Hancock", "Donald Byrd", "Roy Ayers"],
       "excludedArtists": ["Architects"],

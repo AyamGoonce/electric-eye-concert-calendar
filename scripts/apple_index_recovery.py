@@ -337,11 +337,24 @@ def recover_missing(best: dict, *, fetch=get_text, max_recovered=12) -> dict[str
             terms.setdefault(name, normalize(name).replace(" ", "-"))
     recovered = {}
     for post in recent_posts(fetch):
-        if post["id"] in best:
+        pid = post["id"]
+        if pid in REVIEWED_ARTICLE_REPAIRS or pid in REVIEWED_THEMES:
             continue
         artist = find_index_artist(post, terms)
-        if not artist or normalize(artist) in article_excluded_names(post["id"]):
+        if not artist or normalize(artist) in article_excluded_names(pid):
             continue
+        if pid in best:
+            old = best[pid][1]
+            subject = old.get("subject") or {}
+            labels = {normalize(label) for label in post.get("labels") or []}
+            # A nominal HIGH level without an artist ID is not a verified
+            # identity. Only replace single-subject, non-playlist rows when
+            # both the headline and exact artist label corroborate a match.
+            if (verified_artist_ids(old) or len(subject.get("primaryArtists") or []) > 1
+                    or subject.get("playlistArtists") or "playlist" in normalize(post.get("title"))
+                    or "playlist" in labels or normalize(artist) not in labels
+                    or (old.get("identity") or {}).get("source") == "PLAYLIST_TRACKLIST"):
+                continue
         try:
             payload = generate_artist_payload(post, artist, fetch)
         except Exception as exc:

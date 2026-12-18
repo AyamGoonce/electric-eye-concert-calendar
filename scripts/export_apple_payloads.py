@@ -294,13 +294,13 @@ def main() -> int:
             methods[pid] = methods.get(pid, "Apps Script export") + " + reviewed exclusion"
 
     # The independent public artist index can recover a verified named artist
-    # when the Apps Script identity resolver produced an EMPTY row. No READY
-    # output is overwritten; artist identity requires title + Blogger label.
+    # when the Apps Script resolver produced an EMPTY or unverified READY
+    # row. Existing verified artist and playlist payloads are preserved.
     try:
         recovered = recover_missing(best)
         for post_id, payload in recovered.items():
+            methods[post_id] = "Verified title and artist label repair" if post_id in best else "Recent index recovery"
             best[post_id] = (("index-recovered", 0), payload)
-            methods[post_id] = "Recent index recovery"
         print(json.dumps({"indexRecovered": len(recovered), "postIds": sorted(recovered)}))
     except Exception as error:
         # Never destroy the healthy READY payload export if the secondary
@@ -356,22 +356,6 @@ def main() -> int:
     except Exception as error:
         print("Archive recovery unavailable:", error, file=sys.stderr)
 
-    media_path = Path("archive-site/proof/apple-cross-media-queue.json")
-    media_state = {}
-    if media_path.exists():
-        try:
-            media_state = json.loads(media_path.read_text(encoding="utf-8")).get("queries", {})
-            if not isinstance(media_state, dict):
-                media_state = {}
-        except (OSError, ValueError, AttributeError):
-            print("Cross-media state unreadable", file=sys.stderr)
-    try:
-        for pid, payload in enrich_cross_media(best, media_state).items():
-            best[pid] = (best[pid][0], payload)
-            methods[pid] = methods.get(pid, "Apps Script export") + " + cross-media"
-    except Exception as error:
-        print("Cross-media enrichment unavailable:", error, file=sys.stderr)
-
     # Reviewed corrections supersede even a stale READY Apps Script row. Read
     # the previous published payload independently so retryable lookup errors
     # do not cause a verified correction to disappear again.
@@ -389,6 +373,22 @@ def main() -> int:
         else:
             best[pid] = (("reviewed-article", 0), payload)
             methods[pid] = "Reviewed article identity / repertoire"
+
+    media_path = Path("archive-site/proof/apple-cross-media-queue.json")
+    media_state = {}
+    if media_path.exists():
+        try:
+            media_state = json.loads(media_path.read_text(encoding="utf-8")).get("queries", {})
+            if not isinstance(media_state, dict):
+                media_state = {}
+        except (OSError, ValueError, AttributeError):
+            print("Cross-media state unreadable", file=sys.stderr)
+    try:
+        for pid, payload in enrich_cross_media(best, media_state).items():
+            best[pid] = (best[pid][0], payload)
+            methods[pid] = methods.get(pid, "Apps Script export") + " + cross-media"
+    except Exception as error:
+        print("Cross-media enrichment unavailable:", error, file=sys.stderr)
 
     # Reviewed theme items receive top placement, not exclusive ownership.
     for pid, payload in reviewed_theme_payloads(best, media_state).items():

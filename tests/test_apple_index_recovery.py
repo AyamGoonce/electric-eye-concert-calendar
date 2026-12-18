@@ -40,6 +40,32 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         post = {"title": "A Look at The Culture of Rock", "labels": ["The Cult"]}
         self.assertIsNone(find_index_artist(post, self.terms))
 
+    def test_recent_repair_replaces_unverified_ready_only_with_exact_label(self):
+        from scripts.apple_index_recovery import recover_missing
+        posts = [{"id": pid, "title": "School Is Back in Session for Madonna",
+                  "labels": labels} for pid, labels in [
+                      ("1", ["Madonna", "News"]), ("2", ["Madonna"]),
+                      ("3", ["News"]), ("4", ["Madonna"])]]
+        wrong = {"subject": {"primaryArtists": ["School Is"]},
+                 "identity": {"level": "HIGH", "artistId": None},
+                 "categories": [{"category": "LISTEN", "items": [{"creator": "Billy Paul"}]}]}
+        healthy = dict(wrong, subject={"primaryArtists": ["Madonna"]},
+                       identity={"level": "HIGH", "artistId": "20044"})
+        mixed = dict(wrong, subject={"primaryArtists": ["Madonna", "Kaytranada"]})
+        best = {pid: (None, payload) for pid, payload in
+                [("1", wrong), ("2", healthy), ("3", wrong), ("4", mixed)]}
+        rows = {"results": [{"wrapperType": "collection", "artistId": 20044,
+                "artistName": "Madonna", "collectionId": i, "collectionName": str(i),
+                "collectionViewUrl": "https://music.apple.com/fr/album/" + str(i),
+                "artworkUrl100": "https://example.com/100x100bb.jpg"} for i in range(1, 4)]}
+        with patch("scripts.apple_index_recovery.load_artist_terms", return_value={"Madonna": "madonna"}), \
+             patch("scripts.apple_index_recovery.recent_posts", return_value=posts):
+            corrected = recover_missing(best, fetch=lambda _: json.dumps(rows))
+        self.assertEqual(set(corrected), {"1"})
+        self.assertEqual(corrected["1"]["subject"]["primaryArtists"], ["Madonna"])
+        self.assertEqual(corrected["1"]["identity"]["artistId"], "20044")
+        self.assertEqual({i["creator"] for i in corrected["1"]["categories"][0]["items"]}, {"Madonna"})
+
     def test_album_recovery_requires_exact_apple_artist(self):
         post = {"id": "123", "title": "Despite All Their Rage: The Smashing Pumpkins"}
         rows = {"results": [
@@ -126,7 +152,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
     def test_reviewed_articles_replace_wrong_ready_and_reuse_catalogues(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS
         from urllib.parse import urlparse, parse_qs
-        names = {"490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel"}
+        names = {"20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel"}
         calls = []
         def fetch(url):
             aid = parse_qs(urlparse(url).query)["id"][0]
