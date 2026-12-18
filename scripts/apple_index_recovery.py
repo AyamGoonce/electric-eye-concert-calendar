@@ -361,8 +361,8 @@ def repair_reviewed_ready(best: dict, *, fetch=get_text) -> dict[str, dict]:
     """
     repairs = {}
     for post_id, (_, payload) in best.items():
-        if post_id in REVIEWED_ARTICLE_REPAIRS:
-            continue  # explicit reviewed subject repair runs separately
+        if post_id in REVIEWED_ARTICLE_REPAIRS or (payload.get("identity") or {}).get("source") == "PLAYLIST_TRACKLIST":
+            continue  # explicit reviewed subjects and tracklists have separate identity rules
         names = (payload.get("subject") or {}).get("primaryArtists") or []
         if len(names) != 1 or REVIEWED_ARTISTS.get(names[0], {}).get("appleRecordingFallback"):
             continue
@@ -584,7 +584,10 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
             for item in group.get("items", []):
                 name = normalize(item.get("creator")).removeprefix("the ")
                 aid = str(item.get("appleArtistId") or "")
-                if not name or not aid or item.get("relevanceTier") != "DIRECT":
+                if (not name or not aid or item.get("relevanceTier") != "DIRECT"
+                        or item.get("recommendationProvenance") == "PLAYLIST_TRACKLIST"):
+                    # A track credit does not prove ownership of its parent
+                    # album (compilations, guest appearances, soundtracks).
                     continue
                 catalogues.setdefault(name, {}).setdefault(aid, {})[item.get("url") or item.get("title")] = item
     # Prioritize the two explicitly reported omissions, then newest archive
@@ -599,7 +602,7 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
     for post in ordered:
         pid = post["id"]
         # The editorial theme owns recommendations; do not reconstruct an artist shelf.
-        if pid in REVIEWED_THEMES:
+        if pid in REVIEWED_THEMES or (best.get(pid, (None, {}))[1].get("identity") or {}).get("source") == "PLAYLIST_TRACKLIST":
             continue
         playlist = post.get("playlist", False) or "fridays-playlist" in post["url"].lower()
         if pid in best and not playlist:
@@ -802,6 +805,238 @@ def playlist_cited_names(post, artists, structural_labels=()):
             result.append(name)
             known.add(key)
     return list(dict.fromkeys(result))
+
+
+# Public Apple Music playlist pages include their rendered track records in a
+# serialized JSON script. Read only the published page, never a private API,
+# token, or hidden user data. Fail closed if Apple changes the schema.
+_PLAYLIST_ID = re.compile(r"pl\.[A-Za-z0-9._-]{1,120}\Z")
+_APPLE_HOSTS = {"music.apple.com", "embed.music.apple.com", "geo.music.apple.com"}
+
+
+def playlist_ids_from_html(content):
+    class Links(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.ids = []
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            link = a.get("src") if tag == "iframe" else a.get("href") if tag == "a" else None
+            if not link:
+                return
+            try:
+                u = urllib.parse.urlsplit(link)
+            except ValueError:
+                return
+            parts = u.path.strip("/").split("/")
+            if (u.scheme == "https" and u.hostname in _APPLE_HOSTS and "playlist" in parts
+                    and _PLAYLIST_ID.fullmatch(parts[-1]) and parts[-1] not in self.ids):
+                self.ids.append(parts[-1])
+    parser = Links()
+    parser.feed(content or "")
+    return parser.ids
+
+
+def fetch_public_playlist_html(playlist_id):
+    if not _PLAYLIST_ID.fullmatch(playlist_id):
+        raise ValueError("Invalid Apple playlist identifier")
+    url = "https://music.apple.com/fr/playlist/" + playlist_id + "?l=en"
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; ElectricEyePlaylistMetadata/1.0)",
+        "Accept": "text/html",
+    })
+    with urllib.request.urlopen(request, timeout=15) as response:
+        if urllib.parse.urlsplit(response.geturl()).hostname != "music.apple.com":
+            raise ValueError("Unexpected Apple playlist redirect")
+        raw = response.read(12 * 1024 * 1024 + 1)
+    if len(raw) > 12 * 1024 * 1024:
+        raise ValueError("Apple playlist page exceeds size bound")
+    return raw.decode("utf-8-sig")
+
+
+def parse_public_playlist_tracks(html, playlist_id):
+    class SerializedData(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=False)
+            self.active = False
+            self.parts = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "script" and dict(attrs).get("id") == "serialized-server-data":
+                self.active = True
+
+        def handle_endtag(self, tag):
+            if tag == "script":
+                self.active = False
+
+        def handle_data(self, data):
+            if self.active:
+                self.parts.append(data)
+    parser = SerializedData()
+    parser.feed(html)
+    data = json.loads("".join(parser.parts))
+    pages = [p for p in data.get("data", [])
+             if p.get("intent", {}).get("contentDescriptor", {}).get("identifiers", {}).get("storeAdamID") == playlist_id
+             and p.get("intent", {}).get("contentDescriptor", {}).get("kind") == "playlist"]
+    if len(pages) != 1:
+        raise ValueError("Apple playlist identity not verified")
+    sections = pages[0]["data"]["sections"]
+    counts = [i.get("trackCount") for s in sections if s.get("itemKind") == "containerDetailHeaderLockup"
+              for i in s.get("items", []) if isinstance(i.get("trackCount"), int)]
+    track_rows = [i for s in sections if s.get("itemKind") == "trackLockup" for i in s.get("items", [])]
+    if len(counts) != 1 or not counts[0] or counts[0] != len(track_rows):
+        raise ValueError("Apple playlist tracklist incomplete")
+    def descriptor(link, kind):
+        d = (link.get("segue") or {}).get("destination", {}).get("contentDescriptor") or {}
+        identifier = str((d.get("identifiers") or {}).get("storeAdamID") or "")
+        url = str(d.get("url") or "")
+        parsed = urllib.parse.urlsplit(url)
+        if (d.get("kind") == kind and identifier.isdigit() and parsed.scheme == "https"
+                and parsed.hostname == "music.apple.com" and parsed.path.rstrip("/").endswith("/" + identifier)):
+            return (str(link.get("title") or ""), identifier, url)
+        return None
+    tracks = []
+    for row in track_rows:
+        if row.get("isDisabled"):
+            continue
+        song = row.get("contentDescriptor") or {}
+        song_id = str((song.get("identifiers") or {}).get("storeAdamID") or "")
+        artists = [d for link in row.get("subtitleLinks") or [] if (d := descriptor(link, "artist"))]
+        albums = [d for link in row.get("tertiaryLinks") or [] if (d := descriptor(link, "album"))]
+        artwork = str(((row.get("artwork") or {}).get("dictionary") or {}).get("url") or "")
+        picture = urllib.parse.urlsplit(artwork)
+        if (song.get("kind") != "song" or not song_id.isdigit() or not artists or len(albums) != 1
+                or not row.get("title") or not artwork or picture.scheme != "https"
+                or not (picture.hostname or "").endswith(".mzstatic.com")):
+            continue
+        album_title, album_id, album_url = albums[0]
+        if not album_title or not artists[0][0]:
+            continue
+        art = artwork.replace("{w}", "600").replace("{h}", "600").replace("{f}", "jpg")
+        if "{" in art or "}" in art:
+            continue
+        tracks.append({"trackId": song_id, "trackTitle": row["title"], "credit": row.get("artistName") or artists[0][0],
+                       "artists": [{"name": name, "id": aid} for name, aid, _ in artists if name],
+                       "albumId": album_id, "albumTitle": album_title, "albumUrl": album_url, "artworkUrl": art})
+    # Missing/unavailable songs are acceptable only if the page itself was
+    # complete and most entries still have usable official album metadata.
+    if not tracks or len(tracks) < 0.7 * counts[0]:
+        raise ValueError("Insufficient verified track metadata")
+    return tracks
+
+
+def playlist_tracklist_payload(article, tracks, old, limit=24):
+    pid = str(article["id"])
+    if pid in REVIEWED_THEMES or pid in REVIEWED_ARTICLE_REPAIRS:
+        return None
+    excluded = article_excluded_names(pid)
+    # Editorially named artists first, then one album per distinct artist
+    # before a second. If there are more artists than slots, sample across
+    # the playlist rather than omitting the latter half.
+    priorities = {normalize(n) for n in (article.get("names") or [])}
+    priorities.update(normalize(n) for n in IDENTITY_OVERRIDES.get("articleOverrides", {}).get(pid, {}).get("playlistArtists", []))
+    groups = {}
+    seen = set()
+    for track in tracks:
+        artists = track.get("artists") or []
+        if not artists or any(normalize(a["name"]) in excluded for a in artists):
+            continue
+        artist = next((a for a in artists if normalize(a["name"]) in priorities), artists[0])
+        if track["albumId"] in seen:
+            continue
+        seen.add(track["albumId"])
+        groups.setdefault((artist["name"], artist["id"]), []).append(track)
+    if not groups:
+        return None
+    preferred = [a for a in groups if normalize(a[0]) in priorities]
+    others = [a for a in groups if a not in preferred]
+    if len(preferred) + len(others) > limit:
+        remaining = max(0, limit - len(preferred))
+        if remaining and len(others) > remaining:
+            others = [others[round(i * (len(others) - 1) / max(1, remaining - 1))] for i in range(remaining)]
+        else:
+            others = others[:remaining]
+    ordered = (preferred + others)[:limit]
+    items = []
+    ids = {}
+    for i in range(max(len(groups[a]) for a in ordered)):
+        for name, aid in ordered:
+            rows = groups[(name, aid)]
+            if i >= len(rows) or len(items) >= limit:
+                continue
+            t = rows[i]
+            # This is the credited track artist, not an assertion that the
+            # parent album is a solo record (e.g. compilations/collaborations).
+            if name in ids and ids[name] != aid:
+                continue
+            ids[name] = aid
+            items.append({"category": "LISTEN", "stableId": t["albumId"], "title": t["albumTitle"],
+                          "creator": name, "appleArtistId": aid,
+                          "mediaType": ("Single" if t["albumTitle"].endswith(" - Single") else
+                                        "EP" if t["albumTitle"].endswith(" - EP") else "Album"),
+                          "url": t["albumUrl"], "canonicalAppleUrl": t["albumUrl"], "artworkUrl": t["artworkUrl"],
+                          "relevanceTier": "DIRECT", "relevanceScore": 110,
+                          "relevanceReason": "Contains playlist track: " + t["trackTitle"],
+                          "relationshipContext": "Playlist track credited to " + t["credit"],
+                          "recommendationProvenance": "PLAYLIST_TRACKLIST"})
+    if not items:
+        return None
+    title = article.get("title") or old.get("title") or (old.get("subject") or {}).get("title") or ""
+    return dict(old, schemaVersion=1, postId=pid, title=title, url=article["url"], storefront="FR",
+                subject={"title": title, "primaryArtists": list(ids), "people": []},
+                identity={"level": "INDEX_VERIFIED", "source": "PLAYLIST_TRACKLIST", "artistIds": ids},
+                categories=[{"category": "LISTEN", "items": items}] +
+                [g for g in old.get("categories", []) if g.get("category") != "LISTEN"])
+
+
+def recover_playlist_tracklists(best, playlist_posts, state, *, fetch=fetch_public_playlist_html, max_lookups=6, now=None):
+    """Bounded public retrieval, persistent cache, no loss on a temporary failure."""
+    now = int(time.time()) if now is None else now
+    entries = state.setdefault("playlists", {})
+    associations = state.setdefault("articles", {})
+    current = set()
+    for article in playlist_posts:
+        pid = str(article["id"])
+        current.add(pid)
+        refs = playlist_ids_from_html(article.get("content"))
+        if refs and article.get("url"):
+            names = playlist_cited_names(article, [{"canonicalName": n} for n in REVIEWED_ARTISTS])
+            associations[pid] = {"id": pid, "title": article["title"], "url": article["url"], "refs": refs, "names": names}
+        else:
+            associations.pop(pid, None)
+    # New/unseen playlists before refreshes; newest first, with the reviewed
+    # jazz-funk test case prioritized until cached.
+    articles = [a for pid, a in associations.items() if (pid in current or pid in best)
+                and pid not in REVIEWED_THEMES and pid not in REVIEWED_ARTICLE_REPAIRS]
+    articles.sort(key=lambda a: a["url"], reverse=True)
+    articles.sort(key=lambda a: (0 if a["id"] == "2073130613575012966" and
+                                  not all(entries.get(ref, {}).get("tracks") for ref in a["refs"]) else
+                                 1 if any(not entries.get(ref, {}).get("tracks") for ref in a["refs"]) else 2))
+    repairs, calls = {}, 0
+    for article in articles:
+        tracks = []
+        for ref in article["refs"]:
+            if not _PLAYLIST_ID.fullmatch(ref):
+                continue
+            entry = entries.get(ref, {})
+            if calls < max_lookups and now >= entry.get("retryAt", 0):
+                calls += 1
+                try:
+                    fresh = parse_public_playlist_tracks(fetch(ref), ref)
+                    entry = {"tracks": fresh, "retryAt": now + 30 * 86400, "status": "resolved"}
+                except Exception as exc:
+                    print("Public playlist unavailable:", ref, repr(exc))
+                    entry = dict(entry, retryAt=now + 86400, status="temporary_failure")
+                entries[ref] = entry
+            tracks.extend(entry.get("tracks") or [])
+        if tracks and all(entries.get(ref, {}).get("tracks") for ref in article["refs"]):
+            payload = playlist_tracklist_payload(article, tracks, best.get(article["id"], (None, {}))[1])
+            if payload:
+                repairs[article["id"]] = payload
+    print(json.dumps({"playlistTracklistLookups": calls, "playlistTracklistArticles": len(repairs),
+                      "playlistTracklistCache": len(entries)}))
+    return repairs
 
 
 def fetch_playlist_posts(fetch=get_text, max_pages=6):
