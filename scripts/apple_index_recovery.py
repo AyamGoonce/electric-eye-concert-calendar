@@ -1272,6 +1272,12 @@ MEDIA_WORKS = {
 
 # Reviewed French Apple TV product URLs, verified against title and director.
 REVIEWED_TV = {
+    "eric clapton": [
+        ("Eric Clapton: Slowhand at 70 - Live at the Royal Albert Hall", "Eric Clapton", "Concert film", "https://tv.apple.com/fr/movie/eric-clapton--slowhand-at-70---live-at-the-royal-albert-hall/umc.cmc.57x7tgjvpjeesswjdj7tcfz11"),
+        ("Eric Clapton: Planes, Trains and Eric", "Eric Clapton", "Tour documentary and concert film", "https://tv.apple.com/fr/movie/eric-clapton-planes-trains-and-eric/umc.cmc.1w7xc7qzk8qnkwxegc84obng3"),
+        ("Eric Clapton Unplugged... Over 30 Years Later", "Eric Clapton", "Concert film", "https://tv.apple.com/fr/movie/eric-clapton-unplugged-over-30-years-later/umc.cmc.13gc37i79sviywf0aqfp3et36"),
+        ("Eric Clapton: The 1970s Review", "Eric Clapton", "Documentary portrait", "https://tv.apple.com/fr/movie/eric-clapton-the-1970s-review/umc.cmc.pub8u2gbso78ln6ssk3ggosu"),
+    ],
     "ac dc": [
         ("AC/DC - Live at Donington", "David Mallet", "Concert film", "https://tv.apple.com/fr/movie/acdc---live-at-donington/umc.cmc.5xo1tp3ogvsskd6lvctxghzk7"),
         ("No Bull", "AC/DC", "Concert film", "https://tv.apple.com/fr/movie/no-bull/umc.cmc.vavufqyl92nlthkv7n4zlc50"),
@@ -2137,40 +2143,79 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
                 sightings.setdefault(normalize(name), {}).setdefault(aid, name)
     identities = {n: (next(iter(ids)), next(iter(ids.values()))) for n, ids in sightings.items() if len(ids) == 1}
     profiles = {n: set() for n in identities}
+    reviewed_genres = {}
+    editorial_genres = {}
+    # Use the same artist name with/without an initial "The" only when
+    # the archive has a unique identity for that spelling.
+    by_alias = {}
+    for key in identities:
+        by_alias.setdefault(key.removeprefix("the "), set()).add(key)
+
+    def profile_key(name):
+        key = normalize(name)
+        if key in identities:
+            return key
+        candidates = by_alias.get(key.removeprefix("the "), set())
+        return next(iter(candidates)) if len(candidates) == 1 else None
+
     for n, record in REVIEWED_ARTISTS.items():
-        key = normalize(n)
-        if key in profiles:
-            profiles[key].update(canonical(record.get("genres", [])))
-    # The index's da entries are direct-subject associations; insist on a
-    # sole indexed artist AND title+label evidence so opener/collaboration
-    # genres cannot contaminate the headline artist's profile.
+        key = profile_key(n)
+        if key:
+            reviewed_genres.setdefault(key, set()).update(canonical(record.get("genres", [])) - roots)
+    # Repeated, directly attributed editorial labels establish the primary
+    # genre profile. Never inflate it by unioning every external genre claim,
+    # one-off article tag, incidental supporting act or genre ancestor.
+    observations = {}
     for slug, record in content_index.get("artists", {}).items():
         name = record.get("n", "")
-        key = normalize(name)
-        if key not in profiles:
+        key = profile_key(name)
+        if not key:
             continue
         for offset in record.get("da", []):
             if not isinstance(offset, int) or not 0 <= offset < len(articles):
                 continue
             article = articles[offset]
-            if article.get("a") != [slug] or not exact_name(name, article.get("t")):
+            if article.get("a") != [slug] or not (exact_name(name, article.get("t")) or
+                    exact_name(name.removeprefix("The "), article.get("t"))):
                 continue
-            if key not in {normalize(label) for label in article.get("l", [])}:
+            if key.removeprefix("the ") not in {normalize(label).removeprefix("the ") for label in article.get("l", [])}:
                 continue
-            profiles[key].update(canonical(article.get("l", [])))
+            genres = canonical(article.get("l", [])) - roots
+            if genres:
+                observations.setdefault(key, {})[offset] = genres
+    for key, rows in observations.items():
+        counts = {}
+        for genres in rows.values():
+            for genre in genres:
+                counts[genre] = counts.get(genre, 0) + 1
+        # A consensus genre appears on at least half the eligible articles.
+        # If labels disagree, fail closed rather than use the union.
+        editorial_genres[key] = {g for g, count in counts.items() if count * 2 >= len(rows)}
 
-    # Fill genuine gaps from Wikidata, one bounded, cached batch per export.
-    # No broad network lookup for the thousands of articles themselves.
+    authoritative = set()
+    for key in identities:
+        if reviewed_genres.get(key):
+            profiles[key] = reviewed_genres[key]
+            authoritative.add(key)
+        elif key in observations:
+            profiles[key] = editorial_genres.get(key, set())
+            authoritative.add(key)
+
+    # External metadata is a last-resort source, only for artists with no
+    # usable editorial/reviewed profile at all. It cannot broaden Hard Rock
+    # into Blues Rock, or silently change an existing classification.
     due = []
-    # Classify artists who already have a discoverable film first: this
-    # immediately unlocks reuse for many articles, rather than spending the
-    # initial external budget on artists with no known WATCH catalogue.
     movie_names = {k.split("|", 1)[0] for k, v in state.items()
                    if "|movie|" in k and v.get("items")}
+    def external_profile(labels):
+        narrow = _specific_genres(canonical(labels), parents, roots) - _BROAD_PEER_GENRES
+        return narrow if len(narrow) == 1 else set()
     for key, (aid, name) in identities.items():
+        if key in authoritative:
+            continue
         entry = state.get("genreprofile|" + aid, {})
-        profiles[key].update(canonical(entry.get("genres", [])))
-        if _specific_genres(profiles[key], parents, roots) <= _BROAD_PEER_GENRES and now >= entry.get("retryAt", 0):
+        profiles[key] = external_profile(entry.get("genres", []))
+        if now >= entry.get("retryAt", 0):
             priority = 0 if (state.get("filmgraph|" + aid, {}).get("films")
                              or key in movie_names or key in REVIEWED_TV) else 1
             due.append((priority, entry.get("retryAt", 0), aid))
@@ -2181,12 +2226,21 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
             for aid in selected:
                 state["genreprofile|" + aid] = {"genres": external.get(aid, []), "retryAt": now + 30*86400}
             for key, (aid, _) in identities.items():
-                profiles[key].update(canonical(external.get(aid, [])))
+                if key not in authoritative and aid in external:
+                    profiles[key] = external_profile(external[aid])
         except Exception as exc:
             print("Genre profile discovery unavailable:", repr(exc))
             for aid in selected:
                 key = "genreprofile|" + aid
                 state[key] = dict(state.get(key, {}), retryAt=now + 3600)
+
+    # Hard Rock is eligible only as a mutually explicit, core classification,
+    # never as a secondary tag for a more specific style. Other generic genres
+    # remain ineligible.
+    def peer_genres(values, allow_hard_rock=False):
+        specific = _specific_genres(values, parents, roots)
+        narrow = specific - _BROAD_PEER_GENRES
+        return narrow or ({"hard rock"} if allow_hard_rock and "hard rock" in specific else set())
 
     film_pools = {}
     def add_film(key, card):
@@ -2250,33 +2304,43 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
     # Inverted genre index; build once, reuse across all relevant articles.
     by_genre = {}
     for key, cards in film_pools.items():
-        for genre in profiles[key] - roots:
+        for genre in peer_genres(profiles[key], allow_hard_rock=key in authoritative):
             by_genre.setdefault(genre, []).append((key, cards))
     repairs = {}
     for pid, (_, old) in best.items():
         primary = {normalize(n): aid for n, aid in verified_artist_ids(old).items()}
         article = by_pid.get(pid, {})
-        # Explicit article genre labels have precedence. Fall back to the
-        # profiles of its verified subjects only when specific labels lack.
-        article_genres = canonical(article.get("l", []))
+        # Article editorial labels beat inferred body tags. If the article
+        # explicitly has a narrow genre, never expand it into another style.
+        editorial = canonical(article.get("l", [])) - roots
         subject = old.get("subject") or {}
-        article_genres.update(canonical(subject.get("genres", [])))
-        genres = _specific_genres(article_genres, parents, roots)
-        if not genres or genres <= _BROAD_PEER_GENRES:
-            inferred = set()
-            for n, aid in primary.items():
-                if n in identities and identities[n][0] == aid:
-                    inferred.update(profiles[n])
-            genres = _specific_genres(article_genres | inferred, parents, roots)
+        inferred = set()
+        for n, aid in primary.items():
+            if n in identities and identities[n][0] == aid:
+                inferred.update(peer_genres(profiles[n], allow_hard_rock=n in authoritative))
+        if editorial:
+            genres = peer_genres(editorial, allow_hard_rock=True)
+            # Do not let a generic Hard Rock tag bypass a verified narrower
+            # identity (e.g. NWOBHM or Blues Rock).
+            if genres == {"hard rock"} and inferred - {"hard rock"}:
+                genres = set()
+        else:
+            body = canonical(subject.get("genres", [])) - roots
+            genres = peer_genres(body) if body else set()
+            if not genres:
+                genres = inferred
+        # Hard Rock requires two-sided editorial/reviewed evidence, or an
+        # explicitly Hard Rock thematic article with no direct artist.
+        if "hard rock" in genres and ("hard rock" not in editorial or
+                (primary and "hard rock" not in inferred)):
+            genres.discard("hard rock")
         excluded = article_excluded_names(pid)
         old_watch = [i for g in old.get("categories", []) if g.get("category") == "WATCH" for i in g.get("items", [])]
         # Remove stale genre cards even when an article loses eligibility.
         direct = [i for i in old_watch if i.get("discoverySource") != "GENRE_ARTIST_FILM"
                   and i.get("recommendationProvenance") != "GENRE_ARTIST_FILM"]
-        # Broad style labels are not strong artist-to-artist relationships.
-        # Genre peer films are a fallback for specific scenes/subgenres only,
-        # and never compete with an available artist-centred film catalogue.
-        genres = genres - _BROAD_PEER_GENRES
+        # Genre peers never compete with an available artist-centred film
+        # catalogue. Hard Rock is already restricted by two-sided proof.
         if pid in REVIEWED_THEMES or any(
                 has_artist_centred_film(n, direct, film_pools) for n in primary):
             genres = set()
@@ -2290,7 +2354,7 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
                 for cid, card in cards.items():
                     if cid in seen:
                         continue
-                    score = 68
+                    score = 55 if genre == "hard rock" else 68
                     reason = "Shared musical genre: " + display.get(genre, genre) + " — " + name
                     candidate = dict(card, creator=name, relevanceScore=score, relevanceTier="CLOSELY_RELATED",
                                      relevanceReason=reason, relationshipContext=reason,

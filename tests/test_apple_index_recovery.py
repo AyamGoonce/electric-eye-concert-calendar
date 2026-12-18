@@ -618,6 +618,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         def article(pid, slug, name):
             return {"pi":pid, "a":[slug], "t":name+" live", "l":[name,"Hard Rock"]}
         articles=[article("1","band","Band One"),article("2","maiden","Iron Maiden")]
+        articles[1]["l"].append("NWOBHM")
         index={"articles":articles,"artists":{a["a"][0]:{"n":a["l"][0],"da":[i]}
                    for i,a in enumerate(articles)}}
         card={"category":"WATCH","mediaType":"Film","title":"Iron Maiden Film",
@@ -635,6 +636,34 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(result["1"]["categories"],[])
         best["1"]=(None,result["1"])
         self.assertNotIn("1",enrich_genre_artist_films(best,state,index,profile_fetch=None,now=20))
+
+    def test_editorial_genre_overrides_secondary_external_genre(self):
+        from scripts.apple_index_recovery import enrich_genre_artist_films
+        labels=[("1","acdc","AC/DC",["Hard Rock","Rock"]),
+                ("2","clapton","Eric Clapton",["Blues Rock","Classic Rock","Blues"]),
+                ("3","hard","Hard Rock Band",["Hard Rock","Rock"]),
+                ("4","maiden","Iron Maiden",["Hard Rock","Heavy Metal","NWOBHM"])]
+        articles=[{"pi":pid,"a":[slug],"t":name+" live","l":[name]+genres}
+                  for pid,slug,name,genres in labels]
+        index={"articles":articles,"artists":{a["a"][0]:{"n":a["l"][0],"da":[i]}
+                   for i,a in enumerate(articles)}}
+        tv="umc.cmc.1234567890123456789012"
+        card={"category":"WATCH","mediaType":"Film","title":"AC/DC: Concert",
+              "url":"https://tv.apple.com/fr/movie/test/"+tv,
+              "artworkUrl":"https://is1-ssl.mzstatic.com/image/art.jpg"}
+        peer=dict(card,discoverySource="GENRE_ARTIST_FILM")
+        best={pid:(None,{"subject":{"primaryArtists":[name]},"identity":{"level":"HIGH","artistId":pid},
+                         "categories":[{"category":"WATCH","items":[peer]}] if pid=="2" else []})
+              for pid,_,name,_ in labels}
+        state={"filmgraph|1":{"films":{tv:["Film subject"]}},
+               "filmcard|"+tv:{"card":card},
+               "genreprofile|1":{"genres":["hard rock","blues rock"],"retryAt":999},
+               "genreprofile|3":{"genres":["hard rock","blues rock"],"retryAt":999}}
+        result=enrich_genre_artist_films(best,state,index,profile_fetch=None,now=10)
+        self.assertEqual(result["2"]["categories"],[])
+        self.assertEqual(result["3"]["categories"][-1]["items"][0]["creator"],"AC/DC")
+        self.assertNotIn("4",result)
+        self.assertIn("Hard Rock",result["3"]["categories"][-1]["items"][0]["relationshipContext"])
 
     def test_acdc_short_name_requires_title_and_musical_context(self):
         from scripts.apple_index_recovery import cross_media_item, reviewed_tv_items
