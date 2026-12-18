@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-18T17:50:43Z",
+  "generatedAt": "2026-12-18T22:13:14Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -15902,7 +15902,9 @@
       "slug": "helloween",
       "aliases": [],
       "alternateSpellings": [],
-      "members": [],
+      "members": [
+        "Kai Hansen"
+      ],
       "formerMembers": [],
       "associatedActs": [],
       "sideProjects": [],
@@ -15914,13 +15916,17 @@
       "articleSearchTerms": [],
       "producers": [],
       "songwriters": [],
-      "genres": [],
+      "genres": [
+        "Power Metal"
+      ],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "2320560",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
-      "identityEvidence": [],
+      "identityEvidence": [
+        "Official Gamma Ray biography establishes Kai Hansen's Helloween membership; Apple Music artist page"
+      ],
       "articleCount": 2,
       "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
@@ -17828,8 +17834,8 @@
       "slug": "jesse-ed-davis",
       "aliases": [
         "Jesse ‘Ed’ Davis",
-        "Jesse Ed Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse \"Ed\" Davis",
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -19688,8 +19694,8 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "241666",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
@@ -21609,8 +21615,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -22253,21 +22259,27 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "20044",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
-      "identityEvidence": [],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
+      "identityEvidence": [
+        "Verified Apple Music artist catalogue for Madonna"
+      ],
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "5790701607339442535",
         "7662288437163274454"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "5790701607339442535"
+      ],
       "concertReviewArchiveArticleIds": [
         "7662288437163274454"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/school-is-back-in-session-for-madonna.html",
         "https://www.electriceyerock.com/2023/11/madonna-accor-arena-paris-november-12th.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -23906,8 +23918,8 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "365667",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
@@ -24062,8 +24074,8 @@
       "aliases": [
         "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -27766,7 +27778,10 @@
       "slug": "primal-fear",
       "aliases": [],
       "alternateSpellings": [],
-      "members": [],
+      "members": [
+        "Ralf Scheepers",
+        "Mat Sinner"
+      ],
       "formerMembers": [],
       "associatedActs": [],
       "sideProjects": [],
@@ -27778,13 +27793,17 @@
       "articleSearchTerms": [],
       "producers": [],
       "songwriters": [],
-      "genres": [],
+      "genres": [
+        "Power Metal"
+      ],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "1450453039",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
-      "identityEvidence": [],
+      "identityEvidence": [
+        "Official Primal Fear biography and Apple Music artist page"
+      ],
       "articleCount": 3,
       "directSubjectArticleCount": 3,
       "hideFromArtistIndex": false,
@@ -28151,8 +28170,8 @@
         "PIL",
         "PiL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
+        "Public Image Limited.",
         "Public Image Ltd",
         "Public Image, Ltd.",
         "Public Image, Ltd"
@@ -35564,8 +35583,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E Street Band",
         "E-Street Band",
+        "E Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -37358,8 +37377,8 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "1249595",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
@@ -37750,8 +37769,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi/Trucks Band",
-        "Tedeschi Trucks Band"
+        "Tedeschi Trucks Band",
+        "Tedeschi/Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
@@ -41646,6 +41665,21 @@
     }
   ],
   "articleOverrides": {
+    "5790701607339442535": {
+      "primaryArtists": [
+        "Madonna"
+      ],
+      "excludedArtists": [
+        "School Is"
+      ],
+      "identityEvidence": [
+        "Reviewed headline, Madonna label and article about Madonna's School remix"
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/12/school-is-back-in-session-for-madonna.html",
+        "title": "School Is Back in Session for Madonna"
+      }
+    },
     "2073130613575012966": {
       "playlistArtists": [
         "Miles Davis",
