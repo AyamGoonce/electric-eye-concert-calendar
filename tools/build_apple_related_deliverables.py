@@ -1038,6 +1038,7 @@ function eePublicPayload_(payload) {
 
 
 APPLE_TV_PUSH = r'''
+var EE_APPLE_THEME_EXACT_TITLE="";
 function eeAppleTvPush_(items, seen, raw, storefront, subject) {
   var id=String(raw.id||""),title=String(raw.title||"").trim(),url=String(raw.url||"").trim();
   if(!id||!title||!url||seen[id]||!subject)return;
