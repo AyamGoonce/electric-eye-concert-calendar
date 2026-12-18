@@ -895,6 +895,140 @@ JSON.stringify({
             data["artists"]["I Am Morbid"]["associatedActs"],
         )
 
+    def test_theme_only_override_preserves_playlist_discovery_and_excludes_false_artist(self):
+        result = self.run_apps_script(r'''
+var registry={
+  schemaVersion:1,
+  structuralLabels:["playlist"],
+  articleOverrides:{
+    "5991223662652039773":{
+      excludedArtists:["Marvel"],
+      recommendationTheme:{
+        label:"Marvel superheroes",
+        mode:"THEME_PRIMARY",
+        watchQueries:["Avengers","Iron Man","Black Panther"],
+        maxWatchItems:6
+      }
+    }
+  },
+  artists:[
+    {
+      canonicalName:"Black Sabbath",
+      slug:"black-sabbath",
+      aliases:[],
+      alternateSpellings:[],
+      ambiguityClass:"distinctive",
+      articleIds:[],
+      reviewedArticleIds:[]
+    },
+    {
+      canonicalName:"Marvel",
+      slug:"marvel",
+      aliases:[],
+      alternateSpellings:[],
+      ambiguityClass:"distinctive",
+      articleIds:[],
+      reviewedArticleIds:[]
+    },
+    {
+      canonicalName:"Ozzy Osbourne",
+      slug:"ozzy-osbourne",
+      aliases:[],
+      alternateSpellings:[],
+      ambiguityClass:"distinctive",
+      articleIds:[],
+      reviewedArticleIds:[]
+    }
+  ]
+};
+
+var post={
+  id:"5991223662652039773",
+  title:"Friday's Playlist: With Great Power...",
+  labels:["Friday's Playlist"],
+  content:"Black Sabbath Marvel Ozzy Osbourne Black Sabbath Ozzy Osbourne"
+};
+
+var analysis=eeFastArticleIdentity_(post,registry);
+
+JSON.stringify({
+  artists:analysis.primaryArtists,
+  type:analysis.articleType
+});
+''')
+        self.assertIn('"Black Sabbath"', result)
+        self.assertIn('"Ozzy Osbourne"', result)
+        self.assertNotIn('"Marvel"', result)
+        self.assertIn('"playlist"', result)
+
+    def test_reviewed_theme_generates_explicit_watch_items(self):
+        result = self.run_apps_script(r'''
+eeArtistRegistry_=function(){
+  return {
+    articleOverrides:{
+      "5991223662652039773":{
+        recommendationTheme:{
+          label:"Marvel superheroes",
+          mode:"THEME_PRIMARY",
+          watchQueries:["Avengers","Iron Man","Black Panther"],
+          maxWatchItems:6
+        }
+      }
+    }
+  };
+};
+
+eeAppleTvSearch_=function(term,storefront){
+  return [{
+    stableId:"id-"+term,
+    title:term,
+    canonicalAppleUrl:"https://tv.apple.com/example/"+term,
+    url:"https://tv.apple.com/example/"+term,
+    recommendationProvenance:"THEME_WATCH",
+    relevanceScore:130,
+    category:"WATCH"
+  }];
+};
+
+var items=eeRecommendationThemeWatchItems_({
+  id:"5991223662652039773"
+});
+
+JSON.stringify(items.map(function(item){
+  return {
+    title:item.title,
+    provenance:item.recommendationProvenance,
+    mode:item.recommendationMode
+  };
+}));
+''')
+        self.assertIn('"title":"Avengers"', result)
+        self.assertIn('"title":"Iron Man"', result)
+        self.assertIn('"title":"Black Panther"', result)
+        self.assertEqual(3, result.count('"provenance":"THEME_WATCH"'))
+        self.assertEqual(3, result.count('"mode":"THEME_WATCH"'))
+
+    def test_with_great_power_override_declares_marvel_theme(self):
+        import json
+        from pathlib import Path
+
+        data=json.loads(
+            (Path(__file__).parents[1]/
+             "concert_calendar"/
+             "artist_identity_overrides.json").read_text()
+        )
+        override=data["articleOverrides"]["5991223662652039773"]
+
+        self.assertIn("Marvel", override["excludedArtists"])
+        self.assertEqual(
+            ["Avengers","Iron Man","Black Panther"],
+            override["recommendationTheme"]["watchQueries"],
+        )
+        self.assertEqual(
+            "THEME_PRIMARY",
+            override["recommendationTheme"]["mode"],
+        )
+
     def test_resolved_catalogue_requires_nonempty_apple_artist_id(self):
         result = self.run_apps_script(r'''
 JSON.stringify({
