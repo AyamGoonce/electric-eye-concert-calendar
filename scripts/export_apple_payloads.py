@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -359,6 +359,12 @@ def main() -> int:
         else:
             best[pid] = (("reviewed-article", 0), payload)
             methods[pid] = "Reviewed article identity / repertoire"
+
+    # A reviewed theme is authoritative over all upstream artist recoveries,
+    # including stale artist associations in the published index.
+    for pid, payload in reviewed_theme_payloads(best, media_state).items():
+        best[pid] = (best[pid][0], payload)
+        methods[pid] = "Reviewed editorial theme"
 
     # Audit all outgoing Apple music and movie links, including recovered ones.
     # Preserve pre-existing READ links; no unverified book link is added.
