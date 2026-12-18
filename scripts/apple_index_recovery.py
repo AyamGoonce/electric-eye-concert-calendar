@@ -1272,6 +1272,10 @@ MEDIA_WORKS = {
 
 # Reviewed French Apple TV product URLs, verified against title and director.
 REVIEWED_TV = {
+    "iron maiden": [
+        ("Iron Maiden: Burning Ambition", "Malcolm Venville", "Documentary portrait of the band", "https://tv.apple.com/fr/movie/iron-maiden--burning-ambition/umc.cmc.7j9exupzbrt1ahsxcray4zmr"),
+        ("Iron Maiden: Live After Death", "James Yukich", "Concert film", "https://tv.apple.com/fr/movie/iron-maiden-live-after-death/umc.cmc.5ty8k7wczviwkj9gofe915yc9"),
+    ],
     "helloween": [
         ("Helloween: Summer Breeze 2026", "Helloween", "Concert film", "https://tv.apple.com/fr/movie/helloween--summer-breeze-2026/umc.cmc.5calzjj4yjqjghh9wbnpo4q2t"),
     ],
@@ -1960,6 +1964,269 @@ def enrich_film_graph(best, state, *, graph_fetch=get_text, film_fetch=get_text,
         if groups != old.get("categories"):
             repairs[pid] = dict(old, categories=groups)
     print(json.dumps({"filmGraphKeys": len(selected), "filmGraphPagesVerified": len(verify), "filmGraphArticles": len(repairs)}))
+    return repairs
+
+
+# Genre peer discovery uses the same canonical taxonomy as Electric Eye's
+# genre pages. Only exact, corroborated genre labels qualify: a substring
+# such as "rap" in "trap" or the word "metal" in a headline cannot create a
+# peer relationship. Genre peers never become primary artist identities.
+_BROAD_PEER_GENRES = {"heavy metal", "hard rock", "classic rock", "alternative rock",
+                      "indie rock", "pop rock", "singer songwriter", "indie pop"}
+
+
+def _genre_taxonomy(taxonomy):
+    aliases, parents = {}, {}
+    roots = {normalize(v) for v in taxonomy.get("roots", [])}
+    for genre in taxonomy.get("genres", []):
+        name = normalize(genre["name"])
+        parents[name] = normalize(genre.get("parent"))
+        for term in [genre["name"], *genre.get("aliases", [])]:
+            aliases.setdefault(normalize(term), set()).add(name)
+    # This is a genre-name alias, not a manually linked artist pair.
+    if "nwobhm" in parents:
+        aliases.setdefault("new wave of british heavy metal", set()).add("nwobhm")
+    return ({k: next(iter(v)) for k, v in aliases.items() if len(v) == 1}, parents, roots)
+
+
+def _specific_genres(genres, parents, roots):
+    genres = set(genres) - roots
+    ancestors = set()
+    for genre in genres:
+        parent = parents.get(genre)
+        visited = set()
+        while parent and parent not in visited:
+            visited.add(parent)
+            ancestors.add(parent)
+            parent = parents.get(parent)
+    genres -= ancestors
+    narrow = genres - _BROAD_PEER_GENRES
+    return narrow or genres
+
+
+def query_genre_profiles(ids, *, fetch=get_text):
+    """External corroboration through exact Apple artist ID, never name search."""
+    ids = list(dict.fromkeys(str(i) for i in ids if str(i).isdigit()))
+    if not ids:
+        return {}
+    values = " ".join(json.dumps(i) for i in ids)
+    rows = _wd_sparql("SELECT DISTINCT ?key ?artist ?genreLabel WHERE { VALUES ?key { " + values +
+                      ' } ?artist wdt:P2850 ?key . OPTIONAL { ?artist wdt:P136 ?genre . '
+                      '?genre rdfs:label ?genreLabel . FILTER(LANG(?genreLabel)="en") } }', fetch=fetch)
+    matches = {}
+    for row in rows:
+        key = row.get("key", {}).get("value")
+        artist = row.get("artist", {}).get("value", "").rsplit("/", 1)[-1]
+        genre = row.get("genreLabel", {}).get("value")
+        if key in ids and re.fullmatch(r"Q[0-9]+", artist):
+            matches.setdefault(key, {}).setdefault(artist, set())
+            if genre:
+                matches[key][artist].add(genre)
+    return {key: sorted(next(iter(artists.values()))) for key, artists in matches.items()
+            if len(artists) == 1}
+
+
+def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, profile_fetch=get_text,
+                             now=None, max_profile_ids=8):
+    """Transfer verified musical films between artists sharing a specific genre.
+
+    Source pool is built from direct film credits only (no genre-to-genre
+    recursion, artist-name coincidences, unrelated cast/soundtrack films or
+    music videos). Profile evidence comes from direct-subject article labels,
+    reviewed artist metadata and exact-ID Wikidata P136 claims.
+    """
+    now = int(time.time()) if now is None else now
+    if taxonomy is None:
+        taxonomy = json.loads((Path(__file__).resolve().parents[1] / "concert_calendar" /
+                               "genre_taxonomy.json").read_text(encoding="utf-8"))
+    aliases, parents, roots = _genre_taxonomy(taxonomy)
+    display = {normalize(g["name"]): g["name"] for g in taxonomy["genres"]}
+    def canonical(labels):
+        return {aliases[normalize(g)] for g in labels if normalize(g) in aliases}
+    def exact_name(name, text):
+        n = normalize(name)
+        return bool(n and re.search(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", normalize(text)))
+    articles = content_index.get("articles", [])
+    by_pid = {str(a.get("pi")): a for a in articles}
+    # Require unique Apple identity across archive. A reviewed pin wins over
+    # ambiguous homonyms, which otherwise do not enter the peer pool.
+    sightings = {}
+    for pid, (_, payload) in best.items():
+        for name, aid in verified_artist_ids(payload).items():
+            if normalize(name) not in article_excluded_names(pid):
+                sightings.setdefault(normalize(name), {}).setdefault(aid, name)
+    identities = {n: (next(iter(ids)), next(iter(ids.values()))) for n, ids in sightings.items() if len(ids) == 1}
+    profiles = {n: set() for n in identities}
+    for n, record in REVIEWED_ARTISTS.items():
+        key = normalize(n)
+        if key in profiles:
+            profiles[key].update(canonical(record.get("genres", [])))
+    # The index's da entries are direct-subject associations; insist on a
+    # sole indexed artist AND title+label evidence so opener/collaboration
+    # genres cannot contaminate the headline artist's profile.
+    for slug, record in content_index.get("artists", {}).items():
+        name = record.get("n", "")
+        key = normalize(name)
+        if key not in profiles:
+            continue
+        for offset in record.get("da", []):
+            if not isinstance(offset, int) or not 0 <= offset < len(articles):
+                continue
+            article = articles[offset]
+            if article.get("a") != [slug] or not exact_name(name, article.get("t")):
+                continue
+            if key not in {normalize(label) for label in article.get("l", [])}:
+                continue
+            profiles[key].update(canonical(article.get("l", [])))
+
+    # Fill genuine gaps from Wikidata, one bounded, cached batch per export.
+    # No broad network lookup for the thousands of articles themselves.
+    due = []
+    # Classify artists who already have a discoverable film first: this
+    # immediately unlocks reuse for many articles, rather than spending the
+    # initial external budget on artists with no known WATCH catalogue.
+    movie_names = {k.split("|", 1)[0] for k, v in state.items()
+                   if "|movie|" in k and v.get("items")}
+    for key, (aid, name) in identities.items():
+        entry = state.get("genreprofile|" + aid, {})
+        profiles[key].update(canonical(entry.get("genres", [])))
+        if _specific_genres(profiles[key], parents, roots) <= _BROAD_PEER_GENRES and now >= entry.get("retryAt", 0):
+            priority = 0 if (state.get("filmgraph|" + aid, {}).get("films")
+                             or key in movie_names or key in REVIEWED_TV) else 1
+            due.append((priority, entry.get("retryAt", 0), aid))
+    selected = list(dict.fromkeys(aid for _, _, aid in sorted(due)))[:max_profile_ids]
+    if selected and profile_fetch is not None:
+        try:
+            external = query_genre_profiles(selected, fetch=profile_fetch)
+            for aid in selected:
+                state["genreprofile|" + aid] = {"genres": external.get(aid, []), "retryAt": now + 30*86400}
+            for key, (aid, _) in identities.items():
+                profiles[key].update(canonical(external.get(aid, [])))
+        except Exception as exc:
+            print("Genre profile discovery unavailable:", repr(exc))
+            for aid in selected:
+                key = "genreprofile|" + aid
+                state[key] = dict(state.get(key, {}), retryAt=now + 3600)
+
+    film_pools = {}
+    def add_film(key, card):
+        if (key not in profiles or not profiles[key] or card.get("category") != "WATCH"
+                or card.get("mediaType") != "Film" or not card.get("artworkUrl")
+                or not affiliate_link(card.get("url") or card.get("canonicalAppleUrl"), "WATCH")):
+            return
+        url = urllib.parse.urlsplit(card.get("canonicalAppleUrl") or card.get("url") or "")
+        if url.hostname not in {"tv.apple.com", "itunes.apple.com"} or not url.path.startswith("/fr/"):
+            return
+        film_pools.setdefault(key, {}).setdefault(card_key(card), card)
+
+    movie_cache = {}
+    for cache_key, entry in state.items():
+        parts = cache_key.split("|")
+        if len(parts) >= 3 and parts[1] == "movie":
+            movie_cache.setdefault(parts[0], []).extend(entry.get("items", []))
+    for key, (aid, name) in identities.items():
+        for tv, roles in state.get("filmgraph|" + aid, {}).get("films", {}).items():
+            # A film about the artist or a performance is germane to genre
+            # discovery; an incidental acting/soundtrack credit alone is not.
+            if not set(roles) & {"Film subject", "Performance"}:
+                continue
+            card = state.get("filmcard|" + tv, {}).get("card")
+            if card:
+                add_film(key, dict(card, creator=name))
+        # Search API discoveries are only reusable if the film title itself
+        # identifies the artist, not just a passing mention in its synopsis.
+        for card in movie_cache.get(key, []):
+            if card.get("discoverySource") == "CROSS_MEDIA" and exact_name(name, card.get("title")):
+                add_film(key, card)
+
+    for pid, (_, payload) in best.items():
+        primary = verified_artist_ids(payload)
+        for group in payload.get("categories", []):
+            if group.get("category") != "WATCH":
+                continue
+            for card in group.get("items", []):
+                source = card.get("discoverySource")
+                if source not in {"REVIEWED_APPLE_TV", "VERIFIED_FILM_GRAPH", "CROSS_MEDIA"}:
+                    continue
+                for name, aid in primary.items():
+                    key = normalize(name)
+                    if key not in identities or identities[key][0] != aid or key in article_excluded_names(pid):
+                        continue
+                    reason = card.get("relevanceReason") or ""
+                    context = card.get("relationshipContext") or ""
+                    if source == "REVIEWED_APPLE_TV":
+                        matched = (normalize(context).startswith(key + " ") and
+                                   bool(re.search(r"concert|documentary|biograph|live performance", reason, re.I)))
+                    elif source == "VERIFIED_FILM_GRAPH":
+                        matched = normalize(card.get("creator")) == key and any(
+                            r in reason for r in ("Film subject", "Performance"))
+                    else:
+                        matched = exact_name(name, card.get("title")) and exact_name(name, reason)
+                    if matched:
+                        add_film(key, card)
+
+    # Inverted genre index; build once, reuse across all relevant articles.
+    by_genre = {}
+    for key, cards in film_pools.items():
+        for genre in profiles[key] - roots:
+            by_genre.setdefault(genre, []).append((key, cards))
+    repairs = {}
+    for pid, (_, old) in best.items():
+        if pid in REVIEWED_THEMES:
+            continue
+        primary = {normalize(n): aid for n, aid in verified_artist_ids(old).items()}
+        article = by_pid.get(pid, {})
+        # Explicit article genre labels have precedence. Fall back to the
+        # profiles of its verified subjects only when specific labels lack.
+        article_genres = canonical(article.get("l", []))
+        subject = old.get("subject") or {}
+        article_genres.update(canonical(subject.get("genres", [])))
+        genres = _specific_genres(article_genres, parents, roots)
+        if not genres or genres <= _BROAD_PEER_GENRES:
+            inferred = set()
+            for n, aid in primary.items():
+                if n in identities and identities[n][0] == aid:
+                    inferred.update(profiles[n])
+            genres = _specific_genres(article_genres | inferred, parents, roots)
+        if not genres:
+            continue
+        excluded = article_excluded_names(pid)
+        old_watch = [i for g in old.get("categories", []) if g.get("category") == "WATCH" for i in g.get("items", [])]
+        # Recompute genre cards from direct sources, never feed them forward.
+        direct = [i for i in old_watch if i.get("discoverySource") != "GENRE_ARTIST_FILM"]
+        seen = {card_key(i) for i in direct}
+        found = {}
+        for genre in sorted(genres):
+            for key, cards in by_genre.get(genre, []):
+                aid, name = identities[key]
+                if key in primary or key in excluded or aid in primary.values():
+                    continue
+                for cid, card in cards.items():
+                    if cid in seen:
+                        continue
+                    score = 45 if genre in _BROAD_PEER_GENRES else 68
+                    reason = "Shared musical genre: " + display.get(genre, genre) + " — " + name
+                    candidate = dict(card, creator=name, relevanceScore=score, relevanceTier="CLOSELY_RELATED",
+                                     relevanceReason=reason, relationshipContext=reason,
+                                     discoverySource="GENRE_ARTIST_FILM", genrePeerArtistId=aid,
+                                     recommendationProvenance="GENRE_ARTIST_FILM")
+                    if cid not in found or found[cid]["relevanceScore"] < score:
+                        found[cid] = candidate
+        if not found and direct == old_watch:
+            continue
+        # Film discovery should not be hidden behind dozens of short music
+        # videos. Preserve the order of every existing full-length film,
+        # then genre films, then the original music-video cards.
+        films = [i for i in direct if normalize(i.get("mediaType")) in {"film", "movie", "documentary", "movie bundle", "concert film"}]
+        videos = [i for i in direct if i not in films]
+        rows = merge_cards(films, sorted(found.values(), key=lambda c: (-c["relevanceScore"], c.get("creator", ""), c.get("title", ""))), videos) if found else direct
+        groups = [g for g in old.get("categories", []) if g.get("category") != "WATCH"]
+        if rows:
+            groups.append({"category": "WATCH", "items": rows})
+        if groups and groups != old.get("categories"):
+            repairs[pid] = dict(old, categories=groups)
+    print(json.dumps({"genrePeerProfiles": sum(bool(g) for g in profiles.values()), "genrePeerFilmArtists": len(film_pools),
+                      "genrePeerArticles": len(repairs), "genreProfileLookups": len(selected) if profile_fetch is not None else 0}))
     return repairs
 
 

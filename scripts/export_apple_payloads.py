@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -412,6 +412,24 @@ def main() -> int:
             methods[pid] = methods.get(pid, "Apps Script export") + " + verified film relationships"
     except Exception as error:
         print("Film relationship enrichment unavailable:", error, file=sys.stderr)
+
+    # Transfer verified musical films across exact editorial genres. Use
+    # the freshly checked-out content index; fail closed if it is unavailable.
+    try:
+        archive_dir = Path("archive-site/proof")
+        pointer = (archive_dir / "electric-eye-content-current.js").read_text(encoding="utf-8")
+        filename = json.JSONDecoder().raw_decode(pointer.split("Object.freeze(", 1)[1])[0]["data"]
+        if not re.fullmatch(r"electric-eye-content\.[0-9a-f]+\.js", filename):
+            raise ValueError("Unexpected content index filename")
+        source = (archive_dir / filename).read_text(encoding="utf-8")
+        index = json.JSONDecoder().raw_decode(source.split("Object.freeze(", 1)[1])[0]
+        if not isinstance(index.get("artists"), dict) or not isinstance(index.get("articles"), list):
+            raise ValueError("Unexpected content index format")
+        for pid, payload in enrich_genre_artist_films(best, media_state, index).items():
+            best[pid] = (best[pid][0], payload)
+            methods[pid] = methods.get(pid, "Apps Script export") + " + verified genre artist films"
+    except Exception as error:
+        print("Genre artist film enrichment unavailable:", error, file=sys.stderr)
 
     # Reviewed exclusions apply to both fresh and retained payloads.
     for pid, (rank, payload) in list(best.items()):

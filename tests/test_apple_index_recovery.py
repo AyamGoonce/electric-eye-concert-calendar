@@ -566,6 +566,64 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertNotIn("2",result)
         self.assertGreaterEqual(len(result["1"]["categories"][0]["items"]),60)
 
+    def test_genre_film_transfers_automatic_graph_credit_between_indexed_artists(self):
+        from scripts.apple_index_recovery import enrich_genre_artist_films
+        def article(pid, slug, name, labels):
+            return {"pi": pid, "a": [slug], "t": name + " live", "l": [name] + labels}
+        articles = [article("1", "saxon", "Saxon", ["New Wave of British Heavy Metal", "Metal", "Heavy Metal"]),
+                    article("2", "maiden", "Iron Maiden", ["NWOBHM", "Heavy Metal", "Rock"]),
+                    article("3", "other", "Other Band", ["Death Metal", "Metal"]),
+                    article("4", "rap", "Rap Band", ["Rap"]),
+                    article("5", "trap", "Trap Band", ["Trap"])]
+        index = {"articles": articles, "artists": {a["a"][0]: {"n": a["l"][0], "da": [i]} for i,a in enumerate(articles)}}
+        def payload(name, aid, watch=[]):
+            return {"subject":{"primaryArtists":[name]}, "identity":{"level":"HIGH","artistId":aid},
+                    "categories":[{"category":"LISTEN","items":[{"title":"Existing"}]}] + ([{"category":"WATCH","items":watch}] if watch else [])}
+        def film(tv,title):
+            return {"stableId":tv, "category":"WATCH", "title":title,"mediaType":"Film",
+                    "canonicalAppleUrl":"https://tv.apple.com/fr/movie/test/"+tv,
+                    "url":"https://tv.apple.com/fr/movie/test/"+tv,
+                    "artworkUrl":"https://is1-ssl.mzstatic.com/image/art.jpg"}
+        direct = film("umc.cmc.1111111111111111111111","Saxon Film")
+        tv = "umc.cmc.2222222222222222222222"
+        unrelated = "umc.cmc.3333333333333333333333"
+        no_art = "umc.cmc.4444444444444444444444"
+        best = {"1":(None,payload("Saxon","101",[direct])),
+                "2":(None,payload("Iron Maiden","102")), "3":(None,payload("Other Band","103")),
+                "4":(None,payload("Rap Band","104")), "5":(None,payload("Trap Band","105"))}
+        state = {"filmgraph|102":{"films":{tv:["Performance"],unrelated:["Cast credit"],no_art:["Film subject"]}},
+                 "filmcard|"+tv:{"card":film(tv,"Iron Maiden Concert")},
+                 "filmcard|"+unrelated:{"card":film(unrelated,"Unrelated acting film")},
+                 "filmcard|"+no_art:{"card":dict(film(no_art,"No image"),artworkUrl="")}}
+        result = enrich_genre_artist_films(best,state,index,profile_fetch=None,now=10)
+        self.assertEqual(set(result),{"1"})
+        cards = result["1"]["categories"][-1]["items"]
+        self.assertEqual([i["title"] for i in cards],["Saxon Film","Iron Maiden Concert"])
+        self.assertIn("NWOBHM",cards[1]["relationshipContext"])
+        self.assertEqual(cards[1]["discoverySource"],"GENRE_ARTIST_FILM")
+        self.assertEqual(result["1"]["subject"],best["1"][1]["subject"])
+        self.assertEqual(result["1"]["identity"],best["1"][1]["identity"])
+        # Repeated runs neither duplicate nor recursively propagate peer films.
+        best["1"] = (None,result["1"])
+        self.assertEqual(enrich_genre_artist_films(best,state,index,profile_fetch=None,now=20),{})
+
+    def test_genre_profiles_use_exact_id_and_conservative_evidence(self):
+        from scripts.apple_index_recovery import query_genre_profiles, enrich_genre_artist_films
+        def row(aid,q,genre):
+            return {"key":{"value":aid},"artist":{"value":"http://www.wikidata.org/entity/"+q},"genreLabel":{"value":genre}}
+        rows=[row("12","Q12","power metal"),row("13","Q13","jazz"),row("13","Q14","rock"),
+              row("999","Q99","power metal")]
+        self.assertEqual(query_genre_profiles(["12","13"],fetch=lambda _:json.dumps({"results":{"bindings":rows}})),{"12":["power metal"]})
+        # A co-billing cannot make an artist inherit the genre of the headliner.
+        a={"pi":"1","a":["one","two"],"t":"Band One with Band Two","l":["Band One","Band Two","Power Metal"]}
+        index={"articles":[a],"artists":{"one":{"n":"Band One","da":[0]},"two":{"n":"Band Two","da":[0]}}}
+        best={"1":(None,{"subject":{"primaryArtists":["Band One"]},"identity":{"level":"HIGH","artistId":"12"},"categories":[]}),
+              "2":(None,{"subject":{"primaryArtists":["Band Two"]},"identity":{"level":"HIGH","artistId":"13"},"categories":[]})}
+        state={}
+        enrich_genre_artist_films(best,state,index,profile_fetch=lambda _:json.dumps({"results":{"bindings":rows}}),now=10)
+        self.assertEqual(state["genreprofile|12"]["genres"],["power metal"])
+        self.assertEqual(state["genreprofile|13"]["genres"],[])
+
     def test_madonna_reviewed_concert_films_have_artwork(self):
         from scripts.apple_index_recovery import reviewed_tv_items
         state = {}
