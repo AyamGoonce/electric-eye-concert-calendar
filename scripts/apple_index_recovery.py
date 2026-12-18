@@ -55,6 +55,10 @@ for _name, _record in REVIEWED_ARTISTS.items():
 for _alias, _canonical in IDENTITY_OVERRIDES.get("aliases", {}).items():
     if normalize(_canonical) in REVIEWED_ARTIST_IDS:
         REVIEWED_ARTIST_IDS[normalize(_alias)] = REVIEWED_ARTIST_IDS[normalize(_canonical)]
+REVIEWED_THEMES = {
+    pid: record["recommendationTheme"] for pid, record in IDENTITY_OVERRIDES.get("articleOverrides", {}).items()
+    if (record.get("recommendationTheme") or {}).get("mode") == "THEME_PRIMARY"
+}
 REVIEWED_ARTICLE_REPAIRS = {
     pid: record for pid, record in IDENTITY_OVERRIDES.get("articleOverrides", {}).items()
     if record.get("appleRecommendationRepair")
@@ -525,6 +529,9 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
     calls = 0
     for post in ordered:
         pid = post["id"]
+        # The editorial theme owns recommendations; do not reconstruct an artist shelf.
+        if pid in REVIEWED_THEMES:
+            continue
         playlist = post.get("playlist", False) or "fridays-playlist" in post["url"].lower()
         if pid in best and not playlist:
             continue
@@ -725,6 +732,11 @@ MEDIA_WORKS = {
 
 # Reviewed French Apple TV product URLs, verified against title and director.
 REVIEWED_TV = {
+    "madonna": [
+        ("Madame X", "Madonna", "Documentary portrait of the 2019–2020 concert tour", "https://tv.apple.com/fr/movie/madame-x/umc.cmc.6mvsrddp8okldc8mcd4s5shwa"),
+        ("Rebel Heart Tour", "Madonna", "Full concert film", "https://tv.apple.com/fr/movie/rebel-heart-tour/umc.cmc.5hzq9ek3nsa1gi43yy9vv21or"),
+        ("Madame X presents: Madame Xtra Q&A", "Madonna", "Documentary companion and artist interview", "https://tv.apple.com/fr/movie/madame-x-presents-madame-xtra-qa/umc.cmc.3wgxlqhovfzrtcajkqz36144e"),
+    ],
     "bob dylan": [
         ("Un Parfait Inconnu", "James Mangold", "Biographical film", "https://tv.apple.com/fr/movie/un-parfait-inconnu/umc.cmc.we0jdzdewvmgozco5vku821q"),
         ("I'm Not There", "Todd Haynes", "Film inspired by Bob Dylan", "https://tv.apple.com/fr/movie/im-not-there/umc.cmc.5nd1b4gdogmyquvlcc2fawnrf"),
@@ -734,13 +746,105 @@ REVIEWED_TV = {
     "prince": [("Purple Rain", "Albert Magnoli", "Acting role and soundtrack", "https://tv.apple.com/fr/movie/purple-rain/umc.cmc.5t7fv8d17cmaovpitpym25fek")],
 }
 
-def reviewed_tv_items(name):
+class _AppleArtwork(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.image = ""
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "meta" or self.image:
+            return
+        attrs = dict(attrs)
+        if (attrs.get("property") or attrs.get("name")) == "og:image":
+            value = attrs.get("content") or ""
+            parsed = urllib.parse.urlsplit(value)
+            if parsed.scheme == "https" and (parsed.hostname or "").endswith(".mzstatic.com"):
+                self.image = value
+
+
+def apple_reviewed_artwork(url, state, *, fetch=get_text, now=None):
+    """Use Apple's own artwork; cache successful URLs and bound failed retries."""
+    now = int(time.time()) if now is None else now
+    key = "reviewed-artwork|" + url
+    entry = state.get(key, {})
+    if entry.get("artworkUrl"):
+        return entry["artworkUrl"]
+    if now < entry.get("retryAt", 0):
+        return ""
+    try:
+        if fetch is get_text:
+            req = urllib.request.Request(url, headers={"Accept": "text/html", "User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=12) as response:
+                html = response.read().decode("utf-8", errors="replace")
+        else:
+            html = fetch(url)
+        parser = _AppleArtwork()
+        parser.feed(html)
+        state[key] = {"artworkUrl": parser.image, "retryAt": now + (30 * 86400 if parser.image else 3600)}
+        return parser.image
+    except Exception as exc:
+        print("Reviewed Apple artwork unavailable:", url, repr(exc))
+        state[key] = {"retryAt": now + 3600}
+        return ""
+
+
+def reviewed_theme_payloads(best, state, *, fetch=get_text, now=None):
+    """Reviewed theme is authoritative over archive, playlist and artist recovery."""
+    repaired = {}
+    for pid, theme in REVIEWED_THEMES.items():
+        if pid not in best:
+            continue
+        old = best[pid][1]
+        previous_art = {
+            str(item.get("canonicalAppleUrl") or ""): item.get("artworkUrl")
+            for group in old.get("categories", []) for item in group.get("items", [])
+            if item.get("artworkUrl")
+        }
+        groups = []
+        for category, field in (("LISTEN", "listenItems"), ("WATCH", "watchItems")):
+            items = []
+            seen = set()
+            for work in theme.get(field, []):
+                url = str(work.get("url") or "")
+                parsed = urllib.parse.urlsplit(url)
+                match = (re.fullmatch(r"/fr/(?:movie/[^/]+/(umc\.cmc\.[a-z0-9]+)|movie-bundle/[^/]+/(umc\.cmr\.its\.bun\.[a-z0-9]+))", parsed.path)
+                         if category == "WATCH" and parsed.hostname == "tv.apple.com" else
+                         re.fullmatch(r"/fr/album/[^/]+/(\d+)", parsed.path)
+                         if category == "LISTEN" and parsed.hostname == "music.apple.com" else None)
+                if not match or parsed.scheme != "https" or parsed.username or parsed.password or not work.get("title"):
+                    continue
+                stable = next(v for v in match.groups() if v)
+                if stable in seen:
+                    continue
+                seen.add(stable)
+                artwork = work.get("artworkUrl") or previous_art.get(url) or ""
+                if category == "WATCH" and not artwork:
+                    artwork = apple_reviewed_artwork(url, state, fetch=fetch, now=now)
+                reason = "Reviewed editorial theme: " + theme["label"]
+                items.append({"stableId": stable, "category": category, "title": work["title"],
+                              "creator": work.get("creator", ""), "mediaType": work.get("mediaType") or ("Film" if category == "WATCH" else "Album"),
+                              "canonicalAppleUrl": url, "url": affiliate_link(url, category),
+                              "artworkUrl": artwork, "releaseDate": str(work.get("year") or ""),
+                              "storefront": "FR", "relevanceTier": "DIRECT", "relevanceScore": 130,
+                              "relevanceReason": reason, "relationshipContext": reason,
+                              "recommendationProvenance": "THEME_" + category, "discoverySource": "REVIEWED_THEME"})
+            if items:
+                groups.append({"category": category, "items": items})
+        if groups:
+            title = (old.get("subject") or {}).get("title") or old.get("title") or ""
+            repaired[pid] = dict(old, subject={"title": title, "primaryArtists": [], "people": []},
+                                 identity={"level": "THEME_VERIFIED", "artistId": None},
+                                 categories=groups)
+    return repaired
+
+
+def reviewed_tv_items(name, *, state=None, fetch=get_text, now=None):
     result = []
     for title, director, reason, url in REVIEWED_TV.get(normalize(name), []):
         result.append({"stableId": url.rsplit("/", 1)[-1], "category": "WATCH",
                        "title": title, "creator": director, "mediaType": "Film",
                        "canonicalAppleUrl": url, "url": affiliate_link(url, "WATCH"),
-                       "artworkUrl": "", "storefront": "FR", "relevanceTier": "DIRECT",
+                       "artworkUrl": apple_reviewed_artwork(url, state, fetch=fetch, now=now) if state is not None else "", "storefront": "FR", "relevanceTier": "DIRECT",
                        "relevanceScore": 99, "relevanceReason": reason,
                        "relationshipContext": name + ": " + reason,
                        "discoverySource": "REVIEWED_APPLE_TV"})
@@ -859,7 +963,9 @@ def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None)
         identity = payload.get("identity") or {}
         if identity.get("level") not in {"HIGH", "INDEX_VERIFIED"}:
             continue
-        items = [i for name in subject.get("primaryArtists", []) for i in (reviewed_tv_items(name) + by_name.get(normalize(name), []))]
+        if pid in REVIEWED_THEMES:
+            continue
+        items = [i for name in subject.get("primaryArtists", []) for i in (reviewed_tv_items(name, state=state, fetch=fetch, now=now) + by_name.get(normalize(name), []))]
         categories = []
         existing = {g.get("category"): list(g.get("items", [])) for g in payload.get("categories", [])}
         for category in ("LISTEN", "WATCH", "READ"):
