@@ -276,6 +276,86 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         result = recover_archive({}, fetch=fetch, playlist_posts=[article])
         self.assertEqual(result["123"]["subject"]["primaryArtists"], ["Sample Singer"])
 
+    @staticmethod
+    def _playlist_html(pid, *, count=3):
+        def link(kind, identifier, title):
+            return {"title": title, "segue": {"destination": {"contentDescriptor": {
+                "kind": kind, "identifiers": {"storeAdamID": identifier},
+                "url": "https://music.apple.com/fr/" + kind + "/example/" + identifier}}}}
+        rows = []
+        for n, (artist, aid, album, album_id) in enumerate([
+                ("One Artist", "11", "First Album", "21"),
+                ("One Artist", "11", "First Album", "21"),
+                ("Second Artist", "12", "Second Album", "22")]):
+            rows.append({"title": "Track " + str(n), "artistName": artist,
+                         "contentDescriptor": {"kind": "song", "identifiers": {"storeAdamID": str(31+n)}},
+                         "subtitleLinks": [link("artist", aid, artist)],
+                         "tertiaryLinks": [link("album", album_id, album)],
+                         "artwork": {"dictionary": {"url": "https://is1-ssl.mzstatic.com/image/{w}x{h}bb.{f}"}}})
+        doc = {"data": [{"intent": {"contentDescriptor": {"kind": "playlist",
+                    "identifiers": {"storeAdamID": pid}}},
+                    "data": {"sections": [{"itemKind": "containerDetailHeaderLockup", "items": [{"trackCount": count}]},
+                                         {"itemKind": "trackLockup", "items": rows}]}}]}
+        return '<script id="serialized-server-data" type="application/json">' + json.dumps(doc) + '</script>'
+
+    def test_playlist_tracklist_validates_id_count_and_source(self):
+        from scripts.apple_index_recovery import parse_public_playlist_tracks, playlist_ids_from_html
+        pid = "pl.u-test"
+        html = ('<iframe src="https://embed.music.apple.com/fr/playlist/example/' + pid + '?at=abc"></iframe>'
+                '<a href="https://evil.example/playlist/pl.u-fake">Fake</a>'
+                '<a href="https://music.apple.com/fr/playlist/example/' + pid + '">Duplicate</a>')
+        self.assertEqual(playlist_ids_from_html(html), [pid])
+        tracks = parse_public_playlist_tracks(self._playlist_html(pid), pid)
+        self.assertEqual(len(tracks), 3)
+        self.assertEqual(tracks[0]["albumTitle"], "First Album")
+        self.assertEqual(tracks[0]["artists"], [{"name": "One Artist", "id": "11"}])
+        self.assertIn("600x600bb.jpg", tracks[0]["artworkUrl"])
+        with self.assertRaises(ValueError):
+            parse_public_playlist_tracks(self._playlist_html(pid, count=10), pid)
+        with self.assertRaises(ValueError):
+            parse_public_playlist_tracks(self._playlist_html(pid), "pl.u-other")
+
+    def test_playlist_tracklist_cache_album_dedup_watch_and_editorial_priority(self):
+        from scripts.apple_index_recovery import recover_playlist_tracklists
+        pid, ref = "123", "pl.u-test"
+        article = {"id": pid, "title": "Playlist", "url": "https://example.com/fridays-playlist-one",
+                   "content": '<iframe src="https://embed.music.apple.com/fr/playlist/example/' + ref + '"></iframe>'}
+        theme = dict(article, id="5991223662652039773")
+        old = {"postId": pid, "categories": [{"category": "WATCH", "items": [{"title": "Film"}]}]}
+        state, calls = {}, []
+        def fetch(ref):
+            calls.append(ref)
+            return self._playlist_html(ref)
+        result = recover_playlist_tracklists({pid: (None, old)}, [article, theme], state, fetch=fetch, now=10)
+        self.assertEqual(set(result), {pid})
+        items = result[pid]["categories"][0]["items"]
+        self.assertEqual([i["title"] for i in items], ["First Album", "Second Album"])
+        self.assertEqual(result[pid]["categories"][1], old["categories"][0])
+        self.assertEqual(result[pid]["identity"]["source"], "PLAYLIST_TRACKLIST")
+        self.assertEqual(result[pid]["identity"]["artistIds"], {"One Artist": "11", "Second Artist": "12"})
+        self.assertEqual(calls, [ref])
+        # Feed outage: same cached tracklist and no repeated lookup.
+        again = recover_playlist_tracklists({pid: (None, old)}, [], state, fetch=fetch, now=20)
+        self.assertEqual(again[pid], result[pid])
+        self.assertEqual(calls, [ref])
+        def fail(ref):
+            raise OSError("Temporary failure")
+        stale = recover_playlist_tracklists({pid: (None, old)}, [article], state, fetch=fail, now=31*86400)
+        self.assertEqual(stale[pid], result[pid])
+        self.assertEqual(state["playlists"][ref]["status"], "temporary_failure")
+
+    def test_archive_recovery_preserves_verified_tracklist(self):
+        from scripts.apple_index_recovery import recover_archive
+        pid = "123"
+        old = {"identity": {"source": "PLAYLIST_TRACKLIST"}, "categories": []}
+        index = {"artists": [{"canonicalName": "Unrelated Artist", "articleIds": [pid],
+                              "articleUrls": ["https://example.com/fridays-playlist-one"]}]}
+        def fetch(url):
+            if "artist-index.json" in url:
+                return json.dumps(index)
+            self.fail("Tracklist should not trigger artist recovery")
+        self.assertEqual(recover_archive({pid: (None, old)}, fetch=fetch), {})
+
     def test_persistent_archive_queue_advances_past_unresolved(self):
         from scripts.apple_index_recovery import recover_archive
         index = {"artists": [
