@@ -1049,11 +1049,22 @@ function eeAppleTvPush_(items, seen, raw, storefront, subject) {
   var metadata=[description,cast.join(" "),credits.join(" ")].join(" ");
   var subjectMetadata=eeContains_(metadata,subject);
   var longForm=/documentary|documentaire|concert film|live concert|concert movie|portrait|biograph/i.test([title,description].join(" "));
-  if(!castMatch&&!(subjectMetadata&&longForm))return;
+  var themeTitle=String(
+        typeof EE_APPLE_THEME_EXACT_TITLE!=="undefined"
+          ?EE_APPLE_THEME_EXACT_TITLE
+          :""
+      ),
+      exactThemeTitle=!!themeTitle&&
+        eeNorm_(title)===eeNorm_(themeTitle);
+  if(!exactThemeTitle&&!castMatch&&!(subjectMetadata&&longForm))return;
   seen[id]=true;
-  var score=subjectMetadata&&longForm?99:97;
-  var reason=subjectMetadata&&longForm?"Apple metadata identifies a substantial film about the article artist.":"Apple cast or credits identify the article artist.";
-  items.push({stableId:id,title:title,canonicalAppleUrl:url,url:eeAffiliateUrl_("WATCH",url),artworkUrl:String(raw.artworkUrl||""),creator:"",mediaType:String(raw.mediaType||"Film"),description:description,cast:cast,director:credits.join(", "),storefront:String(storefront||"FR").toUpperCase(),category:"WATCH",relevanceTier:"DIRECT",relevanceScore:score,relevanceReason:reason,relationshipContext:reason,price:null,discoverySource:"APPLE_TV_PUBLIC_SEARCH"});
+  var score=exactThemeTitle?130:(subjectMetadata&&longForm?99:97);
+  var reason=exactThemeTitle
+        ?"Editorial theme match: "+themeTitle+"."
+        :(subjectMetadata&&longForm
+          ?"Apple metadata identifies a substantial film about the article artist."
+          :"Apple cast or credits identify the article artist.");
+  items.push({stableId:id,title:title,canonicalAppleUrl:url,url:eeAffiliateUrl_("WATCH",url),artworkUrl:String(raw.artworkUrl||""),creator:"",mediaType:String(raw.mediaType||"Film"),description:description,cast:cast,director:credits.join(", "),storefront:String(storefront||"FR").toUpperCase(),category:"WATCH",relevanceTier:"DIRECT",relevanceScore:score,relevanceReason:reason,relationshipContext:reason,price:null,discoverySource:exactThemeTitle?"APPLE_TV_THEME_SEARCH":"APPLE_TV_PUBLIC_SEARCH",recommendationProvenance:exactThemeTitle?"THEME_WATCH":null,recommendationMode:exactThemeTitle?"THEME_WATCH":null});
 }
 '''
 
@@ -1272,6 +1283,10 @@ function eeFastArticleIdentity_(post, registry) {
 
   var postId=String(post.id||""),
       override=(registry.articleOverrides||{})[postId]||null,
+      authoritativeOverride=!!(
+        override &&
+        (override.primaryArtists||[]).length
+      ),
       labels=(post.labels||[]).map(function(value){
         return String(value||"").trim();
       }),
@@ -1403,7 +1418,7 @@ function eeFastArticleIdentity_(post, registry) {
     };
   }
 
-  if(override){
+  if(authoritativeOverride){
     (override.primaryArtists||[]).forEach(function(name){
       var artist=(registry.artists||[]).filter(function(value){
         return eeNorm_(value.canonicalName)===eeNorm_(name);
@@ -1495,7 +1510,7 @@ function eeFastArticleIdentity_(post, registry) {
   // artist candidate instead of immediately falling back to generic Rock.
   //
   // Known ambiguous names (e.g. Wargasm) do NOT use this shortcut.
-  if(!override&&!playlistArticle){
+  if(!authoritativeOverride&&!playlistArticle){
     var unresolvedCandidate=String(
           eeTitleArtistCandidate_(title)||""
         ).trim(),
@@ -1574,7 +1589,7 @@ function eeFastArticleIdentity_(post, registry) {
   // A single exact title-derived artist outranks shared article associations.
   // This prevents openers/bill-mates attached to the same article from
   // becoming primary subjects.
-  if(!override&&!playlistArticle){
+  if(!authoritativeOverride&&!playlistArticle){
     var authoritativeTitle=eeNorm_(eeTitleArtistCandidate_(title));
     if(authoritativeTitle){
       var titleMatches=matches.filter(function(match){
@@ -1591,7 +1606,7 @@ function eeFastArticleIdentity_(post, registry) {
     }
   }
 
-  if(!matches.length&&!override){
+  if(!matches.length&&!authoritativeOverride){
     var bodyKnown=[],
         boundedBody=" "+normalizedBody+" ";
 
@@ -1659,7 +1674,7 @@ function eeFastArticleIdentity_(post, registry) {
     }
   }
 
-  if(!matches.length&&!override){
+  if(!matches.length&&!authoritativeOverride){
     var candidate=eeTitleArtistCandidate_(title),
         candidateNorm=eeNorm_(candidate),
         ambiguousWords={
@@ -1750,6 +1765,18 @@ function eeFastArticleIdentity_(post, registry) {
     }
   }
 
+  var excludedArtists={};
+  ((override||{}).excludedArtists||[]).forEach(function(name){
+    excludedArtists[eeNorm_(name)]=true;
+  });
+  if(Object.keys(excludedArtists).length){
+    matches=matches.filter(function(item){
+      return !excludedArtists[
+        eeNorm_(((item||{}).artist||{}).canonicalName||"")
+      ];
+    });
+  }
+
   matches.sort(function(a,b){
     return b.score-a.score ||
       a.artist.canonicalName.localeCompare(
@@ -1784,7 +1811,7 @@ function eeFastArticleIdentity_(post, registry) {
    */
   if(
     (articleType==="concert_review"||articleType==="album_review") &&
-    !override
+    !authoritativeOverride
   ){
     var structuredTitleSubject=eeTitleArtistCandidate_(title),
         structuredTitleNorm=eeNorm_(structuredTitleSubject);
@@ -5643,6 +5670,75 @@ def build_code() -> str:
     )
 
     BACKEND_OWNERSHIP_ASSEMBLER = r'''
+    function eeRecommendationTheme_(post) {
+      try{
+        var override=
+          (eeArtistRegistry_().articleOverrides||{})[
+            String((post||{}).id||"")
+          ]||null;
+        return override&&override.recommendationTheme
+          ?override.recommendationTheme
+          :null;
+      }catch(error){
+        return null;
+      }
+    }
+
+    function eeRecommendationThemeWatchItems_(post) {
+      var theme=eeRecommendationTheme_(post);
+      if(!theme)return [];
+
+      var queries=eeUnique_(theme.watchQueries||[]),
+          maxItems=Math.max(
+            0,
+            Math.min(8,Number(theme.maxWatchItems||4))
+          ),
+          items=[],
+          seen={};
+
+      queries.forEach(function(query){
+        if(items.length>=maxItems)return;
+
+        try{
+          EE_APPLE_THEME_EXACT_TITLE=String(query||"");
+          eeAppleTvSearch_(
+            EE_APPLE_THEME_EXACT_TITLE,
+            eeAppleSettings_().storefront
+          ).forEach(function(item){
+            if(items.length>=maxItems)return;
+
+            var key=String(
+              item.stableId||
+              item.canonicalAppleUrl||
+              item.title||
+              ""
+            );
+            if(!key||seen[key])return;
+            seen[key]=true;
+
+            item.recommendationProvenance="THEME_WATCH";
+            item.recommendationMode="THEME_WATCH";
+            item.relevanceScore=Math.max(
+              130,
+              Number(item.relevanceScore||0)
+            );
+            item.relevanceReason=
+              "Editorial theme “"+
+              String(theme.label||query)+
+              "”: "+String(item.title||query)+".";
+            item.relationshipContext=item.relevanceReason;
+            items.push(item);
+          });
+        }catch(error){
+          if(error&&error.retryable)throw error;
+        }finally{
+          EE_APPLE_THEME_EXACT_TITLE="";
+        }
+      });
+
+      return items;
+    }
+
     function eeDirectMultiPrimaryArticle_(post,analysis) {
       var names=eeUnique_(
         ((analysis||{}).primaryArtists||[])
@@ -5903,6 +5999,30 @@ def build_code() -> str:
         });
       });
 
+      var themeWatchItems=
+            eeRecommendationThemeWatchItems_(post),
+          themeWatchCount=0;
+
+      themeWatchItems.forEach(function(item){
+        var key=String(
+          item.stableId||
+          item.canonicalAppleUrl||
+          item.title||
+          ""
+        );
+        if(!key)return;
+
+        var existing=groups.WATCH[key];
+        if(
+          !existing||
+          Number(item.relevanceScore||0)>
+            Number(existing.relevanceScore||0)
+        ){
+          groups.WATCH[key]=item;
+          themeWatchCount+=1;
+        }
+      });
+
       var supplementaryCount=0,
           hasNamedSubject=
             authoritativeKeys.length>0||
@@ -5925,7 +6045,13 @@ def build_code() -> str:
         });
 
         items.sort(function(a,b){
-          var aSupplement=
+          var aTheme=
+                String(a.recommendationProvenance||"")==="THEME_WATCH"
+                  ?0:1,
+              bTheme=
+                String(b.recommendationProvenance||"")==="THEME_WATCH"
+                  ?0:1,
+              aSupplement=
                 /^(?:RELATED_ARTIST|GENRE_NEIGHBOR)$/.test(
                   String(a.recommendationProvenance||"")
                 )?1:0,
@@ -5934,7 +6060,8 @@ def build_code() -> str:
                   String(b.recommendationProvenance||"")
                 )?1:0;
 
-          return aSupplement-bSupplement||
+          return aTheme-bTheme||
+            aSupplement-bSupplement||
             eePrimaryRecommendationRank_(
               a,
               authoritativeNames,
@@ -6029,6 +6156,9 @@ def build_code() -> str:
           sourceArtistKeys:sourceKeys,
           cacheHits:catalogues.length,
           supplementaryListenCount:supplementaryCount,
+          themeWatchCount:themeWatchCount,
+          recommendationTheme:
+            (eeRecommendationTheme_(post)||{}).label||null,
           recommendationMode:recommendationMode,
           genreFallbackLabels:fallback.labels,
           emptyClassification:
