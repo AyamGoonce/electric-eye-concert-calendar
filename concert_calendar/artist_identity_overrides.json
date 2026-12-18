@@ -3380,6 +3380,24 @@
         "url": "https://www.electriceyerock.com/2019/05/album-review-wildhearts-renaissance-men.html",
         "title": "Album Review: The Wildhearts - Renaissance Men"
       }
+    },
+    "5991223662652039773": {
+      "excludedArtists": [
+        "Marvel"
+      ],
+      "identityEvidence": [
+        "Reviewed themed-playlist identity: Marvel is an editorial theme, not an artist subject"
+      ],
+      "recommendationTheme": {
+        "label": "Marvel superheroes",
+        "mode": "THEME_PRIMARY",
+        "watchQueries": [
+          "Avengers",
+          "Iron Man",
+          "Black Panther"
+        ],
+        "maxWatchItems": 6
+      }
     }
   },
   "manualArticleAssociations": {
