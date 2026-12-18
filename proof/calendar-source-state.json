@@ -443,7 +443,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2370/the-milk-carton-kids-complet/?of=14",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2370/the-milk-carton-kids-complet/?of=13",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-09-14T16:52:08Z",
@@ -1640,7 +1640,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2401/madra-salach-complet/?of=33",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2401/madra-salach-complet/?of=32",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-10-15T11:40:16Z",
@@ -2460,11 +2460,10 @@
             "genres_public": null,
             "headliner": "Basht.",
             "identity_aliases": [
-              "Basht.",
-              "Basht"
+              "Basht."
             ],
-            "image_source": "Petit Bain",
-            "image_url": "https://petitbain.org/wp-content/uploads/2026/11/square.jpg",
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-11-06/6547f0c5-fc31-4222-abfd-64dc45a3e0a5.jpg?rect=0%2C546%2C4362%2C4362",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -2477,7 +2476,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://petitbain.org/evenement/basht/",
+            "ticket_url": "https://bit.ly/Basht-LesEtoiles-AEG27",
             "venue": "Petit Bain"
           },
           "first_seen": "2026-11-02T11:23:30Z",
@@ -3026,7 +3025,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2361/stella-lefty-complet/?of=3",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2361/stella-lefty-complet/?of=2",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-09-01T13:15:20Z",
@@ -6891,7 +6890,7 @@
           "state_identity": "4d4e3eefc7947982ec26055802bf459bd99034d473717365a6e368f814856acd"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "AEG Presents France"
     },
     "Accor Arena": {
@@ -8642,14 +8641,18 @@
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Accor Arena",
             "genres_public": null,
-            "headliner": "SIMPLE MINDS",
-            "identity_aliases": null,
+            "headliner": "Simple Minds",
+            "identity_aliases": [
+              "Simple Minds"
+            ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEib0rx3ZAhL5b6ZGu3rd9pSvTb1PzZk3xay27v4RFx2Lt75gKHro2HhpbPEB7HCsVvCaa0-Tl_cc6byLA96Pc46MnKOclgeSjX8foX5xnLVK8IoZdACM0vj6UzAlGnsRxoMJIzqPvTdyh2ihn-S70sdq2trDHbznAZq8K78afb9jFnvgoWdSWiMkqYiqyA/s72-w640-h360-c-rw/Simple%20Minds%2002190424Le%20Z%C3%A9nithParis%2019_51.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -9836,14 +9839,18 @@
             "genre_public": "R&B / Soul / Funk",
             "genre_source": "Accor Arena",
             "genres_public": null,
-            "headliner": "JAMIROQUAI",
-            "identity_aliases": null,
+            "headliner": "Jamiroquai",
+            "identity_aliases": [
+              "Jamiroquai"
+            ],
             "image_source": "Accor Arena",
             "image_url": "https://www.accorarena.com/uploads/aha/originals/b277c563-9d46-4203-b26d-07a50b244a05.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -9881,14 +9888,18 @@
             "genre_public": "R&B / Soul / Funk",
             "genre_source": "Accor Arena",
             "genres_public": null,
-            "headliner": "JAMIROQUAI",
-            "identity_aliases": null,
+            "headliner": "Jamiroquai",
+            "identity_aliases": [
+              "Jamiroquai"
+            ],
             "image_source": "Accor Arena",
             "image_url": "https://www.accorarena.com/uploads/aha/originals/b277c563-9d46-4203-b26d-07a50b244a05.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -10069,14 +10080,18 @@
             "genre_public": "Pop",
             "genre_source": "Accor Arena",
             "genres_public": null,
-            "headliner": "MIKA",
-            "identity_aliases": null,
+            "headliner": "Mika",
+            "identity_aliases": [
+              "Mika"
+            ],
             "image_source": "Accor Arena",
             "image_url": "https://www.accorarena.com/uploads/aha/originals/513293a2-6141-4376-974c-c8019ffa0106.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -10114,14 +10129,18 @@
             "genre_public": "Pop",
             "genre_source": "Accor Arena",
             "genres_public": null,
-            "headliner": "MIKA",
-            "identity_aliases": null,
+            "headliner": "Mika",
+            "identity_aliases": [
+              "Mika"
+            ],
             "image_source": "Accor Arena",
             "image_url": "https://www.accorarena.com/uploads/aha/originals/513293a2-6141-4376-974c-c8019ffa0106.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -10793,14 +10812,18 @@
             "genre_public": "Pop",
             "genre_source": "Editorial review of established artist identity and musical style",
             "genres_public": null,
-            "headliner": "CHARLOTTE CARDIN",
-            "identity_aliases": null,
+            "headliner": "Charlotte Cardin",
+            "identity_aliases": [
+              "Charlotte Cardin"
+            ],
             "image_source": "Accor Arena",
             "image_url": "https://www.accorarena.com/uploads/aha/originals/5437b47c-d44d-4fb1-a3b8-96797bc100f8.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -10838,14 +10861,18 @@
             "genre_public": "Pop",
             "genre_source": "Editorial review of established artist identity and musical style",
             "genres_public": null,
-            "headliner": "CHARLOTTE CARDIN",
-            "identity_aliases": null,
+            "headliner": "Charlotte Cardin",
+            "identity_aliases": [
+              "Charlotte Cardin"
+            ],
             "image_source": "Accor Arena",
             "image_url": "https://www.accorarena.com/uploads/aha/originals/5437b47c-d44d-4fb1-a3b8-96797bc100f8.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -11644,7 +11671,7 @@
           "state_identity": "0791fd02308344dabbfbacf0b567a566a1deecb5cb159a64b821dbcd240c2f00"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Accor Arena"
     },
     "Adidas Arena": {
@@ -12141,14 +12168,18 @@
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
             "genres_public": null,
-            "headliner": "ARCHIVE",
-            "identity_aliases": null,
+            "headliner": "Archive",
+            "identity_aliases": [
+              "Archive"
+            ],
             "image_source": "Adidas Arena",
             "image_url": "https://www.accorarena.com/uploads/aha/generated/w800,h800,fcrop,q85/6c9c09f0-d39a-4308-9442-45d52b1f03ca.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -12407,14 +12438,18 @@
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Apple Music exact artist catalog",
             "genres_public": null,
-            "headliner": "SAEZ",
-            "identity_aliases": null,
+            "headliner": "Saez",
+            "identity_aliases": [
+              "Saez"
+            ],
             "image_source": "Adidas Arena",
             "image_url": "https://www.accorarena.com/uploads/aha/generated/w800,h800,fcrop,q85/2ce687fa-3e69-44c6-ba03-ef5395876c8f.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -12473,7 +12508,7 @@
           "state_identity": "b26877f7482ad5bf7258eb8bb88cd47ff5a792218c0125c59796095b7efc2a93"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Adidas Arena"
     },
     "Alhambra": {
@@ -14193,7 +14228,9 @@
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": "Valerie June",
             "series_name": null,
             "sold_out": false,
@@ -14835,7 +14872,7 @@
           "state_identity": "9aeab491abd48561bf3028e64b027924386b93795c3b6ba7dc003c400559dc69"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Alhambra"
     },
     "Alias Production": {
@@ -15222,8 +15259,8 @@
             "identity_aliases": [
               "Man/Woman/Chainsaw"
             ],
-            "image_source": "Petit Bain",
-            "image_url": "https://petitbain.org/wp-content/uploads/2026/11/4x5-1-800x800.jpg",
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-11-16/2ca24a5a-b24c-4d72-8e02-c45f3b256205.jpg?rect=0%2C135%2C1080%2C1080",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -15236,7 +15273,7 @@
             "start_time": "19:30",
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://petitbain.org/evenement/man-woman-chainsaw/",
+            "ticket_url": "https://tix.to/MWC_FRSI/jpplj",
             "venue": "Petit Bain"
           },
           "first_seen": "2026-11-18T11:20:57Z",
@@ -15379,6 +15416,48 @@
           "first_seen": "2026-08-20T11:02:59Z",
           "public_id": "97916c6550fb6b63",
           "state_identity": "97916c6550fb6b637e9055dd0f089f342753a95a7007deb8584cf71c545da683"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-03-18",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": "artist_mapping",
+            "genre_public": "Rock / Indie / Punk",
+            "genre_source": "Electric Eye editorial classification — established recording artist",
+            "genres_public": null,
+            "headliner": "Other Lives",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "Alias Production"
+            ],
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://tix.to/other-livesSI/etyjq",
+            "venue": "Point Éphémère"
+          },
+          "first_seen": "2026-10-20T12:30:29Z",
+          "public_id": "f69c2d7084954758",
+          "state_identity": "f69c2d7084954758c597b102097deea5d6d22306960bd924ec342bf0e1958654"
         },
         {
           "event": {
@@ -16204,8 +16283,8 @@
             "identity_aliases": [
               "Racing Mount Pleasant"
             ],
-            "image_source": "Petit Bain",
-            "image_url": "https://petitbain.org/wp-content/uploads/2026/11/eu-ig-4x5-1-800x800.jpg",
+            "image_source": "DICE",
+            "image_url": "https://dice-media.imgix.net/attachments/2026-11-27/64220165-febc-4a61-b94f-335fa5576cda.jpg?rect=0%2C0%2C1080%2C1080",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -16218,7 +16297,7 @@
             "start_time": "19:30",
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://petitbain.org/evenement/racing-mount-pleasant/",
+            "ticket_url": "https://dice.fm/event/6b0948bd0283e90001796443",
             "venue": "Petit Bain"
           },
           "first_seen": "2026-11-23T13:01:34Z",
@@ -16847,7 +16926,7 @@
           "state_identity": "e9a0fbb1d5985cbb83c6e7dd1b876ee691de0c665b1a510177b4afc96f7c5e7c"
         }
       ],
-      "last_successful_at": "2026-12-17T18:35:27Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Alias Production"
     },
     "Azimuth Productions": {
@@ -17005,15 +17084,10 @@
             "genre_source": null,
             "genres_public": null,
             "headliner": "Vers le nord",
-            "identity_aliases": [
-              "Vers Le Nord"
-            ],
-            "image_source": "Petit Bain",
-            "image_url": "https://petitbain.org/wp-content/uploads/2026/11/vln-portrait-1-800x800.jpg",
-            "openers": [
-              "Bromure",
-              "Lila Ehjä"
-            ],
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
+            "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": [
@@ -17025,7 +17099,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://petitbain.org/evenement/vers-le-nord/",
+            "ticket_url": "https://www.seetickets.com/fr/d/event/vers-le-nord/petit-bain/12012189?utm_source=ic-see-tickets&utm_medium=referral",
             "venue": "Petit Bain"
           },
           "first_seen": "2026-11-24T02:16:18Z",
@@ -17161,7 +17235,7 @@
           "state_identity": "17257d5ba04f5b94532dec5063cc23b558cc53e5a1c695ea935732b816a38bc5"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Azimuth Productions"
     },
     "Backstage By The Mill": {
@@ -18537,53 +18611,11 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Backstage By The Mill"
     },
     "Bal Chavaux": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": "Concert",
-            "city": "Montreuil",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "93",
-            "event_title": null,
-            "event_type": "concert",
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
-            "genres_public": null,
-            "headliner": "Jazz Lambaux Xmas Band + Felicity J Lord + Yuri Umemoto",
-            "identity_aliases": null,
-            "image_source": "Bal Chavaux",
-            "image_url": "https://balchavaux.fr/sites/balchavaux/files/styles/16x9_1920/public/2026-11/collerette_07_-_flyer_2.png?h=a34fe965&itok=0S0nSF3k",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": [
-              "La Marbrerie"
-            ],
-            "raw_title": "Jazz Lambaux Xmas Band + Felicity J Lord + Yuri Umemoto",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "19:30",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://balchavaux.fr/agenda/jazz-lambaux-xmas-band-felicity-j-lord-yuri-umemoto",
-            "venue": "Bal Chavaux"
-          },
-          "first_seen": "2026-11-09T16:04:27Z",
-          "public_id": "691b96cd86c39a0c",
-          "state_identity": "691b96cd86c39a0c3bcefdaa2cb26690cc4ac5e115766f37e0088a4892befb65"
-        },
         {
           "event": {
             "announced_at": null,
@@ -18609,12 +18641,10 @@
             "genres_public": null,
             "headliner": "Jessica93",
             "identity_aliases": [
-              "JESSICA93 + MARIA VIOLENZA + LA SCROAFA EMPUTECIDA + NOIR BOY GEORGE",
-              "Jessica 93, Noir Boy George, Maria Violenza",
-              "Jessica93"
+              "JESSICA93 + MARIA VIOLENZA + LA SCROAFA EMPUTECIDA + NOIR BOY GEORGE"
             ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-07-31/e6d6098d-2e49-4494-991a-e9c5f7f6cdc2.jpg?rect=500%2C0%2C2001%2C2001",
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": [
@@ -18628,10 +18658,10 @@
             ],
             "raw_title": "JESSICA93 + MARIA VIOLENZA + LA SCROAFA EMPUTECIDA + NOIR BOY GEORGE",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:30",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "tickets",
             "ticket_url": "https://balchavaux.fr/agenda/jessica93-maria-violenza-la-scroafa-emputecida-noir-boy-george",
             "venue": "Bal Chavaux"
           },
@@ -18955,7 +18985,7 @@
             "department": "93",
             "event_title": "Afterhours tour 2027 - quello che non c'è",
             "event_type": "concert",
-            "facebook_event_url": null,
+            "facebook_event_url": "https://www.facebook.com/events/1503565961394058/",
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
@@ -18972,11 +19002,13 @@
             "image_url": "https://dice-media.imgix.net/attachments/2026-04-20/2e420b42-a488-4cda-9eee-9a7f4e568d97.jpg?rect=0%2C315%2C2520%2C2520",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Afterhours"
+            ],
             "promoters": [
               "Persona Grata"
             ],
-            "raw_title": "Afterhours tour 2027 - quello che non c'è",
+            "raw_title": "AFTERHOURS",
             "series_name": null,
             "sold_out": false,
             "start_time": "19:30",
@@ -19194,7 +19226,9 @@
             "image_url": "https://balchavaux.fr/sites/balchavaux/files/styles/16x9_1920/public/import_billetterie/1037-field_illustration_id-1789029282.png?h=57024e64&itok=_6GshXoG",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "The Legendary Pink Dots"
+            ],
             "promoters": [
               "La Marbrerie"
             ],
@@ -19564,10 +19598,10 @@
             ],
             "raw_title": "FINE",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "19:30",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://balchavaux.fr/agenda/fine",
             "venue": "Bal Chavaux"
           },
@@ -19934,7 +19968,7 @@
             "department": "93",
             "event_title": null,
             "event_type": "concert",
-            "facebook_event_url": null,
+            "facebook_event_url": "https://www.facebook.com/events/1197364582796292/",
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
@@ -19942,15 +19976,17 @@
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Independent cached evidence: musicbrainz:a6aba45c-2f09-4e0e-82b3-bdcc0aa3aab0, wikidata:Q84358759",
             "genres_public": null,
-            "headliner": "En attendant Ana",
+            "headliner": "EN ATTENDANT ANA",
             "identity_aliases": [
-              "En attendant Ana"
+              "EN ATTENDANT ANA"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-11-29/edf0462b-0f46-41f4-b81a-02604ef43991.jpg?rect=0%2C465%2C3718%2C3718",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "EN ATTENDANT ANA"
+            ],
             "promoters": [
               "La Marbrerie"
             ],
@@ -20105,29 +20141,32 @@
             "co_headliners": null,
             "date": "2027-05-09",
             "department": "93",
-            "event_title": null,
+            "event_title": "Gonzaï Night : Thurston Moore group",
             "event_type": "concert",
-            "facebook_event_url": null,
+            "facebook_event_url": "https://www.facebook.com/events/1887377959176208",
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
+            "genre_method": "artist_mapping",
+            "genre_public": "Rock / Indie / Punk",
+            "genre_source": "Electric Eye editorial classification — established recording artist",
             "genres_public": null,
-            "headliner": "Gonzaï Night : Thurston Moore group",
+            "headliner": "Thurston Moore Group",
             "identity_aliases": [
-              "THURSTON MOORE GROUP"
+              "THURSTON MOORE GROUP",
+              "Gonzaï Night : Thurston Moore group"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-12-02/9bd879fe-fe12-4cde-bbe9-3da26c3d6043.jpg?rect=0%2C0%2C1080%2C1080",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Thurston Moore Group"
+            ],
             "promoters": [
               "La Marbrerie"
             ],
-            "raw_title": "Gonzaï Night : Thurston Moore group",
+            "raw_title": "Thurston Moore Group",
             "series_name": null,
             "sold_out": true,
             "start_time": "19:30",
@@ -20159,15 +20198,17 @@
             "genre_public": "Electronic",
             "genre_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
             "genres_public": null,
-            "headliner": "Merzbow + Vomir",
+            "headliner": "Merzbow + VOMIR",
             "identity_aliases": [
-              "Merzbow + Vomir"
+              "Merzbow + VOMIR"
             ],
             "image_source": "Bal Chavaux",
             "image_url": "https://balchavaux.fr/sites/balchavaux/files/styles/16x9_1920/public/import_billetterie/1153-field_illustration_id-1796296452.png?h=57024e64&itok=qkQNq5Y4",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Merzbow + VOMIR"
+            ],
             "promoters": [
               "La Marbrerie"
             ],
@@ -20347,13 +20388,17 @@
             "genres_public": null,
             "headliner": "John Bush",
             "identity_aliases": [
+              "John Bush",
+              "JOHN BUSH “CELEBRATING THE SONGS OF ANTHRAX 1993-2003",
               "JOHN BUSH “CELEBRATING THE SONGS OF ANTHRAX 1993-2003”"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-10-21/f5404cab-7785-4caa-a0aa-97ca2605693d.jpg?rect=0%2C0%2C2550%2C2550",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "John Bush"
+            ],
             "promoters": [
               "La Marbrerie"
             ],
@@ -20413,7 +20458,7 @@
           "state_identity": "b74e7c08910d66cef00d963f1e10c785e0992488601f165f0cc8bdb76000b0d8"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Bal Chavaux"
     },
     "Base Productions": {
@@ -20980,19 +21025,15 @@
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
-            "genre_method": "artist_mapping",
-            "genre_public": "Rock / Indie / Punk",
-            "genre_source": "MusicBrainz artist tags",
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
             "genres_public": null,
-            "headliner": "KMFDM",
-            "identity_aliases": [
-              "KMFDM + I YA TOYAH"
-            ],
-            "image_source": "Petit Bain",
-            "image_url": "https://petitbain.org/wp-content/uploads/2025/11/kmfdm-1080x1080-1.png",
-            "openers": [
-              "YA TOYAH"
-            ],
+            "headliner": "KMFDM + I YA TOYAH",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
+            "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": [
@@ -21004,7 +21045,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://petitbain.org/evenement/9439/",
+            "ticket_url": "https://www.base-productions.com/concerts/kmfdm-i-ya-toyah-treponem-pal/",
             "venue": "Petit Bain"
           },
           "first_seen": "2026-08-20T11:02:59Z",
@@ -21430,7 +21471,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2337/odezenne-complet/?of=40",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2337/odezenne-complet/?of=39",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-08-31T14:04:04Z",
@@ -21664,7 +21705,7 @@
           "state_identity": "707e4563cb44d14fd06c83ac37220cad835b0ecb71f20e0bbaf2c790c0ca471b"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Base Productions"
     },
     "Bataclan": {
@@ -23637,7 +23678,7 @@
           "state_identity": "ccfed868c351be14f25c5708f8b73366f0093c0ebf968bda68f3ee71184db23a"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Bataclan"
     },
     "Cabaret Sauvage": {
@@ -24721,56 +24762,11 @@
           "state_identity": "d25f998430bdbd55d555d641ae749048a1f06760789441fe6aee28dcd0e7a9cc"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Cabaret Sauvage"
     },
     "Café de la Danse": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": "Soul",
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": "Soul",
-            "genre_evidence": [
-              {
-                "raw": "Soul",
-                "source": "Café de la Danse"
-              }
-            ],
-            "genre_method": "source_mapping",
-            "genre_public": "R&B / Soul / Funk",
-            "genre_source": "Café de la Danse",
-            "genres_public": null,
-            "headliner": "SHAPE OF SADE",
-            "identity_aliases": null,
-            "image_source": "Café de la Danse",
-            "image_url": "https://www.cafedeladanse.com/app/uploads/2026/10/affiche-Sade_ehtchl-952x579.webp",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "20:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://shotgun.live/fr/events/shape-of-sade-17-dec-26",
-            "venue": "Café de la Danse"
-          },
-          "first_seen": "2026-10-26T13:14:55Z",
-          "public_id": "b63e7b9749eebf09",
-          "state_identity": "b63e7b9749eebf09cad16297b5f3e3fe09326420225487359dc1a2e42e2075f3"
-        },
         {
           "event": {
             "announced_at": null,
@@ -25934,14 +25930,18 @@
             "genre_public": "Chanson Française / Variétés",
             "genre_source": "Electric Eye editorial classification — established recording artist",
             "genres_public": null,
-            "headliner": "JEAN-MICHEL BLAIS",
-            "identity_aliases": null,
+            "headliner": "Jean-Michel Blais",
+            "identity_aliases": [
+              "JEAN-MICHEL BLAIS"
+            ],
             "image_source": "Café de la Danse",
             "image_url": "https://www.cafedeladanse.com/app/uploads/2026/09/1x1-1-952x579.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -26275,9 +26275,57 @@
           "first_seen": "2026-12-17T00:16:02Z",
           "public_id": "6278329205447f32",
           "state_identity": "6278329205447f32c0db0b7e10e5cdff7387855cad2d1eb4f3ff78cd545a9ede"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": "Pop/Rock",
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-06-04",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "Pop/Rock",
+            "genre_evidence": [
+              {
+                "raw": "Pop/Rock",
+                "source": "Café de la Danse"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Pop",
+            "genre_source": "Café de la Danse",
+            "genres_public": [
+              "Pop",
+              "Rock / Indie / Punk"
+            ],
+            "headliner": "AXEL DEVAL",
+            "identity_aliases": null,
+            "image_source": "Café de la Danse",
+            "image_url": "https://www.cafedeladanse.com/app/uploads/2026/09/IMG_4031.jpeg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "20:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://billetterie.seetickets.fr/axel-deval-concert-cafe-de-la-danse-paris-21-mai-2027-css5-lecafedeladanse-pg101-ri11971079.html",
+            "venue": "Café de la Danse"
+          },
+          "first_seen": "2026-10-22T17:18:36Z",
+          "public_id": "7a0d2016f63e2908",
+          "state_identity": "7a0d2016f63e2908463b78a0b185ff7a1a3f451a93bfff1f8324f9324da599a9"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Café de la Danse"
     },
     "Casino de Paris": {
@@ -26705,7 +26753,7 @@
             "genre_public": "Folk / Country",
             "genre_source": "MusicBrainz artist tags",
             "genres_public": null,
-            "headliner": "PASSENGER",
+            "headliner": "Passenger",
             "identity_aliases": [
               "PASSENGER"
             ],
@@ -26714,7 +26762,9 @@
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": "PASSENGER",
             "series_name": null,
             "sold_out": false,
@@ -27351,7 +27401,7 @@
           "state_identity": "908e6b0114a35298248e0acc7a1338bc31e399be3164ebfca5a03bb25c5e182d"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Casino de Paris"
     },
     "Corida": {
@@ -27859,7 +27909,7 @@
           "state_identity": "a152b45f230852730effc306675d42b2f745a3e9e506cdfc6f861f36d1502e8c"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Corida"
     },
     "DICE": {
@@ -28464,7 +28514,7 @@
           "state_identity": "8c9aad0e475087911f0973fea2061308222b78b22ae5baa867c01754fba977b7"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "File7"
     },
     "Garmonbozia": {
@@ -28659,33 +28709,23 @@
             "genre_public": "Metal / Hard Rock",
             "genre_source": "Garmonbozia",
             "genres_public": null,
-            "headliner": "THE BLACK DAHLIA MURDER",
-            "identity_aliases": [
-              "THE BLACK DAHLIA MURDER + FUMING MOUTH + CELESTIAL SANCTUARY",
-              "THE BLACK DAHLIA MURDER"
-            ],
-            "image_source": "Petit Bain",
-            "image_url": "https://petitbain.org/wp-content/uploads/2026/11/theblackdahliamurder-paris-web-800x800.jpg",
-            "openers": [
-              "FUMING MOUTH",
-              "CELESTIAL SANCTUARY"
-            ],
+            "headliner": "THE BLACK DAHLIA MURDER + FUMING MOUTH + CELESTIAL SANCTUARY",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
+            "openers": null,
             "performance_marker": null,
-            "performers": [
-              "THE BLACK DAHLIA MURDER",
-              "FUMING MOUTH",
-              "CELESTIAL SANCTUARY"
-            ],
+            "performers": null,
             "promoters": [
               "Garmonbozia"
             ],
-            "raw_title": "THE BLACK DAHLIA MURDER + FUMING MOUTH + CELESTIAL SANCTUARY",
+            "raw_title": null,
             "series_name": null,
             "sold_out": false,
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://petitbain.org/evenement/the-black-dahlia-guest/",
+            "ticket_url": "https://web.digitick.com/the-black-dahlia-murder-fuming-mouth-celestial-sanctuary-concert-dark-metal-css5-garmonbozia-pg51-ei1123929.html",
             "venue": "Petit Bain"
           },
           "first_seen": "2026-08-20T11:02:59Z",
@@ -28723,8 +28763,7 @@
             "genres_public": null,
             "headliner": "Obscura",
             "identity_aliases": [
-              "SHRED FEST - OBSCURA + PESTILENCE + CRYPTIC SHIFT + THUS + DVRK",
-              "Obscura"
+              "SHRED FEST - OBSCURA + PESTILENCE + CRYPTIC SHIFT + THUS + DVRK"
             ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyhIH44jDQNi8hSVvVwWGE-_M4DKlWSWMPXifokO9nym1fEXxDNxkQrN67EKt562nE1eygpFrDRyMuSHU3xR2AoH059Rvlp-cvjIZ-zCQU_PacZTy9InsKTyng4HJLCNDktWGjJVy4eSsks5HtcIS7YLqcKq69FONLzpVFH8oYPpphvJnKwOBzswPkB9s/s72-w640-h426-c-rw/Obscura20260623HellfestClisson_28.JPG",
@@ -28746,7 +28785,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://petitbain.org/evenement/shred-fest/",
+            "ticket_url": "https://web.digitick.com/shred-fest-obscura-pestilence-cryptic-shift-thus-dvrk-concert-dark-metal-css5-garmonbozia-pg51-ei1113183.html",
             "venue": "Petit Bain"
           },
           "first_seen": "2026-09-20T17:25:09Z",
@@ -28883,11 +28922,10 @@
             "genres_public": null,
             "headliner": "SIGNS OF THE SWARM",
             "identity_aliases": [
-              "SIGNS OF THE SWARM + OCEANS ATE ALASKA + FACE YOURSELF",
-              "SIGNS OF THE SWARM"
+              "SIGNS OF THE SWARM + OCEANS ATE ALASKA + FACE YOURSELF"
             ],
-            "image_source": "Petit Bain",
-            "image_url": "https://petitbain.org/wp-content/uploads/2026/11/signs-of-the-swarm-promo-by-alberto-villalobos-1-800x800.jpg",
+            "image_source": null,
+            "image_url": null,
             "openers": [
               "OCEANS ATE ALASKA",
               "FACE YOURSELF"
@@ -28905,7 +28943,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://petitbain.org/evenement/signs-of-the-swarm/",
+            "ticket_url": "https://web.digitick.com/signs-of-the-swarm-oceans-ate-alaska-face-yourself-concert-dark-metal-css5-garmonbozia-pg51-ei1132247.html",
             "venue": "Petit Bain"
           },
           "first_seen": "2026-09-08T10:51:47Z",
@@ -30536,7 +30574,7 @@
           "state_identity": "96758d87facf9a2f648aa33d3484e895ab0edb9778c45c957558d75d93b34a70"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Garmonbozia"
     },
     "Glazart": {
@@ -30868,53 +30906,11 @@
           "state_identity": "72fdf2a3d86c798de81bb2c9d96b06aa98425c2c4aa59e0008b3581077482bdf"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Glazart"
     },
     "Gérard Drouot Productions": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
-            "genres_public": null,
-            "headliner": "SAB",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": [
-              "Gérard Drouot Productions"
-            ],
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": null,
-            "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.gdp.fr/fr/catalogue/sab-paris-2026-12-17",
-            "venue": "L'Archipel"
-          },
-          "first_seen": "2026-10-09T10:43:08Z",
-          "public_id": "83eb00c0e40bda3e",
-          "state_identity": "83eb00c0e40bda3ed009b18986902295e50813e2e1fd69ee56d3678f93bb87fe"
-        },
         {
           "event": {
             "announced_at": null,
@@ -34060,7 +34056,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Gérard Drouot Productions"
     },
     "La Bellevilloise": {
@@ -34916,51 +34912,11 @@
           "state_identity": "08c50870fdf77a3e26b618cefd768f21a79d74ca622bd644706faf82f686bf75"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "La Bellevilloise"
     },
     "La Boule Noire": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
-            "genre_public": "Jazz / Blues",
-            "genre_source": "Official/current event description and reviewed exact artist catalog",
-            "genres_public": null,
-            "headliner": "FRIZZY P & MR COLE",
-            "identity_aliases": null,
-            "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/04/1800x1800-2.jpg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": null,
-            "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://laboule-noire.fr/frizzy-p-mr-cole-2/",
-            "venue": "La Boule Noire"
-          },
-          "first_seen": "2026-08-20T11:02:59Z",
-          "public_id": "5cf71f7f89136fd1",
-          "state_identity": "5cf71f7f89136fd191b199b09be2e205cb0a742465b1fd6ba108de9720010195"
-        },
         {
           "event": {
             "announced_at": null,
@@ -37107,7 +37063,7 @@
             "date": "2027-04-10",
             "department": "75",
             "event_title": null,
-            "event_type": null,
+            "event_type": "concert",
             "facebook_event_url": null,
             "festival_name": null,
             "genre": null,
@@ -37117,14 +37073,18 @@
             "genre_source": null,
             "genres_public": null,
             "headliner": "NO SEX LAST NIGHT",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "NO SEX LAST NIGHT"
+            ],
             "image_source": "La Boule Noire",
             "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/Photo-presse-1800x1800-@EmmaKraemer.jpg",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "NO SEX LAST NIGHT"
+            ],
             "promoters": null,
-            "raw_title": null,
+            "raw_title": "NO SEX LAST NIGHT",
             "series_name": null,
             "sold_out": false,
             "start_time": null,
@@ -37756,58 +37716,11 @@
           "state_identity": "50c6ed751addec3fc629859a4b7125b8763ae07680ad357d7454ca4a6071d864"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "La Boule Noire"
     },
     "La Cigale": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": "Variété / Chanson / Pop française",
-            "genre_evidence": [
-              {
-                "raw": "Variété / Chanson / Pop française",
-                "source": "La Cigale"
-              }
-            ],
-            "genre_method": "source_mapping",
-            "genre_public": "Chanson Française / Variétés",
-            "genre_source": "La Cigale",
-            "genres_public": null,
-            "headliner": "Renan Luce - Joue Repenti",
-            "identity_aliases": [
-              "Renan Luce - Joue Repenti"
-            ],
-            "image_source": "La Cigale",
-            "image_url": "https://lacigale.fr/wp-content/uploads/2026/01/renan-luce_2026_bd©laurent_seroussi_650x650.jpg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": "Renan Luce - Joue Repenti",
-            "series_name": null,
-            "sold_out": true,
-            "start_time": "19:50",
-            "tags": null,
-            "ticket_status": "sold_out",
-            "ticket_url": "https://lacigale.fr/evenements/renan-luce-3/",
-            "venue": "La Cigale"
-          },
-          "first_seen": "2026-12-14T13:19:32Z",
-          "public_id": "37d81a3e178999c3",
-          "state_identity": "37d81a3e178999c3d2d91376ebe9f298406ad49b1c76077129577bf5e9394e76"
-        },
         {
           "event": {
             "announced_at": null,
@@ -40360,14 +40273,16 @@
             "genres_public": null,
             "headliner": "Jake Bugg",
             "identity_aliases": [
-              "JAKE BUGG"
+              "Jake Bugg"
             ],
             "image_source": "La Cigale",
             "image_url": "https://lacigale.fr/wp-content/uploads/2026/09/venue-website-e1789057810396.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": "JAKE BUGG",
             "series_name": null,
             "sold_out": false,
@@ -42299,51 +42214,11 @@
           "state_identity": "6a7120bd0f5b9f36c0d105327e86569f56d3fd96fc8e90aff3654783348b0426"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "La Cigale"
     },
     "La Gaîté Lyrique": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
-            "genres_public": null,
-            "headliner": "Ruthee",
-            "identity_aliases": null,
-            "image_source": "La Gaîté Lyrique",
-            "image_url": "https://osuny-1b4da.kxcdn.com/6fxpjkiqb3g114ru12n4x4ec3b44?width=1280&height=720&fit=inside&quality=80",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": null,
-            "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.gaite-lyrique.net/agenda/2026/ruthee/",
-            "venue": "La Gaîté Lyrique"
-          },
-          "first_seen": "2026-09-16T17:08:48Z",
-          "public_id": "8e44adad050f7b9e",
-          "state_identity": "8e44adad050f7b9e42fe0c2e876203cf6f683f68412ca84672272c6051c5f49a"
-        },
         {
           "event": {
             "announced_at": null,
@@ -43276,13 +43151,17 @@
             "genre_source": "Alias Production; La Seine Musicale",
             "genres_public": null,
             "headliner": "Alma Rechtman",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Alma Rechtman"
+            ],
             "image_source": "La Gaîté Lyrique",
             "image_url": "https://osuny-1b4da.kxcdn.com/z72lnp3d4n4lppgjtmbyidapaq6z?width=1280&height=720&fit=inside&quality=80",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -43316,13 +43195,17 @@
             "genre_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
             "genres_public": null,
             "headliner": "Whitney",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Whitney"
+            ],
             "image_source": "La Gaîté Lyrique",
             "image_url": "https://osuny-1b4da.kxcdn.com/bu3k53j37zvx36ah8n3pki6qxbql?width=1280&height=720&fit=inside&quality=80",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -43549,7 +43432,7 @@
           "state_identity": "27918942fa4f4630752bd4631ae2a74887c7a67208f6770dd2f47657beefe874"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "La Gaîté Lyrique"
     },
     "La Machine du Moulin Rouge": {
@@ -44049,7 +43932,7 @@
             "date": "2027-03-07",
             "department": "75",
             "event_title": null,
-            "event_type": null,
+            "event_type": "concert",
             "facebook_event_url": null,
             "festival_name": null,
             "genre": null,
@@ -44066,7 +43949,9 @@
             "image_url": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/09/mmr-shotgun-banniere-1-1000x523.png",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Mannarino"
+            ],
             "promoters": null,
             "raw_title": "Mannarino",
             "series_name": null,
@@ -44451,8 +44336,8 @@
             "date": "2027-06-19",
             "department": "75",
             "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
+            "event_type": "concert",
+            "facebook_event_url": "https://www.facebook.com/events/1712622590523257/",
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
@@ -44468,7 +44353,9 @@
             "image_url": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/12/good-1000x523.png",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Static-X"
+            ],
             "promoters": null,
             "raw_title": "Static-X",
             "series_name": null,
@@ -44524,7 +44411,7 @@
           "state_identity": "a724ea797608d5cd60c751623b28356e0e485aad807fdd8edad89ae8d77b178a"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "La Machine du Moulin Rouge"
     },
     "La Maroquinerie": {
@@ -44535,53 +44422,7 @@
             "authoritative_billing": false,
             "category": null,
             "city": "Paris",
-            "co_headliners": [
-              "1ère partie"
-            ],
-            "date": "2026-12-17",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "bill_consensus",
-            "genre_public": "Reggae / Dub / Ska",
-            "genre_source": "mapped_bill_artists",
-            "genres_public": null,
-            "headliner": "JOE YORKE",
-            "identity_aliases": [
-              "JOE YORKE"
-            ],
-            "image_source": "La Maroquinerie",
-            "image_url": "https://www.lamaroquinerie.fr/files/event_thumbnail_2373.png",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": "JOE YORKE + 1ère partie",
-            "series_name": null,
-            "sold_out": true,
-            "start_time": "19:30",
-            "tags": null,
-            "ticket_status": "sold_out",
-            "ticket_url": "https://shotgun.live/events/joe-yorke-la-maroquinerie",
-            "venue": "La Maroquinerie"
-          },
-          "first_seen": "2026-09-18T16:32:58Z",
-          "public_id": "52173aaade0d6f92",
-          "state_identity": "52173aaade0d6f9224a252f60db9cad9ef5680e82be7080583d78d43e86a3051"
-        },
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": [
-              "1ère partie"
-            ],
+            "co_headliners": null,
             "date": "2026-12-18",
             "department": "75",
             "event_title": null,
@@ -44590,24 +44431,22 @@
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
-            "genre_method": "bill_consensus",
+            "genre_method": "artist_mapping",
             "genre_public": "Reggae / Dub / Ska",
-            "genre_source": "mapped_bill_artists",
+            "genre_source": "https://www.steppas.com/steprec/artists/",
             "genres_public": null,
             "headliner": "JOE YORKE",
-            "identity_aliases": [
-              "JOE YORKE"
-            ],
+            "identity_aliases": null,
             "image_source": "La Maroquinerie",
             "image_url": "https://www.lamaroquinerie.fr/files/event_thumbnail_2374.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": null,
-            "raw_title": "JOE YORKE + 1ère partie",
+            "raw_title": null,
             "series_name": null,
             "sold_out": true,
-            "start_time": "19:30",
+            "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
             "ticket_url": "https://shotgun.live/events/joe-yorke-la-maroquinerie-2",
@@ -44692,7 +44531,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2287/vernis-rouge-complet/?of=3",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2287/vernis-rouge-complet/?of=2",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-08-20T11:02:59Z",
@@ -44732,7 +44571,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2418/vernis-rouge-complet/?of=4",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2418/vernis-rouge-complet/?of=3",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-10-30T10:11:07Z",
@@ -44823,7 +44662,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2446/cherry-pie-complet/?of=6",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2446/cherry-pie-complet/?of=5",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-11-30T13:53:44Z",
@@ -44872,7 +44711,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2445/cherry-pie-complet/?of=7",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2445/cherry-pie-complet/?of=6",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-12-01T00:10:51Z",
@@ -44921,7 +44760,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2443/cherry-pie-complet/?of=8",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2443/cherry-pie-complet/?of=7",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-12-01T17:30:13Z",
@@ -45171,7 +45010,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2370/the-milk-carton-kids-complet/?of=14",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2370/the-milk-carton-kids-complet/?of=13",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-09-14T16:52:08Z",
@@ -45457,7 +45296,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2389/pamela-complet/?of=21",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2389/pamela-complet/?of=20",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-10-01T10:20:38Z",
@@ -45916,7 +45755,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2401/madra-salach-complet/?of=33",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2401/madra-salach-complet/?of=32",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-10-15T11:40:16Z",
@@ -46094,7 +45933,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2390/gwendoline-complet/?of=38",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2390/gwendoline-complet/?of=37",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-10-07T16:39:27Z",
@@ -46382,7 +46221,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2421/archimede/?of=45",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2421/archimede/?of=44",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-11-02T13:51:22Z",
@@ -46422,7 +46261,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2448/boa-complet/?of=46",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2448/boa-complet/?of=45",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-12-07T13:42:30Z",
@@ -46731,7 +46570,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2361/stella-lefty-complet/?of=3",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2361/stella-lefty-complet/?of=2",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-09-01T13:15:20Z",
@@ -46977,7 +46816,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2412/le-talu-complet/?of=9",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2412/le-talu-complet/?of=8",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-10-29T18:33:50Z",
@@ -47238,7 +47077,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2394/keo/?of=15",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2394/keo/?of=14",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-10-05T14:53:22Z",
@@ -47963,7 +47802,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2331/ozzy-complet/?of=33",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2331/ozzy-complet/?of=32",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-09-04T11:34:41Z",
@@ -48256,7 +48095,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2337/odezenne-complet/?of=40",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2337/odezenne-complet/?of=39",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-08-31T14:04:04Z",
@@ -48378,7 +48217,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2340/odezenne-complet/?of=43",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2340/odezenne-complet/?of=42",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-08-31T14:04:04Z",
@@ -48418,7 +48257,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2341/odezenne-complet/?of=44",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2341/odezenne-complet/?of=43",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-08-31T14:04:04Z",
@@ -48662,7 +48501,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2347/odezenne-complet/?of=0",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2347/odezenne-complet/?of=49",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-08-31T14:04:04Z",
@@ -48868,7 +48707,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2352/odezenne-complet/?of=5",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2352/odezenne-complet/?of=4",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-08-31T14:04:04Z",
@@ -48908,7 +48747,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2353/odezenne-complet/?of=6",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2353/odezenne-complet/?of=5",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-08-31T14:04:04Z",
@@ -49112,7 +48951,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2358/odezenne-complet/?of=11",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2358/odezenne-complet/?of=10",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-08-31T14:04:04Z",
@@ -49152,7 +48991,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2359/odezenne-complet/?of=12",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2359/odezenne-complet/?of=11",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-08-31T14:04:04Z",
@@ -49236,7 +49075,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2399/michel-hubert/?of=15",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2399/michel-hubert/?of=14",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-10-13T17:01:22Z",
@@ -49812,56 +49651,11 @@
           "state_identity": "b98f020651af0910698e2db4911b874ac13c2dc6f5e2e146f643d935f9a66a2a"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "La Maroquinerie"
     },
     "La Seine Musicale": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Boulogne-Billancourt",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "92",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": "Variété française",
-            "genre_evidence": [
-              {
-                "raw": "Variété française",
-                "source": "La Seine Musicale"
-              }
-            ],
-            "genre_method": "source_mapping",
-            "genre_public": "Chanson Française / Variétés",
-            "genre_source": "La Seine Musicale",
-            "genres_public": null,
-            "headliner": "Véronique Sanson",
-            "identity_aliases": null,
-            "image_source": "La Seine Musicale",
-            "image_url": "https://www.laseinemusicale.com/app/uploads/2026/04/veronique-sanson-la-seine-musicale-768x1024.jpg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "20:00",
-            "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://billetterie.laseinemusicale.com/fr/product/7285/grande_seine/veronique_sanson_2026",
-            "venue": "La Seine Musicale"
-          },
-          "first_seen": "2026-08-26T09:01:58Z",
-          "public_id": "0cacdc0afd332033",
-          "state_identity": "0cacdc0afd332033619706a868901b85db830c8b2d23901d644b8df4b3967e8d"
-        },
         {
           "event": {
             "announced_at": null,
@@ -51344,7 +51138,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "La Seine Musicale"
     },
     "Le Dôme de Paris": {
@@ -51689,20 +51483,24 @@
             "genre_source": "Reviewed stable artist classification, 2026-08-23",
             "genres_public": null,
             "headliner": "Bénabar",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "BENABAR"
+            ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwfSpu6UJMWN4rI0o4yN6wtHnbzzUjGsjyZ3bOshTE6uWsnzecnl6O12xf2CvVGvH0UZWZ3Sz_8QSbcmmBZB_9lziL4n0mi4YmyjYHdgmZ0bme3z7sQS2e4YwpEWRjIjP2PgN25mLSrw8Z-OARS77Diue6N6gUI23NloN59qL4oJ-5-AHyX4HgRuhOmzM/s72-w640-h426-c-rw/Renaud20260517Z%C3%A9nithParis%2019_11.JPG",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
             "start_time": null,
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://www.ledomedeparis.com/fr/spectacle/347/benabar",
+            "ticket_url": "https://caramba.trium.fr/fr/t/-/event/66207",
             "venue": "Dôme de Paris – Palais des Sports"
           },
           "first_seen": "2026-09-25T14:27:21Z",
@@ -52310,7 +52108,7 @@
           "state_identity": "42ce6ecc71b5a21cb3f8044d688005ffaf6a510841923ed24bcd66059bf44579"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Le Dôme de Paris"
     },
     "Le Grand Rex": {
@@ -53274,7 +53072,7 @@
           "state_identity": "245f36a78698f2f3b5d8b70b33302765c24288686196cf25b548027f0464af68"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Le Grand Rex"
     },
     "Le Hasard Ludique": {
@@ -54094,7 +53892,7 @@
           "state_identity": "9c6948672c6acc0e87bfaa95ccf3823323cb58cbc2577b71629873ceac4a9a24"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Le Hasard Ludique"
     },
     "Le Pop-Up du Label": {
@@ -55536,7 +55334,9 @@
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": "Ziyad Al-Samman",
             "series_name": null,
             "sold_out": false,
@@ -56578,14 +56378,16 @@
             "genres_public": null,
             "headliner": "Xana",
             "identity_aliases": [
-              "XANA"
+              "Xana"
             ],
             "image_source": "Le Pop-Up du Label",
             "image_url": "https://www.popup.paris/wp-content/uploads/2026/11/Xana-Brooklyn-Clean-1-1200x798.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": "XANA",
             "series_name": null,
             "sold_out": true,
@@ -56684,7 +56486,7 @@
           "state_identity": "e27dde1a324792d259f5948579632b6222c84dfc7f47d10ff1722d20c480d013"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Le Pop-Up du Label"
     },
     "Le Trabendo": {
@@ -57213,8 +57015,8 @@
             "date": "2027-02-04",
             "department": "75",
             "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
+            "event_type": "concert",
+            "facebook_event_url": "https://www.facebook.com/events/1526534685642442",
             "festival_name": null,
             "genre": "rock",
             "genre_evidence": [
@@ -57223,19 +57025,22 @@
                 "source": "Le Trabendo"
               }
             ],
-            "genre_method": "artist_mapping",
+            "genre_method": "source_mapping",
             "genre_public": "Rock / Indie / Punk",
-            "genre_source": "Official/current event description",
+            "genre_source": "Le Trabendo",
             "genres_public": null,
-            "headliner": "Tramhaus & Leroy Se Meurt",
+            "headliner": "TRAMHAUS",
             "identity_aliases": [
-              "Tramhaus"
+              "Tramhaus",
+              "Tramhaus & Leroy Se Meurt"
             ],
             "image_source": "Le Trabendo",
             "image_url": "https://www.letrabendo.net/wp-content/uploads/2026/06/Image-site-Trabendo-9-1500x844.jpg",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "TRAMHAUS"
+            ],
             "promoters": null,
             "raw_title": "Tramhaus & Leroy Se Meurt",
             "series_name": null,
@@ -57260,8 +57065,8 @@
             "date": "2027-02-06",
             "department": "75",
             "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
+            "event_type": "concert",
+            "facebook_event_url": "https://www.facebook.com/events/3076773512493351",
             "festival_name": null,
             "genre": "alternative-rock",
             "genre_evidence": [
@@ -57282,7 +57087,9 @@
             "image_url": "https://www.letrabendo.net/wp-content/uploads/2026/10/Image-site-Trabendo-19-1500x844.jpg",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "She Wants Revenge"
+            ],
             "promoters": null,
             "raw_title": "She Wants Revenge",
             "series_name": null,
@@ -58216,7 +58023,9 @@
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": "EX:RE",
             "series_name": null,
             "sold_out": false,
@@ -58783,7 +58592,7 @@
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Le Trabendo",
             "genres_public": null,
-            "headliner": "Hurray for the Riff Raff",
+            "headliner": "Hurray For The Riff Raff",
             "identity_aliases": [
               "Hurray for the Riff Raff"
             ],
@@ -58792,7 +58601,9 @@
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": "Hurray for the Riff Raff",
             "series_name": null,
             "sold_out": false,
@@ -59012,8 +58823,8 @@
             "date": "2027-04-29",
             "department": "75",
             "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
+            "event_type": "concert",
+            "facebook_event_url": "https://www.facebook.com/events/1708980040749949/",
             "festival_name": null,
             "genre": "pop",
             "genre_evidence": [
@@ -59034,7 +58845,9 @@
             "image_url": "https://www.letrabendo.net/wp-content/uploads/2026/11/Image-site-Trabendo-9-1500x844.jpg",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Bertrand Burgalat"
+            ],
             "promoters": null,
             "raw_title": "Bertrand Burgalat",
             "series_name": null,
@@ -59710,7 +59523,7 @@
           "state_identity": "250822907a34fc8dcd456c67e001552244e4aff75488792fa9d2c75bb822c5e7"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Le Trabendo"
     },
     "Le Trianon": {
@@ -61221,6 +61034,46 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-04-16",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "RUTHEE",
+            "identity_aliases": null,
+            "image_source": "Le Trianon",
+            "image_url": "https://www.letrianon.fr/wp-content/uploads/ruthee-trianon.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.letrianon.fr/fr/programmation/ruthee/",
+            "venue": "Le Trianon"
+          },
+          "first_seen": "2026-12-18T00:43:27Z",
+          "public_id": "b0e561f003550761",
+          "state_identity": "b0e561f003550761168b71dd6c4639571d8f2d79916e1644cd59ad8617f9de98"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-04-18",
             "department": "75",
             "event_title": null,
@@ -61758,48 +61611,6 @@
           "first_seen": "2026-12-10T11:51:46Z",
           "public_id": "7cb26227804f4809",
           "state_identity": "7cb26227804f480938fd045df4502451f75fef392b37713af7b4b21a42a8f7d4"
-        },
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2027-05-28",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
-            "genre_public": "Rock / Indie / Punk",
-            "genre_source": "Electric Eye editorial classification — established recording artist",
-            "genres_public": null,
-            "headliner": "Allah Las",
-            "identity_aliases": [
-              "Allah Las"
-            ],
-            "image_source": "Le Trianon",
-            "image_url": "https://www.letrianon.fr/wp-content/uploads/allah-las-trianon-1.jpg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": "Allah Las",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "20:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://www.letrianon.fr/fr/programmation/allah-las/",
-            "venue": "Le Trianon"
-          },
-          "first_seen": "2026-12-10T11:51:46Z",
-          "public_id": "c8c44dad65e3b834",
-          "state_identity": "c8c44dad65e3b83428d9d96d44e0ac52572fe063f151e80761f51b7572227220"
         },
         {
           "event": {
@@ -62668,7 +62479,7 @@
           "state_identity": "c7d98a1ac4f3a24d62ae31c12e4e3c0e52d6cc7705a869963c7ece6d0a438341"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Le Trianon"
     },
     "Le Zénith Paris – La Villette": {
@@ -64398,13 +64209,17 @@
             "genre_source": "Wikidata genre statements (P136)",
             "genres_public": null,
             "headliner": "Waxx",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Waxx"
+            ],
             "image_source": "Le Zénith Paris – La Villette",
             "image_url": "https://le-zenith.com/media/cache/show_cover/media/uploads/show-banner/6a3beac978c4a096611769.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -65822,13 +65637,17 @@
             "genre_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
             "genres_public": null,
             "headliner": "King Gizzard & The Lizard Wizard",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "King Gizzard & The Lizard Wizard"
+            ],
             "image_source": "Le Zénith Paris – La Villette",
             "image_url": "https://le-zenith.com/media/cache/show_cover/media/uploads/show-banner/6adf37c6ce933067744945.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -67470,7 +67289,7 @@
           "state_identity": "8b24a0b3948ec592a4568d2a06afb90b308e8d87b9a527b00dbd2e1ae2698069"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Le Zénith Paris – La Villette"
     },
     "Les Étoiles": {
@@ -68135,7 +67954,7 @@
           "state_identity": "5c17e917d53ff55441590b3c276d81eb562f4b31e31e629e057680730d462cb9"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Les Étoiles"
     },
     "Live Nation": {
@@ -68182,7 +68001,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2446/cherry-pie-complet/?of=6",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2446/cherry-pie-complet/?of=5",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-11-30T13:53:44Z",
@@ -68283,7 +68102,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2445/cherry-pie-complet/?of=7",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2445/cherry-pie-complet/?of=6",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-12-01T00:10:51Z",
@@ -68332,7 +68151,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "sold_out",
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2443/cherry-pie-complet/?of=8",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2443/cherry-pie-complet/?of=7",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-12-01T17:30:13Z",
@@ -72565,7 +72384,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2394/keo/?of=15",
+            "ticket_url": "https://www.lamaroquinerie.fr/fr/agenda/view/2394/keo/?of=14",
             "venue": "La Maroquinerie"
           },
           "first_seen": "2026-10-05T14:53:22Z",
@@ -77649,7 +77468,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Live Nation"
     },
     "Los Production": {
@@ -77953,11 +77772,9 @@
             "genre_source": "Electric Eye editorial classification — established recording artist",
             "genres_public": null,
             "headliner": "Paco Versailles",
-            "identity_aliases": [
-              "Paco Versailles"
-            ],
-            "image_source": "Petit Bain",
-            "image_url": "https://petitbain.org/wp-content/uploads/2026/11/pv-azuar-1080x1080enzotrupiano.jpg",
+            "identity_aliases": null,
+            "image_source": "Los Production",
+            "image_url": "https://www.losproduction.com/wp-content/uploads/pv-azuar-1080x1080enzotrupiano-380x380.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": [
@@ -77970,7 +77787,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://petitbain.org/evenement/paco-versailles/",
+            "ticket_url": "https://bit.ly/PacoVersailles-Paris27",
             "venue": "Petit Bain"
           },
           "first_seen": "2026-11-30T10:35:57Z",
@@ -78343,56 +78160,11 @@
           "state_identity": "10b5046bc7192c38a5f22bfa6d6552c7fd82bc1705f9661b0fcf1e4711fcc009"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Los Production"
     },
     "L’Olympia Bruno Coquatrix": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": "Pop",
-            "genre_evidence": [
-              {
-                "raw": "Pop",
-                "source": "L’Olympia Bruno Coquatrix"
-              }
-            ],
-            "genre_method": "source_explicit",
-            "genre_public": "Pop",
-            "genre_source": "L’Olympia Bruno Coquatrix",
-            "genres_public": null,
-            "headliner": "Lio",
-            "identity_aliases": null,
-            "image_source": "L’Olympia Bruno Coquatrix",
-            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/01/LIO-PHOTO-1000x1250-1-352x440.jpg.webp",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": null,
-            "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.olympiahall.com/agenda/lio/",
-            "venue": "L'Olympia Bruno Coquatrix"
-          },
-          "first_seen": "2026-08-20T11:02:59Z",
-          "public_id": "f76fdf28830f28dd",
-          "state_identity": "f76fdf28830f28dd026c1b48f5965dcbfac95fea1d0623dc104553d526d5de04"
-        },
         {
           "event": {
             "announced_at": null,
@@ -81252,14 +81024,18 @@
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Wikidata genre statements (P136)",
             "genres_public": null,
-            "headliner": "tindersticks",
-            "identity_aliases": null,
+            "headliner": "Tindersticks",
+            "identity_aliases": [
+              "tindersticks"
+            ],
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/04/tindersticks-concert-olympia-parisnom-artiste-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -81680,13 +81456,17 @@
               "Pop"
             ],
             "headliner": "Gildaa",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Gildaa"
+            ],
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/05/gildaa-concert-olympia-parisnom-artiste-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -82096,13 +81876,17 @@
               "Pop"
             ],
             "headliner": "ANOHNI : Dark Blue",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "ANOHNI: Dark Blue"
+            ],
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/11/anohni-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -82144,13 +81928,17 @@
               "Pop"
             ],
             "headliner": "ANOHNI : Dark Blue",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "ANOHNI: Dark Blue"
+            ],
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/11/anohni-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -82781,7 +82569,9 @@
               "Rock / Indie / Punk"
             ],
             "headliner": "The Teskey Brothers",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "The Teskey Brothers"
+            ],
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/the-teskey-brothers-concert-olympia-paris-352x440.jpg.webp",
             "openers": [
@@ -82789,7 +82579,9 @@
             ],
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -82888,14 +82680,18 @@
             "genre_public": "Folk / Country",
             "genre_source": "L’Olympia Bruno Coquatrix",
             "genres_public": null,
-            "headliner": "AGNES OBEL",
-            "identity_aliases": null,
+            "headliner": "Agnes Obel",
+            "identity_aliases": [
+              "AGNES OBEL"
+            ],
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/09/agnes-obel-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -82933,14 +82729,18 @@
             "genre_public": "Folk / Country",
             "genre_source": "L’Olympia Bruno Coquatrix",
             "genres_public": null,
-            "headliner": "AGNES OBEL",
-            "identity_aliases": null,
+            "headliner": "Agnes Obel",
+            "identity_aliases": [
+              "AGNES OBEL"
+            ],
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/09/agnes-obel-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -84424,51 +84224,11 @@
           "state_identity": "969e86060bfbf69c27623ad1cfb4d34f5a06fde44def11821fe6e64804044054"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "L’Olympia Bruno Coquatrix"
     },
     "New Morning": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
-            "genre_public": "Jazz / Blues",
-            "genre_source": "MusicBrainz artist tags",
-            "genres_public": null,
-            "headliner": "The Puppini Sisters",
-            "identity_aliases": null,
-            "image_source": "New Morning",
-            "image_url": "https://www.newmorning.com/photos/evenements/formations/800/8414.jpg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": null,
-            "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.newmorning.com/20261217-7709-the-puppini-sisters.html",
-            "venue": "New Morning"
-          },
-          "first_seen": "2026-08-20T11:02:59Z",
-          "public_id": "4f69b81f62a14d5d",
-          "state_identity": "4f69b81f62a14d5df10e6c7fe249db83f7de98ff6b975df28cfac76324f0814d"
-        },
         {
           "event": {
             "announced_at": null,
@@ -86906,6 +86666,126 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-05-05",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Yarol Poupaud & Dhoad \" Rajasonic\" & Do Not Do",
+            "identity_aliases": null,
+            "image_source": "New Morning",
+            "image_url": "https://www.newmorning.com/photos/evenements/formations/800/8785.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.newmorning.com/20270505-8073-yarol-poupaud-dhoad-rajasonic-do-not-do.html",
+            "venue": "New Morning"
+          },
+          "first_seen": "2026-12-18T00:43:27Z",
+          "public_id": "5d5650ccdcd35714",
+          "state_identity": "5d5650ccdcd357147f223b6b2503aa1117ebdf314ddc63894a4c7924209b97ca"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-05-11",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Kurt Elling",
+            "identity_aliases": null,
+            "image_source": "New Morning",
+            "image_url": "https://www.newmorning.com/photos/evenements/formations/800/8786.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.newmorning.com/20270511-8074-kurt-elling.html",
+            "venue": "New Morning"
+          },
+          "first_seen": "2026-12-18T00:43:27Z",
+          "public_id": "048c55b515e7dee2",
+          "state_identity": "048c55b515e7dee2986fea6813857e04455383ec22d0c7144c91e12151defa37"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-05-13",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Fred Wesley & The New JB's",
+            "identity_aliases": null,
+            "image_source": "New Morning",
+            "image_url": "https://www.newmorning.com/photos/evenements/formations/800/8783.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://www.newmorning.com/20270513-8071-fred-wesley-the-new-jb-s.html",
+            "venue": "New Morning"
+          },
+          "first_seen": "2026-12-18T00:43:27Z",
+          "public_id": "a2f4e46b4a93375d",
+          "state_identity": "a2f4e46b4a93375d0713d5e9fe26b947fdf63bae10cbb874f5487c9701562ea8"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-05-20",
             "department": "75",
             "event_title": null,
@@ -87140,7 +87020,7 @@
           "state_identity": "15f6177c1bb725b36bb1d9f9bebedc1db0a0991ff746a259bacc025af276d208"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "New Morning"
     },
     "Nouveau Casino": {
@@ -87933,7 +87813,7 @@
           "state_identity": "b6291222780cff48081e6aefb17268c0cafc16f614c378b26bed7ffb276db8f5"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Nouveau Casino"
     },
     "On the RoaD Again / ORDA": {
@@ -88023,109 +87903,11 @@
           "state_identity": "baf16b1e0fb38384a2c95841644bf8b1aa09b90d4e5a7c88cb8321915371d2d1"
         }
       ],
-      "last_successful_at": "2026-12-17T18:35:27Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "On the RoaD Again / ORDA"
     },
     "Persona Grata": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Montreuil",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "93",
-            "event_title": null,
-            "event_type": "concert",
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
-            "genres_public": null,
-            "headliner": "Bragolin + Carrellee",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
-            "openers": null,
-            "performance_marker": null,
-            "performers": [
-              "Bragolin + Carrellee"
-            ],
-            "promoters": null,
-            "raw_title": "Bragolin + Carrellee",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": null,
-            "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://dice.fm/event/6a5de4b7c07f3c00015ac635",
-            "venue": "Le Chinois"
-          },
-          "first_seen": "2026-08-20T11:02:59Z",
-          "public_id": "c13778c6fa0457ab",
-          "state_identity": "c13778c6fa0457ab88f163da011f699aeca9d0b8d0ce99c05d56e8f5a3b71ccd"
-        },
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Montreuil",
-            "co_headliners": [
-              "Maria Violenza",
-              "La Scroafa Emputecida",
-              "Noir Boy George"
-            ],
-            "date": "2026-12-18",
-            "department": "93",
-            "event_title": null,
-            "event_type": "concert",
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
-            "genres_public": null,
-            "headliner": "Jessica93",
-            "identity_aliases": [
-              "JESSICA93 + MARIA VIOLENZA + LA SCROAFA EMPUTECIDA + NOIR BOY GEORGE",
-              "Jessica 93, Noir Boy George, Maria Violenza, Badaboum",
-              "Jessica 93, Noir Boy George, Maria Violenza",
-              "Jessica93"
-            ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-07-31/e6d6098d-2e49-4494-991a-e9c5f7f6cdc2.jpg?rect=500%2C0%2C2001%2C2001",
-            "openers": null,
-            "performance_marker": null,
-            "performers": [
-              "Jessica93",
-              "Maria Violenza",
-              "La Scroafa Emputecida",
-              "Noir Boy George"
-            ],
-            "promoters": [
-              "La Marbrerie"
-            ],
-            "raw_title": "JESSICA93 + MARIA VIOLENZA + LA SCROAFA EMPUTECIDA + NOIR BOY GEORGE",
-            "series_name": null,
-            "sold_out": true,
-            "start_time": "19:30",
-            "tags": null,
-            "ticket_status": "sold_out",
-            "ticket_url": "https://balchavaux.fr/agenda/jessica93-maria-violenza-la-scroafa-emputecida-noir-boy-george",
-            "venue": "Bal Chavaux"
-          },
-          "first_seen": "2026-08-20T11:02:59Z",
-          "public_id": "bed15ff9f364c409",
-          "state_identity": "bed15ff9f364c409c143ff24408b23778442fbce7d1a056411653bac425bc61e"
-        },
         {
           "event": {
             "announced_at": null,
@@ -89484,7 +89266,7 @@
           "state_identity": "ed00cbfbaea9e2243c56a3210ff6c2e1f2aff9315c913ff5d1ff53d0c596e79c"
         }
       ],
-      "last_successful_at": "2026-12-17T18:35:27Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Persona Grata"
     },
     "Petit Bain": {
@@ -91689,58 +91471,11 @@
           "state_identity": "5519fa10dcaf536ce3f152137b781a0f78ca010070a4f4b772ac15ebdbd6ad60"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Plénitude Arena"
     },
     "Point Éphémère": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": ": Dark Wave / Post-Punk",
-            "genre_evidence": [
-              {
-                "raw": ": Dark Wave / Post-Punk",
-                "source": "Point Éphémère"
-              }
-            ],
-            "genre_method": "source_mapping",
-            "genre_public": "Rock / Indie / Punk",
-            "genre_source": "Point Éphémère",
-            "genres_public": null,
-            "headliner": "Bragolin + Carrellee",
-            "identity_aliases": [
-              "BRAGOLIN + CARRELLEE"
-            ],
-            "image_source": "Point Éphémère",
-            "image_url": "https://images.prismic.io/pointf/QBcyAZUTjG18alB3_Bragolin_LL02.jpg?auto=format,compress",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": "BRAGOLIN + CARRELLEE",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "19:30",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://dice.fm/event/53m3b8-bragolin-carrellee-17th-dec-point-ephmre-paris-tickets?lng=fr",
-            "venue": "Point Éphémère"
-          },
-          "first_seen": "2026-11-26T13:14:05Z",
-          "public_id": "689a8cb8540c7c04",
-          "state_identity": "689a8cb8540c7c042f06ceff3b7eaee334401e28ecbd486c71e356b0700b6b83"
-        },
         {
           "event": {
             "announced_at": null,
@@ -92743,7 +92478,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Point Éphémère"
     },
     "Radical Production": {
@@ -93735,61 +93470,16 @@
           "state_identity": "10f5008cd9e90ce8b8d8ea477bc5e6799d1cc88d7cf683b7329f67bd9e110628"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Radical Production"
     },
     "Rock en Seine": {
       "events": [],
-      "last_successful_at": "2026-12-17T18:35:27Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Rock en Seine"
     },
     "Salle Pleyel": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": "Tribute",
-            "genre_evidence": [
-              {
-                "raw": "Tribute",
-                "source": "Salle Pleyel"
-              }
-            ],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": "Salle Pleyel",
-            "genres_public": null,
-            "headliner": "COVERTRAMP SYMPHONY",
-            "identity_aliases": null,
-            "image_source": "Salle Pleyel",
-            "image_url": "https://www.sallepleyel.com/app/uploads/2025/12/Site-3600x4500px-333x483.png",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": null,
-            "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.sallepleyel.com/evenement/covertramp-symphony/",
-            "venue": "Salle Pleyel"
-          },
-          "first_seen": "2026-09-01T13:15:20Z",
-          "public_id": "f315f0edca11775a",
-          "state_identity": "f315f0edca11775ad440645aba901b7b71686b6c6c53f81b86811a2a25da387d"
-        },
         {
           "event": {
             "announced_at": null,
@@ -94548,14 +94238,18 @@
             "genre_public": "R&B / Soul / Funk",
             "genre_source": "Salle Pleyel",
             "genres_public": null,
-            "headliner": "EMELI SANDE",
-            "identity_aliases": null,
+            "headliner": "Emeli Sandé",
+            "identity_aliases": [
+              "EMELI SANDE"
+            ],
             "image_source": "Salle Pleyel",
             "image_url": "https://www.sallepleyel.com/app/uploads/2026/09/EMELI-SANDE-SITE-717x1024-OK-333x483.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -95343,13 +95037,17 @@
             "genre_source": "Salle Pleyel",
             "genres_public": null,
             "headliner": "Loreena McKennitt",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "LOREENA MCKENNITT"
+            ],
             "image_source": "Salle Pleyel",
             "image_url": "https://www.sallepleyel.com/app/uploads/2026/05/LOREENA-SITE-OK-027-333x483.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Alias Production"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -97392,7 +97090,7 @@
           "state_identity": "f5c12e948f2e3ff6d86869592dac086d4e5221fcc624c9e14f1e3754f923f599"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Salle Pleyel"
     },
     "Stade de France": {
@@ -98388,58 +98086,11 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Stade de France"
     },
     "Sunset/Sunside": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-17",
-            "department": "75",
-            "event_title": "Erella \"Héritages\"",
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": "Chanson française",
-            "genre_evidence": [
-              {
-                "raw": "Chanson française",
-                "source": "Sunset/Sunside"
-              }
-            ],
-            "genre_method": "source_mapping",
-            "genre_public": "Chanson Française / Variétés",
-            "genre_source": "Sunset/Sunside",
-            "genres_public": null,
-            "headliner": "Erella",
-            "identity_aliases": [
-              "Erella \"Héritages\""
-            ],
-            "image_source": "Sunset/Sunside",
-            "image_url": "https://img.mapado.net/2026/7/2/6a4648f3b62fd-visuel-1.jpeg_thumbs/340-340.jpeg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": "Erella \"Héritages\"",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "21:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://billetterie.sunset-sunside.com/event/790317-erella-heritages",
-            "venue": "Sunset/Sunside — Sunside"
-          },
-          "first_seen": "2026-11-03T17:10:30Z",
-          "public_id": "c1329b76b8a4ee49",
-          "state_identity": "c1329b76b8a4ee49e11d7eb5b0d7bbbffb00f981515c242274da467d0448563e"
-        },
         {
           "event": {
             "announced_at": null,
@@ -107405,63 +107056,11 @@
           "state_identity": "52ccc4701545affc9eca1dd3d92768ace1bd79df699f0b8c0d737ab9721ddaeb"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Sunset/Sunside"
     },
     "Supersonic": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": [
-              "Antimoine",
-              "May The Queen"
-            ],
-            "date": "2026-12-17",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
-            "genres_public": null,
-            "headliner": "Tickles",
-            "identity_aliases": [
-              "Tickles + Antimoine + May The Queen",
-              "Tickles"
-            ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-12-02/4573b031-0dbf-4370-b736-8424b21371f3.jpg?rect=0%2C480%2C1920%2C1920",
-            "openers": null,
-            "performance_marker": null,
-            "performers": [
-              "Tickles",
-              "Antimoine",
-              "May The Queen"
-            ],
-            "promoters": [
-              "Supersonic"
-            ],
-            "raw_title": "Tickles + Antimoine + May The Queen",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "19:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://supersonic-club.fr/evenement/tickles-antimoine-may-the-queen-17th-dec-supersonic-paris-tickets/",
-            "venue": "Supersonic"
-          },
-          "first_seen": "2026-12-02T21:12:59Z",
-          "public_id": "0a205ac2ed61cfb8",
-          "state_identity": "0a205ac2ed61cfb8f51cb1eec14387771d11fd589c4896db836a864327205f12"
-        },
         {
           "event": {
             "announced_at": null,
@@ -109899,6 +109498,7 @@
             "performance_marker": null,
             "performers": null,
             "promoters": [
+              "Alias Production",
               "Supersonic"
             ],
             "raw_title": "Oscar Lindsey + paō",
@@ -110210,8 +109810,8 @@
             "genres_public": null,
             "headliner": "Girl In The Year Above",
             "identity_aliases": [
-              "Girl In The Year Above + Markéta Vostrá",
-              "Girl In The Year Above"
+              "Girl In The Year Above",
+              "Girl In The Year Above + Markéta Vostrá"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-11-20/abcb8c6e-a825-4914-9d3f-cb9aeeeec5e6.jpg?rect=0%2C1565%2C3822%2C3822",
@@ -110222,6 +109822,7 @@
               "Markéta Vostrá"
             ],
             "promoters": [
+              "Alias Production",
               "Supersonic"
             ],
             "raw_title": "Girl In The Year Above + Markéta Vostrá",
@@ -111748,7 +111349,7 @@
           "state_identity": "e6bfc357b4055091699757db7bcc3a4725152866e3bb65bf27de71fb0e269753"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Supersonic"
     },
     "U-Turn Touring": {
@@ -111803,7 +111404,7 @@
           "state_identity": "18f75479f16e8020c8a62da7d4eee79a00f21d63912fc044a5ec7aff2f0d45db"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "U-Turn Touring"
     },
     "Vedettes": {
@@ -111817,7 +111418,7 @@
             "co_headliners": null,
             "date": "2027-01-15",
             "department": "75",
-            "event_title": "Honk Gong : Release Party !",
+            "event_title": null,
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
@@ -111828,23 +111429,21 @@
             "genre_source": null,
             "genres_public": null,
             "headliner": "Honk Gong",
-            "identity_aliases": [
-              "Honk Gong : Release Party !"
-            ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-11-06/2e4ae2cf-88bf-417e-8823-d7a218c99441.jpg?rect=250%2C0%2C1000%2C1000",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": [
               "Vedettes"
             ],
-            "raw_title": "Honk Gong : Release Party !",
+            "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "19:30",
+            "start_time": null,
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": null,
             "ticket_url": "https://link.dice.fm/J47c55c1cacc",
             "venue": "Péniche Adélaïde"
           },
@@ -112458,10 +112057,10 @@
             ],
             "raw_title": "FINE",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "19:30",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://balchavaux.fr/agenda/fine",
             "venue": "Bal Chavaux"
           },
@@ -112827,10 +112426,10 @@
             ],
             "raw_title": "Lambrini Girls + Taqbir",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "19:30",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://www.elyseemontmartre.com/fr/programmation/lambrini-girls/",
             "venue": "Élysée Montmartre"
           },
@@ -112980,7 +112579,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Vedettes"
     },
     "VeryShow": {
@@ -115859,7 +115458,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "VeryShow"
     },
     "Zouave": {
@@ -116523,7 +116122,7 @@
           "state_identity": "e96c1d0fda86f8b9579182bfbfd454bea279d4a77166c480a7de5ee0cbc18b54"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Zouave"
     },
     "Élysée Montmartre": {
@@ -117349,7 +116948,7 @@
             "date": "2027-03-06",
             "department": "75",
             "event_title": "VIVE LA FÊTE + POTOCHKINE",
-            "event_type": null,
+            "event_type": "concert",
             "facebook_event_url": null,
             "festival_name": null,
             "genre": null,
@@ -117358,8 +116957,9 @@
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "mapped_bill_artists",
             "genres_public": null,
-            "headliner": "Vive la Fête",
+            "headliner": "Vive La Fête",
             "identity_aliases": [
+              "Vive La Fête",
               "VIVE LA FÊTE + POTOCHKINE",
               "Vive La Fête, Potochkine & Guest"
             ],
@@ -117368,11 +116968,11 @@
             "openers": null,
             "performance_marker": null,
             "performers": [
-              "Vive la Fête",
+              "Vive La Fête",
               "POTOCHKINE"
             ],
             "promoters": null,
-            "raw_title": "VIVE LA FÊTE + POTOCHKINE",
+            "raw_title": "Vive La Fête",
             "series_name": null,
             "sold_out": false,
             "start_time": "18:30",
@@ -118002,7 +117602,7 @@
             "date": "2027-04-13",
             "department": "75",
             "event_title": "EMMA RUTH RUNDLE + CINDER WELL",
-            "event_type": null,
+            "event_type": "concert",
             "facebook_event_url": null,
             "festival_name": null,
             "genre": null,
@@ -118013,8 +117613,8 @@
             "genres_public": null,
             "headliner": "Emma Ruth Rundle",
             "identity_aliases": [
-              "EMMA RUTH RUNDLE + CINDER WELL",
               "Emma Ruth Rundle",
+              "EMMA RUTH RUNDLE + CINDER WELL",
               "Emma Ruth Rundle & Cinder Well"
             ],
             "image_source": "Élysée Montmartre",
@@ -118026,7 +117626,7 @@
               "Cinder Well"
             ],
             "promoters": null,
-            "raw_title": "EMMA RUTH RUNDLE + CINDER WELL",
+            "raw_title": "Emma Ruth Rundle",
             "series_name": null,
             "sold_out": false,
             "start_time": "18:30",
@@ -118494,10 +118094,10 @@
             ],
             "raw_title": "Lambrini Girls + Taqbir",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "19:30",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://www.elyseemontmartre.com/fr/programmation/lambrini-girls/",
             "venue": "Élysée Montmartre"
           },
@@ -118608,7 +118208,7 @@
             "date": "2027-10-17",
             "department": "75",
             "event_title": null,
-            "event_type": null,
+            "event_type": "concert",
             "facebook_event_url": null,
             "festival_name": null,
             "genre": null,
@@ -118619,13 +118219,16 @@
             "genres_public": null,
             "headliner": "The Mission",
             "identity_aliases": [
+              "The Mission",
               "THE MISSION + GUEST"
             ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhXyQH9sDtSIq8apWJ-mIQCL26ypFRSpzi7RMoL_f9yE4fHnA3wZsuCG8OH5XmLivwCuKcvoQoeH7_kbqovHFy-TvSIUSHURmHGt0UN-v2f0YQ-Qwr-sV8Uem7viB7u6QU-Ga5y0Uft0F7r/s72-c-rw/The+Mission16112017_2.jpg",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "The Mission"
+            ],
             "promoters": null,
             "raw_title": "The Mission",
             "series_name": null,
@@ -118820,10 +118423,10 @@
           "state_identity": "b17be160cdf51b4b9dd4e4a2222d2a7356891f0f4c960b7279f9780ee487eb97"
         }
       ],
-      "last_successful_at": "2026-12-17T19:46:45Z",
+      "last_successful_at": "2026-12-18T00:43:27Z",
       "source_name": "Élysée Montmartre"
     }
   },
-  "updated_at": "2026-12-17T19:46:45Z",
+  "updated_at": "2026-12-18T00:43:27Z",
   "version": 1
 }
