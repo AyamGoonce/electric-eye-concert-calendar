@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -282,6 +282,16 @@ def main() -> int:
     print(json.dumps({"retainedIndexRecoveries": load_previous_recoveries(Path("archive-site/proof"), best)}))
     methods = {pid: "Retained index recovery" for pid in set(best) - original_ids}
 
+    # Reviewed exclusions apply to both fresh and retained payloads.
+    for pid, (rank, payload) in list(best.items()):
+        cleaned = filter_article_exclusions(payload)
+        if cleaned is None:
+            best.pop(pid)
+            methods.pop(pid, None)
+        elif cleaned is not payload:
+            best[pid] = (rank, cleaned)
+            methods[pid] = methods.get(pid, "Apps Script export") + " + reviewed exclusion"
+
     # The independent public artist index can recover a verified named artist
     # when the Apps Script identity resolver produced an EMPTY row. No READY
     # output is overwritten; artist identity requires title + Blogger label.
@@ -365,6 +375,16 @@ def main() -> int:
     for pid, payload in reviewed_theme_payloads(best, media_state).items():
         best[pid] = (best[pid][0], payload)
         methods[pid] = "Reviewed editorial theme"
+
+    # Reviewed exclusions apply to both fresh and retained payloads.
+    for pid, (rank, payload) in list(best.items()):
+        cleaned = filter_article_exclusions(payload)
+        if cleaned is None:
+            best.pop(pid)
+            methods.pop(pid, None)
+        elif cleaned is not payload:
+            best[pid] = (rank, cleaned)
+            methods[pid] = methods.get(pid, "Apps Script export") + " + reviewed exclusion"
 
     # Audit all outgoing Apple music and movie links, including recovered ones.
     # Preserve pre-existing READ links; no unverified book link is added.
