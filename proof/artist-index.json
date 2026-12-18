@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-18T11:40:44Z",
+  "generatedAt": "2026-12-18T15:50:51Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -17827,9 +17827,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
+        "Jesse ‘Ed’ Davis",
         "Jesse Ed Davis",
-        "Jesse \"Ed\" Davis",
-        "Jesse ‘Ed’ Davis"
+        "Jesse \"Ed\" Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21209,8 +21209,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -21609,8 +21609,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -24060,10 +24060,10 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee and Friends play Motörhead",
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -25644,8 +25644,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason's Saucerful of Secrets",
         "Nick Mason’s Saucerful of Secrets",
+        "Nick Mason's Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -28103,16 +28103,16 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L.",
         "P.I.L",
-        "PIL",
+        "P.I.L.",
         "PiL",
+        "PIL",
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
+        "Public Image Ltd",
         "Public Image, Ltd",
-        "Public Image, Ltd.",
-        "Public Image Ltd"
+        "Public Image, Ltd."
       ],
       "alternateSpellings": [],
       "members": [
@@ -35521,8 +35521,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E Street Band",
         "E-Street Band",
+        "E Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -37707,8 +37707,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
@@ -41878,6 +41878,45 @@
       "appleRecommendationRepair": {
         "url": "https://www.electriceyerock.com/2019/05/album-review-wildhearts-renaissance-men.html",
         "title": "Album Review: The Wildhearts - Renaissance Men"
+      }
+    },
+    "5991223662652039773": {
+      "excludedArtists": [
+        "Marvel",
+        "Black Sabbath",
+        "Manowar",
+        "Ozzy Osbourne"
+      ],
+      "identityEvidence": [
+        "Reviewed themed-playlist identity: Marvel is an editorial theme, not an artist subject",
+        "The article expressly excludes Black Sabbath's Iron Man and Manowar's Thor from the playlist concept; Ozzy Osbourne is not an article subject"
+      ],
+      "recommendationTheme": {
+        "label": "Marvel superheroes",
+        "mode": "THEME_PRIMARY",
+        "watchQueries": [
+          "Avengers",
+          "Iron Man",
+          "Black Panther"
+        ],
+        "maxWatchItems": 6,
+        "watchItems": [
+          {
+            "title": "Avengers",
+            "year": 2012,
+            "url": "https://tv.apple.com/fr/movie/avengers/umc.cmc.7i757ymuvffa02onn3uva0emx"
+          },
+          {
+            "title": "Iron Man",
+            "year": 2008,
+            "url": "https://tv.apple.com/fr/movie/iron-man/umc.cmc.219lnb4s678o8roez3o905h7r"
+          },
+          {
+            "title": "Black Panther",
+            "year": 2018,
+            "url": "https://tv.apple.com/fr/movie/black-panther/umc.cmc.53u1tdqk891nlpuvdh8ne00pb"
+          }
+        ]
       }
     }
   }
