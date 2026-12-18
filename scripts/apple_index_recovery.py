@@ -1272,6 +1272,11 @@ MEDIA_WORKS = {
 
 # Reviewed French Apple TV product URLs, verified against title and director.
 REVIEWED_TV = {
+    "ac dc": [
+        ("AC/DC - Live at Donington", "David Mallet", "Concert film", "https://tv.apple.com/fr/movie/acdc---live-at-donington/umc.cmc.5xo1tp3ogvsskd6lvctxghzk7"),
+        ("No Bull", "AC/DC", "Concert film", "https://tv.apple.com/fr/movie/no-bull/umc.cmc.vavufqyl92nlthkv7n4zlc50"),
+        ("AC/DC : Forever Young", "AC/DC", "Documentary portrait of the band", "https://tv.apple.com/fr/movie/acdc--forever-young/umc.cmc.1dwnsyujypg1pmbu2lp5568ff"),
+    ],
     "iron maiden": [
         ("Iron Maiden: Burning Ambition", "Malcolm Venville", "Documentary portrait of the band", "https://tv.apple.com/fr/movie/iron-maiden--burning-ambition/umc.cmc.7j9exupzbrt1ahsxcray4zmr"),
         ("Iron Maiden: Live After Death", "James Yukich", "Concert film", "https://tv.apple.com/fr/movie/iron-maiden-live-after-death/umc.cmc.5ty8k7wczviwkj9gofe915yc9"),
@@ -1442,6 +1447,14 @@ def affiliate_link(url, category):
     return urllib.parse.urlunsplit(("https", host, parsed.path, urllib.parse.urlencode(params), parsed.fragment))
 
 
+def distinctive_short_artist(name):
+    """Short names such as AC/DC and U2 are distinctive, unlike Yes or Air."""
+    key = normalize(name)
+    return 2 <= len(key) < 6 and bool(
+        re.search(r"[A-Za-z][/+&][A-Za-z]", name)
+        or (re.search(r"[A-Za-z]", name) and re.search(r"[0-9]", name)))
+
+
 def cross_media_item(row, name, entity, reviewed=None):
     title = str(row.get("trackName") or row.get("collectionName") or "")
     creator = str(row.get("artistName") or "")
@@ -1465,7 +1478,13 @@ def cross_media_item(row, name, entity, reviewed=None):
             return None
     elif entity == "movie":
         # Require explicit musical/film context, not a coincidental title.
-        if len(key) < 6 or not has(description, name):
+        if len(key) < 6:
+            literal = r"(?<![\w])" + re.escape(name) + r"(?![\w])"
+            if (not distinctive_short_artist(name) or not re.search(literal, title, re.I)
+                    or not re.search(literal, description, re.I)
+                    or not re.search(r"(?i)documentar|biograph|concert|live performance|spectacle", description)):
+                return None
+        elif not has(description, name):
             return None
         if not re.search(r"(?i)documentar|biograph|concert|musician|musicien|chanteur|singer|soundtrack|bande originale|compos|starring|interprete|interprète", description):
             return None
@@ -2030,6 +2049,33 @@ def query_genre_profiles(ids, *, fetch=get_text):
             if len(artists) == 1}
 
 
+_ARTIST_FILM_CONTEXT = re.compile(r"concert|documentar|biograph|live performance|film subject|performance", re.I)
+
+
+def has_artist_centred_film(key, cards, pools):
+    """Direct musical film evidence, not an incidental cast/song credit."""
+    if pools.get(key):
+        return True
+    # Reviewed French product IDs are already checked by an editor. A slow
+    # artwork refresh must not cause unrelated genre substitutes to appear.
+    if any(_ARTIST_FILM_CONTEXT.search(reason) for _, _, reason, _ in REVIEWED_TV.get(key, [])):
+        return True
+    for card in cards:
+        if normalize(card.get("mediaType")) not in {"film", "movie", "documentary", "concert film", "movie bundle"}:
+            continue
+        if card.get("discoverySource") in {"RELATED_ARTIST_FILM", "GENRE_ARTIST_FILM", "REVIEWED_THEME"}:
+            continue
+        title = normalize(card.get("title"))
+        context = normalize(card.get("relationshipContext"))
+        reason = card.get("relevanceReason") or ""
+        creator = normalize(card.get("creator"))
+        named = bool(re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])", title))
+        if named or (creator == key and _ARTIST_FILM_CONTEXT.search(reason)) or (
+                context.startswith(key + " ") and _ARTIST_FILM_CONTEXT.search(reason)):
+            return True
+    return False
+
+
 def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, profile_fetch=get_text,
                              now=None, max_profile_ids=8):
     """Transfer verified musical films between artists sharing a specific genre.
@@ -2176,8 +2222,6 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
             by_genre.setdefault(genre, []).append((key, cards))
     repairs = {}
     for pid, (_, old) in best.items():
-        if pid in REVIEWED_THEMES:
-            continue
         primary = {normalize(n): aid for n, aid in verified_artist_ids(old).items()}
         article = by_pid.get(pid, {})
         # Explicit article genre labels have precedence. Fall back to the
@@ -2192,12 +2236,18 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
                 if n in identities and identities[n][0] == aid:
                     inferred.update(profiles[n])
             genres = _specific_genres(article_genres | inferred, parents, roots)
-        if not genres:
-            continue
         excluded = article_excluded_names(pid)
         old_watch = [i for g in old.get("categories", []) if g.get("category") == "WATCH" for i in g.get("items", [])]
-        # Recompute genre cards from direct sources, never feed them forward.
-        direct = [i for i in old_watch if i.get("discoverySource") != "GENRE_ARTIST_FILM"]
+        # Remove stale genre cards even when an article loses eligibility.
+        direct = [i for i in old_watch if i.get("discoverySource") != "GENRE_ARTIST_FILM"
+                  and i.get("recommendationProvenance") != "GENRE_ARTIST_FILM"]
+        # Broad style labels are not strong artist-to-artist relationships.
+        # Genre peer films are a fallback for specific scenes/subgenres only,
+        # and never compete with an available artist-centred film catalogue.
+        genres = genres - _BROAD_PEER_GENRES
+        if pid in REVIEWED_THEMES or any(
+                has_artist_centred_film(n, direct, film_pools) for n in primary):
+            genres = set()
         seen = {card_key(i) for i in direct}
         found = {}
         for genre in sorted(genres):
@@ -2208,7 +2258,7 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
                 for cid, card in cards.items():
                     if cid in seen:
                         continue
-                    score = 45 if genre in _BROAD_PEER_GENRES else 68
+                    score = 68
                     reason = "Shared musical genre: " + display.get(genre, genre) + " — " + name
                     candidate = dict(card, creator=name, relevanceScore=score, relevanceTier="CLOSELY_RELATED",
                                      relevanceReason=reason, relationshipContext=reason,
@@ -2216,18 +2266,19 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
                                      recommendationProvenance="GENRE_ARTIST_FILM")
                     if cid not in found or found[cid]["relevanceScore"] < score:
                         found[cid] = candidate
-        if not found and direct == old_watch:
-            continue
-        # Film discovery should not be hidden behind dozens of short music
-        # videos. Preserve the order of every existing full-length film,
-        # then genre films, then the original music-video cards.
+        # Primary and editorial films first, then documented relationships,
+        # then specific genre fallback, then original music videos.
         films = [i for i in direct if normalize(i.get("mediaType")) in {"film", "movie", "documentary", "movie bundle", "concert film"}]
         videos = [i for i in direct if i not in films]
-        rows = merge_cards(films, sorted(found.values(), key=lambda c: (-c["relevanceScore"], c.get("creator", ""), c.get("title", ""))), videos) if found else direct
+        contextual = [i for i in films if i.get("discoverySource") in {"RELATED_ARTIST_FILM", "REVIEWED_GENRE"}]
+        own = [i for i in films if i not in contextual]
+        rows = merge_cards(own, contextual, sorted(found.values(), key=lambda c: (-c["relevanceScore"], c.get("creator", ""), c.get("title", ""))), videos)
+        if rows == old_watch:
+            continue
         groups = [g for g in old.get("categories", []) if g.get("category") != "WATCH"]
         if rows:
             groups.append({"category": "WATCH", "items": rows})
-        if groups and groups != old.get("categories"):
+        if groups != old.get("categories"):
             repairs[pid] = dict(old, categories=groups)
     print(json.dumps({"genrePeerProfiles": sum(bool(g) for g in profiles.values()), "genrePeerFilmArtists": len(film_pools),
                       "genrePeerArticles": len(repairs), "genreProfileLookups": len(selected) if profile_fetch is not None else 0}))
@@ -2328,7 +2379,7 @@ def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None,
         for name, aid in verified_artist_ids(payload).items():
             if normalize(name) in article_excluded_names(pid):
                 continue
-            if len(normalize(name)) >= 5 or normalize(name) in MEDIA_WORKS or normalize(name) in REVIEWED_TV:
+            if len(normalize(name)) >= 5 or distinctive_short_artist(name) or normalize(name) in MEDIA_WORKS or normalize(name) in REVIEWED_TV:
                 names.setdefault(normalize(name), name)
                 name_ids.setdefault(normalize(name), set()).add(aid)
     names = {key: name for key, name in names.items() if len(name_ids[key]) == 1}
@@ -2339,7 +2390,7 @@ def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None,
         for term, entity, reviewed in specs:
             qkey = "|".join((key, entity, normalize(term)))
             if entity == "movie":
-                qkey += "|v3"
+                qkey += "|v4-short" if distinctive_short_artist(name) else "|v3"
             entry = state.get(qkey, {})
             if now >= entry.get("retryAt", 0):
                 pending_queries.append((entry.get("retryAt", 0), key, name, term, entity, reviewed, qkey))

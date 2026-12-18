@@ -584,7 +584,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
                     "canonicalAppleUrl":"https://tv.apple.com/fr/movie/test/"+tv,
                     "url":"https://tv.apple.com/fr/movie/test/"+tv,
                     "artworkUrl":"https://is1-ssl.mzstatic.com/image/art.jpg"}
-        direct = film("umc.cmc.1111111111111111111111","Saxon Film")
+        direct = dict(film("umc.cmc.1111111111111111111111","Saxon Video"), mediaType="music-video")
         tv = "umc.cmc.2222222222222222222222"
         unrelated = "umc.cmc.3333333333333333333333"
         no_art = "umc.cmc.4444444444444444444444"
@@ -598,14 +598,58 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         result = enrich_genre_artist_films(best,state,index,profile_fetch=None,now=10)
         self.assertEqual(set(result),{"1"})
         cards = result["1"]["categories"][-1]["items"]
-        self.assertEqual([i["title"] for i in cards],["Saxon Film","Iron Maiden Concert"])
-        self.assertIn("NWOBHM",cards[1]["relationshipContext"])
-        self.assertEqual(cards[1]["discoverySource"],"GENRE_ARTIST_FILM")
+        self.assertEqual([i["title"] for i in cards],["Iron Maiden Concert","Saxon Video"])
+        self.assertIn("NWOBHM",cards[0]["relationshipContext"])
+        self.assertEqual(cards[0]["discoverySource"],"GENRE_ARTIST_FILM")
         self.assertEqual(result["1"]["subject"],best["1"][1]["subject"])
         self.assertEqual(result["1"]["identity"],best["1"][1]["identity"])
         # Repeated runs neither duplicate nor recursively propagate peer films.
         best["1"] = (None,result["1"])
         self.assertEqual(enrich_genre_artist_films(best,state,index,profile_fetch=None,now=20),{})
+        own_film = dict(film("umc.cmc.5555555555555555555555", "Saxon: Live"), creator="Saxon")
+        best["1"][1]["categories"][-1]["items"].append(own_film)
+        corrected = enrich_genre_artist_films(best,state,index,profile_fetch=None,now=21)
+        self.assertEqual([i["title"] for i in corrected["1"]["categories"][-1]["items"]],
+                         ["Saxon: Live", "Saxon Video"])
+
+
+    def test_broad_genre_not_enough_and_stale_peer_is_removed(self):
+        from scripts.apple_index_recovery import enrich_genre_artist_films
+        def article(pid, slug, name):
+            return {"pi":pid, "a":[slug], "t":name+" live", "l":[name,"Hard Rock"]}
+        articles=[article("1","band","Band One"),article("2","maiden","Iron Maiden")]
+        index={"articles":articles,"artists":{a["a"][0]:{"n":a["l"][0],"da":[i]}
+                   for i,a in enumerate(articles)}}
+        card={"category":"WATCH","mediaType":"Film","title":"Iron Maiden Film",
+              "url":"https://tv.apple.com/fr/movie/test/umc.cmc.1234567890123456789012",
+              "artworkUrl":"https://is1-ssl.mzstatic.com/image/art.jpg"}
+        peer=dict(card,discoverySource="GENRE_ARTIST_FILM")
+        def payload(name, aid, categories):
+            return {"subject":{"primaryArtists":[name]},"identity":{"level":"HIGH","artistId":aid},
+                    "categories":categories}
+        best={"1":(None,payload("Band One","1",[{"category":"WATCH","items":[peer]}])),
+              "2":(None,payload("Iron Maiden","2",[]))}
+        state={"filmgraph|2":{"films":{"umc.cmc.1234567890123456789012":["Film subject"]}},
+               "filmcard|umc.cmc.1234567890123456789012":{"card":card}}
+        result=enrich_genre_artist_films(best,state,index,profile_fetch=None,now=10)
+        self.assertEqual(result["1"]["categories"],[])
+        best["1"]=(None,result["1"])
+        self.assertNotIn("1",enrich_genre_artist_films(best,state,index,profile_fetch=None,now=20))
+
+    def test_acdc_short_name_requires_title_and_musical_context(self):
+        from scripts.apple_index_recovery import cross_media_item, reviewed_tv_items
+        row={"kind":"feature-movie","trackName":"AC/DC: Live at Donington",
+             "artistName":"David Mallet","trackId":123,
+             "trackViewUrl":"https://itunes.apple.com/fr/movie/id123",
+             "longDescription":"AC/DC in concert at Donington.",
+             "artworkUrl100":"https://is1-ssl.mzstatic.com/image/a.jpg"}
+        self.assertIsNotNone(cross_media_item(row,"AC/DC","movie"))
+        self.assertIsNone(cross_media_item(dict(row,trackName="Another film"),"AC/DC","movie"))
+        self.assertIsNone(cross_media_item(dict(row,longDescription="AC/DC electricity."),"AC/DC","movie"))
+        self.assertIsNone(cross_media_item(dict(row,trackName="Yes",longDescription="Yes in concert."),"Yes","movie"))
+        cards=reviewed_tv_items("AC/DC",state={},fetch=lambda _: '<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/art.jpg">',now=10)
+        self.assertEqual(len(cards),3)
+        self.assertTrue(all(c["artworkUrl"] for c in cards))
 
     def test_genre_profiles_use_exact_id_and_conservative_evidence(self):
         from scripts.apple_index_recovery import query_genre_profiles, enrich_genre_artist_films
