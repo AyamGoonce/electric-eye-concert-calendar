@@ -65,6 +65,53 @@ REVIEWED_ARTICLE_REPAIRS = {
 }
 
 
+def article_excluded_names(post_id):
+    return {normalize(name) for name in IDENTITY_OVERRIDES.get("articleOverrides", {})
+            .get(str(post_id), {}).get("excludedArtists", [])}
+
+
+def filter_article_exclusions(payload):
+    """Apply reviewed article-specific exclusions even to retained public rows."""
+    pid = str(payload.get("postId") or "")
+    excluded = article_excluded_names(pid)
+    if not excluded or pid in REVIEWED_THEMES:
+        return payload
+    subject = payload.get("subject") or {}
+    identity = payload.get("identity") or {}
+    names = subject.get("primaryArtists") or []
+    artist_ids = identity.get("artistIds") or {}
+    kept_names = [name for name in names if normalize(name) not in excluded]
+    kept_ids = {name: aid for name, aid in artist_ids.items()
+                if normalize(name) not in excluded}
+    excluded_ids = {str(aid) for name, aid in artist_ids.items()
+                    if normalize(name) in excluded and aid}
+    if names and not kept_names and identity.get("artistId"):
+        excluded_ids.add(str(identity["artistId"]))
+    # Never discard a verified ID shared with an allowed canonical name.
+    excluded_ids -= {str(aid) for aid in kept_ids.values() if aid}
+    groups = []
+    for group in payload.get("categories") or []:
+        items = [item for item in group.get("items") or []
+                 if normalize(item.get("creator")) not in excluded
+                 and str(item.get("appleArtistId") or "") not in excluded_ids]
+        if items:
+            groups.append(dict(group, items=items))
+    if not groups:
+        return None
+    if groups == payload.get("categories") and kept_names == names and kept_ids == artist_ids:
+        return payload
+    updated_identity = dict(identity)
+    if "artistIds" in updated_identity:
+        updated_identity["artistIds"] = kept_ids
+    if str(updated_identity.get("artistId") or "") in excluded_ids:
+        updated_identity.pop("artistId", None)
+    if updated_identity.get("level") == "INDEX_VERIFIED" and not (
+            kept_ids or updated_identity.get("artistId")):
+        updated_identity["level"] = "NONE"
+    return dict(payload, subject=dict(subject, primaryArtists=kept_names),
+                identity=updated_identity, categories=groups)
+
+
 def load_artist_terms(fetch=get_text) -> dict[str, str]:
     text = fetch(ARTIST_INDEX_URL).strip()
     prefix = "window.ElectricEyeArtistLookup=Object.freeze("
@@ -292,7 +339,7 @@ def recover_missing(best: dict, *, fetch=get_text, max_recovered=12) -> dict[str
         if post["id"] in best:
             continue
         artist = find_index_artist(post, terms)
-        if not artist:
+        if not artist or normalize(artist) in article_excluded_names(post["id"]):
             continue
         try:
             payload = generate_artist_payload(post, artist, fetch)
@@ -535,11 +582,14 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
         playlist = post.get("playlist", False) or "fridays-playlist" in post["url"].lower()
         if pid in best and not playlist:
             continue
-        old = best.get(pid, (None, {}))[1]
+        old = filter_article_exclusions(best.get(pid, (None, {}))[1]) or {}
         title = post.get("title") or old.get("title") or (old.get("subject") or {}).get("title") or " / ".join(post["names"])
         # Preserve any existing playlist items; only augment from corroborated
         # indexed artists. Do not claim session credits from a name alone.
-        names = post["names"][:24]
+        names = [name for name in post["names"]
+                 if normalize(name) not in article_excluded_names(pid)][:24]
+        if not names:
+            continue
         existing = [i for g in old.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])]
         covered = {normalize(i.get("creator")).removeprefix("the ") for i in existing}
         if playlist and old and all(normalize(n).removeprefix("the ") in covered for n in names):
@@ -658,24 +708,29 @@ def playlist_cited_names(post, artists, structural_labels=()):
                  "live", "ride", "seal", "spoon", "sugar", "trust", "winter", "yes"}
     def occurs(key, text):
         return bool(key and re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])", text))
+    excluded = article_excluded_names(post.get("id"))
     result = []
     for artist in artists:
         name = artist["canonicalName"]
         key = normalize(name)
-        if key in blocked:
+        if key in blocked or key in excluded:
             continue
-        terms = {normalize(n) for n in [name, *artist.get("aliases", [])]} - {""}
+        surfaces = [name, *artist.get("aliases", [])]
+        terms = {normalize(n) for n in surfaces} - {""}
         for term in terms:
-            if term in blocked:
+            if term in blocked or term in excluded:
                 continue
             if term in labels or occurs(term, title):
                 if term not in ambiguous or term in labels:
                     result.append(name)
                     break
             # A distinctive multiword name is useful even if cited once.
-            # Common single-word names need exact capitalization plus a
-            # music-context cue or an explicit artist label.
-            if len(term) >= 6 and term not in ambiguous and occurs(term, normalized_body):
+            # Single-word body matches require exact spelling/capitalization;
+            # especially ambiguous names also need a music-context cue.
+            if (len(term) >= 6 and term not in ambiguous and occurs(term, normalized_body)
+                    and (" " in term or any(normalize(surface) == term and re.search(
+                        r"(?<!\w)" + re.escape(surface) + r"(?!\w)", body)
+                        for surface in surfaces))):
                 result.append(name)
                 break
             if term in ambiguous and re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", body) and re.search(r"(?i)\b(?:recorded|played|album|track|song|worked|recording|sessions|with)\b[^.!?]{0,80}(?<!\w)" + re.escape(name) + r"(?!\w)", body):
@@ -686,7 +741,7 @@ def playlist_cited_names(post, artists, structural_labels=()):
     # directly by Apple; ambiguous catalogue matches remain rejected.
     for label in post.get("labels", []):
         key = normalize(label)
-        if key not in blocked and key not in known and len(key) >= 5 and (occurs(key, title) or occurs(key, normalized_body)):
+        if key not in blocked and key not in excluded and key not in known and len(key) >= 5 and (occurs(key, title) or occurs(key, normalized_body)):
             result.append(label)
             known.add(key)
     return list(dict.fromkeys(result))
