@@ -1,0 +1,88 @@
+name: Backfill Apple recommendations
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3,33 * * * *'
+  push:
+    branches: [supersonic-scraper]
+    paths:
+      - '.github/workflows/apple-recommendation-backfill.yml'
+      - 'scripts/apple_recommendation_backfill.py'
+permissions:
+  contents: write
+concurrency:
+  group: electric-eye-apple-backfill
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      checkpoint: ${{ steps.discover.outputs.checkpoint }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: supersonic-scraper
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: archive-site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate discovery and checkpoint safety
+        run: python -m unittest discover -s tests -p 'test_apple*py'
+      - name: Discover and checkpoint
+        id: discover
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          args=()
+          minutes=22
+          if [ "$EVENT" = push ]; then minutes=4; fi
+          if [ "$EVENT" = workflow_dispatch ]; then args+=(--restart); fi
+          python -u -m scripts.apple_recommendation_backfill discover --proof archive-site/proof --delta backfill-delta.json --minutes "$minutes" "${args[@]}"
+          if [ -f backfill-delta.json ]; then
+            echo "checkpoint=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "checkpoint=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.discover.outputs.checkpoint == 'true'
+        with:
+          name: apple-backfill-delta
+          path: backfill-delta.json
+          retention-days: 2
+
+  publish:
+    needs: discover
+    if: needs.discover.outputs.checkpoint == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: electric-eye-gh-pages-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: supersonic-scraper
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: archive-site
+      - uses: actions/download-artifact@v4
+        with:
+          name: apple-backfill-delta
+      - name: Merge checkpoint without overwriting concurrent changes
+        run: |
+          set -euo pipefail
+          python -m scripts.apple_recommendation_backfill publish --proof archive-site/proof --delta backfill-delta.json
+          cd archive-site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add proof/apple-recovery-queue.json proof/apple-cross-media-queue.json proof/apple-backfill-status.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Checkpoint historical Apple recommendation discovery"
+          git push origin HEAD:gh-pages

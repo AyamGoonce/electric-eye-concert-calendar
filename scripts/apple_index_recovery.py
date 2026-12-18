@@ -1232,7 +1232,7 @@ def recover_playlist_tracklists(best, playlist_posts, state, *, fetch=fetch_publ
     return repairs
 
 
-def fetch_playlist_posts(fetch=get_text, max_pages=6):
+def fetch_playlist_posts(fetch=get_text, max_pages=20):
     """Fetch full text for the explicitly labelled playlist archive."""
     seen = set()
     for label in ("Friday's Playlist", "Playlist", "Playlists"):
@@ -1540,7 +1540,7 @@ def query_film_graph(ids, genres, *, fetch=get_text):
     # Soundtrack-release credits are a separate optional query, so a slow
     # soundtrack join cannot discard the already retrieved direct film roles.
     bindings = data["results"]["bindings"]
-    if ids and fetch is get_text:
+    if ids and (fetch is get_text or getattr(fetch, "include_soundtracks", False)):
         soundtrack = """SELECT DISTINCT ?key ?tv ?role WHERE {
           VALUES ?key { """ + " ".join(json.dumps(i) for i in ids) + """ }
           ?artist wdt:P2850 ?key .
@@ -1548,11 +1548,15 @@ def query_film_graph(ids, genres, *, fetch=get_text):
           ?film wdt:P406 ?soundtrack ; wdt:P9586 ?tv .
           BIND("Soundtrack performer" AS ?role) }"""
         try:
-            request = urllib.request.Request("https://query.wikidata.org/sparql?" + urllib.parse.urlencode(
-                {"query": soundtrack, "format": "json"}), headers={"Accept": "application/sparql-results+json",
+            soundtrack_url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode(
+                {"query": soundtrack, "format": "json"})
+            if fetch is get_text:
+                request = urllib.request.Request(soundtrack_url, headers={"Accept": "application/sparql-results+json",
                     "User-Agent": "ElectricEyeMusicRecommendations/1.0 (https://www.electriceyerock.com)"})
-            with urllib.request.urlopen(request, timeout=8) as response:
-                bindings.extend(json.load(response)["results"]["bindings"])
+                with urllib.request.urlopen(request, timeout=8) as response:
+                    bindings.extend(json.load(response)["results"]["bindings"])
+            else:
+                bindings.extend(json.loads(fetch(soundtrack_url))["results"]["bindings"])
         except Exception as exc:
             print("Optional soundtrack graph unavailable:", repr(exc))
     valid_keys = set(ids) | {"genre:" + g for g in genres}
@@ -1847,12 +1851,12 @@ def discover_related_artists(best, state, *, fetch=get_text, now=None, max_ids=3
     return related
 
 
-def enrich_film_graph(best, state, *, graph_fetch=get_text, film_fetch=get_text, relationship_fetch=None, now=None, max_ids=8, max_films=14):
+def enrich_film_graph(best, state, *, graph_fetch=get_text, film_fetch=get_text, relationship_fetch=None, now=None, max_ids=8, max_films=14, max_relationship_ids=3):
     from concurrent.futures import ThreadPoolExecutor
     now = int(time.time()) if now is None else now
     associations = {}
     priorities = {}
-    related = discover_related_artists(best, state, fetch=(get_text if relationship_fetch is None and graph_fetch is get_text else relationship_fetch), now=now)
+    related = discover_related_artists(best, state, fetch=(get_text if relationship_fetch is None and graph_fetch is get_text else relationship_fetch), now=now, max_ids=max_relationship_ids)
     for pid, (_, payload) in sorted(best.items(), key=lambda p: p[1][1].get("url") or "", reverse=True):
         identities = verified_artist_ids(payload)
         excluded = article_excluded_names(pid)
@@ -2313,7 +2317,7 @@ def enrich_direct_catalogues(best, state, *, fetch=get_text, now=None, max_looku
     return repairs
 
 
-def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None):
+def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None, movies_first=False):
     now = int(time.time()) if now is None else now
     calls = 0
     changed = {}
@@ -2341,7 +2345,7 @@ def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None)
                 pending_queries.append((entry.get("retryAt", 0), key, name, term, entity, reviewed, qkey))
     # Unqueried artists and media types first; older retries cannot permanently
     # consume the budget ahead of the historical archive.
-    pending_queries.sort(key=lambda q: q[0])
+    pending_queries.sort(key=lambda q: (q[0], q[4] != "movie" if movies_first else False))
     for _, key, name, term, entity, reviewed, qkey in pending_queries[:max_lookups]:
         entry = state.get(qkey, {})
         calls += 1
