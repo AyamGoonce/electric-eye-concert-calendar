@@ -3383,10 +3383,14 @@
     },
     "5991223662652039773": {
       "excludedArtists": [
-        "Marvel"
+        "Marvel",
+        "Black Sabbath",
+        "Manowar",
+        "Ozzy Osbourne"
       ],
       "identityEvidence": [
-        "Reviewed themed-playlist identity: Marvel is an editorial theme, not an artist subject"
+        "Reviewed themed-playlist identity: Marvel is an editorial theme, not an artist subject",
+        "The article expressly excludes Black Sabbath's Iron Man and Manowar's Thor from the playlist concept; Ozzy Osbourne is not an article subject"
       ],
       "recommendationTheme": {
         "label": "Marvel superheroes",
