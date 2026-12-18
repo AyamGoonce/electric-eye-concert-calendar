@@ -74,7 +74,7 @@ def filter_article_exclusions(payload):
     """Apply reviewed article-specific exclusions even to retained public rows."""
     pid = str(payload.get("postId") or "")
     excluded = article_excluded_names(pid)
-    if not excluded or pid in REVIEWED_THEMES:
+    if not excluded:
         return payload
     subject = payload.get("subject") or {}
     identity = payload.get("identity") or {}
@@ -96,7 +96,7 @@ def filter_article_exclusions(payload):
                  and str(item.get("appleArtistId") or "") not in excluded_ids]
         if items:
             groups.append(dict(group, items=items))
-    if not groups:
+    if not groups and pid not in REVIEWED_THEMES:
         return None
     if groups == payload.get("categories") and kept_names == names and kept_ids == artist_ids:
         return payload
@@ -108,7 +108,8 @@ def filter_article_exclusions(payload):
     if updated_identity.get("level") == "INDEX_VERIFIED" and not (
             kept_ids or updated_identity.get("artistId")):
         updated_identity["level"] = "NONE"
-    return dict(payload, subject=dict(subject, primaryArtists=kept_names),
+    return dict(payload, subject=dict(subject, primaryArtists=kept_names,
+                                     playlistArtists=[n for n in subject.get("playlistArtists", []) if normalize(n) not in excluded]),
                 identity=updated_identity, categories=groups)
 
 
@@ -523,6 +524,70 @@ def repair_indexed_festivals(best: dict, *, fetch=get_text) -> dict[str, dict]:
 
 # Recover archive omissions without replacing healthy READY concert reviews.
 # Playlist evidence is kept separate from direct editorial subject identity.
+def verified_artist_ids(payload):
+    identity = payload.get("identity") or {}
+    if identity.get("level") not in {"HIGH", "INDEX_VERIFIED"}:
+        return {}
+    mapping = {str(n): str(a) for n, a in (identity.get("artistIds") or {}).items() if str(a).isdigit()}
+    names = (payload.get("subject") or {}).get("primaryArtists") or []
+    if len(names) == 1 and str(identity.get("artistId") or "").isdigit():
+        mapping.setdefault(names[0], str(identity["artistId"]))
+    return mapping
+
+
+def card_key(item):
+    url = urllib.parse.urlsplit(str(item.get("canonicalAppleUrl") or item.get("url") or ""))
+    path = url.path.rstrip("/")
+    stable = re.search(r"/(umc\.(?:cmc|cmr\.its\.bun)\.[a-z0-9]+|(?:id)?[0-9]+)$", path)
+    if stable:
+        return stable.group(1).removeprefix("id")
+    return path or str(item.get("stableId") or (normalize(item.get("title")), normalize(item.get("creator"))))
+
+
+def merge_cards(*groups, limit=36):
+    items, seen = [], set()
+    for rows in groups:
+        for i in rows:
+            key = card_key(i)
+            if key not in seen:
+                seen.add(key)
+                items.append(i)
+    return items[:limit]
+
+
+# Strong genre evidence only (title, label, explicit body mention).
+GENRE_ALIASES = {
+    "jazz": ("jazz", "jazz fusion", "jazz funk", "bebop", "hard bop"),
+    "funk": ("funk", "jazz funk", "funk music"),
+    "metal": ("heavy metal", "metal", "thrash metal", "death metal", "doom metal", "black metal"),
+    "punk": ("punk rock", "punk", "hardcore punk", "post punk"),
+    "blues": ("blues", "blues rock"),
+    "hip hop": ("hip hop", "rap"),
+    "soul": ("soul music", "soul", "r b soul funk"),
+    "rock": ("rock music", "rock and roll", "rock n roll", "rock"),
+    "electronic": ("electronic music", "electronica", "techno", "house music", "electronic"),
+    "country": ("country music", "country", "americana"),
+    "pop": ("pop music", "pop"),
+}
+
+def playlist_genres(article):
+    title = normalize(article.get("title"))
+    labels = {normalize(x) for x in article.get("labels") or []}
+    parser = _PlaylistText()
+    parser.feed(article.get("content") or "")
+    text = normalize(" ".join(parser.parts))
+    genres = []
+    for genre, aliases in GENRE_ALIASES.items():
+        for alias in aliases:
+            pattern = r"(?<![a-z0-9])" + re.escape(alias) + r"(?![a-z0-9])"
+            if alias in labels or re.search(pattern, title) or re.search(
+                r"(?:genre|idiom|music|style|scene|sound) (?:of |of the )?" + pattern + r"|" +
+                pattern + r" (?:genre|idiom|music|style|scene|sound)", text):
+                genres.append(genre)
+                break
+    return genres
+
+
 def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=None, playlist_posts=None):
     queue = queue if queue is not None else {}
     now = int(time.time()) if now is None else now
@@ -558,6 +623,8 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
                 p["playlist"] = True
                 p["title"] = article["title"]
                 p["names"] = list(dict.fromkeys(names + p["names"]))
+                p["citedNames"] = names
+                p["genres"] = playlist_genres(article)
         except Exception as exc:
             print("Full-text playlist discovery unavailable:", repr(exc))
     # Reviewed playlist subjects remain available even if the Blogger feed or
@@ -601,8 +668,10 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
     calls = 0
     for post in ordered:
         pid = post["id"]
-        # The editorial theme owns recommendations; do not reconstruct an artist shelf.
-        if pid in REVIEWED_THEMES or (best.get(pid, (None, {}))[1].get("identity") or {}).get("source") == "PLAYLIST_TRACKLIST":
+        # A playlist is strong evidence, not an exclusive recommendation mode.
+        old_payload = best.get(pid, (None, {}))[1]
+        has_tracks = (old_payload.get("identity") or {}).get("source") == "PLAYLIST_TRACKLIST"
+        if pid in REVIEWED_ARTICLE_REPAIRS:
             continue
         playlist = post.get("playlist", False) or "fridays-playlist" in post["url"].lower()
         if pid in best and not playlist:
@@ -611,14 +680,22 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
         title = post.get("title") or old.get("title") or (old.get("subject") or {}).get("title") or " / ".join(post["names"])
         # Preserve any existing playlist items; only augment from corroborated
         # indexed artists. Do not claim session credits from a name alone.
-        names = [name for name in post["names"]
+        # Only explicitly cited artists supplement a tracklist or a reviewed
+        # theme; stale index-only associations are not enough.
+        candidate_names = (post.get("citedNames", []) +
+                           IDENTITY_OVERRIDES.get("articleOverrides", {}).get(pid, {}).get("playlistArtists", [])
+                           if has_tracks or pid in REVIEWED_THEMES else post["names"])
+        names = [name for name in dict.fromkeys(candidate_names)
                  if normalize(name) not in article_excluded_names(pid)][:24]
         if not names:
             continue
         existing = [i for g in old.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])]
         covered = {normalize(i.get("creator")).removeprefix("the ") for i in existing}
         if playlist and old and all(normalize(n).removeprefix("the ") in covered for n in names):
-            continue
+            if not has_tracks or all(any(normalize(i.get("creator")).removeprefix("the ") == normalize(n).removeprefix("the ")
+                                    and i.get("recommendationProvenance") != "PLAYLIST_TRACKLIST"
+                                    for i in existing) for n in names):
+                continue
         pools = []
         ids = {}
         for name in names:
@@ -672,7 +749,7 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
             pools.append(rows)
         if not pools:
             continue
-        if playlist and existing:
+        if playlist and existing and not has_tracks:
             for creator in sorted(covered):
                 if not any(normalize(n).removeprefix("the ") == creator for n in ids):
                     rows = [i for i in existing if normalize(i.get("creator")).removeprefix("the ") == creator]
@@ -691,11 +768,18 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
                 if key not in seen:
                     seen.add(key)
                     combined.append(item)
-        categories = [{"category": "LISTEN", "items": combined[:24]}]
+        if has_tracks:
+            combined = merge_cards(existing, combined[:12], limit=36)
+            ids = dict((old.get("identity") or {}).get("artistIds") or {}, **ids)
+        else:
+            combined = combined[:24]
+        categories = [{"category": "LISTEN", "items": combined}]
         categories.extend(g for g in old.get("categories", []) if g.get("category") != "LISTEN")
+        subject = dict(old.get("subject") or {}, title=title, primaryArtists=list(ids))
+        subject["genres"] = list(dict.fromkeys(subject.get("genres", []) + post.get("genres", [])))
+        identity = dict(old.get("identity") or {}, level="INDEX_VERIFIED", artistIds=ids)
         repairs[pid] = dict(old, schemaVersion=1, postId=pid, title=title, url=post["url"], storefront="FR",
-                            subject={"title": title, "primaryArtists": list(ids), "people": []},
-                            identity={"level": "INDEX_VERIFIED", "artistIds": ids}, categories=categories)
+                            subject=subject, identity=identity, categories=categories)
     print(json.dumps({"archiveLookups": calls, "queueEntries": len(queue)}))
     return repairs
 
@@ -928,7 +1012,7 @@ def parse_public_playlist_tracks(html, playlist_id):
 
 def playlist_tracklist_payload(article, tracks, old, limit=24):
     pid = str(article["id"])
-    if pid in REVIEWED_THEMES or pid in REVIEWED_ARTICLE_REPAIRS:
+    if pid in REVIEWED_ARTICLE_REPAIRS:
         return None
     excluded = article_excluded_names(pid)
     # Editorially named artists first, then one album per distinct artist
@@ -938,10 +1022,13 @@ def playlist_tracklist_payload(article, tracks, old, limit=24):
     priorities.update(normalize(n) for n in IDENTITY_OVERRIDES.get("articleOverrides", {}).get(pid, {}).get("playlistArtists", []))
     groups = {}
     seen = set()
+    all_ids = {}
     for track in tracks:
         artists = track.get("artists") or []
         if not artists or any(normalize(a["name"]) in excluded for a in artists):
             continue
+        for a in artists:
+            all_ids.setdefault(a["name"], a["id"])
         artist = next((a for a in artists if normalize(a["name"]) in priorities), artists[0])
         if track["albumId"] in seen:
             continue
@@ -983,9 +1070,21 @@ def playlist_tracklist_payload(article, tracks, old, limit=24):
     if not items:
         return None
     title = article.get("title") or old.get("title") or (old.get("subject") or {}).get("title") or ""
+    # Preserve independently verified title/body artist albums, but not
+    # unrelated or previously generated tracklist cards after a playlist edit.
+    old_ids = verified_artist_ids(old)
+    extras = [i for g in old.get("categories", []) if g.get("category") == "LISTEN"
+              for i in g.get("items", []) if i.get("recommendationProvenance") not in {"PLAYLIST_TRACKLIST", "THEME_LISTEN", "GENRE_LISTEN"}
+              and normalize(i.get("creator")) not in excluded
+              and str(i.get("appleArtistId") or "") in set(old_ids.values())]
+    ids.update({n: aid for n, aid in old_ids.items() if normalize(n) not in excluded})
+    primary = list(ids)
+    all_ids.update(ids)
+    items = merge_cards(items, extras, limit=36)
     return dict(old, schemaVersion=1, postId=pid, title=title, url=article["url"], storefront="FR",
-                subject={"title": title, "primaryArtists": list(ids), "people": []},
-                identity={"level": "INDEX_VERIFIED", "source": "PLAYLIST_TRACKLIST", "artistIds": ids},
+                subject=dict(old.get("subject") or {}, title=title, primaryArtists=primary,
+                             playlistArtists=list(all_ids), genres=article.get("genres", [])),
+                identity={"level": "INDEX_VERIFIED", "source": "PLAYLIST_TRACKLIST", "artistIds": all_ids},
                 categories=[{"category": "LISTEN", "items": items}] +
                 [g for g in old.get("categories", []) if g.get("category") != "LISTEN"])
 
@@ -1002,13 +1101,13 @@ def recover_playlist_tracklists(best, playlist_posts, state, *, fetch=fetch_publ
         refs = playlist_ids_from_html(article.get("content"))
         if refs and article.get("url"):
             names = playlist_cited_names(article, [{"canonicalName": n} for n in REVIEWED_ARTISTS])
-            associations[pid] = {"id": pid, "title": article["title"], "url": article["url"], "refs": refs, "names": names}
+            associations[pid] = {"id": pid, "title": article["title"], "url": article["url"], "refs": refs, "names": names, "genres": playlist_genres(article)}
         else:
             associations.pop(pid, None)
     # New/unseen playlists before refreshes; newest first, with the reviewed
     # jazz-funk test case prioritized until cached.
     articles = [a for pid, a in associations.items() if (pid in current or pid in best)
-                and pid not in REVIEWED_THEMES and pid not in REVIEWED_ARTICLE_REPAIRS]
+                and pid not in REVIEWED_ARTICLE_REPAIRS]
     articles.sort(key=lambda a: a["url"], reverse=True)
     articles.sort(key=lambda a: (0 if a["id"] == "2073130613575012966" and
                                   not all(entries.get(ref, {}).get("tracks") for ref in a["refs"]) else
@@ -1083,6 +1182,16 @@ REVIEWED_TV = {
         ("Madame X", "Madonna", "Documentary portrait of the 2019–2020 concert tour", "https://tv.apple.com/fr/movie/madame-x/umc.cmc.6mvsrddp8okldc8mcd4s5shwa"),
         ("Rebel Heart Tour", "Madonna", "Full concert film", "https://tv.apple.com/fr/movie/rebel-heart-tour/umc.cmc.5hzq9ek3nsa1gi43yy9vv21or"),
         ("Madame X presents: Madame Xtra Q&A", "Madonna", "Documentary companion and artist interview", "https://tv.apple.com/fr/movie/madame-x-presents-madame-xtra-qa/umc.cmc.3wgxlqhovfzrtcajkqz36144e"),
+        ("Madonna: The MDNA Tour", "Madonna", "Full concert film", "https://tv.apple.com/fr/movie/madonna-the-mdna-tour/umc.cmc.4c7xyiir52kq11ra3x9y8upw9"),
+        ("Recherche, Susan désespérément", "Susan Seidelman", "Cast credit", "https://tv.apple.com/fr/movie/recherche-susan-desesperement/umc.cmc.3945xyl5kcziq44txzssvs0jc"),
+        ("Dick Tracy", "Warren Beatty", "Cast credit", "https://tv.apple.com/fr/movie/dick-tracy/umc.cmc.4p5osbh4u04o3e8dgm5rftxzz"),
+        ("Une équipe hors du commun", "Penny Marshall", "Cast credit", "https://tv.apple.com/fr/movie/une-equipe-hors-du-commun/umc.cmc.2ep1vwlxkikhdettd106s2qhc"),
+    ],
+    "miles davis": [("Ascenseur pour l'échafaud", "Louis Malle", "Film composer", "https://tv.apple.com/fr/movie/ascenseur-pour-lechafaud/umc.cmc.6tz16nw8t9qwmcerehh280xns")],
+    "herbie hancock": [
+        ("Blow Up", "Michelangelo Antonioni", "Film composer", "https://tv.apple.com/fr/movie/blow-up/umc.cmc.6jmno4toih5j4pf6j50k6vbto"),
+        ("Colors", "Dennis Hopper", "Film composer", "https://tv.apple.com/fr/movie/colors/umc.cmc.46tu77meuc4fowlontm6ay991"),
+        ("Valérian et la Cité des Mille Planètes", "Luc Besson", "Cast credit", "https://tv.apple.com/fr/movie/valerian-et-la-cite-des-mille-planetes/umc.cmc.24ee4hmu56fkncq2gt379m03a"),
     ],
     "bob dylan": [
         ("Un Parfait Inconnu", "James Mangold", "Biographical film", "https://tv.apple.com/fr/movie/un-parfait-inconnu/umc.cmc.we0jdzdewvmgozco5vku821q"),
@@ -1136,7 +1245,7 @@ def apple_reviewed_artwork(url, state, *, fetch=get_text, now=None):
 
 
 def reviewed_theme_payloads(best, state, *, fetch=get_text, now=None):
-    """Reviewed theme is authoritative over archive, playlist and artist recovery."""
+    """Merge reviewed theme items ahead of independently verified evidence."""
     repaired = {}
     for pid, theme in REVIEWED_THEMES.items():
         if pid not in best:
@@ -1148,6 +1257,8 @@ def reviewed_theme_payloads(best, state, *, fetch=get_text, now=None):
             if item.get("artworkUrl")
         }
         groups = []
+        clean = filter_article_exclusions(old) or {}
+        existing = {g["category"]: g["items"] for g in clean.get("categories", [])}
         for category, field in (("LISTEN", "listenItems"), ("WATCH", "watchItems")):
             items = []
             seen = set()
@@ -1175,13 +1286,23 @@ def reviewed_theme_payloads(best, state, *, fetch=get_text, now=None):
                               "storefront": "FR", "relevanceTier": "DIRECT", "relevanceScore": 130,
                               "relevanceReason": reason, "relationshipContext": reason,
                               "recommendationProvenance": "THEME_" + category, "discoverySource": "REVIEWED_THEME"})
-            if items:
-                groups.append({"category": category, "items": items})
+            retained = [i for i in existing.get(category, [])
+                        if i.get("recommendationProvenance") not in {"THEME_LISTEN", "THEME_WATCH"}
+                        and (category != "LISTEN" or str(i.get("appleArtistId") or "") in set(verified_artist_ids(clean).values())
+                             or i.get("recommendationProvenance") == "GENRE_LISTEN")]
+            merged = merge_cards(items, retained, limit=40 if category == "LISTEN" else 36)
+            if merged:
+                groups.append({"category": category, "items": merged})
+        groups.extend(g for g in clean.get("categories", []) if g.get("category") not in {"LISTEN", "WATCH"})
         if groups:
             title = (old.get("subject") or {}).get("title") or old.get("title") or ""
-            repaired[pid] = dict(old, subject={"title": title, "primaryArtists": [], "people": []},
-                                 identity={"level": "THEME_VERIFIED", "artistId": None},
-                                 categories=groups)
+            identity = dict(clean.get("identity") or {})
+            if not verified_artist_ids(clean):
+                identity = {"level": "THEME_VERIFIED", "artistId": None}
+            identity["editorialTheme"] = theme["label"]
+            repaired[pid] = dict(old, subject=dict(clean.get("subject") or {}, title=title,
+                                 primaryArtists=(clean.get("subject") or {}).get("primaryArtists", [])),
+                                 identity=identity, categories=groups)
     return repaired
 
 
@@ -1192,7 +1313,7 @@ def reviewed_tv_items(name, *, state=None, fetch=get_text, now=None):
                        "title": title, "creator": director, "mediaType": "Film",
                        "canonicalAppleUrl": url, "url": affiliate_link(url, "WATCH"),
                        "artworkUrl": apple_reviewed_artwork(url, state, fetch=fetch, now=now) if state is not None else "", "storefront": "FR", "relevanceTier": "DIRECT",
-                       "relevanceScore": 99, "relevanceReason": reason,
+                       "relevanceScore": 123 if re.search(r"concert|documentary|biographical", reason, re.I) else 102, "relevanceReason": reason,
                        "relationshipContext": name + ": " + reason,
                        "discoverySource": "REVIEWED_APPLE_TV"})
     return result
@@ -1269,6 +1390,244 @@ def cross_media_item(row, name, entity, reviewed=None):
             "relationshipContext": name + ": " + reason, "discoverySource": "CROSS_MEDIA"}
 
 
+# Verified film relationships keyed by Apple Music artist ID, rather than a
+# potentially ambiguous artist-name search. The French Apple TV product page
+# must also resolve and supply artwork before a film is eligible.
+FILM_ROLE_RANK = {"Film subject": 120, "Performance": 116, "Film composer": 105, "Soundtrack performer": 103, "Cast credit": 100}
+GENRE_TV = {
+    "jazz": [
+        ("Blue Note Records: Beyond the Notes", "Sophie Huber", "Jazz label documentary", "https://tv.apple.com/fr/movie/blue-note-records/umc.cmc.2z4g3qsntd81m01sk5yf5mol7"),
+        ("Marcus", "Patrick Savey", "Jazz and fusion documentary", "https://tv.apple.com/fr/movie/marcus/umc.cmc.4s041cdjuehmz7xlucyj522bp"),
+    ],
+    "punk": [("StreetPunk: The Movie", "Stuart Newman", "British punk scene documentary", "https://tv.apple.com/fr/movie/streetpunk-the-movie/umc.cmc.a2shqfo6m15xxlicmox5lbbs")],
+    "hip hop": [("Mixtape", "", "Hip-hop documentary", "https://tv.apple.com/fr/movie/mixtape/umc.cmc.c2rxrj1r12u0dcdu6xhzmbrg"),
+                ("808", "", "Hip-hop and electronic music documentary", "https://tv.apple.com/fr/movie/808/umc.cmc.5tsjwlv888qfbelx9hcq8tufg")],
+    "electronic": [("808", "", "Electronic music documentary", "https://tv.apple.com/fr/movie/808/umc.cmc.5tsjwlv888qfbelx9hcq8tufg")],
+    "blues": [("Carlos", "", "Film about a pioneer of blues, jazz and rock fusion", "https://tv.apple.com/fr/movie/carlos/umc.cmc.qn4rge8ukpyv5454u6t5mpm2")],
+}
+
+
+def query_film_graph(ids, genres, *, fetch=get_text):
+    ids = list(dict.fromkeys(str(i) for i in ids if str(i).isdigit()))
+    genres = list(dict.fromkeys(g for g in genres if g in GENRE_ALIASES))
+    values = " ".join(json.dumps(i) for i in ids)
+    gvalues = " ".join(json.dumps(g) + "@en" for g in genres)
+    branches = []
+    if ids:
+        branches.append('''{ VALUES ?key { ''' + values + ''' }
+          ?artist wdt:P2850 ?key .
+          VALUES (?relation ?role) { (wdt:P161 "Cast credit") (wdt:P86 "Film composer")
+                  (wdt:P921 "Film subject") (wdt:P175 "Performance") }
+          ?film ?relation ?artist ; wdt:P9586 ?tv . }''')
+    if genres:
+        branches.append('''{ VALUES ?genreLabel { ''' + gvalues + ''' }
+          ?genre rdfs:label ?genreLabel .
+          ?film wdt:P921 ?genre ; wdt:P9586 ?tv .
+          BIND(CONCAT("genre:", STR(?genreLabel)) AS ?key)
+          BIND("Film subject" AS ?role) }''')
+    if not branches:
+        return []
+    query = "SELECT DISTINCT ?key ?tv ?role WHERE { " + " UNION ".join(branches) + " } LIMIT 600"
+    url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": query, "format": "json"})
+    if fetch is get_text:
+        request = urllib.request.Request(url, headers={"Accept": "application/sparql-results+json",
+                    "User-Agent": "ElectricEyeMusicRecommendations/1.0 (https://www.electriceyerock.com)"})
+        with urllib.request.urlopen(request, timeout=25) as response:
+            data = json.load(response)
+    else:
+        data = json.loads(fetch(url))
+    # Soundtrack-release credits are a separate optional query, so a slow
+    # soundtrack join cannot discard the already retrieved direct film roles.
+    bindings = data["results"]["bindings"]
+    if ids and fetch is get_text:
+        soundtrack = """SELECT DISTINCT ?key ?tv ?role WHERE {
+          VALUES ?key { """ + " ".join(json.dumps(i) for i in ids[:3]) + """ }
+          ?artist wdt:P2850 ?key .
+          ?soundtrack wdt:P175 ?artist .
+          ?film wdt:P406 ?soundtrack ; wdt:P9586 ?tv .
+          BIND("Soundtrack performer" AS ?role) } LIMIT 100"""
+        try:
+            request = urllib.request.Request("https://query.wikidata.org/sparql?" + urllib.parse.urlencode(
+                {"query": soundtrack, "format": "json"}), headers={"Accept": "application/sparql-results+json",
+                    "User-Agent": "ElectricEyeMusicRecommendations/1.0 (https://www.electriceyerock.com)"})
+            with urllib.request.urlopen(request, timeout=8) as response:
+                bindings.extend(json.load(response)["results"]["bindings"])
+        except Exception as exc:
+            print("Optional soundtrack graph unavailable:", repr(exc))
+    valid_keys = set(ids) | {"genre:" + g for g in genres}
+    return [(row["key"]["value"], row["tv"]["value"], row["role"]["value"])
+            for row in bindings
+            if row["key"]["value"] in valid_keys and row["role"]["value"] in FILM_ROLE_RANK
+            and re.fullmatch(r"umc\.cmc\.[a-z0-9]{15,32}", row["tv"]["value"])]
+
+
+def verify_french_film(tv_id, *, fetch=get_text):
+    if not re.fullmatch(r"umc\.cmc\.[a-z0-9]{15,32}", tv_id):
+        return None
+    url = "https://tv.apple.com/fr/movie/" + tv_id
+    if fetch is get_text:
+        request = urllib.request.Request(url, headers={"Accept": "text/html", "User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(request, timeout=12) as response:
+            url = response.geturl()
+            html = response.read(4 * 1024 * 1024).decode("utf-8", errors="replace")
+    else:
+        html = fetch(url)
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.hostname != "tv.apple.com" or not parsed.path.startswith("/fr/movie/") or not parsed.path.endswith("/" + tv_id):
+        return None
+    class Metadata(_AppleArtwork):
+        def __init__(self):
+            super().__init__()
+            self.title = ""
+        def handle_starttag(self, tag, attrs):
+            super().handle_starttag(tag, attrs)
+            if tag == "meta" and dict(attrs).get("property") == "og:title":
+                self.title = (dict(attrs).get("content") or "").split(" - Apple")[0].strip()
+    parser = Metadata()
+    parser.feed(html)
+    if not parser.title or not parser.image or normalize(parser.title) in {"apple tv", "apple"}:
+        return None
+    return {"stableId": tv_id, "category": "WATCH", "title": parser.title, "mediaType": "Film",
+            "canonicalAppleUrl": url, "url": affiliate_link(url, "WATCH"), "artworkUrl": parser.image,
+            "storefront": "FR", "relevanceTier": "DIRECT", "discoverySource": "VERIFIED_FILM_GRAPH"}
+
+
+def enrich_genre_music(best, limit=6):
+    pools = {}
+    for pid, (_, payload) in best.items():
+        genres = (payload.get("subject") or {}).get("genres") or []
+        if not genres:
+            continue
+        tracks = [i for g in payload.get("categories", []) if g.get("category") == "LISTEN"
+                  for i in g.get("items", []) if i.get("recommendationProvenance") == "PLAYLIST_TRACKLIST"]
+        for genre in genres:
+            pools.setdefault(genre, []).extend((pid, i) for i in tracks)
+    repairs = {}
+    for pid, (_, payload) in best.items():
+        genres = (payload.get("subject") or {}).get("genres") or playlist_genres(payload)
+        current = [i for g in payload.get("categories", []) if g.get("category") == "LISTEN"
+                   for i in g.get("items", []) if i.get("recommendationProvenance") != "GENRE_LISTEN"]
+        keys = {card_key(i) for i in current}
+        used_artists = {normalize(i.get("creator")) for i in current}
+        additions = []
+        for genre in genres:
+            for source, item in pools.get(genre, []):
+                name = normalize(item.get("creator"))
+                if source == pid or card_key(item) in keys or name in used_artists or name in article_excluded_names(pid):
+                    continue
+                additions.append(dict(item, recommendationProvenance="GENRE_LISTEN",
+                                      relevanceTier="CLOSELY_RELATED", relevanceScore=65,
+                                      relevanceReason="Featured in another verified " + genre + " playlist",
+                                      relationshipContext="Shared musical genre"))
+                keys.add(card_key(item))
+                used_artists.add(name)
+                if len(additions) >= limit:
+                    break
+            if len(additions) >= limit:
+                break
+        if additions:
+            rows = merge_cards(current, additions, limit=46)
+            repairs[pid] = dict(payload, categories=[{"category": "LISTEN", "items": rows}] +
+                                [g for g in payload.get("categories", []) if g.get("category") != "LISTEN"])
+    return repairs
+
+
+def enrich_film_graph(best, state, *, graph_fetch=get_text, film_fetch=get_text, now=None, max_ids=8, max_films=14):
+    from concurrent.futures import ThreadPoolExecutor
+    now = int(time.time()) if now is None else now
+    associations = {}
+    priorities = {}
+    for pid, (_, payload) in sorted(best.items(), key=lambda p: p[1][1].get("url") or "", reverse=True):
+        identities = verified_artist_ids(payload)
+        excluded = article_excluded_names(pid)
+        identities = {n: a for n, a in identities.items() if normalize(n) not in excluded}
+        genre_names = (payload.get("subject") or {}).get("genres") or playlist_genres(payload)
+        keys = {a: n for n, a in identities.items()}
+        keys.update({"genre:" + g: g for g in genre_names if g in GENRE_ALIASES})
+        if not keys:
+            continue
+        associations[pid] = keys
+        for key, name in keys.items():
+            priorities.setdefault(key, (0 if normalize(name) in {"madonna", "miles davis", "herbie hancock", "donald byrd", "roy ayers"} else 1, len(priorities)))
+    eligible = [k for k in sorted(priorities, key=priorities.get)
+                if now >= state.get("filmgraph|" + k, {}).get("retryAt", 0)]
+    # Exact Apple-ID join is fast; genre label joins on the public endpoint
+    # are too slow for scheduled production. Genre discovery instead uses
+    # reviewed documentaries and verified albums from genre-matched playlists.
+    selected = [k for k in eligible if k.isdigit()][:max_ids]
+    if selected:
+        try:
+            rows = query_film_graph([k for k in selected if not k.startswith("genre:")],
+                                    [k.split(":", 1)[1] for k in selected if k.startswith("genre:")], fetch=graph_fetch)
+            for key in selected:
+                related = {}
+                for k, tv, role in rows:
+                    if k == key:
+                        related.setdefault(tv, []).append(role)
+                state["filmgraph|" + key] = {"retryAt": now + 30*86400, "films": related}
+        except Exception as exc:
+            print("Film graph temporarily unavailable:", repr(exc))
+            for key in selected:
+                cache_key = "filmgraph|" + key
+                state[cache_key] = dict(state.get(cache_key, {}), retryAt=now + 3600)
+    # Verify a bounded number of products, with per-film caches shared by every article.
+    pending = {}
+    for keys in associations.values():
+        for key in keys:
+            for tv, roles in state.get("filmgraph|" + key, {}).get("films", {}).items():
+                if now >= state.get("filmcard|" + tv, {}).get("retryAt", 0):
+                    rank = max(FILM_ROLE_RANK.get(r, 0) for r in roles)
+                    order = priorities.get(key, (1, 999999))
+                    pending[tv] = min(pending.get(tv, (9, 0, 999999)), (order[0], -rank, order[1]))
+    def validate(tv):
+        try:
+            card = verify_french_film(tv, fetch=film_fetch)
+            return tv, {"retryAt": now + (30 if card else 7)*86400, "card": card}
+        except Exception as exc:
+            print("French Apple TV page unavailable:", tv, repr(exc))
+            # A definitive HTTP 404 is not a transient service outage.
+            delay = 7*86400 if getattr(exc, "code", None) == 404 else 3600
+            return tv, dict(state.get("filmcard|" + tv, {}), retryAt=now+delay)
+    verify = sorted(pending, key=pending.get)[:max_films]
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        for tv, entry in executor.map(validate, verify):
+            state["filmcard|" + tv] = entry
+    repairs = {}
+    for pid, keys in associations.items():
+        old = best[pid][1]
+        existing = {g["category"]: g["items"] for g in old.get("categories", [])}
+        found = []
+        for key, name in keys.items():
+            for tv, roles in state.get("filmgraph|" + key, {}).get("films", {}).items():
+                card = state.get("filmcard|" + tv, {}).get("card")
+                if not card:
+                    continue
+                rank = max(FILM_ROLE_RANK.get(r, 0) for r in roles)
+                reason = "Film about " + name if key.startswith("genre:") else name + " — " + ", ".join(sorted(set(roles)))
+                found.append(dict(card, creator=name, relevanceScore=(80 if key.startswith("genre:") else rank),
+                                  relevanceReason=reason, relationshipContext=reason))
+        for genre in [k.split(":", 1)[1] for k in keys if k.startswith("genre:")]:
+            for title, creator, reason, url in GENRE_TV.get(genre, []):
+                art = apple_reviewed_artwork(url, state, fetch=film_fetch, now=now)
+                if art:
+                    found.append({"stableId": url.rsplit("/", 1)[-1], "category": "WATCH", "title": title,
+                                  "creator": creator, "mediaType": "Film", "canonicalAppleUrl": url,
+                                  "url": affiliate_link(url, "WATCH"), "artworkUrl": art,
+                                  "relevanceScore": 82, "relevanceTier": "CLOSELY_RELATED", "relevanceReason": reason,
+                                  "relationshipContext": reason, "discoverySource": "REVIEWED_GENRE"})
+        if not found:
+            continue
+        # Theme and reviewed concert/documentary items stay prominent; enrich
+        # with other artist roles and genre context without replacing them.
+        rows = merge_cards(sorted(existing.get("WATCH", []) + found,
+                                  key=lambda i: -i.get("relevanceScore", 90)), limit=36)
+        groups = [g for g in old.get("categories", []) if g.get("category") != "WATCH"] + [{"category": "WATCH", "items": rows}]
+        if groups != old.get("categories"):
+            repairs[pid] = dict(old, categories=groups)
+    print(json.dumps({"filmGraphKeys": len(selected), "filmGraphPagesVerified": len(verify), "filmGraphArticles": len(repairs)}))
+    return repairs
+
+
 def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None):
     now = int(time.time()) if now is None else now
     calls = 0
@@ -1282,7 +1641,7 @@ def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None)
         for name in (payload.get("subject") or {}).get("primaryArtists", [])[:24]:
             if len(normalize(name)) >= 5:
                 names.setdefault(normalize(name), name)
-    for key, name in sorted(names.items(), key=lambda pair: (pair[0] not in MEDIA_WORKS, pair[0])):
+    for key, name in sorted(names.items(), key=lambda pair: (pair[0] != "madonna", pair[0] not in MEDIA_WORKS, pair[0])):
         specs = [(name, "movie", None), (name, "ebook", None), (name, "audiobook", None)]
         specs = [(work[0], "movie", work) for work in MEDIA_WORKS.get(key, [])] + specs
         for term, entity, reviewed in specs:
@@ -1310,8 +1669,6 @@ def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None)
         identity = payload.get("identity") or {}
         if identity.get("level") not in {"HIGH", "INDEX_VERIFIED"}:
             continue
-        if pid in REVIEWED_THEMES:
-            continue
         items = [i for name in subject.get("primaryArtists", []) for i in (reviewed_tv_items(name, state=state, fetch=fetch, now=now) + by_name.get(normalize(name), []))]
         categories = []
         existing = {g.get("category"): list(g.get("items", [])) for g in payload.get("categories", [])}
@@ -1328,7 +1685,7 @@ def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None)
                 seen.add(link)
                 additions.append(item)
             # Put films ahead of music videos without deleting existing items.
-            merged = additions[:8] + rows
+            merged = merge_cards(additions, rows, limit=36 if category == "WATCH" else 40 if category == "LISTEN" else 24)
             if merged:
                 categories.append({"category": category, "items": merged})
         if categories != payload.get("categories"):
