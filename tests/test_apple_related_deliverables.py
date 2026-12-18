@@ -1032,6 +1032,24 @@ JSON.stringify(items.map(function(item){
             override["recommendationTheme"]["mode"],
         )
 
+    def test_reviewed_theme_replaces_larger_unrelated_ready_payload(self):
+        result = self.run_apps_script(r'''
+eeAppleSettings_=function(){return {storefront:"FR"};};
+eeThemeFilmArtwork_=function(){return "";};
+var post={id:"5991223662652039773",title:"Friday's Playlist: With Great Power...",url:"https://www.electriceyerock.com/2026/12/fridays-playlist-with-great-power.html",content:""};
+var analysis={primaryArtists:[],primaryArtistKeys:[],articleType:"playlist",identityConfidence:"NONE"};
+var candidate=eeAssemblePayloadFromCatalogues_(post,analysis,[]);
+var prior={postId:post.id,storefront:"FR",subject:{primaryArtists:["Black Sabbath"]},
+ identity:{level:"HIGH",artistId:"886834"},diagnostics:{ownershipVersion:2},
+ categories:[{category:"WATCH",items:Array.from({length:28},function(_,i){return {stableId:"old"+i,title:"Unrelated "+i};})}]};
+var incomplete=JSON.parse(JSON.stringify(candidate));incomplete.categories[0].items.pop();
+JSON.stringify({mode:candidate.diagnostics.recommendationMode,
+ count:candidate.categories[0].items.length,accept:eePayloadAtLeastAsUseful_(candidate,prior),
+ complete:eeReviewedThemePayload_(candidate),incomplete:eeReviewedThemePayload_(incomplete),
+ issues:eeReadyQualityIssues_(candidate,eeArtistRegistry_())});
+''')
+        self.assertEqual('{"mode":"THEME_PRIMARY","count":3,"accept":true,"complete":true,"incomplete":false,"issues":[]}', result)
+
     def test_resolved_catalogue_requires_nonempty_apple_artist_id(self):
         result = self.run_apps_script(r'''
 JSON.stringify({
