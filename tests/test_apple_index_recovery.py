@@ -529,6 +529,55 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         self.assertEqual(enrich_direct_catalogues(best, state, fetch=lambda _: self.fail("cache should win"), now=20), result)
 
+    def test_direct_music_videos_discovered_shared_and_ordered_before_genre(self):
+        from scripts.apple_index_recovery import enrich_direct_music_videos
+        def row(i, aid="1234", name="Example Band", kind="music-video"):
+            return {"kind": kind, "artistId": aid, "artistName": name,
+                    "trackId": i, "trackName": "Video " + str(i),
+                    "trackViewUrl": "https://music.apple.com/fr/music-video/video/" + str(i),
+                    "artworkUrl100": "https://example.com/100x100bb.jpg"}
+        peer = {"title": "Related film", "mediaType": "Film", "relevanceTier": "CLOSELY_RELATED",
+                "discoverySource": "GENRE_ARTIST_FILM"}
+        direct_film = {"title": "Own concert", "mediaType": "Film", "relevanceTier": "DIRECT"}
+        old = {"subject": {"primaryArtists": ["Example Band"]},
+               "identity": {"level": "HIGH", "artistId": "1234"},
+               "categories": [{"category": "WATCH", "items": [peer, direct_film]}]}
+        best = {"1": (None, old), "2": (None, old),
+                "3": (None, dict(old, identity={"level": "LOW", "artistId": "1234"}))}
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            self.assertIn("entity=musicVideo", url)
+            self.assertIn("country=fr", url)
+            return json.dumps({"results": [row(100), row(100), row(101), row(102, "4321"),
+                                          row(103, name="Wrong Band"), row(104, kind="song")]})
+        state = {}
+        result = enrich_direct_music_videos(best, state, fetch=fetch, now=10)
+        self.assertEqual(set(result), {"1", "2"})
+        self.assertEqual(len(calls), 1)
+        for payload in result.values():
+            cards = payload["categories"][0]["items"]
+            self.assertEqual([i["title"] for i in cards],
+                             ["Own concert", "Video 100", "Video 101", "Related film"])
+            self.assertEqual(cards[1]["appleArtistId"], "1234")
+            self.assertEqual(cards[1]["relevanceTier"], "DIRECT")
+        self.assertEqual(enrich_direct_music_videos(best, state, fetch=lambda _: self.fail("cache"),
+                                                   now=20), result)
+        self.assertEqual(enrich_direct_music_videos({k:(None,v) for k,v in result.items()},
+                                                   state, now=20, max_lookups=0), {})
+
+    def test_direct_music_video_existing_reordered_even_without_new_results(self):
+        from scripts.apple_index_recovery import enrich_direct_music_videos
+        genre = {"title": "Genre film", "mediaType": "Film", "relevanceTier": "DIRECT",
+                 "discoverySource": "GENRE_ARTIST_FILM"}
+        own = {"title": "Own video", "mediaType": "music-video", "creator": "Example Band",
+               "appleArtistId": "1234", "relevanceTier": "CLOSELY_RELATED"}
+        old = {"subject": {"primaryArtists": ["Example Band"]},
+               "identity": {"level": "HIGH", "artistId": "1234"},
+               "categories": [{"category": "WATCH", "items": [genre, own]}]}
+        result = enrich_direct_music_videos({"1": (None, old)}, {}, now=10, max_lookups=0)
+        self.assertEqual(result["1"]["categories"][0]["items"], [own, genre])
+
     def test_related_film_uses_documented_two_band_hops_not_new_primary_artist(self):
         from scripts.apple_index_recovery import discover_related_artists, enrich_film_graph
         old = {"subject": {"primaryArtists": ["Primal Fear"]},

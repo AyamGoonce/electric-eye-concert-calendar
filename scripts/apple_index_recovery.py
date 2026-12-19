@@ -2381,6 +2381,117 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
     return repairs
 
 
+def enrich_direct_music_videos(best, state, *, fetch=get_text, now=None, max_lookups=8):
+    """Discover official music videos independently of albums and films.
+
+    Search the French store by artist name, but only accept music-video
+    products with the already verified Apple artist ID and matching credit.
+    Cache positive and negative results per artist, not per article.
+    """
+    now = int(time.time()) if now is None else now
+    associations, roots, names_by_id, ids_by_name = {}, {}, {}, {}
+    needs_direct, fallback_only = set(), set()
+    loose_sources = {"GENRE_ARTIST_FILM", "RELATED_ARTIST_FILM", "REVIEWED_GENRE"}
+
+    def name_key(name):
+        return normalize(name).removeprefix("the ")
+
+    def is_video(card):
+        return normalize(card.get("mediaType")).replace(" ", "") == "musicvideo"
+
+    def matches(card, name, aid):
+        return (is_video(card) and str(card.get("appleArtistId") or "") == aid
+                and name_key(card.get("creator")) == name_key(name))
+
+    for pid, (_, payload) in sorted(best.items(), key=lambda p: p[1][1].get("url") or "", reverse=True):
+        ids = {n: a for n, a in verified_artist_ids(payload).items()
+               if normalize(n) not in article_excluded_names(pid)
+               and not REVIEWED_ARTISTS.get(n, {}).get("appleRecordingFallback")}
+        if not ids:
+            continue
+        associations[pid] = ids
+        watch = [i for g in payload.get("categories", []) if g.get("category") == "WATCH"
+                 for i in g.get("items", [])]
+        for name, aid in ids.items():
+            roots.setdefault(aid, name)
+            names_by_id.setdefault(aid, set()).add(name_key(name))
+            ids_by_name.setdefault(name_key(name), set()).add(aid)
+            if not any(matches(i, name, aid) for i in watch):
+                needs_direct.add(aid)
+                if watch and all(i.get("discoverySource") in loose_sources
+                                 or i.get("recommendationProvenance") in loose_sources for i in watch):
+                    fallback_only.add(aid)
+    eligible = {aid for aid in roots if len(names_by_id[aid]) == 1
+                and len(ids_by_name[next(iter(names_by_id[aid]))]) == 1}
+    pending = [aid for aid in roots if aid in eligible
+               and now >= state.get("musicvideo|" + aid, {}).get("retryAt", 0)]
+    pending.sort(key=lambda aid: (state.get("musicvideo|" + aid, {}).get("retryAt", 0),
+                                  aid not in fallback_only, aid not in needs_direct))
+    for aid in pending[:max_lookups]:
+        name, key = roots[aid], "musicvideo|" + aid
+        try:
+            # Search complements Apps Script's ID-based lookup. Some videos
+            # are indexed by search but absent from the artist lookup response.
+            params = {"term": name, "country": "fr", "entity": "musicVideo", "limit": 200}
+            response = json.loads(fetch(ITUNES_URL + "?" + urllib.parse.urlencode(params)))
+            rows = response.get("results")
+            if not isinstance(rows, list):
+                raise ValueError("Invalid Apple music-video response")
+            found = []
+            for row in rows:
+                artist_id = str(row.get("artistId") or row.get("collectionArtistId") or "")
+                video_id = str(row.get("trackId") or "")
+                title, url, art = row.get("trackName"), row.get("trackViewUrl"), row.get("artworkUrl100")
+                if (normalize(row.get("kind")) != "music video" or artist_id != aid
+                        or name_key(row.get("artistName")) != name_key(name)
+                        or not video_id.isdigit() or not title or not art
+                        or not affiliate_link(url, "WATCH")):
+                    continue
+                parsed = urllib.parse.urlsplit(url)
+                if (parsed.hostname not in {"music.apple.com", "geo.music.apple.com", "itunes.apple.com"}
+                        or not re.search(r"/(?:music-video)/", parsed.path)
+                        or parsed.path.rstrip("/").rsplit("/", 1)[-1].removeprefix("id") != video_id):
+                    continue
+                found.append({"stableId": video_id, "category": "WATCH", "title": title,
+                              "creator": row["artistName"], "mediaType": "music-video",
+                              "url": affiliate_link(url, "WATCH"), "canonicalAppleUrl": url,
+                              "artworkUrl": art.replace("100x100bb", "300x300bb"),
+                              "appleArtistId": aid, "storefront": "FR",
+                              "relevanceTier": "DIRECT", "relevanceScore": 99,
+                              "relevanceReason": "Official music video by the article's verified artist.",
+                              "relationshipContext": "Official music video by the article's verified artist.",
+                              "discoverySource": "VERIFIED_ARTIST_MUSIC_VIDEO"})
+            state[key] = {"retryAt": now + (30 if found else 7)*86400,
+                          "items": merge_cards(found) if found else state.get(key, {}).get("items", [])}
+        except Exception as exc:
+            print("Direct music-video catalogue unavailable:", name, repr(exc))
+            state[key] = dict(state.get(key, {}), retryAt=now + 3600)
+
+    repairs = {}
+    for pid, ids in associations.items():
+        old = best[pid][1]
+        watch = [i for g in old.get("categories", []) if g.get("category") == "WATCH"
+                 for i in g.get("items", [])]
+        direct = [i for i in watch if any(matches(i, n, aid) for n, aid in ids.items())]
+        added = [i for n, aid in ids.items() if aid in eligible
+                 for i in state.get("musicvideo|" + aid, {}).get("items", []) if matches(i, n, aid)]
+        if not direct and not added:
+            continue
+        films = [i for i in watch if not is_video(i) and i.get("relevanceTier") == "DIRECT"
+                 and i.get("discoverySource") not in loose_sources
+                 and i.get("recommendationProvenance") not in loose_sources]
+        # Keep artist-centred films first. Put verified own videos before
+        # related artists, genre suggestions and all other weaker evidence.
+        merged = merge_cards(films, added, direct, [i for i in watch if i not in films and i not in direct])
+        if merged != watch:
+            groups = [g for g in old.get("categories", []) if g.get("category") != "WATCH"]
+            groups.append({"category": "WATCH", "items": merged})
+            repairs[pid] = dict(old, categories=groups)
+    print(json.dumps({"directMusicVideoLookups": min(len(pending), max_lookups),
+                      "directMusicVideoArticles": len(repairs)}))
+    return repairs
+
+
 def enrich_direct_catalogues(best, state, *, fetch=get_text, now=None, max_lookups=8):
     now = int(time.time()) if now is None else now
     roots, names_by_id, pools = {}, {}, {}
