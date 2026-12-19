@@ -201,7 +201,7 @@ def write_publication_status(path, best, methods, published_at, archive_dir):
                 if category in counts:
                     counts[category] += len(group.get("items", []))
                 for item in group.get("items", []):
-                    if item.get("creator"):
+                    if category != "READ" and item.get("creator"):
                         artists.add(str(item["creator"]))
                     if item.get("appleArtistId"):
                         ids.add(str(item["appleArtistId"]))

@@ -27,7 +27,8 @@ PILOT_SUBJECTS = {
     "4868829360120189881": (("Eric Clapton", "artist"),),
     "2073130613575012966": (("jazz", "genre"), ("funk", "genre")),
 }
-PILOT_QUERY_PREFIX = "readpilot-v1|"
+PILOT_QUERY_PREFIX = "readpilot-v2|"
+READ_PILOT_VERSION = 2
 PRODUCT_PATH = re.compile(r"^/fr/(book|audiobook)/(?:[^/?#]+/)?id([0-9]+)$")
 MUSIC_CONTEXT = re.compile(r"\b(?:music|musique|musical|musician|musicien|musicienne|rock|jazz|funk|singer|chanteur|chanteuse|guitarist|guitariste|composer|compositeur|songwriter|song|songs|album|concert|band|groupe|discography|discographie|bassist|bassiste|drummer|batteur)\b")
 
@@ -82,31 +83,52 @@ def _metadata(row):
     return title, creator, desc, genres
 
 
+def _exact_credit(creator, name):
+    key = normalize(name)
+    aliases = {key, key.removeprefix("the ")}
+    # Match the entire individual credited contributor, never a substring.
+    return any(normalize(part) in aliases for part in re.split(r"\s*(?:&|,|;|\band\b|\bet\b)\s*", creator, flags=re.I))
+
+
+INSTRUCTION = re.compile(r"\b(?:songbook|sheet music|guitar tab|tablature|play along|licks|etudes|exercises|method|methode|music instruction|piano solos|guitar solos|keyboard harmony|harmony exercises|chord progressions|learn to play|improvisation techniques)\b")
+BIOGRAPHY = re.compile(r"\b(?:memoir|memoirs|autobiography|autobiographie|biography|biographie|memoires|life story|histoire de|history of|the story of|portrait)\b")
+FICTION = re.compile(r"\b(?:fiction|romance|thriller|fantasy|roman)\b")
+MUSIC_SUBJECT = re.compile(r"\b(?:music|musique|musical|musician|musicien|musicienne|rock|singer|chanteur|chanteuse|pop star|pop icon|pop singer|guitarist|guitariste|composer|compositeur|songwriter|song|songs|album|concert|band|groupe|discography|discographie|recordings|enregistrements|saxophone|piano|improvisation|guitar|guitare|bassist|bassiste|drummer|batteur)\b")
+
+
 def _book_evidence(row, name, mode):
     title, creator, desc, genres = _metadata(row)
     if not title or not creator:
         return None
-    music = bool(MUSIC_CONTEXT.search(normalize(" ".join((title, desc, genres)))))
+    t, d, g = map(normalize, (title, desc, genres))
+    music = bool(MUSIC_CONTEXT.search(" ".join((t, d, g))))
+    instructional = bool(INSTRUCTION.search(t))
+    bio = bool(BIOGRAPHY.search(t + " " + g) or BIOGRAPHY.search(d[:800]))
+    fiction = bool(FICTION.search(g) and "nonfiction" not in g and "non fiction" not in g)
     if mode == "genre":
-        # Genre must be foregrounded in the title and backed by subject
-        # metadata; reject a fiction title mentioning a musical style.
-        topic = _contains(title, name)
-        specific = re.search(r"\b(?:music|musique|history|histoire|musician|musicien|musiciens|jazz|funk|recordings|album|guitar|piano|improvisation|genre|style)\b",
-                             normalize(desc + " " + genres))
-        if topic and music and specific and not re.search(r"\b(?:fiction|romance|thriller|fantasy|roman)\b", normalize(genres)):
-            return 65, "CONTEXTUAL", "Book about " + name + " music"
+        # The genre word alone is not evidence that a work concerns music.
+        # Histories/criticism outrank pedagogical scores or exercises.
+        if not (_contains(title, name) and MUSIC_SUBJECT.search(d + " " + g) and not fiction):
+            return None
+        score = 45 if instructional else 78 if bio else 65
+        return score, "CONTEXTUAL", ("Music instruction for " if instructional else "Book about ") + name + " music"
+    if music and _exact_credit(creator, name):
+        score = 85 if instructional else 130 if bio else 118
+        return score, "DIRECT", ("Sheet music or instruction by " if instructional else "Book by ") + name
+    # Fiction which merely mentions a musician isn't a book about that artist.
+    if fiction:
         return None
-    if music and _artist_mentions(creator, name):
-        return 120, "DIRECT", "Book by " + name
-    # Exact name in title and meaningful supporting musical metadata.
-    if music and _artist_mentions(title, name) and _artist_mentions(desc, name):
-        return 110, "DIRECT", "Book about " + name
-    # A biography can use an unrelated title; require explicit biographical
-    # subject wording rather than a passing mention.
     key = normalize(name).removeprefix("the ")
     subject = re.escape(key)
-    if music and re.search(r"\b(?:biography|biographie|memoir|memoirs|memoires|life|vie|career|carriere|story|histoire|portrait) (?:of |about |de |d |du |des )?(?:the )?" + subject + r"\b", normalize(desc)):
-        return 100, "DIRECT", "Biography or study of " + name
+    subject_phrase = re.search(r"\b(?:biography|biographie|memoir|memoirs|memoires|life|vie|career|carriere|story|histoire|portrait) (?:of |about |de |d |du |des )?(?:the )?" + subject + r"\b", d)
+    # Single-name subjects (e.g. Madonna) need specific music context close
+    # to the name, not unrelated occurrences of 'music' in a long synopsis.
+    close_music = re.search(r"\b" + subject + r"\b(?: \w+){0,8} (?:pop|singer|chanteuse|musician|musicienne|music|musique|songs|chansons|rock|artist|artiste|album|concert)\b", d) or re.search(r"\b(?:pop|singer|chanteuse|musician|musicienne|music|musique|songs|chansons|rock|artist|artiste|album|concert)\b(?: \w+){0,8} " + subject + r"\b", d)
+    title_match = _artist_mentions(title, name) and _artist_mentions(desc, name)
+    if music and title_match and (len(key.split()) > 1 or close_music or subject_phrase):
+        return (80 if instructional else 117 if bio else 110), "DIRECT", "Book about " + name
+    if music and subject_phrase and (len(key.split()) > 1 or close_music):
+        return 110, "DIRECT", "Biography or study of " + name
     return None
 
 
@@ -141,7 +163,7 @@ def book_card(row, name, mode, entity):
             "url": url, "artworkUrl": art, "storefront": "FR",
             "relevanceScore": score, "relevanceTier": tier, "relevanceReason": reason,
             "relationshipContext": reason, "discoverySource": "APPLE_BOOKS_READ_PILOT",
-            "affiliateStatus": "PILOT_TOOLBOX_FORMAT"}
+            "affiliateStatus": "PILOT_TOOLBOX_FORMAT", "readPilotVersion": READ_PILOT_VERSION}
 
 
 def enrich_read_pilot(best, state, *, fetch=get_text, now=None):
@@ -185,14 +207,17 @@ def enrich_read_pilot(best, state, *, fetch=get_text, now=None):
             for entity in ("ebook", "audiobook"):
                 key = PILOT_QUERY_PREFIX + "|".join((mode, normalize(name), entity))
                 for card in state.get(key, {}).get("items", []):
-                    if is_pilot_link(card.get("url")):
+                    if card.get("readPilotVersion") == READ_PILOT_VERSION and is_pilot_link(card.get("url")):
                         items.append((priority, card))
         items.sort(key=lambda pair: (-pair[1]["relevanceScore"], pair[0], normalize(pair[1]["title"])))
         seen = set()
+        editions = set()
         rows = []
         for _, item in items:
-            if item["stableId"] not in seen:
+            edition = (normalize(item["title"]), normalize(item["creator"]), item["mediaType"])
+            if item["stableId"] not in seen and edition not in editions:
                 seen.add(item["stableId"])
+                editions.add(edition)
                 rows.append(item)
         counts[pid] = len(rows)
         if rows:
@@ -210,7 +235,7 @@ def enforce_read_tracking(payload):
             groups.append(group)
             continue
         rows = [item for item in group.get("items", [])
-                if is_pilot_link(item.get("url"))]
+                if item.get("readPilotVersion") == READ_PILOT_VERSION and is_pilot_link(item.get("url"))]
         if rows:
             groups.append(dict(group, items=rows))
     return dict(payload, categories=groups) if groups != payload.get("categories") else payload

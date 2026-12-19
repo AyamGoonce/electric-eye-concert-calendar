@@ -1076,13 +1076,19 @@ class AppleReadPilotTests(unittest.TestCase):
 
     def test_relevance_and_metadata(self):
         from scripts.apple_read_pilot import book_card
-        self.assertEqual(book_card(self.row(), "Keith Richards", "artist", "ebook")["relevanceScore"], 120)
+        self.assertEqual(book_card(self.row(), "Keith Richards", "artist", "ebook")["relevanceScore"], 118)
         self.assertEqual(book_card(self.row(), "The Rolling Stones", "artist", "ebook"), None)
         self.assertIsNone(book_card(self.row(description="A travel guide", genres=["Travel"]), "Keith Richards", "artist", "ebook"))
+        self.assertIsNone(book_card(self.row(artistName="John David Keith Richards"), "Keith Richards", "artist", "ebook"))
+        self.assertIsNone(book_card(self.row(artistName="Madonna Gauding"), "Madonna", "artist", "ebook"))
+        self.assertIsNone(book_card(self.row(trackName="Inshallah Madonna", artistName="Other Author", description="A fictional novel set to music, Madonna is a character.", genres=["Fiction"]), "Madonna", "artist", "ebook"))
+        memoir = book_card(self.row(description="A memoir of Keith Richards and his rock music."), "Keith Richards", "artist", "ebook")
+        score = book_card(self.row(trackName="Keith Richards Songbook"), "Keith Richards", "artist", "ebook")
+        self.assertGreater(memoir["relevanceScore"], score["relevanceScore"])
         self.assertIsNone(book_card(self.row(artworkUrl100=""), "Keith Richards", "artist", "ebook"))
         self.assertIsNone(book_card(self.row(), "Keith Richards", "artist", "audiobook"))
         biography = self.row(trackName="Madonna", artistName="Mary Gabriel", description="Madonna was a singer and pop artist.", genres=["Biography"])
-        self.assertEqual(book_card(biography, "Madonna", "artist", "ebook")["relevanceScore"], 110)
+        self.assertEqual(book_card(biography, "Madonna", "artist", "ebook")["relevanceScore"], 117)
         jazz = self.row(trackName="The History of Jazz", artistName="Ted Gioia", description="A history of jazz music and recordings.", genres=["Music"])
         self.assertEqual(book_card(jazz, "jazz", "genre", "ebook")["relevanceTier"], "CONTEXTUAL")
         self.assertIsNone(book_card(dict(jazz, genres=["Fiction"]), "jazz", "genre", "ebook"))
