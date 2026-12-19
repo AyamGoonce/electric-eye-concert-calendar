@@ -19,7 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 from scripts.apple_index_recovery import (
-    enrich_cross_media, enrich_direct_catalogues, enrich_film_graph, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos,
+    enrich_cross_media, enrich_direct_catalogues, enrich_film_graph, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities,
     enrich_genre_artist_films, fetch_playlist_posts, filter_article_exclusions,
     recover_archive, recover_playlist_tracklists, verified_artist_ids,
 )
@@ -140,15 +140,23 @@ class Pacer:
             self.next[host] = time.monotonic() + delay
             self.calls[host] += 1
         accept = ("application/sparql-results+json" if host == "query.wikidata.org"
-                  else "text/html,application/json" if host in {"tv.apple.com", "music.apple.com"}
+                  else "text/html,application/json" if host in {"tv.apple.com", "music.apple.com", "snapshot.apple.com"}
                   else "*/*")
         request = urllib.request.Request(url, headers={"Accept": accept,
-            "User-Agent": ("Mozilla/5.0 (compatible; ElectricEyeAppleBackfill/1.0)" if host in {"tv.apple.com", "music.apple.com"} else "ElectricEyeAppleBackfill/1.0 (https://www.electriceyerock.com)")})
+            "User-Agent": ("Mozilla/5.0 (compatible; ElectricEyeAppleBackfill/1.0)" if host in {"tv.apple.com", "music.apple.com", "snapshot.apple.com"} else "ElectricEyeAppleBackfill/1.0 (https://www.electriceyerock.com)")})
         try:
             timeout = max(1, min(25, self.deadline - time.monotonic()))
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 final = urllib.parse.urlsplit(response.geturl())
-                if host in {"tv.apple.com", "music.apple.com"} and (
+                # French products stay French. Only the identity-only Apple
+                # Music artist and Snapshot person page may use the US locale.
+                identity_page = ((host == "music.apple.com" and re.fullmatch(r"/us/artist/[0-9]+", parsed.path))
+                                 or (host == "snapshot.apple.com" and re.fullmatch(r"/us/person/[0-9]+", parsed.path)))
+                if identity_page:
+                    if (final.hostname != host or not final.path.startswith("/us/")
+                            or final.path.rstrip("/").rsplit("/", 1)[-1] != parsed.path.rsplit("/", 1)[-1]):
+                        raise ValueError("Unexpected Apple identity redirect")
+                elif host in {"tv.apple.com", "music.apple.com", "snapshot.apple.com"} and (
                         final.hostname != host or not final.path.startswith("/fr/")):
                     raise ValueError("Unexpected Apple storefront redirect")
                 if host == "tv.apple.com" and parsed.path.rsplit("/", 1)[-1] != final.path.rsplit("/", 1)[-1]:
@@ -188,6 +196,7 @@ def discover(proof, output, minutes, restart=False):
     cache = copy.deepcopy(before)
     best = load_articles(proof)
     index = load_index(proof)
+    update_articles(best, corroborate_index_identities(best, index))
     pacer = Pacer()
     batch = old_status.get("batch", 0) + 1
     start = time.monotonic()
@@ -237,7 +246,8 @@ def discover(proof, output, minutes, restart=False):
                              max_lookups=3 if pilot else 12, max_films=6 if pilot else 24)))
     stage("apple-tv-filmographies", total * .12, lambda: update_articles(best,
         enrich_apple_tv_catalogues(best, cache["queries"], graph_fetch=pacer, film_fetch=pacer,
-                                   max_people=3 if pilot else 12, max_movies=6 if pilot else 24)))
+                                   max_people=3 if pilot else 12, max_movies=6 if pilot else 24,
+                                   max_identity_lookups=3 if pilot else 8)))
     stage("music-videos", total * .10, lambda: update_articles(best,
         enrich_direct_music_videos(best, cache["queries"], fetch=pacer,
                                    max_lookups=3 if pilot else 20)))
@@ -264,7 +274,7 @@ def discover(proof, output, minutes, restart=False):
               "verifiedArtistIds": len({aid for _, p in best.values() for aid in verified_artist_ids(p).values()}),
               "cacheEntries": {s: len(cache[s]) for s in SCOPES},
               "queryTypes": dict(Counter(k.split("|", 1)[0] if k.startswith(
-                  ("catalogue|", "musicvideo|", "filmgraph|", "artistrelations|", "genreprofile|", "filmcard|", "filmsubject|", "filmsubjectcard|")) else "other"
+                  ("catalogue|", "musicvideo|", "tvidentity|", "tvperson|", "tvcredit|", "filmgraph|", "artistrelations|", "genreprofile|", "filmcard|", "filmsubject|", "filmsubjectcard|")) else "other"
                    for k in cache["queries"])),
               "changedEntries": changed, "meaningfulChanges": meaningful,
               "requests": dict(pacer.calls), "requestErrors": dict(pacer.errors),

@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -292,6 +292,27 @@ def main() -> int:
         elif cleaned is not payload:
             best[pid] = (rank, cleaned)
             methods[pid] = methods.get(pid, "Apps Script export") + " + reviewed exclusion"
+
+    # Corroborate MEDIUM identities before costly recovery and discovery.
+    # This combines the exact public editorial artist with existing direct
+    # Apple catalogue records, preserving the original recommendation rows.
+    try:
+        archive_dir = Path("archive-site/proof")
+        pointer = (archive_dir / "electric-eye-content-current.js").read_text(encoding="utf-8")
+        filename = json.JSONDecoder().raw_decode(pointer.split("Object.freeze(", 1)[1])[0]["data"]
+        if not re.fullmatch(r"electric-eye-content\.[0-9a-f]+\.js", filename):
+            raise ValueError("Unexpected content index filename")
+        source = (archive_dir / filename).read_text(encoding="utf-8")
+        index = json.JSONDecoder().raw_decode(source.split("Object.freeze(", 1)[1])[0]
+        if not isinstance(index.get("artists"), dict) or not isinstance(index.get("articles"), list):
+            raise ValueError("Unexpected content index format")
+        identity_repairs = corroborate_index_identities(best, index)
+        for pid, payload in identity_repairs.items():
+            best[pid] = (best[pid][0], payload)
+            methods[pid] = methods.get(pid, "Apps Script export") + " + corroborated artist identity"
+        print(json.dumps({"corroboratedArtistIdentities": len(identity_repairs)}))
+    except Exception as error:
+        print("Index identity corroboration unavailable:", error, file=sys.stderr)
 
     # The independent public artist index can recover a verified named artist
     # when the Apps Script resolver produced an EMPTY or unverified READY

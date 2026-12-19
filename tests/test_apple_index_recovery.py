@@ -714,6 +714,130 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertNotIn("4",result)
         self.assertIn("Hard Rock",result["3"]["categories"][-1]["items"][0]["relationshipContext"])
 
+    def test_corroborated_medium_identity_preserves_existing_media_and_rejects_conflicts(self):
+        from scripts.apple_index_recovery import corroborate_index_identities, verified_artist_ids
+        name="Example Actor"
+        title=name+" @ Bataclan"
+        def album(number, aid="1234"):
+            return {"title":"Album "+str(number), "creator":name, "appleArtistId":aid,
+                    "mediaType":"Album", "relevanceTier":"DIRECT",
+                    "canonicalAppleUrl":"https://music.apple.com/fr/album/album/"+str(number)}
+        old={"subject":{"title":title,"primaryArtists":[name]},
+             "identity":{"level":"MEDIUM","artistId":"1234"},
+             "categories":[{"category":"LISTEN","items":[album(100),album(101)]}]}
+        index={"articles":[{"pi":"1","a":["actor"],"t":title,"l":[name,"Americana"]}],
+               "artists":{"actor":{"n":name,"da":[0],"identity":{"ambiguityClass":"distinctive"}}}}
+        best={"1":(None,old)}
+        result=corroborate_index_identities(best,index)
+        self.assertEqual(verified_artist_ids(result["1"]),{name:"1234"})
+        self.assertEqual(result["1"]["categories"],old["categories"])
+        self.assertEqual(old["identity"]["level"],"MEDIUM")
+        self.assertEqual(corroborate_index_identities({"1":(None,dict(old,categories=[
+            {"category":"LISTEN","items":[album(100),album(100)]}]))},index),{})
+        conflict=dict(old,identity={"level":"HIGH","artistId":"4321"},
+                      categories=[{"category":"LISTEN","items":[album(200,"4321")]}])
+        self.assertEqual(corroborate_index_identities(dict(best,**{"2":(None,conflict)}),index),{})
+        index["artists"]["actor"]["identity"]["ambiguityClass"]="ambiguous"
+        self.assertEqual(corroborate_index_identities(best,index),{})
+
+    def test_missing_apple_crosswalk_resolves_actor_through_birth_date_and_film_credits(self):
+        from scripts.apple_index_recovery import enrich_apple_tv_catalogues
+        import urllib.parse
+        name="Example Actor"
+        person="umc.cpc.1234567890123456789012"
+        seed="umc.cmc.1234567890123456789012"
+        movie="umc.cmc.2345678901234567890123"
+        wrong="umc.cmc.3456789012345678901234"
+        link='<a href="/fr/person/example-actor/'+person+'">Example Actor</a>'
+        art='<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/art.jpg">'
+        def graph(url):
+            query=urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["query"][0]
+            if "wdt:P569" in query:
+                self.assertIn("YEAR(?born) = 1960",query)
+                self.assertIn("MONTH(?born) = 8",query)
+                self.assertIn("DAY(?born) = 7",query)
+                rows=[{"person":{"value":"http://www.wikidata.org/entity/Q123"}}]
+            elif "wd:Q123" in query:
+                rows=[{"tv":{"value":seed}}]
+            else:
+                self.assertIn("wdt:P2850",query)
+                rows=[]
+            return json.dumps({"results":{"bindings":rows}})
+        def film(url):
+            if "music.apple.com" in url:
+                return '<meta property="og:title" content="Example Actor - Apple Music"><span>BORN</span><span>August 7, 1960</span>'
+            if url.endswith("/"+person):
+                return '<meta property="og:title" content="Films et séries avec Example Actor – Apple TV">'+''.join(
+                    '<a href="/fr/movie/film/'+tv+'">Film</a>' for tv in (seed,movie,wrong))
+            if url.endswith("/"+seed):
+                return '<meta property="og:title" content="Seed film - Apple TV">'+art+link
+            if url.endswith("/"+movie):
+                return '<meta property="og:title" content="Other film - Apple TV">'+art+link
+            if url.endswith("/"+wrong):
+                return '<meta property="og:title" content="Unrelated film - Apple TV">'+art
+            self.fail(url)
+        genre={"title":"Genre suggestion","mediaType":"Film","relevanceScore":68,
+               "discoverySource":"GENRE_ARTIST_FILM"}
+        payload={"subject":{"primaryArtists":[name]},"identity":{"level":"INDEX_VERIFIED","artistId":"1234",
+                 "verificationSource":"CONTENT_INDEX_CATALOGUE"},
+                 "categories":[{"category":"WATCH","items":[genre]}]}
+        state={}
+        result=enrich_apple_tv_catalogues({"1":(None,payload)},state,graph_fetch=graph,film_fetch=film,now=10)
+        cards=result["1"]["categories"][-1]["items"]
+        self.assertEqual([x["title"] for x in cards],["Seed film","Other film","Genre suggestion"])
+        self.assertEqual(state["tvidentity|1234"]["personQid"],"Q123")
+        self.assertEqual(state["tvperson|1234"]["person"],person)
+        self.assertIsNone(state["tvcredit|1234|"+wrong]["card"])
+
+    def test_snapshot_cross_catalogue_discovery_requires_reciprocal_music_id(self):
+        from scripts.apple_index_recovery import enrich_apple_tv_catalogues, apple_snapshot_person
+        name="Example Actor"
+        person="umc.cpc.1234567890123456789012"
+        movie="umc.cmc.1234567890123456789012"
+        music='<a href="https://music.apple.com/us/artist/example-actor/1234">Apple Music</a>'
+        tv='<a href="https://tv.apple.com/us/person/'+person+'">Apple TV</a>'
+        snapshot='<title>Example Actor - Movies, TV Shows, Music, and Podcasts - Apple Snapshot</title><h1>Example Actor</h1>'+music+tv
+        def fetch(url):
+            if "music.apple.com" in url:
+                return '<title>Example Actor - Apple Music</title><a href="https://snapshot.apple.com/us/person/5678">Example Actor on Apple</a>'
+            if "snapshot.apple.com" in url:
+                return snapshot
+            if url.endswith("/"+person):
+                return '<meta property="og:title" content="Films et séries avec Example Actor – Apple TV"><a href="/fr/movie/film/'+movie+'">Film</a>'
+            if url.endswith("/"+movie):
+                return '<meta property="og:title" content="French film - Apple TV"><meta property="og:image" content="https://is1-ssl.mzstatic.com/image/art.jpg"><a href="/fr/person/example-actor/'+person+'">Example Actor</a>'
+            self.fail(url)
+        def empty_graph(url):
+            self.assertIn("P2850",url)
+            return json.dumps({"results":{"bindings":[]}})
+        best={"1":(None,{"subject":{"primaryArtists":[name]},"identity":{"level":"HIGH","artistId":"1234"},"categories":[]})}
+        state={}
+        result=enrich_apple_tv_catalogues(best,state,graph_fetch=empty_graph,film_fetch=fetch,now=10)
+        self.assertEqual(result["1"]["categories"][0]["items"][0]["title"],"French film")
+        self.assertEqual(state["tvidentity|1234"]["source"],"APPLE_SNAPSHOT")
+        self.assertEqual(state["tvidentity|1234"]["person"],person)
+        self.assertIsNone(apple_snapshot_person("5678","9999",name,fetch=lambda _:snapshot))
+        self.assertIsNone(apple_snapshot_person("5678","1234",name,fetch=lambda _:snapshot+
+          '<a href="https://tv.apple.com/us/person/umc.cpc.2345678901234567890123">Other</a>'))
+        self.assertIsNone(apple_snapshot_person("5678","1234","Wrong Actor",fetch=lambda _:snapshot))
+
+    def test_birth_crosswalk_rejects_ambiguous_humans_conflicting_ids_and_wrong_artist_page(self):
+        from scripts.apple_index_recovery import query_birth_identity, apple_artist_birthdate
+        def row(q,aid=None):
+            data={"person":{"value":"http://www.wikidata.org/entity/"+q}}
+            if aid:
+                data["apple"]={"value":aid}
+            return data
+        def lookup(rows):
+            return lambda _:json.dumps({"results":{"bindings":rows}})
+        self.assertIsNone(query_birth_identity("Example Actor","1","1960-08-07",fetch=lookup([row("Q1"),row("Q2")])))
+        self.assertIsNone(query_birth_identity("Example Actor","1","1960-08-07",fetch=lookup([row("Q1","2")])))
+        self.assertEqual(query_birth_identity("Example Actor","1","1960-08-07",fetch=lookup([row("Q1","1")])),"Q1")
+        self.assertIsNone(apple_artist_birthdate("1","Example Actor",fetch=lambda _:
+             '<meta property="og:title" content="Different Person - Apple Music">BORN August 7, 1960'))
+        self.assertIsNone(apple_artist_birthdate("1","Example Actor",fetch=lambda _:
+             '<meta property="og:title" content="Example Actor - Apple Music">BORN 1960'))
+
     def test_apple_tv_discovers_catalogue_from_organic_verified_credit(self):
         from scripts.apple_index_recovery import enrich_apple_tv_catalogues
         person="umc.cpc.54b2e0xotdcfnoy4h9tz8rqhc"

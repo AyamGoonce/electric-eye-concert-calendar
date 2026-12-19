@@ -560,6 +560,71 @@ def verified_artist_ids(payload):
             and (not REVIEWED_ARTIST_IDS.get(normalize(n)) or REVIEWED_ARTIST_IDS[normalize(n)] == a)}
 
 
+def corroborate_index_identities(best, content_index):
+    """Promote a single MEDIUM artist only with independent editorial and
+    existing exact-ID catalogue evidence; never promote on a name alone."""
+    articles = content_index.get("articles", [])
+    artists = content_index.get("artists", {})
+    by_pid = {str(a.get("pi")): (offset, a) for offset, a in enumerate(articles)}
+    sightings = {}
+    for _, payload in best.values():
+        for name, aid in verified_artist_ids(payload).items():
+            sightings.setdefault(normalize(name), set()).add(aid)
+        for group in payload.get("categories", []):
+            if group.get("category") == "LISTEN":
+                for card in group.get("items", []):
+                    if card.get("relevanceTier") == "DIRECT" and str(card.get("appleArtistId") or "").isdigit():
+                        sightings.setdefault(normalize(card.get("creator")), set()).add(str(card["appleArtistId"]))
+    repairs = {}
+    for pid, (_, payload) in best.items():
+        identity, subject = payload.get("identity") or {}, payload.get("subject") or {}
+        names = subject.get("primaryArtists") or []
+        aid = str(identity.get("artistId") or "")
+        if (identity.get("level") != "MEDIUM" or not aid.isdigit() or len(names) != 1
+                or subject.get("playlistArtists") or pid in REVIEWED_THEMES
+                or pid in REVIEWED_ARTICLE_REPAIRS or pid not in by_pid):
+            continue
+        name = names[0]
+        key = normalize(name)
+        if not key or key in article_excluded_names(pid) or sightings.get(key) != {aid}:
+            continue
+        if REVIEWED_ARTIST_IDS.get(key, aid) != aid:
+            continue
+        offset, article = by_pid[pid]
+        slugs = article.get("a") or []
+        if len(slugs) != 1:
+            continue
+        indexed = artists.get(slugs[0], {})
+        title = normalize(subject.get("title") or payload.get("title"))
+        ambiguity = (indexed.get("identity") or {}).get("ambiguityClass")
+        if (ambiguity in {"ambiguous", "common_word"} or len(key.split()) < 2) and REVIEWED_ARTIST_IDS.get(key) != aid:
+            continue
+        if (normalize(indexed.get("n")) != key or offset not in indexed.get("da", [])
+                or key not in {normalize(label) for label in article.get("l", [])}
+                or normalize(article.get("t")) != title
+                or not re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])", title)
+                or "playlist" in title):
+            continue
+        releases = set()
+        for group in payload.get("categories", []):
+            if group.get("category") != "LISTEN":
+                continue
+            for card in group.get("items", []):
+                url = card.get("canonicalAppleUrl") or card.get("url") or ""
+                parsed = urllib.parse.urlsplit(url)
+                if (card.get("relevanceTier") == "DIRECT" and normalize(card.get("creator")) == key
+                        and str(card.get("appleArtistId") or "") == aid
+                        and normalize(card.get("mediaType")) == "album"
+                        and parsed.scheme == "https"
+                        and parsed.hostname in {"music.apple.com", "geo.music.apple.com", "itunes.apple.com"}
+                        and "/album/" in parsed.path and re.search(r"/(?:id)?[0-9]+$", parsed.path)):
+                    releases.add(card_key(card))
+        if len(releases) >= 2:
+            repairs[pid] = dict(payload, identity=dict(identity, level="INDEX_VERIFIED",
+                verificationSource="CONTENT_INDEX_CATALOGUE"))
+    return repairs
+
+
 def card_key(item):
     url = urllib.parse.urlsplit(str(item.get("canonicalAppleUrl") or item.get("url") or ""))
     path = url.path.rstrip("/")
@@ -2341,8 +2406,8 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
                   and i.get("recommendationProvenance") != "GENRE_ARTIST_FILM"]
         # Genre peers never compete with an available artist-centred film
         # catalogue. Hard Rock is already restricted by two-sided proof.
-        if pid in REVIEWED_THEMES or any(
-                has_artist_centred_film(n, direct, film_pools) for n in primary):
+        if (pid in REVIEWED_THEMES or (subject.get("primaryArtists") and not primary) or any(
+                has_artist_centred_film(n, direct, film_pools) for n in primary)):
             genres = set()
         seen = {card_key(i) for i in direct}
         found = {}
@@ -2894,23 +2959,187 @@ def _tv_catalogue_page(kind, ident, fetch):
     return parser
 
 
+class _ArtistBirthPage(HTMLParser):
+    """Public Apple page title, exact service links and visible birth date."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.title = ""
+        self.document_title = []
+        self.heading = []
+        self.text = []
+        self.links = []
+        self.hidden = 0
+        self.in_title = False
+        self.in_heading = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style"}:
+            self.hidden += 1
+        if tag == "title":
+            self.in_title = True
+        if tag == "h1":
+            self.in_heading = True
+        a = dict(attrs)
+        if tag == "meta" and a.get("property") == "og:title":
+            self.title = a.get("content") or ""
+        if tag == "a" and a.get("href"):
+            self.links.append(a["href"])
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style"}:
+            self.hidden = max(0, self.hidden - 1)
+        if tag == "title":
+            self.in_title = False
+        if tag == "h1":
+            self.in_heading = False
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.text.append(data.strip())
+            if self.in_title:
+                self.document_title.append(data.strip())
+            if self.in_heading:
+                self.heading.append(data.strip())
+
+
+def _public_apple_identity_page(url, host, path_suffix, *, fetch=get_text):
+    if fetch is get_text:
+        request = urllib.request.Request(url, headers={"Accept":"text/html","User-Agent":"Mozilla/5.0"})
+        with urllib.request.urlopen(request, timeout=12) as response:
+            final = urllib.parse.urlsplit(response.geturl())
+            if final.hostname != host or not final.path.rstrip("/").endswith(path_suffix):
+                return None
+            html = response.read(8*1024*1024).decode("utf-8", errors="replace")
+    else:
+        html = fetch(url)
+    parser = _ArtistBirthPage()
+    parser.feed(html)
+    return parser
+
+
+def apple_artist_public_identity(aid, name, *, fetch=get_text):
+    if not str(aid).isdigit():
+        return {}
+    # Use English metadata only for identity; all recommendations remain FR.
+    url = "https://music.apple.com/us/artist/" + str(aid)
+    parser = _public_apple_identity_page(url, "music.apple.com", "/"+str(aid), fetch=fetch)
+    if parser is None:
+        return {}
+    key = normalize(name)
+    titles = {normalize(parser.title), normalize(" ".join(parser.document_title)),
+              normalize(" ".join(parser.heading))}
+    if not titles.intersection({key, key+" apple music", key+" on apple music"}):
+        return {}
+    from datetime import datetime
+    text = " ".join(parser.text)
+    dates = set()
+    for match in re.finditer(r"\bborn\s*:?\s*([A-Za-z]+\s+[0-9]{1,2},\s*[0-9]{4})\b", text, re.I):
+        try:
+            dates.add(datetime.strptime(match.group(1), "%B %d, %Y").date().isoformat())
+        except ValueError:
+            continue
+    snapshot_ids = set()
+    for href in parser.links:
+        link = urllib.parse.urlsplit(href)
+        if link.scheme == "https" and link.hostname == "snapshot.apple.com" and not link.username and not link.password:
+            match = re.fullmatch(r"/[a-z]{2}/person/([0-9]+)/?", link.path)
+            if match:
+                snapshot_ids.add(match[1])
+    return {"birthDate": next(iter(dates)) if len(dates) == 1 else None,
+            "snapshotId": next(iter(snapshot_ids)) if len(snapshot_ids) == 1 else None}
+
+
+def apple_artist_birthdate(aid, name, *, fetch=get_text):
+    return apple_artist_public_identity(aid, name, fetch=fetch).get("birthDate")
+
+
+def apple_snapshot_person(snapshot_id, aid, name, *, fetch=get_text):
+    """Apple's cross-service person page must link back to the exact music
+    artist ID and to exactly one Apple TV person. Reject homonyms/conflicts."""
+    if not str(snapshot_id).isdigit() or not str(aid).isdigit():
+        return None
+    url = "https://snapshot.apple.com/us/person/" + str(snapshot_id)
+    page = _public_apple_identity_page(url, "snapshot.apple.com", "/"+str(snapshot_id), fetch=fetch)
+    if not page:
+        return None
+    key = normalize(name)
+    titles = {normalize(page.title), normalize(" ".join(page.document_title))}
+    if normalize(" ".join(page.heading)) != key and not any(
+            t.startswith(key+" ") and t.endswith(" apple snapshot") for t in titles):
+        return None
+    music_ids, tv_ids = set(), set()
+    for href in page.links:
+        link = urllib.parse.urlsplit(href)
+        if link.scheme != "https" or link.username or link.password:
+            continue
+        if link.hostname == "music.apple.com":
+            m = re.fullmatch(r"/[a-z]{2}/artist/(?:[^/]+/)?([0-9]+)/?", link.path)
+            if m:
+                music_ids.add(m[1])
+        elif link.hostname == "tv.apple.com":
+            m = re.fullmatch(r"/[a-z]{2}/person/(?:[^/]+/)?(umc\.cpc\.[a-z0-9]{15,32})/?", link.path)
+            if m:
+                tv_ids.add(m[1])
+    return next(iter(tv_ids)) if music_ids == {str(aid)} and len(tv_ids) == 1 else None
+
+
+def query_birth_identity(name, aid, born, *, fetch=get_text):
+    """Exact public artist name + full date of birth, uniquely human.
+    A conflicting Apple ID or multiple same-name/same-date humans fail closed."""
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", born):
+        return None
+    year, month, day = map(int, born.split("-"))
+    labels = " ".join(json.dumps(name, ensure_ascii=False) + "@" + lang for lang in ("en", "fr"))
+    rows = _wd_sparql("SELECT DISTINCT ?person ?apple WHERE { VALUES ?label { " + labels +
+        " } ?person wdt:P31 wd:Q5 ; rdfs:label ?label ; wdt:P569 ?born . "
+        + f"FILTER(YEAR(?born) = {year} && MONTH(?born) = {month} && DAY(?born) = {day}) "
+        + "OPTIONAL { ?person wdt:P2850 ?apple . } }", fetch=fetch)
+    entities = {}
+    for row in rows:
+        q = row.get("person", {}).get("value", "").rsplit("/", 1)[-1]
+        if re.fullmatch(r"Q[0-9]+", q):
+            ids = entities.setdefault(q, set())
+            apple = row.get("apple", {}).get("value")
+            if apple:
+                ids.add(apple)
+    if len(entities) != 1:
+        return None
+    q, ids = next(iter(entities.items()))
+    return q if not ids or ids == {str(aid)} else None
+
+
+def query_person_film_seeds(q, *, fetch=get_text):
+    """Use a corroborated human QID rather than a missing Apple-ID crosswalk."""
+    if not re.fullmatch(r"Q[0-9]+", q):
+        return []
+    rows = _wd_sparql("SELECT DISTINCT ?tv WHERE { VALUES ?role { wdt:P161 wdt:P57 "
+        "wdt:P86 wdt:P175 wdt:P921 } ?film ?role wd:" + q +
+        " ; wdt:P9586 ?tv . } LIMIT 40", fetch=fetch)
+    return list(dict.fromkeys(tv for r in rows if re.fullmatch(
+        r"umc\.cmc\.[a-z0-9]{15,32}", tv := r.get("tv", {}).get("value", ""))))
+
+
 def enrich_apple_tv_catalogues(best, state, *, graph_fetch=get_text, film_fetch=get_text,
-                               now=None, max_people=3, max_movies=10):
+                               now=None, max_people=3, max_movies=10, max_identity_lookups=3):
     """Expand actual Apple TV artist filmographies, not manually listed movies.
 
-    Identity is corroborated by an exact Wikidata Apple ID crosswalk OR the
-    artist's named person credit on an already verified Apple TV product.
+    Identity is corroborated by an exact Wikidata Apple ID crosswalk, Apple's
+    reciprocal Snapshot profile, a previously verified film credit, or Apple's
+    public birth date matched to a unique Wikidata human and verified film credit.
     Every movie is checked individually for that exact person credit.
     """
     now=int(time.time()) if now is None else now
     artists={}
     associations={}
     seeds={}
+    corroborated=set()
     for pid,(_,payload) in best.items():
         direct={n:aid for n,aid in verified_artist_ids(payload).items() if normalize(n) not in article_excluded_names(pid)}
         associations[pid]=direct
         for n,aid in direct.items():
             artists.setdefault(aid,set()).add(n)
+            if (payload.get("identity") or {}).get("verificationSource") == "CONTENT_INDEX_CATALOGUE":
+                corroborated.add(aid)
             key=normalize(n)
             for group in payload.get("categories",[]):
                 if group.get("category")!="WATCH":
@@ -2924,26 +3153,58 @@ def enrich_apple_tv_catalogues(best, state, *, graph_fetch=get_text, film_fetch=
                     if isinstance(tv,str) and re.fullmatch(r"umc\.cmc\.[a-z0-9]{15,32}",tv):
                         seeds.setdefault(aid,set()).add(tv)
     artists={aid:next(iter(names)) for aid,names in artists.items() if len({normalize(n) for n in names})==1}
-    due=sorted((aid for aid in artists if now>=state.get("tvperson|"+aid,{}).get("retryAt",0)),
-               key=lambda a:(0 if seeds.get(a) else 1,state.get("tvperson|"+a,{}).get("retryAt",0)))[:max_people]
+    due=sorted((aid for aid in artists if now>=state.get("tvperson|"+aid,{}).get("retryAt",0)
+                or (not state.get("tvperson|"+aid,{}).get("person")
+                    and state.get("tvperson|"+aid,{}).get("identityVersion",0)<2)),
+               key=lambda a:(state.get("tvperson|"+a,{}).get("retryAt",0),
+                             0 if a in corroborated else 1, 0 if seeds.get(a) else 1, artists[a]))[:max_people]
     missing=[aid for aid in due if not state.get("tvperson|"+aid,{}).get("person")]
     try:
         people=query_apple_tv_people(missing,fetch=graph_fetch) if missing else {}
     except Exception as exc:
         print("Apple TV artist crosswalk unavailable:",repr(exc))
         people={}
+    identity_lookups=0
     for aid in due:
         key="tvperson|"+aid
         old=state.get(key,{})
         person=old.get("person") or people.get(aid)
         try:
+            if not person and not seeds.get(aid):
+                # If Wikidata lacks the Apple crosswalk, match a unique human
+                # using Apple's own public birth date and exact name; the
+                # resulting film IDs are merely candidates until credits agree.
+                identity_key = "tvidentity|" + aid
+                evidence = state.get(identity_key, {})
+                if now >= evidence.get("retryAt", 0) and identity_lookups < max_identity_lookups:
+                    identity_lookups += 1
+                    bio = apple_artist_public_identity(aid, artists[aid], fetch=film_fetch)
+                    born, snapshot_id = bio.get("birthDate"), bio.get("snapshotId")
+                    snapshot_person = apple_snapshot_person(snapshot_id, aid, artists[aid], fetch=film_fetch) if snapshot_id else None
+                    q = query_birth_identity(artists[aid], aid, born, fetch=graph_fetch) if born and not snapshot_person else None
+                    movies = query_person_film_seeds(q, fetch=graph_fetch) if q else []
+                    evidence = {"retryAt": now + (30 if movies or snapshot_person else 7)*86400,
+                                "personQid": q, "birthDate": born, "movies": movies,
+                                "snapshotId": snapshot_id, "person": snapshot_person,
+                                "source": "APPLE_SNAPSHOT" if snapshot_person else "BIRTH_DATE_WIKIDATA" if q else None}
+                    state[identity_key] = evidence
+                person = evidence.get("person")
+                seeds.setdefault(aid, set()).update(evidence.get("movies", []))
             if not person:
                 # A film already proved to be directly related to this exact
                 # Apple Music artist can establish the corresponding TV credit.
                 # This is organic catalogue expansion, not a title exception.
                 candidates=set()
-                for tv in sorted(seeds.get(aid,set()))[:3]:
-                    page=_tv_catalogue_page("movie",tv,film_fetch)
+                seed_movies = sorted(seeds.get(aid,set()))
+                seed_offset = int(old.get("seedOffset",0)) % max(1,len(seed_movies))
+                selected_seeds = (seed_movies[seed_offset:] + seed_movies[:seed_offset])[:6]
+                old = dict(old, seedOffset=(seed_offset+len(selected_seeds)) % max(1,len(seed_movies)))
+                for tv in selected_seeds:
+                    try:
+                        page=_tv_catalogue_page("movie",tv,film_fetch)
+                    except Exception as exc:
+                        print("Apple TV seed unavailable:", tv, repr(exc))
+                        continue
                     candidates.update(p for p,slug in page.people.items() if slug==normalize(artists[aid]))
                     if len(candidates)>1:
                         break
@@ -2951,19 +3212,20 @@ def enrich_apple_tv_catalogues(best, state, *, graph_fetch=get_text, film_fetch=
                     person=next(iter(candidates))
             if not person:
                 # Revisit quickly when newly verified credits enter the cache.
-                state[key]=dict(old,retryAt=now+(86400 if seeds.get(aid) else 7*86400))
+                state[key]=dict(old,identityVersion=2,retryAt=now+(86400 if seeds.get(aid) else
+                               7*86400 if "tvidentity|"+aid in state else 3600))
                 continue
             page=_tv_catalogue_page("person",person,film_fetch)
             # Do not accept a wrong person even if a crosswalk has gone stale.
             title=normalize(page.title)
             name=normalize(artists[aid])
             if not re.search(r"(?<![a-z0-9])"+re.escape(name)+r"(?![a-z0-9])",title):
-                state[key]=dict(old,retryAt=now+7*86400)
+                state[key]=dict(old,identityVersion=2,retryAt=now+7*86400)
                 continue
-            state[key]={"person":person,"movies":sorted(page.movies),"retryAt":now+30*86400}
+            state[key]={"person":person,"movies":sorted(page.movies),"identityVersion":2,"retryAt":now+30*86400}
         except Exception as exc:
             print("Apple TV filmography unavailable:",aid,repr(exc))
-            state[key]=dict(old,retryAt=now+3600)
+            state[key]=dict(old,identityVersion=2,retryAt=now+3600)
     pending=[]
     for aid,name in artists.items():
         entry=state.get("tvperson|"+aid,{})
@@ -2971,7 +3233,7 @@ def enrich_apple_tv_catalogues(best, state, *, graph_fetch=get_text, film_fetch=
             key="tvcredit|"+aid+"|"+tv
             if now>=state.get(key,{}).get("retryAt",0):
                 pending.append((state.get(key,{}).get("retryAt",0),aid,tv,name,entry["person"]))
-    for _,aid,tv,name,person in sorted(pending)[:max_movies]:
+    for _,aid,tv,name,person in sorted(pending, key=lambda row: (row[0], row[1] not in corroborated, row[1], row[2]))[:max_movies]:
         key="tvcredit|"+aid+"|"+tv
         try:
             p=_tv_catalogue_page("movie",tv,film_fetch)
@@ -3007,5 +3269,5 @@ def enrich_apple_tv_catalogues(best, state, *, graph_fetch=get_text, film_fetch=
         if rows!=watch:
             repairs[pid]=dict(old,categories=[g for g in old.get("categories",[]) if g.get("category")!="WATCH"]+
                              [{"category":"WATCH","items":rows}])
-    print(json.dumps({"appleTvArtistFilmographiesQueried":len(due),"appleTvCreditsChecked":min(len(pending),max_movies),"appleTvCreditArticles":len(repairs)}))
+    print(json.dumps({"appleTvArtistFilmographiesQueried":len(due),"appleTvCreditsChecked":min(len(pending),max_movies),"appleTvCreditArticles":len(repairs), "appleTvIdentityLookups":identity_lookups}))
     return repairs
