@@ -1,0 +1,411 @@
+"""Independently publish country overlays; never rewrite French payloads.
+
+Only local catalogue evidence can produce a regional card. Expensive artist
+queries and exact product lookups are shared across articles per territory.
+A bounded queue gradually covers the archive. Books remain in the established
+four-post tracking pilot, pending confirmation of Partnerize attribution.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import gzip
+import csv
+import json
+import re
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+try:
+    from .apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize,
+        verified_artist_ids, article_excluded_names, cross_media_item, merge_cards,
+        card_key, _AppleArtwork, synopsis_is_film_subject)
+    from .apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link
+except ImportError:
+    from apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize,
+        verified_artist_ids, article_excluded_names, cross_media_item, merge_cards,
+        card_key, _AppleArtwork, synopsis_is_film_subject)
+    from apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link
+
+COUNTRIES = ("us", "gb", "ca", "de", "au")
+PILOT_POSTS = ("5790701607339442535", "3094638451486709593",
+               "4868829360120189881", "4762478676979091786",
+               "2073130613575012966", "5991223662652039773")
+VERSION = 1
+DAY = 86400
+HOSTS = {"music.apple.com","geo.music.apple.com","itunes.apple.com","tv.apple.com","books.apple.com"}
+
+class Deferred(Exception):
+    pass
+
+def local_product(url, country, identifier=None):
+    """No blind storefront rewriting or arbitrary redirects."""
+    try:
+        p = urllib.parse.urlsplit(str(url or ""))
+        path = p.path.strip("/").split("/")
+        return (p.scheme == "https" and p.netloc in HOSTS and len(path) >= 3
+                and path[0] == country and
+                (identifier is None or path[-1].removeprefix("id") == str(identifier)))
+    except ValueError:
+        return False
+
+def local_art(url):
+    try:
+        p = urllib.parse.urlsplit(str(url or ""))
+        return p.scheme == "https" and bool(p.hostname and p.hostname.endswith(".mzstatic.com")) and not p.username and not p.password
+    except ValueError:
+        return False
+
+def raw_id(card):
+    path = urllib.parse.urlsplit(str(card.get("canonicalAppleUrl") or card.get("url") or "")).path
+    ident = path.rstrip("/").rsplit("/",1)[-1].removeprefix("id")
+    return ident if re.fullmatch(r"[0-9]+|umc\.(?:cmc|cmr\.its\.bun)\.[a-z0-9]{15,32}", ident) else None
+
+def media_kind(card, category):
+    if category == "READ":
+        return "audiobook" if "audio" in normalize(card.get("mediaType")) else "ebook"
+    if category == "LISTEN":
+        return "album"
+    return "music-video" if "music video" in normalize(card.get("mediaType")) else "feature-movie"
+
+def kind(row):
+    return "album" if row.get("wrapperType") == "collection" and row.get("collectionType") in (None,"Album") else row.get("kind") or row.get("wrapperType")
+
+def row_id(row):
+    return str(row.get("collectionId") if kind(row) == "album" else (row.get("trackId") or row.get("collectionId")))
+
+def row_url(row):
+    return (row.get("collectionViewUrl") if kind(row) == "album" else (row.get("trackViewUrl") or row.get("collectionViewUrl"))) or ""
+
+def regional_card(row, country, category, expected_kind, prior=None):
+    if kind(row) != expected_kind:
+        return None
+    ident = row_id(row)
+    url = row_url(row)
+    art = row.get("artworkUrl100") or ""
+    title = row.get("collectionName") if expected_kind == "album" else row.get("trackName") or row.get("collectionName")
+    if not ident.isdigit() or not local_product(url,country,ident) or not local_art(art) or not title:
+        return None
+    parsed=urllib.parse.urlsplit(url)
+    expected_path={"album":"album","music-video":"music-video","feature-movie":"movie"}.get(expected_kind)
+    if expected_path and parsed.path.strip("/").split("/")[1]!=expected_path:
+        return None
+    if expected_kind in {"album","music-video"} and parsed.hostname not in {"music.apple.com","geo.music.apple.com","itunes.apple.com"}:
+        return None
+    if expected_kind=="feature-movie" and parsed.hostname not in {"tv.apple.com","itunes.apple.com"}:
+        return None
+    if category == "READ":
+        # Separate pilot-only discovery; do not launder a link by changing its country.
+        return None
+    link_source=urllib.parse.urlunsplit(("https","geo.music.apple.com",parsed.path,parsed.query,"")) if expected_kind in {"album","music-video"} else url
+    link = affiliate_link(link_source, category)
+    if not link:
+        return None
+    result = dict(prior or {})
+    result.update(stableId=ident, category=category, title=title,
+                  mediaType={"album":"Album","music-video":"music-video","feature-movie":"Film"}[expected_kind],
+                  creator=(prior or {}).get("creator") if expected_kind=="feature-movie" and prior else row.get("artistName") or "",
+                  url=link, canonicalAppleUrl=url, artworkUrl=art,
+                  storefront=country.upper(), regionalEvidence="CATALOGUE_LOOKUP",
+                  releaseDate=row.get("releaseDate"), description=row.get("longDescription") or row.get("description") or "",
+                  price=None)
+    if expected_kind in {"album","music-video"}:
+        result["appleArtistId"] = str(row.get("artistId") or "")
+    else:
+        result["director"] = row.get("artistName") or (prior or {}).get("director","")
+    price = row.get("collectionPrice") if expected_kind=="album" else row.get("trackPrice")
+    if isinstance(price,(int,float)) and not isinstance(price,bool) and price >= 0 and re.fullmatch(r"[A-Z]{3}", str(row.get("currency") or "")):
+        result["price"] = {"value":price,"currency":row["currency"],"formatted":None}
+    return result
+
+_last_request = 0.0
+
+def fetch_json(url):
+    global _last_request
+    # Apple documents a roughly 20-request/minute Search API limit.
+    time.sleep(max(0, 3.2-(time.monotonic()-_last_request)))
+    _last_request=time.monotonic()
+    with urllib.request.urlopen(urllib.request.Request(url,headers={"Accept":"application/json","User-Agent":"ElectricEyeStorefront/1.0"}),timeout=12) as res:
+        data=json.load(res)
+    if not isinstance(data.get("results"),list):
+        raise ValueError("Invalid catalogue response")
+    return data["results"]
+
+class TVMetadata(_AppleArtwork):
+    def __init__(self):
+        super().__init__()
+        self.title=""
+        self.desc=""
+    def handle_starttag(self,tag,attrs):
+        super().handle_starttag(tag,attrs)
+        a=dict(attrs)
+        if tag=="meta" and a.get("property")=="og:title":
+            self.title=(a.get("content") or "").split(" - Apple")[0].strip()
+        if tag=="meta" and a.get("property")=="og:description":
+            self.desc=a.get("content") or ""
+
+def fetch_tv(country, ident):
+    bundle=ident.startswith("umc.cmr.its.bun.")
+    url="https://tv.apple.com/"+country+("/movie-bundle/" if bundle else "/movie/")+ident
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"text/html"}),timeout=12) as res:
+            actual=res.geturl()
+            if not local_product(actual,country,ident):
+                return None
+            parser=TVMetadata()
+            parser.feed(res.read(5*1024*1024).decode("utf-8","replace"))
+    except urllib.error.HTTPError as e:
+        if e.code in {404,410}: return None
+        raise
+    if not parser.title or not local_art(parser.image) or normalize(parser.title) in {"apple tv","apple"}:
+        return None
+    # This proves a local product page exists, NOT a purchase or streaming entitlement.
+    return {"stableId":ident,"category":"WATCH","mediaType":"Movie Bundle" if bundle else "Film","title":parser.title,
+            "description":parser.desc,"canonicalAppleUrl":actual,"url":affiliate_link(actual,"WATCH"),
+            "artworkUrl":parser.image,"storefront":country.upper(),"price":None,
+            "regionalEvidence":"LOCAL_TV_PRODUCT_PAGE"}
+
+class Catalogue:
+    def __init__(self,state, fetch=fetch_json, tv=fetch_tv, max_requests=100, now=None):
+        self.state=state;self.fetch=fetch;self.tv=tv;self.remaining=max_requests
+        self.now=int(time.time()) if now is None else now
+    def request(self,country,endpoint,params,artist_id=None,cache_query=True):
+        key="|".join([country,endpoint,urllib.parse.urlencode(sorted(params.items())),artist_id or ""])
+        def query():
+            rows=self.fetch("https://itunes.apple.com/"+endpoint+"?"+urllib.parse.urlencode(dict(params,country=country)))
+            result=[]
+            fields={"wrapperType","kind","collectionType","trackId","collectionId","trackName","collectionName",
+                "artistId","artistName","collectionViewUrl","trackViewUrl","artworkUrl100","artworkUrl60",
+                "description","longDescription","genres","primaryGenreName","releaseDate","collectionPrice","trackPrice","currency"}
+            for row in rows:
+                if not isinstance(row,dict): continue
+                if artist_id and str(row.get("artistId"))!=artist_id: continue
+                if params.get("media")=="movie" and not synopsis_is_film_subject(params["term"],row.get("longDescription") or row.get("description") or ""): continue
+                if not local_product(row_url(row),country,row_id(row)): continue
+                result.append({k:(v[:6000] if isinstance(v,str) and k in {"description","longDescription"} else v) for k,v in row.items() if k in fields})
+            return result
+        if cache_query:
+            return self.cached(key,query)
+        rows=self.cached(key,query)
+        self.state.pop(key,None)
+        return rows
+    def cached(self,key,fn):
+        entry=self.state.get(key,{})
+        if entry.get("expires",0)>self.now:
+            return entry["value"]
+        if self.remaining<=0: raise Deferred("request budget reached")
+        self.remaining-=1
+        try:
+            value=fn()
+        except Exception as exc:
+            # Failed requests never count as a definitive empty catalogue.
+            if "value" in entry and entry["expires"]+7*DAY>self.now:
+                return entry["value"]
+            raise Deferred(str(exc)) from exc
+        self.state[key]={"expires":self.now+(14 if value else 2)*DAY,"value":value}
+        return value
+    def lookup(self,country,ids):
+        result={}
+        # Cache each product independently of article and request grouping.
+        missing=[]
+        for ident in sorted(set(ids)):
+            entry=self.state.get(country+"|product|"+ident,{})
+            if entry.get("expires",0)>self.now:
+                result[ident]=entry["value"]
+            else: missing.append(ident)
+        for start in range(0,len(missing),40):
+            chunk=missing[start:start+40]
+            rows=self.request(country,"lookup",{"id":",".join(chunk)},cache_query=False)
+            found={row_id(r):r for r in rows if isinstance(r,dict) and row_id(r) in chunk and local_product(row_url(r),country,row_id(r))}
+            for ident in chunk:
+                value=found.get(ident)
+                self.state[country+"|product|"+ident]={"expires":self.now+(14 if value else 2)*DAY,"value":value}
+                result[ident]=value
+        return result
+    def film(self,country,ident):
+        return self.cached(country+"|tv|"+ident,lambda:self.tv(country,ident))
+
+def build_overlay(payload,country,catalogue):
+    pid=str(payload["postId"])
+    ids=verified_artist_ids(payload)
+    exclusions=article_excluded_names(pid)
+    ids={n:a for n,a in ids.items() if normalize(n) not in exclusions}
+    existing={g["category"]:g["items"] for g in payload.get("categories",[])}
+    numeric=[ident for cat,cards in existing.items() if cat!="READ" for c in cards if (ident:=raw_id(c)) and ident.isdigit()]
+    localized=catalogue.lookup(country,numeric)
+    out={"LISTEN":[],"WATCH":[],"READ":[]}
+    # Existing relevance ordering survives, but only region-verified products are retained.
+    for cat in ("LISTEN","WATCH"):
+        for card in existing.get(cat,[]):
+            ident=raw_id(card)
+            if not ident: continue
+            if ident.isdigit() and localized.get(ident):
+                row=localized[ident]
+                expected=media_kind(card,cat)
+                if expected in {"album","music-video"} and card.get("appleArtistId") and str(row.get("artistId"))!=str(card["appleArtistId"]):
+                    continue
+                new=regional_card(row,country,cat,expected,card)
+            elif cat=="WATCH" and ident.startswith(("umc.cmc.","umc.cmr.its.bun.")):
+                local=catalogue.film(country,ident)
+                new=dict(card,**local) if local else None
+            else: new=None
+            if new: out[cat].append(new)
+    # Independent regional catalogue discovery: exact verified artists only.
+    # Playlist track evidence remains confined to its actual tracks/albums.
+    subject=payload.get("subject") or {}
+    playlist=bool(subject.get("playlistArtists") or "playlist" in normalize(subject.get("title") or payload.get("title")) or "fridays-playlist" in str(payload.get("url") or ""))
+    if not playlist:
+        for name,aid in ids.items():
+            direct={"LISTEN":[],"WATCH":[]}
+            for cat,entity,expected in (("LISTEN","album","album"),("WATCH","musicVideo","music-video")):
+                rows=catalogue.request(country,"lookup",{"id":aid,"entity":entity,"limit":200},artist_id=aid)
+                for row in rows:
+                    if str(row.get("artistId"))!=aid or normalize(row.get("artistName")).removeprefix("the ")!=normalize(name).removeprefix("the "): continue
+                    card=regional_card(row,country,cat,expected)
+                    if card:
+                        card.update(relevanceTier="DIRECT",relevanceScore=99,relevanceReason="Official release by the verified article artist.",relationshipContext="Official release by "+name)
+                        direct[cat].append(card)
+                # Search when the ID lookup is unexpectedly sparse.
+                if len(direct[cat])<3:
+                    for row in catalogue.request(country,"search",{"term":name,"media":"music","entity":entity,"limit":200},artist_id=aid):
+                        if str(row.get("artistId"))!=aid or normalize(row.get("artistName")).removeprefix("the ")!=normalize(name).removeprefix("the "): continue
+                        card=regional_card(row,country,cat,expected)
+                        if card:
+                            card.update(relevanceTier="DIRECT",relevanceScore=99,relevanceReason="Official release by the verified article artist.",relationshipContext="Official release by "+name)
+                            direct[cat].append(card)
+            for cat in direct:
+                direct_existing=[c for c in out[cat] if c.get("relevanceTier")=="DIRECT"]
+                rest=[c for c in out[cat] if c not in direct_existing]
+                out[cat]=merge_cards(direct_existing,direct[cat],rest)
+            # Direct film subject only for novel locale discovery; looser relationships need graph evidence.
+            for row in catalogue.request(country,"search",{"term":name,"media":"movie","entity":"movie","limit":200}):
+                desc=row.get("longDescription") or row.get("description") or ""
+                if not synopsis_is_film_subject(name,desc): continue
+                evidence=cross_media_item(row,name,"movie")
+                if not evidence or evidence.get("relevanceTier")!="DIRECT": continue
+                card=regional_card(row,country,"WATCH","feature-movie",evidence)
+                if card: out["WATCH"].append(card)
+    for name,mode in PILOT_SUBJECTS.get(pid,()):
+        for entity in ("ebook","audiobook"):
+            term=name.removeprefix("The ") if mode=="artist" else name+" music"
+            for row in catalogue.request(country,"search",{"term":term,"media":entity,"entity":entity,"limit":200}):
+                card=book_card(row,name,mode,entity,country=country)
+                if card and is_pilot_link(card["url"],country):
+                    out["READ"].append(card)
+    out["WATCH"].sort(key=lambda c:(c.get("relevanceTier")!="DIRECT",media_kind(c,"WATCH")!="feature-movie"))
+    out["READ"].sort(key=lambda c:(-c.get("relevanceScore",0),normalize(c["title"])))
+    seen=set()
+    out["READ"]=[c for c in out["READ"] if (edition:=(normalize(c["title"]),normalize(c["creator"]),c["mediaType"])) not in seen and not seen.add(edition)]
+    groups=[{"category":cat,"items":merge_cards(cards)} for cat,cards in out.items() if cards]
+    return {"schemaVersion":1,"storefrontVersion":VERSION,"postId":pid,"storefront":country.upper(),
+            "subject":subject,"identity":payload.get("identity",{}),"categories":groups,
+            "regionalAvailability":"CATALOGUE_VERIFIED","readPilotOnly":True}
+
+def read_payload(path):
+    raw=path.read_text(encoding="utf-8")
+    return json.JSONDecoder().raw_decode(raw.split("window.__EE_APPLE_STATIC_PAYLOAD__=",1)[1])[0]
+
+def fingerprint(payload):
+    return hashlib.sha256(json.dumps({k:payload.get(k) for k in ("subject","identity","categories")},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+
+def write_json(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(path.suffix+".tmp")
+    tmp.write_text(json.dumps(value,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+    tmp.replace(path)
+
+def write_overlay(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_suffix(".tmp")
+    js="window.__eeAppleRegionalReceive&&window.__eeAppleRegionalReceive("+json.dumps(value,ensure_ascii=True,separators=(",",":"))+");\n"
+    tmp.write_text(js,encoding="utf-8")
+    tmp.replace(path)
+
+def run(proof,max_requests=100,max_posts=100):
+    target=proof/"storefronts"
+    state_path=target/"queue.json.gz"
+    try: state=json.loads(gzip.decompress(state_path.read_bytes()))
+    except FileNotFoundError: state={}
+    queries=state.setdefault("queries",{})
+    jobs=state.setdefault("jobs",{})
+    now=int(time.time())
+    cache=Catalogue(queries,max_requests=max_requests,now=now)
+    payloads={}
+    for path in proof.glob("apple-payload-*.js"):
+        try:
+            p=read_payload(path)
+            if str(p.get("postId","")).isdigit() and p.get("categories"): payloads[str(p["postId"])]=p
+        except (ValueError,KeyError,IndexError): continue
+    ranked={}
+    try:
+        with (proof/"apple-publication-status.csv").open(newline="",encoding="utf-8") as handle:
+            for index,row in enumerate(csv.DictReader(handle)):
+                ranked[row["Blogger post ID"].removeprefix("post-")]=index
+    except (OSError,KeyError): pass
+    work=[]
+    for pid,p in payloads.items():
+        fp=fingerprint(p)
+        for country in COUNTRIES:
+            key=country+"|"+pid
+            old=jobs.get(key,{})
+            if old.get("fingerprint")==fp and old.get("retryAt",0)>now: continue
+            if old.get("fingerprint") and old.get("lastComplete",0)+6*3600>now: continue
+            if old.get("deferUntil",0)>now: continue
+            # Initial pilot first; older unprocessed archive units then oldest refresh.
+            priority=0 if pid in PILOT_POSTS else 1 if not old.get("fingerprint") else 2
+            rank=PILOT_POSTS.index(pid) if priority==0 else ranked.get(pid,10**9)
+            # Finish each recent article across all target countries before
+            # proceeding to older articles, with bounded, retryable work.
+            work.append((priority,rank,old.get("retryAt",0),COUNTRIES.index(country),key,pid,country,fp))
+    work.sort()
+    pilot=[w for w in work if w[0]==0]
+    new=[w for w in work if w[0]==1]
+    refreshing=[w for w in work if w[0]==2]
+    # One refresh per four new units avoids leaving completed storefronts
+    # untouched throughout a long historical backfill.
+    interleaved=[]
+    while new or refreshing:
+        interleaved.extend(new[:4]); del new[:4]
+        if refreshing: interleaved.append(refreshing.pop(0))
+    work=pilot+interleaved
+    completed=0
+    for _,_,_,_,key,pid,country,fp in work:
+        if completed>=max_posts or cache.remaining<=0: break
+        try:
+            overlay=build_overlay(payloads[pid],country,cache)
+        except Deferred as exc:
+            if cache.remaining<=0: break
+            jobs[key]=dict(jobs.get(key,{}),deferUntil=now+1800)
+            print("Deferred",country,pid,str(exc)[:180])
+            continue
+        overlay["generatedAt"]=now
+        write_overlay(target/country/(pid+".js"),overlay)
+        jobs[key]={"fingerprint":fp,"lastComplete":now,"retryAt":now+7*DAY,"categories":{g["category"]:len(g["items"]) for g in overlay["categories"]}}
+        completed+=1
+        print("Storefront",country,pid,jobs[key]["categories"])
+    # Remove overlays when source articles are withdrawn; preserve existing
+    # verified results during temporary lookup failure, but never mix currencies.
+    for key in list(jobs):
+        country,pid=key.split("|",1)
+        if pid not in payloads:
+            (target/country/(pid+".js")).unlink(missing_ok=True)
+            jobs.pop(key)
+    # Prune expired query results; compressed cache is never visitor data.
+    for key in list(queries):
+        if queries[key].get("expires",0)+7*DAY<now: queries.pop(key)
+    target.mkdir(parents=True,exist_ok=True)
+    tmp=state_path.with_suffix(".tmp")
+    tmp.write_bytes(gzip.compress(json.dumps(state,ensure_ascii=False,separators=(",",":")).encode(),mtime=0))
+    tmp.replace(state_path)
+    write_json(target/"manifest.json",{"version":VERSION,"countries":list(COUNTRIES),"updatedAt":now,"completed":sum(bool(v.get("fingerprint")) for v in jobs.values()),"pending":len(work)-completed})
+    print(json.dumps({"completed":completed,"requests":max_requests-cache.remaining,"pending":len(work)-completed}))
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--proof",type=Path,required=True)
+    parser.add_argument("--max-requests",type=int,default=80)
+    parser.add_argument("--max-posts",type=int,default=100)
+    args=parser.parse_args()
+    run(args.proof,args.max_requests,args.max_posts)

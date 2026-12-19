@@ -1,0 +1,49 @@
+name: Update Apple Storefront Overlays
+on:
+  workflow_dispatch:
+  push:
+    branches: [supersonic-scraper]
+    paths:
+      - 'scripts/apple_storefronts.py'
+      - 'scripts/apple_read_pilot.py'
+      - '.github/workflows/apple-storefronts.yml'
+      - 'storefront/**'
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: apple-storefront-overlays
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: supersonic-scraper
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate country overlays
+        run: python -m unittest discover -s tests -p test_apple_storefronts.py
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: archive-site
+      - name: Build bounded international queue
+        run: python scripts/apple_storefronts.py --proof archive-site/proof --max-requests 80 --max-posts 100
+      - name: Publish only international overlays
+        working-directory: archive-site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A proof/storefronts
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh regional Apple recommendation overlays"
+          for retry in 1 2 3; do
+            git pull --rebase origin gh-pages && git push origin HEAD:gh-pages && exit 0
+            sleep 10
+          done
+          exit 1

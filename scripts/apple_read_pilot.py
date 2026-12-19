@@ -29,24 +29,24 @@ PILOT_SUBJECTS = {
 }
 PILOT_QUERY_PREFIX = "readpilot-v2|"
 READ_PILOT_VERSION = 2
-PRODUCT_PATH = re.compile(r"^/fr/(book|audiobook)/(?:[^/?#]+/)?id([0-9]+)$")
+PRODUCT_PATH = re.compile(r"^/([a-z]{2})/(book|audiobook)/(?:[^/?#]+/)?id([0-9]+)$")
 MUSIC_CONTEXT = re.compile(r"\b(?:music|musique|musical|musician|musicien|musicienne|rock|jazz|funk|singer|chanteur|chanteuse|guitarist|guitariste|composer|compositeur|songwriter|song|songs|album|concert|band|groupe|discography|discographie|bassist|bassiste|drummer|batteur)\b")
 
 
-def product_identity(url):
+def product_identity(url, country="fr"):
     try:
         p = urllib.parse.urlsplit(str(url or ""))
         if p.scheme != "https" or p.netloc != "books.apple.com":
             return None
         match = PRODUCT_PATH.fullmatch(p.path)
-        return (p, *match.groups()) if match else None
+        return (p, *match.groups()[1:]) if match and match.group(1) == country else None
     except ValueError:
         return None
 
 
-def toolbox_book_link(url, product_id):
+def toolbox_book_link(url, product_id, country="fr"):
     """Replicate the two observed Apple Toolbox long-link examples exactly."""
-    found = product_identity(url)
+    found = product_identity(url, country)
     if not found or found[2] != str(product_id):
         return None
     p, _, identifier = found
@@ -56,9 +56,9 @@ def toolbox_book_link(url, product_id):
     return urllib.parse.urlunsplit(("https", p.netloc, p.path, urllib.parse.urlencode(params), ""))
 
 
-def is_pilot_link(url):
-    found = product_identity(url)
-    return bool(found and url == toolbox_book_link(url, found[2]))
+def is_pilot_link(url, country="fr"):
+    found = product_identity(url, country)
+    return bool(found and url == toolbox_book_link(url, found[2], country))
 
 
 def _contains(value, name):
@@ -132,7 +132,7 @@ def _book_evidence(row, name, mode):
     return None
 
 
-def book_card(row, name, mode, entity):
+def book_card(row, name, mode, entity, country="fr"):
     evidence = _book_evidence(row, name, mode)
     if evidence is None:
         return None
@@ -141,12 +141,12 @@ def book_card(row, name, mode, entity):
         return None
     title, creator, _, _ = _metadata(row)
     canonical = row.get("trackViewUrl") or row.get("collectionViewUrl") or ""
-    match = product_identity(canonical)
+    match = product_identity(canonical, country)
     identifier = str(row.get("trackId") or row.get("collectionId") or "")
     expected = "book" if entity == "ebook" else "audiobook"
     if not match or match[1] != expected or match[2] != identifier:
         return None
-    url = toolbox_book_link(canonical, identifier)
+    url = toolbox_book_link(canonical, identifier, country)
     art = str(row.get("artworkUrl100") or row.get("artworkUrl60") or "")
     try:
         artwork = urllib.parse.urlsplit(art)
@@ -160,7 +160,7 @@ def book_card(row, name, mode, entity):
     return {"stableId": identifier, "title": title, "creator": creator,
             "category": "READ", "mediaType": "Book" if entity == "ebook" else "Audiobook",
             "canonicalAppleUrl": urllib.parse.urlunsplit(("https", match[0].netloc, match[0].path, "", "")),
-            "url": url, "artworkUrl": art, "storefront": "FR",
+            "url": url, "artworkUrl": art, "storefront": country.upper(),
             "relevanceScore": score, "relevanceTier": tier, "relevanceReason": reason,
             "relationshipContext": reason, "discoverySource": "APPLE_BOOKS_READ_PILOT",
             "affiliateStatus": "PILOT_TOOLBOX_FORMAT", "readPilotVersion": READ_PILOT_VERSION}

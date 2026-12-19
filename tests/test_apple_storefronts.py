@@ -1,0 +1,99 @@
+import json
+import subprocess
+import unittest
+from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
+
+from scripts.apple_storefronts import (Catalogue, build_overlay, local_product, regional_card, Deferred)
+from scripts.apple_read_pilot import toolbox_book_link, is_pilot_link
+
+ART="https://is1-ssl.mzstatic.com/image/thumb/Music/example/100x100bb.jpg"
+def album(i, country="us", aid="20044", name="Madonna", currency="USD"):
+    return {"wrapperType":"collection","collectionType":"Album","artistId":aid,"artistName":name,
+            "collectionId":i,"collectionName":"Album "+str(i),"collectionViewUrl":f"https://music.apple.com/{country}/album/{i}",
+            "artworkUrl100":ART,"collectionPrice":8.99,"currency":currency}
+def video(i,country="us",aid="20044"):
+    return {"kind":"music-video","artistId":aid,"artistName":"Madonna","trackId":i,"trackName":"Video",
+            "trackViewUrl":f"https://music.apple.com/{country}/music-video/{i}","artworkUrl100":ART}
+def book(i, name="Madonna", title="Madonna's Music",country="us",description="Madonna's pop music and career as a singer."):
+    return {"kind":"ebook","trackId":i,"artistName":name,"trackName":title,"description":description,
+            "genres":["Music"],"trackViewUrl":f"https://books.apple.com/{country}/book/test/id{i}","artworkUrl100":ART}
+def payload():
+    return {"postId":"5790701607339442535","subject":{"title":"School Is Back in Session for Madonna","primaryArtists":["Madonna"]},
+            "identity":{"level":"HIGH","artistId":"20044"},"categories":[{"category":"LISTEN","items":[
+                {"title":"French album","appleArtistId":"20044","canonicalAppleUrl":"https://music.apple.com/fr/album/11","category":"LISTEN","mediaType":"Album","relevanceTier":"DIRECT","price":{"value":15,"currency":"EUR"}}
+            ]}]}
+class StorefrontTests(unittest.TestCase):
+    def test_strict_country_id_and_artwork(self):
+        self.assertTrue(local_product("https://music.apple.com/us/album/11","us","11"))
+        self.assertFalse(local_product("https://music.apple.com/fr/album/11","us","11"))
+        self.assertFalse(local_product("https://music.apple.com.evil.example/us/album/11","us","11"))
+        self.assertIsNone(regional_card(album(11,"fr"),"us","LISTEN","album"))
+        self.assertIsNone(regional_card(dict(album(11),artworkUrl100="https://evil.example/x"),"us","LISTEN","album"))
+        c=regional_card(album(11),"us","LISTEN","album")
+        self.assertEqual(c["price"]["currency"],"USD")
+        self.assertIn("at=1010lScn",c["url"])
+        self.assertIn("app=music",c["url"])
+
+    def test_shared_local_discovery_and_filtering(self):
+        calls=[]
+        def fetch(url):
+            q=parse_qs(urlsplit(url).query)
+            self.assertEqual(q["country"],["us"])
+            calls.append(url)
+            if q.get("id")==["11"]:
+                return [album(11)]
+            if q.get("entity")==["album"]:
+                return [album(11),album(12),album(13),album(14,"fr"),album(15,aid="999"),album(16,name="Wrong Artist")]
+            if q.get("entity")==["musicVideo"]:
+                return [video(21)]
+            if q.get("entity")==["ebook"]:
+                return [book(31),book(32),book(33,name="Madonna Gauding",title="Meditation",description="A meditation guide with music."),book(34,country="fr")]
+            return []
+        cache=Catalogue({},fetch=fetch,now=10,max_requests=30)
+        one=build_overlay(payload(),"us",cache)
+        grouped={g["category"]:g["items"] for g in one["categories"]}
+        self.assertEqual({i["stableId"] for i in grouped["LISTEN"]},{"11","12","13"})
+        self.assertEqual(grouped["LISTEN"][0]["price"]["currency"],"USD")
+        self.assertEqual([i["stableId"] for i in grouped["READ"]],["31"])
+        self.assertTrue(is_pilot_link(grouped["READ"][0]["url"],"us"))
+        self.assertEqual(grouped["WATCH"][0]["storefront"],"US")
+        n=len(calls)
+        two=build_overlay(payload(),"us",cache)
+        self.assertEqual(one,two)
+        self.assertEqual(n,len(calls))
+
+    def test_no_blind_translation_and_no_books_outside_pilot(self):
+        p=payload(); p["postId"]="123"
+        p["identity"]={}
+        cache=Catalogue({},fetch=lambda _:[],now=10)
+        self.assertEqual(build_overlay(p,"gb",cache)["categories"],[])
+        self.assertIsNone(toolbox_book_link("https://books.apple.com/us/book/life/id123",123))
+        self.assertTrue(is_pilot_link(toolbox_book_link("https://books.apple.com/us/book/life/id123",123,"us"),"us"))
+
+    def test_failure_does_not_finalize_empty_or_lose_cache(self):
+        def fail(_): raise OSError("Temporary")
+        c=Catalogue({},fetch=fail,now=10,max_requests=2)
+        with self.assertRaises(Deferred): build_overlay(payload(),"us",c)
+        self.assertEqual(c.state,{})
+        self.assertEqual(c.remaining,1)
+
+    def test_browser_detection_and_payload_integrity(self):
+        source=Path(__file__).resolve().parents[1]/"storefront/client.js"
+        js="""const assert=require('assert');const a=require(process.argv[1]);
+assert.equal(a.estimate('America/New_York',['fr-FR']),'us');
+assert.equal(a.estimate('Europe/London',['en-US']),'gb');
+assert.equal(a.estimate('Europe/Paris',['en-US']),'fr');
+assert.equal(a.estimate('UTC',['en-CA']),'ca');
+assert.equal(a.estimate('Asia/Tokyo',['en-US']),'jp');
+assert.equal(a.estimate('UTC',['en']),'');
+let p={postId:'123',storefrontVersion:1,storefront:'US',generatedAt:Date.now()/1000,categories:[{category:'LISTEN',items:[{storefront:'US',url:'https://geo.music.apple.com/us/album/1?at=1010lScn&app=music'}]}]};
+assert(a.validOverlay(p,'us','123'));
+assert(!a.validOverlay(p,'gb','123'));
+assert(!a.validOverlay(p,'us','456'));
+p.categories[0].items[0].url='https://geo.music.apple.com/fr/album/1?at=1010lScn';
+assert(!a.validOverlay(p,'us','123'));
+"""
+        subprocess.run(["node","-e",js,str(source)],check=True)
+
+if __name__=="__main__": unittest.main()
