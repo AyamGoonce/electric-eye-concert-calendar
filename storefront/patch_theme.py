@@ -62,7 +62,7 @@ def patch(source):
     if(!api)return;
     var select=el("select","ee-apple-storefront-select");
     select.setAttribute("aria-label","Apple recommendations storefront");
-    select.appendChild(el("option","","Automatic"));
+    select.appendChild(el("option","","Automatic ("+api.markets[effectiveStorefront]+")"));
     select.options[0].value="auto";
     Object.keys(api.markets).forEach(function(country){
       var option=el("option","",api.markets[country]);option.value=country;select.appendChild(option);
@@ -71,14 +71,10 @@ def patch(source):
     select.addEventListener("change",function(){api.selectPreference(select.value);});
     heading.appendChild(select);
     var desired=api.markets[storefrontChoice.country]||storefrontChoice.country.toUpperCase();
-    var current=api.markets[effectiveStorefront];
-    var message="Storefront: "+current;
-    if(storefrontChoice.country!==effectiveStorefront)message+=" · "+desired+" catalogue not ready or supported; showing France";
-    else if(storefrontChoice.source==="browser")message+=" · estimated from browser settings";
-    else if(storefrontChoice.source==="network")message+=" · detected from network country";
-    if(effectiveStorefront!=="fr")message+=" · local catalogue coverage may be incomplete";
-    var note=el("p","ee-apple-storefront-note",message);
-    note.setAttribute("role","status");head.appendChild(note);
+    if(storefrontChoice.country!==effectiveStorefront){
+      var note=el("p","ee-apple-storefront-note",desired+" catalogue unavailable; showing France");
+      note.setAttribute("role","status");head.appendChild(note);
+    }
   }""")
     source=once(source,'    head.appendChild(heading);\n    head.appendChild(el("p","ee-apple-generated__disclosure","Contains affiliate links"));','    head.appendChild(heading);\n    addStorefrontSelector(head,heading);\n    head.appendChild(el("p","ee-apple-generated__disclosure","Contains affiliate links"));')
     source=once(source,'    loadStaticPayload(function(){\n      requestPage("",0).then(function(payload){render(payload);}).catch(function(){});\n    });','''    loadStaticPayload(function(){
