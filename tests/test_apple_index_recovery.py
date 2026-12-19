@@ -1050,5 +1050,68 @@ class FilmSubjectTests(unittest.TestCase):
 
 
 
+class AppleReadPilotTests(unittest.TestCase):
+    def row(self, entity="ebook", **kwargs):
+        path = "book" if entity == "ebook" else "audiobook"
+        identifier = 398508333 if entity == "ebook" else 1439871413
+        return dict({"kind": entity, "trackId": identifier, "trackName": "Life",
+                     "artistName": "Keith Richards",
+                     "description": "As a member of the Rolling Stones, Keith Richards created rock and roll music.",
+                     "genres": ["Music"], "trackViewUrl": f"https://books.apple.com/fr/{path}/life/id{identifier}?uo=4",
+                     "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/example/100x100bb.jpg"}, **kwargs)
+
+    def test_exact_observed_toolbox_urls(self):
+        from scripts.apple_read_pilot import toolbox_book_link, is_pilot_link
+        for entity in ("ebook", "audiobook"):
+            row = self.row(entity)
+            identifier = row["trackId"]
+            expected = row["trackViewUrl"].split("?")[0] + f"?itscg=30200&itsct=books_box_link&mttnsubad={identifier}&campaign_id=books_box&at=1010lScn&ct=ee-read-pilot"
+            self.assertEqual(toolbox_book_link(row["trackViewUrl"], identifier), expected)
+            self.assertTrue(is_pilot_link(expected))
+            self.assertFalse(is_pilot_link(row["trackViewUrl"]))
+            self.assertFalse(is_pilot_link(expected.replace("1010lScn", "wrong")))
+        self.assertIsNone(toolbox_book_link("https://books.apple.com/us/book/life/id398508333", 398508333))
+        self.assertIsNone(toolbox_book_link("https://books.apple.com.evil.test/fr/book/life/id398508333", 398508333))
+        self.assertIsNone(toolbox_book_link(self.row()["trackViewUrl"], 555))
+
+    def test_relevance_and_metadata(self):
+        from scripts.apple_read_pilot import book_card
+        self.assertEqual(book_card(self.row(), "Keith Richards", "artist", "ebook")["relevanceScore"], 120)
+        self.assertEqual(book_card(self.row(), "The Rolling Stones", "artist", "ebook"), None)
+        self.assertIsNone(book_card(self.row(description="A travel guide", genres=["Travel"]), "Keith Richards", "artist", "ebook"))
+        self.assertIsNone(book_card(self.row(artworkUrl100=""), "Keith Richards", "artist", "ebook"))
+        self.assertIsNone(book_card(self.row(), "Keith Richards", "artist", "audiobook"))
+        biography = self.row(trackName="Madonna", artistName="Mary Gabriel", description="Madonna was a singer and pop artist.", genres=["Biography"])
+        self.assertEqual(book_card(biography, "Madonna", "artist", "ebook")["relevanceScore"], 110)
+        jazz = self.row(trackName="The History of Jazz", artistName="Ted Gioia", description="A history of jazz music and recordings.", genres=["Music"])
+        self.assertEqual(book_card(jazz, "jazz", "genre", "ebook")["relevanceTier"], "CONTEXTUAL")
+        self.assertIsNone(book_card(dict(jazz, genres=["Fiction"]), "jazz", "genre", "ebook"))
+
+    def test_pilot_scope_additive_cache_and_tracking_gate(self):
+        from scripts.apple_read_pilot import enrich_read_pilot, enforce_read_tracking
+        from urllib.parse import parse_qs, urlsplit
+        music = {"category":"LISTEN","items":[{"stableId":"123","title":"Album"}]}
+        watch = {"category":"WATCH","items":[{"stableId":"456","title":"Film"}]}
+        legacy = {"category":"READ","items":[{"url":"https://books.apple.com/fr/book/legacy/id123?uo=4"}]}
+        original = {"categories":[music, watch, legacy]}
+        best = {"4762478676979091786":(None,original), "other":(None,original)}
+        state, calls = {}, []
+        def fetch(url):
+            q = parse_qs(urlsplit(url).query)
+            calls.append(q)
+            entity = q["entity"][0]
+            return json.dumps({"results":[self.row(entity)]})
+        result = enrich_read_pilot(best,state,fetch=fetch,now=10)
+        self.assertEqual(set(result), {"4762478676979091786"})
+        groups = result["4762478676979091786"]["categories"]
+        self.assertEqual(groups[:2], [music,watch])
+        self.assertEqual(len(groups[2]["items"]), 2)
+        self.assertEqual(len(calls), 4)
+        result2 = enrich_read_pilot(best,state,fetch=lambda _:self.fail("cache missed"),now=20)
+        self.assertEqual(result2, result)
+        self.assertEqual(enforce_read_tracking(original)["categories"], [music,watch])
+        self.assertEqual(enforce_read_tracking(result["4762478676979091786"]), result["4762478676979091786"])
+
+
 if __name__ == "__main__":
     unittest.main()
