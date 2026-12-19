@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-19T12:38:27Z",
+  "generatedAt": "2026-12-19T19:14:42Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7216,8 +7216,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14378,8 +14378,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk All Stars",
+        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -21217,8 +21217,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -25699,8 +25699,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason’s Saucerful of Secrets",
         "Nick Mason's Saucerful of Secrets",
+        "Nick Mason’s Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -28167,16 +28167,16 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L",
         "P.I.L.",
+        "P.I.L",
         "PIL",
         "PiL",
         "Public Image",
-        "Public Image Limited",
         "Public Image Limited.",
-        "Public Image Ltd",
+        "Public Image Limited",
+        "Public Image, Ltd",
         "Public Image, Ltd.",
-        "Public Image, Ltd"
+        "Public Image Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -31796,8 +31796,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -35918,10 +35918,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 2,
-      "directSubjectArticleCount": 2,
+      "articleCount": 3,
+      "directSubjectArticleCount": 3,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "7182885494231607375",
         "8953292314054650323",
         "1829021204470073929"
       ],
@@ -35930,6 +35931,7 @@
         "1829021204470073929"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/the-halo-effect-unveil-another-piece-of.html",
         "https://www.electriceyerock.com/2026/11/the-halo-effect-and-lacuna-coil-join.html",
         "https://www.electriceyerock.com/2025/01/the-halo-effect-bataclan-paris-january.html"
       ],
@@ -37773,8 +37775,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi/Trucks Band",
-        "Tedeschi Trucks Band"
+        "Tedeschi Trucks Band",
+        "Tedeschi/Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
