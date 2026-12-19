@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-18T22:13:14Z",
+  "generatedAt": "2026-12-19T05:09:25Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7216,8 +7216,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14378,8 +14378,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk All Stars",
+        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -19700,10 +19700,11 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 4,
+      "articleCount": 5,
       "directSubjectArticleCount": 0,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "4762478676979091786",
         "2894364394187213454",
         "5627431620676614447",
         "352112205585716231",
@@ -19712,6 +19713,7 @@
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/the-rolling-stones-celebrate-keith-with.html",
         "https://www.electriceyerock.com/2026/09/fender-celebrates-75-years-of.html",
         "https://www.electriceyerock.com/2023/10/listen-to-hackney-diamonds-new-album-by.html",
         "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html",
@@ -24072,10 +24074,10 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead"
+        "Mikkey Dee and Friends Play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -28165,15 +28167,15 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L",
         "P.I.L.",
+        "P.I.L",
         "PIL",
         "PiL",
         "Public Image",
         "Public Image Limited",
         "Public Image Limited.",
-        "Public Image Ltd",
         "Public Image, Ltd.",
+        "Public Image Ltd",
         "Public Image, Ltd"
       ],
       "alternateSpellings": [],
@@ -31794,8 +31796,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -35583,8 +35585,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E-Street Band",
         "E Street Band",
+        "E-Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -37383,10 +37385,11 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 13,
-      "directSubjectArticleCount": 9,
+      "articleCount": 14,
+      "directSubjectArticleCount": 10,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "4762478676979091786",
         "8590369735103407303",
         "4309324364434171160",
         "2666661690857094083",
@@ -37411,6 +37414,7 @@
         "189464433969378974"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/the-rolling-stones-celebrate-keith-with.html",
         "https://www.electriceyerock.com/2026/05/ronnie-wood-at-olympia-with-imelda-may.html",
         "https://www.electriceyerock.com/2026/05/the-rolling-stones-officially-share-new.html",
         "https://www.electriceyerock.com/2026/04/the-cockroaches-release-new-track-rough.html",
