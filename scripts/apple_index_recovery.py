@@ -175,7 +175,7 @@ def recent_posts(fetch=get_text, max_results=80) -> list[dict]:
     return results
 
 
-def generate_artist_payload(post: dict, artist: str, fetch=get_text, *, minimum_albums=3, exact_artist_id=None) -> dict | None:
+def generate_artist_payload(post: dict, artist: str, fetch=get_text, *, minimum_albums=3, exact_artist_id=None, search_when_sparse=False) -> dict | None:
     reviewed = REVIEWED_ARTIST_IDS.get(normalize(artist))
     if exact_artist_id and (not str(exact_artist_id).isdigit() or (reviewed and reviewed != str(exact_artist_id))):
         return None
@@ -192,38 +192,50 @@ def generate_artist_payload(post: dict, artist: str, fetch=get_text, *, minimum_
     artist_norm = normalize(artist)
     albums = {}
     candidate_ids = set()
-    for row in rows:
-        if row.get("wrapperType") != "collection":
-            continue
-        row_id = str(row.get("artistId") or "")
-        if pinned:
-            if row_id != pinned:
+    def collect_album_rows(rows):
+        for row in rows:
+            if row.get("wrapperType") != "collection":
                 continue
-            if exact_artist_id and not reviewed and normalize(row.get("artistName", "")).removeprefix("the ") != artist_norm.removeprefix("the "):
+            row_id = str(row.get("artistId") or "")
+            if pinned:
+                if row_id != pinned:
+                    continue
+                if exact_artist_id and not reviewed and normalize(row.get("artistName", "")).removeprefix("the ") != artist_norm.removeprefix("the "):
+                    continue
+            elif normalize(row.get("artistName", "")).removeprefix("the ") != artist_norm.removeprefix("the "):
                 continue
-        elif normalize(row.get("artistName", "")).removeprefix("the ") != artist_norm.removeprefix("the "):
-            continue
-        else:
-            candidate_ids.add(row_id)
-        album_id = row.get("collectionId")
-        title = row.get("collectionName")
-        link = row.get("collectionViewUrl")
-        artwork = row.get("artworkUrl100")
-        if not (str(album_id or "").isdigit() and title and link and artwork and row_id.isdigit()):
-            continue
-        key = str(album_id)
-        if key in albums:
-            continue
-        albums[key] = {
-            "category": "LISTEN", "title": title,
-            "creator": row["artistName"], "mediaType": "Album",
-            "url": link, "canonicalAppleUrl": link,
-            "artworkUrl": artwork.replace("100x100bb", "300x300bb"),
-            "appleArtistId": str(row.get("artistId") or ""),
-            "relevanceTier": "DIRECT",
-            "relevanceReason": "Album by the article's verified artist.",
-            "relationshipContext": "Album by the article's verified artist.",
-        }
+            else:
+                candidate_ids.add(row_id)
+            album_id = row.get("collectionId")
+            title = row.get("collectionName")
+            link = row.get("collectionViewUrl")
+            artwork = row.get("artworkUrl100")
+            if not (str(album_id or "").isdigit() and title and link and artwork and row_id.isdigit()):
+                continue
+            key = str(album_id)
+            if key in albums:
+                continue
+            albums[key] = {
+                "category": "LISTEN", "title": title,
+                "creator": row["artistName"], "mediaType": "Album",
+                "url": link, "canonicalAppleUrl": link,
+                "artworkUrl": artwork.replace("100x100bb", "300x300bb"),
+                "appleArtistId": str(row.get("artistId") or ""),
+                "relevanceTier": "DIRECT",
+                "relevanceReason": "Album by the article's verified artist.",
+                "relationshipContext": "Album by the article's verified artist.",
+            }
+    collect_album_rows(rows)
+    if pinned and search_when_sparse and len(albums) < 3:
+        # A partial ID lookup must not be mistaken for the entire catalogue.
+        # Search is discovery only: every result still needs the verified ID.
+        search_url = ITUNES_URL + "?" + urllib.parse.urlencode({
+            "term": artist, "country": "fr", "media": "music", "entity": "album", "limit": 200})
+        try:
+            collect_album_rows(json.loads(fetch(search_url)).get("results") or [])
+        except Exception:
+            if not albums:
+                raise
     if not pinned and (len(candidate_ids) != 1 or "" in candidate_ids):
         return None
     if len(albums) < minimum_albums:
@@ -2562,6 +2574,7 @@ def enrich_direct_catalogues(best, state, *, fetch=get_text, now=None, max_looku
     roots, names_by_id, pools = {}, {}, {}
     ids_by_name = {}
     associations = {}
+    sparse_articles = {}
     for pid, (_, payload) in sorted(best.items(), key=lambda p: p[1][1].get("url") or "", reverse=True):
         subject = payload.get("subject") or {}
         # A track is evidence for its own album, not for the artist's entire
@@ -2583,6 +2596,7 @@ def enrich_direct_catalogues(best, state, *, fetch=get_text, now=None, max_looku
             roots.setdefault(aid, n)
             names_by_id.setdefault(aid, set()).add(normalize(n).removeprefix("the "))
             ids_by_name.setdefault(normalize(n).removeprefix("the "), set()).add(aid)
+        direct_counts = {aid: set() for aid in ids.values()}
         for group in payload.get("categories", []):
             if group.get("category") != "LISTEN":
                 continue
@@ -2593,26 +2607,44 @@ def enrich_direct_catalogues(best, state, *, fetch=get_text, now=None, max_looku
                         and card.get("relevanceTier") == "DIRECT" and card.get("recommendationProvenance") != "PLAYLIST_TRACKLIST"
                         and card.get("artworkUrl") and affiliate_link(card.get("url") or card.get("canonicalAppleUrl"), "LISTEN")):
                     pools.setdefault(aid, {})[card_key(card)] = card
+                    if normalize(card.get("mediaType")) == "album":
+                        direct_counts[aid].add(card_key(card))
+        for aid, cards in direct_counts.items():
+            if len(cards) < 3:
+                sparse_articles[aid] = sparse_articles.get(aid, 0) + 1
     # Prefer unqueried IDs, then oldest due. A busy artist cannot starve the archive.
     eligible_ids = {aid for aid in roots if len(names_by_id[aid]) == 1
                     and len(ids_by_name[next(iter(names_by_id[aid]))]) == 1}
-    eligible = [aid for aid in roots if aid in eligible_ids
-                and now >= state.get("catalogue|" + aid, {}).get("retryAt", 0)]
+    def due(aid):
+        entry = state.get("catalogue|" + aid, {})
+        return (now >= entry.get("retryAt", 0)
+                or (entry.get("lookupVersion", 0) < 2 and len(entry.get("items", [])) < 3
+                    and bool(sparse_articles.get(aid))))
+
+    eligible = [aid for aid in roots if aid in eligible_ids and due(aid)]
     eligible.sort(key=lambda aid: state.get("catalogue|" + aid, {}).get("retryAt", 0))
-    for aid in eligible[:max_lookups]:
+    # Reserve a portion of the budget for artists with the most underfilled
+    # articles, while the normal age-ordered queue keeps progressing.
+    sparse = [aid for aid in eligible if sparse_articles.get(aid)
+              and len(state.get("catalogue|" + aid, {}).get("items", [])) < 3]
+    sparse.sort(key=lambda aid: (-sparse_articles[aid],
+                                state.get("catalogue|" + aid, {}).get("retryAt", 0)))
+    priority = sparse[:(max_lookups + 1) // 2] if max_lookups > 0 else []
+    selected = priority + [aid for aid in eligible if aid not in priority][:max(0, max_lookups - len(priority))]
+    for aid in selected:
         key = "catalogue|" + aid
         name = roots[aid]
         try:
             payload = generate_artist_payload({"id": "0", "title": name}, name, fetch,
-                                              minimum_albums=1, exact_artist_id=aid)
+                                              minimum_albums=1, exact_artist_id=aid, search_when_sparse=True)
             if payload:
-                rows = payload["categories"][0]["items"]
-                state[key] = {"retryAt": now + 30*86400, "items": rows}
+                rows = merge_cards(payload["categories"][0]["items"], state.get(key, {}).get("items", []))
+                state[key] = {"retryAt": now + (30 if len(rows) >= 3 else 7)*86400, "items": rows, "lookupVersion": 2}
             else:
-                state[key] = dict(state.get(key, {}), retryAt=now + 7*86400)
+                state[key] = dict(state.get(key, {}), retryAt=now + 7*86400, lookupVersion=2)
         except Exception as exc:
             print("Direct catalogue unavailable:", name, repr(exc))
-            state[key] = dict(state.get(key, {}), retryAt=now + 3600)
+            state[key] = dict(state.get(key, {}), retryAt=now + 3600, lookupVersion=2)
     repairs = {}
     for pid, ids in associations.items():
         old = best[pid][1]
@@ -2636,7 +2668,7 @@ def enrich_direct_catalogues(best, state, *, fetch=get_text, now=None, max_looku
         if merged != rows:
             repairs[pid] = dict(old, categories=[{"category": "LISTEN", "items": merged}] +
                                 [g for g in old.get("categories", []) if g.get("category") != "LISTEN"])
-    print(json.dumps({"directCatalogueLookups": min(len(eligible), max_lookups), "directCatalogueArticles": len(repairs)}))
+    print(json.dumps({"directCatalogueLookups": len(selected), "directCatalogueArticles": len(repairs)}))
     return repairs
 
 

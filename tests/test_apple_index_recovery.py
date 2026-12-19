@@ -529,6 +529,42 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         self.assertEqual(enrich_direct_catalogues(best, state, fetch=lambda _: self.fail("cache should win"), now=20), result)
 
+    def test_sparse_catalogue_priority_and_verified_search_fallback(self):
+        from scripts.apple_index_recovery import enrich_direct_catalogues
+        def row(i, aid, artist):
+            return {"wrapperType": "collection", "artistId": aid, "artistName": artist,
+                    "collectionId": i, "collectionName": "Release " + str(i),
+                    "collectionViewUrl": "https://music.apple.com/fr/album/" + str(i),
+                    "artworkUrl100": "https://example.com/art.jpg"}
+        def article(name, aid, url=""):
+            return (None, {"url": url, "subject": {"primaryArtists": [name]},
+                           "identity": {"level": "HIGH", "artistId": aid}, "categories": []})
+        best = {"1": article("First In Queue", "100", "z"),
+                "2": article("Another Artist", "200", "y")}
+        for i in range(3, 10):
+            best[str(i)] = article("Example Band", "300", "a")
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if "id=300" in url:
+                return json.dumps({"results": [row(301, "300", "Example Band")]})
+            if "term=Example+Band" in url:
+                return json.dumps({"results": [row(301, "300", "Example Band"),
+                    row(302, "300", "Example Band"), row(303, "300", "Example Band"),
+                    row(304, "999", "Example Band"), row(305, "300", "Unrelated Artist")]})
+            self.assertIn("id=100", url)
+            return json.dumps({"results": [row(i, "100", "First In Queue") for i in range(101, 104)]})
+        state = {"catalogue|300": {"retryAt": 999999, "items": []}}
+        repaired = enrich_direct_catalogues(best, state, fetch=fetch, now=10, max_lookups=2)
+        self.assertIn("id=300", calls[0])
+        self.assertIn("term=Example+Band", calls[1])
+        self.assertIn("id=100", calls[2])
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(set(repaired), {"1", *map(str, range(3, 10))})
+        self.assertEqual([i["title"] for i in repaired["3"]["categories"][0]["items"]],
+                         ["Release 301", "Release 302", "Release 303"])
+        self.assertEqual(state["catalogue|300"]["lookupVersion"], 2)
+
     def test_direct_music_videos_discovered_shared_and_ordered_before_genre(self):
         from scripts.apple_index_recovery import enrich_direct_music_videos
         def row(i, aid="1234", name="Example Band", kind="music-video"):
