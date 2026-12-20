@@ -19,6 +19,10 @@ from pathlib import Path
 from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities, reconcile_editorial_subjects, enrich_repertoire_catalogues, recover_linked_releases, enrich_linked_article_context
 
 from apple_read_pilot import enrich_read_pilot, enforce_read_tracking, editorial_read_genres
+try:
+    from .apple_editorial_themes import enrich_editorial_themes
+except ImportError:
+    from apple_editorial_themes import enrich_editorial_themes
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -530,6 +534,11 @@ def main() -> int:
                 methods.pop(pid, None)
             else:
                 best[pid] = (rank, cleaned)
+
+    # The opt-in thematic channel is strictly supplemental, after artist discovery.
+    for pid, payload in enrich_editorial_themes(best, index, media_state).items():
+        best[pid] = (best[pid][0], payload)
+        methods[pid] = methods.get(pid, "Apps Script export") + " + editorial theme"
 
     # Audit all outgoing Apple music and movie links, including recovered ones.
     for _, payload in best.values():

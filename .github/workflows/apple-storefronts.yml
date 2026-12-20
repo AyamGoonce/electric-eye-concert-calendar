@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/apple_storefronts.py'
       - 'scripts/apple_read_pilot.py'
+      - 'scripts/apple_editorial_themes.py'
+      - 'tests/test_apple_editorial_themes.py'
       - '.github/workflows/apple-storefronts.yml'
       - 'storefront/**'
   schedule:
@@ -32,7 +34,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate country overlays
-        run: python -m unittest discover -s tests -p test_apple_storefronts.py
+        run: |
+          python -m unittest discover -s tests -p test_apple_storefronts.py
+          python -m unittest discover -s tests -p test_apple_editorial_themes.py
       - uses: actions/checkout@v4
         with:
           ref: gh-pages
@@ -52,3 +56,4 @@ jobs:
             sleep 10
           done
           exit 1
+

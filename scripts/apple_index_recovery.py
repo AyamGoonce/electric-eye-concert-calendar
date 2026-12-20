@@ -1229,6 +1229,8 @@ def playlist_cited_names(post, artists, structural_labels=()):
     # Unknown but explicitly labelled and mentioned names may be resolved
     # directly by Apple; ambiguous catalogue matches remain rejected.
     for label in post.get("labels", []):
+        if re.match(r"^\s*theme\s*:", str(label), re.I):
+            continue
         key = normalize(label)
         if key not in blocked and key not in excluded and key not in known and len(key) >= 5 and (occurs(key, title) or occurs(key, normalized_body)):
             result.append(label)

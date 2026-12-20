@@ -543,7 +543,7 @@ def _title_artist_candidate(title, article_type):
 def _artist_label_allowed(label, title, article_type=None):
     """Require independent title evidence before a structural label is an artist."""
 
-    if label.casefold() == "friday's playlist":
+    if label.casefold() == "friday's playlist" or re.match(r"^\s*theme\s*:", label, re.I):
         return False
 
     identity = normalize_artist(label)
@@ -1319,3 +1319,4 @@ def write_assets(output_dir, index):
         "lookup_count": len(index["lookup"]),
         "artist_export_count": export_result["artists"],
     }
+
