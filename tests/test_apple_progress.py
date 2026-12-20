@@ -1,4 +1,4 @@
-import csv,json,tempfile,unittest
+import csv,json,tempfile,unittest,subprocess
 from pathlib import Path
 from scripts.apple_progress import build
 class ProgressTests(unittest.TestCase):
@@ -23,4 +23,34 @@ class ProgressTests(unittest.TestCase):
             self.assertEqual(three["history"][0]["before"],[1,0,0])
             self.assertEqual(three["history"][0]["after"],[1,0,0])
             self.assertEqual(three["totals"]["us"]["pending"],1)
+    def test_refresh_visible_feedback_and_cache_busting(self):
+        html=(Path(__file__).resolve().parents[1]/"dashboard/apple-progress.html").read_text()
+        start=html.index("let refreshing=false;")
+        end=html.index("for(const c of countries)",start)
+        refresh=html[start:end]
+        harness=r"""
+const assert=require("assert");
+const controls=Object.fromEntries(["refresh","refresh-feedback","updated"].map(k=>[k,{}]));
+const $=k=>controls[k],date=x=>x;
+let data=null,draws=0,calls=[],next={updatedAt:"one",articles:[],totals:{},static:{},regional:{},read:{},discovery:{},history:[]};
+let fail=false;
+const draw=()=>draws++;
+const fetch=async (url,opts)=>{
+  calls.push(url);assert(url.startsWith("apple-progress.json?refresh="));assert.equal(opts.cache,"no-store");
+  if(fail)throw Error("offline");
+  return {ok:true,json:async()=>next};
+};
+"""
+        checks=r"""
+(async()=>{
+ const task=refresh();assert.equal(controls.refresh.disabled,true);assert.match(controls["refresh-feedback"].textContent,/Checking/);
+ await refresh();await task;assert.equal(calls.length,1);assert.equal(draws,1);
+ assert.match(controls["refresh-feedback"].textContent,/Latest published snapshot loaded/);
+ await refresh();assert.equal(draws,1);assert.match(controls["refresh-feedback"].textContent,/Already up to date/);
+ next={...next,updatedAt:"two"};await refresh();assert.equal(draws,2);assert.equal(data.updatedAt,"two");
+ fail=true;await refresh();assert.equal(data.updatedAt,"two");assert.match(controls["refresh-feedback"].textContent,/keeping the last loaded snapshot/);
+ fail=false;await refresh();assert.equal(controls.refresh.disabled,false);assert.equal(controls.refresh.textContent,"Refresh now");assert.equal(controls["refresh-feedback"].className,"refresh-feedback");
+})().catch(e=>{console.error(e);process.exitCode=1;});
+"""
+        subprocess.run(["node","-e",harness+refresh+checks],check=True)
 if __name__=="__main__":unittest.main()
