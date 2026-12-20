@@ -6,6 +6,7 @@ import json
 import re
 import time
 import urllib.parse
+import urllib.request
 
 try:
     from .apple_index_recovery import normalize, affiliate_link, card_key, get_text, ITUNES_URL
@@ -25,11 +26,62 @@ THEMES = {
         "terms": {"default": ("serial killer", "serial killers"),
                   "fr": ("serial killer", "tueur en série"), "de": ("serial killer", "Serienmörder")},
     },
+    "superheroes": {
+        "aliases": {"superhero", "superheroes", "super heroes", "super hero", "super heros", "superhelden"},
+        "pattern": r"\b(?:super ?hero(?:es|s)?|super heros|superheld(?:en|in)?)\b",
+        "terms": {"default": ("superhero", "superhero comics"), "fr": ("superhero", "super-héros"), "de": ("superhero", "Superhelden")},
+        "context": r"\b(?:comic\w*|graphic novels?|villains?|aventure|adventure|action|fight\w*|save\w*|story|histoire|film|origins?|powers?|superpowers?|helden|abenteuer|schurken)\b",
+    },
+    "marvel superheroes": {
+        "aliases": {"marvel", "marvel superheroes", "marvel comics", "marvel studios", "marvel cinematic universe", "mcu"},
+        "pattern": r"\b(?:marvel (?:studios|comics|cinematic universe|super ?hero\w*|s (?:super ?hero\w*|cinematic universe|comics))|univers marvel)\b",
+        "terms": {"default": ("Marvel Studios", "Marvel Comics")},
+        "context": r"\b(?:comic\w*|graphic novels?|villains?|adventure|aventure|action|story|histoire|film|heroes|heros|superpowers?|cinematic universe|helden|abenteuer)\b",
+    },
+    "strip clubs and burlesque": {
+        "aliases": {"strip club", "strip clubs", "stripper", "strippers", "stripping", "striptease", "strip tease",
+                    "strip club culture", "stripping pole", "burlesque", "exotic dancing", "strip clubs and burlesque"},
+        "pattern": r"\b(?:strip clubs?|strippers?|striptease|strip tease|burlesque (?:show|performance|dance|dancer|theatre|theater|cabaret|revue|history)|exotic dancers?|club de strip tease|danseuses? de strip tease|stripclub\w*)\b",
+        "terms": {"default": ("strip club", "burlesque history"), "fr": ("strip club", "cabaret burlesque"), "de": ("strip club", "Burlesque Geschichte")},
+        "context": r"\b(?:documentar\w*|documentaire|history|histoire|biograph\w*|memoir|memoire|culture|industry|industrie|portrait|career|carriere|story|drama|comedy|comedie|thriller|perform\w*|dance\w*|danse\w*|stage|scene|club|film|gesellschaft|geschichte|karriere)\b",
+        "cultural": True,
+    },
+    "sexuality and culture": {
+        "aliases": {"sex", "sexuality", "sexualite", "sexual culture", "sexuality and culture", "sexuality education", "sex education"},
+        "pattern": r"\b(?:human sexuality|sexuality|sexualite|sexual culture|sexual culture|sex education|education sexuelle|sexual revolution|revolution sexuelle|sexual health|sante sexuelle|sexuality studies|sexualitatsgeschichte|sexualitat|sexualaufklarung)\b",
+        "terms": {"default": ("human sexuality", "sexual revolution"), "fr": ("sexualité histoire", "révolution sexuelle"), "de": ("Sexualität Geschichte", "Sexualaufklärung")},
+        "context": r"\b(?:documentar\w*|documentaire|history|histoire|culture|society|societe|research|study|studies|science|education|social|sociology|sociologie|health|sante|psychology|psychologie|nonfiction|geschichte|gesellschaft|forschung|aufklarung)\b",
+        "cultural": True, "nonfiction_books": True,
+    },
+    "adult film industry": {
+        "aliases": {"porn", "pornography", "pornographie", "adult film industry", "adult entertainment industry", "history of pornography"},
+        "pattern": r"\b(?:adult (?:film|entertainment|movie) industry|pornography (?:industry|history|culture)|porn (?:industry|film industry)|pornograph\w* (?:industry|industrie)|industrie (?:du porno|pornographique)|pornofilmindustrie)\b",
+        "terms": {"default": ("adult film industry documentary", "history of pornography"), "fr": ("industrie du film adulte documentaire", "histoire de la pornographie"), "de": ("Pornofilmindustrie Dokumentation", "Geschichte der Pornografie")},
+        "context": r"\b(?:documentar\w*|documentaire|history|histoire|culture|society|societe|research|study|studies|biograph\w*|memoir|memoire|career|carriere|story|drama|film|geschichte|gesellschaft|karriere)\b",
+        "cultural": True, "nonfiction_books": True,
+    },
+    "space exploration": {
+        "aliases": {"space exploration", "space travel", "space missions", "exploration spatiale", "raumfahrt"},
+        "pattern": r"\b(?:space exploration|space travel|space missions?|space program\w*|spaceflight|exploration spatiale|mission spatiale|programme spatial|raumfahrt|weltraummission\w*)\b",
+        "terms": {"default": ("space exploration", "space missions"), "fr": ("exploration spatiale", "missions spatiales"), "de": ("Raumfahrt", "Weltraummissionen")},
+        "context": r"\b(?:documentar\w*|documentaire|history|histoire|science|astronaut\w*|cosmonaut\w*|missions?|story|film|explor\w*|geschichte|wissenschaft|abenteuer)\b",
+    },
+    "music industry": {
+        "aliases": {"music industry", "record industry", "music business", "record business", "industrie musicale", "musikindustrie"},
+        "pattern": r"\b(?:music industry|record industry|music business|record business|recording industry|industrie musicale|industrie du disque|musikindustrie|plattenindustrie)\b",
+        "terms": {"default": ("music industry", "record industry"), "fr": ("industrie musicale", "industrie du disque"), "de": ("Musikindustrie", "Plattenindustrie")},
+        "context": r"\b(?:documentar\w*|documentaire|history|histoire|business|label\w*|record\w*|career|carriere|biograph\w*|memoir|study|research|story|drama|film|geschichte|karriere|wirtschaft)\b",
+    },
 }
 # Require story/subject evidence, not a passing analogy or incidental mention.
 CENTRAL = re.compile(r"\b(?:investigat\w*|detectives?|police|case|cases|documentary|documentaire|true crime|crime|crimes|murders?|meurtres?|enquet\w*|inspecteur\w*|policier\w*|thriller|profil\w*|victims?|victimes?|hunt\w*|pursu\w*|chass\w*|traqu\w*|geschichte|ermittl\w*|kommissar\w*|verbrechen|mord\w*|opfer|biograph\w*|history|histoire|study|etude|accounts?)\b")
 INCIDENTAL = re.compile(r"\b(?:like a|as if|compared to|unlike a|comme un|comme une|metaphor|metaphore|not a|pas un|not about|unrelated to)\s+(?:\w+\s+){0,3}(?:serial killer|tueur en serie|serienmorder)\b")
 INSTRUCTION = re.compile(r"\b(?:how to (?:kill|murder|become|evade)|guide to (?:killing|murdering|getting away)|comment (?:tuer|assassiner|devenir)|anleitung zum)\b")
+
+
+CULTURAL_EXCLUSION = re.compile(r"\b(?:erotic fiction|erotic romance|erotica|explicit sex scenes|hardcore porn|pornographic film|adult video|sex videos?|sex scenes|striptease instructions?|how to strip|striptease tutorial|sexy striptease|nude dance|uncensored porn|erotique|erotik|pornovideo)\b")
+NONFICTION = re.compile(r"\b(?:nonfiction|non fiction|documentar\w*|documentaire|history|histoire|biograph\w*|memoir|memoire|education|research|study|studies|science|sociology|sociologie|psychology|psychologie|geschichte|sachbuch|forschung)\b")
+FICTION_GENRE = re.compile(r"\b(?:fiction|romance|erotica|roman|erotik)\b")
 
 
 def theme_labels(labels):
@@ -61,13 +113,23 @@ def theme_card(row, theme, entity, country):
     creator = str(row.get("artistName") or "")
     description = normalize(html.unescape(re.sub(r"<[^>]*>", " ", str(row.get("longDescription") or row.get("description") or ""))))
     t = normalize(title)
-    pattern = re.compile(THEMES[theme]["pattern"])
+    spec = THEMES[theme]
+    pattern = re.compile(spec["pattern"])
+    context = re.compile(spec["context"]) if "context" in spec else CENTRAL
+    genres = normalize(" ".join(str(x) for x in (row.get("genres") or []))+" "+str(row.get("primaryGenreName") or ""))
+    if spec.get("cultural"):
+        if CULTURAL_EXCLUSION.search(" ".join((t,description,genres))) or re.search(r"\b(?:adult only|pornography|pornographique|erotic|erotique|erotika)\b",genres):
+            return None
+        if spec.get("nonfiction_books") and entity != "movie":
+            if FICTION_GENRE.search(re.sub(r"\bnon fiction\b","",genres)) or not NONFICTION.search(t+" "+description+" "+genres):
+                return None
     if not title or not creator or INSTRUCTION.search(t + " " + description) or INCIDENTAL.search(description):
         return None
     # A title match still needs relevant catalogue description. For unrelated
     # titles require thematic and narrative context in the same sentence span.
     matches = list(pattern.finditer(description))
-    if not matches or not (pattern.search(t) or any(CENTRAL.search(description[max(0, m.start()-100):m.end()+100]) for m in matches)):
+    if not matches or not (any(context.search(description[max(0, m.start()-120):m.end()+120]) for m in matches)
+                           or (pattern.search(t) and not spec.get("cultural"))):
         return None
     ident = str(row.get("trackId") or row.get("collectionId") or "")
     url = str(row.get("trackViewUrl") or row.get("collectionViewUrl") or "")
@@ -102,7 +164,7 @@ def theme_card(row, theme, entity, country):
 
 
 def cache_key(theme, entity, params, country):
-    return "editorial-theme-v1|" + "|".join((country, theme, entity, params["term"]))
+    return ("editorial-theme-v1|" if theme=="serial killers" else "editorial-theme-v2|") + "|".join((country, theme, entity, params["term"]))
 
 
 def collect(payload, country, lookup):
@@ -154,33 +216,196 @@ def apply_cards(payload, cards, themes=None):
     return dict(payload,subject=subject,categories=groups)
 
 
-def enrich_editorial_themes(best, index, state, *, fetch=get_text, now=None, max_lookups=6):
-    now = int(time.time()) if now is None else now
-    labels = {str(a.get("pi")):theme_labels(a["l"]) for a in index.get("articles",[]) if isinstance(a.get("l"),list)}
-    remaining = max_lookups
-    def lookup(theme, entity, params, country):
-        nonlocal remaining
-        key = cache_key(theme,entity,params,country)
-        old = state.get(key,{})
-        if remaining and now >= old.get("retryAt",0):
-            remaining -= 1
-            try:
-                data = json.loads(fetch(ITUNES_URL+"?"+urllib.parse.urlencode(dict(params,country=country))))
-                if not isinstance(data.get("results"),list):
-                    raise ValueError("Invalid catalogue response")
-                cards = [c for row in data["results"] if isinstance(row,dict) and (c:=theme_card(row,theme,entity,country))]
-                state[key] = {"items":cards,"retryAt":now+(14 if cards else 2)*86400}
-            except Exception:
-                state[key] = dict(old,retryAt=now+3600)
-        return state.get(key,{}).get("items",[])
-    repairs = {}
-    for pid, (_,payload) in best.items():
-        active = labels.get(pid,payload_themes(payload))
+# Public summary feed: independently poll edits, including historical or
+# backdated articles. The archive index remains a fallback, not an authority
+# over newer live label observations. Store only public theme labels and IDs.
+LABEL_STATE = "editorial-theme-label-observations-v1"
+FEED = "https://www.electriceyerock.com/feeds/posts/summary"
+
+
+def _public_post(entry):
+    pid = str((entry.get("id") or {}).get("$t","")).rsplit("post-",1)[-1]
+    url = next((str(x.get("href","")) for x in entry.get("link",[]) if x.get("rel")=="alternate"),"")
+    title = str((entry.get("title") or {}).get("$t",""))
+    if not pid.isdigit() or not _public_article(url,title):
+        return None
+    labels = [str(x.get("term","")) for x in entry.get("category",[]) if isinstance(x,dict)]
+    return pid, {"labels":_raw_theme_labels(labels),"url":url,"title":title,
+                 "updated":str((entry.get("updated") or {}).get("$t",""))}
+
+
+def _public_article(url,title):
+    try:
+        p=urllib.parse.urlsplit(str(url))
+        return bool(title and p.scheme=="https" and p.netloc in {"www.electriceyerock.com","electriceyerock.com"}
+                    and re.fullmatch(r"/[0-9]{4}/[0-9]{2}/[^/]+\.html",p.path))
+    except ValueError:
+        return False
+
+
+def _raw_theme_labels(labels):
+    return sorted({str(label).strip() for label in labels or []
+                   if len(str(label))<=120 and re.fullmatch(r"\s*theme\s*:\s*.+?",str(label),re.I)})
+
+
+def _feed_text(url):
+    request=urllib.request.Request(url,headers={"Accept":"application/json","User-Agent":"ElectricEyeEditorialLabelRefresh/1.0"})
+    with urllib.request.urlopen(request,timeout=15) as response:
+        return response.read().decode("utf-8-sig")
+
+
+def refresh_theme_labels(index,state,*,fetch=_feed_text,now=None,max_pages=2,max_checks=4,max_label_scans=2):
+    """Poll recently *updated* Blogger entries, independent of calendar builds.
+    Recheck known themed articles by ID to catch removals even when a label
+    edit doesn't move a post to the top of the feed. A failed fetch never
+    erases a previous observation or treats it as an unlabelled article.
+    """
+    now=int(time.time()) if now is None else now
+    old=state.get(LABEL_STATE,{})
+    observations=dict(old.get("posts",{}))
+    indexed={str(a.get("pi")) for a in index.get("articles",[]) if _raw_theme_labels(a.get("l",[]))}
+    seen=set()
+    # Discover exact label spellings from the public feed's global category
+    # list, prior observations and the archive index. Avoid guessed labels.
+    known_labels={l for a in index.get("articles",[]) for l in _raw_theme_labels(a.get("l",[]))}
+    known_labels.update(l for p in observations.values() for l in p.get("labels",[]))
+    scans=dict(old.get("labelScans",{}))
+    pages=checks=label_scans=0
+    def observe(entry):
+        parsed=_public_post(entry)
+        if not parsed:
+            return False
+        pid,record=parsed
+        seen.add(pid)
+        prior=observations.get(pid,{})
+        if record["labels"] or pid in observations or pid in indexed:
+            # Never roll back from older feed snapshots. A same-timestamp
+            # change is valid because Blogger can edit labels separately.
+            if not prior.get("updated") or not record["updated"] or record["updated"]>=prior["updated"]:
+                observations[pid]=dict(record,checkedAt=now)
+        return True
+
+    for page in range(max_pages):
+        try:
+            url=FEED+"?"+urllib.parse.urlencode({"alt":"json","orderby":"updated","max-results":100,"start-index":1+page*100})
+            data=json.loads(fetch(url))
+            feed=data.get("feed")
+            if not isinstance(feed,dict) or not isinstance(feed.get("entry",[]),list):
+                raise ValueError("Invalid Blogger feed")
+            known_labels.update(_raw_theme_labels([x.get("term","") for x in feed.get("category",[]) if isinstance(x,dict)]))
+            entries=feed.get("entry",[])
+            if not entries:
+                break
+            for entry in entries:
+                if isinstance(entry,dict):
+                    observe(entry)
+            pages+=1
+            if len(entries)<100:
+                break
+        except Exception as exc:
+            print("Editorial label feed unavailable:",type(exc).__name__)
+            break
+
+    # Label-specific feed pagination is an independent safety net for historic
+    # label edits not surfaced by orderby=updated, and bootstraps old tags
+    # without waiting for the calendar content index.
+    known_labels.update(l for p in observations.values() for l in p.get("labels",[]))
+    due=sorted((l for l in known_labels if theme_labels([l]) and scans.get(l,{}).get("nextAt",0)<=now),
+               key=lambda l:(scans.get(l,{}).get("nextAt",0),l))
+    for label in due[:max_label_scans]:
+        start=scans.get(label,{}).get("start",1)
+        try:
+            url=FEED+"/-/"+urllib.parse.quote(label,safe="")+"?"+urllib.parse.urlencode({"alt":"json","orderby":"updated","max-results":100,"start-index":start})
+            feed=json.loads(fetch(url)).get("feed")
+            if not isinstance(feed,dict) or not isinstance(feed.get("entry",[]),list):
+                raise ValueError("Invalid Blogger label feed")
+            entries=feed.get("entry",[])
+            for entry in entries:
+                parsed=_public_post(entry) if isinstance(entry,dict) else None
+                if parsed and parsed[0] not in seen and label in parsed[1]["labels"]:
+                    observe(entry)
+            label_scans+=1
+            scans[label]={"start":start+100 if len(entries)>=100 else 1,"nextAt":now+900 if len(entries)>=100 else now+21600}
+        except Exception as exc:
+            print("Editorial label inventory deferred:",type(exc).__name__)
+            scans[label]={"start":start,"nextAt":now+3600}
+
+    # Check only known candidates, rotating the least recently confirmed IDs.
+    pending=sorted((pid for pid in set(observations)|indexed if pid.isdigit() and pid not in seen),
+                   key=lambda pid:(observations.get(pid,{}).get("checkedAt",0),pid))
+    for pid in pending[:max_checks]:
+        try:
+            data=json.loads(fetch(FEED+"/"+pid+"?alt=json"))
+            entry=data.get("entry")
+            parsed=_public_post(entry) if isinstance(entry,dict) else None
+            if not parsed or parsed[0]!=pid:
+                raise ValueError("Blogger post identity not verified")
+            observe(entry)
+            checks+=1
+        except Exception as exc:
+            print("Editorial label recheck deferred:",pid,type(exc).__name__)
+            # Rotate failures as well, retaining all prior label evidence.
+            if pid in observations:
+                observations[pid]=dict(observations[pid],checkedAt=now)
+    state[LABEL_STATE]={"posts":observations,"labelScans":scans,"retryAt":now+900}
+    print(json.dumps({"editorialLabelPages":pages,"editorialLabelScans":label_scans,"editorialLabelRechecks":checks,"editorialLabelTracked":len(observations),
+                      "editorialLabelActive":sum(bool(theme_labels(v.get("labels"))) for v in observations.values()),
+                      "editorialLabelUnrecognized":sorted({l for v in observations.values() for l in v.get("labels",[]) if not theme_labels([l])})}))
+    return observations
+
+
+def enrich_editorial_themes(best,index,state,*,fetch=get_text,now=None,max_lookups=6):
+    now=int(time.time()) if now is None else now
+    records={str(a.get("pi")):{"labels":a["l"],"url":a.get("u",""),"title":a.get("t","")}
+             for a in index.get("articles",[]) if isinstance(a.get("l"),list) and str(a.get("pi","")).isdigit()}
+    # A live removal (empty list) is intentional, including after a later
+    # export from a stale calendar index.
+    records.update(state.get(LABEL_STATE,{}).get("posts",{}))
+    candidates=dict(best)
+    for pid,record in records.items():
+        if pid not in candidates and pid.isdigit() and theme_labels(record.get("labels")) and _public_article(record.get("url"),record.get("title")):
+            # Allow labelled, backdated articles with no existing READY
+            # payload to use regional discovery. Do not invent an artist.
+            candidates[pid]=(("editorial-theme",0),{
+                "schemaVersion":1,"postId":pid,"url":record["url"],"storefront":"FR",
+                "subject":{"title":record["title"],"primaryArtists":[]},"identity":{},"categories":[]})
+    scoped={pid: theme_labels(records[pid]["labels"]) if pid in records else payload_themes(payload)
+            for pid,(_,payload) in candidates.items()}
+
+    # Share a bounded queue across all active themes. A single topic cannot
+    # consume the whole allowance: first local film searches across topics,
+    # then books/audiobooks, then secondary query variants.
+    themes=sorted({t for active in scoped.values() for t in active})
+    requests=[]
+    for theme in themes:
+        for i,(entity,params) in enumerate(parameters(theme,"fr")):
+            key=cache_key(theme,entity,params,"fr")
+            if now>=state.get(key,{}).get("retryAt",0):
+                requests.append((i, bool(state.get(key,{})),theme,entity,params,key))
+    requests.sort(key=lambda x:(x[1],x[0],x[2]))
+    attempted=0
+    for _,_,theme,entity,params,key in requests[:max_lookups]:
+        attempted+=1
+        old=state.get(key,{})
+        try:
+            data=json.loads(fetch(ITUNES_URL+"?"+urllib.parse.urlencode(dict(params,country="fr"))))
+            if not isinstance(data.get("results"),list):
+                raise ValueError("Invalid catalogue response")
+            cards=[c for row in data["results"] if isinstance(row,dict) and (c:=theme_card(row,theme,entity,"fr"))]
+            state[key]={"items":cards,"retryAt":now+(14 if cards else 2)*86400}
+        except Exception:
+            state[key]=dict(old,retryAt=now+3600)
+    def lookup(theme,entity,params,country):
+        return state.get(cache_key(theme,entity,params,country),{}).get("items",[])
+    repairs={}
+    for pid,(_,payload) in candidates.items():
+        active=scoped[pid]
         if not active and not payload_themes(payload):
             continue
-        scoped = dict(payload,subject=dict(payload.get("subject") or {},editorialThemes=active))
-        revised = apply_cards(payload,collect(scoped,"fr",lookup),active)
-        if revised != payload:
-            repairs[pid] = revised
-    print(json.dumps({"editorialThemeLookups":max_lookups-remaining,"editorialThemeArticles":len(repairs)}))
+        labeled=dict(payload,subject=dict(payload.get("subject") or {},editorialThemes=active))
+        revised=apply_cards(payload,collect(labeled,"fr",lookup),active)
+        if revised!=payload:
+            repairs[pid]=revised
+    print(json.dumps({"editorialThemeLookups":attempted,"editorialThemeArticles":len(repairs),
+                      "editorialThemePending":max(0,len(requests)-attempted),"editorialThemeActive":sum(bool(t) for t in scoped.values())}))
     return repairs

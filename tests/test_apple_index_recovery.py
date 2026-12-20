@@ -48,9 +48,11 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
                          "enrich_film_subjects","enrich_apple_tv_catalogues","enrich_direct_music_videos","recover_linked_releases","enrich_read_pilot"):
                 stack.enter_context(patch.object(exporter,name,return_value={}))
             stack.enter_context(patch.object(exporter,"fetch_playlist_posts",return_value=[]))
+            label_stage=stack.enter_context(patch.object(exporter,"refresh_theme_labels",return_value={}))
             stage=stack.enter_context(patch.object(exporter,"enrich_repertoire_catalogues",return_value={}))
             self.assertEqual(exporter.main(),0)
             stage.assert_called_once()
+            label_stage.assert_called_once()
             self.assertIn("sentinel",stage.call_args.args[1])
             self.assertTrue((proof/f"apple-payload-{pid}.js").exists())
 

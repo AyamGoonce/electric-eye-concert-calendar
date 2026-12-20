@@ -20,9 +20,9 @@ from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_
 
 from apple_read_pilot import enrich_read_pilot, enforce_read_tracking, editorial_read_genres
 try:
-    from .apple_editorial_themes import enrich_editorial_themes
+    from .apple_editorial_themes import enrich_editorial_themes, refresh_theme_labels
 except ImportError:
-    from apple_editorial_themes import enrich_editorial_themes
+    from apple_editorial_themes import enrich_editorial_themes, refresh_theme_labels
 
 ENDPOINT = (
     "https://script.google.com/macros/s/"
@@ -536,8 +536,9 @@ def main() -> int:
                 best[pid] = (rank, cleaned)
 
     # The opt-in thematic channel is strictly supplemental, after artist discovery.
+    refresh_theme_labels(index, media_state)
     for pid, payload in enrich_editorial_themes(best, index, media_state).items():
-        best[pid] = (best[pid][0], payload)
+        best[pid] = (best.get(pid, (("editorial-theme", 0), {}))[0], payload)
         methods[pid] = methods.get(pid, "Apps Script export") + " + editorial theme"
 
     # Audit all outgoing Apple music and movie links, including recovered ones.

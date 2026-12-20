@@ -276,13 +276,19 @@ def theme_lookup(cache, theme, entity, params, country, cached_only=False):
 def seed_regional_themes(payloads,cache,budget,countries=COUNTRIES):
     themes=sorted({theme for p in payloads.values() for theme in payload_themes(p)})
     start=cache.remaining
-    # Interleave territories so a single country cannot monopolise a theme.
+    # Interleave themes, query variants and territories. New missing entries
+    # precede refreshes so an old popular subject cannot starve the others.
+    queue=[]
     for theme in themes:
-        queries={country:list(theme_parameters(theme,country)) for country in countries}
-        for specs in zip(*(queries[country] for country in countries)):
-            for country,(entity,params) in zip(countries,specs):
-                if start-cache.remaining>=budget or cache.remaining<=0: return start-cache.remaining
-                theme_lookup(cache,theme,entity,params,country)
+        for country in countries:
+            for i,(entity,params) in enumerate(theme_parameters(theme,country)):
+                key=theme_cache_key(theme,entity,params,country)
+                old=cache.state.get(key,{})
+                if max(old.get("expires",0),old.get("retryAt",0))<=cache.now:
+                    queue.append((bool(old),i,countries.index(country),theme,country,entity,params))
+    for _,_,_,theme,country,entity,params in sorted(queue,key=lambda x:x[:4]):
+        if start-cache.remaining>=budget or cache.remaining<=0: break
+        theme_lookup(cache,theme,entity,params,country)
     return start-cache.remaining
 
 
@@ -510,7 +516,7 @@ def publish_cached_coverage(payloads,jobs,cache,target,now,countries=COUNTRIES):
             repertoire=(p.get("identity") or {}).get("repertoireArtistIds",{})
             local_films=any(cached.request(country,"search",{"term":name,"media":"movie","entity":"movie","limit":200})
                             for name in set(repertoire) | set(verified_artist_ids(p)))
-            if not (ids & available[country]) and not local_films and not regional_read_cards(p,country,cached): continue
+            if not (ids & available[country]) and not local_films and not regional_read_cards(p,country,cached) and not collect_themes(p,country,lambda *args:theme_lookup(cache,*args,cached_only=True)): continue
             overlay=build_overlay(p,country,cached)
             size=sum(len(g["items"]) for g in overlay["categories"])
             if not size: continue
@@ -652,7 +658,7 @@ def run(proof,max_requests=100,max_posts=100):
     for path in proof.glob("apple-payload-*.js"):
         try:
             p=read_payload(path)
-            if str(p.get("postId","")).isdigit() and (p.get("categories") or verified_artist_ids(p)): payloads[str(p["postId"])]=p
+            if str(p.get("postId","")).isdigit() and (p.get("categories") or verified_artist_ids(p) or payload_themes(p)): payloads[str(p["postId"])]=p
         except (ValueError,KeyError,IndexError): continue
     ranked={}
     try:
@@ -730,11 +736,14 @@ def run(proof,max_requests=100,max_posts=100):
         path=target/country/(pid+".js")
         try:
             previous=json.JSONDecoder().raw_decode(path.read_text(encoding="utf-8").split("window.__eeAppleRegionalReceive(",1)[1])[0]
-            prev_read=next((g["items"] for g in previous["categories"] if g["category"]=="READ"),[])
-            next_read=next((g["items"] for g in overlay["categories"] if g["category"]=="READ"),[])
+            # Theme books are governed by current label evidence, not by
+            # the stale artist-book preservation policy.
+            prev_read=[c for c in next((g["items"] for g in previous["categories"] if g["category"]=="READ"),[]) if c.get("discoverySource")!=THEME_SOURCE]
+            next_read=[c for c in next((g["items"] for g in overlay["categories"] if g["category"]=="READ"),[]) if c.get("discoverySource")!=THEME_SOURCE]
             if (read_subjects(previous)==read_subjects(overlay) and len(prev_read)>len(next_read)
                     and all(is_pilot_link(c["url"],country) for c in prev_read)):
                 overlay["categories"]=[g for g in overlay["categories"] if g["category"]!="READ"]+[{"category":"READ","items":prev_read}]
+                overlay=apply_theme_cards(overlay,collect_themes(payloads[pid],country,lambda *args:theme_lookup(cache,*args,cached_only=True)))
         except (OSError,ValueError,IndexError,KeyError): pass
         write_overlay(path,overlay)
         jobs[key]={"fingerprint":fp,"subjectFingerprint":editorial_subject_fingerprint(payloads[pid]),"lastComplete":now,"retryAt":now+7*DAY,"categories":{g["category"]:len(g["items"]) for g in overlay["categories"]},"editorialThemes":payload_themes(payloads[pid])}
