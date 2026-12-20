@@ -14,6 +14,46 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
             "The Cult": "the-cult",
         }
 
+    def test_static_exporter_runs_repertoire_stage_once_after_cache_initialization(self):
+        import importlib
+        import os
+        import sys
+        import tempfile
+        from contextlib import ExitStack
+        from pathlib import Path
+        from scripts import apple_index_recovery, apple_read_pilot
+        with patch.dict(sys.modules, {"apple_index_recovery": apple_index_recovery,
+                                      "apple_read_pilot": apple_read_pilot}):
+            exporter=importlib.import_module("scripts.export_apple_payloads")
+        pid="123"
+        original={"postId":pid,"subject":{"primaryArtists":["Example Band"]},
+                  "categories":[{"category":"LISTEN","items":[{"title":"Album","url":"https://music.apple.com/fr/album/11"}]}]}
+        record={"postId":pid,"rowNumber":2,"generatedAt":"2026-01-01","payloadCell":json.dumps(original)}
+        page={"kind":"APPLE_STATIC_PAYLOAD_EXPORT","records":[record],"complete":True}
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+            cwd=os.getcwd()
+            stack.callback(os.chdir,cwd)
+            os.chdir(tmp)
+            proof=Path("archive-site/proof")
+            proof.mkdir(parents=True)
+            (proof/"apple-cross-media-queue.json").write_text(json.dumps({"queries":{"sentinel":{}}}))
+            (proof/"electric-eye-content-current.js").write_text('Object.freeze({"data":"electric-eye-content.abc.js"})')
+            (proof/"electric-eye-content.abc.js").write_text('Object.freeze({"artists":{},"articles":[]})')
+            stack.enter_context(patch.object(exporter,"OUTPUT_DIR",proof))
+            stack.enter_context(patch.object(exporter,"fetch_json",return_value=page))
+            for name in ("recover_missing","repair_reviewed_ready","repair_indexed_festivals","recover_archive",
+                         "repair_reviewed_articles","recover_playlist_tracklists","corroborate_index_identities",
+                         "reconcile_editorial_subjects","enrich_direct_catalogues","enrich_cross_media",
+                         "reviewed_theme_payloads","enrich_film_graph","enrich_genre_music","enrich_genre_artist_films",
+                         "enrich_film_subjects","enrich_apple_tv_catalogues","enrich_direct_music_videos","enrich_read_pilot"):
+                stack.enter_context(patch.object(exporter,name,return_value={}))
+            stack.enter_context(patch.object(exporter,"fetch_playlist_posts",return_value=[]))
+            stage=stack.enter_context(patch.object(exporter,"enrich_repertoire_catalogues",return_value={}))
+            self.assertEqual(exporter.main(),0)
+            stage.assert_called_once()
+            self.assertIn("sentinel",stage.call_args.args[1])
+            self.assertTrue((proof/f"apple-payload-{pid}.js").exists())
+
     def test_public_index_with_trailing_event_script_is_parsed(self):
         javascript = (
             'window.ElectricEyeArtistLookup=Object.freeze('

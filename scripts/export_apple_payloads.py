@@ -285,11 +285,6 @@ def main() -> int:
     print(json.dumps({"retainedIndexRecoveries": load_previous_recoveries(Path("archive-site/proof"), best)}))
     methods = {pid: "Retained index recovery" for pid in set(best) - original_ids}
 
-    # Explicit repertoire relationships outrank genre fallback and retain separate IDs.
-    for pid, payload in enrich_repertoire_catalogues(best, media_state).items():
-        best[pid] = (best[pid][0], payload)
-        methods[pid] = methods.get(pid, "Apps Script export") + " + verified repertoire catalogue"
-
     # Reviewed exclusions apply to both fresh and retained payloads.
     for pid, (rank, payload) in list(best.items()):
         cleaned = filter_article_exclusions(payload)
