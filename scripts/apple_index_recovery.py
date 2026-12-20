@@ -55,6 +55,13 @@ for _name, _record in REVIEWED_ARTISTS.items():
 for _alias, _canonical in IDENTITY_OVERRIDES.get("aliases", {}).items():
     if normalize(_canonical) in REVIEWED_ARTIST_IDS:
         REVIEWED_ARTIST_IDS[normalize(_alias)] = REVIEWED_ARTIST_IDS[normalize(_canonical)]
+_REVIEWED_NAME_ALIASES = {normalize(n): normalize(c) for n,c in IDENTITY_OVERRIDES.get("aliases", {}).items()}
+
+def catalogue_name_key(name):
+    """Match exact names, permitting only independently reviewed aliases."""
+    key=normalize(name)
+    return _REVIEWED_NAME_ALIASES.get(key,key)
+
 REVIEWED_THEMES = {
     pid: record["recommendationTheme"] for pid, record in IDENTITY_OVERRIDES.get("articleOverrides", {}).items()
     if (record.get("recommendationTheme") or {}).get("mode") == "THEME_PRIMARY"
@@ -189,7 +196,7 @@ def generate_artist_payload(post: dict, artist: str, fetch=get_text, *, minimum_
         endpoint = ITUNES_URL
     url = endpoint + "?" + urllib.parse.urlencode(params)
     rows = json.loads(fetch(url)).get("results") or []
-    artist_norm = normalize(artist)
+    artist_norm = catalogue_name_key(artist)
     albums = {}
     candidate_ids = set()
     def collect_album_rows(rows):
@@ -200,9 +207,9 @@ def generate_artist_payload(post: dict, artist: str, fetch=get_text, *, minimum_
             if pinned:
                 if row_id != pinned:
                     continue
-                if exact_artist_id and not reviewed and normalize(row.get("artistName", "")).removeprefix("the ") != artist_norm.removeprefix("the "):
+                if exact_artist_id and not reviewed and catalogue_name_key(row.get("artistName", "")) != artist_norm:
                     continue
-            elif normalize(row.get("artistName", "")).removeprefix("the ") != artist_norm.removeprefix("the "):
+            elif catalogue_name_key(row.get("artistName", "")) != artist_norm:
                 continue
             else:
                 candidate_ids.add(row_id)
@@ -637,6 +644,169 @@ def corroborate_index_identities(best, content_index):
     return repairs
 
 
+def reconcile_editorial_subjects(best, content_index, state, *, fetch=get_text, now=None, max_lookups=8):
+    """Repair missing/incorrect primary identities using independent editorial
+    direct-subject evidence and exact-name Apple catalogue corroboration.
+
+    In particular, a real playlist track credit can establish an artist ID,
+    but its parent album is never copied as a discography entry. A verified
+    exact-ID catalogue lookup establishes ownership. Leading articles are
+    meaningful: 'The X' and 'X' can be two unrelated recording artists.
+    """
+    now = int(time.time()) if now is None else now
+    artists = content_index.get("artists") or {}
+    articles = content_index.get("articles") or []
+    track_ids, direct_ids = {}, {}
+    for _, payload in best.values():
+        playlist = (payload.get("identity") or {}).get("source") == "PLAYLIST_TRACKLIST"
+        ids = verified_artist_ids(payload)
+        for group in payload.get("categories", []):
+            if group.get("category") != "LISTEN":
+                continue
+            for card in group.get("items", []):
+                name = normalize(card.get("creator"))
+                aid = str(card.get("appleArtistId") or "")
+                if not name or not aid.isdigit() or card.get("relevanceTier") != "DIRECT":
+                    continue
+                if not any(normalize(n)==name and a==aid for n,a in ids.items()):
+                    continue
+                if playlist and card.get("recommendationProvenance") == "PLAYLIST_TRACKLIST":
+                    track_ids.setdefault(name,set()).add(aid)
+                elif not playlist and card.get("recommendationProvenance") != "PLAYLIST_TRACKLIST":
+                    direct_ids.setdefault(name,set()).add(aid)
+
+    def proof(name, indexed):
+        key=normalize(name)
+        pin=REVIEWED_ARTIST_IDS.get(key)
+        info=indexed.get("identity") or {}
+        if pin:
+            return pin
+        if info.get("appleIdentityConfidence")=="HIGH" and str(info.get("appleArtistId") or "").isdigit():
+            return str(info["appleArtistId"])
+        if info.get("ambiguityClass") in {"ambiguous","common_word"} or len(key.split())<2:
+            return None
+        # A different same-spelling Apple identity is a genuine conflict,
+        # not an excuse to choose whichever has more albums.
+        ids=track_ids.get(key,set()) | direct_ids.get(key,set())
+        return next(iter(ids)) if len(ids)==1 and track_ids.get(key) else None
+
+    def album_rows(rows,name,aid):
+        valid=[]
+        for i in rows:
+            if (str(i.get("appleArtistId") or "")==aid and normalize(i.get("creator"))==normalize(name)
+                    and i.get("relevanceTier")=="DIRECT" and normalize(i.get("mediaType"))=="album"
+                    and i.get("recommendationProvenance")!="PLAYLIST_TRACKLIST"
+                    and i.get("artworkUrl") and affiliate_link(i.get("url") or i.get("canonicalAppleUrl"),"LISTEN")):
+                valid.append(i)
+        return merge_cards(valid)
+
+    repairs, queried = {}, {}
+    calls=0
+    for offset, article in enumerate(articles):
+        pid=str(article.get("pi") or "")
+        if pid not in best or pid in REVIEWED_THEMES or pid in REVIEWED_ARTICLE_REPAIRS:
+            continue
+        old=best[pid][1]
+        subject=old.get("subject") or {}
+        identity=old.get("identity") or {}
+        title=normalize(article.get("t"))
+        if (subject.get("playlistArtists") or identity.get("source")=="PLAYLIST_TRACKLIST"
+                or "playlist" in title or article.get("y") not in {"news","concert_review","album_review","interview"}):
+            continue
+        if title!=normalize(subject.get("title") or old.get("title")):
+            continue
+        labels={normalize(n) for n in article.get("l",[])}
+        old_ids=verified_artist_ids(old)
+        actual={}
+        for slug in article.get("a",[]):
+            artist=artists.get(slug,{})
+            name=artist.get("n") or ""
+            key=normalize(name)
+            if (not key or key in article_excluded_names(pid) or key not in labels
+                    or offset not in artist.get("da",[])
+                    or not re.search(r"(?<![a-z0-9])"+re.escape(key)+r"(?![a-z0-9])",title)):
+                continue
+            aid=proof(name,artist)
+            if aid:
+                actual[name]=aid
+        if not actual:
+            continue
+        # Only reconcile missing subjects, mistaken spelling/ID, or a
+        # catalogue consisting solely of fallback/supplemental material.
+        listen=[i for g in old.get("categories",[]) if g.get("category")=="LISTEN" for i in g.get("items",[])]
+        needs={n:a for n,a in actual.items()
+               if old_ids.get(n)!=a or not album_rows(listen,n,a)}
+        if not needs:
+            continue
+        resolved={}
+        for name,aid in needs.items():
+            cache_key="catalogue|"+aid
+            entry=state.get(cache_key,{})
+            rows=album_rows(entry.get("items",[]),name,aid)
+            if not rows and aid not in queried and calls<max_lookups:
+                retry=state.get("editorial-identity-retry|"+aid,{}).get("retryAt",0)
+                if now>=retry:
+                    calls+=1
+                    try:
+                        fresh=generate_artist_payload({"id":pid,"title":article["t"],"url":article.get("u","")},
+                            name,fetch,minimum_albums=1,exact_artist_id=aid,search_when_sparse=True)
+                        rows=album_rows(fresh["categories"][0]["items"],name,aid) if fresh else []
+                        if rows:
+                            state[cache_key]={"items":rows,"retryAt":now+30*86400,"lookupVersion":2}
+                        else:
+                            state["editorial-identity-retry|"+aid]={"retryAt":now+86400}
+                    except Exception as exc:
+                        print("Editorial identity catalogue temporarily unavailable:",name,repr(exc))
+                        state["editorial-identity-retry|"+aid]={"retryAt":now+3600}
+                    queried[aid]=rows
+            if not rows:
+                rows=album_rows(queried.get(aid,[]),name,aid)
+            if rows:
+                resolved[name]=(aid,rows)
+        if not resolved:
+            continue
+        # A directly indexed canonical name supersedes only the conflicting
+        # old identity, not other independently verified co-headliners.
+        old_names=subject.get("primaryArtists") or []
+        conflicting={n for n in old_names if any(
+            normalize(n).removeprefix("the ")==normalize(c).removeprefix("the ") and
+            (normalize(n)!=normalize(c) or old_ids.get(n)!=a)
+            for c,(a,_) in resolved.items())}
+        bad_ids={old_ids[n] for n in conflicting if n in old_ids}
+        known={n:a for n,a in old_ids.items() if n not in conflicting}
+        known.update({n:a for n,(a,_) in resolved.items()})
+        bad_ids-=set(known.values())
+        # If the old payload had no valid identity, its generic fallback
+        # is not an independent recommendation for the now-known subject.
+        fallback_tiers={"CONTENT_GENRE_FALLBACK","GENRE_NEIGHBOR"}
+        fallback_sources={"GENRE_NEIGHBOR","ARTICLE_CONTENT_GENRE"}
+        def keep(i):
+            return (str(i.get("appleArtistId") or "") not in bad_ids
+                    and normalize(i.get("creator")) not in {normalize(n) for n in conflicting if n not in known}
+                    and i.get("relevanceTier") not in fallback_tiers
+                    and i.get("recommendationProvenance") not in fallback_sources)
+        direct=[i for i in listen if keep(i) and any(album_rows([i],n,a) for n,a in known.items())]
+        pools=[rows for _,rows in resolved.values()]
+        first=[r[j] for j in range(max(map(len,pools),default=0)) for r in pools if j<len(r)]
+        # Keep valid existing direct releases and put newly verified primary
+        # subjects ahead of any supplementary or genre-based recommendations.
+        combined=merge_cards(first,direct,[i for i in listen if keep(i) and i not in direct])
+        groups=[{"category":"LISTEN","items":combined}]
+        for group in old.get("categories",[]):
+            if group.get("category")=="LISTEN":
+                continue
+            items=[i for i in group.get("items",[]) if keep(i)]
+            if items:
+                groups.append(dict(group,items=items))
+        clean_identity={k:v for k,v in identity.items() if k not in {"artist","artistId","artistIds","subjectArtistIds","confidenceScore","source"}}
+        clean_identity.update(level="INDEX_VERIFIED",artistIds=known,verificationSource="EDITORIAL_INDEX_EXACT_CATALOGUE")
+        if len(known)==1:
+            clean_identity["artistId"]=next(iter(known.values()))
+        repairs[pid]=dict(old,subject=dict(subject,primaryArtists=list(known)),identity=clean_identity,categories=groups)
+    print(json.dumps({"editorialIdentityLookups":calls,"editorialIdentityRepairs":len(repairs)}))
+    return repairs
+
+
 def card_key(item):
     url = urllib.parse.urlsplit(str(item.get("canonicalAppleUrl") or item.get("url") or ""))
     path = url.path.rstrip("/")
@@ -820,7 +990,7 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
             if group.get("category") != "LISTEN":
                 continue
             for item in group.get("items", []):
-                name = normalize(item.get("creator")).removeprefix("the ")
+                name = catalogue_name_key(item.get("creator"))
                 aid = str(item.get("appleArtistId") or "")
                 if (not name or not aid or item.get("relevanceTier") != "DIRECT"
                         or item.get("recommendationProvenance") == "PLAYLIST_TRACKLIST"):
@@ -861,16 +1031,16 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
         if not names:
             continue
         existing = [i for g in old.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])]
-        covered = {normalize(i.get("creator")).removeprefix("the ") for i in existing}
-        if playlist and old and all(normalize(n).removeprefix("the ") in covered for n in names):
-            if not has_tracks or all(any(normalize(i.get("creator")).removeprefix("the ") == normalize(n).removeprefix("the ")
+        covered = {catalogue_name_key(i.get("creator")) for i in existing}
+        if playlist and old and all(catalogue_name_key(n) in covered for n in names):
+            if not has_tracks or all(any(catalogue_name_key(i.get("creator")) == catalogue_name_key(n)
                                     and i.get("recommendationProvenance") != "PLAYLIST_TRACKLIST"
                                     for i in existing) for n in names):
                 continue
         pools = []
         ids = {}
         for name in names:
-            key = normalize(name).removeprefix("the ")
+            key = catalogue_name_key(name)
             pinned = REVIEWED_ARTIST_IDS.get(normalize(name))
             candidates = catalogues.get(key, {})
             valid = {aid: items for aid, items in candidates.items() if not pinned or aid == pinned}
@@ -880,7 +1050,7 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
             else:
                 # Use the exact normalized spelling (or reviewed ID) for
                 # persisted state; do not merge unrelated names by article stripping.
-                queue_key = "id:" + pinned if pinned else "name:" + normalize(name)
+                queue_key = "id:" + pinned if pinned else "name:" + catalogue_name_key(name)
                 entry = queue.get(queue_key, {})
                 cached = entry.get("payload")
                 if cached:
@@ -888,7 +1058,7 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
                     cached_items = [i for g in cached.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])]
                     if (not cached_id or not cached_items or (pinned and cached_id != pinned)
                         or any(str(i.get("appleArtistId") or "") != cached_id for i in cached_items)
-                        or (not pinned and any(normalize(i.get("creator")).removeprefix("the ") != key for i in cached_items))):
+                        or (not pinned and any(catalogue_name_key(i.get("creator")) != key for i in cached_items))):
                         cached = None
                         entry = {}
                 if queue_key not in queried:
@@ -922,8 +1092,8 @@ def recover_archive(best, *, fetch=get_text, max_lookups=24, queue=None, now=Non
             continue
         if playlist and existing and not has_tracks:
             for creator in sorted(covered):
-                if not any(normalize(n).removeprefix("the ") == creator for n in ids):
-                    rows = [i for i in existing if normalize(i.get("creator")).removeprefix("the ") == creator]
+                if not any(catalogue_name_key(n) == creator for n in ids):
+                    rows = [i for i in existing if catalogue_name_key(i.get("creator")) == creator]
                     retained_ids = {str(i.get("appleArtistId") or "") for i in rows}
                     if len(retained_ids) == 1 and "" not in retained_ids:
                         ids[rows[0]["creator"]] = next(iter(retained_ids))
@@ -2594,16 +2764,16 @@ def enrich_direct_catalogues(best, state, *, fetch=get_text, now=None, max_looku
         associations[pid] = ids
         for n, aid in ids.items():
             roots.setdefault(aid, n)
-            names_by_id.setdefault(aid, set()).add(normalize(n).removeprefix("the "))
-            ids_by_name.setdefault(normalize(n).removeprefix("the "), set()).add(aid)
+            names_by_id.setdefault(aid, set()).add(catalogue_name_key(n))
+            ids_by_name.setdefault(catalogue_name_key(n), set()).add(aid)
         direct_counts = {aid: set() for aid in ids.values()}
         for group in payload.get("categories", []):
             if group.get("category") != "LISTEN":
                 continue
             for card in group.get("items", []):
                 aid = str(card.get("appleArtistId") or "")
-                creator = normalize(card.get("creator")).removeprefix("the ")
-                if (aid in ids.values() and creator in {normalize(n).removeprefix("the ") for n,a in ids.items() if a == aid}
+                creator = catalogue_name_key(card.get("creator"))
+                if (aid in ids.values() and creator in {catalogue_name_key(n) for n,a in ids.items() if a == aid}
                         and card.get("relevanceTier") == "DIRECT" and card.get("recommendationProvenance") != "PLAYLIST_TRACKLIST"
                         and card.get("artworkUrl") and affiliate_link(card.get("url") or card.get("canonicalAppleUrl"), "LISTEN")):
                     pools.setdefault(aid, {})[card_key(card)] = card
@@ -2655,7 +2825,7 @@ def enrich_direct_catalogues(best, state, *, fetch=get_text, now=None, max_looku
                 continue
             all_rows = list(pools.get(aid, {}).values()) + state.get("catalogue|" + aid, {}).get("items", [])
             valid = [i for i in all_rows if str(i.get("appleArtistId")) == aid
-                     and normalize(i.get("creator")).removeprefix("the ") == normalize(name).removeprefix("the ")]
+                     and catalogue_name_key(i.get("creator")) == catalogue_name_key(name)]
             additions.append(merge_cards(valid))
         # Round-robin all verified subjects, preserve existing relevant releases,
         # and place generic genre cards after direct music rather than above it.

@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities, reconcile_editorial_subjects
 
 from apple_read_pilot import enrich_read_pilot, enforce_read_tracking
 
@@ -295,6 +295,7 @@ def main() -> int:
             best[pid] = (rank, cleaned)
             methods[pid] = methods.get(pid, "Apps Script export") + " + reviewed exclusion"
 
+    index = {}
     # Corroborate MEDIUM identities before costly recovery and discovery.
     # This combines the exact public editorial artist with existing direct
     # Apple catalogue records, preserving the original recommendation rows.
@@ -406,6 +407,12 @@ def main() -> int:
                 media_state = {}
         except (OSError, ValueError, AttributeError):
             print("Cross-media state unreadable", file=sys.stderr)
+    try:
+        for pid, payload in reconcile_editorial_subjects(best, index, media_state).items():
+            best[pid] = (best[pid][0], payload)
+            methods[pid] = methods.get(pid, "Apps Script export") + " + reconciled editorial subject"
+    except Exception as error:
+        print("Editorial subject reconciliation unavailable:", error, file=sys.stderr)
     try:
         for pid, payload in enrich_direct_catalogues(best, media_state).items():
             best[pid] = (best[pid][0], payload)

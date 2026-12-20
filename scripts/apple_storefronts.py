@@ -19,12 +19,12 @@ import urllib.request
 from pathlib import Path
 
 try:
-    from .apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize,
+    from .apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize, catalogue_name_key,
         verified_artist_ids, article_excluded_names, cross_media_item, merge_cards,
         card_key, _AppleArtwork, synopsis_is_film_subject)
     from .apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link
 except ImportError:
-    from apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize,
+    from apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize, catalogue_name_key,
         verified_artist_ids, article_excluded_names, cross_media_item, merge_cards,
         card_key, _AppleArtwork, synopsis_is_film_subject)
     from apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link
@@ -262,7 +262,7 @@ def build_overlay(payload,country,catalogue):
             for cat,entity,expected in (("LISTEN","album","album"),("WATCH","musicVideo","music-video")):
                 rows=catalogue.request(country,"lookup",{"id":aid,"entity":entity,"limit":200},artist_id=aid)
                 for row in rows:
-                    if str(row.get("artistId"))!=aid or normalize(row.get("artistName")).removeprefix("the ")!=normalize(name).removeprefix("the "): continue
+                    if str(row.get("artistId"))!=aid or catalogue_name_key(row.get("artistName"))!=catalogue_name_key(name): continue
                     card=regional_card(row,country,cat,expected)
                     if card:
                         card.update(relevanceTier="DIRECT",relevanceScore=99,relevanceReason="Official release by the verified article artist.",relationshipContext="Official release by "+name)
@@ -270,7 +270,7 @@ def build_overlay(payload,country,catalogue):
                 # Search when the ID lookup is unexpectedly sparse.
                 if len(direct[cat])<3:
                     for row in catalogue.request(country,"search",{"term":name,"media":"music","entity":entity,"limit":200},artist_id=aid):
-                        if str(row.get("artistId"))!=aid or normalize(row.get("artistName")).removeprefix("the ")!=normalize(name).removeprefix("the "): continue
+                        if str(row.get("artistId"))!=aid or catalogue_name_key(row.get("artistName"))!=catalogue_name_key(name): continue
                         card=regional_card(row,country,cat,expected)
                         if card:
                             card.update(relevanceTier="DIRECT",relevanceScore=99,relevanceReason="Official release by the verified article artist.",relationshipContext="Official release by "+name)
@@ -306,6 +306,10 @@ def build_overlay(payload,country,catalogue):
 def read_payload(path):
     raw=path.read_text(encoding="utf-8")
     return json.JSONDecoder().raw_decode(raw.split("window.__EE_APPLE_STATIC_PAYLOAD__=",1)[1])[0]
+
+def editorial_subject_fingerprint(payload):
+    return hashlib.sha256(json.dumps({"primary":(payload.get("subject") or {}).get("primaryArtists",[]),
+        "ids":verified_artist_ids(payload)},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
 def fingerprint(payload):
     return hashlib.sha256(json.dumps({k:payload.get(k) for k in ("subject","identity","categories")},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
@@ -347,20 +351,40 @@ def run(proof,max_requests=100,max_posts=100):
     work=[]
     for pid,p in payloads.items():
         fp=fingerprint(p)
+        subject_fp=editorial_subject_fingerprint(p)
         for country in COUNTRIES:
             key=country+"|"+pid
             old=jobs.get(key,{})
-            if old.get("fingerprint")==fp and old.get("retryAt",0)>now: continue
-            if old.get("fingerprint") and old.get("lastComplete",0)+6*3600>now: continue
-            if old.get("deferUntil",0)>now: continue
+            previous_subject=old.get("subjectFingerprint")
+            # Existing version-one queues did not store subject fingerprints;
+            # recover the old identity from the actual published overlay.
+            if not previous_subject and old.get("fingerprint") and old.get("fingerprint")!=fp:
+                try:
+                    raw=(target/country/(pid+".js")).read_text(encoding="utf-8")
+                    prior=json.JSONDecoder().raw_decode(raw.split("window.__eeAppleRegionalReceive(",1)[1])[0]
+                    previous_subject=editorial_subject_fingerprint(prior)
+                except (OSError,ValueError,IndexError,TypeError):
+                    pass
+            identity_repaired=(bool(old.get("identityRepairPending")) or bool(previous_subject and previous_subject!=subject_fp)
+                  or ((p.get("identity") or {}).get("verificationSource")=="EDITORIAL_INDEX_EXACT_CATALOGUE"
+                      and previous_subject!=subject_fp))
+            if identity_repaired and old.get("fingerprint"):
+                # The previous regional cards were based on the wrong or
+                # unresolved identity. Fall back to the repaired French
+                # payload until the regional lookup completes.
+                (target/country/(pid+".js")).unlink(missing_ok=True)
+                jobs[key]=dict(old,identityRepairPending=True)
+            if not identity_repaired and old.get("fingerprint")==fp and old.get("retryAt",0)>now: continue
+            if not identity_repaired and old.get("fingerprint") and old.get("lastComplete",0)+6*3600>now: continue
+            if old.get("deferUntil",0)>now and not identity_repaired: continue
             # Initial pilot first; older unprocessed archive units then oldest refresh.
-            priority=0 if pid in PILOT_POSTS else 1 if not old.get("fingerprint") else 2
+            priority=-1 if identity_repaired else 0 if pid in PILOT_POSTS else 1 if not old.get("fingerprint") else 2
             rank=PILOT_POSTS.index(pid) if priority==0 else ranked.get(pid,10**9)
             # Finish each recent article across all target countries before
             # proceeding to older articles, with bounded, retryable work.
             work.append((priority,rank,old.get("retryAt",0),COUNTRIES.index(country),key,pid,country,fp))
     work.sort()
-    pilot=[w for w in work if w[0]==0]
+    pilot=[w for w in work if w[0]<=0]
     new=[w for w in work if w[0]==1]
     refreshing=[w for w in work if w[0]==2]
     # One refresh per four new units avoids leaving completed storefronts
@@ -382,7 +406,7 @@ def run(proof,max_requests=100,max_posts=100):
             continue
         overlay["generatedAt"]=now
         write_overlay(target/country/(pid+".js"),overlay)
-        jobs[key]={"fingerprint":fp,"lastComplete":now,"retryAt":now+7*DAY,"categories":{g["category"]:len(g["items"]) for g in overlay["categories"]}}
+        jobs[key]={"fingerprint":fp,"subjectFingerprint":editorial_subject_fingerprint(payloads[pid]),"lastComplete":now,"retryAt":now+7*DAY,"categories":{g["category"]:len(g["items"]) for g in overlay["categories"]}}
         completed+=1
         print("Storefront",country,pid,jobs[key]["categories"])
     # Remove overlays when source articles are withdrawn; preserve existing

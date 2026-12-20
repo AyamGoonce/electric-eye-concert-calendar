@@ -776,6 +776,67 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         index["artists"]["actor"]["identity"]["ambiguityClass"]="ambiguous"
         self.assertEqual(corroborate_index_identities(best,index),{})
 
+    def test_exact_editorial_subject_reconciliation_uses_playlist_identity_and_drops_wrong_namesake(self):
+        from scripts.apple_index_recovery import reconcile_editorial_subjects, verified_artist_ids
+        from urllib.parse import urlsplit, parse_qs
+        name="The Example Effect"
+        alt="Example Effect"
+        def card(n,aid,i,provenance=None,tier="DIRECT"):
+            return {"title":"Album "+str(i),"creator":n,"appleArtistId":aid,"mediaType":"Album",
+                    "relevanceTier":tier,"recommendationProvenance":provenance,
+                    "canonicalAppleUrl":"https://music.apple.com/fr/album/"+str(i),
+                    "artworkUrl":"https://example.com/art.jpg"}
+        def article(pid, headline, names, ids, items):
+            return (None,{"postId":pid,"subject":{"title":headline,"primaryArtists":names},
+                          "identity":ids,"categories":[{"category":"LISTEN","items":items}]})
+        titles=[name+" releases new single",name+" @ Paris",name+" and Other Band announce tour"]
+        best={
+            "1":article("1",titles[0],[name],{"level":"MEDIUM","artistId":None},
+                         [card("Unrelated Metal","999",400,"GENRE_NEIGHBOR","CONTENT_GENRE_FALLBACK")]),
+            "2":article("2",titles[1],[alt],{"level":"HIGH","artistId":"222"},[card(alt,"222",201)]),
+            "3":article("3",titles[2],["Other Band"],{"level":"HIGH","artistId":"333"},[card("Other Band","333",301)]),
+            "4":article("4","Friday's Playlist: Metal",[name],{"level":"INDEX_VERIFIED","source":"PLAYLIST_TRACKLIST","artistIds":{name:"111"}},
+                         [card(name,"111",101,"PLAYLIST_TRACKLIST")])}
+        index={"articles":[{"pi":str(i+1),"t":t,"y":"news" if i!=1 else "concert_review",
+                            "a":["effect"]+(["other"] if i==2 else []),"l":[name]+(["Other Band"] if i==2 else [])}
+                           for i,t in enumerate(titles)],
+               "artists":{"effect":{"n":name,"da":[0,1,2],"identity":{"ambiguityClass":"distinctive"}},
+                          "other":{"n":"Other Band","da":[2],"identity":{"ambiguityClass":"distinctive"}}}}
+        calls=[]
+        def fetch(url):
+            calls.append(url)
+            self.assertEqual(parse_qs(urlsplit(url).query)["id"],["111"])
+            def row(i,artist,aid):
+                return {"wrapperType":"collection","artistName":artist,"artistId":aid,"collectionId":i,
+                    "collectionName":"Release "+str(i),"collectionViewUrl":"https://music.apple.com/fr/album/"+str(i),
+                    "artworkUrl100":"https://example.com/art.jpg"}
+            return json.dumps({"results":[row(i,name,"111") for i in [102,103,104]]+[row(201,alt,"222")]})
+        state={}
+        repairs=reconcile_editorial_subjects(best,index,state,fetch=fetch,now=10)
+        self.assertEqual(set(repairs),{"1","2","3"})
+        self.assertEqual(len(calls),1)
+        for pid in ("1","2"):
+            self.assertEqual(verified_artist_ids(repairs[pid]),{name:"111"})
+            self.assertEqual({i["creator"] for i in repairs[pid]["categories"][0]["items"]},{name})
+        self.assertEqual(verified_artist_ids(repairs["3"]),{name:"111","Other Band":"333"})
+        self.assertEqual(repairs["3"]["categories"][0]["items"][0]["creator"],name)
+        self.assertEqual({i["creator"] for i in repairs["3"]["categories"][0]["items"]},{name,"Other Band"})
+        self.assertEqual(reconcile_editorial_subjects(best,index,state,fetch=lambda _:self.fail("cache should win"),now=20),repairs)
+        # Exact same spelling with a competing ID must not be resolved by a guess.
+        conflict=article("5","Another article",[name],{"level":"HIGH","artistId":"444"},[card(name,"444",401)])
+        self.assertEqual(reconcile_editorial_subjects(dict(best,**{"5":conflict}),index,{},fetch=lambda _:self.fail("ambiguous"),now=10),{})
+
+    def test_unpinned_catalogue_does_not_remove_definite_article(self):
+        def row(i,name,aid):
+            return {"wrapperType":"collection","artistName":name,"artistId":aid,"collectionId":i,
+                "collectionName":str(i),"collectionViewUrl":"https://music.apple.com/fr/album/"+str(i),
+                "artworkUrl100":"https://example.com/art.jpg"}
+        data={"results":[row(i,"Example Effect","222") for i in range(1,4)]}
+        self.assertIsNone(generate_artist_payload({"id":"1","title":"The Example Effect"},"The Example Effect",lambda _:json.dumps(data)))
+        data["results"] += [row(i,"The Example Effect","111") for i in range(4,7)]
+        result=generate_artist_payload({"id":"1","title":"The Example Effect"},"The Example Effect",lambda _:json.dumps(data))
+        self.assertEqual(result["identity"]["artistId"],"111")
+
     def test_missing_apple_crosswalk_resolves_actor_through_birth_date_and_film_credits(self):
         from scripts.apple_index_recovery import enrich_apple_tv_catalogues
         import urllib.parse
