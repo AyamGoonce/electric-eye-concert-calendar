@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities, reconcile_editorial_subjects, enrich_repertoire_catalogues
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities, reconcile_editorial_subjects, enrich_repertoire_catalogues, recover_linked_releases, enrich_linked_article_context
 
 from apple_read_pilot import enrich_read_pilot, enforce_read_tracking, editorial_read_genres
 
@@ -160,7 +160,7 @@ def load_previous_recoveries(directory: Path, best: dict) -> int:
                 ids.add(str(identity["artistId"]))
             items = [i for g in payload.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])
                      if i.get("recommendationProvenance") not in {"THEME_LISTEN", "GENRE_LISTEN"}]
-            if not ids or not items or any(str(i.get("appleArtistId") or "") not in ids for i in items):
+            if not ids or (not items and identity.get("source") != "EDITORIAL_APPLE_RELEASE") or any(str(i.get("appleArtistId") or "") not in ids for i in items if i.get("recommendationProvenance")!="ARTICLE_MUSICAL_CONTEXT"):
                 continue
             if any(REVIEWED_ARTIST_IDS.get(normalize(i.get("creator"))) not in (None, str(i.get("appleArtistId"))) for i in items):
                 continue
@@ -408,6 +408,12 @@ def main() -> int:
         except (OSError, ValueError, AttributeError):
             print("Cross-media state unreadable", file=sys.stderr)
     try:
+        for pid, payload in recover_linked_releases(best, media_state).items():
+            best[pid] = (best.get(pid, (("editorial-release", 0), {}))[0], payload)
+            methods[pid] = "Verified editorial Apple Music release"
+    except Exception as error:
+        print("Editorial release recovery unavailable:", error, file=sys.stderr)
+    try:
         for pid, payload in reconcile_editorial_subjects(best, index, media_state).items():
             best[pid] = (best[pid][0], payload)
             methods[pid] = methods.get(pid, "Apps Script export") + " + reconciled editorial subject"
@@ -489,6 +495,9 @@ def main() -> int:
         best[pid] = (best[pid][0], payload)
         methods[pid] = methods.get(pid, "Apps Script export") + " + verified repertoire catalogue"
 
+    for pid, payload in enrich_linked_article_context(best, index).items():
+        best[pid] = (best[pid][0], payload)
+
     # Reviewed exclusions apply to both fresh and retained payloads.
     for pid, (rank, payload) in list(best.items()):
         cleaned = filter_article_exclusions(payload)
@@ -516,7 +525,7 @@ def main() -> int:
     for pid, (rank, payload) in list(best.items()):
         cleaned = enforce_read_tracking(payload)
         if cleaned is not payload:
-            if not cleaned.get("categories"):
+            if not cleaned.get("categories") and (cleaned.get("identity") or {}).get("source")!="EDITORIAL_APPLE_RELEASE":
                 best.pop(pid)
                 methods.pop(pid, None)
             else:

@@ -45,7 +45,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
                          "repair_reviewed_articles","recover_playlist_tracklists","corroborate_index_identities",
                          "reconcile_editorial_subjects","enrich_direct_catalogues","enrich_cross_media",
                          "reviewed_theme_payloads","enrich_film_graph","enrich_genre_music","enrich_genre_artist_films",
-                         "enrich_film_subjects","enrich_apple_tv_catalogues","enrich_direct_music_videos","enrich_read_pilot"):
+                         "enrich_film_subjects","enrich_apple_tv_catalogues","enrich_direct_music_videos","recover_linked_releases","enrich_read_pilot"):
                 stack.enter_context(patch.object(exporter,name,return_value={}))
             stack.enter_context(patch.object(exporter,"fetch_playlist_posts",return_value=[]))
             stage=stack.enter_context(patch.object(exporter,"enrich_repertoire_catalogues",return_value={}))
@@ -1337,6 +1337,35 @@ class AppleReadPilotTests(unittest.TestCase):
                                     "King Crimson","artist","ebook"))
         self.assertIsNone(book_card(dict(r,trackName="The Beat",description="The beat is the pulse of music."),
                                     "Beat","artist","ebook"))
+
+class EditorialReleaseTests(unittest.TestCase):
+    def test_one_release_with_exact_embedded_album_and_artist_label(self):
+        from scripts.apple_index_recovery import recover_linked_releases
+        from urllib.parse import parse_qs,urlsplit
+        post={"id":"123","title":"Example Band @ Venue","url":"https://www.electriceyerock.com/test",
+              "labels":["Example Band","Concert Review","Glam Metal"],"content":'<iframe src="https://embed.music.apple.com/us/album/ep/1234"></iframe><a href="https://music.apple.com/us/album/other/5678">another artist</a>'}
+        def fetch(url):
+            q=parse_qs(urlsplit(url).query);ident=q["id"][0];country=q["country"][0]
+            row={"wrapperType":"collection","collectionType":"Album","artistId":111,"artistName":"Example Band" if ident=="1234" else "Different Artist",
+                 "collectionId":int(ident),"collectionName":"Debut EP","collectionViewUrl":f"https://music.apple.com/{country}/album/ep/{ident}","artworkUrl100":"https://is1-ssl.mzstatic.com/image/example.jpg"}
+            return json.dumps({"results":[row]})
+        p=recover_linked_releases({}, {},posts=[post],fetch=fetch,now=10)["123"]
+        self.assertEqual(p["identity"]["artistIds"],{"Example Band":"111"})
+        self.assertEqual([x["stableId"] for x in p["categories"][0]["items"]],["1234"])
+        self.assertIn("at=1010lScn",p["categories"][0]["items"][0]["url"])
+        self.assertIn("glam metal",p["subject"]["genres"])
+
+    def test_other_country_evidence_does_not_create_french_card(self):
+        from scripts.apple_index_recovery import recover_linked_releases
+        from urllib.parse import parse_qs,urlsplit
+        post={"id":"321","title":"Example Band @ Venue","labels":["Example Band"],"url":"https://www.electriceyerock.com/test","content":'<iframe src="https://embed.music.apple.com/us/album/ep/1234"></iframe>'}
+        def fetch(url):
+            q=parse_qs(urlsplit(url).query)
+            if q["country"]==["fr"]: return '{"results":[]}'
+            return json.dumps({"results":[{"wrapperType":"collection","artistId":111,"artistName":"Example Band","collectionId":1234,"collectionName":"EP","collectionViewUrl":"https://music.apple.com/us/album/ep/1234","artworkUrl100":"https://is1-ssl.mzstatic.com/image/example.jpg"}]})
+        p=recover_linked_releases({}, {},posts=[post],fetch=fetch,now=10)["321"]
+        self.assertEqual(p["identity"]["linkedAlbumIds"],{"1234":"111"})
+        self.assertEqual(p["categories"],[])
 
 
 if __name__ == "__main__":

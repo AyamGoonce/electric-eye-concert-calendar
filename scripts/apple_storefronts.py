@@ -363,6 +363,11 @@ def seed_regional_products(payloads, jobs, cache, budget, countries=COUNTRIES):
             repaired=bool(existing.get("identityRepairPending") or (previous and previous!=subject_fps[pid]))
             if not repaired and (existing.get("fingerprint") or existing.get("partialCount",0)>=8):
                 continue
+            linked=(p.get("identity") or {}).get("linkedAlbumIds",{})
+            for ident in linked:
+                if cache.state.get(country+"|product|"+ident,{}).get("expires",0)<=cache.now:
+                    counts[ident]+=1
+                    corrected.add(ident)
             # A small starting set per section gives breadth without allowing
             # a single huge discography to monopolize the queue.
             for group in p.get("categories",[]):
@@ -428,6 +433,7 @@ def publish_cached_coverage(payloads,jobs,cache,target,now,countries=COUNTRIES):
     for pid,p in payloads.items():
         ids={ident for group in p.get("categories",[]) for item in group.get("items",[])
              if (ident:=raw_id(item))}
+        ids.update((p.get("identity") or {}).get("linkedAlbumIds",{}))
         fp=fingerprint(p)
         subject_fp=editorial_subject_fingerprint(p)
         for country in countries:
@@ -462,6 +468,8 @@ def build_overlay(payload,country,catalogue,read_cached_only=False):
     ids={n:a for n,a in ids.items() if normalize(n) not in exclusions}
     existing={g["category"]:g["items"] for g in payload.get("categories",[])}
     numeric=[ident for cat,cards in existing.items() if cat!="READ" for c in cards if (ident:=raw_id(c)) and ident.isdigit()]
+    linked=(payload.get("identity") or {}).get("linkedAlbumIds",{})
+    numeric.extend(i for i in linked if str(i).isdigit())
     localized=catalogue.lookup(country,numeric)
     out={"LISTEN":[],"WATCH":[],"READ":[]}
     # Existing relevance ordering survives, but only region-verified products are retained.
@@ -480,6 +488,13 @@ def build_overlay(payload,country,catalogue,read_cached_only=False):
                 new=dict(card,**local) if local else None
             else: new=None
             if new: out[cat].append(new)
+    for ident,aid in linked.items():
+        row=localized.get(ident)
+        if not row or str(row.get("artistId"))!=str(aid) or not any(str(a)==str(aid) and catalogue_name_key(n)==catalogue_name_key(row.get("artistName")) for n,a in ids.items()): continue
+        card=regional_card(row,country,"LISTEN","album")
+        if card:
+            card.update(relevanceTier="DIRECT",relevanceScore=125,relevanceReason="Release explicitly linked in the article",recommendationProvenance="EDITORIAL_APPLE_RELEASE")
+            out["LISTEN"]=merge_cards([card],out["LISTEN"])
     # Independent regional catalogue discovery: exact verified artists only.
     # Playlist track evidence remains confined to its actual tracks/albums.
     subject=payload.get("subject") or {}
@@ -573,7 +588,7 @@ def run(proof,max_requests=100,max_posts=100):
     for path in proof.glob("apple-payload-*.js"):
         try:
             p=read_payload(path)
-            if str(p.get("postId","")).isdigit() and p.get("categories"): payloads[str(p["postId"])]=p
+            if str(p.get("postId","")).isdigit() and (p.get("categories") or verified_artist_ids(p)): payloads[str(p["postId"])]=p
         except (ValueError,KeyError,IndexError): continue
     ranked={}
     try:

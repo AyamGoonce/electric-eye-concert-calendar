@@ -3566,3 +3566,241 @@ def enrich_apple_tv_catalogues(best, state, *, graph_fetch=get_text, film_fetch=
                              [{"category":"WATCH","items":rows}])
     print(json.dumps({"appleTvArtistFilmographiesQueried":len(due),"appleTvCreditsChecked":min(len(pending),max_movies),"appleTvCreditArticles":len(repairs), "appleTvIdentityLookups":identity_lookups}))
     return repairs
+
+
+def linked_apple_albums(content):
+    """Exact editorial Apple album links, including iframe embeds, not guesses."""
+    class Links(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.refs={}
+        def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            link=a.get("src") if tag=="iframe" else a.get("href") if tag=="a" else None
+            if not link: return
+            try: u=urllib.parse.urlsplit(link)
+            except ValueError: return
+            parts=u.path.strip("/").split("/")
+            if (u.scheme=="https" and u.netloc in _APPLE_HOSTS and len(parts) in (3,4)
+                    and re.fullmatch(r"[a-z]{2}",parts[0]) and parts[1]=="album" and parts[-1].isdigit()):
+                self.refs.setdefault(parts[-1],parts[0])
+    parser=Links()
+    parser.feed(content or "")
+    return parser.refs
+
+
+def linked_album_row(row, ident, country):
+    if row.get("wrapperType")!="collection" or row.get("collectionType") not in (None,"Album"):
+        return None
+    if str(row.get("collectionId"))!=ident or not str(row.get("artistId","")).isdigit():
+        return None
+    url=row.get("collectionViewUrl") or ""
+    art=row.get("artworkUrl100") or ""
+    u=urllib.parse.urlsplit(url); a=urllib.parse.urlsplit(art)
+    if (u.scheme!="https" or u.netloc not in {"music.apple.com","itunes.apple.com","geo.music.apple.com"}
+        or not u.path.startswith("/"+country+"/album/") or u.path.rsplit("/",1)[-1].removeprefix("id")!=ident
+        or a.scheme!="https" or not (a.hostname or "").endswith(".mzstatic.com")
+        or not row.get("artistName") or not row.get("collectionName")):
+        return None
+    return {"category":"LISTEN","stableId":ident,"title":row["collectionName"],"creator":row["artistName"],
+            "appleArtistId":str(row["artistId"]),"canonicalAppleUrl":url,"url":affiliate_link(url,"LISTEN"),
+            "artworkUrl":art,"mediaType":"Album","storefront":country.upper(),
+            "relevanceTier":"DIRECT","relevanceScore":125,"relevanceReason":"Release explicitly linked in the article",
+            "relationshipContext":"Verified editorial Apple Music release","recommendationProvenance":"EDITORIAL_APPLE_RELEASE"}
+
+
+def public_linked_album(html, ident, country):
+    """Use published Apple Music structured metadata if Search API omits a
+    streaming-only album. Require the exact album page, local URL and artist ID."""
+    class Metadata(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=False)
+            self.canonical=""; self.parts=[]; self.active=False; self.jsonld=[]; self.ld=False
+        def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            if tag=="link" and a.get("rel")=="canonical": self.canonical=a.get("href","")
+            if tag=="script":
+                self.active=a.get("id")=="serialized-server-data"
+                self.ld=a.get("type")=="application/ld+json"
+                if self.ld: self.jsonld.append("")
+        def handle_data(self,data):
+            if self.active: self.parts.append(data)
+            if self.ld: self.jsonld[-1]+=data
+        def handle_endtag(self,tag):
+            if tag=="script": self.active=False;self.ld=False
+    parser=Metadata();parser.feed(html)
+    def row(title,name,artist_url,art,album_url):
+        a=urllib.parse.urlsplit(artist_url or "")
+        if a.scheme!="https" or a.hostname!="music.apple.com" or "/artist/" not in a.path: return None
+        aid=a.path.rstrip("/").rsplit("/",1)[-1]
+        if not aid.isdigit() or not title or not name: return None
+        if isinstance(art,dict): art=art.get("url") or art.get("contentUrl")
+        if isinstance(art,list): art=art[0] if art else ""
+        if not isinstance(art,str): return None
+        art=art.replace("{w}","600").replace("{h}","600").replace("{f}","jpg")
+        if "{" in art or "}" in art: return None
+        return linked_album_row({"wrapperType":"collection","artistId":aid,"artistName":name,
+                                  "collectionId":ident,"collectionName":title,"collectionViewUrl":album_url,
+                                  "artworkUrl100":art},ident,country)
+    for raw in parser.jsonld:
+        try: d=json.loads(raw)
+        except (ValueError,TypeError): continue
+        nodes=d if isinstance(d,list) else d.get("@graph",[d]) if isinstance(d,dict) else []
+        for obj in nodes:
+            if not isinstance(obj,dict) or obj.get("@type")!="MusicAlbum": continue
+            artist=obj.get("byArtist") or {}
+            if isinstance(artist,list):
+                if len(artist)!=1: continue
+                artist=artist[0]
+            if not isinstance(artist,dict): continue
+            card=row(obj.get("name"),artist.get("name"),artist.get("url") or artist.get("@id"),obj.get("image"),obj.get("url") or parser.canonical)
+            if card: return card
+    try: data=json.loads("".join(parser.parts))
+    except (ValueError,TypeError): return None
+    for page in data.get("data",[]):
+        desc=page.get("intent",{}).get("contentDescriptor",{})
+        if desc.get("kind")!="album" or str((desc.get("identifiers") or {}).get("storeAdamID"))!=ident: continue
+        album_url=desc.get("url") or parser.canonical
+        for section in page.get("data",{}).get("sections",[]):
+            if section.get("itemKind")!="containerDetailHeaderLockup": continue
+            for item in section.get("items",[]):
+                title=item.get("title")
+                art=(item.get("artwork") or {}).get("dictionary",{}).get("url")
+                for link in item.get("subtitleLinks",[]):
+                    d=(link.get("segue") or {}).get("destination",{}).get("contentDescriptor",{})
+                    if d.get("kind")!="artist": continue
+                    card=row(title,link.get("title"),d.get("url"),art,album_url)
+                    if card: return card
+    return None
+
+
+def recover_linked_releases(best, state, *, posts=None, fetch=get_text, now=None, max_lookups=12):
+    """Discover small discographies from exact release links; confirm creator
+    against both headline and artist label before accepting a new identity.
+    Non-French metadata may prove identity, but never French availability."""
+    now=int(time.time()) if now is None else now
+    if posts is None: posts=recent_posts(fetch)
+    repairs={}; calls=0
+    for post in posts:
+        pid=post["id"]
+        if pid in REVIEWED_THEMES or pid in REVIEWED_ARTICLE_REPAIRS: continue
+        old=best.get(pid,(None,{}))[1]
+        known=verified_artist_ids(old)
+        direct=[i for g in old.get("categories",[]) if g["category"]=="LISTEN" for i in g["items"]
+                if i.get("relevanceTier")=="DIRECT" and str(i.get("appleArtistId")) in known.values()]
+        # Rescue unresolved and sparse articles, not every embedded release
+        # on already healthy pages.
+        if len(direct)>=3 and known: continue
+        refs=linked_apple_albums(post.get("content"))
+        if not refs: continue
+        title=normalize(post.get("title"))
+        labels={catalogue_name_key(n) for n in post.get("labels",[])}
+        accepted={}; local=[]; linked={}
+        for ident,source in refs.items():
+            candidates=[]
+            for country in dict.fromkeys(["fr",source]):
+                key="editorial-album|"+country+"|"+ident
+                entry=state.get(key,{})
+                if calls<max_lookups and now>=entry.get("retryAt",0):
+                    calls+=1
+                    try:
+                        url="https://itunes.apple.com/lookup?"+urllib.parse.urlencode({"id":ident,"country":country,"entity":"album"})
+                        rows=json.loads(fetch(url)).get("results",[])
+                        card=next((c for r in rows if (c:=linked_album_row(r,ident,country))),None)
+                        if not card and fetch is get_text and calls<max_lookups:
+                            calls+=1
+                            try:
+                                card=public_linked_album(fetch("https://music.apple.com/"+country+"/album/"+ident+"?l=en"),ident,country)
+                            except Exception as exc:
+                                print("Public editorial album deferred",ident,country,repr(exc))
+                        entry={"card":card,"retryAt":now+(30 if card else 2)*86400}
+                    except Exception as exc:
+                        print("Editorial Apple release deferred",ident,country,repr(exc))
+                        entry=dict(entry,retryAt=now+3600)
+                    state[key]=entry
+                if entry.get("card"): candidates.append(entry["card"])
+                if candidates and country=="fr": break
+            for card in candidates:
+                name=card["creator"]; aid=card["appleArtistId"]; key=catalogue_name_key(name)
+                if (key not in labels or normalize(name) in article_excluded_names(pid)
+                        or not re.search(r"(?<![a-z0-9])"+re.escape(normalize(name))+r"(?![a-z0-9])",title)
+                        or REVIEWED_ARTIST_IDS.get(normalize(name),aid)!=aid): continue
+                accepted.setdefault(name,set()).add(aid)
+                linked[ident]=aid
+                if card["storefront"]=="FR": local.append(card)
+        ids={n:next(iter(v)) for n,v in accepted.items() if len(v)==1}
+        if not ids: continue
+        # Exact editorial release beats unverified names; do not retain
+        # ambiguous or unrelated old primary identities.
+        ids.update({n:a for n,a in known.items() if catalogue_name_key(n) in labels and n not in ids})
+        local=[c for c in local if ids.get(c["creator"])==c["appleArtistId"]]
+        current=[i for i in direct if str(i.get("appleArtistId")) in ids.values()]
+        rows=merge_cards(local,current)
+        groups=[g for g in old.get("categories",[]) if g["category"]!="LISTEN"]
+        if rows: groups.insert(0,{"category":"LISTEN","items":rows})
+        # The article's label vocabulary is canonicalized later; keep the
+        # narrow raw evidence here for genre-aware enrichment.
+        aliases,_,_=_genre_taxonomy(json.loads((Path(__file__).resolve().parents[1]/"concert_calendar"/"genre_taxonomy.json").read_text()))
+        genres=sorted({aliases[normalize(g)] for g in post.get("labels",[]) if normalize(g) in aliases})
+        parser=_PlaylistText(); parser.feed(post.get("content") or "")
+        body=" ".join(parser.parts)
+        # Keep citations separately from primary artist identities, and
+        # restrict to explicitly comparative phrases, never every name.
+        comparisons=[match.group(0) for match in re.finditer(r"(?i)\b(?:drawing on|in the vein of|reminiscent of|recall(?:s|ing)?|like|pass for|influenced by|covers (?:of|by)|covers tells you)[^.!?]{0,180}",body)]
+        repairs[pid]=dict(old, schemaVersion=1,postId=pid,title=post["title"],url=post["url"],storefront="FR",
+                          identity={"level":"INDEX_VERIFIED","source":"EDITORIAL_APPLE_RELEASE","artistIds":ids,
+                                    "linkedAlbumIds":{i:a for i,a in linked.items() if a in ids.values()}},
+                          subject=dict(old.get("subject") or {},title=post["title"],primaryArtists=list(ids),genres=genres,
+                                       musicalComparisons=comparisons),categories=groups)
+    print(json.dumps({"editorialReleaseLookups":calls,"editorialReleaseArticles":len(repairs)}))
+    return repairs
+
+
+def enrich_linked_article_context(best, index, limit=6):
+    """Supplement a sparse, link-verified article with credible comparative
+    artists or narrow shared editorial labels; never replace direct albums."""
+    taxonomy=json.loads((Path(__file__).resolve().parents[1]/"concert_calendar"/"genre_taxonomy.json").read_text())
+    aliases,parents,roots=_genre_taxonomy(taxonomy)
+    articles={str(a.get("pi")):a for a in index.get("articles",[])}
+    pools={}; by_genre={}
+    for pid,(_,p) in best.items():
+        ids=verified_artist_ids(p)
+        labels={aliases[normalize(g)] for g in articles.get(pid,{}).get("l",[]) if normalize(g) in aliases}
+        narrow=_specific_genres(labels,parents,roots)-_BROAD_PEER_GENRES
+        for n,aid in ids.items():
+            rows=[c for g in p.get("categories",[]) for c in g["items"] if c.get("relevanceTier")=="DIRECT"
+                  and normalize(c.get("creator"))==normalize(n) and c.get("artworkUrl")
+                  and c.get("recommendationProvenance")!="PLAYLIST_TRACKLIST"
+                  and (g["category"]=="LISTEN" and str(c.get("appleArtistId"))==aid or
+                       g["category"]=="WATCH" and c.get("mediaType")=="Film" and
+                       ("Film subject" in c.get("relevanceReason","") or "Performance" in c.get("relevanceReason","")))]
+            if rows:
+                pools.setdefault((n,aid),[]).extend(rows)
+                for genre in narrow: by_genre.setdefault(genre,set()).add((n,aid))
+    out={}
+    for pid,(_,p) in best.items():
+        if (p.get("identity") or {}).get("source")!="EDITORIAL_APPLE_RELEASE": continue
+        ids=verified_artist_ids(p)
+        current={g["category"]:g["items"] for g in p.get("categories",[])}
+        if len(current.get("LISTEN",[]))>=6: continue
+        subject=p.get("subject",{})
+        text=normalize(" ".join(subject.get("musicalComparisons",[])))
+        excluded=article_excluded_names(pid)
+        genres=_specific_genres(set(subject.get("genres",[])),parents,roots)-_BROAD_PEER_GENRES
+        peers={k for genre in genres for k in by_genre.get(genre,set())}
+        comparisons={k for k in pools if len(normalize(k[0]))>=5 and re.search(r"(?<![a-z0-9])"+re.escape(normalize(k[0]))+r"(?![a-z0-9])",text)}
+        for category in ("LISTEN","WATCH"):
+            existing=current.get(category,[])
+            if category=="WATCH" and any(c.get("relevanceTier")=="DIRECT" for c in existing): continue
+            adds=[]
+            for n,aid in sorted(comparisons|peers,key=lambda k:(k not in comparisons,k)):
+                if aid in ids.values() or normalize(n) in excluded: continue
+                reason="Artist explicitly compared in the review" if (n,aid) in comparisons else "Shared specific editorial genre"
+                row=next((c for c in pools[(n,aid)] if c["category"]==category),None)
+                if row: adds.append(dict(row,relevanceTier="CLOSELY_RELATED",relevanceScore=60,
+                                         relevanceReason=reason,relationshipContext=reason,
+                                         discoverySource="ARTICLE_MUSICAL_CONTEXT",recommendationProvenance="ARTICLE_MUSICAL_CONTEXT"))
+                if len(adds)>=limit: break
+            if adds: current[category]=merge_cards(existing,adds)
+        if current: out[pid]=dict(p,categories=[{"category":cat,"items":rows} for cat,rows in current.items() if rows])
+    return out
