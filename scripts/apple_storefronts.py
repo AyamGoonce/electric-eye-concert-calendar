@@ -21,12 +21,12 @@ from pathlib import Path
 try:
     from .apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize, catalogue_name_key,
         verified_artist_ids, article_excluded_names, cross_media_item, merge_cards,
-        card_key, _AppleArtwork, synopsis_is_film_subject)
+        card_key, _AppleArtwork, synopsis_is_film_subject, playlist_focus_ids, is_playlist_focus_card, rank_playlist_focus)
     from .apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link, read_subjects, read_query, rank_read_cards
 except ImportError:
     from apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize, catalogue_name_key,
         verified_artist_ids, article_excluded_names, cross_media_item, merge_cards,
-        card_key, _AppleArtwork, synopsis_is_film_subject)
+        card_key, _AppleArtwork, synopsis_is_film_subject, playlist_focus_ids, is_playlist_focus_card, rank_playlist_focus)
     from apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link, read_subjects, read_query, rank_read_cards
 
 try:
@@ -429,7 +429,9 @@ def seed_regional_products(payloads, jobs, cache, budget, countries=COUNTRIES):
             existing=jobs.get(country+"|"+pid,{})
             previous=existing.get("partialSubjectFingerprint") or existing.get("subjectFingerprint")
             repaired=bool(existing.get("identityRepairPending") or (previous and previous!=subject_fps[pid]))
-            if not repaired and (existing.get("fingerprint") or existing.get("partialCount",0)>=8):
+            focused=playlist_focus_ids(p)
+            focus_due=bool(focused and existing.get("playlistFocus")!=focused)
+            if not repaired and not focus_due and (existing.get("fingerprint") or existing.get("partialCount",0)>=8):
                 continue
             linked=(p.get("identity") or {}).get("linkedAlbumIds",{})
             for ident in linked:
@@ -444,8 +446,8 @@ def seed_regional_products(payloads, jobs, cache, budget, countries=COUNTRIES):
                            if item.get("discoverySource")!=THEME_SOURCE and (i:=raw_id(item)) and i.isdigit()))[:8]
                 missing=[i for i in ids if cache.state.get(country+"|product|"+i,{}).get("expires",0)<=cache.now]
                 counts.update(missing)
-                if repaired:
-                    corrected.update(i for item in group["items"] if item.get("relevanceTier")=="DIRECT"
+                if repaired or focus_due:
+                    corrected.update(i for item in group["items"] if (item.get("relevanceTier")=="DIRECT" or is_playlist_focus_card(item,focused,group["category"]))
                                      and (i:=raw_id(item)) in missing)
                 if group.get("category")=="WATCH":
                     for item in group["items"][:8]:
@@ -568,8 +570,10 @@ def build_overlay(payload,country,catalogue,read_cached_only=False):
     # Playlist track evidence remains confined to its actual tracks/albums.
     subject=payload.get("subject") or {}
     playlist=bool(subject.get("playlistArtists") or "playlist" in normalize(subject.get("title") or payload.get("title")) or "fridays-playlist" in str(payload.get("url") or ""))
-    if not playlist:
-        for name,aid in {**(payload.get("identity") or {}).get("repertoireArtistIds",{}), **ids}.items():
+    focus=playlist_focus_ids(payload)
+    if not playlist or focus:
+        discover_ids=focus if playlist else {**(payload.get("identity") or {}).get("repertoireArtistIds",{}), **ids}
+        for name,aid in discover_ids.items():
             related = name not in ids
             if normalize(name) in exclusions or not str(aid).isdigit():
                 continue
@@ -619,7 +623,7 @@ def build_overlay(payload,country,catalogue,read_cached_only=False):
     overlay={"schemaVersion":1,"storefrontVersion":VERSION,"postId":pid,"storefront":country.upper(),
             "subject":subject,"identity":payload.get("identity",{}),"categories":groups,
             "regionalAvailability":"CATALOGUE_VERIFIED","readPilotOnly":False}
-    return apply_theme_cards(overlay,collect_themes(payload,country,lambda *args:theme_lookup(catalogue.cache if isinstance(catalogue,CachedRegionalCatalogue) else catalogue,*args,cached_only=True)))
+    return rank_playlist_focus(apply_theme_cards(overlay,collect_themes(payload,country,lambda *args:theme_lookup(catalogue.cache if isinstance(catalogue,CachedRegionalCatalogue) else catalogue,*args,cached_only=True))))
 
 def read_payload(path):
     raw=path.read_text(encoding="utf-8")
@@ -644,6 +648,50 @@ def write_overlay(path,value):
     js="window.__eeAppleRegionalReceive&&window.__eeAppleRegionalReceive("+json.dumps(value,ensure_ascii=True,separators=(",",":"))+");\n"
     tmp.write_text(js,encoding="utf-8")
     tmp.replace(path)
+
+def publish_cached_playlist_focus(payloads,jobs,cache,target,now,countries=COUNTRIES):
+    """Add independently localized focused media to existing overlays
+    immediately, without clearing or marking unrelated jobs complete."""
+    cached=CachedRegionalCatalogue(cache.state,now)
+    changed=0
+    for pid,p in payloads.items():
+        focus=playlist_focus_ids(p)
+        if not focus:
+            continue
+        for country in countries:
+            job=jobs.get(country+"|"+pid,{})
+            if job.get("identityRepairPending"):
+                continue
+            path=target/country/(pid+".js")
+            try:
+                prior=json.JSONDecoder().raw_decode(path.read_text(encoding="utf-8").split("window.__eeAppleRegionalReceive(",1)[1])[0]
+            except (OSError,ValueError,IndexError):
+                continue
+            if editorial_subject_fingerprint(prior)!=editorial_subject_fingerprint(p):
+                continue
+            # CachedRegionalCatalogue cannot issue a single network request.
+            local=build_overlay(p,country,cached)
+            subject=dict(prior.get("subject") or {},editorialPrimaryArtists=list(focus))
+            groups=[]
+            for category in ("LISTEN","WATCH","READ"):
+                old=next((g["items"] for g in prior.get("categories",[]) if g["category"]==category),[])
+                fresh=next((g["items"] for g in local.get("categories",[]) if g["category"]==category),[])
+                additions=[c for c in fresh if is_playlist_focus_card(c,focus,category)]
+                rows=merge_cards(old,additions)
+                if rows:
+                    groups.append({"category":category,"items":rows})
+            revised=rank_playlist_focus(dict(prior,subject=subject,categories=groups))
+            if revised==prior:
+                continue
+            revised["generatedAt"]=now
+            write_overlay(path,revised)
+            if job.get("fingerprint"):
+                job["categories"]={g["category"]:len(g["items"]) for g in revised["categories"]}
+            else:
+                job["partialCount"]=sum(len(g["items"]) for g in revised["categories"])
+            changed+=1
+    return changed
+
 
 def run(proof,max_requests=100,max_posts=100):
     target=proof/"storefronts"
@@ -692,11 +740,13 @@ def run(proof,max_requests=100,max_posts=100):
                 # payload until the regional lookup completes.
                 (target/country/(pid+".js")).unlink(missing_ok=True)
                 jobs[key]=dict(old,identityRepairPending=True)
-            if not identity_repaired and old.get("fingerprint")==fp and old.get("retryAt",0)>now: continue
-            if not identity_repaired and old.get("fingerprint") and old.get("lastComplete",0)+6*3600>now: continue
+            focus=playlist_focus_ids(p)
+            focus_due=bool(focus and old.get("playlistFocus")!=focus)
+            if not identity_repaired and not focus_due and old.get("fingerprint")==fp and old.get("retryAt",0)>now: continue
+            if not identity_repaired and not focus_due and old.get("fingerprint") and old.get("lastComplete",0)+6*3600>now: continue
             if old.get("deferUntil",0)>now and not identity_repaired: continue
             # Initial pilot first; older unprocessed archive units then oldest refresh.
-            priority=-1 if identity_repaired else 0 if pid in PILOT_POSTS else 1 if not old.get("fingerprint") else 2
+            priority=-1 if identity_repaired or focus_due else 0 if pid in PILOT_POSTS else 1 if not old.get("fingerprint") else 2
             rank=PILOT_POSTS.index(pid) if priority==0 else ranked.get(pid,10**9)
             # Finish each recent article across all target countries before
             # proceeding to older articles, with bounded, retryable work.
@@ -746,12 +796,13 @@ def run(proof,max_requests=100,max_posts=100):
                 overlay=apply_theme_cards(overlay,collect_themes(payloads[pid],country,lambda *args:theme_lookup(cache,*args,cached_only=True)))
         except (OSError,ValueError,IndexError,KeyError): pass
         write_overlay(path,overlay)
-        jobs[key]={"fingerprint":fp,"subjectFingerprint":editorial_subject_fingerprint(payloads[pid]),"lastComplete":now,"retryAt":now+7*DAY,"categories":{g["category"]:len(g["items"]) for g in overlay["categories"]},"editorialThemes":payload_themes(payloads[pid])}
+        jobs[key]={"fingerprint":fp,"subjectFingerprint":editorial_subject_fingerprint(payloads[pid]),"lastComplete":now,"retryAt":now+7*DAY,"categories":{g["category"]:len(g["items"]) for g in overlay["categories"]},"editorialThemes":payload_themes(payloads[pid]),"playlistFocus":playlist_focus_ids(payloads[pid])}
         completed+=1
         print("Storefront",country,pid,jobs[key]["categories"])
     partial_written=publish_cached_coverage(payloads,jobs,cache,target,now)
     print("Completed overlays enriched with READ:",publish_completed_read(payloads,jobs,cache,target,now))
     print("Regional thematic updates:",publish_regional_themes(payloads,jobs,cache,target,now))
+    print("Regional playlist subject updates:",publish_cached_playlist_focus(payloads,jobs,cache,target,now))
     # Remove overlays when source articles are withdrawn; preserve existing
     # verified results during temporary lookup failure, but never mix currencies.
     for key in list(jobs):

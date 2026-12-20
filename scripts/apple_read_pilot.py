@@ -16,9 +16,9 @@ from collections import Counter
 from pathlib import Path
 
 try:
-    from .apple_index_recovery import AFFILIATE_TOKEN, ITUNES_URL, get_text, normalize, verified_artist_ids, article_excluded_names, distinctive_short_artist, _genre_taxonomy
+    from .apple_index_recovery import AFFILIATE_TOKEN, ITUNES_URL, get_text, normalize, verified_artist_ids, article_excluded_names, distinctive_short_artist, _genre_taxonomy, playlist_focus_ids
 except ImportError:
-    from apple_index_recovery import AFFILIATE_TOKEN, ITUNES_URL, get_text, normalize, verified_artist_ids, article_excluded_names, distinctive_short_artist, _genre_taxonomy
+    from apple_index_recovery import AFFILIATE_TOKEN, ITUNES_URL, get_text, normalize, verified_artist_ids, article_excluded_names, distinctive_short_artist, _genre_taxonomy, playlist_focus_ids
 
 PILOT_CAMPAIGN = "ee-read-pilot"
 # Legacy pilot editorial subjects remain supported. All other article subjects
@@ -219,8 +219,9 @@ def read_subjects(payload, pid=None):
         if key[0] and key[0] not in exclusions:
             if key not in chosen or priority < chosen[key][2]:
                 chosen[key] = (name, mode, priority)
+    focus = playlist_focus_ids(payload)
     for name in verified_artist_ids(payload):
-        add(name, "artist", 0)
+        add(name, "artist", -1 if name in focus else 0)
     for name, aid in (payload.get("identity") or {}).get("repertoireArtistIds", {}).items():
         if str(aid).isdigit():
             add(name, "artist", 1)

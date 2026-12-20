@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities, reconcile_editorial_subjects, enrich_repertoire_catalogues, recover_linked_releases, enrich_linked_article_context
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities, reconcile_editorial_subjects, enrich_repertoire_catalogues, recover_linked_releases, enrich_linked_article_context, annotate_playlist_focus, rank_playlist_focus
 
 from apple_read_pilot import enrich_read_pilot, enforce_read_tracking, editorial_read_genres
 try:
@@ -423,6 +423,9 @@ def main() -> int:
             methods[pid] = methods.get(pid, "Apps Script export") + " + reconciled editorial subject"
     except Exception as error:
         print("Editorial subject reconciliation unavailable:", error, file=sys.stderr)
+    for pid, payload in annotate_playlist_focus(best, playlist_posts, media_state).items():
+        best[pid] = (best[pid][0], payload)
+        methods[pid] = methods.get(pid, "Apps Script export") + " + explicit playlist editorial subject"
     try:
         for pid, payload in enrich_direct_catalogues(best, media_state).items():
             best[pid] = (best[pid][0], payload)
@@ -540,6 +543,9 @@ def main() -> int:
     for pid, payload in enrich_editorial_themes(best, index, media_state).items():
         best[pid] = (best.get(pid, (("editorial-theme", 0), {}))[0], payload)
         methods[pid] = methods.get(pid, "Apps Script export") + " + editorial theme"
+
+    for pid, (rank, payload) in list(best.items()):
+        best[pid] = (rank, rank_playlist_focus(payload))
 
     # Audit all outgoing Apple music and movie links, including recovered ones.
     for _, payload in best.values():

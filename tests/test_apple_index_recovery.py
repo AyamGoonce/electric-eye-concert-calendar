@@ -412,6 +412,32 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(stale[pid], result[pid])
         self.assertEqual(state["playlists"][ref]["status"], "temporary_failure")
 
+    def test_playlist_editorial_focus_is_additive_and_only_explicit(self):
+        from scripts.apple_index_recovery import annotate_playlist_focus, rank_playlist_focus, playlist_focus_ids
+        from scripts.apple_read_pilot import read_subjects
+        from scripts.apple_storefronts import editorial_subject_fingerprint
+        p={"postId":"123","subject":{"title":"Friday's Playlist: A tribute","primaryArtists":["Cover Band","Original Writer"],"playlistArtists":["Cover Band"]},
+           "identity":{"level":"HIGH","source":"PLAYLIST_TRACKLIST","artistIds":{"Cover Band":"11","Original Writer":"22"}},
+           "categories":[{"category":"LISTEN","items":[
+               {"title":"Cover","creator":"Cover Band","appleArtistId":"11"},
+               {"title":"Original Album","creator":"Original Writer","appleArtistId":"22"}]},
+               {"category":"WATCH","items":[{"title":"Another film","creator":"Cover Band","discoverySource":"VERIFIED_FILM_GRAPH"},
+               {"title":"Writer film","creator":"Original Writer","discoverySource":"VERIFIED_FILM_GRAPH"}]}]}
+        source={"id":"123","content":"<p>This Friday's Playlist pays tribute to <a>Original Writer</a>, a celebrated artist.</p>"}
+        state={}
+        revised=annotate_playlist_focus({"123":(None,p)},[source],state)["123"]
+        self.assertEqual(playlist_focus_ids(revised),{"Original Writer":"22"})
+        self.assertEqual(editorial_subject_fingerprint(revised),editorial_subject_fingerprint(p))
+        self.assertEqual(revised["identity"],p["identity"])
+        self.assertEqual(revised["subject"]["playlistArtists"],p["subject"]["playlistArtists"])
+        out=rank_playlist_focus(revised)
+        self.assertEqual([[i["title"] for i in g["items"]] for g in out["categories"]],[["Original Album","Cover"],["Writer film","Another film"]])
+        self.assertEqual({name:priority for name,_,priority in read_subjects(revised)},{"Original Writer":-1,"Cover Band":0})
+        self.assertEqual(annotate_playlist_focus({"123":(None,p)},[],state)["123"],revised)
+        generic={"id":"123","content":"<p>This playlist includes songs written by Original Writer and many others. Cover Band plays them.</p>"}
+        self.assertEqual(annotate_playlist_focus({"123":(None,revised)},[generic],state)["123"],p)
+        self.assertEqual(annotate_playlist_focus({"123":(None,p)},[generic],state),{})
+
     def test_archive_recovery_preserves_verified_tracklist(self):
         from scripts.apple_index_recovery import recover_archive
         pid = "123"

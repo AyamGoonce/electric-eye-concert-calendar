@@ -2841,12 +2841,11 @@ def enrich_direct_catalogues(best, state, *, fetch=get_text, now=None, max_looku
         # A track is evidence for its own album, not for the artist's entire
         # discography. Playlist discovery/cited artists and the editorial
         # theme pipeline remain additive and uncapped on their own evidence.
-        if (pid in REVIEWED_THEMES or subject.get("playlistArtists")
-                or (payload.get("identity") or {}).get("source") == "PLAYLIST_TRACKLIST"
-                or "playlist" in normalize(subject.get("title") or payload.get("title"))
-                or "fridays-playlist" in (payload.get("url") or "").lower()):
+        if pid in REVIEWED_THEMES:
             continue
-        ids = verified_artist_ids(payload)
+        # A tribute's verified subject is eligible for its own discography.
+        # All other playlists retain track-level discovery only.
+        ids = playlist_focus_ids(payload) if is_playlist_payload(payload) else verified_artist_ids(payload)
         excluded = article_excluded_names(pid)
         ids = {n: a for n, a in ids.items() if normalize(n) not in excluded
                and not REVIEWED_ARTISTS.get(n, {}).get("appleRecordingFallback")}
@@ -3806,3 +3805,107 @@ def enrich_linked_article_context(best, index, limit=6):
             if adds: current[category]=merge_cards(existing,adds)
         if current: out[pid]=dict(p,categories=[{"category":cat,"items":rows} for cat,rows in current.items() if rows])
     return out
+
+
+def is_playlist_payload(payload):
+    subject=payload.get("subject") or {}
+    return bool(subject.get("playlistArtists") or (payload.get("identity") or {}).get("source")=="PLAYLIST_TRACKLIST"
+                or "playlist" in normalize(subject.get("title") or payload.get("title"))
+                or "fridays-playlist" in str(payload.get("url") or "").lower())
+
+
+def playlist_focus_ids(payload):
+    """The editorial subject is a distinct role, not a replacement identity.
+    Preserve the verified performer map and historical queue fingerprints."""
+    if not is_playlist_payload(payload):
+        return {}
+    wanted={catalogue_name_key(n) for n in (payload.get("subject") or {}).get("editorialPrimaryArtists",[])}
+    return {n:a for n,a in verified_artist_ids(payload).items() if catalogue_name_key(n) in wanted}
+
+
+def playlist_focus_names(article, verified_names):
+    """Recognize the explicit honoree in an introductory tribute/repertoire
+    clause. A cover performer or a passing name mention is not a subject."""
+    parser=_PlaylistText()
+    parser.feed(article.get("content") or "")
+    lead=normalize(" ".join(parser.parts)[:600])
+    labels={catalogue_name_key(n) for n in article.get("labels",[])}
+    cues=r"(?:pays? tribute to|(?:is|was) (?:a tribute to|dedicated to)|celebrates? (?:the (?:music|work|songs|catalogue|legacy) of)|(?:consists of|features exclusively|brings together only) (?:covers? of|versions? of) songs (?:written|recorded|made famous) by)"
+    matches=[]
+    for name in verified_names:
+        key=normalize(name)
+        if not key or (len(key.split())==1 and catalogue_name_key(name) not in labels):
+            continue
+        pattern=r"\b"+cues+r" (?:the late )?"+re.escape(key)+r"\b"
+        for m in re.finditer(pattern,lead):
+            # Only a framing cue near the start, or tied to the playlist
+            # itself, qualifies. A later incidental tribute does not.
+            before=lead[:m.start()]
+            if len(before)>35 and not re.search(r"\b(?:playlist|selection|collection|issue)\b",before[-90:]):
+                continue
+            # Avoid inferring a sole honoree from an explicitly joined list.
+            if not re.match(r"\s+(?:and|et)\b",lead[m.end():]):
+                matches.append(name)
+    return list(dict.fromkeys(matches)) if len(set(matches))==1 else []
+
+
+def annotate_playlist_focus(best,posts,state):
+    """Opt in only with a reviewed editorial identity or unambiguous lead
+    evidence corroborated by the existing exact Apple artist mapping."""
+    articles={str(a["id"]):a for a in posts}
+    repairs={}
+    for pid,(_,p) in best.items():
+        if not is_playlist_payload(p):
+            continue
+        subject=p.get("subject") or {}
+        ids=verified_artist_ids(p)
+        key="playlist-editorial-focus|"+pid
+        reviewed=IDENTITY_OVERRIDES.get("articleOverrides",{}).get(pid,{}).get("primaryArtists",[])
+        if reviewed:
+            wanted=reviewed
+        elif pid in articles:
+            wanted=playlist_focus_names(articles[pid],ids)
+            if wanted or key in state or subject.get("editorialPrimaryArtists"):
+                state[key]={"names":wanted}
+        else:
+            wanted=state.get(key,{}).get("names",subject.get("editorialPrimaryArtists",[]))
+        names=[n for n in ids if catalogue_name_key(n) in {catalogue_name_key(w) for w in wanted}
+               and normalize(n) not in article_excluded_names(pid)]
+        new=dict(subject)
+        if names:
+            new["editorialPrimaryArtists"]=names
+        else:
+            new.pop("editorialPrimaryArtists",None)
+        if new!=subject:
+            repairs[pid]=dict(p,subject=new)
+    return repairs
+
+
+def is_playlist_focus_card(card,focus,category):
+    if not focus:
+        return False
+    ids=set(focus.values())
+    names={catalogue_name_key(n) for n in focus}
+    if category=="READ":
+        if card.get("discoverySource")!="APPLE_BOOKS_READ_PILOT":
+            return False
+        return any(normalize(card.get("relevanceReason"))==normalize(prefix+n)
+                   for n in focus for prefix in ("Book about ","Book by ","Biography or study of ","Memoir connected to ","Sheet music or instruction by "))
+    if str(card.get("appleArtistId") or "") in ids and catalogue_name_key(card.get("creator")) in names:
+        return True
+    if category=="WATCH" and card.get("discoverySource") in {"VERIFIED_FILM_GRAPH","VERIFIED_FILM_SUBJECT","VERIFIED_APPLE_TV_CREDIT","REVIEWED_APPLE_TV","CROSS_MEDIA","VERIFIED_DRAMATIZED_FILM_SUBJECT"}:
+        return catalogue_name_key(card.get("filmSubjectArtist") or card.get("creator")) in names
+    return False
+
+
+def rank_playlist_focus(payload):
+    """Stable partition only. Every pre-existing recommendation survives."""
+    focus=playlist_focus_ids(payload)
+    if not focus:
+        return payload
+    groups=[]
+    for g in payload.get("categories",[]):
+        items=g.get("items",[])
+        rows=sorted(items,key=lambda c:not is_playlist_focus_card(c,focus,g.get("category")))
+        groups.append(dict(g,items=rows))
+    return dict(payload,categories=groups) if groups!=payload.get("categories") else payload

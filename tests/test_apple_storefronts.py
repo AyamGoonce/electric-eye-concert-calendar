@@ -25,6 +25,46 @@ def payload():
                 {"title":"French album","appleArtistId":"20044","canonicalAppleUrl":"https://music.apple.com/fr/album/11","category":"LISTEN","mediaType":"Album","relevanceTier":"DIRECT","price":{"value":15,"currency":"EUR"}}
             ]}]}
 class StorefrontTests(unittest.TestCase):
+    def test_focused_playlist_local_catalogue_and_partial_retention(self):
+        from scripts.apple_storefronts import publish_cached_playlist_focus, write_overlay, editorial_subject_fingerprint
+        p=payload()
+        p["postId"]="123"
+        p["subject"]={"title":"Friday's Playlist: Tribute","primaryArtists":["Cover Band","Madonna"],
+                      "playlistArtists":["Cover Band"],"editorialPrimaryArtists":["Madonna"]}
+        p["identity"]={"level":"HIGH","source":"PLAYLIST_TRACKLIST","artistIds":{"Cover Band":"77","Madonna":"20044"}}
+        p["categories"]=[{"category":"LISTEN","items":[
+            {"stableId":"12","title":"Cover album","creator":"Cover Band","appleArtistId":"77","mediaType":"Album","relevanceTier":"DIRECT","url":"https://music.apple.com/fr/album/12"},
+            {"stableId":"11","title":"Subject album","creator":"Madonna","appleArtistId":"20044","mediaType":"Album","relevanceTier":"DIRECT","url":"https://music.apple.com/fr/album/11"}
+        ]}]
+        calls=[]
+        def fetch(url):
+            q=parse_qs(urlsplit(url).query)
+            calls.append(q)
+            if q.get("id")==["11,12"]: return [album(11),album(12,aid="77",name="Cover Band")]
+            if q.get("entity")==["album"]: return [album(11),album(13),album(14)]
+            return []
+        cache=Catalogue({},fetch=fetch,now=1,max_requests=20)
+        overlay=build_overlay(p,"us",cache)
+        rows=overlay["categories"][0]["items"]
+        self.assertEqual([r["creator"] for r in rows],["Madonna","Madonna","Madonna","Cover Band"])
+        self.assertFalse(any(q.get("id")==["77"] or (q.get("term")==["Cover Band"] and q.get("media") in (["music"],["movie"])) for q in calls))
+        previous=dict(overlay,subject=dict(overlay["subject"]))
+        previous["subject"].pop("editorialPrimaryArtists")
+        previous["categories"]=[{"category":"LISTEN","items":[rows[-1]]}]
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp)
+            path=target/"us"/"123.js"
+            write_overlay(path,previous)
+            jobs={"us|123":{"partialCount":1,"partialSubjectFingerprint":editorial_subject_fingerprint(previous)}}
+            n=len(calls)
+            self.assertEqual(publish_cached_playlist_focus({"123":p},jobs,cache,target,2,("us",)),1)
+            raw=path.read_text().split("window.__eeAppleRegionalReceive(",1)[1]
+            updated=json.JSONDecoder().raw_decode(raw)[0]
+            self.assertEqual([r["creator"] for r in updated["categories"][0]["items"]],["Madonna","Madonna","Madonna","Cover Band"])
+            self.assertEqual(len(calls),n)
+            self.assertEqual(jobs["us|123"]["partialCount"],4)
+            self.assertNotIn("fingerprint",jobs["us|123"])
+
     def test_strict_country_id_and_artwork(self):
         self.assertTrue(local_product("https://music.apple.com/us/album/11","us","11"))
         self.assertFalse(local_product("https://music.apple.com/fr/album/11","us","11"))
