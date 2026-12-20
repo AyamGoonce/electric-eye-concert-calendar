@@ -153,6 +153,35 @@ class StorefrontTests(unittest.TestCase):
             self.assertEqual(watch[0]["creator"],"Example Band")
             self.assertIn("at=1010lScn",watch[0]["url"])
 
+    def test_sitewide_regional_repertoire_books_enrich_completed_overlay(self):
+        from scripts.apple_storefronts import seed_regional_books, publish_completed_read, write_overlay, editorial_subject_fingerprint
+        p={"postId":"123","subject":{"primaryArtists":["Example Project"]},
+           "identity":{"level":"HIGH","artistIds":{"Example Project":"111"},
+                       "repertoireArtistIds":{"Example Band":"222"}},"categories":[]}
+        good=book(61,name="Author",title="Example Band",description="A history of the rock group Example Band.")
+        wrong=book(62,name="Author",title="Example Band",country="fr",description="A history of the rock group Example Band.")
+        def fetch(url):
+            q=parse_qs(urlsplit(url).query)
+            self.assertEqual(q["term"],["Example Band"])
+            return [good,wrong] if q["entity"]==["ebook"] else []
+        cache=Catalogue({},fetch=fetch,now=10,max_requests=2)
+        self.assertEqual(seed_regional_books({"123":p},cache,2,countries=("us",)),2)
+        jobs={"us|123":{"fingerprint":"complete","subjectFingerprint":editorial_subject_fingerprint(p)}}
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp)
+            path=target/"us/123.js"
+            existing={"category":"WATCH","items":[{"title":"Existing movie"}]}
+            write_overlay(path,dict(p,categories=[existing]))
+            self.assertEqual(publish_completed_read({"123":p},jobs,cache,target,10,countries=("us",)),1)
+            overlay=json.JSONDecoder().raw_decode(path.read_text().split("window.__eeAppleRegionalReceive(",1)[1])[0]
+            self.assertEqual(overlay["categories"][0],existing)
+            rows=overlay["categories"][1]["items"]
+            self.assertEqual([x["stableId"] for x in rows],["61"])
+            self.assertEqual(rows[0]["discoverySource"],"REPERTOIRE_ARTIST")
+            self.assertTrue(is_pilot_link(rows[0]["url"],"us"))
+            self.assertEqual(cache.remaining,0)
+            self.assertEqual(publish_completed_read({"123":p},jobs,cache,target,10,countries=("us",)),0)
+
     def test_browser_detection_and_payload_integrity(self):
         source=Path(__file__).resolve().parents[1]/"storefront/client.js"
         js="""const assert=require('assert');const a=require(process.argv[1]);

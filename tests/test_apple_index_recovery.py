@@ -1291,6 +1291,53 @@ class AppleReadPilotTests(unittest.TestCase):
         self.assertEqual(enforce_read_tracking(original)["categories"], [music,watch])
         self.assertEqual(enforce_read_tracking(result["4762478676979091786"]), result["4762478676979091786"])
 
+    def test_sitewide_read_repertoire_genre_and_shared_budget(self):
+        from scripts.apple_read_pilot import enrich_read_pilot, is_pilot_link
+        from urllib.parse import parse_qs, urlsplit
+        def article(pid, project, source=None):
+            p={"postId":pid,"subject":{"primaryArtists":[project],"genres":["Progressive Rock"]},
+               "identity":{"level":"HIGH","artistIds":{project:"111"}},"categories":[]}
+            if source:
+                p["identity"]["repertoireArtistIds"]={source:"222"}
+            return p
+        best={"1":(None,article("1","Example Project","Example Band")),
+              "2":(None,article("2","Another Project","Example Band")),
+              "3":(None,article("3","Unrelated Act"))}
+        calls=[]
+        def fetch(url):
+            q=parse_qs(urlsplit(url).query)
+            calls.append(q)
+            entity=q["entity"][0]; term=q["term"][0]
+            if term=="Example Band":
+                r=self.row(entity,trackName="Example Band: A History",artistName="Music Author",
+                           description="A history of the rock group Example Band.")
+            elif term=="Progressive Rock music":
+                r=self.row(entity,trackName="Rock progressif",artistName="Music Critic",
+                           description="Une histoire de la musique et du rock progressif.")
+            else: return json.dumps({"results":[]})
+            return json.dumps({"results":[r]})
+        state={}
+        first=enrich_read_pilot(best,state,fetch=fetch,now=10,max_lookups=2)
+        self.assertEqual(len(calls),2)
+        self.assertEqual({q["term"][0] for q in calls},{"Example Band"})
+        self.assertEqual(set(first),{"1","2"})
+        for p in first.values():
+            self.assertTrue(all(c["discoverySource"]=="REPERTOIRE_ARTIST" and is_pilot_link(c["url"]) for c in p["categories"][0]["items"]))
+        second=enrich_read_pilot(best,state,fetch=fetch,now=20,max_lookups=20)
+        self.assertIn("3",second)
+        self.assertEqual(second["3"]["categories"][0]["items"][0]["relevanceTier"], "CONTEXTUAL")
+
+    def test_book_member_memoir_and_short_name_precision(self):
+        from scripts.apple_read_pilot import book_card
+        r=self.row(trackName="Lucky Man",artistName="Greg Lake",
+                   genres=["Biographies & Memoirs"],
+                   description="Greg Lake formed King Crimson. The band pioneered progressive rock.")
+        self.assertIsNotNone(book_card(r,"King Crimson","artist","ebook"))
+        self.assertIsNone(book_card(dict(r,description="He liked listening to King Crimson rock music."),
+                                    "King Crimson","artist","ebook"))
+        self.assertIsNone(book_card(dict(r,trackName="The Beat",description="The beat is the pulse of music."),
+                                    "Beat","artist","ebook"))
+
 
 if __name__ == "__main__":
     unittest.main()

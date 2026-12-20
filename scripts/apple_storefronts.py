@@ -2,8 +2,8 @@
 
 Only local catalogue evidence can produce a regional card. Expensive artist
 queries and exact product lookups are shared across articles per territory.
-A bounded queue gradually covers the archive. Books remain in the established
-four-post tracking pilot, pending confirmation of Partnerize attribution.
+A bounded queue gradually covers the archive, including independently discovered
+books with the established Toolbox tracking format.
 """
 from __future__ import annotations
 
@@ -22,12 +22,12 @@ try:
     from .apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize, catalogue_name_key,
         verified_artist_ids, article_excluded_names, cross_media_item, merge_cards,
         card_key, _AppleArtwork, synopsis_is_film_subject)
-    from .apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link
+    from .apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link, read_subjects, read_query, rank_read_cards
 except ImportError:
     from apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize, catalogue_name_key,
         verified_artist_ids, article_excluded_names, cross_media_item, merge_cards,
         card_key, _AppleArtwork, synopsis_is_film_subject)
-    from apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link
+    from apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link, read_subjects, read_query, rank_read_cards
 
 COUNTRIES = ("us", "gb", "ca", "de", "au")
 PILOT_POSTS = ("5790701607339442535", "3094638451486709593",
@@ -174,6 +174,7 @@ class Catalogue:
     def request(self,country,endpoint,params,artist_id=None,cache_query=True):
         key="|".join([country,endpoint,urllib.parse.urlencode(sorted(params.items())),artist_id or ""])
         if params.get("media")=="movie": key+="|subject-v2"
+        if params.get("media") in {"ebook","audiobook"}: key+="|read-v3"
         def query():
             rows=self.fetch("https://itunes.apple.com/"+endpoint+"?"+urllib.parse.urlencode(dict(params,country=country)))
             result=[]
@@ -185,6 +186,12 @@ class Catalogue:
                 if artist_id and str(row.get("artistId"))!=artist_id: continue
                 if params.get("media")=="movie" and not synopsis_is_film_subject(params["term"],row.get("longDescription") or row.get("description") or ""): continue
                 if not local_product(row_url(row),country,row_id(row)): continue
+                if params.get("media") in {"ebook","audiobook"}:
+                    term=params["term"]
+                    # Search term may be either a musical artist or genre query.
+                    if not (book_card(row,term,"artist",params["media"],country) or
+                            (term.endswith(" music") and book_card(row,term[:-6],"genre",params["media"],country))):
+                        continue
                 result.append({k:(v[:6000] if isinstance(v,str) and k in {"description","longDescription"} else v) for k,v in row.items() if k in fields})
             return result
         if cache_query:
@@ -265,6 +272,76 @@ def seed_repertoire_films(payloads, cache, budget, countries=COUNTRIES):
                 print("Regional repertoire film search deferred",country,name,str(exc)[:180])
             used+=before-cache.remaining
     return used
+
+
+def seed_regional_books(payloads, cache, budget, countries=COUNTRIES):
+    """Independent queue for READ that cannot hold up album/film completion."""
+    from collections import Counter
+    counts, specs, priorities = Counter(), {}, {}
+    for pid, p in payloads.items():
+        for name, mode, priority in read_subjects(p, pid):
+            for entity in ("ebook", "audiobook"):
+                for country in countries:
+                    params = read_query(name, mode, entity)
+                    key = (country, name, mode, entity)
+                    specs[key] = params
+                    counts[key] += 1
+                    priorities[key] = min(priorities.get(key,3), -1 if priority == 1 else priority)
+    used=0
+    # Uncached searches first, then expired entries; avoid exhausting the
+    # budget on the same popular titles before reaching the archive.
+    def cache_key(key):
+        return "|".join([key[0],"search",urllib.parse.urlencode(sorted(specs[key].items())),"","read-v3"])
+    keys = sorted(specs, key=lambda k: (priorities[k]!=-1, bool(cache.state.get(cache_key(k))), priorities[k], -counts[k], k))
+    for key in keys:
+        if used>=budget or cache.remaining<=0: break
+        entry=cache.state.get(cache_key(key),{})
+        if max(entry.get("expires",0),entry.get("retryAt",0))>cache.now: continue
+        before=cache.remaining
+        try:
+            cache.request(key[0],"search",specs[key])
+        except Deferred as exc:
+            cache.state[cache_key(key)]=dict(entry,expires=entry.get("expires",cache.now),retryAt=cache.now+3600)
+            print("Regional READ search deferred",key[0],key[1],str(exc)[:180])
+        used+=before-cache.remaining
+    return used
+
+
+def regional_read_cards(payload,country,catalogue):
+    pairs=[]
+    for name,mode,priority in read_subjects(payload):
+        for entity in ("ebook","audiobook"):
+            for row in catalogue.request(country,"search",read_query(name,mode,entity)):
+                card=book_card(row,name,mode,entity,country=country)
+                if card: pairs.append((priority,card))
+    return rank_read_cards(pairs,country)
+
+
+def publish_completed_read(payloads,jobs,cache,target,now,countries=COUNTRIES):
+    """Add verified cached books to completed overlays without rebuilding media.
+    Do not replace existing books with a smaller, only partially searched set."""
+    cached=CachedRegionalCatalogue(cache.state,now)
+    changed=0
+    for pid,p in payloads.items():
+        subject_fp=editorial_subject_fingerprint(p)
+        for country in countries:
+            job=jobs.get(country+"|"+pid,{})
+            if not job.get("fingerprint") or job.get("identityRepairPending") or job.get("subjectFingerprint")!=subject_fp: continue
+            rows=regional_read_cards(p,country,cached)
+            if not rows: continue
+            path=target/country/(pid+".js")
+            try:
+                prior=json.JSONDecoder().raw_decode(path.read_text(encoding="utf-8").split("window.__eeAppleRegionalReceive(",1)[1])[0]
+            except (OSError,ValueError,IndexError): continue
+            old=next((g["items"] for g in prior["categories"] if g["category"]=="READ"),[])
+            if rows==old or len(rows)<len(old): continue
+            prior["categories"]=[g for g in prior["categories"] if g["category"]!="READ"]+[{"category":"READ","items":rows}]
+            prior["readPilotOnly"]=False
+            prior["generatedAt"]=now
+            write_overlay(path,prior)
+            job.setdefault("categories",{})["READ"]=len(rows)
+            changed+=1
+    return changed
 
 
 def seed_regional_products(payloads, jobs, cache, budget, countries=COUNTRIES):
@@ -365,7 +442,7 @@ def publish_cached_coverage(payloads,jobs,cache,target,now,countries=COUNTRIES):
             repertoire=(p.get("identity") or {}).get("repertoireArtistIds",{})
             local_films=any(cached.request(country,"search",{"term":name,"media":"movie","entity":"movie","limit":200})
                             for name in set(repertoire) | set(verified_artist_ids(p)))
-            if not (ids & available[country]) and not local_films: continue
+            if not (ids & available[country]) and not local_films and not regional_read_cards(p,country,cached): continue
             overlay=build_overlay(p,country,cached)
             size=sum(len(g["items"]) for g in overlay["categories"])
             if not size: continue
@@ -378,7 +455,7 @@ def publish_cached_coverage(payloads,jobs,cache,target,now,countries=COUNTRIES):
     return count
 
 
-def build_overlay(payload,country,catalogue):
+def build_overlay(payload,country,catalogue,read_cached_only=False):
     pid=str(payload["postId"])
     ids=verified_artist_ids(payload)
     exclusions=article_excluded_names(pid)
@@ -447,25 +524,17 @@ def build_overlay(payload,country,catalogue):
                 if not evidence or evidence.get("relevanceTier")!="DIRECT": continue
                 card=regional_card(row,country,"WATCH","feature-movie",evidence)
                 if card: out["WATCH"].append(dict(card,**relation))
-    for name,mode in PILOT_SUBJECTS.get(pid,()):
-        for entity in ("ebook","audiobook"):
-            term=name.removeprefix("The ") if mode=="artist" else name+" music"
-            for row in catalogue.request(country,"search",{"term":term,"media":entity,"entity":entity,"limit":200}):
-                card=book_card(row,name,mode,entity,country=country)
-                if card and is_pilot_link(card["url"],country):
-                    out["READ"].append(card)
+    book_catalogue=CachedRegionalCatalogue(catalogue.state,catalogue.now) if read_cached_only else catalogue
+    out["READ"]=regional_read_cards(payload,country,book_catalogue)
     for cat in ("LISTEN","WATCH"):
         if any(c.get("discoverySource")=="REPERTOIRE_ARTIST" for c in out[cat]):
             out[cat]=[c for c in out[cat] if c.get("discoverySource")!="GENRE_ARTIST_FILM"]
         out[cat].sort(key=lambda c:(0 if c.get("relevanceTier")=="DIRECT" else 1 if c.get("discoverySource")=="REPERTOIRE_ARTIST" else 2,
                                   cat=="WATCH" and media_kind(c,"WATCH")!="feature-movie"))
-    out["READ"].sort(key=lambda c:(-c.get("relevanceScore",0),normalize(c["title"])))
-    seen=set()
-    out["READ"]=[c for c in out["READ"] if (edition:=(normalize(c["title"]),normalize(c["creator"]),c["mediaType"])) not in seen and not seen.add(edition)]
     groups=[{"category":cat,"items":merge_cards(cards)} for cat,cards in out.items() if cards]
     return {"schemaVersion":1,"storefrontVersion":VERSION,"postId":pid,"storefront":country.upper(),
             "subject":subject,"identity":payload.get("identity",{}),"categories":groups,
-            "regionalAvailability":"CATALOGUE_VERIFIED","readPilotOnly":True}
+            "regionalAvailability":"CATALOGUE_VERIFIED","readPilotOnly":False}
 
 def read_payload(path):
     raw=path.read_text(encoding="utf-8")
@@ -562,23 +631,37 @@ def run(proof,max_requests=100,max_posts=100):
     # lookups finish. Share batches across articles and preserve half the
     # network budget for complete overlays, including independent discovery.
     film_seed_requests=seed_repertoire_films(payloads,cache,max_requests//8)
-    seed_requests=film_seed_requests+seed_regional_products(payloads,jobs,cache,max_requests//2-film_seed_requests)
+    book_seed_requests=seed_regional_books(payloads,cache,max_requests//8)
+    seed_requests=film_seed_requests+book_seed_requests+seed_regional_products(payloads,jobs,cache,max_requests//2-film_seed_requests-book_seed_requests)
     completed=0
     for _,_,_,_,key,pid,country,fp in work:
         if completed>=max_posts or cache.remaining<=0: break
         try:
-            overlay=build_overlay(payloads[pid],country,cache)
+            overlay=build_overlay(payloads[pid],country,cache,read_cached_only=True)
         except Deferred as exc:
             if cache.remaining<=0: break
             jobs[key]=dict(jobs.get(key,{}),deferUntil=now+1800)
             print("Deferred",country,pid,str(exc)[:180])
             continue
         overlay["generatedAt"]=now
-        write_overlay(target/country/(pid+".js"),overlay)
+        # The independent READ queue may have incomplete/expired results
+        # while music and films refresh. Retain the previously verified books
+        # only if the article's subject, repertoire and genres are unchanged.
+        path=target/country/(pid+".js")
+        try:
+            previous=json.JSONDecoder().raw_decode(path.read_text(encoding="utf-8").split("window.__eeAppleRegionalReceive(",1)[1])[0]
+            prev_read=next((g["items"] for g in previous["categories"] if g["category"]=="READ"),[])
+            next_read=next((g["items"] for g in overlay["categories"] if g["category"]=="READ"),[])
+            if (read_subjects(previous)==read_subjects(overlay) and len(prev_read)>len(next_read)
+                    and all(is_pilot_link(c["url"],country) for c in prev_read)):
+                overlay["categories"]=[g for g in overlay["categories"] if g["category"]!="READ"]+[{"category":"READ","items":prev_read}]
+        except (OSError,ValueError,IndexError,KeyError): pass
+        write_overlay(path,overlay)
         jobs[key]={"fingerprint":fp,"subjectFingerprint":editorial_subject_fingerprint(payloads[pid]),"lastComplete":now,"retryAt":now+7*DAY,"categories":{g["category"]:len(g["items"]) for g in overlay["categories"]}}
         completed+=1
         print("Storefront",country,pid,jobs[key]["categories"])
     partial_written=publish_cached_coverage(payloads,jobs,cache,target,now)
+    print("Completed overlays enriched with READ:",publish_completed_read(payloads,jobs,cache,target,now))
     # Remove overlays when source articles are withdrawn; preserve existing
     # verified results during temporary lookup failure, but never mix currencies.
     for key in list(jobs):

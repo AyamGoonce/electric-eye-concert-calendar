@@ -1,8 +1,8 @@
-"""Bounded French Apple Books pilot; no hardcoded book products.
+"""Bounded Apple Books discovery; no hardcoded book products.
 
 The URL format mirrors the official Toolbox's observed long content link for
 both an ebook and an audiobook. Attribution is experimental until confirmed
-in Partnerize. Never widen the article scope without an explicit decision.
+in Partnerize. Retain the observed link format across every storefront.
 """
 from __future__ import annotations
 
@@ -12,25 +12,28 @@ import re
 import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
+from pathlib import Path
 
 try:
-    from .apple_index_recovery import AFFILIATE_TOKEN, ITUNES_URL, get_text, normalize
+    from .apple_index_recovery import AFFILIATE_TOKEN, ITUNES_URL, get_text, normalize, verified_artist_ids, article_excluded_names, distinctive_short_artist, _genre_taxonomy
 except ImportError:
-    from apple_index_recovery import AFFILIATE_TOKEN, ITUNES_URL, get_text, normalize
+    from apple_index_recovery import AFFILIATE_TOKEN, ITUNES_URL, get_text, normalize, verified_artist_ids, article_excluded_names, distinctive_short_artist, _genre_taxonomy
 
 PILOT_CAMPAIGN = "ee-read-pilot"
-# Only article scope / independently reviewed editorial subjects. Titles and
-# Apple Books product IDs are discovered from the catalogue, never pinned.
+# Legacy pilot editorial subjects remain supported. All other article subjects
+# come from verified identities and editorial genres; no pinned book products.
 PILOT_SUBJECTS = {
     "4762478676979091786": (("Keith Richards", "artist"), ("The Rolling Stones", "artist")),
     "5790701607339442535": (("Madonna", "artist"),),
     "4868829360120189881": (("Eric Clapton", "artist"),),
     "2073130613575012966": (("jazz", "genre"), ("funk", "genre")),
 }
-PILOT_QUERY_PREFIX = "readpilot-v2|"
+PILOT_QUERY_PREFIX = "readpilot-v3|"
 READ_PILOT_VERSION = 2
 PRODUCT_PATH = re.compile(r"^/([a-z]{2})/(book|audiobook)/(?:[^/?#]+/)?id([0-9]+)$")
-MUSIC_CONTEXT = re.compile(r"\b(?:music|musique|musical|musician|musicien|musicienne|rock|jazz|funk|singer|chanteur|chanteuse|guitarist|guitariste|composer|compositeur|songwriter|song|songs|album|concert|band|groupe|discography|discographie|bassist|bassiste|drummer|batteur)\b")
+# Catalogue descriptions can be in languages other than the storefront's language.
+MUSIC_CONTEXT = re.compile(r"\b(?:music|musique|musical|musician|musicien|musicienne|rock|jazz|funk|singer|chanteur|chanteuse|guitarist|guitariste|composer|compositeur|songwriter|song|songs|album|concert|band|groupe|discography|discographie|bassist|bassiste|drummer|batteur|musicali|musica|musicale|gruppo|chitarrista|discografia|dischi|musiker|musik|musico|musicos|cantante|banda|concierto|guitarrista|musicais)\b")
 
 
 def product_identity(url, country="fr"):
@@ -93,7 +96,7 @@ def _exact_credit(creator, name):
 INSTRUCTION = re.compile(r"\b(?:songbook|sheet music|guitar tab|tablature|play along|licks|etudes|exercises|method|methode|music instruction|piano solos|guitar solos|keyboard harmony|harmony exercises|chord progressions|learn to play|improvisation techniques)\b")
 BIOGRAPHY = re.compile(r"\b(?:memoir|memoirs|autobiography|autobiographie|biography|biographie|memoires|life story|histoire de|history of|the story of|portrait)\b")
 FICTION = re.compile(r"\b(?:fiction|romance|thriller|fantasy|roman)\b")
-MUSIC_SUBJECT = re.compile(r"\b(?:music|musique|musical|musician|musicien|musicienne|rock|singer|chanteur|chanteuse|pop star|pop icon|pop singer|guitarist|guitariste|composer|compositeur|songwriter|song|songs|album|concert|band|groupe|discography|discographie|recordings|enregistrements|saxophone|piano|improvisation|guitar|guitare|bassist|bassiste|drummer|batteur)\b")
+MUSIC_SUBJECT = re.compile(r"\b(?:music|musique|musical|musician|musicien|musicienne|rock|singer|chanteur|chanteuse|pop star|pop icon|pop singer|guitarist|guitariste|composer|compositeur|songwriter|song|songs|album|concert|band|groupe|discography|discographie|recordings|enregistrements|saxophone|piano|improvisation|guitar|guitare|bassist|bassiste|drummer|batteur|musicali|musica|musicale|gruppo|chitarrista|discografia|dischi|musiker|musik|musico|musicos|cantante|banda|concierto|guitarrista|musicais)\b")
 
 
 def _book_evidence(row, name, mode):
@@ -108,11 +111,11 @@ def _book_evidence(row, name, mode):
     if mode == "genre":
         # The genre word alone is not evidence that a work concerns music.
         # Histories/criticism outrank pedagogical scores or exercises.
-        if not (_contains(title, name) and MUSIC_SUBJECT.search(d + " " + g) and not fiction):
+        if not (_genre_title_match(title, name) and MUSIC_SUBJECT.search(d + " " + g) and not fiction):
             return None
         score = 45 if instructional else 78 if bio else 65
         return score, "CONTEXTUAL", ("Music instruction for " if instructional else "Book about ") + name + " music"
-    if music and _exact_credit(creator, name):
+    if music and _exact_credit(creator, name) and (len(normalize(name)) >= 5 or distinctive_short_artist(name)):
         score = 85 if instructional else 130 if bio else 118
         return score, "DIRECT", ("Sheet music or instruction by " if instructional else "Book by ") + name
     # Fiction which merely mentions a musician isn't a book about that artist.
@@ -120,6 +123,11 @@ def _book_evidence(row, name, mode):
         return None
     key = normalize(name).removeprefix("the ")
     subject = re.escape(key)
+    # A short ordinary word is not a resolved book subject simply because a
+    # music book contains it (e.g. "beat", "air", "yes").
+    if len(key) < 5 and not distinctive_short_artist(name):
+        if not re.search(r"\b(?:band|group|groupe|formation|gruppo) (?:called |named |nomme |named after )?" + subject + r"\b", d):
+            return None
     subject_phrase = re.search(r"\b(?:biography|biographie|memoir|memoirs|memoires|life|vie|career|carriere|story|histoire|portrait) (?:of |about |de |d |du |des )?(?:the )?" + subject + r"\b", d)
     # Single-name subjects (e.g. Madonna) need specific music context close
     # to the name, not unrelated occurrences of 'music' in a long synopsis.
@@ -129,6 +137,11 @@ def _book_evidence(row, name, mode):
         return (80 if instructional else 117 if bio else 110), "DIRECT", "Book about " + name
     if music and subject_phrase and (len(key.split()) > 1 or close_music):
         return 110, "DIRECT", "Biography or study of " + name
+    # A memoir of a documented member/founder may have no band name in its
+    # title. A mere mention of the band is not sufficient.
+    member = re.search(r"\b(?:formed|founded|co founded|joined|member of|drummer of|guitarist of|bassist of|singer of|fonde|membre de|guitariste de|batteur de) (?:the |le |la |du |de l )?(?:band |group |groupe )?" + subject + r"\b", d)
+    if music and bio and member and len(key.split()) > 1:
+        return 95, "CLOSELY_RELATED", "Memoir connected to " + name
     return None
 
 
@@ -166,24 +179,107 @@ def book_card(row, name, mode, entity, country="fr"):
             "affiliateStatus": "PILOT_TOOLBOX_FORMAT", "readPilotVersion": READ_PILOT_VERSION}
 
 
-def enrich_read_pilot(best, state, *, fetch=get_text, now=None):
-    """Use a separate cache namespace and only touch the four scoped articles."""
+# Use only the established taxonomy, not arbitrary title/body words.
+_taxonomy = json.loads((Path(__file__).resolve().parents[1] / "concert_calendar" / "genre_taxonomy.json").read_text(encoding="utf-8"))
+_genre_aliases, _genre_parents, _genre_roots = _genre_taxonomy(_taxonomy)
+_genre_display = {normalize(g["name"]): g["name"] for g in _taxonomy["genres"]}
+
+
+def _genre_title_match(title, name):
+    key = _genre_aliases.get(normalize(name), normalize(name))
+    aliases = [term for term, canonical in _genre_aliases.items() if canonical == key]
+    # Translation aliases are genre vocabulary, never product exceptions.
+    aliases += {"progressive rock": ["rock progressif", "rock progressivo"],
+                "heavy metal": ["metal lourd"], "progressive metal": ["metal progressif"]}.get(key, [])
+    return any(_contains(title, term) for term in [name, *aliases] if len(term) >= 3)
+
+
+def editorial_read_genres(labels):
+    values = {_genre_aliases[normalize(g)] for g in labels if normalize(g) in _genre_aliases}
+    ancestors = set()
+    for genre in values:
+        parent = _genre_parents.get(genre)
+        visited = set()
+        while parent and parent not in visited:
+            visited.add(parent)
+            ancestors.add(parent)
+            parent = _genre_parents.get(parent)
+    return [_genre_display.get(g, g) for g in sorted(values - ancestors)
+            if g in _genre_display and "/" not in _genre_display[g]]
+
+
+def read_subjects(payload, pid=None):
+    """Primary and playlist identities first, documented repertoire second,
+    then actual article genres. Never infer a subject from recommendation cards."""
+    pid = str(pid or payload.get("postId") or "")
+    exclusions = article_excluded_names(pid)
+    chosen = {}
+    def add(name, mode, priority):
+        key = (normalize(name), mode)
+        if key[0] and key[0] not in exclusions:
+            if key not in chosen or priority < chosen[key][2]:
+                chosen[key] = (name, mode, priority)
+    for name in verified_artist_ids(payload):
+        add(name, "artist", 0)
+    for name, aid in (payload.get("identity") or {}).get("repertoireArtistIds", {}).items():
+        if str(aid).isdigit():
+            add(name, "artist", 1)
+    for name in editorial_read_genres((payload.get("subject") or {}).get("readGenres") or (payload.get("subject") or {}).get("genres", [])):
+        add(name, "genre", 2)
+    for name, mode in PILOT_SUBJECTS.get(pid, ()):
+        add(name, mode, 0 if mode == "artist" else 2)
+    return list(chosen.values())
+
+
+def read_query(name, mode, entity):
+    term = name.removeprefix("The ") if mode == "artist" else name + " music"
+    return {"term": term, "media": entity, "entity": entity, "limit": 200}
+
+
+def read_key(name, mode, entity):
+    return PILOT_QUERY_PREFIX + "|".join((mode, normalize(name), entity))
+
+
+def rank_read_cards(pairs, country="fr"):
+    rows, seen, editions = [], set(), set()
+    for priority, item in sorted(pairs, key=lambda pair: (pair[0], -pair[1]["relevanceScore"], normalize(pair[1]["title"]))):
+        if item.get("readPilotVersion") != READ_PILOT_VERSION or not is_pilot_link(item.get("url"), country):
+            continue
+        edition = (normalize(item["title"]), normalize(item["creator"]), item["mediaType"])
+        if item["stableId"] in seen or edition in editions:
+            continue
+        seen.add(item["stableId"])
+        editions.add(edition)
+        if priority == 1:
+            item = dict(item, relevanceTier="CLOSELY_RELATED", discoverySource="REPERTOIRE_ARTIST",
+                        recommendationProvenance="REPERTOIRE_ARTIST",
+                        relationshipContext="Verified repertoire association: " + item["relationshipContext"])
+        rows.append(item)
+    return rows
+
+
+def enrich_read_pilot(best, state, *, fetch=get_text, now=None, max_lookups=12):
+    """Share catalogue queries across all verified articles, within a bounded
+    queue. Newly discovered repertoire and popular subjects unlock many posts."""
     now = int(time.time()) if now is None else now
-    scoped = {pid: subjects for pid, subjects in PILOT_SUBJECTS.items() if pid in best}
-    queries = {}
-    for subjects in scoped.values():
-        for name, mode in subjects:
+    scoped = {pid: read_subjects(p, pid) for pid, (_, p) in best.items()}
+    queries, counts, priorities = {}, Counter(), {}
+    for pid, subjects in scoped.items():
+        for name, mode, priority in subjects:
             for entity in ("ebook", "audiobook"):
-                key = PILOT_QUERY_PREFIX + "|".join((mode, normalize(name), entity))
+                key = read_key(name, mode, entity)
                 queries[key] = (name, mode, entity)
+                counts[key] += 1
+                priorities[key] = min(priorities.get(key, 3), -1 if priority == 1 or pid in PILOT_SUBJECTS else priority)
     pending = [(key, spec) for key, spec in queries.items() if now >= state.get(key, {}).get("retryAt", 0)]
+    pending.sort(key=lambda pair: (priorities[pair[0]] != -1, bool(state.get(pair[0])), priorities[pair[0]], -counts[pair[0]], state.get(pair[0], {}).get("retryAt", 0), pair[0]))
+    pending = pending[:max_lookups]
 
     def lookup(pair):
         key, (name, mode, entity) = pair
         old = state.get(key, {})
         try:
-            term = name.removeprefix("The ") if mode == "artist" else name + " music"
-            url = ITUNES_URL + "?" + urllib.parse.urlencode({"term": term, "country": "fr", "media": entity, "entity": entity, "limit": 200})
+            url = ITUNES_URL + "?" + urllib.parse.urlencode(dict(read_query(name, mode, entity), country="fr"))
             response = json.loads(fetch(url))
             if not isinstance(response.get("results"), list):
                 raise ValueError("Invalid catalogue response")
@@ -191,39 +287,24 @@ def enrich_read_pilot(best, state, *, fetch=get_text, now=None):
                      and (card := book_card(row, name, mode, entity))]
             return key, {"retryAt": now + (30 if cards else 2) * 86400, "items": cards}
         except Exception as exc:
-            print("READ pilot search deferred:", name, entity, repr(exc))
+            print("READ search deferred:", name, entity, repr(exc))
             return key, dict(old, retryAt=now + 3600)
 
-    # Low concurrency to avoid rate pressure on the shared Apple endpoint.
     with ThreadPoolExecutor(max_workers=2) as pool:
         for key, entry in pool.map(lookup, pending):
             state[key] = entry
     repairs = {}
-    counts = {}
     for pid, subjects in scoped.items():
         payload = best[pid][1]
-        items = []
-        for priority, (name, mode) in enumerate(subjects):
-            for entity in ("ebook", "audiobook"):
-                key = PILOT_QUERY_PREFIX + "|".join((mode, normalize(name), entity))
-                for card in state.get(key, {}).get("items", []):
-                    if card.get("readPilotVersion") == READ_PILOT_VERSION and is_pilot_link(card.get("url")):
-                        items.append((priority, card))
-        items.sort(key=lambda pair: (-pair[1]["relevanceScore"], pair[0], normalize(pair[1]["title"])))
-        seen = set()
-        editions = set()
-        rows = []
-        for _, item in items:
-            edition = (normalize(item["title"]), normalize(item["creator"]), item["mediaType"])
-            if item["stableId"] not in seen and edition not in editions:
-                seen.add(item["stableId"])
-                editions.add(edition)
-                rows.append(item)
-        counts[pid] = len(rows)
+        pairs = [(priority, card) for name, mode, priority in subjects
+                 for entity in ("ebook", "audiobook")
+                 for card in state.get(read_key(name, mode, entity), {}).get("items", [])]
+        rows = rank_read_cards(pairs)
         if rows:
             groups = [g for g in payload.get("categories", []) if g["category"] != "READ"]
             repairs[pid] = dict(payload, categories=groups + [{"category": "READ", "items": rows}])
-    print(json.dumps({"readPilotLookups": len(pending), "readPilotArticles": counts}))
+    print(json.dumps({"readLookups": len(pending), "readPending": sum(now >= state.get(k, {}).get("retryAt", 0) for k in queries),
+                      "readArticles": len(repairs), "readEligibleArticles": sum(bool(v) for v in scoped.values())}))
     return repairs
 
 
