@@ -826,6 +826,38 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         conflict=article("5","Another article",[name],{"level":"HIGH","artistId":"444"},[card(name,"444",401)])
         self.assertEqual(reconcile_editorial_subjects(dict(best,**{"5":conflict}),index,{},fetch=lambda _:self.fail("ambiguous"),now=10),{})
 
+    def test_repertoire_project_identity_survives_title_variant_and_outranks_genre(self):
+        from scripts.apple_index_recovery import reconcile_editorial_subjects, enrich_repertoire_catalogues, verified_artist_ids
+        url="https://example.test/beat-review"
+        old={"postId":"1","url":url,"subject":{"title":"BEAT @ Olympia","primaryArtists":["Beat"]},
+             "identity":{"level":"HIGH","artistId":"627204"},"categories":[{"category":"WATCH","items":[
+                 {"title":"Genre film","creator":"Deep Purple","discoverySource":"GENRE_ARTIST_FILM","mediaType":"Film"}]}]}
+        source={"postId":"2","subject":{"primaryArtists":["King Crimson"]},"identity":{"level":"HIGH","artistId":"627204"},
+                "categories":[{"category":"LISTEN","items":[{"title":"Discipline","creator":"King Crimson","appleArtistId":"627204",
+                  "relevanceTier":"DIRECT","mediaType":"Album","canonicalAppleUrl":"https://music.apple.com/fr/album/123",
+                  "artworkUrl":"https://example.test/art.jpg"}]},{"category":"WATCH","items":[
+                  {"title":"Indiscipline","creator":"King Crimson","appleArtistId":"627204","relevanceTier":"DIRECT",
+                   "mediaType":"music-video","canonicalAppleUrl":"https://music.apple.com/fr/music-video/124","artworkUrl":"https://example.test/art.jpg"}]}]}
+        index={"articles":[{"pi":"1","u":url,"t":"BEAT @ L'Olympia","y":"concert_review","a":["beat"],"l":["Beat"]}],
+               "artists":{"beat":{"n":"BEAT","da":[0],"identity":{"ambiguityClass":"common_word"}}}}
+        best={"1":(None,old),"2":(None,source)}
+        def fetch(_):
+            return json.dumps({"results":[{"wrapperType":"collection","artistName":"BEAT","artistId":"1807481577",
+                          "collectionId":1819759822,"collectionName":"Live","collectionViewUrl":"https://music.apple.com/fr/album/live/1819759822",
+                          "artworkUrl100":"https://example.test/art.jpg"}]})
+        repaired=reconcile_editorial_subjects(best,index,{},fetch=fetch,now=1)["1"]
+        self.assertEqual(verified_artist_ids(repaired),{"BEAT":"1807481577"})
+        best["1"]=(None,repaired)
+        result=enrich_repertoire_catalogues(best,{})["1"]
+        self.assertEqual(result["identity"]["repertoireArtistIds"],{"King Crimson":"627204"})
+        listen=next(g["items"] for g in result["categories"] if g["category"]=="LISTEN")
+        self.assertEqual([i["creator"] for i in listen],["BEAT","King Crimson"])
+        self.assertEqual(listen[1]["relevanceTier"],"CLOSELY_RELATED")
+        watch=next(g["items"] for g in result["categories"] if g["category"]=="WATCH")
+        self.assertEqual([i["creator"] for i in watch],["King Crimson"])
+        self.assertEqual(watch[0]["discoverySource"],"REPERTOIRE_ARTIST")
+        self.assertEqual(enrich_repertoire_catalogues({"1":(None,result),"2":(None,source)},{}),{})
+
     def test_unpinned_catalogue_does_not_remove_definite_article(self):
         def row(i,name,aid):
             return {"wrapperType":"collection","artistName":name,"artistId":aid,"collectionId":i,

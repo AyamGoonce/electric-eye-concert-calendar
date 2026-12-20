@@ -257,7 +257,14 @@ def build_overlay(payload,country,catalogue):
     subject=payload.get("subject") or {}
     playlist=bool(subject.get("playlistArtists") or "playlist" in normalize(subject.get("title") or payload.get("title")) or "fridays-playlist" in str(payload.get("url") or ""))
     if not playlist:
-        for name,aid in ids.items():
+        for name,aid in {**(payload.get("identity") or {}).get("repertoireArtistIds",{}), **ids}.items():
+            related = name not in ids
+            if normalize(name) in exclusions or not str(aid).isdigit():
+                continue
+            relation = {"relevanceTier":"CLOSELY_RELATED","relevanceScore":85,
+                        "relevanceReason":"Repertoire performed by the article artist.",
+                        "relationshipContext":"Repertoire performed by the article artist — "+name,
+                        "discoverySource":"REPERTOIRE_ARTIST","recommendationProvenance":"REPERTOIRE_ARTIST"} if related else {}
             direct={"LISTEN":[],"WATCH":[]}
             for cat,entity,expected in (("LISTEN","album","album"),("WATCH","musicVideo","music-video")):
                 rows=catalogue.request(country,"lookup",{"id":aid,"entity":entity,"limit":200},artist_id=aid)
@@ -266,6 +273,7 @@ def build_overlay(payload,country,catalogue):
                     card=regional_card(row,country,cat,expected)
                     if card:
                         card.update(relevanceTier="DIRECT",relevanceScore=99,relevanceReason="Official release by the verified article artist.",relationshipContext="Official release by "+name)
+                        card.update(relation)
                         direct[cat].append(card)
                 # Search when the ID lookup is unexpectedly sparse.
                 if len(direct[cat])<3:
@@ -274,6 +282,7 @@ def build_overlay(payload,country,catalogue):
                         card=regional_card(row,country,cat,expected)
                         if card:
                             card.update(relevanceTier="DIRECT",relevanceScore=99,relevanceReason="Official release by the verified article artist.",relationshipContext="Official release by "+name)
+                            card.update(relation)
                             direct[cat].append(card)
             for cat in direct:
                 direct_existing=[c for c in out[cat] if c.get("relevanceTier")=="DIRECT"]
@@ -286,7 +295,7 @@ def build_overlay(payload,country,catalogue):
                 evidence=cross_media_item(row,name,"movie")
                 if not evidence or evidence.get("relevanceTier")!="DIRECT": continue
                 card=regional_card(row,country,"WATCH","feature-movie",evidence)
-                if card: out["WATCH"].append(card)
+                if card: out["WATCH"].append(dict(card,**relation))
     for name,mode in PILOT_SUBJECTS.get(pid,()):
         for entity in ("ebook","audiobook"):
             term=name.removeprefix("The ") if mode=="artist" else name+" music"
@@ -294,7 +303,11 @@ def build_overlay(payload,country,catalogue):
                 card=book_card(row,name,mode,entity,country=country)
                 if card and is_pilot_link(card["url"],country):
                     out["READ"].append(card)
-    out["WATCH"].sort(key=lambda c:(c.get("relevanceTier")!="DIRECT",media_kind(c,"WATCH")!="feature-movie"))
+    for cat in ("LISTEN","WATCH"):
+        if any(c.get("discoverySource")=="REPERTOIRE_ARTIST" for c in out[cat]):
+            out[cat]=[c for c in out[cat] if c.get("discoverySource")!="GENRE_ARTIST_FILM"]
+        out[cat].sort(key=lambda c:(0 if c.get("relevanceTier")=="DIRECT" else 1 if c.get("discoverySource")=="REPERTOIRE_ARTIST" else 2,
+                                  cat=="WATCH" and media_kind(c,"WATCH")!="feature-movie"))
     out["READ"].sort(key=lambda c:(-c.get("relevanceScore",0),normalize(c["title"])))
     seen=set()
     out["READ"]=[c for c in out["READ"] if (edition:=(normalize(c["title"]),normalize(c["creator"]),c["mediaType"])) not in seen and not seen.add(edition)]

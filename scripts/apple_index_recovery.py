@@ -713,7 +713,8 @@ def reconcile_editorial_subjects(best, content_index, state, *, fetch=get_text, 
         if (subject.get("playlistArtists") or identity.get("source")=="PLAYLIST_TRACKLIST"
                 or "playlist" in title or article.get("y") not in {"news","concert_review","album_review","interview"}):
             continue
-        if title!=normalize(subject.get("title") or old.get("title")):
+        if (title!=normalize(subject.get("title") or old.get("title"))
+                and (not article.get("u") or article.get("u") != old.get("url"))):
             continue
         labels={normalize(n) for n in article.get("l",[])}
         old_ids=verified_artist_ids(old)
@@ -761,7 +762,7 @@ def reconcile_editorial_subjects(best, content_index, state, *, fetch=get_text, 
                     queried[aid]=rows
             if not rows:
                 rows=album_rows(queried.get(aid,[]),name,aid)
-            if rows:
+            if rows or REVIEWED_ARTIST_IDS.get(normalize(name)) == aid:
                 resolved[name]=(aid,rows)
         if not resolved:
             continue
@@ -775,6 +776,8 @@ def reconcile_editorial_subjects(best, content_index, state, *, fetch=get_text, 
         bad_ids={old_ids[n] for n in conflicting if n in old_ids}
         known={n:a for n,a in old_ids.items() if n not in conflicting}
         known.update({n:a for n,(a,_) in resolved.items()})
+        repertoire = {normalize(r) for n in known for r in REVIEWED_ARTISTS.get(n, {}).get("repertoireArtists", [])}
+        known = {n:a for n,a in known.items() if normalize(n) not in repertoire}
         bad_ids-=set(known.values())
         # If the old payload had no valid identity, its generic fallback
         # is not an independent recommendation for the now-known subject.
@@ -786,7 +789,7 @@ def reconcile_editorial_subjects(best, content_index, state, *, fetch=get_text, 
                     and i.get("relevanceTier") not in fallback_tiers
                     and i.get("recommendationProvenance") not in fallback_sources)
         direct=[i for i in listen if keep(i) and any(album_rows([i],n,a) for n,a in known.items())]
-        pools=[rows for _,rows in resolved.values()]
+        pools=[rows for n,(_,rows) in resolved.items() if n in known]
         first=[r[j] for j in range(max(map(len,pools),default=0)) for r in pools if j<len(r)]
         # Keep valid existing direct releases and put newly verified primary
         # subjects ahead of any supplementary or genre-based recommendations.
@@ -2736,6 +2739,80 @@ def enrich_direct_music_videos(best, state, *, fetch=get_text, now=None, max_loo
             repairs[pid] = dict(old, categories=groups)
     print(json.dumps({"directMusicVideoLookups": min(len(pending), max_lookups),
                       "directMusicVideoArticles": len(repairs)}))
+    return repairs
+
+
+def enrich_repertoire_catalogues(best, state):
+    """Reuse independently verified source-act catalogues for documented repertoire projects.
+    Do not copy genre peers, recursively transferred cards or incidental soundtrack credits.
+    Keep the source artist's identity separate from the article artist.
+    """
+    identities = {}
+    pools = {}
+    for _, payload in best.values():
+        for name, aid in verified_artist_ids(payload).items():
+            identities.setdefault(normalize(name), set()).add(aid)
+            pool = pools.setdefault((normalize(name), aid), {"LISTEN": [], "WATCH": []})
+            for group in payload.get("categories", []):
+                cat = group.get("category")
+                if cat not in pool:
+                    continue
+                for item in group.get("items", []):
+                    if normalize(item.get("creator")) != normalize(name):
+                        continue
+                    if item.get("relevanceTier") != "DIRECT":
+                        continue
+                    if item.get("recommendationProvenance") == "PLAYLIST_TRACKLIST":
+                        continue
+                    if item.get("discoverySource") in {"GENRE_ARTIST_FILM", "RELATED_ARTIST_FILM", "REVIEWED_GENRE", "REPERTOIRE_ARTIST"}:
+                        continue
+                    owner = str(item.get("appleArtistId") or "")
+                    if owner == aid or (cat == "WATCH" and item.get("discoverySource") in
+                            {"VERIFIED_FILM_GRAPH", "VERIFIED_FILM_SUBJECT", "VERIFIED_APPLE_TV_CREDIT", "REVIEWED_APPLE_TV", "CROSS_MEDIA"}
+                            and ("Film subject" in (item.get("relevanceReason") or "") or
+                                 "Performance" in (item.get("relevanceReason") or "") or
+                                 synopsis_is_film_subject(name, item.get("relevanceReason") or ""))):
+                        pool[cat].append(item)
+    repairs = {}
+    for pid, (_, payload) in best.items():
+        subjects = verified_artist_ids(payload)
+        links = {}
+        for project in subjects:
+            for name in REVIEWED_ARTISTS.get(project, {}).get("repertoireArtists", []):
+                if normalize(name) in article_excluded_names(pid) or normalize(name) in {normalize(n) for n in subjects}:
+                    continue
+                ids = identities.get(normalize(name), set())
+                aid = REVIEWED_ARTIST_IDS.get(normalize(name)) or (next(iter(ids)) if len(ids) == 1 else None)
+                if aid:
+                    links[name] = (aid, project)
+        if not links:
+            continue
+        groups = {g["category"]: g["items"] for g in payload.get("categories", [])}
+        for cat in ("LISTEN", "WATCH"):
+            added = []
+            for name, (aid, project) in links.items():
+                pool = pools.get((normalize(name), aid), {}).get(cat, [])
+                cached = state.get(("catalogue|" if cat == "LISTEN" else "musicvideo|") + aid, {}).get("items", [])
+                reason = project + " performs the repertoire of " + name
+                for item in merge_cards(pool, cached, [i for i in groups.get(cat, []) if str(i.get("appleArtistId")) == aid]):
+                    if normalize(item.get("creator")) != normalize(name) or not item.get("artworkUrl"):
+                        continue
+                    if not affiliate_link(item.get("url") or item.get("canonicalAppleUrl"), cat):
+                        continue
+                    added.append(dict(item, relevanceTier="CLOSELY_RELATED", relevanceScore=85,
+                                      relevanceReason=reason, relationshipContext=reason,
+                                      discoverySource="REPERTOIRE_ARTIST", recommendationProvenance="REPERTOIRE_ARTIST"))
+            old = groups.get(cat, [])
+            own = [i for i in old if i.get("relevanceTier") == "DIRECT" and normalize(i.get("creator")) not in {normalize(n) for n in links}]
+            other = [i for i in old if i not in own and i.get("discoverySource") != "REPERTOIRE_ARTIST"
+                     and (not added or i.get("discoverySource") != "GENRE_ARTIST_FILM")]
+            rows = merge_cards(own, added, other)
+            if rows:
+                groups[cat] = rows
+        identity = dict(payload.get("identity", {}), repertoireArtistIds={n:a for n,(a,_) in links.items()})
+        result = dict(payload, identity=identity, categories=[{"category":cat,"items":items} for cat,items in groups.items() if items])
+        if result != payload:
+            repairs[pid] = result
     return repairs
 
 

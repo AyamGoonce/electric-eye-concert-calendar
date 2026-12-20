@@ -858,6 +858,9 @@
     },
     "BEAT": {
       "ambiguityClass": "common_word",
+      "appleArtistId": "1807481577",
+      "appleIdentityConfidence": "HIGH",
+      "repertoireArtists": ["King Crimson"],
       "members": [
         "Adrian Belew",
         "Tony Levin",
@@ -872,6 +875,7 @@
       ],
       "identityEvidence": [
         "Reviewed Electric Eye musical-project identity",
+        "Official BEAT website links to Apple Music artist 1807481577 via its InsideOutMusic release",
         "Reviewed Electric Eye artist relationship"
       ]
     },

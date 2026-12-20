@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities, reconcile_editorial_subjects
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities, reconcile_editorial_subjects, enrich_repertoire_catalogues
 
 from apple_read_pilot import enrich_read_pilot, enforce_read_tracking
 
@@ -285,6 +285,11 @@ def main() -> int:
     print(json.dumps({"retainedIndexRecoveries": load_previous_recoveries(Path("archive-site/proof"), best)}))
     methods = {pid: "Retained index recovery" for pid in set(best) - original_ids}
 
+    # Explicit repertoire relationships outrank genre fallback and retain separate IDs.
+    for pid, payload in enrich_repertoire_catalogues(best, media_state).items():
+        best[pid] = (best[pid][0], payload)
+        methods[pid] = methods.get(pid, "Apps Script export") + " + verified repertoire catalogue"
+
     # Reviewed exclusions apply to both fresh and retained payloads.
     for pid, (rank, payload) in list(best.items()):
         cleaned = filter_article_exclusions(payload)
@@ -483,6 +488,11 @@ def main() -> int:
             methods[pid] = methods.get(pid, "Apps Script export") + " + verified artist music videos"
     except Exception as error:
         print("Direct music-video enrichment unavailable:", error, file=sys.stderr)
+
+    # Explicit repertoire relationships outrank genre fallback and retain separate IDs.
+    for pid, payload in enrich_repertoire_catalogues(best, media_state).items():
+        best[pid] = (best[pid][0], payload)
+        methods[pid] = methods.get(pid, "Apps Script export") + " + verified repertoire catalogue"
 
     # Reviewed exclusions apply to both fresh and retained payloads.
     for pid, (rank, payload) in list(best.items()):
