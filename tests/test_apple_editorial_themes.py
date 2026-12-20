@@ -3,7 +3,7 @@ import unittest
 import tempfile
 from pathlib import Path
 from urllib.parse import parse_qs,urlsplit
-from scripts.apple_editorial_themes import (theme_labels, theme_card, enrich_editorial_themes, apply_cards, refresh_theme_labels, LABEL_STATE, cache_key)
+from scripts.apple_editorial_themes import (theme_labels, theme_card, enrich_editorial_themes, apply_cards, refresh_theme_labels, LABEL_STATE, cache_key, parameters, collect)
 from scripts.apple_storefronts import Catalogue, seed_regional_themes, build_overlay, publish_regional_themes, write_overlay
 from scripts.apple_read_pilot import is_pilot_link
 
@@ -34,6 +34,55 @@ class Themes(unittest.TestCase):
         self.assertIsNone(theme_card(dict(row("ebook",desc="A study of human sexuality."),genres=["Erotica","Fiction"]),"sexuality and culture","ebook","fr"))
         self.assertIsNotNone(theme_card(row(desc="A documentary about the adult film industry and its history."),"adult film industry","movie","fr"))
         self.assertIsNone(theme_card(row(desc="Adult video from the adult film industry."),"adult film industry","movie","fr"))
+
+    def test_marvel_comic_catalogue_proof_and_rejects_incidental_books(self):
+        def book(title,desc,**extras):
+            return dict(row("ebook",title=title,desc=desc),genres=["Comics & Graphic Novels"],**extras)
+        valid=[
+            book("Avengers, Vol. 1","Collects Avengers (2012) #1–6.",publisherName="Disney Publishing Worldwide"),
+            book("Avengers Masterworks","Collects Avengers (1963) #1–10."),
+            book("Best of Marvel (Must-Have): Spider-Man – Spider-Verse","Une aventure de Spider-Man.",publisherName="Panini Comics"),
+            book("Spider-Man T01","Spider-Man revient dans une aventure Marvel."),
+            book("Civil War","A new adventure.",publisherName="Marvel Entertainment"),
+        ]
+        for item in valid:
+            c=theme_card(item,"marvel superheroes","ebook","fr")
+            self.assertIsNotNone(c,item["trackName"])
+            self.assertEqual(c["themeProductClass"],"MARVEL_COMIC")
+            self.assertTrue(is_pilot_link(c["url"]))
+        invalid=[
+            dict(book("Superhero Confidence","Learn from Marvel Comics heroes"),genres=["Self-Help"]),
+            book("Unofficial Spider-Man Fan Guide","Marvel Comics universe",publisherName="Independent Press"),
+            book("Batman","A superhero story mentioning Marvel Comics."),
+            book("Frozen","Disney adventure",publisherName="Disney Publishing Worldwide"),
+            book("Thor","A graphic novel about Norse myths."),
+            book("Marvel Encyclopedia","Marvel Comics heroes",publisherName="Marvel Entertainment"),
+        ]
+        for item in invalid:
+            self.assertIsNone(theme_card(item,"marvel superheroes","ebook","fr"),item["trackName"])
+        self.assertIsNone(theme_card(dict(row("audiobook",title="Avengers",desc="Marvel Comics heroes"),genres=["Comics & Graphic Novels"]),"marvel superheroes","audiobook","fr"))
+        self.assertIsNone(theme_card(dict(row("ebook",title="Superhero Confidence",desc="A superhero adventure in self-help"),genres=["Self-Help"]),"superheroes","ebook","fr"))
+
+    def test_marvel_read_replaces_old_theme_only_and_preserves_watch(self):
+        p=payload()
+        p["subject"]["editorialThemes"]=["marvel superheroes","superheroes"]
+        old={"stableId":"99","title":"Generic self help","category":"READ","discoverySource":"EDITORIAL_THEME","editorialTheme":"superheroes"}
+        p["categories"].append({"category":"READ","items":[old]})
+        marvel=theme_card(dict(row("ebook",title="Avengers",desc="Collects Avengers #1–6."),genres=["Comics & Graphic Novels"]),"marvel superheroes","ebook","fr")
+        generic=theme_card(dict(row("ebook",ident=23,title="Superhero Comic",desc="A superhero adventure"),genres=["Comics & Graphic Novels"]),"superheroes","ebook","fr")
+        movie=theme_card(row(ident=24,desc="Marvel Studios presents a film about heroes in a new adventure."),"marvel superheroes","movie","fr")
+        result=apply_cards(p,[old,marvel,generic,movie])
+        self.assertEqual(result["categories"][0],p["categories"][0])
+        self.assertEqual(result["categories"][1]["items"][-1],movie)
+        self.assertEqual(result["categories"][2]["items"],[marvel])
+        queries=[]
+        collect(p,"fr",lambda t,e,params,c:queries.append((t,e)))
+        self.assertNotIn(("superheroes","ebook"),queries)
+        self.assertNotIn(("marvel superheroes","audiobook"),queries)
+        self.assertIn(("marvel superheroes","ebook"),queries)
+        self.assertEqual(cache_key("marvel superheroes","movie",{"term":"Marvel Studios"},"fr"),"editorial-theme-v2|fr|marvel superheroes|movie|Marvel Studios")
+        self.assertTrue(cache_key("marvel superheroes","ebook",{"term":"Marvel Comics"},"fr").startswith("editorial-theme-comics-v3|"))
+        self.assertEqual(next(iter(parameters("marvel superheroes","us")))[0],"ebook")
 
     def test_live_labels_override_stale_index_and_survive_feed_failure(self):
         def entry(pid,labels):

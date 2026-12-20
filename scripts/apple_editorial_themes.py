@@ -84,6 +84,51 @@ NONFICTION = re.compile(r"\b(?:nonfiction|non fiction|documentar\w*|documentaire
 FICTION_GENRE = re.compile(r"\b(?:fiction|romance|erotica|roman|erotik)\b")
 
 
+# Search franchise families, not handpicked products. Require the store's comic
+# genre, then corroborate the franchise using imprint or issue-level metadata.
+COMIC_GENRE = re.compile(r"\b(?:comics?|graphic novels?|bandes? dessinees?|romans? graphiques?|manga)\b")
+MARVEL_SERIES = re.compile(r"\b(?:avengers|vengeurs|spider man|x men|fantastic four|quatre fantastiques|captain america|iron man|thor|hulk|she hulk|daredevil|black panther|doctor strange|guardians of the galaxy|gardiens de la galaxie|deadpool|wolverine|thanos|black widow|veuve noire|captain marvel|ms marvel|moon knight|silver surfer|surfeur d argent|punisher|ghost rider|marvel masterworks|marvel must have|scarlet witch|sorciere rouge|civil war|secret wars|infinity gauntlet|eternals|eternels|inhumans|inhumains|new mutants|nouveaux mutants)\b")
+MARVEL_IMPRINT = re.compile(r"\b(?:marvel (?:comics|entertainment|publishing|press)|disney publishing worldwide|panini(?: comics| books| france| verlag)?)\b")
+MARVEL_BRAND = re.compile(r"^(?:best of marvel|marvel (?:masterworks|must have|comics|omnibus|epic collection)|marvel s (?:avengers|spider man|x men|black widow|captain america))\b")
+COMIC_GUIDE = re.compile(r"\b(?:unofficial|unlicensed|fan guide|study guide|coloring book|colouring book|activity book|guide non officiel|livre de coloriage|summary of|book summary|encyclopedia|encyclopedie|character guide|visual dictionary|movie guide|companion guide|trivia|quiz)\b")
+ISSUE_EVIDENCE = re.compile(r"\b(?:collects?|collecting|reprints?|reprint of|contient|regroupe|rassemble|enthalt|sammelt)\b[^.!?]{0,180}(?:#\s*\d|(?:issues?|numeros?|hefte?)\s*\d|\(\d{4}\)\s*\d)", re.I)
+MARVEL_BOOK_TERMS = ("Marvel Comics", "Marvel Masterworks", "Avengers", "Spider-Man", "X-Men", "Fantastic Four",
+                     "Captain America", "Iron Man", "Thor Marvel", "Hulk Marvel", "Daredevil", "Black Panther",
+                     "Doctor Strange", "Guardians of the Galaxy", "Deadpool", "Wolverine", "Marvel Epic Collection",
+                     "Black Widow", "Moon Knight", "Captain Marvel", "Scarlet Witch", "Silver Surfer")
+SUPERHERO_THEMES = {"marvel superheroes", "superheroes"}
+
+
+def comic_evidence(row, theme, title, description, genres):
+    if not COMIC_GENRE.search(genres) or COMIC_GUIDE.search(title):
+        return False
+    if theme == "superheroes":
+        return bool(re.search(THEMES[theme]["pattern"], title+" "+description))
+    publisher = normalize(row.get("publisherName") or row.get("publisher") or row.get("sellerName"))
+    creator = normalize(row.get("artistName"))
+    if publisher and not MARVEL_IMPRINT.search(publisher):
+        return False
+    title_series = bool(MARVEL_SERIES.search(title) or MARVEL_BRAND.search(title))
+    if re.match(r"^marvel (?:comics|entertainment|publishing)\b",publisher) or creator in {"marvel comics", "marvel entertainment"}:
+        return True
+    if not title_series:
+        return False
+    if MARVEL_IMPRINT.search(publisher):
+        return True
+    # iTunes Search often omits publisher. Recognize actual collections by
+    # their official series title plus issue metadata, or a branded imprint
+    # title; localized numbered volumes need matching series in the synopsis.
+    raw = html.unescape(re.sub(r"<[^>]*>", " ", str(row.get("description") or row.get("longDescription") or "")))
+    if MARVEL_BRAND.search(title):
+        return True
+    if ISSUE_EVIDENCE.search(raw) and MARVEL_SERIES.search(description):
+        return True
+    series = MARVEL_SERIES.search(title)
+    return bool(series and re.search(r"\b(?:t|tome|vol|volume|band)\s*0?\d+\b",title)
+                and re.search(r"\b"+re.escape(series.group())+r"\b",description)
+                and re.search(r"\b(?:marvel|panini)\b",description))
+
+
 def theme_labels(labels):
     out = set()
     for label in labels or []:
@@ -100,7 +145,18 @@ def payload_themes(payload):
 
 def parameters(theme, country):
     spec = THEMES[theme]
-    for term in spec["terms"].get(country, spec["terms"]["default"]):
+    terms = spec["terms"].get(country, spec["terms"]["default"])
+    if theme in SUPERHERO_THEMES:
+        books = MARVEL_BOOK_TERMS if theme == "marvel superheroes" else terms
+        if theme == "marvel superheroes" and country == "fr":
+            books = ("Marvel Panini", "Spider-Man", "Les Vengeurs") + tuple(t for t in books if t!="Spider-Man") + ("Les Quatre Fantastiques",)
+        # Prioritize the new comic lookup, retain identical existing movie keys.
+        for i in range(max(len(terms),len(books))):
+            for entity,variants in (("ebook",books),("movie",terms)):
+                if i < len(variants):
+                    yield entity, {"term":variants[i],"media":entity,"entity":entity,"limit":200}
+        return
+    for term in terms:
         for entity in ("movie", "ebook", "audiobook"):
             yield entity, {"term": term, "media": entity, "entity": entity, "limit": 200}
 
@@ -127,10 +183,15 @@ def theme_card(row, theme, entity, country):
         return None
     # A title match still needs relevant catalogue description. For unrelated
     # titles require thematic and narrative context in the same sentence span.
-    matches = list(pattern.finditer(description))
-    if not matches or not (any(context.search(description[max(0, m.start()-120):m.end()+120]) for m in matches)
-                           or (pattern.search(t) and not spec.get("cultural"))):
-        return None
+    comic = theme in SUPERHERO_THEMES and entity != "movie"
+    if comic:
+        if entity != "ebook" or not comic_evidence(row,theme,t,description,genres):
+            return None
+    else:
+        matches = list(pattern.finditer(description))
+        if not matches or not (any(context.search(description[max(0, m.start()-120):m.end()+120]) for m in matches)
+                               or (pattern.search(t) and not spec.get("cultural"))):
+            return None
     ident = str(row.get("trackId") or row.get("collectionId") or "")
     url = str(row.get("trackViewUrl") or row.get("collectionViewUrl") or "")
     art = str(row.get("artworkUrl100") or row.get("artworkUrl60") or "")
@@ -151,26 +212,31 @@ def theme_card(row, theme, entity, country):
         return None
     if not link:
         return None
-    reason = "Explicit article theme: " + theme
+    reason = ("Marvel comic: catalogue genre and series evidence" if comic and theme == "marvel superheroes"
+              else "Superhero comic: catalogue genre and theme evidence" if comic else "Explicit article theme: " + theme)
     return {"stableId": ident, "title": title, "creator": creator,
             "category": "WATCH" if entity == "movie" else "READ",
             "mediaType": {"movie":"Film", "ebook":"Book", "audiobook":"Audiobook"}[entity],
             "url": link, "canonicalAppleUrl": urllib.parse.urlunsplit(("https",p.netloc,p.path,"","")),
             "artworkUrl": art, "storefront": country.upper(),
-            "relevanceTier": "CONTEXTUAL", "relevanceScore": 60 if pattern.search(t) else 50,
+            "relevanceTier": "CONTEXTUAL", "relevanceScore": 65 if comic else 60 if pattern.search(t) else 50,
+            **({"themeProductClass":"MARVEL_COMIC" if theme=="marvel superheroes" else "SUPERHERO_COMIC"} if comic else {}),
             "relevanceReason": reason, "relationshipContext": reason,
             "discoverySource": SOURCE, "recommendationProvenance": SOURCE, "editorialTheme": theme,
             **({"readPilotVersion":READ_PILOT_VERSION,"affiliateStatus":"PILOT_TOOLBOX_FORMAT"} if entity != "movie" else {})}
 
 
 def cache_key(theme, entity, params, country):
-    return ("editorial-theme-v1|" if theme=="serial killers" else "editorial-theme-v2|") + "|".join((country, theme, entity, params["term"]))
+    return ("editorial-theme-comics-v3|" if theme in SUPERHERO_THEMES and entity!="movie" else "editorial-theme-v1|" if theme=="serial killers" else "editorial-theme-v2|") + "|".join((country, theme, entity, params["term"]))
 
 
 def collect(payload, country, lookup):
     cards = []
-    for theme in payload_themes(payload):
+    active = payload_themes(payload)
+    for theme in active:
         for entity, params in parameters(theme, country):
+            if theme=="superheroes" and "marvel superheroes" in active and entity!="movie":
+                continue
             cards.extend(lookup(theme, entity, params, country) or [])
     return cards
 
@@ -198,6 +264,11 @@ def apply_cards(payload, cards, themes=None):
         for c in sorted(cards, key=lambda x:(-x.get("relevanceScore",0),normalize(x.get("title")),x.get("stableId",""))):
             if c.get("category")!=cat or c.get("editorialTheme") not in active or cat=="LISTEN":
                 continue
+            if cat=="READ" and c.get("editorialTheme") in SUPERHERO_THEMES:
+                if c.get("themeProductClass") != ("MARVEL_COMIC" if c["editorialTheme"]=="marvel superheroes" else "SUPERHERO_COMIC"):
+                    continue
+                if "marvel superheroes" in active and c["editorialTheme"]=="superheroes":
+                    continue
             key, edition = card_key(c), (normalize(c.get("title")),normalize(c.get("creator")),c.get("mediaType"))
             if key not in seen and edition not in editions:
                 added.append(c)
