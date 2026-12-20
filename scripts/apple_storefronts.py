@@ -173,6 +173,7 @@ class Catalogue:
         self.now=int(time.time()) if now is None else now
     def request(self,country,endpoint,params,artist_id=None,cache_query=True):
         key="|".join([country,endpoint,urllib.parse.urlencode(sorted(params.items())),artist_id or ""])
+        if params.get("media")=="movie": key+="|subject-v2"
         def query():
             rows=self.fetch("https://itunes.apple.com/"+endpoint+"?"+urllib.parse.urlencode(dict(params,country=country)))
             result=[]
@@ -242,6 +243,29 @@ class CachedRegionalCatalogue:
     def film(self,*args,**kwargs):
         try: return self.cache.film(*args,**kwargs)
         except Deferred: return None
+
+def seed_repertoire_films(payloads, cache, budget, countries=COUNTRIES):
+    """Discover films in each local catalogue, without requiring a French edition.
+    One query per verified repertoire artist and territory; shared by every article.
+    """
+    from collections import Counter
+    sources=Counter()
+    for pid,p in payloads.items():
+        for name,aid in (p.get("identity") or {}).get("repertoireArtistIds",{}).items():
+            if str(aid).isdigit() and normalize(name) not in article_excluded_names(pid):
+                sources[name]+=1
+    used=0
+    for name,_ in sources.most_common():
+        for country in countries:
+            if used>=budget or cache.remaining<=0: return used
+            before=cache.remaining
+            try:
+                cache.request(country,"search",{"term":name,"media":"movie","entity":"movie","limit":200})
+            except Deferred as exc:
+                print("Regional repertoire film search deferred",country,name,str(exc)[:180])
+            used+=before-cache.remaining
+    return used
+
 
 def seed_regional_products(payloads, jobs, cache, budget, countries=COUNTRIES):
     """Prioritize products that unlock the largest number of unserved articles.
@@ -338,7 +362,10 @@ def publish_cached_coverage(payloads,jobs,cache,target,now,countries=COUNTRIES):
                 (target/country/(pid+".js")).unlink(missing_ok=True)
                 old={k:v for k,v in old.items() if not k.startswith("partial")}
                 jobs[key]=old
-            if not (ids & available[country]): continue
+            repertoire=(p.get("identity") or {}).get("repertoireArtistIds",{})
+            local_films=any(cached.request(country,"search",{"term":name,"media":"movie","entity":"movie","limit":200})
+                            for name in set(repertoire) | set(verified_artist_ids(p)))
+            if not (ids & available[country]) and not local_films: continue
             overlay=build_overlay(p,country,cached)
             size=sum(len(g["items"]) for g in overlay["categories"])
             if not size: continue
@@ -534,7 +561,8 @@ def run(proof,max_requests=100,max_posts=100):
     # Make the selector useful across the archive before exhaustive film
     # lookups finish. Share batches across articles and preserve half the
     # network budget for complete overlays, including independent discovery.
-    seed_requests=seed_regional_products(payloads,jobs,cache,max_requests//2)
+    film_seed_requests=seed_repertoire_films(payloads,cache,max_requests//8)
+    seed_requests=film_seed_requests+seed_regional_products(payloads,jobs,cache,max_requests//2-film_seed_requests)
     completed=0
     for _,_,_,_,key,pid,country,fp in work:
         if completed>=max_posts or cache.remaining<=0: break

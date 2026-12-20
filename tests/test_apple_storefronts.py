@@ -127,6 +127,32 @@ class StorefrontTests(unittest.TestCase):
         self.assertEqual(seed_regional_products({"1":p},jobs,cache,2,countries=("us",)),1)
         self.assertEqual(calls[0]["id"],["11"])
 
+    def test_repertoire_documentary_discovered_in_local_store_without_french_card(self):
+        from scripts.apple_storefronts import seed_repertoire_films, publish_cached_coverage
+        p={"postId":"123","subject":{"primaryArtists":["Example Project"]},
+           "identity":{"level":"HIGH","artistIds":{"Example Project":"111"},
+                       "repertoireArtistIds":{"Example Band":"222"}},"categories":[]}
+        movie={"kind":"feature-movie","trackId":555,"trackName":"Example Band at 50","artistName":"Director",
+               "trackViewUrl":"https://itunes.apple.com/us/movie/example-band/id555",
+               "artworkUrl100":ART,"longDescription":"What began as a movie about the notorious rock group Example Band became a music documentary."}
+        unrelated=dict(movie,trackId=556,trackName="Another film",trackViewUrl="https://itunes.apple.com/us/movie/other/id556",
+                       longDescription="The soundtrack contains a track by Example Band.")
+        def fetch(url):
+            q=parse_qs(urlsplit(url).query)
+            self.assertEqual(q.get("term"),["Example Band"])
+            return [movie,unrelated]
+        cache=Catalogue({},fetch=fetch,now=10,max_requests=4)
+        self.assertEqual(seed_repertoire_films({"123":p},cache,2,countries=("us",)),1)
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(publish_cached_coverage({"123":p},{},cache,Path(tmp),10,countries=("us",)),1)
+            raw=(Path(tmp)/"us/123.js").read_text()
+            overlay=json.JSONDecoder().raw_decode(raw.split("window.__eeAppleRegionalReceive(",1)[1])[0]
+            watch=overlay["categories"][0]["items"]
+            self.assertEqual([x["stableId"] for x in watch],["555"])
+            self.assertEqual(watch[0]["discoverySource"],"REPERTOIRE_ARTIST")
+            self.assertEqual(watch[0]["creator"],"Example Band")
+            self.assertIn("at=1010lScn",watch[0]["url"])
+
     def test_browser_detection_and_payload_integrity(self):
         source=Path(__file__).resolve().parents[1]/"storefront/client.js"
         js="""const assert=require('assert');const a=require(process.argv[1]);

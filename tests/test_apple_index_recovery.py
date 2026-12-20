@@ -1201,6 +1201,10 @@ class FilmSubjectTests(unittest.TestCase):
         self.assertTrue(synopsis_is_film_subject("Mayhem",SYNOPSIS))
         self.assertTrue(synopsis_is_film_subject("Joy Division","The story of Joy Division and its music."))
         self.assertTrue(synopsis_is_film_subject("The Runaways","A biopic about The Runaways."))
+        self.assertTrue(synopsis_is_film_subject("King Crimson","What began as a documentary about the cult rock band King Crimson changed direction."))
+        self.assertTrue(synopsis_is_film_subject("King Crimson","What began as a movie about the notorious rock group King Crimson became a music documentary."))
+        self.assertFalse(synopsis_is_film_subject("King Crimson","The soundtrack of the film includes music by King Crimson."))
+
         self.assertFalse(synopsis_is_film_subject("Mayhem","The soundtrack includes a track by Mayhem."))
         self.assertFalse(synopsis_is_film_subject("Mayhem","A concert takes place amid mayhem."))
         row={"kind":"feature-movie","trackName":"Lords of Chaos","trackId":123,

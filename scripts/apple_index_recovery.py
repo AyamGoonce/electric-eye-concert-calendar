@@ -1730,9 +1730,9 @@ def synopsis_is_film_subject(name, synopsis):
         return False
     n = r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])"
     text = normalize(synopsis)
-    band = r"(?:(?:the|his|her|their|a|le|la|les|son|sa|un|une) )?(?:(?:norwegian|british|american|rock|black metal|heavy metal|punk|pop|musical|norvegien|norvegienne|britannique) )*(?:band|group|groupe|formation) (?:named |called |nomme |nommee |baptise |baptisee )?"
+    band = r"(?:(?:the|his|her|their|a|le|la|les|son|sa|un|une) )?(?:(?:norwegian|british|american|cult|notorious|legendary|iconic|progressive|prog|rock|black metal|heavy metal|punk|pop|musical|norvegien|norvegienne|britannique|culte|legendaire|emblematique|progressif) )*(?:band|group|groupe|formation) (?:named |called |nomme |nommee |baptise |baptisee )?"
     determiner = r"(?:(?:the|le|la|les|du|des|de la|de l) )?"
-    subject = r"(?:story|history|life|career|rise|portrait|biopic|documentary|biography|histoire|vie|carriere|parcours|ascension|documentaire|biographie) (?:of |about |on |de |d |du |des |sur )" + determiner + r"(?:" + band + r")?" + n
+    subject = r"(?:story|history|life|career|rise|portrait|biopic|documentary|biography|movie|film|histoire|vie|carriere|parcours|ascension|documentaire|biographie) (?:of |about |on |de |d |du |des |sur )" + determiner + r"(?:" + band + r")?" + n
     founding = r"(?:forms?|founds?|starts?|creates?|formed|founded|creating|forming|fonde|forme|cree|monte|lance) " + band + n
     follows = r"(?:follows|chronicles|portrays|retraces|retrace|raconte|suit) " + determiner + r"(?:" + band + r")?" + n
     return any(re.search(p, text) for p in (subject, founding, follows))
@@ -1790,7 +1790,8 @@ def cross_media_item(row, name, entity, reviewed=None):
     stable = row.get("trackId") or row.get("collectionId")
     if not stable:
         return None
-    return {"stableId": str(stable), "category": category, "title": title, "creator": creator,
+    return {"stableId": str(stable), "category": category, "title": title, "creator": name if film_subject else creator,
+            **({"director": creator, "filmSubjectArtist": name} if film_subject else {}),
             "mediaType": "Film" if category == "WATCH" else ("Audiobook" if entity == "audiobook" else "Book"),
             "url": tracked, "canonicalAppleUrl": url, "artworkUrl": row.get("artworkUrl100") or "",
             "storefront": "FR", "relevanceTier": "DIRECT" if reviewed or film_subject else "CLOSELY_RELATED",
@@ -2766,7 +2767,10 @@ def enrich_repertoire_catalogues(best, state):
                 if cat not in pool:
                     continue
                 for item in group.get("items", []):
-                    if normalize(item.get("creator")) != normalize(name):
+                    film_subject=(cat=="WATCH" and item.get("discoverySource")=="VERIFIED_FILM_SUBJECT"
+                                  and (normalize(item.get("filmSubjectArtist"))==normalize(name)
+                                       or normalize(item.get("relevanceReason"))==normalize("Film subject — "+name)))
+                    if normalize(item.get("creator")) != normalize(name) and not film_subject:
                         continue
                     if item.get("relevanceTier") != "DIRECT":
                         continue
@@ -2780,7 +2784,7 @@ def enrich_repertoire_catalogues(best, state):
                             and ("Film subject" in (item.get("relevanceReason") or "") or
                                  "Performance" in (item.get("relevanceReason") or "") or
                                  synopsis_is_film_subject(name, item.get("relevanceReason") or ""))):
-                        pool[cat].append(item)
+                        pool[cat].append(dict(item,creator=name) if film_subject else item)
     repairs = {}
     for pid, (_, payload) in best.items():
         subjects = verified_artist_ids(payload)
@@ -2942,6 +2946,8 @@ def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None,
                 names.setdefault(normalize(name), name)
                 name_ids.setdefault(normalize(name), set()).add(aid)
     names = {key: name for key, name in names.items() if len(name_ids[key]) == 1}
+    repertoire_names={normalize(n) for _,p in best.values()
+                      for a in verified_artist_ids(p) for n in REVIEWED_ARTISTS.get(a,{}).get("repertoireArtists",[])}
     pending_queries = []
     for key, name in sorted(names.items(), key=lambda pair: (pair[0] != "madonna", pair[0] not in MEDIA_WORKS, pair[0])):
         specs = [(name, "movie", None), (name, "ebook", None), (name, "audiobook", None)]
@@ -2950,12 +2956,14 @@ def enrich_cross_media(best, state, *, fetch=get_text, max_lookups=12, now=None,
             qkey = "|".join((key, entity, normalize(term)))
             if entity == "movie":
                 qkey += "|v4-short" if distinctive_short_artist(name) else "|v3"
+                if key in repertoire_names:
+                    qkey += "|subject-v2"
             entry = state.get(qkey, {})
             if now >= entry.get("retryAt", 0):
                 pending_queries.append((entry.get("retryAt", 0), key, name, term, entity, reviewed, qkey))
     # Unqueried artists and media types first; older retries cannot permanently
     # consume the budget ahead of the historical archive.
-    pending_queries.sort(key=lambda q: (q[0], q[4] != "movie" if movies_first else False))
+    pending_queries.sort(key=lambda q: (not (q[1] in repertoire_names and q[4]=="movie"), q[0], q[4] != "movie" if movies_first else False))
     for _, key, name, term, entity, reviewed, qkey in pending_queries[:max_lookups]:
         entry = state.get(qkey, {})
         calls += 1
