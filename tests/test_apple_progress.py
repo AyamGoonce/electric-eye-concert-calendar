@@ -25,12 +25,12 @@ class ProgressTests(unittest.TestCase):
             self.assertEqual(three["totals"]["us"]["pending"],1)
     def test_refresh_visible_feedback_and_cache_busting(self):
         html=(Path(__file__).resolve().parents[1]/"dashboard/apple-progress.html").read_text()
-        start=html.index("let refreshing=false;")
+        start=html.index("function updatePublicationDelay(){")
         end=html.index("for(const c of countries)",start)
         refresh=html[start:end]
         harness=r"""
 const assert=require("assert");
-const controls=Object.fromEntries(["refresh","refresh-feedback","updated"].map(k=>[k,{}]));
+const controls=Object.fromEntries(["refresh","refresh-feedback","updated","publication-delay"].map(k=>[k,{}]));
 const $=k=>controls[k],date=x=>x;
 let data=null,draws=0,calls=[],next={updatedAt:"one",articles:[],totals:{},static:{},regional:{},read:{},discovery:{},history:[]};
 let fail=false;
