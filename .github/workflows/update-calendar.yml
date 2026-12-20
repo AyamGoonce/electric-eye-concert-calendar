@@ -247,7 +247,10 @@ jobs:
           fetch-depth: 0
 
       - name: Confirm publication baseline is unchanged
-        run: test "$(git -C pages-write rev-parse HEAD)" = "${{ steps.baseline.outputs.commit }}"
+        run: >-
+          python scripts/calendar_pages_guard.py check
+          --repo pages-write
+          --baseline "${{ steps.baseline.outputs.commit }}"
 
       - name: Check Pages branch publishing configuration
         env:
@@ -271,7 +274,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A "proof/candidates/${{ steps.build.outputs.sha256 }}-${{ github.run_id }}"
           git commit -m "Stage calendar candidate (${{ steps.build.outputs.event_count }} events)"
-          git push origin HEAD:gh-pages
+          python ../scripts/calendar_pages_guard.py push --repo .
           # GITHUB_TOKEN pushes do NOT automatically initiate GitHub Pages builds.
           # Explicitly request a Pages build so candidate verification observes a deployment.
           curl --silent --show-error --fail-with-body --retry 3 --retry-delay 3 \
@@ -295,7 +298,8 @@ jobs:
         run: |
           git add -A proof artist genre concert index.html
           git commit -m "Promote verified calendar (${{ steps.build.outputs.event_count }} events)"
-          git push origin HEAD:gh-pages
+          python ../scripts/calendar_pages_guard.py push --repo .
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           curl --silent --show-error --fail-with-body --retry 3 --retry-delay 3 \
             --retry-max-time 90 --connect-timeout 20 \
             --request POST --output /dev/null \
@@ -316,9 +320,10 @@ jobs:
         if: steps.final_verify.outcome == 'failure'
         working-directory: pages-write
         run: |
-          git restore --source="${{ steps.baseline.outputs.commit }}" --staged --worktree -- .
-          git commit -m "Rollback failed calendar publication"
-          git push origin HEAD:gh-pages
+          # Reverse only the calendar promotion; never restore the entire shared
+          # Pages tree over newer Apple recommendation publications.
+          git revert --no-edit "${{ steps.publish.outputs.commit }}"
+          python ../scripts/calendar_pages_guard.py push --repo .
           curl --silent --show-error --fail-with-body --retry 3 --retry-delay 3 \
             --retry-max-time 90 --connect-timeout 20 \
             --request POST --output /dev/null \
