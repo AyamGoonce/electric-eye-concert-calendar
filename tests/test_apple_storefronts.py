@@ -114,6 +114,19 @@ class StorefrontTests(unittest.TestCase):
             jobs["us|1"]["fingerprint"]="complete"
             self.assertEqual(publish_cached_coverage(payloads,jobs,cache,target,10,countries=("us",)),0)
 
+    def test_corrected_subject_is_seeded_even_if_prior_partial_has_many_cards(self):
+        from scripts.apple_storefronts import seed_regional_products
+        p=payload()
+        p["postId"]="1"
+        jobs={"us|1":{"partialCount":20,"partialSubjectFingerprint":"old-incorrect-subject"}}
+        calls=[]
+        def fetch(url):
+            calls.append(parse_qs(urlsplit(url).query))
+            return [album(11)]
+        cache=Catalogue({},fetch=fetch,now=10,max_requests=4)
+        self.assertEqual(seed_regional_products({"1":p},jobs,cache,2,countries=("us",)),1)
+        self.assertEqual(calls[0]["id"],["11"])
+
     def test_browser_detection_and_payload_integrity(self):
         source=Path(__file__).resolve().parents[1]/"storefront/client.js"
         js="""const assert=require('assert');const a=require(process.argv[1]);

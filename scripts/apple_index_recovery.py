@@ -713,9 +713,12 @@ def reconcile_editorial_subjects(best, content_index, state, *, fetch=get_text, 
         if (subject.get("playlistArtists") or identity.get("source")=="PLAYLIST_TRACKLIST"
                 or "playlist" in title or article.get("y") not in {"news","concert_review","album_review","interview"}):
             continue
-        if (title!=normalize(subject.get("title") or old.get("title"))
-                and (not article.get("u") or article.get("u") != old.get("url"))):
-            continue
+        old_title=normalize(subject.get("title") or old.get("title"))
+        same_article=(title==old_title or bool(article.get("u") and article.get("u")==old.get("url")))
+        # Legacy READY payloads may omit the URL and have an abbreviated
+        # headline. The stable Blogger ID plus exact indexed direct-subject
+        # label and reviewed Apple pin can independently corroborate them.
+        # Keep the stricter headline/URL guard for unreviewed identities.
         labels={normalize(n) for n in article.get("l",[])}
         old_ids=verified_artist_ids(old)
         actual={}
@@ -728,6 +731,11 @@ def reconcile_editorial_subjects(best, content_index, state, *, fetch=get_text, 
                     or not re.search(r"(?<![a-z0-9])"+re.escape(key)+r"(?![a-z0-9])",title)):
                 continue
             aid=proof(name,artist)
+            if not same_article and not (
+                    aid and REVIEWED_ARTIST_IDS.get(key)==aid
+                    and key in {normalize(n) for n in subject.get("primaryArtists",[])}
+                    and re.search(r"(?<![a-z0-9])"+re.escape(key)+r"(?![a-z0-9])",old_title)):
+                continue
             if aid:
                 actual[name]=aid
         if not actual:

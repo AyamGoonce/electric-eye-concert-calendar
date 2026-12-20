@@ -869,7 +869,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
     def test_repertoire_project_identity_survives_title_variant_and_outranks_genre(self):
         from scripts.apple_index_recovery import reconcile_editorial_subjects, enrich_repertoire_catalogues, verified_artist_ids
         url="https://example.test/beat-review"
-        old={"postId":"1","url":url,"subject":{"title":"BEAT @ Olympia","primaryArtists":["Beat"]},
+        old={"postId":"1","subject":{"title":"BEAT @ Olympia","primaryArtists":["Beat"]},
              "identity":{"level":"HIGH","artistId":"627204"},"categories":[{"category":"WATCH","items":[
                  {"title":"Genre film","creator":"Deep Purple","discoverySource":"GENRE_ARTIST_FILM","mediaType":"Film"}]}]}
         source={"postId":"2","subject":{"primaryArtists":["King Crimson"]},"identity":{"level":"HIGH","artistId":"627204"},

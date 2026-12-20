@@ -251,12 +251,16 @@ def seed_regional_products(payloads, jobs, cache, budget, countries=COUNTRIES):
     from collections import Counter
     pending={}
     film_pending={}
+    subject_fps={pid:editorial_subject_fingerprint(p) for pid,p in payloads.items()}
     for country in countries:
         counts=Counter()
         films=Counter()
+        corrected=set()
         for pid,p in payloads.items():
             existing=jobs.get(country+"|"+pid,{})
-            if existing.get("fingerprint") or existing.get("partialCount",0)>=8:
+            previous=existing.get("partialSubjectFingerprint") or existing.get("subjectFingerprint")
+            repaired=bool(existing.get("identityRepairPending") or (previous and previous!=subject_fps[pid]))
+            if not repaired and (existing.get("fingerprint") or existing.get("partialCount",0)>=8):
                 continue
             # A small starting set per section gives breadth without allowing
             # a single huge discography to monopolize the queue.
@@ -264,7 +268,11 @@ def seed_regional_products(payloads, jobs, cache, budget, countries=COUNTRIES):
                 if group.get("category") not in {"LISTEN","WATCH"}: continue
                 ids=list(dict.fromkeys(i for item in group.get("items",[])
                            if (i:=raw_id(item)) and i.isdigit()))[:8]
-                counts.update(i for i in ids if cache.state.get(country+"|product|"+i,{}).get("expires",0)<=cache.now)
+                missing=[i for i in ids if cache.state.get(country+"|product|"+i,{}).get("expires",0)<=cache.now]
+                counts.update(missing)
+                if repaired:
+                    corrected.update(i for item in group["items"] if item.get("relevanceTier")=="DIRECT"
+                                     and (i:=raw_id(item)) in missing)
                 if group.get("category")=="WATCH":
                     for item in group["items"][:8]:
                         i=raw_id(item)
@@ -272,7 +280,7 @@ def seed_regional_products(payloads, jobs, cache, budget, countries=COUNTRIES):
                                 and cache.state.get(country+"|tv|"+i,{}).get("expires",0)<=cache.now):
                             films[i]+=1
         film_pending[country]=[i for i,_ in films.most_common()]
-        pending[country]=[i for i,_ in counts.most_common()]
+        pending[country]=sorted(counts,key=lambda i:(i not in corrected,-counts[i],i))
     used=0
     # Reserve a small part of the coverage budget for popular direct films,
     # whose Apple TV product pages require individual local verification.
@@ -484,7 +492,7 @@ def run(proof,max_requests=100,max_posts=100):
         for country in COUNTRIES:
             key=country+"|"+pid
             old=jobs.get(key,{})
-            previous_subject=old.get("subjectFingerprint")
+            previous_subject=old.get("subjectFingerprint") or old.get("partialSubjectFingerprint")
             # Existing version-one queues did not store subject fingerprints;
             # recover the old identity from the actual published overlay.
             if not previous_subject and old.get("fingerprint") and old.get("fingerprint")!=fp:
