@@ -227,6 +227,122 @@ class Catalogue:
     def film(self,country,ident):
         return self.cached(country+"|tv|"+ident,lambda:self.tv(country,ident))
 
+class CachedRegionalCatalogue:
+    """Read verified products only; incomplete cache entries are not negative results."""
+    def __init__(self, state, now):
+        self.state=state
+        self.cache=Catalogue(state,max_requests=0,now=now)
+        self.now=now
+    def lookup(self,country,ids):
+        return {ident:entry["value"] for ident in set(ids)
+                if (entry:=self.state.get(country+"|product|"+ident,{})).get("expires",0)>self.now}
+    def request(self,*args,**kwargs):
+        try: return self.cache.request(*args,**kwargs)
+        except Deferred: return []
+    def film(self,*args,**kwargs):
+        try: return self.cache.film(*args,**kwargs)
+        except Deferred: return None
+
+def seed_regional_products(payloads, jobs, cache, budget, countries=COUNTRIES):
+    """Prioritize products that unlock the largest number of unserved articles.
+    Batch exact numeric products across articles, not one article at a time.
+    No extra requests beyond the existing shared Apple quota.
+    """
+    from collections import Counter
+    pending={}
+    film_pending={}
+    for country in countries:
+        counts=Counter()
+        films=Counter()
+        for pid,p in payloads.items():
+            existing=jobs.get(country+"|"+pid,{})
+            if existing.get("fingerprint") or existing.get("partialCount",0)>=8:
+                continue
+            # A small starting set per section gives breadth without allowing
+            # a single huge discography to monopolize the queue.
+            for group in p.get("categories",[]):
+                if group.get("category") not in {"LISTEN","WATCH"}: continue
+                ids=list(dict.fromkeys(i for item in group.get("items",[])
+                           if (i:=raw_id(item)) and i.isdigit()))[:8]
+                counts.update(i for i in ids if cache.state.get(country+"|product|"+i,{}).get("expires",0)<=cache.now)
+                if group.get("category")=="WATCH":
+                    for item in group["items"][:8]:
+                        i=raw_id(item)
+                        if (i and i.startswith("umc.") and item.get("relevanceTier")=="DIRECT"
+                                and cache.state.get(country+"|tv|"+i,{}).get("expires",0)<=cache.now):
+                            films[i]+=1
+        film_pending[country]=[i for i,_ in films.most_common()]
+        pending[country]=[i for i,_ in counts.most_common()]
+    used=0
+    # Reserve a small part of the coverage budget for popular direct films,
+    # whose Apple TV product pages require individual local verification.
+    film_budget=budget//4
+    while used<film_budget and cache.remaining>0 and any(film_pending.values()):
+        for country in countries:
+            if used>=film_budget or cache.remaining<=0: break
+            if not film_pending[country]: continue
+            before=cache.remaining
+            try: cache.film(country,film_pending[country].pop(0))
+            except Deferred as exc:
+                print("Regional film seed deferred",country,str(exc)[:180])
+                film_pending[country]=[]
+            used+=before-cache.remaining
+    # Round-robin all countries, then continue where more work remains.
+    while used<budget and cache.remaining>0 and any(pending.values()):
+        for country in countries:
+            if used>=budget or cache.remaining<=0: break
+            ids=pending[country][:40]
+            del pending[country][:40]
+            if not ids: continue
+            before=cache.remaining
+            try: cache.lookup(country,ids)
+            except Deferred as exc:
+                print("Regional seed deferred",country,str(exc)[:180])
+                pending[country]=[]
+            used+=before-cache.remaining
+    return used
+
+def publish_cached_coverage(payloads,jobs,cache,target,now,countries=COUNTRIES):
+    """Publish a verified subset early, then let full jobs finish enrichment.
+    Never overwrite a full overlay or replace a richer partial with a smaller one.
+    """
+    cached=CachedRegionalCatalogue(cache.state,now)
+    # Skip articles without any possible cached evidence for the country,
+    # avoiding thousands of fruitless catalogue builds on the first runs.
+    available={c:set() for c in countries}
+    for key,entry in cache.state.items():
+        if entry.get("expires",0)<=now or not entry.get("value"): continue
+        parts=key.split("|")
+        if len(parts)==3 and parts[0] in available and parts[1] in {"product","tv"}:
+            available[parts[0]].add(parts[2])
+    count=0
+    for pid,p in payloads.items():
+        ids={ident for group in p.get("categories",[]) for item in group.get("items",[])
+             if (ident:=raw_id(item))}
+        fp=fingerprint(p)
+        subject_fp=editorial_subject_fingerprint(p)
+        for country in countries:
+            key=country+"|"+pid
+            old=jobs.get(key,{})
+            if old.get("fingerprint") and not old.get("identityRepairPending"):
+                continue
+            if old.get("partialSubjectFingerprint") and old["partialSubjectFingerprint"]!=subject_fp:
+                (target/country/(pid+".js")).unlink(missing_ok=True)
+                old={k:v for k,v in old.items() if not k.startswith("partial")}
+                jobs[key]=old
+            if not (ids & available[country]): continue
+            overlay=build_overlay(p,country,cached)
+            size=sum(len(g["items"]) for g in overlay["categories"])
+            if not size: continue
+            if old.get("partialSubjectFingerprint")==subject_fp and (size<old.get("partialCount",0) or (size==old.get("partialCount",0) and old.get("partialGeneratedAt",0)+7*DAY>now)):
+                continue
+            overlay.update(generatedAt=now,regionalAvailability="CATALOGUE_VERIFIED_PARTIAL")
+            write_overlay(target/country/(pid+".js"),overlay)
+            jobs[key]=dict(old,partialCount=size,partialFingerprint=fp,partialSubjectFingerprint=subject_fp,partialGeneratedAt=now)
+            count+=1
+    return count
+
+
 def build_overlay(payload,country,catalogue):
     pid=str(payload["postId"])
     ids=verified_artist_ids(payload)
@@ -381,7 +497,7 @@ def run(proof,max_requests=100,max_posts=100):
             identity_repaired=(bool(old.get("identityRepairPending")) or bool(previous_subject and previous_subject!=subject_fp)
                   or ((p.get("identity") or {}).get("verificationSource")=="EDITORIAL_INDEX_EXACT_CATALOGUE"
                       and previous_subject!=subject_fp))
-            if identity_repaired and old.get("fingerprint"):
+            if identity_repaired and old.get("fingerprint") and not old.get("identityRepairPending"):
                 # The previous regional cards were based on the wrong or
                 # unresolved identity. Fall back to the repaired French
                 # payload until the regional lookup completes.
@@ -407,6 +523,10 @@ def run(proof,max_requests=100,max_posts=100):
         interleaved.extend(new[:4]); del new[:4]
         if refreshing: interleaved.append(refreshing.pop(0))
     work=pilot+interleaved
+    # Make the selector useful across the archive before exhaustive film
+    # lookups finish. Share batches across articles and preserve half the
+    # network budget for complete overlays, including independent discovery.
+    seed_requests=seed_regional_products(payloads,jobs,cache,max_requests//2)
     completed=0
     for _,_,_,_,key,pid,country,fp in work:
         if completed>=max_posts or cache.remaining<=0: break
@@ -422,6 +542,7 @@ def run(proof,max_requests=100,max_posts=100):
         jobs[key]={"fingerprint":fp,"subjectFingerprint":editorial_subject_fingerprint(payloads[pid]),"lastComplete":now,"retryAt":now+7*DAY,"categories":{g["category"]:len(g["items"]) for g in overlay["categories"]}}
         completed+=1
         print("Storefront",country,pid,jobs[key]["categories"])
+    partial_written=publish_cached_coverage(payloads,jobs,cache,target,now)
     # Remove overlays when source articles are withdrawn; preserve existing
     # verified results during temporary lookup failure, but never mix currencies.
     for key in list(jobs):
@@ -436,8 +557,8 @@ def run(proof,max_requests=100,max_posts=100):
     tmp=state_path.with_suffix(".tmp")
     tmp.write_bytes(gzip.compress(json.dumps(state,ensure_ascii=False,separators=(",",":")).encode(),mtime=0))
     tmp.replace(state_path)
-    write_json(target/"manifest.json",{"version":VERSION,"countries":list(COUNTRIES),"updatedAt":now,"completed":sum(bool(v.get("fingerprint")) for v in jobs.values()),"pending":len(work)-completed})
-    print(json.dumps({"completed":completed,"requests":max_requests-cache.remaining,"pending":len(work)-completed}))
+    write_json(target/"manifest.json",{"version":VERSION,"countries":list(COUNTRIES),"updatedAt":now,"completed":sum(bool(v.get("fingerprint")) for v in jobs.values()),"pending":len(work)-completed,"partial":sum(bool(v.get("partialCount")) and (not v.get("fingerprint") or v.get("identityRepairPending")) for v in jobs.values())})
+    print(json.dumps({"completed":completed,"partialWritten":partial_written,"seedRequests":seed_requests,"requests":max_requests-cache.remaining,"pending":len(work)-completed}))
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

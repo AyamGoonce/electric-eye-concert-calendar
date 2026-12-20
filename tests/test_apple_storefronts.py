@@ -1,5 +1,6 @@
 import json
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
@@ -77,6 +78,41 @@ class StorefrontTests(unittest.TestCase):
         with self.assertRaises(Deferred): build_overlay(payload(),"us",c)
         self.assertEqual(c.state,{})
         self.assertEqual(c.remaining,1)
+
+    def test_cross_article_seed_publishes_verified_partial_without_completing_full_job(self):
+        from scripts.apple_storefronts import seed_regional_products, publish_cached_coverage
+        p=payload()
+        p["postId"]="1"
+        p["categories"][0]["items"][0]["canonicalAppleUrl"]="https://music.apple.com/fr/album/11"
+        q=json.loads(json.dumps(p))
+        q["postId"]="2"
+        q["categories"][0]["items"][0]["canonicalAppleUrl"]="https://music.apple.com/fr/album/12"
+        payloads={"1":p,"2":q}
+        calls=[]
+        def fetch(url):
+            params=parse_qs(urlsplit(url).query)
+            calls.append(params)
+            return [album(11),album(12),album(13,"fr")]
+        cache=Catalogue({},fetch=fetch,now=10,max_requests=4)
+        jobs={}
+        self.assertEqual(seed_regional_products(payloads,jobs,cache,2,countries=("us",)),1)
+        self.assertEqual(len(calls),1)
+        self.assertEqual(set(calls[0]["id"][0].split(",")),{"11","12"})
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp)
+            self.assertEqual(publish_cached_coverage(payloads,jobs,cache,target,10,countries=("us",)),2)
+            self.assertEqual(len(calls),1)
+            for pid in payloads:
+                raw=(target/"us"/(pid+".js")).read_text()
+                overlay=json.JSONDecoder().raw_decode(raw.split("window.__eeAppleRegionalReceive(",1)[1])[0]
+                self.assertEqual(overlay["regionalAvailability"],"CATALOGUE_VERIFIED_PARTIAL")
+                self.assertEqual(overlay["categories"][0]["items"][0]["price"]["currency"],"USD")
+                self.assertIn("at=1010lScn",overlay["categories"][0]["items"][0]["url"])
+                self.assertNotIn("fingerprint",jobs["us|"+pid])
+            self.assertEqual(publish_cached_coverage(payloads,jobs,cache,target,10,countries=("us",)),0)
+            # Do not replace a fully published article with a partial version.
+            jobs["us|1"]["fingerprint"]="complete"
+            self.assertEqual(publish_cached_coverage(payloads,jobs,cache,target,10,countries=("us",)),0)
 
     def test_browser_detection_and_payload_integrity(self):
         source=Path(__file__).resolve().parents[1]/"storefront/client.js"

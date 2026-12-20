@@ -9,7 +9,7 @@ on:
       - '.github/workflows/apple-storefronts.yml'
       - 'storefront/**'
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '2,17,32,47 * * * *'
 permissions:
   contents: write
 concurrency:
