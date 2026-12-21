@@ -200,6 +200,25 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Restore fresh lineup research evidence
+        if: vars.LINEUP_TICKETMASTER_APPROVED == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          run_id="$(gh run list --workflow research-lineups.yml --branch supersonic-scraper --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [[ -z "$run_id" ]]; then
+            echo "No successful lineup research available; continuing with primary data."
+            exit 0
+          fi
+          mkdir -p output/lineup-evidence
+          if gh run download "$run_id" --name lineup-research --dir output/lineup-evidence; then
+            if [[ -s output/lineup-evidence/lineup-research.json ]]; then
+              echo "EE_LINEUP_EVIDENCE_FILE=$PWD/output/lineup-evidence/lineup-research.json" >> "$GITHUB_ENV"
+            fi
+          fi
+
       - name: Record last-known-good Pages release
         id: baseline
         run: |

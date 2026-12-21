@@ -1,0 +1,94 @@
+name: Research Electric Eye Calendar Lineups
+
+on:
+  schedule:
+    - cron: '32 4 * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [supersonic-scraper]
+    paths:
+      - 'concert_calendar/lineup_research.py'
+      - 'concert_calendar/sources.py'
+      - 'concert_calendar/scrapers/gdp.py'
+      - '.github/workflows/research-lineups.yml'
+      - '.github/workflows/update-calendar.yml'
+      - 'tests/test_lineup_research.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: electric-eye-lineup-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out published calendar
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: pages
+          persist-credentials: false
+          sparse-checkout: proof
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Test lineup reconciliation
+        run: python -m unittest tests.test_lineup_research
+      - name: Audit all published upcoming lineups
+        env:
+          LINEUP_TICKETMASTER_APPROVED: ${{ vars.LINEUP_TICKETMASTER_APPROVED }}
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+        run: python -m concert_calendar.lineup_research --published-pointer pages/proof/calendar-current.js --output output/lineup-research.json
+      - name: Retain limited research evidence
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: lineup-research
+          path: output/lineup-research.json
+          retention-days: 2
+          if-no-files-found: error
+  live-validation:
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'lineup-enrichment/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out proposed integration
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out published calendar (read only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: pages
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install existing pipeline dependencies
+        run: python -m pip install --requirement requirements.txt
+      - name: Focused regression tests
+        run: python -m unittest tests.test_lineup_research tests.test_official_support_billing
+      - name: Check real published inventory (no external credentials)
+        run: python -m concert_calendar.lineup_research --published-pointer pages/proof/calendar-current.js --output output/lineup-research.json
+      - name: Seed genre resolution cache
+        run: |
+          mkdir -p output
+          cp concert_calendar/data/genre_cache_seed/*.json output/
+      - name: Full live pipeline without publication
+        run: |
+          python -m concert_calendar.automation build \
+            --output-dir output/automation \
+            --published-pointer pages/proof/calendar-current.js \
+            --published-state pages/proof/calendar-state.json
