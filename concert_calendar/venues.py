@@ -17,7 +17,15 @@ VENUE_ALIASES = {
     "backstage by the mill": "Backstage By The Mill",
     "backstage": "Backstage By The Mill",
     "le backstage by the mill": "Backstage By The Mill",
+    "parc des expositions paris nord villepinte": "Parc des Expositions Paris Nord Villepinte",
+    "parc des expositions de villepinte": "Parc des Expositions Paris Nord Villepinte",
     "bal chavaux": "Bal Chavaux",
+    "le bal chavaux": "Bal Chavaux",
+    "we love green": "We Love Green",
+    "festival we love green": "We Love Green",
+    "off track": "Hippodrome de Longchamp",
+    "off track hippodrome parislongchamp": "Hippodrome de Longchamp",
+    "off track hippodrome paris longchamp": "Hippodrome de Longchamp",
     "bla chavaux": "Bal Chavaux",
     "bal chaveaux": "Bal Chavaux",
     "bataclan": "Bataclan",
@@ -223,6 +231,7 @@ VENUE_ALIASES = {
 # Only verified venue identities belong here.  These values correct stale or
 # missing source geography; they are not guesses based on the venue spelling.
 VENUE_GEOGRAPHY = {
+    "Parc des Expositions Paris Nord Villepinte": ("Villepinte", "93"),
     # Only verified venue identities belong here. These values correct stale or
     # missing source geography; they are not guesses based on venue spelling.
     "Stade de France": ("Saint-Denis", "93"),

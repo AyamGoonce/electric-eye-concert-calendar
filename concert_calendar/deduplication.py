@@ -237,6 +237,16 @@ REVIEWED_EVENT_TITLES = {
 # These relocations were individually reviewed against current authoritative
 # listings.  The key is deliberately date + artist + old/new canonical venue.
 REVIEWED_EVENT_MOVES = (
+    # Live Nation and active Eventim/Fnac booking agree; stale venue page conflicts.
+    ("2027-02-06", "tommy lefroy", "Les Étoiles", "Le Hasard Ludique"),
+    # Live Nation event and Eventim/Fnac all confirm Hasard Ludique.
+    ("2027-02-06", "tommy lefroy", "Les Étoiles", "Le Hasard Ludique"),
+    # Current official Point Éphémère programme confirms the December 17 bill.
+    ("2026-12-17", "bragolin + carrellee", "Le Chinois", "Point Éphémère"),
+    # Both venues explicitly confirm transfer to Olympia on the same date.
+    ("2027-03-07", "sasha keable", "Élysée Montmartre", "L'Olympia Bruno Coquatrix"),
+    # AEG and La Bellevilloise confirm transfer from sold-out Supersonic.
+    ("2027-03-27", "brooke combe", "Supersonic Records", "La Bellevilloise"),
     ("2026-10-06", "father of peace", "L'Alhambra", "La Maroquinerie"),
     ("2026-10-10", "paris jackson", "L'Alhambra", "La Bellevilloise"),
     ("2026-10-19", "my new band believe", "Point Éphémère", "La Maroquinerie"),
@@ -256,6 +266,14 @@ REVIEWED_EVENT_MOVES = (
 # Individually reviewed same-event bills.  These are deliberately scoped by
 # date, canonical venue, and the complete set of source-card artist identities.
 REVIEWED_EVENT_BILLS = (
+    {
+        # POPUP agenda and organizer Shotgun listing confirm one programme.
+        "date": "2026-12-19",
+        "venue": "Le Pop-Up du Label",
+        "artists": ("obsessions moon", "obsessionsmoon: a night of synth au popup!"),
+        "headliner": "Obsessions Moon",
+        "openers": ["Polyphone", "Bleue", "BUBS", "Yamajoy", "Dorian Flagrant"],
+    },
     {
         # The official Gaîté Lyrique listing and DICE #58 are one performance.
         # The venue's 15 December 2026 programme explicitly names La Fève,
@@ -3235,6 +3253,34 @@ def deduplicate_events(
 ) -> list[ConcertEvent]:
     """Collapse exact and explicitly reconcilable duplicate concerts."""
 
+    # Apply the same reviewed festival correction to retained source rows.
+    from concert_calendar.scrapers.aeg import normalize_reviewed_festival
+    # Canonicalize reviewed venue aliases before constructing exact event keys.
+    for event in events:
+        if "AEG Presents France" in (event.source_names or []):
+            normalize_reviewed_festival(event)
+        if resolve_venue_name(event.venue, event.city) is not None:
+            normalize_event_venue(event)
+    # Reviewed exact programme variants and door/show clock discrepancies.
+    # Scoped by date, venue and complete title; never merge arbitrary sets.
+    reviewed_variants = (
+        ("2026-12-19", "Le Pop-Up du Label", "ObsessionsMoon: A Night Of Synth au Popup!", "Obsessions Moon", "20:00"),
+        ("2026-12-18", "Le Pop-Up du Label", "MSTRKLSH #1 avec The Velvet Brothers + Ppin Platine", "mstrklsh #1", "23:00"),
+        ("2027-02-15", "La Gaîté Lyrique", "The Tallest Man On Earth (Just Beyond Endless Mountain)", "The Tallest Man On Earth", "19:30"),
+        ("2027-12-11", "Le Trianon", "Camel Power Club in Paris", "Camel Power Club", "20:00"),
+        ("2027-03-20", "La Maroquinerie", "Burning Heads", "Burning Heads", "20:00"),
+    )
+    for event in events:
+        for day, venue, old, new, clock in reviewed_variants:
+            if (event.date == day and normalize_venue_key(event.venue) == normalize_venue_key(venue)
+                    and normalize_artist_component(event.headliner) in {normalize_artist_component(old), normalize_artist_component(new)}):
+                original = event.headliner
+                event.identity_aliases = _stable_unique([*(event.identity_aliases or []), original])
+                event.headliner = new
+                if event.performers and len(event.performers) == 1 and normalize_artist_component(event.performers[0]) == normalize_artist_component(original):
+                    event.performers = [new]
+                event.start_time = clock
+                break
     _mark_reviewed_wrapper_semantics(events)
     apply_structured_performer_semantics(events)
     apply_reviewed_artist_billings(
