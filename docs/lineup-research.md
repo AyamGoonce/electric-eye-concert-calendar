@@ -19,10 +19,13 @@ Without authorization the job audits the calendar and reports
 `provider_not_enabled`; it makes no external provider request. A configured
 job downloads a single bounded French JSON feed snapshot rather than calling
 an API per concert. Raw provider payloads are not written to disk or retained.
-The evidence/report artifact expires after two days. The production workflow
-only restores the latest successful evidence when approval is enabled and
-only applies it if it is at most 36 hours old. Removing the variable disables
-both retrieval and publication of provider-based additions.
+The evidence/report artifact expires after two days. Run the research workflow once and inspect the resulting artifact with real
+provider data. Only then set the separate repository Actions variable
+`LINEUP_PUBLICATION_ENABLED=true`. The production workflow restores the
+latest successful evidence only when **both** variables are enabled and
+only applies it if it is at most 36 hours old. Removing approval disables
+both retrieval and publication of provider-based additions; removing the
+publication flag leaves research in read-only mode.
 
 ## Matching and roles
 

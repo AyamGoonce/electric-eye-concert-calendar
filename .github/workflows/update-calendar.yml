@@ -201,7 +201,7 @@ jobs:
           persist-credentials: false
 
       - name: Restore fresh lineup research evidence
-        if: vars.LINEUP_TICKETMASTER_APPROVED == 'true'
+        if: vars.LINEUP_TICKETMASTER_APPROVED == 'true' && vars.LINEUP_PUBLICATION_ENABLED == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
