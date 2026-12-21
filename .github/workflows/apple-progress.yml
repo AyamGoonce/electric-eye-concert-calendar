@@ -5,6 +5,7 @@ on:
     branches: [supersonic-scraper]
     paths:
       - 'scripts/apple_progress.py'
+      - scripts/apple_retired_posts.py
       - 'dashboard/apple-progress.html'
       - '.github/workflows/apple-progress.yml'
   workflow_run:

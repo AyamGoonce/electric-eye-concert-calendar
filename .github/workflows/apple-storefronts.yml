@@ -5,6 +5,7 @@ on:
     branches: [supersonic-scraper]
     paths:
       - 'scripts/apple_storefronts.py'
+      - scripts/apple_retired_posts.py
       - 'scripts/apple_read_pilot.py'
       - 'scripts/apple_editorial_themes.py'
       - 'tests/test_apple_editorial_themes.py'

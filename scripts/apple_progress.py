@@ -8,6 +8,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from collections import Counter
 
+try:
+    from .apple_retired_posts import is_retired
+except ImportError:
+    from apple_retired_posts import is_retired
+
 COUNTRIES=("fr","us","gb","ca","de","au")
 CATS=("LISTEN","WATCH","READ")
 
@@ -34,6 +39,7 @@ def build(proof, now=None):
     with (proof/"apple-publication-status.csv").open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
             pid=r["Blogger post ID"].removeprefix("post-")
+            if is_retired(pid): continue
             rows[pid]={"id":pid,"title":r["Article title"],"url":r["Article URL"],"method":r["Recovery / correction method"],"stores":{}}
     static=load(proof/"apple-payload-manifest.json")
     regional=load(proof/"storefronts/manifest.json")
@@ -41,6 +47,7 @@ def build(proof, now=None):
     for path in proof.glob("apple-payload-*.js"):
         p=payload(path,"window.__EE_APPLE_STATIC_PAYLOAD__=")
         pid=str(p["postId"])
+        if is_retired(pid): continue
         if pid not in rows:
             rows[pid]={"id":pid,"title":(p.get("subject") or {}).get("title",p.get("title","")),"url":p.get("url",""),"method":"","stores":{}}
         rows[pid]["stores"]["fr"]=snapshot(p,"published" if any(g.get("items") for g in p.get("categories",[])) else "identity only")
@@ -81,6 +88,7 @@ def build(proof, now=None):
         fr_keys=set(); rg_keys={c:set() for c in COUNTRIES[1:]}
         for path in proof.glob("apple-payload-*.js"):
             p=payload(path,"window.__EE_APPLE_STATIC_PAYLOAD__=")
+            if is_retired(p["postId"]): continue
             for name,mode,_ in read_subjects(p):
                 for entity in ("ebook","audiobook"):
                     fr_keys.add(read_key(name,mode,entity))
@@ -94,7 +102,7 @@ def build(proof, now=None):
                      "due":sum(max(rg_cache.get(k,{}).get("expires",0),rg_cache.get(k,{}).get("retryAt",0))<=stamp for k in keys)}
     except Exception as exc:
         print("READ queue metrics unavailable:",repr(exc))
-    history=(events+old.get("history",[]))[:1000]
+    history=(events+[e for e in old.get("history",[]) if not is_retired(e.get("id"))])[:1000]
     return {"updatedAt":now,"baselineAt":old.get("baselineAt",now),"articleCount":len(rows),
             "static":static,"regional":regional,"discovery":discovery,"read":read,"totals":totals,
             "articles":list(rows.values()),"history":history}

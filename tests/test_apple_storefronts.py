@@ -25,6 +25,29 @@ def payload():
                 {"title":"French album","appleArtistId":"20044","canonicalAppleUrl":"https://music.apple.com/fr/album/11","category":"LISTEN","mediaType":"Album","relevanceTier":"DIRECT","price":{"value":15,"currency":"EUR"}}
             ]}]}
 class StorefrontTests(unittest.TestCase):
+    def test_retired_overlay_is_removed_even_without_job(self):
+        import gzip
+        from scripts.apple_storefronts import run, write_overlay
+        pid="9187717512217792694"
+        with tempfile.TemporaryDirectory() as d:
+            proof=Path(d)
+            old=dict(payload(),postId=pid)
+            keep=dict(payload(),postId="123")
+            for p in (old,keep):
+                (proof/("apple-payload-"+p["postId"]+".js")).write_text("window.__EE_APPLE_STATIC_PAYLOAD__="+json.dumps(p)+";")
+            target=proof/"storefronts"
+            write_overlay(target/"us"/(pid+".js"),old)
+            write_overlay(target/"gb"/(pid+".js"),old)
+            write_overlay(target/"us/123.js",keep)
+            state={"queries":{},"jobs":{"us|"+pid:{"fingerprint":"old"},"us|123":{"fingerprint":"keep"}}}
+            (target/"queue.json.gz").write_bytes(gzip.compress(json.dumps(state).encode()))
+            run(proof,max_requests=0,max_posts=0)
+            self.assertFalse((target/"us"/(pid+".js")).exists())
+            self.assertFalse((target/"gb"/(pid+".js")).exists())
+            self.assertTrue((target/"us/123.js").exists())
+            current=json.loads(gzip.decompress((target/"queue.json.gz").read_bytes()))
+            self.assertNotIn("us|"+pid,current["jobs"])
+            self.assertIn("us|123",current["jobs"])
     def test_focused_playlist_local_catalogue_and_partial_retention(self):
         from scripts.apple_storefronts import publish_cached_playlist_focus, write_overlay, editorial_subject_fingerprint
         p=payload()

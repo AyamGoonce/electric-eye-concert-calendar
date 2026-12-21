@@ -9,6 +9,7 @@ on:
     paths:
       - ".github/workflows/update-apple-payloads.yml"
       - "scripts/export_apple_payloads.py"
+      - scripts/apple_retired_posts.py
       - "scripts/apple_read_pilot.py"
       - "scripts/apple_editorial_themes.py"
       - "tests/test_apple_editorial_themes.py"

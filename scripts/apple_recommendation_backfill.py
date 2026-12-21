@@ -18,6 +18,7 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
+from scripts.apple_retired_posts import is_retired
 from scripts.apple_index_recovery import (
     enrich_cross_media, enrich_direct_catalogues, enrich_film_graph, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities,
     enrich_genre_artist_films, fetch_playlist_posts, filter_article_exclusions,
@@ -87,7 +88,7 @@ def load_articles(proof):
             p = json.JSONDecoder().raw_decode(path.read_text(encoding="utf-8")
                     .split("window.__EE_APPLE_STATIC_PAYLOAD__=", 1)[1])[0]
             pid = str(p.get("postId", ""))
-            if not pid.isdigit() or path.name != f"apple-payload-{pid}.js":
+            if not pid.isdigit() or is_retired(pid) or path.name != f"apple-payload-{pid}.js":
                 continue
             p = filter_article_exclusions(p)
             if p is not None:
@@ -182,7 +183,8 @@ class Pacer:
 
 def update_articles(best, repairs):
     for pid, payload in repairs.items():
-        best[pid] = (best.get(pid, (("recovered", 0), {}))[0], payload)
+        if not is_retired(pid):
+            best[pid] = (best.get(pid, (("recovered", 0), {}))[0], payload)
 
 
 def discover(proof, output, minutes, restart=False):

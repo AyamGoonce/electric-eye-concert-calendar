@@ -34,6 +34,11 @@ try:
 except ImportError:
     from apple_editorial_themes import SOURCE as THEME_SOURCE, payload_themes, parameters as theme_parameters, cache_key as theme_cache_key, theme_card, collect as collect_themes, apply_cards as apply_theme_cards
 
+try:
+    from .apple_retired_posts import RETIRED_POST_IDS, is_retired
+except ImportError:
+    from apple_retired_posts import RETIRED_POST_IDS, is_retired
+
 COUNTRIES = ("us", "gb", "ca", "de", "au")
 PILOT_POSTS = ("5790701607339442535", "3094638451486709593",
                "4868829360120189881", "4762478676979091786",
@@ -706,7 +711,7 @@ def run(proof,max_requests=100,max_posts=100):
     for path in proof.glob("apple-payload-*.js"):
         try:
             p=read_payload(path)
-            if str(p.get("postId","")).isdigit() and (p.get("categories") or verified_artist_ids(p) or payload_themes(p)): payloads[str(p["postId"])]=p
+            if str(p.get("postId","")).isdigit() and not is_retired(p["postId"]) and (p.get("categories") or verified_artist_ids(p) or payload_themes(p)): payloads[str(p["postId"])]=p
         except (ValueError,KeyError,IndexError): continue
     ranked={}
     try:
@@ -810,6 +815,10 @@ def run(proof,max_requests=100,max_posts=100):
         if pid not in payloads:
             (target/country/(pid+".js")).unlink(missing_ok=True)
             jobs.pop(key)
+    # Explicit retirement also removes files without a queue entry.
+    for country in COUNTRIES:
+        for pid in RETIRED_POST_IDS:
+            (target/country/(pid+".js")).unlink(missing_ok=True)
     # Prune expired query results; compressed cache is never visitor data.
     for key in list(queries):
         if queries[key].get("expires",0)+7*DAY<now: queries.pop(key)

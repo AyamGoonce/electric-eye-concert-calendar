@@ -23,6 +23,23 @@ class ProgressTests(unittest.TestCase):
             self.assertEqual(three["history"][0]["before"],[1,0,0])
             self.assertEqual(three["history"][0]["after"],[1,0,0])
             self.assertEqual(three["totals"]["us"]["pending"],1)
+    def test_retired_records_cannot_reappear_from_stale_csv_or_payload(self):
+        from scripts.apple_retired_posts import RETIRED_POST_IDS
+        pid="9187717512217792694"
+        self.assertIn(pid,RETIRED_POST_IDS)
+        with tempfile.TemporaryDirectory() as d:
+            proof=Path(d)
+            with (proof/"apple-publication-status.csv").open("w") as f:
+                w=csv.writer(f)
+                w.writerow(["Blogger post ID","Article title","Article URL","Recovery / correction method"])
+                w.writerow(["post-"+pid,"Retired","","test"])
+                w.writerow(["post-1","Active","","test"])
+            for ident in (pid,"1"):
+                (proof/("apple-payload-"+ident+".js")).write_text("window.__EE_APPLE_STATIC_PAYLOAD__="+json.dumps({"postId":ident,"categories":[]})+";")
+            (proof/"apple-progress.json").write_text(json.dumps({"history":[{"id":pid,"country":"fr"}]}))
+            result=build(proof)
+            self.assertEqual([r["id"] for r in result["articles"]],["1"])
+            self.assertFalse(any(e["id"]==pid for e in result["history"]))
     def test_refresh_visible_feedback_and_cache_busting(self):
         html=(Path(__file__).resolve().parents[1]/"dashboard/apple-progress.html").read_text()
         start=html.index("function updatePublicationDelay(){")

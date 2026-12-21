@@ -20,6 +20,10 @@ from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_
 
 from apple_read_pilot import enrich_read_pilot, enforce_read_tracking, editorial_read_genres
 try:
+    from .apple_retired_posts import is_retired
+except ImportError:
+    from apple_retired_posts import is_retired
+try:
     from .apple_editorial_themes import enrich_editorial_themes, refresh_theme_labels
 except ImportError:
     from apple_editorial_themes import enrich_editorial_themes, refresh_theme_labels
@@ -154,7 +158,7 @@ def load_previous_recoveries(directory: Path, best: dict) -> int:
             raw = path.read_text(encoding="utf-8")
             payload = json.JSONDecoder().raw_decode(raw.split("window.__EE_APPLE_STATIC_PAYLOAD__=", 1)[1])[0]
             pid = str(payload.get("postId") or "")
-            if not pid.isdigit() or path.name != f"apple-payload-{pid}.js" or pid in best:
+            if not pid.isdigit() or path.name != f"apple-payload-{pid}.js" or pid in best or is_retired(pid):
                 continue
             identity = payload.get("identity") or {}
             if identity.get("level") != "INDEX_VERIFIED":
@@ -195,6 +199,8 @@ def write_publication_status(path, best, methods, published_at, archive_dir):
         writer = csv.writer(handle)
         writer.writerow(["Blogger post ID", "Article title", "Article URL", "Published status", "Resolved artists", "Apple artist IDs", "Listen", "Watch", "Read", "Recovery / correction method", "Export timestamp UTC", "Outstanding issues"])
         for pid in sorted(set(articles) | set(best), key=lambda p: (articles.get(p, {}).get("d", ""), p), reverse=True):
+            if is_retired(pid):
+                continue
             article = articles.get(pid, {})
             payload = best.get(pid, (None, {}))[1]
             subject = payload.get("subject") or {}
@@ -241,7 +247,7 @@ def main() -> int:
                 row_number = int(record.get("rowNumber") or 0)
                 generated_at = str(record.get("generatedAt") or "")
 
-                if not post_id.isdigit():
+                if not post_id.isdigit() or is_retired(post_id):
                     continue
 
                 payload = sanitize_payload(
@@ -546,6 +552,12 @@ def main() -> int:
 
     for pid, (rank, payload) in list(best.items()):
         best[pid] = (rank, rank_playlist_focus(payload))
+
+    # Final gate also covers recovery from stale article indexes and label feeds.
+    for pid in list(best):
+        if is_retired(pid):
+            best.pop(pid)
+            methods.pop(pid, None)
 
     # Audit all outgoing Apple music and movie links, including recovered ones.
     for _, payload in best.values():
