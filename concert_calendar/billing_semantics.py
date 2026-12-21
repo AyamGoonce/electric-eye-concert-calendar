@@ -197,6 +197,26 @@ def explicit_title_role_context(event: ConcertEvent) -> bool:
     return False
 
 
+def strip_matching_listing_date(value: str, event_date: str) -> str:
+    """Remove a delimited numeric listing stamp only if the date agrees."""
+    title = _clean(value)
+    match = re.fullmatch(
+        r"(?P<artist>.+?)\s+(?:I|\||•|·|[–—-])\s+"
+        r"(?P<day>\d{1,2})\.(?P<month>\d{1,2})\.(?P<year>\d{2}|\d{4})",
+        title,
+    )
+    if not match:
+        return title
+    year = match.group("year")
+    if len(year) == 2:
+        year = "20" + year
+    candidate_date = (
+        f"{int(year):04d}-{int(match.group('month')):02d}-"
+        f"{int(match.group('day')):02d}"
+    )
+    return match.group("artist").strip() if candidate_date == event_date[:10] else title
+
+
 def normalize_event_semantics(event):
     """Resolve explicit source semantics before dedup, content and state."""
     # A reviewed event-scoped title may explicitly preserve wording that
@@ -223,24 +243,13 @@ def normalize_event_semantics(event):
                 event.performers = _stable_unique([artist if _key(name) == _key(old) else name for name in event.performers])
 
     explicit_title_role_context(event)
-    # Source listing stamps such as "Artist I 14.11.26" identify the
-    # already-known event date. Require equality with that event's date.
-    listing_date = re.fullmatch(
-        r"(?P<artist>.+?)\s+(?:I|\|)\s+"
-        r"(?P<day>\d{1,2})\.(?P<month>\d{1,2})\.(?P<year>\d{2}|\d{4})",
-        _clean(event.headliner),
-    )
-    if listing_date:
-        year = listing_date.group("year")
-        if len(year) == 2:
-            year = "20" + year
-        candidate_date = (
-            f"{int(year):04d}-{int(listing_date.group('month')):02d}-"
-            f"{int(listing_date.group('day')):02d}"
-        )
-        if candidate_date == event.date[:10]:
-            _retain_original(event, event.headliner)
-            event.headliner = listing_date.group("artist").strip()
+    original_listing = _clean(event.headliner)
+    cleaned_listing = strip_matching_listing_date(original_listing, event.date)
+    if cleaned_listing != original_listing:
+        _retain_original(event, original_listing)
+        event.headliner = cleaned_listing
+        if _key(event.event_title) == _key(original_listing):
+            event.event_title = None
 
     original = event.headliner
     primary = _evidenced_headliner(event)
