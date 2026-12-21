@@ -88,6 +88,18 @@ class CurrentVerifiedMultiActRegressions(unittest.TestCase):
         self.assertEqual(["Apocalyptica"], result[0].co_headliners)
         self.assertEqual(["Majestica"], result[0].openers)
 
+    def test_mastodon_support_from_corroborated_announcement(self):
+        item = event("Mastodon", "2027-03-14", "L'Olympia Bruno Coquatrix")
+        resolve_artist_billings([item])
+        self.assertEqual("Mastodon", item.headliner)
+        self.assertEqual(["Monolord"], item.openers)
+        self.assertEqual(["Mastodon", "Monolord"], item.performers)
+        self.assertFalse(item.co_headliners)
+        self.assertEqual(["Monolord"], event_to_data(item)["o"])
+        other = event("Mastodon", "2027-03-15", "L'Olympia Bruno Coquatrix")
+        resolve_artist_billings([other])
+        self.assertIsNone(other.openers)
+
     def test_scoped_bill_does_not_apply_to_other_event_dates(self):
         item = event("Anthrax + Kerry King & Sacred Reich",
                      "2027-03-20", "L'Olympia Bruno Coquatrix")

@@ -385,6 +385,19 @@
       "venue": "Bataclan",
       "evidence": "Official Bataclan event https://www.bataclan.fr/evenement/reconstruction-tour_2027-05-18/ and Destiny Tourbooking confirm four Paris acts; Haywire excluded in France; fifth act unannounced.",
       "reviewDate": "2026-12-13"
+    },
+    "Mastodon": {
+      "artists": [
+        "Mastodon",
+        "Monolord"
+      ],
+      "openers": [
+        "Monolord"
+      ],
+      "eventDate": "2027-03-14",
+      "venue": "L'Olympia Bruno Coquatrix",
+      "evidence": "GDP's official 24 November 2026 announcement explicitly identifies Monolord as support (https://x.com/GDP/status/2125243051249471925); corroborated by Hard Rock Mag's Paris-specific announcement (https://www.hardrockmag.fr/mastodon-a-lolympia-le-14-mars-2027-monolord-en-premiere-partie/) and Blabbermouth's tour coverage (https://blabbermouth.net/news/mastodon-announces-march-april-2027-european-tour), which limits Green Lung to UK dates.",
+      "reviewDate": "2026-12-21"
     }
   },
   "reviewedDescriptions": {
