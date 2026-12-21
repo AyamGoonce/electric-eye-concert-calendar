@@ -1090,6 +1090,17 @@ def load_events_with_report(
         f"PHASE COMPLETE | deduplication | elapsed={max(0.0, time.perf_counter() - phase_started):.2f}s",
         flush=True,
     )
+    # Fresh explicit support evidence arrives from the independent daily
+    # research job. No network calls here and no change to physical identity.
+    from concert_calendar.lineup_research import apply_configured_evidence
+    lineup_additions = apply_configured_evidence(deduplicated_events)
+    for record in lineup_additions:
+        source_diagnostics.append({
+            "source_name": "Lineup enrichment",
+            "kind": "explicit_support_added",
+            **record,
+        })
+    print(f"LINEUP ENRICHMENT | applied={len(lineup_additions)}", flush=True)
     print("PHASE START | genre_processing", flush=True)
     genre_started = time.perf_counter()
     genre_report = enrich_event_genres(deduplicated_events)
