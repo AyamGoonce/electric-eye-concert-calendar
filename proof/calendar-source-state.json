@@ -961,20 +961,24 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
+            "genre": "Pop",
+            "genre_evidence": [
+              {
+                "raw": "Pop",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_explicit",
             "genre_public": "Pop",
-            "genre_source": "Immediately preceding verified public event 582babc2c2a78ba1",
-            "genres_public": [
-              "Pop"
-            ],
-            "headliner": "SAM QUEALY",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": null,
+            "headliner": "Sam Quealy",
             "identity_aliases": [
-              "SAM QUEALY – WORLD TOUR"
+              "SAM QUEALY – WORLD TOUR",
+              "Sam Quealy"
             ],
-            "image_source": null,
-            "image_url": null,
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/08/sam-quealy-concert-olympia-paris-Digitick-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -987,7 +991,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.aegpresents.fr/event/samquealy-worldtour/",
+            "ticket_url": "https://www.olympiahall.com/agenda/sam-quealy/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-08-28T09:17:24Z",
@@ -1464,16 +1468,26 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
-            "genre_public": "Hip-hop / Rap",
-            "genre_source": "Wikidata genre statements (P136)",
-            "genres_public": null,
+            "genre": "Pop, Rock",
+            "genre_evidence": [
+              {
+                "raw": "Pop, Rock",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Pop",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": [
+              "Pop",
+              "Rock / Indie / Punk"
+            ],
             "headliner": "ZED YUN PAVAROTTI",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "ZED YUN PAVAROTTI"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/05/zed-yun-pavarotti-concert-olympia-parisnom-artiste-concert-olympia-paris-352x440.png.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -1486,7 +1500,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://cartelconcerts-billetterie.tickandlive.com/reserver/zed-yun-pavarotti/162419",
+            "ticket_url": "https://www.olympiahall.com/agenda/zed-yun-pavarotti/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-08-20T11:02:59Z",
@@ -2485,19 +2499,27 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "event_context",
+            "genre": "Folk, Pop",
+            "genre_evidence": [
+              {
+                "raw": "Folk, Pop",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
             "genre_public": "Folk / Country",
-            "genre_source": "event_title_or_series",
-            "genres_public": null,
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": [
+              "Folk / Country",
+              "Pop"
+            ],
             "headliner": "Lizzy McAlpine",
             "identity_aliases": [
               "Lizzy McAlpine",
               "Lizzy McAlpine : The Over Country Tour"
             ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-09-24/7ade1135-ab8b-47ab-879b-051d1c3303a4.jpg?rect=276%2C0%2C1440%2C1440",
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/09/lizzy-mcalpine-concert-olympia-paris-352x440.png.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -2510,7 +2532,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://bit.ly/LizzyMcAlpine-AEG27",
+            "ticket_url": "https://www.olympiahall.com/agenda/lizzy-mcalpine/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-09-24T17:25:05Z",
@@ -3700,18 +3722,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
-            "genre_public": "Rock / Indie / Punk",
-            "genre_source": "Immediately preceding verified public event a50d24c893fc09b7",
-            "genres_public": [
-              "Rock / Indie / Punk"
+            "genre": "Rock",
+            "genre_evidence": [
+              {
+                "raw": "Rock",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
             ],
+            "genre_method": "source_mapping",
+            "genre_public": "Rock / Indie / Punk",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": null,
             "headliner": "The Flaming Lips",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "The Flaming Lips"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/the-flaming-lips-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -3724,7 +3751,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://bit.ly/TheFlamingLips-AEG27",
+            "ticket_url": "https://www.olympiahall.com/agenda/the-flaming-lips/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-16T13:23:59Z",
@@ -5614,8 +5641,13 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
+            "genre": "Rock",
+            "genre_evidence": [
+              {
+                "raw": "Rock",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
             "genre_method": "artist_mapping",
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Wikidata genre statements (P136)",
@@ -5624,8 +5656,8 @@
             "identity_aliases": [
               "DIIV"
             ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-12-11/9aa5e1d3-7be3-4dbd-b330-9dd732b2172c.jpg?rect=0%2C0%2C1080%2C1080",
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/diiv-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -5638,7 +5670,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://aeronef.fr/agenda/diiv",
+            "ticket_url": "https://www.olympiahall.com/agenda/diiv/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-10-28T20:21:41Z",
@@ -6091,18 +6123,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
+            "genre": "Indie / Folk",
+            "genre_evidence": [
+              {
+                "raw": "Indie / Folk",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
             "genre_method": "artist_mapping",
             "genre_public": "Folk / Country",
             "genre_source": "Electric Eye editorial classification — established recording artist",
             "genres_public": null,
             "headliner": "Kingfishr",
             "identity_aliases": [
-              "Kingfishr"
+              "KINGFISHR"
             ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-11-13/92982ebc-06b5-41b8-8993-709340805cfe.jpg?rect=292%2C0%2C1747%2C1747",
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/11/kingfishr-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -6115,7 +6152,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://bit.ly/Kingfishr-AEG27",
+            "ticket_url": "https://www.olympiahall.com/agenda/kingfishr/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-05T13:10:50Z",
@@ -6228,16 +6265,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
+            "genre": "Pop",
+            "genre_evidence": [
+              {
+                "raw": "Pop",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_explicit",
             "genre_public": "Pop",
-            "genre_source": "MusicBrainz artist tags",
+            "genre_source": "L’Olympia Bruno Coquatrix",
             "genres_public": null,
             "headliner": "Rachel Chinouriri",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "Rachel Chinouriri"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/rachel-chinouriri-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -6250,7 +6294,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://bit.ly/RachelChinouriri-AEG27",
+            "ticket_url": "https://www.olympiahall.com/agenda/rachel-chinouriri/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-10-16T15:52:33Z",
@@ -6586,18 +6630,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
-            "genre_public": "Metal / Hard Rock",
-            "genre_source": "Immediately preceding verified public event becf5dd8288a6ecf",
-            "genres_public": [
-              "Metal / Hard Rock"
+            "genre": "Metal / Hard Rock",
+            "genre_evidence": [
+              {
+                "raw": "Metal / Hard Rock",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
             ],
-            "headliner": "BRUCE DICKINSON",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "genre_method": "source_explicit",
+            "genre_public": "Metal / Hard Rock",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": null,
+            "headliner": "Bruce Dickinson",
+            "identity_aliases": [
+              "Bruce Dickinson"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2023/11/bruce-dickinson-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -6610,7 +6659,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://billetterie.aegpresents.fr/fr/manifestation/bruce-dickinson-billet/idmanif/676860/codtypadh/PRM/numadh/01/codeconf/promo01/adhonly",
+            "ticket_url": "https://www.olympiahall.com/agenda/bruce-dickinson/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-10-27T10:41:57Z",
@@ -6800,7 +6849,7 @@
           "state_identity": "4d4e3eefc7947982ec26055802bf459bd99034d473717365a6e368f814856acd"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "AEG Presents France"
     },
     "Accor Arena": {
@@ -11437,7 +11486,7 @@
           "state_identity": "0791fd02308344dabbfbacf0b567a566a1deecb5cb159a64b821dbcd240c2f00"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Accor Arena"
     },
     "Adidas Arena": {
@@ -12274,7 +12323,7 @@
           "state_identity": "b26877f7482ad5bf7258eb8bb88cd47ff5a792218c0125c59796095b7efc2a93"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Adidas Arena"
     },
     "Alhambra": {
@@ -14638,7 +14687,7 @@
           "state_identity": "9aeab491abd48561bf3028e64b027924386b93795c3b6ba7dc003c400559dc69"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Alhambra"
     },
     "Alias Production": {
@@ -15657,16 +15706,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
+            "genre": "Rock",
+            "genre_evidence": [
+              {
+                "raw": "Rock",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
             "genre_method": "artist_mapping",
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Wikidata genre statements (P136)",
             "genres_public": null,
             "headliner": "Tindersticks",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "tindersticks"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/04/tindersticks-concert-olympia-parisnom-artiste-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -15679,7 +15735,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://tix.to/TFRSI/ylsaa",
+            "ticket_url": "https://www.olympiahall.com/agenda/tindersticks/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-08-20T11:02:59Z",
@@ -15922,19 +15978,26 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
+            "genre": "Variété Internationale, Variété française",
+            "genre_evidence": [
+              {
+                "raw": "Variété Internationale, Variété française",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
             "genre_public": "Chanson Française / Variétés",
-            "genre_source": "Immediately preceding verified public event 61f2f7b9892046c6",
+            "genre_source": "L’Olympia Bruno Coquatrix",
             "genres_public": [
               "Chanson Française / Variétés",
               "Pop"
             ],
             "headliner": "Gildaa",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "Gildaa"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/05/gildaa-concert-olympia-parisnom-artiste-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -15947,7 +16010,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://tix.to/gildaa-olympiaSI/gzleb",
+            "ticket_url": "https://www.olympiahall.com/agenda/gildaa/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-08-20T11:02:59Z",
@@ -16011,16 +16074,26 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
-            "genres_public": null,
-            "headliner": "ANOHNI: Dark Blue",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "genre": "Folk, Pop",
+            "genre_evidence": [
+              {
+                "raw": "Folk, Pop",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Folk / Country",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": [
+              "Folk / Country",
+              "Pop"
+            ],
+            "headliner": "ANOHNI : Dark Blue",
+            "identity_aliases": [
+              "ANOHNI: Dark Blue"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/11/anohni-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -16033,7 +16106,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://tix.to/Anohni2027SI/guqbu",
+            "ticket_url": "https://www.olympiahall.com/agenda/anohni-dark-blue/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-12-04T12:11:19Z",
@@ -16053,16 +16126,26 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
-            "genres_public": null,
-            "headliner": "ANOHNI: Dark Blue",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "genre": "Folk, Pop",
+            "genre_evidence": [
+              {
+                "raw": "Folk, Pop",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Folk / Country",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": [
+              "Folk / Country",
+              "Pop"
+            ],
+            "headliner": "ANOHNI : Dark Blue",
+            "identity_aliases": [
+              "ANOHNI: Dark Blue"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/11/anohni-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -16075,7 +16158,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://tix.to/Anohni2027SI/qppdh",
+            "ticket_url": "https://www.olympiahall.com/agenda/anohni-dark-blue/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-12-04T12:11:19Z",
@@ -16323,17 +16406,30 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
-            "genres_public": null,
+            "genre": "Blues, Rock, Soul",
+            "genre_evidence": [
+              {
+                "raw": "Blues, Rock, Soul",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": [
+              "Jazz / Blues",
+              "R&B / Soul / Funk",
+              "Rock / Indie / Punk"
+            ],
             "headliner": "The Teskey Brothers",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
-            "openers": null,
+            "identity_aliases": [
+              "The Teskey Brothers"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/the-teskey-brothers-concert-olympia-paris-352x440.jpg.webp",
+            "openers": [
+              "Ocean Alley"
+            ],
             "performance_marker": null,
             "performers": null,
             "promoters": [
@@ -16345,7 +16441,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://tix.to/the-teskey-brothersSI/wsnjo",
+            "ticket_url": "https://www.olympiahall.com/agenda/the-teskey-brothers/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-03T10:37:28Z",
@@ -16365,16 +16461,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
+            "genre": "Folk",
+            "genre_evidence": [
+              {
+                "raw": "Folk",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
             "genre_public": "Folk / Country",
-            "genre_source": "Editorial review of established artist identity and musical style",
+            "genre_source": "L’Olympia Bruno Coquatrix",
             "genres_public": null,
             "headliner": "Agnes Obel",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "AGNES OBEL"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/09/agnes-obel-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -16387,7 +16490,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": null,
+            "ticket_url": "https://www.olympiahall.com/agenda/agnes-obel/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-09-09T08:42:36Z",
@@ -16407,16 +16510,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
+            "genre": "Folk",
+            "genre_evidence": [
+              {
+                "raw": "Folk",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
             "genre_public": "Folk / Country",
-            "genre_source": "Editorial review of established artist identity and musical style",
+            "genre_source": "L’Olympia Bruno Coquatrix",
             "genres_public": null,
             "headliner": "Agnes Obel",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "AGNES OBEL"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/09/agnes-obel-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -16429,7 +16539,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": null,
+            "ticket_url": "https://www.olympiahall.com/agenda/agnes-obel/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-19T11:49:28Z",
@@ -16721,7 +16831,7 @@
           "state_identity": "e9a0fbb1d5985cbb83c6e7dd1b876ee691de0c665b1a510177b4afc96f7c5e7c"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Alias Production"
     },
     "Azimuth Productions": {
@@ -16993,7 +17103,7 @@
           "state_identity": "17257d5ba04f5b94532dec5063cc23b558cc53e5a1c695ea935732b816a38bc5"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Azimuth Productions"
     },
     "Backstage By The Mill": {
@@ -18369,7 +18479,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Backstage By The Mill"
     },
     "Bal Chavaux": {
@@ -18648,7 +18758,7 @@
             "department": "93",
             "event_title": "Afterhours tour 2027 - quello che non c'è",
             "event_type": "concert",
-            "facebook_event_url": null,
+            "facebook_event_url": "https://www.facebook.com/events/1503565961394058/",
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
@@ -18665,11 +18775,13 @@
             "image_url": "https://dice-media.imgix.net/attachments/2026-04-20/2e420b42-a488-4cda-9eee-9a7f4e568d97.jpg?rect=0%2C315%2C2520%2C2520",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Afterhours"
+            ],
             "promoters": [
               "Persona Grata"
             ],
-            "raw_title": "Afterhours tour 2027 - quello che non c'è",
+            "raw_title": "AFTERHOURS",
             "series_name": null,
             "sold_out": false,
             "start_time": "19:30",
@@ -18929,7 +19041,9 @@
             "image_url": "https://balchavaux.fr/sites/balchavaux/files/styles/16x9_1920/public/import_billetterie/1037-field_illustration_id-1789029282.png?h=57024e64&itok=_6GshXoG",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "The Legendary Pink Dots"
+            ],
             "promoters": [
               "La Marbrerie"
             ],
@@ -19713,7 +19827,7 @@
             "department": "93",
             "event_title": null,
             "event_type": "concert",
-            "facebook_event_url": null,
+            "facebook_event_url": "https://www.facebook.com/events/1197364582796292/",
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
@@ -19721,15 +19835,17 @@
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Independent cached evidence: musicbrainz:a6aba45c-2f09-4e0e-82b3-bdcc0aa3aab0, wikidata:Q84358759",
             "genres_public": null,
-            "headliner": "En attendant Ana",
+            "headliner": "EN ATTENDANT ANA",
             "identity_aliases": [
-              "En attendant Ana"
+              "EN ATTENDANT ANA"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-11-29/edf0462b-0f46-41f4-b81a-02604ef43991.jpg?rect=0%2C465%2C3718%2C3718",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "EN ATTENDANT ANA"
+            ],
             "promoters": [
               "La Marbrerie"
             ],
@@ -19884,29 +20000,32 @@
             "co_headliners": null,
             "date": "2027-05-09",
             "department": "93",
-            "event_title": null,
+            "event_title": "Gonzaï Night : Thurston Moore group",
             "event_type": "concert",
-            "facebook_event_url": null,
+            "facebook_event_url": "https://www.facebook.com/events/1887377959176208",
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
+            "genre_method": "artist_mapping",
+            "genre_public": "Rock / Indie / Punk",
+            "genre_source": "Electric Eye editorial classification — established recording artist",
             "genres_public": null,
-            "headliner": "Gonzaï Night : Thurston Moore group",
+            "headliner": "Thurston Moore Group",
             "identity_aliases": [
-              "THURSTON MOORE GROUP"
+              "THURSTON MOORE GROUP",
+              "Gonzaï Night : Thurston Moore group"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-12-02/9bd879fe-fe12-4cde-bbe9-3da26c3d6043.jpg?rect=0%2C0%2C1080%2C1080",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Thurston Moore Group"
+            ],
             "promoters": [
               "La Marbrerie"
             ],
-            "raw_title": "Gonzaï Night : Thurston Moore group",
+            "raw_title": "Thurston Moore Group",
             "series_name": null,
             "sold_out": true,
             "start_time": "19:30",
@@ -19938,15 +20057,17 @@
             "genre_public": "Electronic",
             "genre_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
             "genres_public": null,
-            "headliner": "Merzbow + Vomir",
+            "headliner": "Merzbow + VOMIR",
             "identity_aliases": [
-              "Merzbow + Vomir"
+              "Merzbow + VOMIR"
             ],
             "image_source": "Bal Chavaux",
             "image_url": "https://balchavaux.fr/sites/balchavaux/files/styles/16x9_1920/public/import_billetterie/1153-field_illustration_id-1796296452.png?h=57024e64&itok=qkQNq5Y4",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Merzbow + VOMIR"
+            ],
             "promoters": [
               "La Marbrerie"
             ],
@@ -20126,13 +20247,17 @@
             "genres_public": null,
             "headliner": "John Bush",
             "identity_aliases": [
+              "John Bush",
+              "JOHN BUSH “CELEBRATING THE SONGS OF ANTHRAX 1993-2003",
               "JOHN BUSH “CELEBRATING THE SONGS OF ANTHRAX 1993-2003”"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-10-21/f5404cab-7785-4caa-a0aa-97ca2605693d.jpg?rect=0%2C0%2C2550%2C2550",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "John Bush"
+            ],
             "promoters": [
               "La Marbrerie"
             ],
@@ -20192,7 +20317,7 @@
           "state_identity": "b74e7c08910d66cef00d963f1e10c785e0992488601f165f0cc8bdb76000b0d8"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Bal Chavaux"
     },
     "Base Productions": {
@@ -20313,18 +20438,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
-            "genre_public": "Hip-hop / Rap",
-            "genre_source": "Immediately preceding verified public event 61185503b8df48e1",
-            "genres_public": [
-              "Hip-hop / Rap"
+            "genre": "Rap / Hip-Hop français",
+            "genre_evidence": [
+              {
+                "raw": "Rap / Hip-Hop français",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
             ],
+            "genre_method": "source_mapping",
+            "genre_public": "Hip-hop / Rap",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": null,
             "headliner": "LANDY",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "LANDY"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/09/landy-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -20337,7 +20467,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.base-productions.com/concerts/landy/",
+            "ticket_url": "https://www.olympiahall.com/agenda/landy/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-10-02T10:27:29Z",
@@ -20412,19 +20542,26 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
+            "genre": "Dancehall, Rap / Hip-Hop français",
+            "genre_evidence": [
+              {
+                "raw": "Dancehall, Rap / Hip-Hop français",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
             "genre_public": "Hip-hop / Rap",
-            "genre_source": "Immediately preceding verified public event 8c6b91377ab6c7ad",
+            "genre_source": "L’Olympia Bruno Coquatrix",
             "genres_public": [
               "Hip-hop / Rap",
               "Reggae / Dub / Ska"
             ],
-            "headliner": "YOUNG CHANG MC",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "headliner": "Young Chang MC",
+            "identity_aliases": [
+              "Young Chang MC"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/09/young-chang-mc-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -20437,7 +20574,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.base-productions.com/concerts/young-chang-mc/",
+            "ticket_url": "https://www.olympiahall.com/agenda/young-chang-mc/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-09-16T17:08:48Z",
@@ -21431,7 +21568,7 @@
           "state_identity": "707e4563cb44d14fd06c83ac37220cad835b0ecb71f20e0bbaf2c790c0ca471b"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Base Productions"
     },
     "Bataclan": {
@@ -23355,7 +23492,7 @@
           "state_identity": "ccfed868c351be14f25c5708f8b73366f0093c0ebf968bda68f3ee71184db23a"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Bataclan"
     },
     "Cabaret Sauvage": {
@@ -24439,7 +24576,7 @@
           "state_identity": "d25f998430bdbd55d555d641ae749048a1f06760789441fe6aee28dcd0e7a9cc"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Cabaret Sauvage"
     },
     "Café de la Danse": {
@@ -26002,7 +26139,7 @@
           "state_identity": "acfe382f0ce468458315c521309d323b028ff62098e1b7e1bfcc0f01d7fcb1cc"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Café de la Danse"
     },
     "Casino de Paris": {
@@ -27034,7 +27171,7 @@
           "state_identity": "908e6b0114a35298248e0acc7a1338bc31e399be3164ebfca5a03bb25c5e182d"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Casino de Paris"
     },
     "Corida": {
@@ -27401,16 +27538,26 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
+            "genre": "Folk, Pop",
+            "genre_evidence": [
+              {
+                "raw": "Folk, Pop",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
             "genre_public": "Folk / Country",
-            "genre_source": "Editorial review of established artist identity and musical style",
-            "genres_public": null,
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": [
+              "Folk / Country",
+              "Pop"
+            ],
             "headliner": "Jack Johnson",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "Jack Johnson"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/jack-johnson-concert-olympia-paris-352x440.png.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -27443,16 +27590,26 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
+            "genre": "Folk, Pop",
+            "genre_evidence": [
+              {
+                "raw": "Folk, Pop",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
             "genre_public": "Folk / Country",
-            "genre_source": "Editorial review of established artist identity and musical style",
-            "genres_public": null,
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": [
+              "Folk / Country",
+              "Pop"
+            ],
             "headliner": "Jack Johnson",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "Jack Johnson"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/jack-johnson-concert-olympia-paris-352x440.png.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -27522,7 +27679,7 @@
           "state_identity": "a152b45f230852730effc306675d42b2f745a3e9e506cdfc6f861f36d1502e8c"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Corida"
     },
     "DICE": {
@@ -28127,7 +28284,7 @@
           "state_identity": "8c9aad0e475087911f0973fea2061308222b78b22ae5baa867c01754fba977b7"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "File7"
     },
     "Garmonbozia": {
@@ -30135,7 +30292,10 @@
             "authoritative_billing": false,
             "category": null,
             "city": "Paris",
-            "co_headliners": null,
+            "co_headliners": [
+              "Deicide",
+              "Kataklysm"
+            ],
             "date": "2027-09-22",
             "department": "75",
             "event_title": null,
@@ -30147,22 +30307,29 @@
               {
                 "raw": "Dark / Metal",
                 "source": "Garmonbozia"
+              },
+              {
+                "raw": "Metal / Hard Rock",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
-            "genre_method": "source_mapping",
+            "genre_method": "source_explicit",
             "genre_public": "Metal / Hard Rock",
             "genre_source": "Garmonbozia",
             "genres_public": null,
             "headliner": "Cannibal Corpse",
             "identity_aliases": [
-              "CANNIBAL CORPSE"
+              "CANNIBAL CORPSE",
+              "Cannibal Corpse + Deicide & Kataklysm"
             ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiJo5B7IGuKVBS15AEl2mX2hPTrHu-5AwfmD9R2k8ahpjyH7zTQX9CB8TRiIF0tTOiK7jbdEuEGfm8eYIbUA3Nd9dt5YJro9_1tyVmSBu0foEHKaf260hq7pZ46w4fLr9AXoCWriXoef9fzAac-yFcSyAEGN12jck-l25v9xPaxFxICwGWq5IJRNr5Y/s72-w640-h426-c-rw/Cannibal%20Corpse22_03_2023E%CC%81lyse%CC%81e-MontmartreParis%2018_113.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": [
-              "Cannibal Corpse"
+              "Cannibal Corpse",
+              "Deicide",
+              "Kataklysm"
             ],
             "promoters": [
               "Garmonbozia"
@@ -30173,7 +30340,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://web.digitick.com/cannibal-corpse-concert-dark-metal-css5-garmonbozia-pg51-ei1146551.html",
+            "ticket_url": "https://www.olympiahall.com/agenda/cannibal-corpse/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-12-11T11:11:08Z",
@@ -30291,7 +30458,7 @@
           "state_identity": "96758d87facf9a2f648aa33d3484e895ab0edb9778c45c957558d75d93b34a70"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Garmonbozia"
     },
     "Glazart": {
@@ -30623,7 +30790,7 @@
           "state_identity": "72fdf2a3d86c798de81bb2c9d96b06aa98425c2c4aa59e0008b3581077482bdf"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Glazart"
     },
     "Gérard Drouot Productions": {
@@ -30646,16 +30813,22 @@
               {
                 "raw": "Rock",
                 "source": "Gérard Drouot Productions"
+              },
+              {
+                "raw": "Rock",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
             "genre_method": "source_mapping",
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Gérard Drouot Productions",
             "genres_public": null,
-            "headliner": "THE MUSICAL STORY OF ELVIS",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "headliner": "The Musical Story of Elvis",
+            "identity_aliases": [
+              "The Musical Story of Elvis"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2023/06/the-musical-story-of-elvis-affiche-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -30668,7 +30841,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.gdp.fr/fr/catalogue/the-musical-story-of-elvis-paris-2027-01-09",
+            "ticket_url": "https://www.olympiahall.com/agenda/the-musical-story-of-elvis/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-08-20T11:02:59Z",
@@ -31583,16 +31756,22 @@
               {
                 "raw": "Rock",
                 "source": "Gérard Drouot Productions"
+              },
+              {
+                "raw": "Folk",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
             "genre_method": "artist_mapping",
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Wikidata genre statements (P136)",
             "genres_public": null,
-            "headliner": "ART GARFUNKEL",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "headliner": "Art Garfunkel",
+            "identity_aliases": [
+              "Art Garfunkel"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/04/art-garfunkel-concert-paris-olympia-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -31605,7 +31784,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.gdp.fr/fr/catalogue/art-garfunkel-paris-2027-03-03",
+            "ticket_url": "https://www.olympiahall.com/agenda/art-garfunkel/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-10-27T09:08:57Z",
@@ -31677,10 +31856,14 @@
               {
                 "raw": "ML",
                 "source": "Gérard Drouot Productions"
+              },
+              {
+                "raw": "Metal / Hard Rock",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
-            "genre_method": null,
-            "genre_public": null,
+            "genre_method": "source_explicit",
+            "genre_public": "Metal / Hard Rock",
             "genre_source": "Gérard Drouot Productions",
             "genres_public": null,
             "headliner": "Mastodon",
@@ -31706,7 +31889,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.gdp.fr/fr/catalogue/mastodon-paris-2027-03-14",
+            "ticket_url": "https://www.olympiahall.com/agenda/mastodon/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-24T16:17:06Z",
@@ -31817,41 +32000,56 @@
             "authoritative_billing": false,
             "category": null,
             "city": "Paris",
-            "co_headliners": null,
+            "co_headliners": [
+              "Kerry King",
+              "Sacred Reich"
+            ],
             "date": "2027-03-19",
             "department": "75",
             "event_title": null,
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "ML",
+            "genre": "Metal / Hard Rock",
             "genre_evidence": [
+              {
+                "raw": "Metal / Hard Rock",
+                "source": "L’Olympia Bruno Coquatrix"
+              },
               {
                 "raw": "ML",
                 "source": "Gérard Drouot Productions"
               }
             ],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": "Gérard Drouot Productions",
+            "genre_method": "source_explicit",
+            "genre_public": "Metal / Hard Rock",
+            "genre_source": "L’Olympia Bruno Coquatrix",
             "genres_public": null,
-            "headliner": "ANTHRAX + KERRY KING",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "headliner": "Anthrax",
+            "identity_aliases": [
+              "ANTHRAX + KERRY KING & SACRED REICH",
+              "ANTHRAX + KERRY KING",
+              "Anthrax"
+            ],
+            "image_source": "Electric Eye concert review",
+            "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWBtRtvyuNwWjpBwwqJa3fmfhIiiFS0bPMgtFEeBUNll6yXlGWyBBgMZT8ParNUM58ZFMKWKwBMiZyk-trncO7EcU07mbqTNpofu8caw0O8HZwvR2UjQYM5ZPu4KMf66yGpZMyZPtojW_Nf8fbDiBLhvxB3dYcGx9KPr1DQ8CUkWKfiHTL0eLa3k7mGi8/s72-w640-h426-c-rw/Anthrax20260621HellfestClisson_27.JPG",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Anthrax",
+              "Kerry King",
+              "Sacred Reich"
+            ],
             "promoters": [
               "Gérard Drouot Productions"
             ],
-            "raw_title": null,
+            "raw_title": "ANTHRAX + KERRY KING & SACRED REICH",
             "series_name": null,
             "sold_out": false,
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.gdp.fr/fr/catalogue/anthrax-kerry-king-paris-2027-03-19",
+            "ticket_url": "https://www.olympiahall.com/agenda/anthrax-kerry-king-sacred-reich/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-25T17:09:56Z",
@@ -31925,14 +32123,20 @@
               {
                 "raw": "Rock",
                 "source": "Gérard Drouot Productions"
+              },
+              {
+                "raw": "Metal / Hard Rock",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
-            "genre_method": "source_mapping",
-            "genre_public": "Rock / Indie / Punk",
+            "genre_method": null,
+            "genre_public": null,
             "genre_source": "Gérard Drouot Productions",
             "genres_public": null,
             "headliner": "FOREIGNER",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "FOREIGNER"
+            ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgW080LtAEMSB8KvTFO0-goMwxxoJKqilZ6Y8u8TZ0v7aoX69tp-716zrqVWZFMaWYBv5q0YCM38qvgCQYPN24ca46YLAU_vk00pjrQhQyOYvObyxpecJaZVM71jif99eE6uTceqhZnBCzFEGUruBnZjzk_NOsGC-1v8JEQQNqB8rnytIRrMKZ4hon0pw/s72-w640-h426-c-rw/Foreigner04_10_2022Salle%20PleyelParis_18.jpg",
             "openers": null,
@@ -31947,7 +32151,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.gdp.fr/fr/catalogue/foreigner-paris-2027-04-16",
+            "ticket_url": "https://www.olympiahall.com/agenda/foreigner/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-09-04T11:34:41Z",
@@ -32272,6 +32476,10 @@
               {
                 "raw": "Pop-Rock",
                 "source": "Gérard Drouot Productions"
+              },
+              {
+                "raw": "Rock",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
             "genre_method": "source_mapping",
@@ -32279,7 +32487,9 @@
             "genre_source": "Gérard Drouot Productions",
             "genres_public": null,
             "headliner": "YES",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "YES"
+            ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgLYtO03fk6u8GWRWi1P3MKlFun2NRoaXCp2sjEqCDzC45HDbv075YVV4iCw338y9spejMJ4H8ZhmmBtIAYWEb8DugBmFSH73boISLsg3FyTwQwp1k3F1g-s_k9PbCJcn2JXoz-uji_IcVfKIDZBbOFxToSA7mMKCs4h4TwhxBgjdURhykvvpDyj5yThfA/s72-w640-h426-c-rw/Yes210524Salle%20PleyelParis%2008_82.jpg",
             "openers": null,
@@ -32294,7 +32504,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.gdp.fr/fr/catalogue/yes-paris-2027-05-20",
+            "ticket_url": "https://www.olympiahall.com/agenda/yes/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-08-20T11:02:59Z",
@@ -33036,16 +33246,22 @@
               {
                 "raw": "Jazz",
                 "source": "Gérard Drouot Productions"
+              },
+              {
+                "raw": "Jazz",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
             "genre_method": "source_mapping",
             "genre_public": "Jazz / Blues",
             "genre_source": "Gérard Drouot Productions",
             "genres_public": null,
-            "headliner": "DIANA KRALL",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "headliner": "Diana Krall",
+            "identity_aliases": [
+              "Diana Krall"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2023/02/diana-krall-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -33058,7 +33274,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.gdp.fr/fr/catalogue/diana-krall-paris-2027-10-15",
+            "ticket_url": "https://www.olympiahall.com/agenda/diana-krall/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-24T11:57:49Z",
@@ -33132,16 +33348,22 @@
               {
                 "raw": "Jazz",
                 "source": "Gérard Drouot Productions"
+              },
+              {
+                "raw": "Jazz",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
             "genre_method": "source_mapping",
             "genre_public": "Jazz / Blues",
             "genre_source": "Gérard Drouot Productions",
             "genres_public": null,
-            "headliner": "DIANA KRALL",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "headliner": "Diana Krall",
+            "identity_aliases": [
+              "Diana Krall"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2023/02/diana-krall-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -33154,7 +33376,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.gdp.fr/fr/catalogue/diana-krall-paris-2027-10-16",
+            "ticket_url": "https://www.olympiahall.com/agenda/diana-krall/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-24T11:57:49Z",
@@ -33632,7 +33854,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Gérard Drouot Productions"
     },
     "La Bellevilloise": {
@@ -34488,7 +34710,7 @@
           "state_identity": "1a7108976cce7334e0074a5d69cf2374d96349271205c9226cc3a627f48ce71f"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "La Bellevilloise"
     },
     "La Boule Noire": {
@@ -36641,7 +36863,7 @@
             "date": "2027-04-10",
             "department": "75",
             "event_title": null,
-            "event_type": null,
+            "event_type": "concert",
             "facebook_event_url": null,
             "festival_name": null,
             "genre": null,
@@ -36651,14 +36873,18 @@
             "genre_source": null,
             "genres_public": null,
             "headliner": "NO SEX LAST NIGHT",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "NO SEX LAST NIGHT"
+            ],
             "image_source": "La Boule Noire",
             "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/Photo-presse-1800x1800-@EmmaKraemer.jpg",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "NO SEX LAST NIGHT"
+            ],
             "promoters": null,
-            "raw_title": null,
+            "raw_title": "NO SEX LAST NIGHT",
             "series_name": null,
             "sold_out": false,
             "start_time": null,
@@ -37290,7 +37516,7 @@
           "state_identity": "50c6ed751addec3fc629859a4b7125b8763ae07680ad357d7454ca4a6071d864"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "La Boule Noire"
     },
     "La Cigale": {
@@ -41788,7 +42014,7 @@
           "state_identity": "6a7120bd0f5b9f36c0d105327e86569f56d3fd96fc8e90aff3654783348b0426"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "La Cigale"
     },
     "La Gaîté Lyrique": {
@@ -43048,7 +43274,7 @@
           "state_identity": "27918942fa4f4630752bd4631ae2a74887c7a67208f6770dd2f47657beefe874"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "La Gaîté Lyrique"
     },
     "La Machine du Moulin Rouge": {
@@ -43508,7 +43734,7 @@
             "date": "2027-03-07",
             "department": "75",
             "event_title": null,
-            "event_type": null,
+            "event_type": "concert",
             "facebook_event_url": null,
             "festival_name": null,
             "genre": null,
@@ -43525,7 +43751,9 @@
             "image_url": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/09/mmr-shotgun-banniere-1-1000x523.png",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Mannarino"
+            ],
             "promoters": null,
             "raw_title": "Mannarino",
             "series_name": null,
@@ -43959,8 +44187,8 @@
             "date": "2027-06-19",
             "department": "75",
             "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
+            "event_type": "concert",
+            "facebook_event_url": "https://www.facebook.com/events/1712622590523257/",
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
@@ -43976,7 +44204,9 @@
             "image_url": "https://www.lamachinedumoulinrouge.com/wp-content/uploads/2026/12/good-1000x523.png",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Static-X"
+            ],
             "promoters": null,
             "raw_title": "Static-X",
             "series_name": null,
@@ -44032,7 +44262,7 @@
           "state_identity": "a724ea797608d5cd60c751623b28356e0e485aad807fdd8edad89ae8d77b178a"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "La Machine du Moulin Rouge"
     },
     "La Maroquinerie": {
@@ -49231,7 +49461,7 @@
           "state_identity": "b98f020651af0910698e2db4911b874ac13c2dc6f5e2e146f643d935f9a66a2a"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "La Maroquinerie"
     },
     "La Seine Musicale": {
@@ -50673,7 +50903,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "La Seine Musicale"
     },
     "Le Dôme de Paris": {
@@ -51643,7 +51873,7 @@
           "state_identity": "42ce6ecc71b5a21cb3f8044d688005ffaf6a510841923ed24bcd66059bf44579"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Le Dôme de Paris"
     },
     "Le Grand Rex": {
@@ -52647,7 +52877,7 @@
           "state_identity": "245f36a78698f2f3b5d8b70b33302765c24288686196cf25b548027f0464af68"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Le Grand Rex"
     },
     "Le Hasard Ludique": {
@@ -53512,7 +53742,7 @@
           "state_identity": "9c6948672c6acc0e87bfaa95ccf3823323cb58cbc2577b71629873ceac4a9a24"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Le Hasard Ludique"
     },
     "Le Pop-Up du Label": {
@@ -55967,7 +56197,7 @@
           "state_identity": "e27dde1a324792d259f5948579632b6222c84dfc7f47d10ff1722d20c480d013"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Le Pop-Up du Label"
     },
     "Le Trabendo": {
@@ -56496,8 +56726,8 @@
             "date": "2027-02-04",
             "department": "75",
             "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
+            "event_type": "concert",
+            "facebook_event_url": "https://www.facebook.com/events/1526534685642442",
             "festival_name": null,
             "genre": "rock",
             "genre_evidence": [
@@ -56506,19 +56736,22 @@
                 "source": "Le Trabendo"
               }
             ],
-            "genre_method": "artist_mapping",
+            "genre_method": "source_mapping",
             "genre_public": "Rock / Indie / Punk",
-            "genre_source": "Official/current event description",
+            "genre_source": "Le Trabendo",
             "genres_public": null,
-            "headliner": "Tramhaus & Leroy Se Meurt",
+            "headliner": "TRAMHAUS",
             "identity_aliases": [
-              "Tramhaus"
+              "Tramhaus",
+              "Tramhaus & Leroy Se Meurt"
             ],
             "image_source": "Le Trabendo",
             "image_url": "https://www.letrabendo.net/wp-content/uploads/2026/06/Image-site-Trabendo-9-1500x844.jpg",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "TRAMHAUS"
+            ],
             "promoters": null,
             "raw_title": "Tramhaus & Leroy Se Meurt",
             "series_name": null,
@@ -56543,8 +56776,8 @@
             "date": "2027-02-06",
             "department": "75",
             "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
+            "event_type": "concert",
+            "facebook_event_url": "https://www.facebook.com/events/3076773512493351",
             "festival_name": null,
             "genre": "alternative-rock",
             "genre_evidence": [
@@ -56565,7 +56798,9 @@
             "image_url": "https://www.letrabendo.net/wp-content/uploads/2026/10/Image-site-Trabendo-19-1500x844.jpg",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "She Wants Revenge"
+            ],
             "promoters": null,
             "raw_title": "She Wants Revenge",
             "series_name": null,
@@ -58344,8 +58579,8 @@
             "date": "2027-04-29",
             "department": "75",
             "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
+            "event_type": "concert",
+            "facebook_event_url": "https://www.facebook.com/events/1708980040749949/",
             "festival_name": null,
             "genre": "pop",
             "genre_evidence": [
@@ -58366,7 +58601,9 @@
             "image_url": "https://www.letrabendo.net/wp-content/uploads/2026/11/Image-site-Trabendo-9-1500x844.jpg",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Bertrand Burgalat"
+            ],
             "promoters": null,
             "raw_title": "Bertrand Burgalat",
             "series_name": null,
@@ -59089,7 +59326,7 @@
           "state_identity": "5506502e4f187648c50c0a84cf3098fb7c9b9c853aee12c5a8edf8e086154200"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Le Trabendo"
     },
     "Le Trianon": {
@@ -62045,7 +62282,7 @@
           "state_identity": "c7d98a1ac4f3a24d62ae31c12e4e3c0e52d6cc7705a869963c7ece6d0a438341"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Le Trianon"
     },
     "Le Zénith Paris – La Villette": {
@@ -66813,7 +67050,7 @@
           "state_identity": "8b24a0b3948ec592a4568d2a06afb90b308e8d87b9a527b00dbd2e1ae2698069"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Le Zénith Paris – La Villette"
     },
     "Les Étoiles": {
@@ -67478,7 +67715,7 @@
           "state_identity": "5c17e917d53ff55441590b3c276d81eb562f4b31e31e629e057680730d462cb9"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Les Étoiles"
     },
     "Live Nation": {
@@ -68356,6 +68593,10 @@
               {
                 "raw": "Hip Hop / Rap",
                 "source": "Live Nation"
+              },
+              {
+                "raw": "Rap / Hip-Hop français",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
             "genre_method": "source_mapping",
@@ -68363,7 +68604,9 @@
             "genre_source": "Live Nation",
             "genres_public": null,
             "headliner": "Timar",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Timar"
+            ],
             "image_source": "Live Nation",
             "image_url": "https://dynamicmedia.livenationinternational.com/e/j/p/2bf9711e-aff5-4bb3-b383-de6695e9902c.jpg",
             "openers": null,
@@ -68374,11 +68617,11 @@
             ],
             "raw_title": null,
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/timar-billet/idmanif/677407/idtier/4827637",
+            "ticket_url": "https://www.olympiahall.com/agenda/timar/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-02T21:47:21Z",
@@ -69005,6 +69248,10 @@
               {
                 "raw": "Electronic",
                 "source": "Live Nation"
+              },
+              {
+                "raw": "Electro",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
             "genre_method": "source_explicit",
@@ -69012,9 +69259,11 @@
             "genre_source": "Live Nation",
             "genres_public": null,
             "headliner": "Trym",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "Trym"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/11/trym-concert-olympia-parisnom-artiste-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -69027,7 +69276,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/trym-billet/idmanif/679540/idtier/4827637",
+            "ticket_url": "https://www.olympiahall.com/agenda/trym/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-24T02:16:18Z",
@@ -69052,14 +69301,20 @@
               {
                 "raw": "Alternative and Indie",
                 "source": "Live Nation"
+              },
+              {
+                "raw": "Pop",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
-            "genre_method": "source_mapping",
-            "genre_public": "Rock / Indie / Punk",
+            "genre_method": null,
+            "genre_public": null,
             "genre_source": "Live Nation",
             "genres_public": null,
             "headliner": "Dominic Fike",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Dominic Fike"
+            ],
             "image_source": "Live Nation",
             "image_url": "https://dynamicmedia.livenationinternational.com/b/f/g/f43a6d01-fe3c-4967-83dd-f9e5db851dac.jpg",
             "openers": null,
@@ -69074,7 +69329,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/liste/comedy-tragedy-parody-dominic-fike-billet/idlist/6643/idtier/4827637",
+            "ticket_url": "https://www.olympiahall.com/agenda/dominic-fike/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-10-19T18:29:04Z",
@@ -70878,6 +71133,10 @@
               {
                 "raw": "Pop, Rock",
                 "source": "Live Nation"
+              },
+              {
+                "raw": "Pop, Rock",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
             "genre_method": "source_mapping",
@@ -70888,7 +71147,9 @@
               "Rock / Indie / Punk"
             ],
             "headliner": "Nessa Barrett",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Nessa Barrett"
+            ],
             "image_source": "Live Nation",
             "image_url": "https://dynamicmedia.livenationinternational.com/l/x/z/1a9b4b25-cab7-47ab-bcb9-222c8263bdd9.jpg",
             "openers": [
@@ -70905,7 +71166,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/liste/nessa-barrett-billet/idlist/6565/idtier/4827637",
+            "ticket_url": "https://www.olympiahall.com/agenda/nessa-barrett/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-09-29T09:55:45Z",
@@ -73367,6 +73628,10 @@
               {
                 "raw": "RnB / Soul",
                 "source": "Live Nation"
+              },
+              {
+                "raw": "RnB",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
             "genre_method": "source_mapping",
@@ -73374,7 +73639,9 @@
             "genre_source": "Live Nation",
             "genres_public": null,
             "headliner": "John Legend",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "John Legend"
+            ],
             "image_source": "Live Nation",
             "image_url": "https://dynamicmedia.livenationinternational.com/a/a/z/22810000-2db9-4bf7-8b1b-857998cb2607.jpg",
             "openers": null,
@@ -73389,7 +73656,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/liste/john-legend-billet/idlist/6655/idtier/4827637",
+            "ticket_url": "https://www.olympiahall.com/agenda/john-legend/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-12-01T17:30:13Z",
@@ -73414,6 +73681,10 @@
               {
                 "raw": "RnB / Soul",
                 "source": "Live Nation"
+              },
+              {
+                "raw": "RnB",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
             "genre_method": "source_mapping",
@@ -73421,7 +73692,9 @@
             "genre_source": "Live Nation",
             "genres_public": null,
             "headliner": "John Legend",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "John Legend"
+            ],
             "image_source": "Live Nation",
             "image_url": "https://dynamicmedia.livenationinternational.com/a/a/z/22810000-2db9-4bf7-8b1b-857998cb2607.jpg",
             "openers": null,
@@ -73436,7 +73709,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/liste/john-legend-billet/idlist/6655/idtier/4827637",
+            "ticket_url": "https://www.olympiahall.com/agenda/john-legend/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-12-04T13:34:03Z",
@@ -74034,6 +74307,10 @@
               {
                 "raw": "Pop, RnB / Soul",
                 "source": "Live Nation"
+              },
+              {
+                "raw": "Pop",
+                "source": "L’Olympia Bruno Coquatrix"
               }
             ],
             "genre_method": "source_mapping",
@@ -74044,7 +74321,9 @@
               "R&B / Soul / Funk"
             ],
             "headliner": "Lola Young",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Lola Young"
+            ],
             "image_source": "Live Nation",
             "image_url": "https://dynamicmedia.livenationinternational.com/h/p/c/8f36c521-3cd2-476b-b265-93fc653ca49e.jpg",
             "openers": null,
@@ -74059,7 +74338,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/liste/lola-young-billet/idlist/6765/idtier/4827637",
+            "ticket_url": "https://www.olympiahall.com/agenda/lola-young/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-30T10:35:57Z",
@@ -76997,7 +77276,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Live Nation"
     },
     "Los Production": {
@@ -77605,7 +77884,7 @@
           "state_identity": "10b5046bc7192c38a5f22bfa6d6552c7fd82bc1705f9661b0fcf1e4711fcc009"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Los Production"
     },
     "L’Olympia Bruno Coquatrix": {
@@ -79108,17 +79387,22 @@
             "genres_public": null,
             "headliner": "Mastodon",
             "identity_aliases": [
-              "Mastodon"
+              "MASTODON"
             ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBqJ_NNAiG8GvaUCCnD2SCR1h1ZdS2wRUurM0yYoQuNZ8QtMYTdOGb4nY4TrUHlsyCRU0IIOmQatXTraWspqwRZ0j7OyHGHsefChgD2EFm4gPU307qLWcyrL5m6s5Y0QUffHBGHEWvUGYKN4FBiyEezPX7kz-ZUxGDUkff0JMWObTrgszzh53NdUoaRA/s72-w640-h426-c-rw/Mastodon080622Salle%20PleyelParis_44.jpg",
-            "openers": null,
+            "openers": [
+              "Monolord"
+            ],
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Mastodon",
+              "Monolord"
+            ],
             "promoters": [
               "Gérard Drouot Productions"
             ],
-            "raw_title": null,
+            "raw_title": "MASTODON",
             "series_name": null,
             "sold_out": false,
             "start_time": null,
@@ -79240,26 +79524,26 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "ML",
+            "genre": "Metal / Hard Rock",
             "genre_evidence": [
-              {
-                "raw": "ML",
-                "source": "Gérard Drouot Productions"
-              },
               {
                 "raw": "Metal / Hard Rock",
                 "source": "L’Olympia Bruno Coquatrix"
+              },
+              {
+                "raw": "ML",
+                "source": "Gérard Drouot Productions"
               }
             ],
             "genre_method": "source_explicit",
             "genre_public": "Metal / Hard Rock",
-            "genre_source": "Gérard Drouot Productions",
+            "genre_source": "L’Olympia Bruno Coquatrix",
             "genres_public": null,
             "headliner": "Anthrax",
             "identity_aliases": [
+              "ANTHRAX + KERRY KING & SACRED REICH",
               "ANTHRAX + KERRY KING",
-              "Anthrax",
-              "ANTHRAX + KERRY KING & SACRED REICH"
+              "Anthrax"
             ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWBtRtvyuNwWjpBwwqJa3fmfhIiiFS0bPMgtFEeBUNll6yXlGWyBBgMZT8ParNUM58ZFMKWKwBMiZyk-trncO7EcU07mbqTNpofu8caw0O8HZwvR2UjQYM5ZPu4KMf66yGpZMyZPtojW_Nf8fbDiBLhvxB3dYcGx9KPr1DQ8CUkWKfiHTL0eLa3k7mGi8/s72-w640-h426-c-rw/Anthrax20260621HellfestClisson_27.JPG",
@@ -79273,7 +79557,7 @@
             "promoters": [
               "Gérard Drouot Productions"
             ],
-            "raw_title": "ANTHRAX + KERRY KING",
+            "raw_title": "ANTHRAX + KERRY KING & SACRED REICH",
             "series_name": null,
             "sold_out": false,
             "start_time": null,
@@ -83532,7 +83816,7 @@
           "state_identity": "969e86060bfbf69c27623ad1cfb4d34f5a06fde44def11821fe6e64804044054"
         }
       ],
-      "last_successful_at": "2026-12-21T00:27:37Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "L’Olympia Bruno Coquatrix"
     },
     "New Morning": {
@@ -86248,7 +86532,7 @@
           "state_identity": "15f6177c1bb725b36bb1d9f9bebedc1db0a0991ff746a259bacc025af276d208"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "New Morning"
     },
     "Nouveau Casino": {
@@ -86992,7 +87276,7 @@
           "state_identity": "b6291222780cff48081e6aefb17268c0cafc16f614c378b26bed7ffb276db8f5"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Nouveau Casino"
     },
     "On the RoaD Again / ORDA": {
@@ -87082,7 +87366,7 @@
           "state_identity": "baf16b1e0fb38384a2c95841644bf8b1aa09b90d4e5a7c88cb8321915371d2d1"
         }
       ],
-      "last_successful_at": "2026-12-21T00:27:37Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "On the RoaD Again / ORDA"
     },
     "Persona Grata": {
@@ -88445,7 +88729,7 @@
           "state_identity": "ed00cbfbaea9e2243c56a3210ff6c2e1f2aff9315c913ff5d1ff53d0c596e79c"
         }
       ],
-      "last_successful_at": "2026-12-21T00:27:37Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Persona Grata"
     },
     "Petit Bain": {
@@ -90004,7 +90288,7 @@
           "state_identity": "05aba48b57093eaf7ca5a22bf67e185c0ae09f9c376bfe45003a2d493b9a5937"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Petit Bain"
     },
     "Plénitude Arena": {
@@ -90654,7 +90938,7 @@
           "state_identity": "5519fa10dcaf536ce3f152137b781a0f78ca010070a4f4b772ac15ebdbd6ad60"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Plénitude Arena"
     },
     "Point Éphémère": {
@@ -91614,7 +91898,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Point Éphémère"
     },
     "Radical Production": {
@@ -92606,12 +92890,12 @@
           "state_identity": "10f5008cd9e90ce8b8d8ea477bc5e6799d1cc88d7cf683b7329f67bd9e110628"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Radical Production"
     },
     "Rock en Seine": {
       "events": [],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Rock en Seine"
     },
     "Salle Pleyel": {
@@ -96181,7 +96465,7 @@
           "state_identity": "f5c12e948f2e3ff6d86869592dac086d4e5221fcc624c9e14f1e3754f923f599"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Salle Pleyel"
     },
     "Stade de France": {
@@ -97177,7 +97461,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Stade de France"
     },
     "Sunset/Sunside": {
@@ -105720,7 +106004,7 @@
           "state_identity": "52ccc4701545affc9eca1dd3d92768ace1bd79df699f0b8c0d737ab9721ddaeb"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Sunset/Sunside"
     },
     "Supersonic": {
@@ -110271,7 +110555,7 @@
           "state_identity": "e6bfc357b4055091699757db7bcc3a4725152866e3bb65bf27de71fb0e269753"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Supersonic"
     },
     "U-Turn Touring": {
@@ -110326,7 +110610,7 @@
           "state_identity": "18f75479f16e8020c8a62da7d4eee79a00f21d63912fc044a5ec7aff2f0d45db"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "U-Turn Touring"
     },
     "Vedettes": {
@@ -110816,11 +111100,16 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
+            "genre": "Folk, Pop",
+            "genre_evidence": [
+              {
+                "raw": "Folk, Pop",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
             "genre_public": "Folk / Country",
-            "genre_source": "Immediately preceding verified public event 3b338bbe20dd555a",
+            "genre_source": "L’Olympia Bruno Coquatrix",
             "genres_public": [
               "Folk / Country",
               "Pop"
@@ -110845,7 +111134,7 @@
             "start_time": "19:30",
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://dice.fm/partner/point-ephemere/event/ry6yyr-scaler-30th-nov-point-ephmre-paris",
+            "ticket_url": "https://www.olympiahall.com/agenda/eivor/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-08-20T11:02:59Z",
@@ -111497,7 +111786,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Vedettes"
     },
     "VeryShow": {
@@ -112156,18 +112445,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
-            "genre_public": "Pop",
-            "genre_source": "Immediately preceding verified public event 6e5c14d4bf6583fc",
-            "genres_public": [
-              "Pop"
+            "genre": "Variété Internationale",
+            "genre_evidence": [
+              {
+                "raw": "Variété Internationale",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
             ],
-            "headliner": "JAKOV JOZINOVIC",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "genre_method": "source_mapping",
+            "genre_public": "Pop",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": null,
+            "headliner": "Jakov Jozinovic",
+            "identity_aliases": [
+              "JAKOV JOZINOVIC"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/jakov-jozinovic-concert-olympia-paris-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -112180,7 +112474,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "http://bit.ly/JakovJozinovic_Paris27",
+            "ticket_url": "https://www.olympiahall.com/agenda/jakov-jozinovic/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-10-26T13:14:55Z",
@@ -113130,18 +113424,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
-            "genre_public": "Rock / Indie / Punk",
-            "genre_source": "Immediately preceding verified public event 81bad6750e422f39",
-            "genres_public": [
-              "Rock / Indie / Punk"
+            "genre": "Rock",
+            "genre_evidence": [
+              {
+                "raw": "Rock",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
             ],
-            "headliner": "PALAYE ROYALE",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "genre_method": "source_mapping",
+            "genre_public": "Rock / Indie / Punk",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": null,
+            "headliner": "Palaye Royale",
+            "identity_aliases": [
+              "PALAYE ROYALE"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2024/07/palaye-royale-concert-olympia-paris-1-352x440.jpg.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -113154,7 +113453,7 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://bit.ly/PalayeRoyale_Paris27",
+            "ticket_url": "https://www.olympiahall.com/agenda/palaye-royale/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-10-02T12:57:28Z",
@@ -113398,18 +113697,29 @@
             "co_headliners": null,
             "date": "2027-06-14",
             "department": "75",
-            "event_title": null,
+            "event_title": "A Rory Gallagher Celebration",
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
-            "genres_public": null,
-            "headliner": "JOE BONAMASSA",
-            "identity_aliases": null,
+            "genre": "Blues, Rock",
+            "genre_evidence": [
+              {
+                "raw": "Blues, Rock",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Jazz / Blues",
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": [
+              "Jazz / Blues",
+              "Rock / Indie / Punk"
+            ],
+            "headliner": "Joe Bonamassa",
+            "identity_aliases": [
+              "A Rory Gallagher Celebration starring Joe Bonamassa",
+              "JOE BONAMASSA"
+            ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4_12tLIaxoyx6sk2WnTrmwvwHRXmiVv8zY2OGk2KqInjX7grwZefeFN8eL7_iKVWRLewkEdsS2vTElS2afc-1_hsRQpX7VjOEyEk2Shd-HCyenXl24eG7d-Me_X-3nN15Cr7Jyz2OeFxGkoXEKR7zhxD4P42otYZQ0dR9efFJuPfp7gj-jvyUbE5UE2c/s72-w640-h426-c-rw/Joe%20Bonamassa20260425La%20Seine%20MusicaleBoulogne-Billancourt_19.JPG",
             "openers": null,
@@ -113418,13 +113728,13 @@
             "promoters": [
               "VeryShow"
             ],
-            "raw_title": null,
+            "raw_title": "A Rory Gallagher Celebration starring Joe Bonamassa",
             "series_name": null,
             "sold_out": false,
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "http://bit.ly/JoeBonamassa_Paris27",
+            "ticket_url": "https://www.olympiahall.com/agenda/a-rory-gallagher-celebration-starring-joe-bonamassa/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
           "first_seen": "2026-11-30T10:35:57Z",
@@ -114355,7 +114665,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "VeryShow"
     },
     "Zouave": {
@@ -115019,7 +115329,7 @@
           "state_identity": "e96c1d0fda86f8b9579182bfbfd454bea279d4a77166c480a7de5ee0cbc18b54"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Zouave"
     },
     "Élysée Montmartre": {
@@ -115805,7 +116115,7 @@
             "date": "2027-03-06",
             "department": "75",
             "event_title": "VIVE LA FÊTE + POTOCHKINE",
-            "event_type": null,
+            "event_type": "concert",
             "facebook_event_url": null,
             "festival_name": null,
             "genre": null,
@@ -115814,8 +116124,9 @@
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "mapped_bill_artists",
             "genres_public": null,
-            "headliner": "Vive la Fête",
+            "headliner": "Vive La Fête",
             "identity_aliases": [
+              "Vive La Fête",
               "VIVE LA FÊTE + POTOCHKINE",
               "Vive La Fête, Potochkine & Guest"
             ],
@@ -115824,11 +116135,11 @@
             "openers": null,
             "performance_marker": null,
             "performers": [
-              "Vive la Fête",
+              "Vive La Fête",
               "POTOCHKINE"
             ],
             "promoters": null,
-            "raw_title": "VIVE LA FÊTE + POTOCHKINE",
+            "raw_title": "Vive La Fête",
             "series_name": null,
             "sold_out": false,
             "start_time": "18:30",
@@ -116458,7 +116769,7 @@
             "date": "2027-04-13",
             "department": "75",
             "event_title": "EMMA RUTH RUNDLE + CINDER WELL",
-            "event_type": null,
+            "event_type": "concert",
             "facebook_event_url": null,
             "festival_name": null,
             "genre": null,
@@ -116469,8 +116780,8 @@
             "genres_public": null,
             "headliner": "Emma Ruth Rundle",
             "identity_aliases": [
-              "EMMA RUTH RUNDLE + CINDER WELL",
               "Emma Ruth Rundle",
+              "EMMA RUTH RUNDLE + CINDER WELL",
               "Emma Ruth Rundle & Cinder Well"
             ],
             "image_source": "Élysée Montmartre",
@@ -116482,7 +116793,7 @@
               "Cinder Well"
             ],
             "promoters": null,
-            "raw_title": "EMMA RUTH RUNDLE + CINDER WELL",
+            "raw_title": "Emma Ruth Rundle",
             "series_name": null,
             "sold_out": false,
             "start_time": "18:30",
@@ -117110,7 +117421,7 @@
             "date": "2027-10-17",
             "department": "75",
             "event_title": null,
-            "event_type": null,
+            "event_type": "concert",
             "facebook_event_url": null,
             "festival_name": null,
             "genre": null,
@@ -117121,13 +117432,16 @@
             "genres_public": null,
             "headliner": "The Mission",
             "identity_aliases": [
+              "The Mission",
               "THE MISSION + GUEST"
             ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhXyQH9sDtSIq8apWJ-mIQCL26ypFRSpzi7RMoL_f9yE4fHnA3wZsuCG8OH5XmLivwCuKcvoQoeH7_kbqovHFy-TvSIUSHURmHGt0UN-v2f0YQ-Qwr-sV8Uem7viB7u6QU-Ga5y0Uft0F7r/s72-c-rw/The+Mission16112017_2.jpg",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "The Mission"
+            ],
             "promoters": null,
             "raw_title": "The Mission",
             "series_name": null,
@@ -117322,10 +117636,10 @@
           "state_identity": "b17be160cdf51b4b9dd4e4a2222d2a7356891f0f4c960b7279f9780ee487eb97"
         }
       ],
-      "last_successful_at": "2026-12-21T01:47:12Z",
+      "last_successful_at": "2026-12-21T08:01:42Z",
       "source_name": "Élysée Montmartre"
     }
   },
-  "updated_at": "2026-12-21T01:47:12Z",
+  "updated_at": "2026-12-21T08:01:42Z",
   "version": 1
 }
