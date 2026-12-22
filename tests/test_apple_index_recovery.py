@@ -194,7 +194,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
     def test_reviewed_articles_replace_wrong_ready_and_reuse_catalogues(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS
         from urllib.parse import urlparse, parse_qs
-        names = {"20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel"}
+        names = {"571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel"}
         calls = []
         def fetch(url):
             aid = parse_qs(urlparse(url).query)["id"][0]
@@ -209,6 +209,12 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(set(calls), set(names))
         self.assertEqual(len(calls), len(names))
         self.assertEqual(REVIEWED_ARTIST_IDS["wildhearts"], "5046417")
+        self.assertEqual(REVIEWED_ARTIST_IDS["uncle acid and the deadbeats"], "571069809")
+        self.assertEqual(REVIEWED_ARTIST_IDS["uncle acid the deadbeats"], "571069809")
+        for pid in ("4142856482248036021", "4243243810146613459", "95078631046937549"):
+            self.assertEqual(result[pid]["subject"]["primaryArtists"], ["Uncle Acid and the Deadbeats"])
+            self.assertEqual({i["appleArtistId"] for i in result[pid]["categories"][0]["items"]}, {"571069809"})
+        self.assertEqual(calls.count("571069809"), 1)
         self.assertEqual({i["appleArtistId"] for i in result[wrong_pid]["categories"][0]["items"]}, {"5046417", "530308904"})
         morbid = result["669326903085124859"]
         self.assertEqual(morbid["subject"]["primaryArtists"], ["I Am Morbid"])

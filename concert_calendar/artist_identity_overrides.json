@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "aliases": {
+    "Uncle Acid & The Deadbeats": "Uncle Acid and the Deadbeats",
     "High Llamas": "The High Llamas",
     "Dead Daisies": "The Dead Daisies",
     "Smashing Pumpkins": "The Smashing Pumpkins",
@@ -189,6 +190,13 @@
     "Cavalera"
   ],
   "artists": {
+    "Uncle Acid and the Deadbeats": {
+      "appleArtistId": "571069809",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Verified Apple Music France artist catalogue: Uncle Acid & The Deadbeats (571069809); Shapes Of Midnight, Blood Lust, Nell' ora blu and The Night Creeper confirmed by exact artist-ID lookup."
+      ]
+    },
     "Madonna": {
       "appleArtistId": "20044",
       "appleIdentityConfidence": "HIGH",
@@ -3157,6 +3165,42 @@
     }
   },
   "articleOverrides": {
+    "4142856482248036021": {
+      "primaryArtists": [
+        "Uncle Acid and the Deadbeats"
+      ],
+      "identityEvidence": [
+        "Electric Eye article and canonical artist index association; verified Apple Music France artist ID 571069809"
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/09/uncle-acid-bring-shapes-of-midnight-to.html",
+        "title": "Uncle Acid Bring Shapes of Midnight to Paris"
+      }
+    },
+    "4243243810146613459": {
+      "primaryArtists": [
+        "Uncle Acid and the Deadbeats"
+      ],
+      "identityEvidence": [
+        "Electric Eye article and canonical artist index association; verified Apple Music France artist ID 571069809"
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/06/uncle-acid-and-deadbeats-hellfest.html",
+        "title": "Uncle Acid and the Deadbeats @ Hellfest, Clisson - June 18th, 2026"
+      }
+    },
+    "95078631046937549": {
+      "primaryArtists": [
+        "Uncle Acid and the Deadbeats"
+      ],
+      "identityEvidence": [
+        "Electric Eye article and canonical artist index association; verified Apple Music France artist ID 571069809"
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2025/01/uncle-acid-and-deadbeats-alhambra-paris.html",
+        "title": "Uncle Acid and the Deadbeats @ Alhambra, Paris - January 16th, 2025"
+      }
+    },
     "5790701607339442535": {
       "primaryArtists": ["Madonna"],
       "excludedArtists": ["School Is"],
