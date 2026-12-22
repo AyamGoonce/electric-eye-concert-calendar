@@ -184,6 +184,13 @@ def build_venue_index(
 
         # Internal lifecycle information is useful to the renderer but venue
         # category/type remains deliberately non-public for now.
+        # Optional presentation overrides do not change canonical venue keys,
+        # event IDs, or existing venue URLs.
+        if source.get("display_name"):
+            record["displayName"] = source["display_name"]
+        if source.get("map_zoom"):
+            record["mapZoom"] = source["map_zoom"]
+
         if source.get("status"):
             record["status"] = source["status"]
 

@@ -113,7 +113,9 @@ VENUE_ALIASES = {
     "festival clash salle gaveau": "Salle Gaveau",
     "salle gaveau": "Salle Gaveau",
     "stade de france": "Stade de France",
+    # Separate rooms: keep the original club key stable for event IDs and links.
     "supersonic": "Supersonic",
+    "supersonic club": "Supersonic",
     "supersonic records": "Supersonic Records",
     "new morning": "New Morning",
     "nouveau casino": "Nouveau Casino",
@@ -233,6 +235,7 @@ VENUE_GEOGRAPHY = {
     "Théâtre Claude Debussy": ("Maisons-Alfort", "94"),
     # Verified by the first-party venue scrapers' structured event records.
     "Supersonic": ("Paris", "75"),
+    "Supersonic Records": ("Paris", "75"),
     "Le Zénith Paris – La Villette": ("Paris", "75"),
 
     "Le Forum": ("Vauréal", "95"),

@@ -67,8 +67,9 @@
       .map(function (name) {
         var source = raw[name] || {};
         return {
-          name: source.name || name,
+          name: source.displayName || source.name || name,
           slug: slug(source.name || name),
+          mapZoom: source.mapZoom || 15,
           city: source.city || "",
           department: source.department || "",
           address: source.address || "",
@@ -564,7 +565,7 @@
 
         if (!map || !marker) return;
 
-        map.flyTo([record.lat, record.lng], 15, {
+        map.flyTo([record.lat, record.lng], record.mapZoom, {
           duration: 0.6
         });
 

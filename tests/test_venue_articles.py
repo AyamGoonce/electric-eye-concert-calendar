@@ -78,6 +78,43 @@ class VenueArticleAssociationTests(unittest.TestCase):
         self.assertEqual(1, len(result["Le Bateau Phare"]))
         self.assertIn("@ Batofar", result["Le Bateau Phare"][0]["title"])
 
+    def test_supersonic_rooms_resolve_separately_and_map(self):
+        from concert_calendar.venue_index import build_venue_index
+
+        entries = [
+            entry("Flurp @ Supersonic (Club), Paris – December 21st, 2026",
+                  "https://www.electriceyerock.com/club.html",
+                  labels=["Concert Review", "Supersonic"]),
+            entry("Band @ Supersonic Records, Paris – December 1st, 2026",
+                  "https://www.electriceyerock.com/records.html",
+                  labels=["Concert Review", "Supersonic", "Supersonic Records"]),
+            entry("Another Band @ Supersonic Club, Paris – December 2nd, 2026",
+                  "https://www.electriceyerock.com/club2.html"),
+        ]
+        articles, diagnostics = build_venue_article_associations(
+            entries, include_diagnostics=True,
+        )
+        self.assertEqual(2, len(articles["Supersonic"]))
+        self.assertEqual(1, len(articles["Supersonic Records"]))
+        self.assertEqual([], diagnostics["unresolvedReviews"])
+        self.assertEqual([], diagnostics["resolvedOutsideRegistry"])
+
+        index = build_venue_index([], articles=articles)
+        club = index["Supersonic"]
+        records = index["Supersonic Records"]
+        self.assertEqual("Supersonic", club["name"])
+        self.assertEqual("Supersonic (Club)", club["displayName"])
+        self.assertIn("supersonic club", club["aliases"])
+        self.assertNotIn("supersonic club", records.get("aliases", []))
+        self.assertTrue(club["mapReady"])
+        self.assertTrue(records["mapReady"])
+        self.assertNotEqual((club["lat"], club["lng"]),
+                            (records["lat"], records["lng"]))
+        self.assertEqual("9 rue Biscornet, 75012 Paris", club["address"])
+        self.assertEqual("9 bis rue Biscornet, 75012 Paris", records["address"])
+        self.assertEqual(18, club["mapZoom"])
+        self.assertEqual(18, records["mapZoom"])
+
     def test_non_review_is_ignored(self):
         entries = [
             entry(

@@ -102,6 +102,18 @@ class VenueIndexTests(unittest.TestCase):
             "2222222222222222",
         )
 
+    def test_supersonic_calendar_rooms_keep_separate_canonical_keys(self):
+        events = [
+            self.event("Supersonic", event_id="club"),
+            self.event("Supersonic (club)", event_id="club-alias"),
+            self.event("Supersonic Records", event_id="records"),
+        ]
+        index, diagnostics = build_venue_index(events, include_diagnostics=True)
+        self.assertEqual(2, len(index["Supersonic"]["events"]))
+        self.assertEqual(1, len(index["Supersonic Records"]["events"]))
+        self.assertNotIn("Supersonic (club)", index)
+        self.assertEqual([], diagnostics["unknownEventVenues"])
+
     def test_venue_without_upcoming_events_is_still_present(self):
         metadata = {
             "Bataclan": {

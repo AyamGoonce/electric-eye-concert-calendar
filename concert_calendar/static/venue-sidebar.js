@@ -46,7 +46,7 @@
   }
 
   function venueHref(record) {
-    return "/p/venues.html#venue-" + slug(record.name);
+    return "/p/venues.html#venue-" + slug(record.canonicalName || record.name);
   }
 
   function currentVenue(raw) {
@@ -66,7 +66,9 @@
           normalizeUrl(articles[j].url) === current
         ) {
           return {
-            name: source.name || names[i],
+            name: source.displayName || source.name || names[i],
+            canonicalName: source.name || names[i],
+            mapZoom: source.mapZoom || 15,
             address: source.address || "",
             city: source.city || "",
             lat: source.lat,
@@ -133,7 +135,7 @@
       dragging: true,
       zoomControl: true,
       attributionControl: true
-    }).setView([record.lat, record.lng], 15);
+    }).setView([record.lat, record.lng], record.mapZoom);
 
     L.tileLayer(
       "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
