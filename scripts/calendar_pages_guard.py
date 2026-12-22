@@ -1,6 +1,6 @@
 """Protect calendar publication without blocking independent Apple publishers.
 
-Only exact files owned by the recommendation exporters may advance the
+Only exact files owned by the Apple exporters and dashboard may advance the
 publication baseline. All other changes (including the calendar's shared
 content index, pointers, routes and state) remain fail-closed. Pushes are
 ordinary fast-forward pushes; a race is retried only for disjoint changes.
@@ -15,6 +15,9 @@ from pathlib import Path
 
 
 APPLE_FILES = {
+    # The independent Apple dashboard workflow publishes these two files only.
+    "proof/apple-progress.json",
+    "proof/apple-progress.html",
     "proof/apple-payload-manifest.json",
     "proof/apple-recovery-queue.json",
     "proof/apple-cross-media-queue.json",

@@ -1,6 +1,7 @@
 name: Update Electric Eye Concert Calendar
 
 on:
+  # 2026-12-22: retry venue publication with independent Apple dashboard ownership guarded.
   # 2026-12-22: publish distinct Supersonic Club and Records venue maps.
   # 2026-12-17: publish validated AEG, Trabendo and Olympia lineup extraction fixes.
   # 2026-12-16: publish validated two-level genre browsing and verified calendar details.
