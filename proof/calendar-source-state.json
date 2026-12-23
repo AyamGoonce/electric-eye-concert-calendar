@@ -457,7 +457,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "ROCK / METAL",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-01-26",
@@ -466,18 +466,26 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
-            "genre_public": "Rock / Indie / Punk",
-            "genre_source": "MusicBrainz artist tags",
-            "genres_public": null,
+            "genre": "ROCK / METAL",
+            "genre_evidence": [
+              {
+                "raw": "ROCK / METAL",
+                "source": "Alhambra"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Metal / Hard Rock",
+            "genre_source": "Alhambra",
+            "genres_public": [
+              "Metal / Hard Rock",
+              "Rock / Indie / Punk"
+            ],
             "headliner": "Dead Poet Society",
             "identity_aliases": [
               "DEAD POET SOCIETY"
             ],
-            "image_source": "Bataclan",
-            "image_url": "https://bataclan-medias.s3.eu-west-3.amazonaws.com/list_1080_x_1080_680a3ad796.jpg",
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2606301044330.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -3030,7 +3038,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Rock",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-03-18",
@@ -3039,8 +3047,12 @@
             "event_type": "Alternative",
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Alternative",
+            "genre": "Rock",
             "genre_evidence": [
+              {
+                "raw": "Rock",
+                "source": "Alhambra"
+              },
               {
                 "raw": "Alternative",
                 "source": "Backstage By The Mill"
@@ -3048,14 +3060,14 @@
             ],
             "genre_method": "source_mapping",
             "genre_public": "Rock / Indie / Punk",
-            "genre_source": "Backstage By The Mill",
+            "genre_source": "Alhambra",
             "genres_public": null,
             "headliner": "South Arcade",
             "identity_aliases": [
               "SOUTH ARCADE"
             ],
-            "image_source": "Backstage By The Mill",
-            "image_url": "https://www.backstage-btm.com/wp-content/uploads/2026/06/LEAD-e1781694008343.jpg",
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2607151107300.png",
             "openers": [
               "des dates majeures, notamment"
             ],
@@ -6836,7 +6848,7 @@
           "state_identity": "4d4e3eefc7947982ec26055802bf459bd99034d473717365a6e368f814856acd"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "AEG Presents France"
     },
     "Accor Arena": {
@@ -10469,13 +10481,17 @@
             "genre_source": "Accor Arena",
             "genres_public": null,
             "headliner": "VIANNEY",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "VIANNEY"
+            ],
             "image_source": "Accor Arena",
             "image_url": "https://www.accorarena.com/uploads/aha/originals/7d82713f-5db6-47eb-b211-4e5d745ce4b1.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Zouave"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -10514,13 +10530,17 @@
             "genre_source": "Accor Arena",
             "genres_public": null,
             "headliner": "VIANNEY",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "VIANNEY"
+            ],
             "image_source": "Accor Arena",
             "image_url": "https://www.accorarena.com/uploads/aha/originals/7d82713f-5db6-47eb-b211-4e5d745ce4b1.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Zouave"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -11417,7 +11437,7 @@
           "state_identity": "0791fd02308344dabbfbacf0b567a566a1deecb5cb159a64b821dbcd240c2f00"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Accor Arena"
     },
     "Adidas Arena": {
@@ -12254,7 +12274,7 @@
           "state_identity": "b26877f7482ad5bf7258eb8bb88cd47ff5a792218c0125c59796095b7efc2a93"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Adidas Arena"
     },
     "Alhambra": {
@@ -14671,7 +14691,7 @@
           "state_identity": "9aeab491abd48561bf3028e64b027924386b93795c3b6ba7dc003c400559dc69"
         }
       ],
-      "last_successful_at": "2026-12-22T19:25:41Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Alhambra"
     },
     "Alias Production": {
@@ -15904,7 +15924,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Folk",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-05-10",
@@ -15913,20 +15933,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
-            "genre_public": "Folk / Country",
-            "genre_source": "Immediately preceding verified public event 6ab95be385a83b10",
-            "genres_public": [
-              "Folk / Country"
+            "genre": "Folk",
+            "genre_evidence": [
+              {
+                "raw": "Folk",
+                "source": "Alhambra"
+              }
             ],
+            "genre_method": "source_mapping",
+            "genre_public": "Folk / Country",
+            "genre_source": "Alhambra",
+            "genres_public": null,
             "headliner": "Valerie June",
             "identity_aliases": [
               "Valerie June"
             ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-12-15/1a4687d3-bba2-4728-81d3-b6ba355e6081.jpg?rect=0%2C0%2C3000%2C3000",
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2612091047020.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -15939,7 +15962,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://tix.to/valerie-juneSI/djsek",
+            "ticket_url": "https://www.alhambra-paris.com/valerie-june-lo4794.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-12-09T10:49:10Z",
@@ -16812,7 +16835,7 @@
           "state_identity": "e9a0fbb1d5985cbb83c6e7dd1b876ee691de0c665b1a510177b4afc96f7c5e7c"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Alias Production"
     },
     "Azimuth Productions": {
@@ -17084,7 +17107,7 @@
           "state_identity": "17257d5ba04f5b94532dec5063cc23b558cc53e5a1c695ea935732b816a38bc5"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Azimuth Productions"
     },
     "Backstage By The Mill": {
@@ -17708,7 +17731,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Rock",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-03-18",
@@ -17717,8 +17740,12 @@
             "event_type": "Alternative",
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Alternative",
+            "genre": "Rock",
             "genre_evidence": [
+              {
+                "raw": "Rock",
+                "source": "Alhambra"
+              },
               {
                 "raw": "Alternative",
                 "source": "Backstage By The Mill"
@@ -17726,14 +17753,14 @@
             ],
             "genre_method": "source_mapping",
             "genre_public": "Rock / Indie / Punk",
-            "genre_source": "Backstage By The Mill",
+            "genre_source": "Alhambra",
             "genres_public": null,
             "headliner": "South Arcade",
             "identity_aliases": [
               "SOUTH ARCADE"
             ],
-            "image_source": "Backstage By The Mill",
-            "image_url": "https://www.backstage-btm.com/wp-content/uploads/2026/06/LEAD-e1781694008343.jpg",
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2607151107300.png",
             "openers": [
               "des dates majeures, notamment"
             ],
@@ -18456,7 +18483,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Backstage By The Mill"
     },
     "Bal Chavaux": {
@@ -20380,7 +20407,7 @@
           "state_identity": "b74e7c08910d66cef00d963f1e10c785e0992488601f165f0cc8bdb76000b0d8"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Bal Chavaux"
     },
     "Base Productions": {
@@ -21631,7 +21658,7 @@
           "state_identity": "707e4563cb44d14fd06c83ac37220cad835b0ecb71f20e0bbaf2c790c0ca471b"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Base Productions"
     },
     "Bataclan": {
@@ -21939,7 +21966,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "ROCK / METAL",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-01-26",
@@ -21948,18 +21975,26 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
-            "genre_public": "Rock / Indie / Punk",
-            "genre_source": "MusicBrainz artist tags",
-            "genres_public": null,
+            "genre": "ROCK / METAL",
+            "genre_evidence": [
+              {
+                "raw": "ROCK / METAL",
+                "source": "Alhambra"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Metal / Hard Rock",
+            "genre_source": "Alhambra",
+            "genres_public": [
+              "Metal / Hard Rock",
+              "Rock / Indie / Punk"
+            ],
             "headliner": "Dead Poet Society",
             "identity_aliases": [
               "DEAD POET SOCIETY"
             ],
-            "image_source": "Bataclan",
-            "image_url": "https://bataclan-medias.s3.eu-west-3.amazonaws.com/list_1080_x_1080_680a3ad796.jpg",
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2606301044330.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -23547,7 +23582,7 @@
           "state_identity": "ccfed868c351be14f25c5708f8b73366f0093c0ebf968bda68f3ee71184db23a"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Bataclan"
     },
     "Cabaret Sauvage": {
@@ -24682,7 +24717,7 @@
           "state_identity": "d25f998430bdbd55d555d641ae749048a1f06760789441fe6aee28dcd0e7a9cc"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Cabaret Sauvage"
     },
     "Café de la Danse": {
@@ -26245,7 +26280,7 @@
           "state_identity": "7a0d2016f63e2908463b78a0b185ff7a1a3f451a93bfff1f8324f9324da599a9"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Café de la Danse"
     },
     "Casino de Paris": {
@@ -27277,7 +27312,7 @@
           "state_identity": "908e6b0114a35298248e0acc7a1338bc31e399be3164ebfca5a03bb25c5e182d"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Casino de Paris"
     },
     "Corida": {
@@ -27785,7 +27820,7 @@
           "state_identity": "a152b45f230852730effc306675d42b2f745a3e9e506cdfc6f861f36d1502e8c"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Corida"
     },
     "DICE": {
@@ -28390,7 +28425,7 @@
           "state_identity": "8c9aad0e475087911f0973fea2061308222b78b22ae5baa867c01754fba977b7"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "File7"
     },
     "Garmonbozia": {
@@ -30188,7 +30223,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Rock",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-05-17",
@@ -30197,8 +30232,12 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Pop Rock",
+            "genre": "Rock",
             "genre_evidence": [
+              {
+                "raw": "Rock",
+                "source": "Alhambra"
+              },
               {
                 "raw": "Pop Rock",
                 "source": "Garmonbozia"
@@ -30206,12 +30245,14 @@
             ],
             "genre_method": "source_mapping",
             "genre_public": "Rock / Indie / Punk",
-            "genre_source": "Garmonbozia",
+            "genre_source": "Alhambra",
             "genres_public": null,
             "headliner": "LUNATIC SOUL",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "LUNATIC SOUL"
+            ],
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2612031705080.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -30223,8 +30264,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://web.digitick.com/lunatic-soul-concert-pop-rock-css5-garmonbozia-pg51-ei1145207.html",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.alhambra-paris.com/lunatic-soul-lo4787.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-12-01T17:30:13Z",
@@ -30288,7 +30329,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Rock",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-06-25",
@@ -30297,8 +30338,12 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Pop Rock",
+            "genre": "Rock",
             "genre_evidence": [
+              {
+                "raw": "Rock",
+                "source": "Alhambra"
+              },
               {
                 "raw": "Pop Rock",
                 "source": "Garmonbozia"
@@ -30306,10 +30351,12 @@
             ],
             "genre_method": "source_mapping",
             "genre_public": "Rock / Indie / Punk",
-            "genre_source": "Garmonbozia",
+            "genre_source": "Alhambra",
             "genres_public": null,
             "headliner": "RICHIE KOTZEN",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "RICHIE KOTZEN"
+            ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjrXyObnYW1BWeIviSLEsSQxREqqPzamrqXpM9TcIj-udb2FeOPQtitplS01gQmhJIfTxlAcZt7ulBiHzMynRZgzvuxHCHIp_YNqbpdJD7q8iYC9WBO1tVrid3Oa21h1pqmdeT4cB3UqYSM/s72-c-rw/RK08.jpg",
             "openers": null,
@@ -30323,8 +30370,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://web.digitick.com/richie-kotzen-concert-pop-rock-css5-garmonbozia-pg51-ei1145651.html",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.alhambra-paris.com/richie-kotzen-lo4816.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-12-15T08:38:42Z",
@@ -30558,7 +30605,7 @@
           "state_identity": "96758d87facf9a2f648aa33d3484e895ab0edb9778c45c957558d75d93b34a70"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Garmonbozia"
     },
     "Glazart": {
@@ -30890,7 +30937,7 @@
           "state_identity": "72fdf2a3d86c798de81bb2c9d96b06aa98425c2c4aa59e0008b3581077482bdf"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Glazart"
     },
     "Gérard Drouot Productions": {
@@ -33958,7 +34005,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Gérard Drouot Productions"
     },
     "La Bellevilloise": {
@@ -34814,7 +34861,7 @@
           "state_identity": "1a7108976cce7334e0074a5d69cf2374d96349271205c9226cc3a627f48ce71f"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "La Bellevilloise"
     },
     "La Boule Noire": {
@@ -37742,7 +37789,7 @@
           "state_identity": "10cea5db93dba20fc528760049dd661e66e7558f82082695c5bb06227eb0c926"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "La Boule Noire"
     },
     "La Cigale": {
@@ -42238,7 +42285,7 @@
           "state_identity": "6a7120bd0f5b9f36c0d105327e86569f56d3fd96fc8e90aff3654783348b0426"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "La Cigale"
     },
     "La Gaîté Lyrique": {
@@ -43498,7 +43545,7 @@
           "state_identity": "27918942fa4f4630752bd4631ae2a74887c7a67208f6770dd2f47657beefe874"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "La Gaîté Lyrique"
     },
     "La Machine du Moulin Rouge": {
@@ -44486,7 +44533,7 @@
           "state_identity": "a724ea797608d5cd60c751623b28356e0e485aad807fdd8edad89ae8d77b178a"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "La Machine du Moulin Rouge"
     },
     "La Maroquinerie": {
@@ -46684,7 +46731,7 @@
             "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/burning-heads-billet/idmanif/682326/idtier/38743526",
             "venue": "La Maroquinerie"
           },
-          "first_seen": "2026-12-11T18:05:52Z",
+          "first_seen": "2026-08-20T11:02:59Z",
           "public_id": "416564cc14811f2a",
           "state_identity": "416564cc14811f2ae99c59f605f0478f2b422c4b296ede23c055c390f772ca5f"
         },
@@ -49681,7 +49728,7 @@
           "state_identity": "b98f020651af0910698e2db4911b874ac13c2dc6f5e2e146f643d935f9a66a2a"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "La Maroquinerie"
     },
     "La Seine Musicale": {
@@ -51123,7 +51170,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "La Seine Musicale"
     },
     "Le Dôme de Paris": {
@@ -52093,7 +52140,7 @@
           "state_identity": "42ce6ecc71b5a21cb3f8044d688005ffaf6a510841923ed24bcd66059bf44579"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Le Dôme de Paris"
     },
     "Le Grand Rex": {
@@ -53235,7 +53282,7 @@
           "state_identity": "245f36a78698f2f3b5d8b70b33302765c24288686196cf25b548027f0464af68"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Le Grand Rex"
     },
     "Le Hasard Ludique": {
@@ -54100,7 +54147,7 @@
           "state_identity": "9c6948672c6acc0e87bfaa95ccf3823323cb58cbc2577b71629873ceac4a9a24"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Le Hasard Ludique"
     },
     "Le Pop-Up du Label": {
@@ -56595,7 +56642,7 @@
           "state_identity": "e27dde1a324792d259f5948579632b6222c84dfc7f47d10ff1722d20c480d013"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Le Pop-Up du Label"
     },
     "Le Trabendo": {
@@ -59769,7 +59816,7 @@
           "state_identity": "5506502e4f187648c50c0a84cf3098fb7c9b9c853aee12c5a8edf8e086154200"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Le Trabendo"
     },
     "Le Trianon": {
@@ -62725,7 +62772,7 @@
           "state_identity": "c7d98a1ac4f3a24d62ae31c12e4e3c0e52d6cc7705a869963c7ece6d0a438341"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Le Trianon"
     },
     "Le Zénith Paris – La Villette": {
@@ -67451,7 +67498,7 @@
           "state_identity": "8b24a0b3948ec592a4568d2a06afb90b308e8d87b9a527b00dbd2e1ae2698069"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Le Zénith Paris – La Villette"
     },
     "Les Étoiles": {
@@ -68116,7 +68163,7 @@
           "state_identity": "5c17e917d53ff55441590b3c276d81eb562f4b31e31e629e057680730d462cb9"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Les Étoiles"
     },
     "Live Nation": {
@@ -70533,7 +70580,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Pop Latino",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-02-22",
@@ -70542,8 +70589,12 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "RnB / Soul",
+            "genre": "Pop Latino",
             "genre_evidence": [
+              {
+                "raw": "Pop Latino",
+                "source": "Alhambra"
+              },
               {
                 "raw": "RnB / Soul",
                 "source": "Live Nation"
@@ -70551,14 +70602,15 @@
             ],
             "genre_method": "source_mapping",
             "genre_public": "R&B / Soul / Funk",
-            "genre_source": "Live Nation",
+            "genre_source": "Alhambra",
             "genres_public": null,
             "headliner": "YENDRY",
             "identity_aliases": [
+              "YENDRY",
               "YEИDRY"
             ],
-            "image_source": "Live Nation",
-            "image_url": "https://dynamicmedia.livenationinternational.com/n/t/z/2a81e3c3-090a-4ad6-873b-024ad1e078cf.png",
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2610131210360.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -70570,8 +70622,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/yendry-billet/idmanif/674503/idtier/4827637",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.alhambra-paris.com/yendry-lo4721.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-10-20T16:29:01Z",
@@ -70736,7 +70788,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Folk",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-02-26",
@@ -70745,21 +70797,27 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Rock",
+            "genre": "Folk",
             "genre_evidence": [
+              {
+                "raw": "Folk",
+                "source": "Alhambra"
+              },
               {
                 "raw": "Rock",
                 "source": "Live Nation"
               }
             ],
-            "genre_method": "artist_mapping",
-            "genre_public": "Pop",
-            "genre_source": "Electric Eye editorial classification — established recording artist or explicit repertoire",
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": "Alhambra",
             "genres_public": null,
             "headliner": "Justin Nozuka",
-            "identity_aliases": null,
-            "image_source": "Live Nation",
-            "image_url": "https://dynamicmedia.livenationinternational.com/v/m/x/83658ee5-0faa-4153-8dad-a844d1b9a08b.png",
+            "identity_aliases": [
+              "Justin Nozuka"
+            ],
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2610081241340.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -70771,8 +70829,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/liste/justin-nozuka-billet/idlist/6626/idtier/4827637",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.alhambra-paris.com/justin-nozuka-lo4709.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-10-07T16:39:27Z",
@@ -71969,7 +72027,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "POP",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-03-23",
@@ -71978,8 +72036,12 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Pop",
+            "genre": "POP",
             "genre_evidence": [
+              {
+                "raw": "POP",
+                "source": "Alhambra"
+              },
               {
                 "raw": "Pop",
                 "source": "Live Nation"
@@ -71987,12 +72049,14 @@
             ],
             "genre_method": "source_explicit",
             "genre_public": "Pop",
-            "genre_source": "Live Nation",
+            "genre_source": "Alhambra",
             "genres_public": null,
             "headliner": "Emei",
-            "identity_aliases": null,
-            "image_source": "Live Nation",
-            "image_url": "https://dynamicmedia.livenationinternational.com/c/d/x/33b39f1c-a3dd-499e-83ed-9cd4b707670d.jpg",
+            "identity_aliases": [
+              "Emei"
+            ],
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2610301059160.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -72004,8 +72068,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/liste/emei/idlist/6670/idtier/4827637",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.alhambra-paris.com/emei-lo4740.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-10-30T10:11:07Z",
@@ -73228,7 +73292,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Rap / Hip hop",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-04-15",
@@ -73237,8 +73301,12 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Hip Hop / Rap, Pop",
+            "genre": "Rap / Hip hop",
             "genre_evidence": [
+              {
+                "raw": "Rap / Hip hop",
+                "source": "Alhambra"
+              },
               {
                 "raw": "Hip Hop / Rap, Pop",
                 "source": "Live Nation"
@@ -73246,15 +73314,17 @@
             ],
             "genre_method": "source_mapping",
             "genre_public": "Hip-hop / Rap",
-            "genre_source": "Live Nation",
+            "genre_source": "Alhambra",
             "genres_public": [
               "Hip-hop / Rap",
               "Pop"
             ],
             "headliner": "Lémofil",
-            "identity_aliases": null,
-            "image_source": "Live Nation",
-            "image_url": "https://dynamicmedia.livenationinternational.com/n/u/n/758fb08f-b4ba-442a-a53b-6588c2a193a6.png",
+            "identity_aliases": [
+              "Lémofil"
+            ],
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2612091602320.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -73266,8 +73336,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/lemofil/idmanif/680976/idtier/4827637",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.alhambra-paris.com/lemofil-lo4796.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-12-09T16:37:27Z",
@@ -73535,7 +73605,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Reggae / Ska / Dub",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-04-25",
@@ -73544,8 +73614,12 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Reggae",
+            "genre": "Reggae / Ska / Dub",
             "genre_evidence": [
+              {
+                "raw": "Reggae / Ska / Dub",
+                "source": "Alhambra"
+              },
               {
                 "raw": "Reggae",
                 "source": "Live Nation"
@@ -73553,12 +73627,14 @@
             ],
             "genre_method": "source_mapping",
             "genre_public": "Reggae / Dub / Ska",
-            "genre_source": "Live Nation",
+            "genre_source": "Alhambra",
             "genres_public": null,
             "headliner": "Patrice",
-            "identity_aliases": null,
-            "image_source": "Live Nation",
-            "image_url": "https://dynamicmedia.livenationinternational.com/k/a/m/42a81ac0-5a31-495b-81c7-9abbe5fa4357.jpg",
+            "identity_aliases": [
+              "Patrice"
+            ],
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2611191118300.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -73570,8 +73646,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/patrice-billet/idmanif/678842/idtier/4827637",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.alhambra-paris.com/patrice-lo4773.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-11-19T11:49:28Z",
@@ -73582,7 +73658,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Reggae / Ska / Dub",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-04-26",
@@ -73591,8 +73667,12 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Reggae",
+            "genre": "Reggae / Ska / Dub",
             "genre_evidence": [
+              {
+                "raw": "Reggae / Ska / Dub",
+                "source": "Alhambra"
+              },
               {
                 "raw": "Reggae",
                 "source": "Live Nation"
@@ -73600,12 +73680,14 @@
             ],
             "genre_method": "source_mapping",
             "genre_public": "Reggae / Dub / Ska",
-            "genre_source": "Live Nation",
+            "genre_source": "Alhambra",
             "genres_public": null,
             "headliner": "Patrice",
-            "identity_aliases": null,
-            "image_source": "Live Nation",
-            "image_url": "https://dynamicmedia.livenationinternational.com/k/a/m/42a81ac0-5a31-495b-81c7-9abbe5fa4357.jpg",
+            "identity_aliases": [
+              "Patrice"
+            ],
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2611191120140.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -73617,8 +73699,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/patrice-billet/idmanif/678842/idtier/4827637",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.alhambra-paris.com/patrice-lo4774.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-11-19T11:49:28Z",
@@ -74715,7 +74797,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Pop / Indie",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-06-07",
@@ -74724,8 +74806,12 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Pop, Rock",
+            "genre": "Pop / Indie",
             "genre_evidence": [
+              {
+                "raw": "Pop / Indie",
+                "source": "Alhambra"
+              },
               {
                 "raw": "Pop, Rock",
                 "source": "Live Nation"
@@ -74733,15 +74819,17 @@
             ],
             "genre_method": "source_mapping",
             "genre_public": "Pop",
-            "genre_source": "Live Nation",
+            "genre_source": "Alhambra",
             "genres_public": [
               "Pop",
               "Rock / Indie / Punk"
             ],
             "headliner": "Marc Scibilia",
-            "identity_aliases": null,
-            "image_source": "Live Nation",
-            "image_url": "https://dynamicmedia.livenationinternational.com/g/q/i/11f2c6a2-1747-4230-a7e4-aefb750e59c7.jpg",
+            "identity_aliases": [
+              "Marc Scibilia"
+            ],
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2612091222030.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -74753,8 +74841,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/liste/marc-scibilia-billet/idlist/6797/idtier/4827637",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.alhambra-paris.com/marc-scibilia-lo4795.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-12-09T16:37:27Z",
@@ -76075,7 +76163,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Electro",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-09-03",
@@ -76084,8 +76172,12 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Electronic, Latin",
+            "genre": "Electro",
             "genre_evidence": [
+              {
+                "raw": "Electro",
+                "source": "Alhambra"
+              },
               {
                 "raw": "Electronic, Latin",
                 "source": "Live Nation"
@@ -76093,15 +76185,17 @@
             ],
             "genre_method": "source_mapping",
             "genre_public": "Electronic",
-            "genre_source": "Live Nation",
+            "genre_source": "Alhambra",
             "genres_public": [
               "Electronic",
               "World / Latin"
             ],
             "headliner": "Midnight Generation",
-            "identity_aliases": null,
-            "image_source": "Live Nation",
-            "image_url": "https://dynamicmedia.livenationinternational.com/b/a/i/baa49c83-8dc0-4552-812f-01e6df05093d.jpg",
+            "identity_aliases": [
+              "Midnight Generation"
+            ],
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2611061620540.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -76113,8 +76207,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/midnight-generation/idmanif/677815/idtier/4827637",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.alhambra-paris.com/midnight-generation-lo4754.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-11-06T16:57:47Z",
@@ -77630,7 +77724,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Live Nation"
     },
     "Los Production": {
@@ -78238,7 +78332,7 @@
           "state_identity": "10b5046bc7192c38a5f22bfa6d6552c7fd82bc1705f9661b0fcf1e4711fcc009"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Los Production"
     },
     "L’Olympia Bruno Coquatrix": {
@@ -84258,7 +84352,7 @@
           "state_identity": "969e86060bfbf69c27623ad1cfb4d34f5a06fde44def11821fe6e64804044054"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "L’Olympia Bruno Coquatrix"
     },
     "New Morning": {
@@ -87134,7 +87228,7 @@
           "state_identity": "15f6177c1bb725b36bb1d9f9bebedc1db0a0991ff746a259bacc025af276d208"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "New Morning"
     },
     "Nouveau Casino": {
@@ -87878,7 +87972,7 @@
           "state_identity": "b6291222780cff48081e6aefb17268c0cafc16f614c378b26bed7ffb276db8f5"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Nouveau Casino"
     },
     "On the RoaD Again / ORDA": {
@@ -87968,7 +88062,7 @@
           "state_identity": "baf16b1e0fb38384a2c95841644bf8b1aa09b90d4e5a7c88cb8321915371d2d1"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "On the RoaD Again / ORDA"
     },
     "Persona Grata": {
@@ -89331,7 +89425,7 @@
           "state_identity": "ed00cbfbaea9e2243c56a3210ff6c2e1f2aff9315c913ff5d1ff53d0c596e79c"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Persona Grata"
     },
     "Petit Bain": {
@@ -90889,7 +90983,7 @@
           "state_identity": "05aba48b57093eaf7ca5a22bf67e185c0ae09f9c376bfe45003a2d493b9a5937"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Petit Bain"
     },
     "Plénitude Arena": {
@@ -91539,7 +91633,7 @@
           "state_identity": "5519fa10dcaf536ce3f152137b781a0f78ca010070a4f4b772ac15ebdbd6ad60"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Plénitude Arena"
     },
     "Point Éphémère": {
@@ -92498,7 +92592,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Point Éphémère"
     },
     "Radical Production": {
@@ -92746,7 +92840,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Folk",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-02-18",
@@ -92755,20 +92849,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
-            "genre_public": "Folk / Country",
-            "genre_source": "Immediately preceding verified public event df82a87d515357a5",
-            "genres_public": [
-              "Folk / Country"
+            "genre": "Folk",
+            "genre_evidence": [
+              {
+                "raw": "Folk",
+                "source": "Alhambra"
+              }
             ],
+            "genre_method": "source_mapping",
+            "genre_public": "Folk / Country",
+            "genre_source": "Alhambra",
+            "genres_public": null,
             "headliner": "Adam Green",
             "identity_aliases": [
               "Adam Green"
             ],
-            "image_source": "DICE",
-            "image_url": "https://dice-media.imgix.net/attachments/2026-09-22/10050541-44ff-4d01-ba52-dfe9f5061826.jpg?rect=0%2C0%2C1080%2C1080",
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2609231113410.png",
             "openers": [
               "Turner Cody & The Soldiers of Love"
             ],
@@ -92783,7 +92880,7 @@
             "start_time": "20:00",
             "tags": null,
             "ticket_status": "tickets",
-            "ticket_url": "https://radical-production.trium.fr/fr/t/-/event/70043",
+            "ticket_url": "https://www.alhambra-paris.com/adam-green-lo4692.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-09-23T11:45:49Z",
@@ -93487,12 +93584,12 @@
           "state_identity": "10f5008cd9e90ce8b8d8ea477bc5e6799d1cc88d7cf683b7329f67bd9e110628"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Radical Production"
     },
     "Rock en Seine": {
       "events": [],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Rock en Seine"
     },
     "Salle Pleyel": {
@@ -97107,7 +97204,7 @@
           "state_identity": "f5c12e948f2e3ff6d86869592dac086d4e5221fcc624c9e14f1e3754f923f599"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Salle Pleyel"
     },
     "Stade de France": {
@@ -98103,7 +98200,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Stade de France"
     },
     "Sunset/Sunside": {
@@ -106506,7 +106603,7 @@
           "state_identity": "52ccc4701545affc9eca1dd3d92768ace1bd79df699f0b8c0d737ab9721ddaeb"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Sunset/Sunside"
     },
     "Supersonic": {
@@ -110961,7 +111058,7 @@
           "state_identity": "e6bfc357b4055091699757db7bcc3a4725152866e3bb65bf27de71fb0e269753"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Supersonic"
     },
     "U-Turn Touring": {
@@ -111016,7 +111113,7 @@
           "state_identity": "18f75479f16e8020c8a62da7d4eee79a00f21d63912fc044a5ec7aff2f0d45db"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "U-Turn Touring"
     },
     "Vedettes": {
@@ -112191,7 +112288,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Vedettes"
     },
     "VeryShow": {
@@ -113633,7 +113730,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Folk",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-03-22",
@@ -113642,18 +113739,23 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
-            "genre_public": "Folk / Country",
-            "genre_source": "Immediately preceding verified public event 2888a2bd30efba32",
-            "genres_public": [
-              "Folk / Country"
+            "genre": "Folk",
+            "genre_evidence": [
+              {
+                "raw": "Folk",
+                "source": "Alhambra"
+              }
             ],
+            "genre_method": "source_mapping",
+            "genre_public": "Folk / Country",
+            "genre_source": "Alhambra",
+            "genres_public": null,
             "headliner": "HAZLETT",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "HAZLETT"
+            ],
+            "image_source": "Alhambra",
+            "image_url": "https://www.alhambra-paris.com/files/125/v_2610121049060.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -113665,8 +113767,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://bit.ly/Hazlett_Paris27",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.alhambra-paris.com/hazlett-lo4711.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-10-12T10:06:03Z",
@@ -114471,7 +114573,7 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "Rock",
             "city": "Paris",
             "co_headliners": null,
             "date": "2027-10-20",
@@ -114480,16 +114582,21 @@
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "prior_publication_genre",
-            "genre_public": "Rock / Indie / Punk",
-            "genre_source": "Immediately preceding verified public event 3af6c22b73b6bce3",
-            "genres_public": [
-              "Rock / Indie / Punk"
+            "genre": "Rock",
+            "genre_evidence": [
+              {
+                "raw": "Rock",
+                "source": "Alhambra"
+              }
             ],
+            "genre_method": "source_mapping",
+            "genre_public": "Rock / Indie / Punk",
+            "genre_source": "Alhambra",
+            "genres_public": null,
             "headliner": "ROBERT JON & THE WRECK",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "ROBERT JON & THE WRECK"
+            ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgBNDBVmfkWLAdkeaEbDkqS_U9o9B2H-0c2Ka_CqpGjo-E0-m8QyejTGIbIuUus8_O-6l4Tq0AVnagN3xBguFDB33-8mHM2dt3kXtH1MtqsdN6TZlPGyhFbzwXwjeCZc-tSf9zKPT4SM2rQPQ-oVRVadipHUvq3ytftEPY3oy_-oKXAOCSxpiw4POOyMbo/s72-w640-h360-c-rw/Robert%20Jon%20&%20The%20Wreck%200220260423AlhambraParis_3.JPG",
             "openers": null,
@@ -114503,8 +114610,8 @@
             "sold_out": false,
             "start_time": null,
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/robert-jon-the-wreck-billet/idmanif/677441/idtier/10331237",
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.alhambra-paris.com/robert-jon-the-wreck-lo4756.html",
             "venue": "L'Alhambra"
           },
           "first_seen": "2026-11-09T14:44:30Z",
@@ -115060,7 +115167,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "VeryShow"
     },
     "Zouave": {
@@ -115624,9 +115731,107 @@
           "first_seen": "2026-10-09T01:17:44Z",
           "public_id": "b8ce8258d26b0761",
           "state_identity": "b8ce8258d26b0761338cda0577e6228a4f4c163b38271e35a126dfd8fc176a1a"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-11-26",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "VARIETE ET CHANSON FRANCAISE",
+            "genre_evidence": [
+              {
+                "raw": "VARIETE ET CHANSON FRANCAISE",
+                "source": "Accor Arena"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Chanson Française / Variétés",
+            "genre_source": "Accor Arena",
+            "genres_public": null,
+            "headliner": "VIANNEY",
+            "identity_aliases": [
+              "VIANNEY"
+            ],
+            "image_source": "Accor Arena",
+            "image_url": "https://www.accorarena.com/uploads/aha/originals/7d82713f-5db6-47eb-b211-4e5d745ce4b1.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "Zouave"
+            ],
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "20:00",
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://billetterie.accorarena.com/fr/manifestation/vianney-billet/idmanif/676239/codtypadh/FTT/numadh/01/codeconf/FTMS01",
+            "venue": "Accor Arena"
+          },
+          "first_seen": "2026-10-23T10:31:02Z",
+          "public_id": "7dcf916cc26a3eca",
+          "state_identity": "7dcf916cc26a3ecaff0d0f71883fe5ee98261b67827feed0b3376013ff4cdc41"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-11-27",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": "VARIETE ET CHANSON FRANCAISE",
+            "genre_evidence": [
+              {
+                "raw": "VARIETE ET CHANSON FRANCAISE",
+                "source": "Accor Arena"
+              }
+            ],
+            "genre_method": "source_mapping",
+            "genre_public": "Chanson Française / Variétés",
+            "genre_source": "Accor Arena",
+            "genres_public": null,
+            "headliner": "VIANNEY",
+            "identity_aliases": [
+              "VIANNEY"
+            ],
+            "image_source": "Accor Arena",
+            "image_url": "https://www.accorarena.com/uploads/aha/originals/7d82713f-5db6-47eb-b211-4e5d745ce4b1.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "Zouave"
+            ],
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "20:00",
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://billetterie.accorarena.com/fr/manifestation/vianney-billet/idmanif/676239/codtypadh/FTT/numadh/01/codeconf/FTMS01",
+            "venue": "Accor Arena"
+          },
+          "first_seen": "2026-10-23T10:31:02Z",
+          "public_id": "e96c1d0fda86f8b9",
+          "state_identity": "e96c1d0fda86f8b9579182bfbfd454bea279d4a77166c480a7de5ee0cbc18b54"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Zouave"
     },
     "Élysée Montmartre": {
@@ -117931,10 +118136,10 @@
           "state_identity": "b17be160cdf51b4b9dd4e4a2222d2a7356891f0f4c960b7279f9780ee487eb97"
         }
       ],
-      "last_successful_at": "2026-12-23T01:22:25Z",
+      "last_successful_at": "2026-12-23T01:37:05Z",
       "source_name": "Élysée Montmartre"
     }
   },
-  "updated_at": "2026-12-23T01:22:25Z",
+  "updated_at": "2026-12-23T01:37:05Z",
   "version": 1
 }
