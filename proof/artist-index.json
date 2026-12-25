@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-25T10:51:18Z",
+  "generatedAt": "2026-12-25T16:42:07Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7221,8 +7221,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -17807,9 +17807,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse ‘Ed’ Davis",
         "Jesse Ed Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse \"Ed\" Davis",
+        "Jesse ‘Ed’ Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21195,8 +21195,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -24054,8 +24054,8 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
+        "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee & Friends play Motörhead",
         "Mikkey Dee & Friends Play Motörhead"
       ],
@@ -25718,8 +25718,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason’s Saucerful of Secrets",
         "Nick Mason's Saucerful of Secrets",
+        "Nick Mason’s Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -28190,13 +28190,13 @@
       "aliases": [
         "P.I.L",
         "P.I.L.",
-        "PIL",
         "PiL",
+        "PIL",
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
-        "Public Image Ltd",
         "Public Image, Ltd.",
+        "Public Image Ltd",
         "Public Image, Ltd"
       ],
       "alternateSpellings": [],
@@ -31818,8 +31818,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
