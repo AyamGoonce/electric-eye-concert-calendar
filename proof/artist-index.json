@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-24T22:03:37Z",
+  "generatedAt": "2026-12-25T01:32:14Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7221,8 +7221,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14352,8 +14352,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -17807,9 +17807,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
+        "Jesse \"Ed\" Davis",
         "Jesse ‘Ed’ Davis",
-        "Jesse Ed Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -19674,10 +19674,11 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 6,
-      "directSubjectArticleCount": 0,
+      "articleCount": 7,
+      "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "7413898430745189781",
         "4762478676979091786",
         "2894364394187213454",
         "5627431620676614447",
@@ -19688,6 +19689,7 @@
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/watch-keith-richards-holiday-message.html",
         "https://www.electriceyerock.com/2026/12/the-rolling-stones-celebrate-keith-with.html",
         "https://www.electriceyerock.com/2026/09/fender-celebrates-75-years-of.html",
         "https://www.electriceyerock.com/2023/10/listen-to-hackney-diamonds-new-album-by.html",
@@ -21193,8 +21195,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Téléphone",
-        "Telephone"
+        "Telephone",
+        "Téléphone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -21593,8 +21595,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -24054,8 +24056,8 @@
       "aliases": [
         "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -28186,16 +28188,16 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L.",
         "P.I.L",
-        "PIL",
+        "P.I.L.",
         "PiL",
+        "PIL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
-        "Public Image, Ltd.",
+        "Public Image Limited.",
         "Public Image Ltd",
-        "Public Image, Ltd"
+        "Public Image, Ltd",
+        "Public Image, Ltd."
       ],
       "alternateSpellings": [],
       "members": [
@@ -37446,10 +37448,11 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 14,
+      "articleCount": 15,
       "directSubjectArticleCount": 10,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "7413898430745189781",
         "4762478676979091786",
         "8590369735103407303",
         "4309324364434171160",
@@ -37475,6 +37478,7 @@
         "189464433969378974"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/watch-keith-richards-holiday-message.html",
         "https://www.electriceyerock.com/2026/12/the-rolling-stones-celebrate-keith-with.html",
         "https://www.electriceyerock.com/2026/05/ronnie-wood-at-olympia-with-imelda-may.html",
         "https://www.electriceyerock.com/2026/05/the-rolling-stones-officially-share-new.html",
@@ -37834,8 +37838,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi/Trucks Band",
-        "Tedeschi Trucks Band"
+        "Tedeschi Trucks Band",
+        "Tedeschi/Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
@@ -39694,8 +39698,8 @@
       "canonicalName": "Uncle Acid and the Deadbeats",
       "slug": "uncle-acid-and-the-deadbeats",
       "aliases": [
-        "Uncle Acid & the Deadbeats",
-        "Uncle Acid & The Deadbeats"
+        "Uncle Acid & The Deadbeats",
+        "Uncle Acid & the Deadbeats"
       ],
       "alternateSpellings": [],
       "members": [],
