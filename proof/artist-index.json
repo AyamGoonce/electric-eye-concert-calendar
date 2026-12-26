@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-26T15:24:18Z",
+  "generatedAt": "2026-12-26T17:49:04Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7222,6 +7222,52 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Clint Eastwood",
+      "slug": "clint-eastwood",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [
+        "Reviewed genuine music artist and film composer; Electric Eye coverage of Eastwood's film music and jazz recordings."
+      ],
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "4660191043949614347",
+        "8974858199894866748"
+      ],
+      "reviewedArticleIds": [
+        "4660191043949614347",
+        "8974858199894866748"
+      ],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/eastwood-morricone-leone-fistful-of.html",
+        "https://www.electriceyerock.com/2026/12/fridays-playlist-fistful-of-blue-notes.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
@@ -11776,15 +11822,19 @@
       "identityEvidence": [
         "Reviewed genuine music artist, composer or record producer in Electric Eye playlist coverage"
       ],
-      "articleCount": 1,
-      "directSubjectArticleCount": 0,
+      "articleCount": 2,
+      "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "4660191043949614347",
         "1205614543498359146"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "4660191043949614347"
+      ],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/eastwood-morricone-leone-fistful-of.html",
         "https://www.electriceyerock.com/2026/10/fridays-playlist-big-score.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -17815,9 +17865,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse ‘Ed’ Davis",
+        "Jesse Ed Davis",
         "Jesse \"Ed\" Davis",
-        "Jesse Ed Davis"
+        "Jesse ‘Ed’ Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21605,8 +21655,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -24066,8 +24116,8 @@
       "aliases": [
         "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead"
+        "Mikkey Dee & Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -25728,8 +25778,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason's Saucerful of Secrets",
         "Nick Mason’s Saucerful of Secrets",
+        "Nick Mason's Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -28200,16 +28250,16 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L",
         "P.I.L.",
+        "P.I.L",
         "PiL",
         "PIL",
         "Public Image",
-        "Public Image Limited",
         "Public Image Limited.",
-        "Public Image, Ltd",
+        "Public Image Limited",
         "Public Image, Ltd.",
-        "Public Image Ltd"
+        "Public Image Ltd",
+        "Public Image, Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -31834,8 +31884,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -35625,8 +35675,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E Street Band",
         "E-Street Band",
+        "E Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -39718,8 +39768,8 @@
       "canonicalName": "Uncle Acid and the Deadbeats",
       "slug": "uncle-acid-and-the-deadbeats",
       "aliases": [
-        "Uncle Acid & the Deadbeats",
-        "Uncle Acid & The Deadbeats"
+        "Uncle Acid & The Deadbeats",
+        "Uncle Acid & the Deadbeats"
       ],
       "alternateSpellings": [],
       "members": [],
