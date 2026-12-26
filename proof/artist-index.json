@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-26T17:49:04Z",
+  "generatedAt": "2026-12-26T18:06:58Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7271,8 +7271,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14408,8 +14408,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk All Stars",
+        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -17865,9 +17865,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
+        "Jesse ‘Ed’ Davis",
         "Jesse Ed Davis",
-        "Jesse \"Ed\" Davis",
-        "Jesse ‘Ed’ Davis"
+        "Jesse \"Ed\" Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21255,8 +21255,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Téléphone",
-        "Telephone"
+        "Telephone",
+        "Téléphone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -25778,8 +25778,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason’s Saucerful of Secrets",
         "Nick Mason's Saucerful of Secrets",
+        "Nick Mason’s Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -28252,14 +28252,14 @@
       "aliases": [
         "P.I.L.",
         "P.I.L",
-        "PiL",
         "PIL",
+        "PiL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
-        "Public Image, Ltd.",
+        "Public Image Limited.",
+        "Public Image, Ltd",
         "Public Image Ltd",
-        "Public Image, Ltd"
+        "Public Image, Ltd."
       ],
       "alternateSpellings": [],
       "members": [
@@ -39768,8 +39768,8 @@
       "canonicalName": "Uncle Acid and the Deadbeats",
       "slug": "uncle-acid-and-the-deadbeats",
       "aliases": [
-        "Uncle Acid & The Deadbeats",
-        "Uncle Acid & the Deadbeats"
+        "Uncle Acid & the Deadbeats",
+        "Uncle Acid & The Deadbeats"
       ],
       "alternateSpellings": [],
       "members": [],
