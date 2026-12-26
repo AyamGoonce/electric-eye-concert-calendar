@@ -1,2 +1,2 @@
-window.ElectricEyeContentManifest=Object.freeze({"data":"electric-eye-content.946177bf3f7abc0a.js","sha256":"946177bf3f7abc0aea1803204226f0193cc9b59a42f1f97d018422307960be32","artists":937,"articles":1701});
+window.ElectricEyeContentManifest=Object.freeze({"data":"electric-eye-content.4a373e22f9964093.js","sha256":"4a373e22f996409369885dfba87d2688a3fb7290759818a07f61432e1d7e60ea","artists":937,"articles":1701});
 (function(){var s=document.createElement('script'),c=document.currentScript;s.src=new URL(window.ElectricEyeContentManifest.data,c&&c.src||location.href).href;document.head.appendChild(s);}());
