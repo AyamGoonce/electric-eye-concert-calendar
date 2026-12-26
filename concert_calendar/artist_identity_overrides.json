@@ -190,6 +190,11 @@
     "Cavalera"
   ],
   "artists": {
+    "Clint Eastwood": {
+      "identityEvidence": [
+        "Reviewed genuine music artist and film composer; Electric Eye coverage of Eastwood's film music and jazz recordings."
+      ]
+    },
     "Uncle Acid and the Deadbeats": {
       "appleArtistId": "571069809",
       "appleIdentityConfidence": "HIGH",
@@ -3589,6 +3594,13 @@
     }
   },
   "manualArticleAssociations": {
+    "Clint Eastwood": [
+      "https://www.electriceyerock.com/2026/12/eastwood-morricone-leone-fistful-of.html",
+      "https://www.electriceyerock.com/2026/12/fridays-playlist-fistful-of-blue-notes.html"
+    ],
+    "Ennio Morricone": [
+      "https://www.electriceyerock.com/2026/12/eastwood-morricone-leone-fistful-of.html"
+    ],
     "Billy Corgan": [
       "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html"
     ],
