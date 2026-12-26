@@ -1616,13 +1616,17 @@ def apple_reviewed_artwork(url, state, *, fetch=get_text, now=None):
         return ""
 
 
-def reviewed_theme_payloads(best, state, *, fetch=get_text, now=None):
-    """Merge reviewed theme items ahead of independently verified evidence."""
+def reviewed_theme_payloads(best, state, *, fetch=get_text, now=None, exclusive_only=False):
+    """Merge reviewed theme items; exclusive article themes are final authorities."""
     repaired = {}
     for pid, theme in REVIEWED_THEMES.items():
-        if pid not in best:
+        exclusive = theme.get("exclusive") is True
+        if exclusive_only and not exclusive:
             continue
-        old = best[pid][1]
+        if pid not in best and (not exclusive or not theme.get("title")):
+            continue
+        old = best.get(pid, (None, {"schemaVersion": 1, "postId": pid, "storefront": "FR",
+                                   "subject": {"title": theme.get("title"), "people": []}}))[1]
         previous_art = {
             str(item.get("canonicalAppleUrl") or ""): item.get("artworkUrl")
             for group in old.get("categories", []) for item in group.get("items", [])
@@ -1662,20 +1666,40 @@ def reviewed_theme_payloads(best, state, *, fetch=get_text, now=None):
                         if i.get("recommendationProvenance") not in {"THEME_LISTEN", "THEME_WATCH"}
                         and (category != "LISTEN" or str(i.get("appleArtistId") or "") in set(verified_artist_ids(clean).values())
                              or i.get("recommendationProvenance") == "GENRE_LISTEN")]
-            merged = merge_cards(items, retained)
+            merged = merge_cards(items, [] if exclusive else retained)
             if merged:
                 groups.append({"category": category, "items": merged})
-        groups.extend(g for g in clean.get("categories", []) if g.get("category") not in {"LISTEN", "WATCH"})
+        if not exclusive:
+            groups.extend(g for g in clean.get("categories", []) if g.get("category") not in {"LISTEN", "WATCH"})
         if groups:
             title = (old.get("subject") or {}).get("title") or old.get("title") or ""
             identity = dict(clean.get("identity") or {})
-            if not verified_artist_ids(clean):
+            if exclusive or not verified_artist_ids(clean):
                 identity = {"level": "THEME_VERIFIED", "artistId": None}
             identity["editorialTheme"] = theme["label"]
             repaired[pid] = dict(old, subject=dict(clean.get("subject") or {}, title=title,
-                                 primaryArtists=(clean.get("subject") or {}).get("primaryArtists", [])),
+                                 primaryArtists=theme.get("primaryArtists", []) if exclusive else (clean.get("subject") or {}).get("primaryArtists", [])),
                                  identity=identity, categories=groups)
     return repaired
+
+
+def filter_structural_genre_fallback(payload):
+    """Do not recommend genre neighbours from unverified film/movie pseudo-artists."""
+    names = {normalize(n) for n in (payload.get("subject") or {}).get("primaryArtists", [])}
+    if not names or not names <= {"film", "movie", "movies", "films", "cinema", "soundtrack"}:
+        return payload
+    if verified_artist_ids(payload):
+        return payload
+    groups = []
+    for group in payload.get("categories", []):
+        items = [i for i in group.get("items", [])
+                 if group.get("category") != "LISTEN" or not (
+                     i.get("relevanceTier") == "CONTENT_GENRE_FALLBACK"
+                     or i.get("discoverySource") == "ARTICLE_CONTENT_GENRE"
+                     or i.get("recommendationProvenance") == "GENRE_NEIGHBOR")]
+        if items:
+            groups.append(dict(group, items=items))
+    return dict(payload, categories=groups)
 
 
 def reviewed_tv_items(name, *, state=None, fetch=get_text, now=None):

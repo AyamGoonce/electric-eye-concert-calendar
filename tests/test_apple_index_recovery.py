@@ -7,6 +7,34 @@ from scripts.apple_index_recovery import find_index_artist, generate_artist_payl
 
 
 class AppleArtistIndexRecoveryTests(unittest.TestCase):
+    def test_eastwood_exclusive_theme_replaces_stale_genre_cards_and_seeds_missing(self):
+        from scripts.apple_index_recovery import reviewed_theme_payloads
+        pid = "4660191043949614347"
+        bad = {"postId": pid, "subject": {"primaryArtists": ["Film"]},
+               "identity": {"level": "MEDIUM"},
+               "categories": [{"category": "LISTEN", "items": [{"creator": "AC/DC"}]},
+                              {"category": "WATCH", "items": [{"creator": "Unrelated"}]}]}
+        for best in ({pid: (None, bad)}, {}):
+            payload = reviewed_theme_payloads(best, {}, exclusive_only=True,
+                                              fetch=lambda url: "", now=1000)[pid]
+            self.assertEqual(payload["subject"]["primaryArtists"], ["Clint Eastwood", "Ennio Morricone"])
+            self.assertEqual(payload["identity"]["level"], "THEME_VERIFIED")
+            groups = {g["category"]: g["items"] for g in payload["categories"]}
+            self.assertEqual([i["stableId"] for i in groups["LISTEN"]], ["497511569", "436174436", "486088021"])
+            self.assertEqual(len(groups["WATCH"]), 3)
+            self.assertTrue(all(i["creator"] == "Ennio Morricone" for i in groups["LISTEN"]))
+
+    def test_unverified_film_label_cannot_trigger_generic_rock_fallback(self):
+        from scripts.apple_index_recovery import filter_structural_genre_fallback
+        card = {"creator": "AC/DC", "relevanceTier": "CONTENT_GENRE_FALLBACK"}
+        bad = {"subject": {"primaryArtists": ["Film"]}, "identity": {"level": "MEDIUM"},
+               "categories": [{"category": "LISTEN", "items": [card]}]}
+        self.assertEqual(filter_structural_genre_fallback(bad)["categories"], [])
+        real = dict(bad, identity={"level": "HIGH", "artistId": "123"})
+        self.assertIs(filter_structural_genre_fallback(real), real)
+        named = dict(bad, subject={"primaryArtists": ["Ennio Morricone"]})
+        self.assertIs(filter_structural_genre_fallback(named), named)
+
     def setUp(self):
         self.terms = {
             "The Smashing Pumpkins": "the-smashing-pumpkins",

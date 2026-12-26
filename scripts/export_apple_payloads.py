@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities, reconcile_editorial_subjects, enrich_repertoire_catalogues, recover_linked_releases, enrich_linked_article_context, annotate_playlist_focus, rank_playlist_focus
+from apple_index_recovery import recover_missing, repair_reviewed_ready, repair_indexed_festivals, recover_archive, normalize, REVIEWED_ARTIST_IDS, enrich_cross_media, affiliate_link, repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, reviewed_theme_payloads, filter_article_exclusions, fetch_playlist_posts, recover_playlist_tracklists, enrich_film_graph, enrich_genre_music, enrich_direct_catalogues, enrich_genre_artist_films, enrich_film_subjects, enrich_apple_tv_catalogues, enrich_direct_music_videos, corroborate_index_identities, reconcile_editorial_subjects, enrich_repertoire_catalogues, recover_linked_releases, enrich_linked_article_context, annotate_playlist_focus, rank_playlist_focus, filter_structural_genre_fallback
 
 from apple_read_pilot import enrich_read_pilot, enforce_read_tracking, editorial_read_genres
 try:
@@ -447,7 +447,7 @@ def main() -> int:
 
     # Reviewed theme items receive top placement, not exclusive ownership.
     for pid, payload in reviewed_theme_payloads(best, media_state).items():
-        best[pid] = (best[pid][0], payload)
+        best[pid] = (best.get(pid, (("reviewed-theme", 0), {}))[0], payload)
         methods[pid] = methods.get(pid, "Apps Script export") + " + reviewed editorial theme"
 
     # Genre context is supplemental, and artist film credits are independent
@@ -552,6 +552,19 @@ def main() -> int:
 
     for pid, (rank, payload) in list(best.items()):
         best[pid] = (rank, rank_playlist_focus(payload))
+
+    # Reassert exclusive reviewed themes after all supplemental discovery.
+    for pid, payload in reviewed_theme_payloads(best, media_state, exclusive_only=True).items():
+        best[pid] = (best.get(pid, (("reviewed-theme", 0), {}))[0], payload)
+        methods[pid] = "Exclusive reviewed editorial theme"
+    for pid, (rank, payload) in list(best.items()):
+        cleaned = filter_structural_genre_fallback(payload)
+        if cleaned is not payload:
+            if cleaned.get("categories"):
+                best[pid] = (rank, cleaned)
+            else:
+                best.pop(pid)
+                methods.pop(pid, None)
 
     # Final gate also covers recovery from stale article indexes and label feeds.
     for pid in list(best):
