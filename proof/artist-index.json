@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-26T22:07:05Z",
+  "generatedAt": "2026-12-27T02:40:57Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -17866,8 +17866,8 @@
       "slug": "jesse-ed-davis",
       "aliases": [
         "Jesse \"Ed\" Davis",
-        "Jesse Ed Davis",
-        "Jesse ‘Ed’ Davis"
+        "Jesse ‘Ed’ Davis",
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21655,8 +21655,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and The Disciples of Soul",
         "Little Steven and the Disciples of Soul",
+        "Little Steven and The Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -28250,13 +28250,13 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L",
         "P.I.L.",
+        "P.I.L",
         "PiL",
         "PIL",
         "Public Image",
-        "Public Image Limited",
         "Public Image Limited.",
+        "Public Image Limited",
         "Public Image, Ltd",
         "Public Image Ltd",
         "Public Image, Ltd."
@@ -31884,8 +31884,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -41813,6 +41813,75 @@
     }
   ],
   "articleOverrides": {
+    "4660191043949614347": {
+      "primaryArtists": [
+        "Clint Eastwood",
+        "Ennio Morricone"
+      ],
+      "excludedArtists": [
+        "Film",
+        "Movie",
+        "AC/DC"
+      ],
+      "identityEvidence": [
+        "Reviewed concert article: Sergio Leone's A Fistful of Dollars with Ennio Morricone's score performed live; Clint Eastwood is the featured actor.",
+        "Film and Movie are editorial labels, not artist subjects; generic rock fallback is unrelated."
+      ],
+      "recommendationTheme": {
+        "label": "Eastwood, Morricone and Leone — Dollars Trilogy",
+        "mode": "THEME_PRIMARY",
+        "exclusive": true,
+        "title": "Eastwood, Morricone & Leone: A Fistful of Dollars in Concert at Le Grand Rex",
+        "url": "https://www.electriceyerock.com/2026/12/eastwood-morricone-leone-fistful-of.html",
+        "primaryArtists": [
+          "Clint Eastwood",
+          "Ennio Morricone"
+        ],
+        "listenItems": [
+          {
+            "title": "Per un pugno di dollari (A Fistful of Dollars) [Original Motion Picture Soundtrack]",
+            "creator": "Ennio Morricone",
+            "year": 1964,
+            "url": "https://music.apple.com/fr/album/per-un-pugno-di-dollari-a-fistful-of/497511569?l=en-GB",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/f5/af/27/mzi.sidluxzd.jpg/600x600bb.jpg"
+          },
+          {
+            "title": "Per qualche dollaro in più - For A Few Dollars More (Original Motion Picture Soundtrack)",
+            "creator": "Ennio Morricone",
+            "year": 1965,
+            "url": "https://music.apple.com/fr/album/per-qualche-dollaro-in-pi%C3%B9-for-a-few-dollars-more/436174436?l=en-GB",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/40/ff/5b/mzi.wvigniuh.jpg/600x600bb.jpg"
+          },
+          {
+            "title": "The Good, the Bad and the Ugly (Original Motion Picture Soundtrack) [Remastered Extended Version]",
+            "creator": "Ennio Morricone",
+            "year": 1966,
+            "url": "https://music.apple.com/fr/album/the-good-the-bad-and-the-ugly-original/486088021?l=en-GB",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/44/c6/1c/44c61c95-e301-a81a-2e14-0d6c63742090/dj.hsaewboo.jpg/600x600bb.jpg"
+          }
+        ],
+        "watchItems": [
+          {
+            "title": "A Fistful of Dollars",
+            "creator": "Sergio Leone",
+            "year": 1964,
+            "url": "https://tv.apple.com/fr/movie/pour-une-poignee-de-dollars/umc.cmc.1f3qrx7769ryh5vk407drnmn4"
+          },
+          {
+            "title": "For a Few Dollars More",
+            "creator": "Sergio Leone",
+            "year": 1965,
+            "url": "https://tv.apple.com/fr/movie/et-pour-quelques-dollars-de-plus/umc.cmc.30hqx1trdrqb0gtx46sgkrzoj"
+          },
+          {
+            "title": "The Good, the Bad and the Ugly",
+            "creator": "Sergio Leone",
+            "year": 1966,
+            "url": "https://tv.apple.com/fr/movie/le-bon-la-brute-et-le-truand/umc.cmc.7f1bwjagfxhm7uo4ra9nw59ad"
+          }
+        ]
+      }
+    },
     "4142856482248036021": {
       "primaryArtists": [
         "Uncle Acid and the Deadbeats"
