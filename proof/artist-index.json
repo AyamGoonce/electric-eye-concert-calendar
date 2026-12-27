@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-27T06:04:25Z",
+  "generatedAt": "2026-12-27T13:40:02Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -6578,10 +6578,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "1118393599725898100",
         "2025482272766489124"
       ],
       "reviewedArticleIds": [],
@@ -6589,6 +6590,7 @@
         "2025482272766489124"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/charley-crockett-deals-new-hand-with.html",
         "https://www.electriceyerock.com/2023/09/charley-crockett-cafe-de-la-danse-paris.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -21255,8 +21257,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -25778,8 +25780,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason’s Saucerful of Secrets",
         "Nick Mason's Saucerful of Secrets",
+        "Nick Mason’s Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -28257,8 +28259,8 @@
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
-        "Public Image, Ltd",
         "Public Image Ltd",
+        "Public Image, Ltd",
         "Public Image, Ltd."
       ],
       "alternateSpellings": [],
@@ -31884,8 +31886,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & the Conspirators",
-        "Slash feat. Myles Kennedy & The Conspirators"
+        "Slash feat. Myles Kennedy & The Conspirators",
+        "Slash feat. Myles Kennedy & the Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -35675,8 +35677,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E Street Band",
         "E-Street Band",
+        "E Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -37908,8 +37910,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
