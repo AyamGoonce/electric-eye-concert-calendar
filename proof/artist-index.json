@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-28T11:53:26Z",
+  "generatedAt": "2026-12-28T19:00:04Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7273,8 +7273,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14456,8 +14456,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -17997,9 +17997,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse Ed Davis",
         "Jesse ‘Ed’ Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse \"Ed\" Davis",
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21834,8 +21834,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -24293,8 +24293,8 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
+        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee & Friends play Motörhead",
         "Mikkey Dee & Friends Play Motörhead"
       ],
@@ -25957,8 +25957,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason's Saucerful of Secrets",
         "Nick Mason’s Saucerful of Secrets",
+        "Nick Mason's Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -28429,15 +28429,15 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L.",
         "P.I.L",
+        "P.I.L.",
         "PiL",
         "PIL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
-        "Public Image Ltd",
+        "Public Image Limited.",
         "Public Image, Ltd.",
+        "Public Image Ltd",
         "Public Image, Ltd"
       ],
       "alternateSpellings": [],
@@ -28667,10 +28667,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "5772372457744582490",
         "5510811359988627366"
       ],
       "reviewedArticleIds": [],
@@ -28678,6 +28679,7 @@
         "5510811359988627366"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/pythies-bring-their-bitchy-grunge-to.html",
         "https://www.electriceyerock.com/2025/10/pythies-la-maroquinerie-paris-october.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -40231,7 +40233,9 @@
       "schemaVersion": 1,
       "canonicalName": "Varukers",
       "slug": "varukers",
-      "aliases": [],
+      "aliases": [
+        "The Varukers"
+      ],
       "alternateSpellings": [],
       "members": [],
       "formerMembers": [],
@@ -40248,17 +40252,21 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "20546591",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
-      "identityEvidence": [],
+      "identityEvidence": [
+        "Apple Music France catalogue identity The Varukers (20546591), corroborated by their Massacred Millions release (956381834) and the Electric Eye Hardcore Punk concert review."
+      ],
       "articleCount": 1,
       "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
         "5310330220034938391"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "5310330220034938391"
+      ],
       "concertReviewArchiveArticleIds": [
         "5310330220034938391"
       ],
@@ -42078,6 +42086,24 @@
     }
   ],
   "articleOverrides": {
+    "5310330220034938391": {
+      "primaryArtists": [
+        "Varukers"
+      ],
+      "excludedArtists": [
+        "Mondial du Tatouage",
+        "Paris",
+        "Charli xcx"
+      ],
+      "identityEvidence": [
+        "Varukers are the headline and only indexed artist of this concert review. The previous high-confidence Apple ID 432942256 belonged to unrelated artist Charli xcx, not Varukers."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/01/varukers-tattoo-planetarium-paris.html",
+        "title": "Varukers @ Tattoo Planetarium, Paris - January 31st, 2026",
+        "strictMusicOwnership": true
+      }
+    },
     "8423756175365702035": {
       "primaryArtists": [
         "Dendana"
