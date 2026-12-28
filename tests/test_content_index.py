@@ -599,6 +599,32 @@ var EE_ARCHIVE_REVIEWS=[
         self.assertNotIn("earl-sweatshirt-and-mike", index["artists"])
         self.assertNotIn("hellfest-2026", index["artists"])
 
+    def test_review_archive_membership_is_independent_of_artist_and_title_format(self):
+        rows = [
+            ("Hellfest Open Air Festival 2026", ["Concerts", "Reviews", "Metal"],
+             "https://www.electriceyerock.com/2026/06/hellfest-2026.html", "Hellfest 2026"),
+            ("Solace @ La Maroquinerie, Paris.- May 7th, 2026", ["Concerts", "Reviews", "Metal", "Stoner Rock"],
+             "https://www.electriceyerock.com/2026/05/solace-la-maroquinerie-paris-may-7th.html", "Solace"),
+            ("Steve Earle & the Dukes @ Trabendo, Paris July 2nd, 2018", ["Concerts", "Reviews", "Country", "Americana"],
+             "https://www.electriceyerock.com/2018/07/steve-earle-dukes-trabendo-paris-july.html", "Steve Earle & the Dukes"),
+        ]
+        entries = []
+        associations = {}
+        for title, labels, url, billing in rows:
+            item = entry(title, labels, "2026-06-22")
+            item["link"][0]["href"] = url
+            entries.append(item)
+            associations[url] = [billing]
+        unrelated = entry("Other post", ["Metal"], "2026-06-22")
+        unrelated["link"][0]["href"] = "https://www.electriceyerock.com/2026/06/unrelated.html"
+        entries.append(unrelated)
+        index = build_index(entries, concert_review_associations=associations)
+        for item in index["articles"][:3]:
+            self.assertEqual("other", item["y"])
+            self.assertTrue(item["reviewArchive"])
+        self.assertNotIn("reviewArchive", index["articles"][3])
+        self.assertNotIn("hellfest-2026", index["artists"])
+
     def test_concert_review_archive_accepts_quoted_keys(self):
         source = """
 var EE_NEW_REVIEWS=[];

@@ -135,7 +135,11 @@ def build_review_article_genres(content_index: dict, taxonomy: dict) -> dict:
     canonical_labels: dict[str, str | None] = {}
 
     for article in content_index.get("articles") or []:
-        if article.get("y") != "concert_review":
+        kind = article.get("y")
+        # The hand-curated Concert Reviews page is authoritative for archive
+        # membership even when older Blogger titles/labels are nonstandard.
+        # Do not reclassify news, albums, playlists, or unlisted other posts.
+        if kind != "concert_review" and not (kind == "other" and article.get("reviewArchive") is True):
             continue
         url = _canonical_electric_eye_article_url(article.get("u"))
         if not url:

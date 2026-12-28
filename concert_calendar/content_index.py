@@ -812,10 +812,14 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
             canonical_by_identity[normalize_artist(alias)] = canonical_by_identity[canonical_identity]
 
     concert_review_canonicals = {}
+    review_archive_urls = set()
     for review_url, review_artists in concert_review_associations.items():
         canonical_url = _canonical_electric_eye_article_url(review_url)
         if not canonical_url:
             continue
+        # Archive membership is independent of whether the billing is a
+        # resolvable artist (e.g. a festival or a composite billed act).
+        review_archive_urls.add(canonical_url)
         matched = []
         for review_artist in review_artists:
             if not _concert_review_artist_can_seed(review_artist):
@@ -945,6 +949,8 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
             "a": [],
             "l": labels,
         }
+        if article_type == "other" and canonical_article_url in review_archive_urls:
+            article["reviewArchive"] = True
         if post_id:
             article["pi"] = post_id
         picture = resized_blogger_image(entry)

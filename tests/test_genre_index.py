@@ -550,6 +550,34 @@ class GenreIndexEvidenceTests(unittest.TestCase):
         for name in ("Collaboration A", "Collaboration B"):
             self.assertNotIn("Trip Hop", self.genres_for(index, name))
 
+    def test_archive_review_genres_use_confirmed_membership_not_artist_identity(self):
+        rows = [
+            ("Hellfest Open Air Festival 2026", ["Heavy Metal", "Metal", "Sludge Metal"], "other", True),
+            ("Solace @ La Maroquinerie, Paris.- May 7th, 2026", ["Hard Rock", "Metal", "Rock", "Stoner Rock"], "other", True),
+            ("Steve Earle & the Dukes @ Trabendo, Paris July 2nd, 2018", ["Alt-Country", "Americana", "Country", "Outlaw Country", "Rock"], "other", True),
+            ("Chicago Blues Festival Tour @ New Morning", ["Blues"], "concert_review", False),
+            ("Unlisted other article", ["Metal"], "other", False),
+            ("Album Review: Example", ["Metal"], "album_review", True),
+            ("Comic-Con", ["Photography", "Reviews"], "other", True),
+        ]
+        articles = []
+        for i, (title, labels, kind, archived) in enumerate(rows):
+            item = article(title, labels, [], kind)
+            item["u"] = f"https://www.electriceyerock.com/2026/06/archive-{i}.html"
+            if archived:
+                item["reviewArchive"] = True
+            articles.append(item)
+        review = self.build({}, articles)["reviewArticleGenres"]
+        for i, expected in enumerate([
+            {"Metal", "Heavy Metal", "Sludge Metal"},
+            {"Metal", "Hard Rock", "Rock", "Stoner Rock"},
+            {"Country", "Americana", "Alt-Country", "Outlaw Country", "Rock"},
+            {"Blues"},
+        ]):
+            self.assertEqual(expected, set(review[articles[i]["u"]]["direct"]))
+        for i in (4, 5, 6):
+            self.assertNotIn(articles[i]["u"], review)
+
     def test_phrase_matching_uses_token_boundaries(self):
         self.assertTrue(
             normalized_phrase_in_text(
