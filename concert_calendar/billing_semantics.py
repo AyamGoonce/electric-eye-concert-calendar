@@ -173,11 +173,14 @@ def explicit_title_role_context(event: ConcertEvent) -> bool:
     # "Artist à Venue": compare against this record's independently supplied
     # venue identity. Never strip a location from an arbitrary artist title.
     venue = _clean(event.venue)
-    match = re.fullmatch(r"(?P<artist>.+?)\s+[àa]\s+(?P<location>.+)", title, re.I)
+    match = re.fullmatch(r"(?P<artist>.+?)\s+(?:[àa]|au|aux)\s+(?P<location>.+)", title, re.I)
     if match and venue:
-        from concert_calendar.venues import normalize_venue_key
-        # Venue keys accept official aliases, not merely substring matches.
-        if normalize_venue_key(match.group("location")) == normalize_venue_key(venue):
+        from concert_calendar.venues import normalize_venue_key, resolve_venue_name
+        # Exact aliases only, scoped to the record city when necessary.
+        location = match.group("location")
+        location_key = normalize_venue_key(resolve_venue_name(location, event.city) or location)
+        venue_key = normalize_venue_key(resolve_venue_name(venue, event.city) or venue)
+        if location_key == venue_key:
             artist = _clean(match.group("artist"))
             if artist:
                 _retain_original(event, title)

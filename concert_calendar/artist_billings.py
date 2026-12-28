@@ -579,6 +579,28 @@ def resolve_artist_billings(
                     expanded.extend(parts or [name])
                 if expanded != names:
                     setattr(event, field, _stable_unique(expanded) or None)
+        # Performance-format labels are not identities. Only remove them when
+        # the remaining name is independently established and the complete
+        # name is not an established project.
+        if allow_inference and identity not in nested_identities:
+            format_match = re.fullmatch(
+                r"(.+?)\s+(?:\(en groupe\)|en groupe|\(full band\)|full band)",
+                original, re.I,
+            )
+            if format_match:
+                plain = nested_identities.get(_key(format_match.group(1)))
+                if plain:
+                    _apply_profile_context(event, original, plain, None, "Full Band")
+                    # Update repeated flat copies in source fields too.
+                    for field in ("performers", "co_headliners", "openers"):
+                        names = getattr(event, field) or []
+                        if any(_key(name) == identity for name in names):
+                            setattr(event, field, _stable_unique(
+                                plain if _key(name) == identity else name for name in names
+                            ))
+                    original = _clean(event.headliner)
+                    identity = _key(original)
+
         structured = _stable_unique(event.performers or [])
         structured_is_flat = len(structured) == 1 and _key(structured[0]) == identity
 
@@ -657,6 +679,29 @@ def resolve_artist_billings(
                     event.event_title = _clean(scoped_review.get("eventTitle")) or event.event_title
                     _record(audit, event)
                     continue
+
+        # A structured roster can still contain a composite *headliner*,
+        # e.g. two established bands listed together plus a separate support.
+        # Resolve the headliner independently before accepting the roster.
+        # The complete known project guard and unique catalogue partition
+        # protect genuine compound identities.
+        if allow_inference and (structured or event.openers or event.co_headliners):
+            principals = _exact_catalog_bill_candidates(original, nested_identities)
+            if principals:
+                # The title can also contain an already credited support.
+                # Preserve all existing roles and any separately billed acts.
+                roster = _stable_unique([
+                    *principals,
+                    *(name for name in structured if _key(name) != identity),
+                    *(event.co_headliners or []),
+                    *(event.openers or []),
+                ])
+                _set_resolution(
+                    event, roster, method="canonical_identity", confidence=90,
+                    evidence=["composite headline has a unique independently established artist partition; separate source roles retained"],
+                )
+                _record(audit, event)
+                continue
 
         if len(structured) >= 2:
             # Structured performer fields must also affect the public billing.

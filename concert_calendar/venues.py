@@ -18,6 +18,7 @@ VENUE_ALIASES = {
     "backstage": "Backstage By The Mill",
     "le backstage by the mill": "Backstage By The Mill",
     "bal chavaux": "Bal Chavaux",
+    "le bal chavaux": "Bal Chavaux",
     "bla chavaux": "Bal Chavaux",
     "bal chaveaux": "Bal Chavaux",
     "bataclan": "Bataclan",
@@ -299,6 +300,9 @@ VENUE_GEOGRAPHY = {
 
 VENUE_LOCATION_ALIASES = {
     ("le forum", "vaureal"): "Le Forum",
+    ("consulat", "paris"): "Le Consulat Voltaire",
+    ("le consulat", "paris"): "Le Consulat Voltaire",
+    ("le consulat voltaire", "paris"): "Le Consulat Voltaire",
     ("maison des arts", "creteil"): "Maison des Arts de Créteil",
     ("salle jacques brel", "fontenay sous bois"): "Salle Jacques Brel",
     ("greek theatre", "los angeles"): "Greek Theatre",

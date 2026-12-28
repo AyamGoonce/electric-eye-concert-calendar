@@ -150,6 +150,97 @@
       "aliases": [],
       "evidence": "Individually established metal band; user-reviewed Olympia billing 22 September 2027",
       "reviewDate": "2026-12-11"
+    },
+    "Enslaved": {
+      "aliases": [],
+      "evidence": "Élysée Montmartre official concert roster https://www.elyseemontmartre.com/fr/programmation/enslaved-solstafir-gaahls-wyrd/; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Sólstafir": {
+      "aliases": [
+        "Solstafir"
+      ],
+      "evidence": "Élysée Montmartre official concert roster https://www.elyseemontmartre.com/fr/programmation/enslaved-solstafir-gaahls-wyrd/; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Gaahls Wyrd": {
+      "aliases": [],
+      "evidence": "Élysée Montmartre official concert roster https://www.elyseemontmartre.com/fr/programmation/enslaved-solstafir-gaahls-wyrd/; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Maman ! J'ai Peur": {
+      "aliases": [
+        "Maman J'Ai Peur"
+      ],
+      "evidence": "Independent concert listings explicitly identify these three acts on 2027-01-06 at Le Chinois: https://concerts.paris/events/serie-maman-j-ai-peur-release-party-no-bitches-monster; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "No Bitches": {
+      "aliases": [],
+      "evidence": "Independent concert listings explicitly identify these three acts on 2027-01-06 at Le Chinois: https://concerts.paris/events/serie-maman-j-ai-peur-release-party-no-bitches-monster; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Monster Mash": {
+      "aliases": [],
+      "evidence": "Independent concert listings explicitly identify these three acts on 2027-01-06 at Le Chinois: https://concerts.paris/events/serie-maman-j-ai-peur-release-party-no-bitches-monster; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Tosca": {
+      "aliases": [],
+      "evidence": "La Java's official Shotgun ticket listing and separate timed sets https://shotgun.live/fr/events/tosca-maia-bloom-moizo ; https://feverup.com/m/881106; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Maïa Bloom": {
+      "aliases": [],
+      "evidence": "La Java's official Shotgun ticket listing and separate timed sets https://shotgun.live/fr/events/tosca-maia-bloom-moizo ; https://feverup.com/m/881106; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Moïzo": {
+      "aliases": [],
+      "evidence": "La Java's official Shotgun ticket listing and separate timed sets https://shotgun.live/fr/events/tosca-maia-bloom-moizo ; https://feverup.com/m/881106; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Basma": {
+      "aliases": [],
+      "evidence": "Point Éphémère official programme distinctly identifies the two artists https://www.pointephemere.org/event/basma--temir-alcy-composent-une-musique-des-seuils; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Temir Alcy": {
+      "aliases": [],
+      "evidence": "Point Éphémère official programme distinctly identifies the two artists https://www.pointephemere.org/event/basma--temir-alcy-composent-une-musique-des-seuils; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Ziggy Zeitgeist Trio": {
+      "aliases": [],
+      "evidence": "New Morning official programme independently describes both trios https://www.newmorning.com/20270114-8039-ziggy-zeitgeist-trio.html; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "SHIBUUYA!": {
+      "aliases": [],
+      "evidence": "New Morning official programme independently describes both trios https://www.newmorning.com/20270114-8039-ziggy-zeitgeist-trio.html; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Blue Katrice": {
+      "aliases": [],
+      "evidence": "La Boule Noire official programme independently credits both artists https://laboule-noire.fr/blue-katrice-anaysa/; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Anaysa": {
+      "aliases": [],
+      "evidence": "La Boule Noire official programme independently credits both artists https://laboule-noire.fr/blue-katrice-anaysa/; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "Mathieu Boogaerts": {
+      "aliases": [],
+      "evidence": "Bal Chavaux official programme identifies Mathieu Boogaerts as artist and full-band format https://balchavaux.fr/agenda/mathieu-boogaerts-full-band; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
+    },
+    "TISS+": {
+      "aliases": [
+        "TISS +"
+      ],
+      "evidence": "Le Consulat official detail identifies TISS+ as project led by Tiss Rodriguez https://leconsulat.org/tiss/; artist boundary/display only, not external-account identity verification",
+      "reviewDate": "2026-12-28"
     }
   },
   "reviewedBillings": {
@@ -398,6 +489,34 @@
       "venue": "L'Olympia Bruno Coquatrix",
       "evidence": "GDP's official 24 November 2026 announcement explicitly identifies Monolord as support (https://x.com/GDP/status/2125243051249471925); corroborated by Hard Rock Mag's Paris-specific announcement (https://www.hardrockmag.fr/mastodon-a-lolympia-le-14-mars-2027-monolord-en-premiere-partie/) and Blabbermouth's tour coverage (https://blabbermouth.net/news/mastodon-announces-march-april-2027-european-tour), which limits Green Lung to UK dates.",
       "reviewDate": "2026-12-21"
+    },
+    "Enslaved & Sólstafir": {
+      "artists": [
+        "Enslaved",
+        "Sólstafir",
+        "Gaahls Wyrd"
+      ],
+      "openers": [
+        "Gaahls Wyrd"
+      ],
+      "eventDate": "2027-02-16",
+      "venue": "Élysée Montmartre",
+      "evidence": "Official venue and promoter explicitly identify co-headliners and support https://www.elyseemontmartre.com/fr/programmation/enslaved-solstafir-gaahls-wyrd/ ; https://billetterie.seetickets.fr/enslaved-solstafir-gaahls-wyrd-concert-elysee-montmartre-paris-16-fevrier-2027-css5-garmonbozia-pg101-ri11976609.html",
+      "reviewDate": "2026-12-28"
+    },
+    "Enslaved & Sólstafir + Gaahls Wyrd": {
+      "artists": [
+        "Enslaved",
+        "Sólstafir",
+        "Gaahls Wyrd"
+      ],
+      "openers": [
+        "Gaahls Wyrd"
+      ],
+      "eventDate": "2027-02-16",
+      "venue": "Élysée Montmartre",
+      "evidence": "Official venue and promoter explicitly identify co-headliners and support https://www.elyseemontmartre.com/fr/programmation/enslaved-solstafir-gaahls-wyrd/ ; https://billetterie.seetickets.fr/enslaved-solstafir-gaahls-wyrd-concert-elysee-montmartre-paris-16-fevrier-2027-css5-garmonbozia-pg101-ri11976609.html",
+      "reviewDate": "2026-12-28"
     }
   },
   "reviewedDescriptions": {
