@@ -9,7 +9,10 @@
     var data = window.ElectricEyeArtistLookup;
     if (!data || document.documentElement.dataset.eeAutolinked) return;
     document.documentElement.dataset.eeAutolinked = "1";
-    var terms = data.terms || {}, excluded = new Set(data.proseAutolinkExclusions || []), termSlugs = {}, aliases = Object.keys(terms).filter(function (term) { return !excluded.has(terms[term]); }).sort(function (a,b) { return b.length-a.length; });
+    var terms = data.terms || {}, excluded = new Set(data.proseAutolinkExclusions || []), termSlugs = {};
+    var path = window.location && window.location.pathname;
+    var permitted = new Set((data.proseAutolinkArticleAllowlist || {})[path] || []);
+    var aliases = Object.keys(terms).filter(function (term) { return !excluded.has(terms[term]) || permitted.has(terms[term]); }).sort(function (a,b) { return b.length-a.length; });
     aliases.forEach(function (term) { termSlugs[normalizedTerm(term)] = terms[term]; });
     if (!aliases.length) return;
     var pattern = new RegExp("(^|[^\\p{L}\\p{N}])(" + aliases.map(flexibleApostrophes).join("|") + ")(?=$|[^\\p{L}\\p{N}])", "giu");

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-28T00:44:12Z",
+  "generatedAt": "2026-12-28T01:25:11Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7273,8 +7273,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -9355,11 +9355,12 @@
       ],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "1535861417",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
       "identityEvidence": [
-        "Preserves the previously published World classification from the Electric Eye review; official venue programme confirms the artist's gnawa, blues and Saharan heritage: https://www.cabaretsauvage.com/work/dendana-i-lilya-adad-27-12-26"
+        "Preserves the previously published World classification from the Electric Eye review; official venue programme confirms the artist's gnawa, blues and Saharan heritage: https://www.cabaretsauvage.com/work/dendana-i-lilya-adad-27-12-26",
+        "Exact artist identity verified from Apple Music release embedded in the Electric Eye review: https://music.apple.com/fr/album/6778008003"
       ],
       "articleCount": 1,
       "directSubjectArticleCount": 1,
@@ -9367,7 +9368,9 @@
       "articleIds": [
         "8423756175365702035"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "8423756175365702035"
+      ],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
@@ -16241,8 +16244,8 @@
     },
     {
       "schemaVersion": 1,
-      "canonicalName": "Hichem Takaoute",
-      "slug": "hichem-takaoute",
+      "canonicalName": "Hicham",
+      "slug": "hicham",
       "aliases": [],
       "alternateSpellings": [],
       "members": [],
@@ -16260,12 +16263,12 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
-      "ambiguityClass": "distinctive",
+      "appleArtistId": "1585357533",
+      "appleIdentityConfidence": "HIGH",
+      "ambiguityClass": "ambiguous",
       "identityEvidence": [
-        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
-        "Bass credit: https://nwar-music.com/fr/barbes-cafe-la-suite"
+        "Reviewed performer explicitly identified in the Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+        "Exact artist identity verified from Apple Music release embedded in the Electric Eye review: https://music.apple.com/fr/album/1849438745"
       ],
       "articleCount": 1,
       "directSubjectArticleCount": 0,
@@ -17994,8 +17997,8 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse Ed Davis",
         "Jesse \"Ed\" Davis",
+        "Jesse Ed Davis",
         "Jesse ‘Ed’ Davis"
       ],
       "alternateSpellings": [],
@@ -21384,8 +21387,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -21663,12 +21666,13 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "1808201361",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "ambiguous",
       "identityEvidence": [
         "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
-        "Official Cabaret Sauvage co-bill: https://www.cabaretsauvage.com/work/dendana-i-lilya-adad-27-12-26"
+        "Official Cabaret Sauvage co-bill: https://www.cabaretsauvage.com/work/dendana-i-lilya-adad-27-12-26",
+        "Exact artist identity verified from Apple Music release embedded in the Electric Eye review: https://music.apple.com/fr/album/1841286601"
       ],
       "articleCount": 1,
       "directSubjectArticleCount": 0,
@@ -21826,8 +21830,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -24287,8 +24291,8 @@
       "aliases": [
         "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead"
+        "Mikkey Dee & Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -28423,14 +28427,14 @@
       "aliases": [
         "P.I.L.",
         "P.I.L",
-        "PiL",
         "PIL",
+        "PiL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
+        "Public Image Limited.",
+        "Public Image, Ltd",
         "Public Image Ltd",
-        "Public Image, Ltd.",
-        "Public Image, Ltd"
+        "Public Image, Ltd."
       ],
       "alternateSpellings": [],
       "members": [
@@ -29393,47 +29397,6 @@
         "https://www.electriceyerock.com/2019/02/album-review-rival-sons-feral-roots.html",
         "https://www.electriceyerock.com/2017/02/rival-sons-genting-arena-birmingham-uk.html",
         "https://www.electriceyerock.com/2014/11/rival-sons-trianon-paris-november-11.html"
-      ],
-      "lastIdentityUpdatedAt": null,
-      "lastAppleCatalogueUpdatedAt": null
-    },
-    {
-      "schemaVersion": 1,
-      "canonicalName": "Riyadh",
-      "slug": "riyadh",
-      "aliases": [],
-      "alternateSpellings": [],
-      "members": [],
-      "formerMembers": [],
-      "associatedActs": [],
-      "sideProjects": [],
-      "collaborators": [],
-      "searchLinks": [],
-      "searchAssociations": [],
-      "searchAliasLinks": {},
-      "searchArticleIds": [],
-      "articleSearchTerms": [],
-      "producers": [],
-      "songwriters": [],
-      "genres": [],
-      "keywords": [],
-      "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
-      "ambiguityClass": "ambiguous",
-      "identityEvidence": [
-        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html; not the geographic name"
-      ],
-      "articleCount": 1,
-      "directSubjectArticleCount": 0,
-      "hideFromArtistIndex": false,
-      "articleIds": [
-        "8423756175365702035"
-      ],
-      "reviewedArticleIds": [],
-      "concertReviewArchiveArticleIds": [],
-      "articleUrls": [
-        "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -30636,6 +30599,48 @@
         "https://www.electriceyerock.com/2019/03/fridays-playlist-ry-cooder-sessions.html",
         "https://www.electriceyerock.com/2019/02/6-questions-with-mark-fain.html",
         "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Ryadh",
+      "slug": "ryadh",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": "1097913773",
+      "appleIdentityConfidence": "HIGH",
+      "ambiguityClass": "ambiguous",
+      "identityEvidence": [
+        "Reviewed performer explicitly identified in the Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+        "Exact artist identity verified from Apple Music release embedded in the Electric Eye review: https://music.apple.com/fr/album/1616448718"
+      ],
+      "articleCount": 1,
+      "directSubjectArticleCount": 0,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "8423756175365702035"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -38164,8 +38169,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi/Trucks Band",
-        "Tedeschi Trucks Band"
+        "Tedeschi Trucks Band",
+        "Tedeschi/Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
@@ -42070,16 +42075,35 @@
   ],
   "articleOverrides": {
     "8423756175365702035": {
+      "primaryArtists": [
+        "Dendana"
+      ],
       "secondaryArtists": [
         "Lilya",
-        "Riyadh",
-        "Hichem Takaoute",
+        "Ryadh",
+        "Hicham",
         "Sandra Hamaïdi",
         "Hafid Djemaï"
       ],
       "identityEvidence": [
         "Editor-reviewed performers explicitly named in https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html; Dendana remains the titled subject."
-      ]
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+        "title": "Dendana @ Babour Sauvage, Paris - December 27th, 2026",
+        "recommendationArtists": [
+          "Dendana",
+          "Lilya",
+          "Ryadh",
+          "Hicham"
+        ],
+        "embeddedReleaseIds": {
+          "Dendana": "6778008003",
+          "Lilya": "1841286601",
+          "Ryadh": "1616448718",
+          "Hicham": "1849438745"
+        }
+      }
     },
     "4660191043949614347": {
       "primaryArtists": [
