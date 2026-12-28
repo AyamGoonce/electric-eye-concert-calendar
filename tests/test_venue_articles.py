@@ -136,6 +136,24 @@ class VenueArticleAssociationTests(unittest.TestCase):
         self.assertNotIn("babour sauvage", cabaret.get("aliases", []))
         self.assertEqual("59 boulevard Macdonald, 75019 Paris", babour["address"])
 
+    def test_diabolus_exhibition_review_resolves_philharmonie(self):
+        from concert_calendar.venues import resolve_venue_name
+
+        venue = "Philharmonie de Paris"
+        url = "https://www.electriceyerock.com/2024/07/metal-diabolus-in-musica.html"
+        for spelling in ("La Philarmonie, Paris", "La Philarmonie de Paris",
+                         "La Philharmonie de Paris", "La Philharmonie, Paris"):
+            with self.subTest(spelling=spelling):
+                articles, diagnostics = build_venue_article_associations([
+                    entry("Exhibit: Metal - Diabolus In Musica @ " + spelling,
+                          url, date="2024-07-25",
+                          labels=["Concert Review", "Exhibit", "Exhibition", "Metal"]),
+                ], include_diagnostics=True)
+                self.assertEqual([url], [a["url"] for a in articles[venue]])
+                self.assertEqual([], diagnostics["unresolvedReviews"])
+                self.assertEqual([], diagnostics["resolvedOutsideRegistry"])
+        self.assertEqual(venue, resolve_venue_name("Philharmonie de Paris"))
+
     def test_non_review_is_ignored(self):
         entries = [
             entry(
