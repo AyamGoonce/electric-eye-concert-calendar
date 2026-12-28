@@ -3373,12 +3373,121 @@ def deduplicate_events(
     return _reconcile_verified_publication_survivors(reconciled)
 
 
+# Each reviewed pair is tied to a specific performance and both ticket routes.
+# This is not an artist-alias table: no other dates or artists inherit these
+# equivalences, especially the distinct band called La Houle.
+_REVIEWED_SOURCE_PAIRS = (
+    ("2027-01-26", "Café de la Danse",
+     "Création Hommage À Laurent Voulzy – Voulzy Collection",
+     "billetterie.seetickets.fr/voulzy-collection-creation-hommage-concert-cafe-de-la-danse-paris-26-janvier-2027-css5-festivaldemarne-pg101-ri12005585.html",
+     "Voulzy Collection (création hommage)",
+     "dice.fm/event/6aedd6116d330600016e7841",
+     None, None),
+    ("2027-02-15", "La Gaîté Lyrique",
+     "The Tallest Man On Earth",
+     "radical-production.trium.fr/fr/t/-/event/69720",
+     "The Tallest Man On Earth (Just Beyond Endless Mountain)",
+     "www.gaite-lyrique.net/agenda/2027/the-tallest-man-on-earth",
+     None, None),
+    ("2027-04-09", "La Machine du Moulin Rouge",
+     "La Houle",
+     "www.lamachinedumoulinrouge.com/evenement/houle-can-bardd-galibot",
+     "Houle + Cân Bardd + Galibot",
+     "web.digitick.com/houle-can-bardd-galibot-concert-dark-metal-css5-garmonbozia-pg51-ei1136263.html",
+     "Houle", ["Cân Bardd", "Galibot"]),
+    ("2027-05-08", "Bal Chavaux",
+     "Thurston Moore Group",
+     "dice.fm/event/6b1bcb82fae8600001f2f05f",
+     "Thurston Moore - Nouvelle Date !",
+     "balchavaux.fr/agenda/thurston-moore-nouvelle-date",
+     None, None),
+    ("2027-12-11", "Le Trianon",
+     "Camel Power Club",
+     "www.letrianon.fr/fr/programmation/camel-power-club",
+     "Camel Power Club in Paris",
+     "dice.fm/event/6ad75569221cc5000130f53e",
+     None, None),
+    *((date, "Accor Arena",
+       "Theodora",
+       "billetterie.accorarena.com/fr/manifestation/theodora-billet/idmanif/681963/codtypadh/FTT/numadh/01/codeconf/FTMS01",
+       "THEODORA – Paris",
+       "www.aegpresents.fr/event/theodora-paris",
+       None, None)
+      for date in ("2027-12-13", "2027-12-14")),
+)
+
+
+def _reconcile_reviewed_source_pairs(events):
+    """Correct exact residual source pairs, with explicit session safeguards."""
+    removed = set()
+    for date, venue, title, route, alternate, other_route, canonical, co in _REVIEWED_SOURCE_PAIRS:
+        group = [e for e in events if id(e) not in removed
+                 and e.date[:10] == date
+                 and normalize_venue_key(e.venue) == normalize_venue_key(venue)]
+        if len(group) != 2:
+            continue
+
+        def matches(e, name, url):
+            ticket = urlparse(e.ticket_url or "")
+            return ((ticket.hostname or "") + ticket.path.rstrip("/") == url
+                    and title_identity(e.headliner) == title_identity(name))
+
+        base = next((e for e in group if matches(e, title, route)), None)
+        other = next((e for e in group if matches(e, alternate, other_route)), None)
+        if base is None or other is None or base is other:
+            continue
+        if (base.festival_name or other.festival_name
+                or _has_consensus_performance_discriminator(base)
+                or _has_consensus_performance_discriminator(other)
+                or _conflicting_structured_lineups(base, other)):
+            continue
+        first, second = _time_minutes(base.start_time), _time_minutes(other.start_time)
+        if base.start_time and other.start_time:
+            if first is None or second is None or abs(first - second) > 30:
+                continue
+            # Only the specifically reviewed Camel Power Club door/show
+            # clocks differ; other cases require consistent explicit clocks.
+            if first != second and title != "Camel Power Club":
+                continue
+        original_url = base.ticket_url
+        # Guard against newly credited, conflicting lineups: a reviewed title
+        # equivalence does not authorise relabelling a different programme.
+        if canonical:
+            allowed = {title_identity(v) for v in [title, alternate, canonical, *co]}
+            if any(title_identity(v) not in allowed for v in
+                   [*(base.performers or []), *(other.performers or []),
+                    *(base.co_headliners or []), *(other.co_headliners or [])]):
+                continue
+        merge_events(base, other)
+        if canonical:
+            base.identity_aliases = _stable_unique([*(base.identity_aliases or []), title])
+            base.headliner = canonical
+            base.co_headliners = co
+            base.performers = [canonical, *co]
+        else:
+            # The alternate programme title is not a separate performer.
+            # Preserve any independently supplied actual artist credits.
+            base.performers = [
+                v for v in (base.performers or [])
+                if title_identity(v) != title_identity(alternate)
+            ] or None
+        # Prefer an official venue route when the plain artist title came
+        # from a ticket/promoter feed, otherwise preserve the preferred URL.
+        base.ticket_url = other.ticket_url if title in {
+            "The Tallest Man On Earth", "Thurston Moore Group"
+        } else original_url
+        removed.add(id(other))
+    return [e for e in events if id(e) not in removed]
+
+
 def _reconcile_verified_publication_survivors(events: list[ConcertEvent]) -> list[ConcertEvent]:
     """Correct source-scoped, independently verified cases at final boundary.
 
     Neither title punctuation nor matching artist/date/venue alone is enough.
     Do not allow earlier reconciliations to reverse verified performer order.
     """
+    events = _reconcile_reviewed_source_pairs(events)
+
     # The Olympia's official event page identifies ACCEPT as the artist,
     # the anniversary wording as tour context, and Dynazty / Enforcer as
     # opening acts. Reassert those sourced roles after the final merge so
@@ -3741,6 +3850,34 @@ def _reconcile_unique_cross_source_name_variants(
             return False
         return venue_key == source_key + "s" or source_key == venue_key + "s"
 
+    def repeated_letter_billing(official, other):
+        """One doubled letter, corroborated by the entire ordered support bill."""
+        if (not _independent_dice_listing(official, other)
+                or official.co_headliners or other.co_headliners or other.openers):
+            return False
+        supports = official.openers or []
+        parts = re.split(r"\s+\+\s+", other.headliner or "")
+        if len(supports) < 2 or len(parts) != len(supports) + 1:
+            return False
+        def key(value):
+            return re.sub(r"\s+", " ", unescape(value or "")).strip().casefold()
+        support_keys = [key(v) for v in supports]
+        if (not all(support_keys) or len(set(support_keys)) != len(support_keys)
+                or [key(v) for v in parts[1:]] != support_keys):
+            return False
+        short, long = sorted([key(official.headliner), key(parts[0])], key=len)
+        if (len(short) < 6 or len(long) != len(short) + 1
+                or not any(long[i].isalpha() and long[i] == long[i-1]
+                           and long[:i] + long[i+1:] == short
+                           for i in range(1, len(long)))):
+            return False
+        if short in support_keys or long in support_keys:
+            return False
+        # Complete but conflicting structured artist credits are not erased.
+        allowed = {short, long, *support_keys, key(other.headliner)}
+        return all(key(v) in allowed for v in
+                   [*(official.performers or []), *(other.performers or [])])
+
     def authoritative_shared_lineup(official, external):
         """Use the official bill when two sources agree on all but one act."""
         if (
@@ -3811,11 +3948,16 @@ def _reconcile_unique_cross_source_name_variants(
             and singular_headliner_match(official.headliner, other.headliner)
         )
         verified_lineup = authoritative_shared_lineup(official, other)
-        if not (same_connectors or one_support_variant or verified_lineup):
+        repeated_letter = repeated_letter_billing(official, other)
+        if not (same_connectors or one_support_variant or verified_lineup or repeated_letter):
             continue
 
         original_venue_title = official.headliner
+        original_performers = official.performers
         merge_events(official, other)
+        if repeated_letter:
+            official.headliner = original_venue_title
+            official.performers = original_performers
         if verified_lineup:
             official.raw_title = official.raw_title or original_venue_title
             official.identity_aliases = _stable_unique([
