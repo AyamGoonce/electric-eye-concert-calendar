@@ -11,7 +11,7 @@ from concert_calendar.content_index import (
 )
 from concert_calendar.venue_metadata import reviewed_venue_metadata
 from concert_calendar.venue_index import canonicalize_venue_metadata
-from concert_calendar.venues import resolve_venue_name
+from concert_calendar.venues import normalize_venue_key, resolve_venue_name
 
 
 VENUE_METADATA = reviewed_venue_metadata()
@@ -150,6 +150,15 @@ def build_venue_article_associations(
 
             raw_venue, city = location
             canonical = resolve_venue_name(raw_venue, city)
+
+            # SummerStage is a citywide programme. Its unqualified short
+            # name refers to Rumsey Playfield only when editorial labels
+            # independently locate the review in Central Park.
+            if (canonical is None
+                    and normalize_venue_key(raw_venue) == "summerstage"
+                    and normalize_venue_key(city) in {"new york", "new york city", "nyc"}
+                    and "central park" in {normalize_venue_key(label) for label in labels}):
+                canonical = resolve_venue_name("SummerStage at Central Park")
 
         if canonical is None:
             diagnostics["unresolvedReviews"].append({

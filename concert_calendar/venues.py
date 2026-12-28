@@ -219,6 +219,8 @@ VENUE_ALIASES = {
     "palais des sports": "Dôme de Paris – Palais des Sports",
     "le dome de paris": "Dôme de Paris – Palais des Sports",
     "capital one city parks foundation summerstage": "SummerStage at Central Park",
+    "summerstage at central park": "SummerStage at Central Park",
+    "central park summerstage": "SummerStage at Central Park",
     "forest hills stadium": "Forest Hills Stadium",
     "genting arena": "Genting Arena",
     "qualcomm stadium": "Qualcomm Stadium",

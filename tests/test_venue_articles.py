@@ -154,6 +154,45 @@ class VenueArticleAssociationTests(unittest.TestCase):
                 self.assertEqual([], diagnostics["resolvedOutsideRegistry"])
         self.assertEqual(venue, resolve_venue_name("Philharmonie de Paris"))
 
+    def test_summerstage_central_park_review_short_names_resolve(self):
+        from concert_calendar.venue_index import build_venue_index
+        from concert_calendar.venues import resolve_venue_name
+
+        entries = [
+            entry("Simple Plan @ SummerStage, New York City - August 19th, 2026",
+                  "https://www.electriceyerock.com/2026/08/simple-plan-capital-one-city-parks.html",
+                  date="2026-08-19", labels=["Alternative Rock","Central Park","City Parks","Concerts","Live","New York","New York City","Photography","Pop","Pop Punk","Punk","Punk Rock","Reviews","Rock","Simple Plan","SummerStage"]),
+            entry("3OH!3 @ SummerStage, New York City - August 19th, 2026",
+                  "https://www.electriceyerock.com/2026/08/3oh3-capital-one-city-parks-foundation.html",
+                  date="2026-08-19", labels=["3OH!3","Central Park","City Parks","Concerts","Electronic","Electropop","Hip-Hop","Live","New York","New York City","Photography","Pop","Reviews","Rock","SummerStage"]),
+            entry("Bowling For Soup @ SummerStage, New York City - August 19th, 2026",
+                  "https://www.electriceyerock.com/2026/08/bowling-for-soup-capital-one-city-parks.html",
+                  date="2026-08-19", labels=["Bowling For Soup","Central Park","City Parks","Concerts","Live","New York","New York City","Photography","Pop","Pop Punk","Punk","Punk Rock","Reviews","Rock","SummerStage"]),
+        ]
+        articles, diagnostics = build_venue_article_associations(entries, include_diagnostics=True)
+        venue = "SummerStage at Central Park"
+        self.assertEqual(3, len(articles[venue]))
+        self.assertEqual([], diagnostics["unresolvedReviews"])
+        self.assertEqual([], diagnostics["resolvedOutsideRegistry"])
+        self.assertEqual({e["link"][0]["href"] for e in entries},
+                         {a["url"] for a in articles[venue]})
+        index = build_venue_index([], articles=articles)
+        self.assertTrue(index[venue]["mapReady"])
+        self.assertEqual("New York", index[venue]["city"])
+        self.assertEqual(3, len(index[venue]["articles"]))
+        self.assertNotIn("SummerStage", index)
+        self.assertEqual(venue, resolve_venue_name("Capital One City Parks Foundation SummerStage"))
+        self.assertEqual(venue, resolve_venue_name("SummerStage at Central Park"))
+
+    def test_summerstage_without_central_park_evidence_remains_unresolved(self):
+        articles, diagnostics = build_venue_article_associations([
+            entry("Artist @ SummerStage, New York City - August 19th, 2026",
+                  "https://www.electriceyerock.com/other-summerstage.html",
+                  labels=["Concert Review", "SummerStage", "Brooklyn"]),
+        ], known_venues={"SummerStage at Central Park"}, include_diagnostics=True)
+        self.assertEqual([], articles["SummerStage at Central Park"])
+        self.assertEqual(1, len(diagnostics["unresolvedReviews"]))
+
     def test_non_review_is_ignored(self):
         entries = [
             entry(
