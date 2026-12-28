@@ -79,7 +79,7 @@ PROSE_AUTOLINK_EXCLUSIONS = {
     "Accept", "Air", "Answer", "Ash", "Asia", "Beat", "Circle",
     "Conversation", "Down", "Earth", "Europe", "Fish", "Garbage",
     "Ghost", "Gnome", "Kiss", "Live", "Nails", "Ride", "Seal", "Spoon",
-    "Sugar", "Trust", "Winter", "Yes",
+    "Sugar", "Trust", "Winter", "Yes", "Riyadh",
 }
 GENERIC_LABELS = {
     "ad", "advertisement", "album", "album review", "announcement",
@@ -801,7 +801,7 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
                 canonical_by_identity.setdefault(identity, canonical)
 
     for override in (overrides.get("articleOverrides") or {}).values():
-        for canonical in override.get("primaryArtists", []):
+        for canonical in [*override.get("primaryArtists", []), *override.get("secondaryArtists", [])]:
             identity = normalize_artist(canonical)
             if identity and identity not in non_artist_identities:
                 canonical_by_identity.setdefault(identity, canonical)
@@ -930,6 +930,13 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
             if canonical not in direct_names:
                 direct_names.append(canonical)
 
+        # Reviewed performers/guests are searchable article associations, not
+        # direct subjects. They must not acquire the subject's hero photograph
+        # or its primary Apple recommendation evidence.
+        for canonical in reviewed_article.get("secondaryArtists", []):
+            if normalize_artist(canonical) not in excluded_artists and canonical not in matched_names:
+                matched_names.append(canonical)
+
         article = {
             "u": url,
             "t": title,
@@ -993,6 +1000,14 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
         heroes = [
             articles[index] for index in article_ids
             if articles[index]["y"] == "concert_review" and articles[index].get("im")
+            and (
+                index in artist_direct_article_ids.get(canonical, [])
+                or canonical not in (
+                    (overrides.get("articleOverrides") or {})
+                    .get(articles[index].get("pi"), {})
+                    .get("secondaryArtists", [])
+                )
+            )
         ]
         if heroes:
             hero = max(heroes, key=lambda article: article["d"])

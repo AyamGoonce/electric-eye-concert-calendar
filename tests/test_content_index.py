@@ -258,6 +258,36 @@ class ContentIndexTests(unittest.TestCase):
         self.assertEqual(["loading-data"], index["articles"][4]["a"])
         self.assertEqual(["the-hollywood-vampires"], index["articles"][5]["a"])
 
+    def test_dendana_review_guest_credits_are_searchable_not_primary(self):
+        article = entry(
+            "Dendana @ Babour Sauvage, Paris - December 27th, 2026",
+            ["Concert Review", "Dendana", "Lilya", "Riyadh", "Hichem Takaoute",
+             "Sandra Hamaidi", "Hafid Djemaï", "Babour Sauvage", "Gnawa"],
+            "2026-12-27", image="https://example.com/dendana.jpg",
+        )
+        article["id"]["$t"] = "tag:blogger.com,1999:blog-1.post-8423756175365702035"
+        article["link"][0]["href"] = (
+            "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
+        )
+        results = build_index([article])
+        guests = ["lilya", "riyadh", "hichem-takaoute", "sandra-hamaidi", "hafid-djemai"]
+        self.assertEqual(["dendana", *guests], results["articles"][0]["a"])
+        self.assertEqual([0], results["artists"]["dendana"]["da"])
+        self.assertIn("World", results["artists"]["dendana"]["identity"]["genres"])
+        for slug in guests:
+            with self.subTest(slug=slug):
+                artist = results["artists"][slug]
+                self.assertEqual([0], artist["ar"])
+                self.assertEqual([], artist["da"])
+                self.assertEqual([], artist["identity"]["reviewedArticleIds"])
+                self.assertNotIn("crh", artist)
+                self.assertFalse(artist["identity"]["hideFromArtistIndex"])
+        self.assertEqual("Sandra Hamaïdi", results["artists"]["sandra-hamaidi"]["n"])
+        self.assertEqual("sandra-hamaidi", results["lookup"]["sandra hamaidi"])
+        # Another article with those labels cannot automatically inherit guests.
+        article["id"]["$t"] = "tag:blogger.com,1999:blog-1.post-123456"
+        self.assertEqual(["dendana"], build_index([article])["articles"][0]["a"])
+
     def test_schema_two_identity_record_and_human_exports(self):
         index = build_index([
             entry("BEAT @ Bataclan, Paris - January 1st, 2026", ["Concert Review", "BEAT"]),

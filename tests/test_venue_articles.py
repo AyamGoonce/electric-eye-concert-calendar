@@ -115,6 +115,27 @@ class VenueArticleAssociationTests(unittest.TestCase):
         self.assertEqual(18, club["mapZoom"])
         self.assertEqual(18, records["mapZoom"])
 
+    def test_babour_sauvage_review_has_distinct_map_and_venue(self):
+        from concert_calendar.venue_index import build_venue_index
+        articles, diagnostics = build_venue_article_associations([
+            entry("Dendana @ Babour Sauvage, Paris - December 27th, 2026",
+                  "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"),
+            entry("Osees @ Cabaret Sauvage, Paris - May 15th, 2025",
+                  "https://www.electriceyerock.com/cabaret.html"),
+        ], include_diagnostics=True)
+        self.assertEqual([], diagnostics["unresolvedReviews"])
+        self.assertEqual([], diagnostics["resolvedOutsideRegistry"])
+        self.assertEqual(1, len(articles["Babour Sauvage"]))
+        self.assertEqual(1, len(articles["Cabaret Sauvage"]))
+        index = build_venue_index([], articles=articles)
+        babour = index["Babour Sauvage"]
+        cabaret = index["Cabaret Sauvage"]
+        self.assertTrue(babour["mapReady"])
+        self.assertTrue(cabaret["mapReady"])
+        self.assertNotEqual((babour["lat"], babour["lng"]), (cabaret["lat"], cabaret["lng"]))
+        self.assertNotIn("babour sauvage", cabaret.get("aliases", []))
+        self.assertEqual("59 boulevard Macdonald, 75019 Paris", babour["address"])
+
     def test_non_review_is_ignored(self):
         entries = [
             entry(

@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "aliases": {
+    "Sandra Hamaidi": "Sandra Hamaïdi",
     "Uncle Acid & The Deadbeats": "Uncle Acid and the Deadbeats",
     "High Llamas": "The High Llamas",
     "Dead Daisies": "The Dead Daisies",
@@ -190,6 +191,45 @@
     "Cavalera"
   ],
   "artists": {
+    "Dendana": {
+      "genres": [
+        "World"
+      ],
+      "identityEvidence": [
+        "Preserves the previously published World classification from the Electric Eye review; official venue programme confirms the artist's gnawa, blues and Saharan heritage: https://www.cabaretsauvage.com/work/dendana-i-lilya-adad-27-12-26"
+      ]
+    },
+    "Lilya": {
+      "ambiguityClass": "ambiguous",
+      "identityEvidence": [
+        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+        "Official Cabaret Sauvage co-bill: https://www.cabaretsauvage.com/work/dendana-i-lilya-adad-27-12-26"
+      ]
+    },
+    "Riyadh": {
+      "ambiguityClass": "ambiguous",
+      "identityEvidence": [
+        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html; not the geographic name"
+      ]
+    },
+    "Hichem Takaoute": {
+      "identityEvidence": [
+        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+        "Bass credit: https://nwar-music.com/fr/barbes-cafe-la-suite"
+      ]
+    },
+    "Sandra Hamaïdi": {
+      "identityEvidence": [
+        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+        "Official Barbès Café programme spelling: https://nwar-music.com/fr/barbes-cafe-la-suite"
+      ]
+    },
+    "Hafid Djemaï": {
+      "identityEvidence": [
+        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+        "Barbès Café mandole/vocal credit: https://nwar-music.com/fr/barbes-cafe-la-suite"
+      ]
+    },
     "Clint Eastwood": {
       "identityEvidence": [
         "Reviewed genuine music artist and film composer; Electric Eye coverage of Eastwood's film music and jazz recordings."
@@ -3170,6 +3210,18 @@
     }
   },
   "articleOverrides": {
+    "8423756175365702035": {
+      "secondaryArtists": [
+        "Lilya",
+        "Riyadh",
+        "Hichem Takaoute",
+        "Sandra Hamaïdi",
+        "Hafid Djemaï"
+      ],
+      "identityEvidence": [
+        "Editor-reviewed performers explicitly named in https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html; Dendana remains the titled subject."
+      ]
+    },
     "4660191043949614347": {
       "primaryArtists": [
         "Clint Eastwood",

@@ -23,7 +23,8 @@ VENUE_ALIASES = {
     "bal chaveaux": "Bal Chavaux",
     "bataclan": "Bataclan",
     "le bataclan": "Bataclan",
-    "babour sauvage": "Cabaret Sauvage",
+    "babour sauvage": "Babour Sauvage",
+    "peniche babour sauvage": "Babour Sauvage",
     "cabaret sauvage": "Cabaret Sauvage",
     "cafe de la danse": "Café de la Danse",
     "casino de paris": "Casino de Paris",
@@ -230,6 +231,8 @@ VENUE_GEOGRAPHY = {
     # missing source geography; they are not guesses based on venue spelling.
     "Stade de France": ("Saint-Denis", "93"),
     "La Marbrerie": ("Montreuil", "93"),
+    "Bal Chavaux": ("Montreuil", "93"),
+    "Babour Sauvage": ("Paris", "75"),
     "La Seine Musicale": ("Boulogne-Billancourt", "92"),
     "L’Accord Parfait": ("Paris", "75"),
     "Plénitude Arena": ("Nanterre", "92"),

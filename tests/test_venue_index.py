@@ -114,6 +114,18 @@ class VenueIndexTests(unittest.TestCase):
         self.assertNotIn("Supersonic (club)", index)
         self.assertEqual([], diagnostics["unknownEventVenues"])
 
+    def test_bal_chavaux_alias_cannot_create_duplicate_index_venue(self):
+        index, diagnostics = build_venue_index([
+            self.event("Bal Chavaux", city="Montreuil", event_id="aaaaaaaaaaaaaaaa"),
+            self.event("LE BAL CHAVAUX", city="", event_id="bbbbbbbbbbbbbbbb"),
+        ], include_diagnostics=True)
+        self.assertNotIn("LE BAL CHAVAUX", index)
+        self.assertEqual(2, len(index["Bal Chavaux"]["events"]))
+        self.assertEqual("Montreuil", index["Bal Chavaux"]["city"])
+        self.assertIn("le bal chavaux", index["Bal Chavaux"]["aliases"])
+        self.assertTrue(index["Bal Chavaux"]["mapReady"])
+        self.assertNotIn("LE BAL CHAVAUX", diagnostics["provisionalEventVenues"])
+
     def test_venue_without_upcoming_events_is_still_present(self):
         metadata = {
             "Bataclan": {
