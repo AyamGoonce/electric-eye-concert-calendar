@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-28T01:25:11Z",
+  "generatedAt": "2026-12-28T01:45:16Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7273,8 +7273,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -17998,8 +17998,8 @@
       "slug": "jesse-ed-davis",
       "aliases": [
         "Jesse \"Ed\" Davis",
-        "Jesse Ed Davis",
-        "Jesse ‘Ed’ Davis"
+        "Jesse ‘Ed’ Davis",
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -28427,14 +28427,14 @@
       "aliases": [
         "P.I.L.",
         "P.I.L",
-        "PIL",
         "PiL",
+        "PIL",
         "Public Image",
-        "Public Image Limited",
         "Public Image Limited.",
-        "Public Image, Ltd",
+        "Public Image Limited",
+        "Public Image, Ltd.",
         "Public Image Ltd",
-        "Public Image, Ltd."
+        "Public Image, Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -32145,8 +32145,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -35936,8 +35936,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E Street Band",
         "E-Street Band",
+        "E Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -38169,8 +38169,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
@@ -40029,8 +40029,8 @@
       "canonicalName": "Uncle Acid and the Deadbeats",
       "slug": "uncle-acid-and-the-deadbeats",
       "aliases": [
-        "Uncle Acid & the Deadbeats",
-        "Uncle Acid & The Deadbeats"
+        "Uncle Acid & The Deadbeats",
+        "Uncle Acid & the Deadbeats"
       ],
       "alternateSpellings": [],
       "members": [],
