@@ -79,7 +79,7 @@ PROSE_AUTOLINK_EXCLUSIONS = {
     "Accept", "Air", "Answer", "Ash", "Asia", "Beat", "Circle",
     "Conversation", "Down", "Earth", "Europe", "Fish", "Garbage",
     "Ghost", "Gnome", "Kiss", "Live", "Nails", "Ride", "Seal", "Spoon",
-    "Sugar", "Trust", "Winter", "Yes", "Riyadh",
+    "Sugar", "Trust", "Winter", "Yes", "Hicham",
 }
 GENERIC_LABELS = {
     "ad", "advertisement", "album", "album review", "announcement",

@@ -286,8 +286,10 @@ def repair_reviewed_articles(best, *, fetch=get_text, previous=None):
         return catalogues[name]
 
     for pid, record in REVIEWED_ARTICLE_REPAIRS.items():
-        names = record["primaryArtists"]
         metadata = record["appleRecommendationRepair"]
+        # Recommendation subjects may include reviewed embedded performers
+        # without promoting them to primary subjects in the article index.
+        names = metadata.get("recommendationArtists") or record["primaryArtists"]
         # For a reviewed no-recordings case, require the explicitly related
         # repertoire; ordinary artist relationships never grant ownership.
         expected = {}
@@ -323,7 +325,26 @@ def repair_reviewed_articles(best, *, fetch=get_text, previous=None):
         try:
             pools, ids = [], {}
             for aid, (name, owner, fallback) in expected.items():
-                rows = catalogue(owner)
+                release_id = metadata.get("embeddedReleaseIds", {}).get(owner)
+                try:
+                    rows = catalogue(owner)
+                except Exception:
+                    if not release_id:
+                        raise
+                    rows = []
+                if not rows and release_id:
+                    # Streaming-only releases may be missing from the artist
+                    # lookup. Resolve the exact editorial album in France.
+                    try:
+                        url = "https://itunes.apple.com/lookup?" + urllib.parse.urlencode({"id": release_id, "country": "fr", "entity": "album"})
+                        found = json.loads(fetch(url)).get("results", [])
+                        card = next((c for r in found if (c := linked_album_row(r, release_id, "fr")) and c["appleArtistId"] == aid), None)
+                    except Exception:
+                        card = None
+                    if not card:
+                        card = public_linked_album(fetch("https://music.apple.com/fr/album/" + release_id + "?l=en"), release_id, "fr")
+                    if card and card["appleArtistId"] == aid:
+                        rows = [card]
                 if fallback:
                     selected = []
                     for album in fallback["albums"]:
@@ -348,6 +369,20 @@ def repair_reviewed_articles(best, *, fetch=get_text, previous=None):
             repairs[pid] = payload
         except Exception as exc:
             print("Reviewed article recovery unavailable:", pid, repr(exc))
+            # A reviewed multi-performer expansion must not destroy an
+            # otherwise accurate partial payload on a transient lookup error.
+            # Retry on the next export, but never retain a namesake.
+            def safe_partial(payload):
+                if not payload or str(payload.get("postId")) != pid:
+                    return False
+                items = [i for g in payload.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])]
+                return bool(items) and {str(i.get("appleArtistId")) for i in items} <= set(expected)
+            if metadata.get("recommendationArtists"):
+                if safe_partial(current):
+                    continue
+                if safe_partial(retained):
+                    repairs[pid] = retained
+                    continue
             # Remove only this known-invalid payload, not the healthy archive.
             repairs[pid] = None
     return repairs

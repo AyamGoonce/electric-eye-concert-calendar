@@ -1,4 +1,5 @@
 name: Update Electric Eye Concert Calendar
+# Refresh the archive for the reviewed Dendana performer identities.
 
 on:
   # 2026-12-28: retry guarded publication after scoped title and Babour venue regression fixes.

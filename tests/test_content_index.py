@@ -261,7 +261,7 @@ class ContentIndexTests(unittest.TestCase):
     def test_dendana_review_guest_credits_are_searchable_not_primary(self):
         article = entry(
             "Dendana @ Babour Sauvage, Paris - December 27th, 2026",
-            ["Concert Review", "Dendana", "Lilya", "Riyadh", "Hichem Takaoute",
+            ["Concert Review", "Dendana", "Lilya", "Ryadh", "Hicham",
              "Sandra Hamaidi", "Hafid Djemaï", "Babour Sauvage", "Gnawa"],
             "2026-12-27", image="https://example.com/dendana.jpg",
         )
@@ -270,7 +270,7 @@ class ContentIndexTests(unittest.TestCase):
             "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
         )
         results = build_index([article])
-        guests = ["lilya", "riyadh", "hichem-takaoute", "sandra-hamaidi", "hafid-djemai"]
+        guests = ["lilya", "ryadh", "hicham", "sandra-hamaidi", "hafid-djemai"]
         self.assertEqual(["dendana", *guests], results["articles"][0]["a"])
         self.assertEqual([0], results["artists"]["dendana"]["da"])
         self.assertIn("World", results["artists"]["dendana"]["identity"]["genres"])
@@ -282,6 +282,10 @@ class ContentIndexTests(unittest.TestCase):
                 self.assertEqual([], artist["identity"]["reviewedArticleIds"])
                 self.assertNotIn("crh", artist)
                 self.assertFalse(artist["identity"]["hideFromArtistIndex"])
+        for slug, aid in {"dendana": "1535861417", "lilya": "1808201361", "ryadh": "1097913773", "hicham": "1585357533"}.items():
+            self.assertEqual(aid, results["artists"][slug]["identity"]["appleArtistId"])
+        self.assertNotIn("riyadh", results["artists"])
+        self.assertNotIn("hichem-takaoute", results["artists"])
         self.assertEqual("Sandra Hamaïdi", results["artists"]["sandra-hamaidi"]["n"])
         self.assertEqual("sandra-hamaidi", results["lookup"]["sandra hamaidi"])
         # Another article with those labels cannot automatically inherit guests.
