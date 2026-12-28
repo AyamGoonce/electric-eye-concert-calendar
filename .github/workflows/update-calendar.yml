@@ -1,4 +1,5 @@
 name: Update Electric Eye Concert Calendar
+# Publish the reviewed Dendana guest-artist autolinks and Philharmonie venue aliases.
 # Refresh the archive for the reviewed Dendana performer identities.
 
 on:

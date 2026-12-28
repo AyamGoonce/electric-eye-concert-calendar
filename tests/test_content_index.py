@@ -288,9 +288,19 @@ class ContentIndexTests(unittest.TestCase):
         self.assertNotIn("hichem-takaoute", results["artists"])
         self.assertEqual("Sandra Hamaïdi", results["artists"]["sandra-hamaidi"]["n"])
         self.assertEqual("sandra-hamaidi", results["lookup"]["sandra hamaidi"])
+        with tempfile.TemporaryDirectory() as directory:
+            write_assets(directory, results)
+            compact = Path(directory, "electric-eye-artist-lookup.js").read_text()
+            self.assertIn('"proseAutolinkArticleAllowlist":{"/2026/12/dendana-babour-sauvage-paris-december.html":["hicham"]}', compact)
+            self.assertIn('"proseAutolinkExclusions":["hicham"]', compact)
         # Another article with those labels cannot automatically inherit guests.
         article["id"]["$t"] = "tag:blogger.com,1999:blog-1.post-123456"
-        self.assertEqual(["dendana"], build_index([article])["articles"][0]["a"])
+        unrelated = build_index([article])
+        self.assertEqual(["dendana"], unrelated["articles"][0]["a"])
+        with tempfile.TemporaryDirectory() as directory:
+            write_assets(directory, unrelated)
+            compact = Path(directory, "electric-eye-artist-lookup.js").read_text()
+            self.assertIn('"proseAutolinkArticleAllowlist":{}', compact)
 
     def test_schema_two_identity_record_and_human_exports(self):
         index = build_index([

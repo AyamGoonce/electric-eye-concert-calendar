@@ -134,6 +134,34 @@ test("Blogger Blog widget article is linked while sidebar and protected content 
 });
 
 
+test("ambiguous Hicham links only in the reviewed Dendana article", () => {
+  const review = "/2026/12/dendana-babour-sauvage-paris-december.html";
+  const source = fs.readFileSync("concert_calendar/static/artist-autolinker.js", "utf8");
+  for (const pathname of [review, "/other-article.html"]) {
+    const root = new Element("div", {classes: ["post-body"]});
+    const text = new TextNode("Hicham and Ryadh played the show.", root);
+    const document = {
+      documentElement: {dataset: {}}, readyState: "complete",
+      querySelectorAll: () => [root],
+      createTreeWalker() { let done = false; return {nextNode() { if (done) return null; done = true; return text; }}; },
+      createDocumentFragment() { return {children: [], append(node) { this.children.push(node); }}; },
+      createTextNode: value => new TextNode(value, null),
+      createElement: tag => new Element(tag), addEventListener() {},
+    };
+    const window = {
+      location: {pathname},
+      ElectricEyeArtistLookup: {
+        artistPage: "/artist/", proseAutolinkExclusions: ["hicham"],
+        proseAutolinkArticleAllowlist: {[review]: ["hicham"]},
+        terms: {Hicham: "hicham", Ryadh: "ryadh"},
+      },
+    };
+    vm.runInNewContext(source, {window, document, NodeFilter: {SHOW_TEXT: 4}, Set, Object, RegExp, encodeURIComponent});
+    assert.deepEqual(linkedText(text).map(link => link.href),
+      pathname === review ? ["/artist/hicham/", "/artist/ryadh/"] : ["/artist/ryadh/"]);
+  }
+});
+
 test("artist page waits for delayed concert feed and renders concert once", () => {
   const handlers = {};
   const mount = new Element("main");

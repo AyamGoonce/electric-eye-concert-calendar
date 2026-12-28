@@ -1309,13 +1309,23 @@ def write_assets(output_dir, index):
     })
     pointer += "(function(){var s=document.createElement('script'),c=document.currentScript;s.src=new URL(window.ElectricEyeContentManifest.data,c&&c.src||location.href).href;document.head.appendChild(s);}());\n"
     (destination / "electric-eye-content-current.js").write_text(pointer, encoding="utf-8")
+    excluded = {slugify(name) for name in PROSE_AUTOLINK_EXCLUSIONS
+                if slugify(name) in index["artists"]}
+    # A globally ambiguous name can be linked in a review where its performer
+    # identity was explicitly reviewed. Never infer permission from a label.
+    reviewed_articles = load_artist_identity_overrides().get("articleOverrides", {})
+    scoped_autolinks = {}
+    for article in index["articles"]:
+        record = reviewed_articles.get(article.get("pi"), {})
+        reviewed_guests = {slugify(name) for name in record.get("secondaryArtists", [])}
+        permitted = sorted(excluded & reviewed_guests & set(article["a"]))
+        if permitted:
+            scoped_autolinks[urlparse(article["u"]).path] = permitted
     compact = {
         "schema": 1,
         "artistPage": ARTIST_PAGE_URL,
-        "proseAutolinkExclusions": sorted({
-            slugify(name) for name in PROSE_AUTOLINK_EXCLUSIONS
-            if slugify(name) in index["artists"]
-        }),
+        "proseAutolinkExclusions": sorted(excluded),
+        "proseAutolinkArticleAllowlist": scoped_autolinks,
         "terms": {
             name: slug
             for slug, artist in sorted(index["artists"].items())
