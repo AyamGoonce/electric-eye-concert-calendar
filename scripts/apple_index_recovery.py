@@ -306,6 +306,12 @@ def repair_reviewed_articles(best, *, fetch=get_text, previous=None):
             items = [i for g in payload.get("categories", []) if g.get("category") == "LISTEN" for i in g.get("items", [])]
             if not items or {str(i.get("appleArtistId")) for i in items} != set(expected):
                 return False
+            if metadata.get("strictMusicOwnership"):
+                videos = [i for g in payload.get("categories", []) if g.get("category") == "WATCH"
+                          for i in g.get("items", [])
+                          if normalize(i.get("mediaType")).replace(" ", "") == "musicvideo"]
+                if any(str(i.get("appleArtistId")) not in expected for i in videos):
+                    return False
             for aid, (_, _, fallback) in expected.items():
                 if fallback and not all(any(str(i.get("appleArtistId")) == aid and _album_allowed(i, [title]) for i in items) for title in fallback["albums"]):
                     return False

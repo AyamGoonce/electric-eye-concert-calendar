@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "aliases": {
+    "The Varukers": "Varukers",
     "Sandra Hamaidi": "Sandra Hamaïdi",
     "Uncle Acid & The Deadbeats": "Uncle Acid and the Deadbeats",
     "High Llamas": "The High Llamas",
@@ -191,6 +192,13 @@
     "Cavalera"
   ],
   "artists": {
+    "Varukers": {
+      "appleArtistId": "20546591",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Apple Music France catalogue identity The Varukers (20546591), corroborated by their Massacred Millions release (956381834) and the Electric Eye Hardcore Punk concert review."
+      ]
+    },
     "Dendana": {
       "appleArtistId": "1535861417",
       "appleIdentityConfidence": "HIGH",
@@ -3232,6 +3240,24 @@
     }
   },
   "articleOverrides": {
+    "5310330220034938391": {
+      "primaryArtists": [
+        "Varukers"
+      ],
+      "excludedArtists": [
+        "Mondial du Tatouage",
+        "Paris",
+        "Charli xcx"
+      ],
+      "identityEvidence": [
+        "Varukers are the headline and only indexed artist of this concert review. The previous high-confidence Apple ID 432942256 belonged to unrelated artist Charli xcx, not Varukers."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/01/varukers-tattoo-planetarium-paris.html",
+        "title": "Varukers @ Tattoo Planetarium, Paris - January 31st, 2026",
+        "strictMusicOwnership": true
+      }
+    },
     "8423756175365702035": {
       "primaryArtists": [
         "Dendana"

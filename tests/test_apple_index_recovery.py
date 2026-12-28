@@ -222,7 +222,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
     def test_reviewed_articles_replace_wrong_ready_and_reuse_catalogues(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS
         from urllib.parse import urlparse, parse_qs
-        names = {"571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham"}
+        names = {"571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers"}
         calls = []
         def fetch(url):
             aid = parse_qs(urlparse(url).query)["id"][0]
@@ -254,6 +254,42 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertTrue(all(i["recommendationProvenance"] == "RELATIONSHIP_BACKFILL" for i in morbid["categories"][0]["items"]))
         self.assertEqual(repair_reviewed_articles({p: (("", 1), v) for p, v in result.items()}, fetch=lambda _: self.fail("Valid payload should be retained")), {})
         self.assertEqual(repair_reviewed_articles({wrong_pid: (("", 1), wrong)}, previous=result, fetch=lambda _: self.fail("Verified history should be retained")), result)
+
+    def test_varukers_wrong_high_confidence_video_is_rebuilt_from_exact_artist(self):
+        from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS
+        from urllib.parse import urlparse, parse_qs
+
+        pid = "5310330220034938391"
+        record = REVIEWED_ARTICLE_REPAIRS[pid]
+        wrong_video = {"creator": "Charli xcx", "appleArtistId": "432942256", "mediaType": "music-video"}
+        wrong = {"postId": pid, "subject": {"primaryArtists": ["Varukers", "Mondial du Tatouage", "Paris"]},
+                 "identity": {"level": "HIGH", "artistId": "432942256", "confidenceScore": 100},
+                 "categories": [{"category": "WATCH", "items": [wrong_video]}]}
+        def fetch(url):
+            self.assertEqual(["20546591"], parse_qs(urlparse(url).query)["id"])
+            return json.dumps({"results": [
+                {"wrapperType": "collection", "artistId": "20546591", "artistName": "The Varukers",
+                 "collectionId": "956381834", "collectionName": "Massacred Millions",
+                 "collectionViewUrl": "https://music.apple.com/fr/album/massacred-millions/956381834",
+                 "artworkUrl100": "https://example.com/100x100bb.jpg"},
+                {"wrapperType": "collection", "artistId": "432942256", "artistName": "Charli xcx",
+                 "collectionId": "999", "collectionName": "Unrelated",
+                 "collectionViewUrl": "https://music.apple.com/fr/album/999",
+                 "artworkUrl100": "https://example.com/100x100bb.jpg"},
+            ]})
+
+        self.assertEqual("20546591", REVIEWED_ARTIST_IDS["the varukers"])
+        with patch("scripts.apple_index_recovery.REVIEWED_ARTICLE_REPAIRS", {pid: record}):
+            payload = repair_reviewed_articles({pid: (None, wrong)}, fetch=fetch)[pid]
+            self.assertEqual(["Varukers"], payload["subject"]["primaryArtists"])
+            self.assertEqual({"Varukers": "20546591"}, payload["identity"]["artistIds"])
+            self.assertEqual(["LISTEN"], [g["category"] for g in payload["categories"]])
+            self.assertEqual(["Massacred Millions"], [i["title"] for i in payload["categories"][0]["items"]])
+            contaminated = dict(payload, categories=payload["categories"] + [{"category": "WATCH", "items": [wrong_video]}])
+            self.assertEqual(payload, repair_reviewed_articles({pid: (None, contaminated)}, fetch=fetch)[pid])
+            def unavailable(_):
+                raise OSError("Temporary catalogue failure")
+            self.assertIsNone(repair_reviewed_articles({pid: (None, wrong)}, fetch=unavailable)[pid])
 
     def test_dendana_embedded_release_fallback_and_transient_safety(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS
