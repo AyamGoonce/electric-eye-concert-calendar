@@ -6849,7 +6849,7 @@
           "state_identity": "4d4e3eefc7947982ec26055802bf459bd99034d473717365a6e368f814856acd"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "AEG Presents France"
     },
     "Accor Arena": {
@@ -10093,13 +10093,17 @@
             "genre_source": "Electric Eye editorial classification — established recording artist",
             "genres_public": null,
             "headliner": "TEXAS",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "TEXAS"
+            ],
             "image_source": "Accor Arena",
             "image_url": "https://www.accorarena.com/uploads/aha/originals/76ee90c1-7c39-412f-a7c7-0f6ab2c172de.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Corida"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -11290,7 +11294,7 @@
           "state_identity": "0791fd02308344dabbfbacf0b567a566a1deecb5cb159a64b821dbcd240c2f00"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Accor Arena"
     },
     "Adidas Arena": {
@@ -12127,7 +12131,7 @@
           "state_identity": "b26877f7482ad5bf7258eb8bb88cd47ff5a792218c0125c59796095b7efc2a93"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Adidas Arena"
     },
     "Alhambra": {
@@ -14544,7 +14548,7 @@
           "state_identity": "9aeab491abd48561bf3028e64b027924386b93795c3b6ba7dc003c400559dc69"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Alhambra"
     },
     "Alias Production": {
@@ -16732,7 +16736,7 @@
           "state_identity": "e9a0fbb1d5985cbb83c6e7dd1b876ee691de0c665b1a510177b4afc96f7c5e7c"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Alias Production"
     },
     "Azimuth Productions": {
@@ -17004,7 +17008,7 @@
           "state_identity": "17257d5ba04f5b94532dec5063cc23b558cc53e5a1c695ea935732b816a38bc5"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Azimuth Productions"
     },
     "Backstage By The Mill": {
@@ -18380,7 +18384,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Backstage By The Mill"
     },
     "Bal Chavaux": {
@@ -18655,7 +18659,7 @@
             "co_headliners": null,
             "date": "2027-01-15",
             "department": "93",
-            "event_title": null,
+            "event_title": "Full Band",
             "event_type": "concert",
             "facebook_event_url": null,
             "festival_name": null,
@@ -18665,17 +18669,22 @@
             "genre_public": "Chanson Française / Variétés",
             "genre_source": "Electric Eye editorial classification — established recording artist",
             "genres_public": null,
-            "headliner": "MATHIEU BOOGAERTS FULL BAND",
+            "headliner": "Mathieu Boogaerts",
             "identity_aliases": [
-              "MATHIEU BOOGAERTS FULL BAND"
+              "MATHIEU BOOGAERTS FULL BAND",
+              "Mathieu Boogaerts",
+              "MATHIEU BOOGAERTS (en groupe)"
             ],
             "image_source": "Bal Chavaux",
             "image_url": "https://balchavaux.fr/sites/balchavaux/files/styles/16x9_1920/public/2026-10/CARRE%CC%81%20MATHIEU%20BOOGAERTS.png?h=57024e64&itok=iohWp7NI",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Mathieu Boogaerts"
+            ],
             "promoters": [
-              "La Marbrerie"
+              "La Marbrerie",
+              "Zouave"
             ],
             "raw_title": "MATHIEU BOOGAERTS FULL BAND",
             "series_name": null,
@@ -18686,7 +18695,7 @@
             "ticket_url": "https://balchavaux.fr/agenda/mathieu-boogaerts-full-band",
             "venue": "Bal Chavaux"
           },
-          "first_seen": "2026-10-02T15:47:52Z",
+          "first_seen": "2026-10-02T09:22:08Z",
           "public_id": "c23c65f8e494f225",
           "state_identity": "c23c65f8e494f2255b92ee03b3fa15fc067f735b5ef30aa990d01c01c31e7ef5"
         },
@@ -18792,7 +18801,7 @@
             "department": "93",
             "event_title": null,
             "event_type": "concert",
-            "facebook_event_url": null,
+            "facebook_event_url": "https://www.facebook.com/events/2024241574907363",
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
@@ -18800,9 +18809,9 @@
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "mapped_bill_artists",
             "genres_public": null,
-            "headliner": "YOU SAID STRANGE",
+            "headliner": "You Said Strange",
             "identity_aliases": [
-              "YOU SAID STRANGE",
+              "You Said Strange",
               "You Said Strange + Disarme"
             ],
             "image_source": "Bal Chavaux",
@@ -18810,7 +18819,7 @@
             "openers": null,
             "performance_marker": null,
             "performers": [
-              "YOU SAID STRANGE",
+              "You Said Strange",
               "Disarme"
             ],
             "promoters": [
@@ -19896,10 +19905,10 @@
             "announced_at": null,
             "authoritative_billing": false,
             "category": "Metalcore",
-            "city": "Paris",
+            "city": "Montreuil",
             "co_headliners": null,
             "date": "2027-04-15",
-            "department": "75",
+            "department": "93",
             "event_title": null,
             "event_type": "concert",
             "facebook_event_url": null,
@@ -20346,7 +20355,7 @@
           "state_identity": "b74e7c08910d66cef00d963f1e10c785e0992488601f165f0cc8bdb76000b0d8"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Bal Chavaux"
     },
     "Base Productions": {
@@ -21089,10 +21098,10 @@
             "announced_at": null,
             "authoritative_billing": false,
             "category": "Metalcore",
-            "city": "Paris",
+            "city": "Montreuil",
             "co_headliners": null,
             "date": "2027-04-15",
-            "department": "75",
+            "department": "93",
             "event_title": null,
             "event_type": "concert",
             "facebook_event_url": null,
@@ -21597,7 +21606,7 @@
           "state_identity": "707e4563cb44d14fd06c83ac37220cad835b0ecb71f20e0bbaf2c790c0ca471b"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Base Productions"
     },
     "Bataclan": {
@@ -23521,7 +23530,7 @@
           "state_identity": "ccfed868c351be14f25c5708f8b73366f0093c0ebf968bda68f3ee71184db23a"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Bataclan"
     },
     "Cabaret Sauvage": {
@@ -24608,7 +24617,7 @@
           "state_identity": "05525e0d8a699def6ccaed0643f5f7b05d7771db9dc3bf66bd7447936d6449c0"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Cabaret Sauvage"
     },
     "Café de la Danse": {
@@ -26171,7 +26180,7 @@
           "state_identity": "7a0d2016f63e2908463b78a0b185ff7a1a3f451a93bfff1f8324f9324da599a9"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Café de la Danse"
     },
     "Casino de Paris": {
@@ -27203,7 +27212,7 @@
           "state_identity": "908e6b0114a35298248e0acc7a1338bc31e399be3164ebfca5a03bb25c5e182d"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Casino de Paris"
     },
     "Corida": {
@@ -27215,7 +27224,7 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-01-24",
+            "date": "2027-01-23",
             "department": "75",
             "event_title": null,
             "event_type": null,
@@ -27257,7 +27266,7 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-01-25",
+            "date": "2027-01-24",
             "department": "75",
             "event_title": null,
             "event_type": null,
@@ -27299,7 +27308,7 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-02-12",
+            "date": "2027-02-11",
             "department": "75",
             "event_title": null,
             "event_type": null,
@@ -27312,27 +27321,29 @@
             "genre_source": "Apple Music exact artist catalog",
             "genres_public": null,
             "headliner": "Marguerite Thiam",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "MARGUERITE THIAM"
+            ],
+            "image_source": "La Boule Noire",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/06/Format-Site-marg-thiam.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": [
               "Corida"
             ],
-            "raw_title": null,
+            "raw_title": "Marguerite Thiam",
             "series_name": null,
-            "sold_out": false,
-            "start_time": null,
+            "sold_out": true,
+            "start_time": "20:00",
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://dice.fm/partner/tickets/event/6d87kq-marguerite-thiam-11th-feb-la-boule-noire-paris-tickets?dice_id=9680675&dice_channel=web&dice_tags=organic&dice_campaign=Corida&dice_feature=mio_marketing&_branch_match_id=1524351418828214525&utm_source=web&utm_campaign=Corida&utm_medium=mio_marketing&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1S8wSkxKTklNNDZKS7avK0pNSy0qysxLj08qyi8vTi2yDU5MSyzKBAB7h0%2FGOwAAAA%3D%3D",
+            "ticket_status": "sold_out",
+            "ticket_url": "https://laboule-noire.fr/marguerite-thiam/",
             "venue": "La Boule Noire"
           },
-          "first_seen": "2026-09-02T23:27:28Z",
-          "public_id": "44799e702a69ef1f",
-          "state_identity": "44799e702a69ef1fa510ecbbaed4fe60376b7541a52928def23ca447abde0d0b"
+          "first_seen": "2026-08-20T11:02:59Z",
+          "public_id": "486f7773e9c938b7",
+          "state_identity": "486f7773e9c938b7334b6ff0cba16caed40e768d49c8f1522d8a25fe1ca88872"
         },
         {
           "event": {
@@ -27341,7 +27352,7 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-02-26",
+            "date": "2027-02-25",
             "department": "75",
             "event_title": null,
             "event_type": null,
@@ -27354,6 +27365,50 @@
             "genre_source": "Wikidata genre statements (P136)",
             "genres_public": null,
             "headliner": "Gaëtan Roussel",
+            "identity_aliases": [
+              "Gaëtan Roussel"
+            ],
+            "image_source": "Le Zénith Paris – La Villette",
+            "image_url": "https://le-zenith.com/media/cache/show_cover/media/uploads/show-banner/696e19a1dea79557935869.jpg",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "Corida"
+            ],
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://le-zenith.com/shows/Ga%C3%ABtan%20Roussel-22191",
+            "venue": "Le Zénith Paris – La Villette"
+          },
+          "first_seen": "2026-08-26T09:01:58Z",
+          "public_id": "b415dfcff3a51ced",
+          "state_identity": "b415dfcff3a51cede72a77b0959fd069cdd95eba2a4b49add6c1e83be4bd50ac"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-04-12",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": "artist_mapping",
+            "genre_public": "Folk / Country",
+            "genre_source": "https://www.allmusic.com/artist/damien-rice-mn0000667584",
+            "genres_public": null,
+            "headliner": "Damien Rice",
             "identity_aliases": null,
             "image_source": null,
             "image_url": null,
@@ -27369,12 +27424,12 @@
             "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://gaetanroussel.francebillet.com/event/gaetan-roussel-tournee-zenith-paris-la-villette-21223989/",
-            "venue": "Le Zénith Paris – La Villette"
+            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/damien-rice-billet/idmanif/675299/codtypadh/PRM/numadh/01/codeconf/promo01/adhonly/idtier/52130886",
+            "venue": "Le Grand Rex"
           },
-          "first_seen": "2026-08-26T09:01:58Z",
-          "public_id": "a0534dcd636a1c92",
-          "state_identity": "a0534dcd636a1c92897d92ebb0950279e5b5552101edce21c0c58b7660815d11"
+          "first_seen": "2026-10-16T15:52:33Z",
+          "public_id": "017f6f0323ae29ba",
+          "state_identity": "017f6f0323ae29ba382c39861c4b278a536d6c391952be7bee9e31823e80189b"
         },
         {
           "event": {
@@ -27425,64 +27480,29 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-04-14",
+            "date": "2027-04-17",
             "department": "75",
-            "event_title": null,
+            "event_title": "DUO JATEKOK – Rammstein on the beach",
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
-            "genre_public": "Folk / Country",
-            "genre_source": "https://www.allmusic.com/artist/damien-rice-mn0000667584",
-            "genres_public": null,
-            "headliner": "Damien Rice",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": [
-              "Corida"
+            "genre": "Rock",
+            "genre_evidence": [
+              {
+                "raw": "Rock",
+                "source": "La Cigale"
+              }
             ],
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": null,
-            "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/damien-rice-billet/idmanif/675299/codtypadh/PRM/numadh/01/codeconf/promo01/adhonly/idtier/52130886",
-            "venue": "Le Grand Rex"
-          },
-          "first_seen": "2026-10-24T23:21:53Z",
-          "public_id": "5c317fb4f5b8be31",
-          "state_identity": "5c317fb4f5b8be313e0c86067fbed092afb0633f00e5c904f6cf8af84b3625a3"
-        },
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2027-04-18",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": null,
-            "genre_public": null,
-            "genre_source": null,
+            "genre_method": "source_mapping",
+            "genre_public": "Rock / Indie / Punk",
+            "genre_source": "La Cigale",
             "genres_public": null,
             "headliner": "Duo Jatekok",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "DUO JATEKOK"
+            ],
+            "image_source": "La Cigale",
+            "image_url": "https://lacigale.fr/wp-content/uploads/2026/10/650x650-ctina-dubrovsky.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -27492,15 +27512,15 @@
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": null,
+            "start_time": "20:00",
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://billetterie.seetickets.fr/duo-jatekok-rammstein-on-the-beach-la-cigale-paris-17-avril-2027-css5-corida-pg101-ri11981267.html",
+            "ticket_url": "https://lacigale.fr/evenements/duo-jatekok-rammstein-on-the-beach/",
             "venue": "La Cigale"
           },
-          "first_seen": "2026-10-07T23:01:08Z",
-          "public_id": "342fa675c979aa97",
-          "state_identity": "342fa675c979aa9771650641a0d869bb979098b4738fb969b133b5db546e4ed5"
+          "first_seen": "2026-10-07T12:12:30Z",
+          "public_id": "04edb71e15864633",
+          "state_identity": "04edb71e15864633b895c16f1015cfdf45b5e97058144f08ef718eca359e1c23"
         },
         {
           "event": {
@@ -27509,7 +27529,7 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-05-14",
+            "date": "2027-05-13",
             "department": "75",
             "event_title": null,
             "event_type": null,
@@ -27522,27 +27542,29 @@
             "genre_source": "Apple Music exact artist catalog",
             "genres_public": null,
             "headliner": "Marguerite Thiam",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "MARGUERITE THIAM"
+            ],
+            "image_source": "La Boule Noire",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-©Margot-Berard.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": [
               "Corida"
             ],
-            "raw_title": null,
+            "raw_title": "Marguerite Thiam",
             "series_name": null,
             "sold_out": false,
-            "start_time": null,
+            "start_time": "20:00",
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://link.dice.fm/v774612980e1",
+            "ticket_status": "tickets",
+            "ticket_url": "https://laboule-noire.fr/marguerite-thiam-3/",
             "venue": "La Boule Noire"
           },
-          "first_seen": "2026-11-14T22:31:48Z",
-          "public_id": "482d851b8c552377",
-          "state_identity": "482d851b8c5523773c46b5161a08046f405e47f16b053397cf5eb1936c30fd87"
+          "first_seen": "2026-10-30T18:06:11Z",
+          "public_id": "46ff67ea8d762cc2",
+          "state_identity": "46ff67ea8d762cc24e971b8a774604768c9f21f3fcac2e1160467cde834cbeb8"
         },
         {
           "event": {
@@ -27551,22 +27573,32 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-06-29",
+            "date": "2027-06-28",
             "department": "75",
             "event_title": null,
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
+            "genre": "Folk, Pop",
+            "genre_evidence": [
+              {
+                "raw": "Folk, Pop",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
             "genre_public": "Folk / Country",
-            "genre_source": "Editorial review of established artist identity and musical style",
-            "genres_public": null,
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": [
+              "Folk / Country",
+              "Pop"
+            ],
             "headliner": "Jack Johnson",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "Jack Johnson"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/jack-johnson-concert-olympia-paris-352x440.png.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -27582,9 +27614,9 @@
             "ticket_url": "https://www.olympiahall.com/agenda/jack-johnson/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
-          "first_seen": "2026-10-20T23:58:37Z",
-          "public_id": "cf41b7fa5c5b3dd3",
-          "state_identity": "cf41b7fa5c5b3dd3a6b2ea52976d2ee3d010e0c5f6c0463fe5a615eb730d868c"
+          "first_seen": "2026-10-19T08:23:06Z",
+          "public_id": "f2c3dd201230403d",
+          "state_identity": "f2c3dd201230403d6d597c561156e1a1f306e5eab4df3e49bd81ea82b5faa938"
         },
         {
           "event": {
@@ -27593,22 +27625,32 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-07-01",
+            "date": "2027-06-30",
             "department": "75",
             "event_title": null,
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
+            "genre": "Folk, Pop",
+            "genre_evidence": [
+              {
+                "raw": "Folk, Pop",
+                "source": "L’Olympia Bruno Coquatrix"
+              }
+            ],
+            "genre_method": "source_mapping",
             "genre_public": "Folk / Country",
-            "genre_source": "Editorial review of established artist identity and musical style",
-            "genres_public": null,
+            "genre_source": "L’Olympia Bruno Coquatrix",
+            "genres_public": [
+              "Folk / Country",
+              "Pop"
+            ],
             "headliner": "Jack Johnson",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "Jack Johnson"
+            ],
+            "image_source": "L’Olympia Bruno Coquatrix",
+            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/jack-johnson-concert-olympia-paris-352x440.png.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -27624,9 +27666,9 @@
             "ticket_url": "https://www.olympiahall.com/agenda/jack-johnson/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
-          "first_seen": "2026-10-24T23:21:53Z",
-          "public_id": "60e5dbb75b5674e4",
-          "state_identity": "60e5dbb75b5674e460ad3c5e56cd880ba7547ed5f4a774dd62b086ccb401e24b"
+          "first_seen": "2026-10-23T10:31:02Z",
+          "public_id": "0fa2d9440217e6ab",
+          "state_identity": "0fa2d9440217e6abb47fe0ca5df662c0ab149c9b119cb38b9879edb005f76589"
         },
         {
           "event": {
@@ -27635,22 +27677,29 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-11-07",
+            "date": "2027-11-06",
             "department": "75",
             "event_title": null,
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
+            "genre": "POP ROCK FOLK",
+            "genre_evidence": [
+              {
+                "raw": "POP ROCK FOLK",
+                "source": "Accor Arena"
+              }
+            ],
             "genre_method": "artist_mapping",
             "genre_public": "Rock / Indie / Punk",
             "genre_source": "Electric Eye editorial classification — established recording artist",
             "genres_public": null,
             "headliner": "TEXAS",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "TEXAS"
+            ],
+            "image_source": "Accor Arena",
+            "image_url": "https://www.accorarena.com/uploads/aha/originals/76ee90c1-7c39-412f-a7c7-0f6ab2c172de.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -27660,18 +27709,18 @@
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": null,
+            "start_time": "20:00",
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/texas-billet/idmanif/676166",
+            "ticket_url": "https://billetterie.accorarena.com/fr/manifestation/texas-billet/idmanif/676167/codtypadh/FTT/numadh/01/codeconf/FTMS01",
             "venue": "Accor Arena"
           },
-          "first_seen": "2026-10-24T23:21:53Z",
-          "public_id": "40802ba8613a9ae5",
-          "state_identity": "40802ba8613a9ae55848871ee70288dff1d0d2f2d533a66072e6ba3a4b215984"
+          "first_seen": "2026-10-21T10:31:35Z",
+          "public_id": "a152b45f23085273",
+          "state_identity": "a152b45f230852730effc306675d42b2f745a3e9e506cdfc6f861f36d1502e8c"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Corida"
     },
     "DICE": {
@@ -28276,7 +28325,7 @@
           "state_identity": "8c9aad0e475087911f0973fea2061308222b78b22ae5baa867c01754fba977b7"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "File7"
     },
     "Garmonbozia": {
@@ -28572,7 +28621,7 @@
             "category": null,
             "city": "Paris",
             "co_headliners": [
-              "GAAHLS WYRD"
+              "Sólstafir"
             ],
             "date": "2027-02-16",
             "department": "75",
@@ -28591,19 +28640,27 @@
             "genre_public": "Metal / Hard Rock",
             "genre_source": "Garmonbozia",
             "genres_public": null,
-            "headliner": "ENSLAVED & SÓLSTAFIR",
+            "headliner": "Enslaved",
             "identity_aliases": [
+              "ENSLAVED & SÓLSTAFIR + GAAHLS WYRD",
+              "Enslaved",
               "ENSLAVED & SÓLSTAFIR"
             ],
             "image_source": "Élysée Montmartre",
             "image_url": "https://www.elyseemontmartre.com/wp-content/uploads/sites/2/enslaved-solstafir-gaahls-elysee-montmartre.jpg",
-            "openers": null,
+            "openers": [
+              "Gaahls Wyrd"
+            ],
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Enslaved",
+              "Sólstafir",
+              "Gaahls Wyrd"
+            ],
             "promoters": [
               "Garmonbozia"
             ],
-            "raw_title": null,
+            "raw_title": "ENSLAVED & SÓLSTAFIR + GAAHLS WYRD",
             "series_name": null,
             "sold_out": false,
             "start_time": null,
@@ -30456,7 +30513,7 @@
           "state_identity": "96758d87facf9a2f648aa33d3484e895ab0edb9778c45c957558d75d93b34a70"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Garmonbozia"
     },
     "Glazart": {
@@ -30788,7 +30845,7 @@
           "state_identity": "72fdf2a3d86c798de81bb2c9d96b06aa98425c2c4aa59e0008b3581077482bdf"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Glazart"
     },
     "Gérard Drouot Productions": {
@@ -33856,7 +33913,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Gérard Drouot Productions"
     },
     "La Bellevilloise": {
@@ -34752,7 +34809,7 @@
           "state_identity": "1a7108976cce7334e0074a5d69cf2374d96349271205c9226cc3a627f48ce71f"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "La Bellevilloise"
     },
     "La Boule Noire": {
@@ -35087,7 +35144,9 @@
             "authoritative_billing": false,
             "category": null,
             "city": "Paris",
-            "co_headliners": null,
+            "co_headliners": [
+              "Anaysa"
+            ],
             "date": "2027-01-20",
             "department": "75",
             "event_title": null,
@@ -35100,15 +35159,20 @@
             "genre_public": null,
             "genre_source": null,
             "genres_public": null,
-            "headliner": "BLUE KATRICE + ANAYSA",
-            "identity_aliases": null,
+            "headliner": "Blue Katrice",
+            "identity_aliases": [
+              "BLUE KATRICE + ANAYSA"
+            ],
             "image_source": "La Boule Noire",
             "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-7-1.png",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Blue Katrice",
+              "Anaysa"
+            ],
             "promoters": null,
-            "raw_title": null,
+            "raw_title": "BLUE KATRICE + ANAYSA",
             "series_name": null,
             "sold_out": false,
             "start_time": null,
@@ -35472,14 +35536,16 @@
             "genres_public": null,
             "headliner": "Marguerite Thiam",
             "identity_aliases": [
-              "Marguerite Thiam"
+              "MARGUERITE THIAM"
             ],
             "image_source": "La Boule Noire",
             "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/06/Format-Site-marg-thiam.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Corida"
+            ],
             "raw_title": "Marguerite Thiam",
             "series_name": null,
             "sold_out": true,
@@ -37570,14 +37636,16 @@
             "genres_public": null,
             "headliner": "Marguerite Thiam",
             "identity_aliases": [
-              "Marguerite Thiam"
+              "MARGUERITE THIAM"
             ],
             "image_source": "La Boule Noire",
             "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-©Margot-Berard.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Corida"
+            ],
             "raw_title": "Marguerite Thiam",
             "series_name": null,
             "sold_out": false,
@@ -37716,7 +37784,7 @@
           "state_identity": "10cea5db93dba20fc528760049dd661e66e7558f82082695c5bb06227eb0c926"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "La Boule Noire"
     },
     "La Cigale": {
@@ -40366,13 +40434,17 @@
             "genre_source": "La Cigale",
             "genres_public": null,
             "headliner": "Duo Jatekok",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "DUO JATEKOK"
+            ],
             "image_source": "La Cigale",
             "image_url": "https://lacigale.fr/wp-content/uploads/2026/10/650x650-ctina-dubrovsky.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Corida"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -42210,7 +42282,7 @@
           "state_identity": "6a7120bd0f5b9f36c0d105327e86569f56d3fd96fc8e90aff3654783348b0426"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "La Cigale"
     },
     "La Gaîté Lyrique": {
@@ -43470,7 +43542,7 @@
           "state_identity": "27918942fa4f4630752bd4631ae2a74887c7a67208f6770dd2f47657beefe874"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "La Gaîté Lyrique"
     },
     "La Machine du Moulin Rouge": {
@@ -44458,7 +44530,7 @@
           "state_identity": "a724ea797608d5cd60c751623b28356e0e485aad807fdd8edad89ae8d77b178a"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "La Machine du Moulin Rouge"
     },
     "La Maroquinerie": {
@@ -49657,7 +49729,7 @@
           "state_identity": "b98f020651af0910698e2db4911b874ac13c2dc6f5e2e146f643d935f9a66a2a"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "La Maroquinerie"
     },
     "La Seine Musicale": {
@@ -51099,7 +51171,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "La Seine Musicale"
     },
     "Le Dôme de Paris": {
@@ -52069,7 +52141,7 @@
           "state_identity": "42ce6ecc71b5a21cb3f8044d688005ffaf6a510841923ed24bcd66059bf44579"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Le Dôme de Paris"
     },
     "Le Grand Rex": {
@@ -53215,7 +53287,7 @@
           "state_identity": "245f36a78698f2f3b5d8b70b33302765c24288686196cf25b548027f0464af68"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Le Grand Rex"
     },
     "Le Hasard Ludique": {
@@ -54080,7 +54152,7 @@
           "state_identity": "9c6948672c6acc0e87bfaa95ccf3823323cb58cbc2577b71629873ceac4a9a24"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Le Hasard Ludique"
     },
     "Le Pop-Up du Label": {
@@ -56575,7 +56647,7 @@
           "state_identity": "e27dde1a324792d259f5948579632b6222c84dfc7f47d10ff1722d20c480d013"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Le Pop-Up du Label"
     },
     "Le Trabendo": {
@@ -59749,7 +59821,7 @@
           "state_identity": "5506502e4f187648c50c0a84cf3098fb7c9b9c853aee12c5a8edf8e086154200"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Le Trabendo"
     },
     "Le Trianon": {
@@ -62705,7 +62777,7 @@
           "state_identity": "c7d98a1ac4f3a24d62ae31c12e4e3c0e52d6cc7705a869963c7ece6d0a438341"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Le Trianon"
     },
     "Le Zénith Paris – La Villette": {
@@ -63759,13 +63831,17 @@
             "genre_source": "Wikidata genre statements (P136)",
             "genres_public": null,
             "headliner": "Gaëtan Roussel",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Gaëtan Roussel"
+            ],
             "image_source": "Le Zénith Paris – La Villette",
             "image_url": "https://le-zenith.com/media/cache/show_cover/media/uploads/show-banner/696e19a1dea79557935869.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Corida"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -67347,7 +67423,7 @@
           "state_identity": "8b24a0b3948ec592a4568d2a06afb90b308e8d87b9a527b00dbd2e1ae2698069"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Le Zénith Paris – La Villette"
     },
     "Les Étoiles": {
@@ -68012,7 +68088,7 @@
           "state_identity": "5c17e917d53ff55441590b3c276d81eb562f4b31e31e629e057680730d462cb9"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Les Étoiles"
     },
     "Live Nation": {
@@ -77573,7 +77649,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Live Nation"
     },
     "Los Production": {
@@ -78181,7 +78257,7 @@
           "state_identity": "10b5046bc7192c38a5f22bfa6d6552c7fd82bc1705f9661b0fcf1e4711fcc009"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Los Production"
     },
     "L’Olympia Bruno Coquatrix": {
@@ -82170,13 +82246,17 @@
               "Pop"
             ],
             "headliner": "Jack Johnson",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Jack Johnson"
+            ],
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/jack-johnson-concert-olympia-paris-352x440.png.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Corida"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -82218,13 +82298,17 @@
               "Pop"
             ],
             "headliner": "Jack Johnson",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Jack Johnson"
+            ],
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/jack-johnson-concert-olympia-paris-352x440.png.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": null,
+            "promoters": [
+              "Corida"
+            ],
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -84195,7 +84279,7 @@
           "state_identity": "969e86060bfbf69c27623ad1cfb4d34f5a06fde44def11821fe6e64804044054"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "L’Olympia Bruno Coquatrix"
     },
     "New Morning": {
@@ -84328,7 +84412,9 @@
             "authoritative_billing": false,
             "category": null,
             "city": "Paris",
-            "co_headliners": null,
+            "co_headliners": [
+              "SHIBUUYA!"
+            ],
             "date": "2027-01-14",
             "department": "75",
             "event_title": null,
@@ -84341,15 +84427,20 @@
             "genre_public": null,
             "genre_source": null,
             "genres_public": null,
-            "headliner": "Ziggy Zeitgeist Trio + SHIBUUYA!",
-            "identity_aliases": null,
+            "headliner": "Ziggy Zeitgeist Trio",
+            "identity_aliases": [
+              "Ziggy Zeitgeist Trio + SHIBUUYA!"
+            ],
             "image_source": "New Morning",
             "image_url": "https://www.newmorning.com/photos/evenements/hd/8039.jpg",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Ziggy Zeitgeist Trio",
+              "SHIBUUYA!"
+            ],
             "promoters": null,
-            "raw_title": null,
+            "raw_title": "Ziggy Zeitgeist Trio + SHIBUUYA!",
             "series_name": null,
             "sold_out": false,
             "start_time": null,
@@ -87071,7 +87162,7 @@
           "state_identity": "15f6177c1bb725b36bb1d9f9bebedc1db0a0991ff746a259bacc025af276d208"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "New Morning"
     },
     "Nouveau Casino": {
@@ -87860,7 +87951,7 @@
           "state_identity": "b6291222780cff48081e6aefb17268c0cafc16f614c378b26bed7ffb276db8f5"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Nouveau Casino"
     },
     "On the RoaD Again / ORDA": {
@@ -87950,7 +88041,7 @@
           "state_identity": "baf16b1e0fb38384a2c95841644bf8b1aa09b90d4e5a7c88cb8321915371d2d1"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "On the RoaD Again / ORDA"
     },
     "Persona Grata": {
@@ -88006,43 +88097,51 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
+            "category": "Post-punk, Rock psychédélique",
+            "city": "Montreuil",
+            "co_headliners": [
+              "Disarme"
+            ],
             "date": "2027-01-21",
-            "department": "75",
+            "department": "93",
             "event_title": null,
             "event_type": "concert",
             "facebook_event_url": "https://www.facebook.com/events/2024241574907363",
             "festival_name": null,
             "genre": null,
             "genre_evidence": [],
-            "genre_method": "artist_mapping",
+            "genre_method": "bill_consensus",
             "genre_public": "Rock / Indie / Punk",
-            "genre_source": "https://personagrataagency.com/artists/you-said-strange/",
+            "genre_source": "mapped_bill_artists",
             "genres_public": null,
             "headliner": "You Said Strange",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "identity_aliases": [
+              "You Said Strange",
+              "You Said Strange + Disarme"
+            ],
+            "image_source": "Bal Chavaux",
+            "image_url": "https://balchavaux.fr/sites/balchavaux/files/styles/16x9_1920/public/2026-10/YSS_TVMARTYRS_COVER.png?h=9cd8f4fd&itok=EQic3nDt",
             "openers": null,
             "performance_marker": null,
             "performers": [
-              "You Said Strange"
+              "You Said Strange",
+              "Disarme"
             ],
-            "promoters": null,
-            "raw_title": "You Said Strange",
+            "promoters": [
+              "La Marbrerie"
+            ],
+            "raw_title": "YOU SAID STRANGE",
             "series_name": null,
             "sold_out": false,
-            "start_time": null,
+            "start_time": "19:30",
             "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://dice.fm/event/6aba670b2dcaf80001667f29",
-            "venue": "Le Bal Chavaux"
+            "ticket_status": "tickets",
+            "ticket_url": "https://balchavaux.fr/agenda/you-said-strange",
+            "venue": "Bal Chavaux"
           },
-          "first_seen": "2026-09-30T19:34:11Z",
-          "public_id": "eb7237f891807a26",
-          "state_identity": "eb7237f891807a26b53358dd549e688897e35a42cdca17c64a942c9855380db7"
+          "first_seen": "2026-10-01T10:04:42Z",
+          "public_id": "94fe7f3a89349d16",
+          "state_identity": "94fe7f3a89349d16ef9a1f596a6024e3a8697e80a5c35ecf7767b7f50d820fe5"
         },
         {
           "event": {
@@ -89313,7 +89412,7 @@
           "state_identity": "ed00cbfbaea9e2243c56a3210ff6c2e1f2aff9315c913ff5d1ff53d0c596e79c"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Persona Grata"
     },
     "Petit Bain": {
@@ -90872,7 +90971,7 @@
           "state_identity": "05aba48b57093eaf7ca5a22bf67e185c0ae09f9c376bfe45003a2d493b9a5937"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Petit Bain"
     },
     "Plénitude Arena": {
@@ -91522,7 +91621,7 @@
           "state_identity": "5519fa10dcaf536ce3f152137b781a0f78ca010070a4f4b772ac15ebdbd6ad60"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Plénitude Arena"
     },
     "Point Éphémère": {
@@ -92482,7 +92581,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Point Éphémère"
     },
     "Radical Production": {
@@ -93474,12 +93573,12 @@
           "state_identity": "10f5008cd9e90ce8b8d8ea477bc5e6799d1cc88d7cf683b7329f67bd9e110628"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Radical Production"
     },
     "Rock en Seine": {
       "events": [],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Rock en Seine"
     },
     "Salle Pleyel": {
@@ -97049,7 +97148,7 @@
           "state_identity": "f5c12e948f2e3ff6d86869592dac086d4e5221fcc624c9e14f1e3754f923f599"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Salle Pleyel"
     },
     "Stade de France": {
@@ -98045,7 +98144,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Stade de France"
     },
     "Sunset/Sunside": {
@@ -106387,7 +106486,7 @@
           "state_identity": "52ccc4701545affc9eca1dd3d92768ace1bd79df699f0b8c0d737ab9721ddaeb"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Sunset/Sunside"
     },
     "Supersonic": {
@@ -110702,7 +110801,7 @@
           "state_identity": "e6bfc357b4055091699757db7bcc3a4725152866e3bb65bf27de71fb0e269753"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Supersonic"
     },
     "U-Turn Touring": {
@@ -110757,7 +110856,7 @@
           "state_identity": "18f75479f16e8020c8a62da7d4eee79a00f21d63912fc044a5ec7aff2f0d45db"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "U-Turn Touring"
     },
     "Vedettes": {
@@ -111935,7 +112034,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Vedettes"
     },
     "VeryShow": {
@@ -114814,7 +114913,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "VeryShow"
     },
     "Zouave": {
@@ -114823,13 +114922,13 @@
           "event": {
             "announced_at": null,
             "authoritative_billing": false,
-            "category": null,
+            "category": "#ChansonFrançaise",
             "city": "Montreuil",
             "co_headliners": null,
             "date": "2027-01-15",
             "department": "93",
-            "event_title": null,
-            "event_type": null,
+            "event_title": "Full Band",
+            "event_type": "concert",
             "facebook_event_url": null,
             "festival_name": null,
             "genre": null,
@@ -114838,28 +114937,35 @@
             "genre_public": "Chanson Française / Variétés",
             "genre_source": "Electric Eye editorial classification — established recording artist",
             "genres_public": null,
-            "headliner": "MATHIEU BOOGAERTS (en groupe)",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
+            "headliner": "Mathieu Boogaerts",
+            "identity_aliases": [
+              "MATHIEU BOOGAERTS FULL BAND",
+              "Mathieu Boogaerts",
+              "MATHIEU BOOGAERTS (en groupe)"
+            ],
+            "image_source": "Bal Chavaux",
+            "image_url": "https://balchavaux.fr/sites/balchavaux/files/styles/16x9_1920/public/2026-10/CARRE%CC%81%20MATHIEU%20BOOGAERTS.png?h=57024e64&itok=iohWp7NI",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Mathieu Boogaerts"
+            ],
             "promoters": [
+              "La Marbrerie",
               "Zouave"
             ],
-            "raw_title": null,
+            "raw_title": "MATHIEU BOOGAERTS FULL BAND",
             "series_name": null,
             "sold_out": false,
-            "start_time": null,
+            "start_time": "19:30",
             "tags": null,
-            "ticket_status": null,
+            "ticket_status": "tickets",
             "ticket_url": "https://balchavaux.fr/agenda/mathieu-boogaerts-full-band",
-            "venue": "LE BAL CHAVAUX"
+            "venue": "Bal Chavaux"
           },
-          "first_seen": "2026-10-27T09:08:57Z",
-          "public_id": "56b016b0de2ee590",
-          "state_identity": "56b016b0de2ee59045cb1034d230b154d4b4197793a993576a351cc48d253180"
+          "first_seen": "2026-10-02T09:22:08Z",
+          "public_id": "c23c65f8e494f225",
+          "state_identity": "c23c65f8e494f2255b92ee03b3fa15fc067f735b5ef30aa990d01c01c31e7ef5"
         },
         {
           "event": {
@@ -115478,7 +115584,7 @@
           "state_identity": "e96c1d0fda86f8b9579182bfbfd454bea279d4a77166c480a7de5ee0cbc18b54"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Zouave"
     },
     "Élysée Montmartre": {
@@ -116069,7 +116175,7 @@
             "category": null,
             "city": "Paris",
             "co_headliners": [
-              "GAAHLS WYRD"
+              "Sólstafir"
             ],
             "date": "2027-02-16",
             "department": "75",
@@ -116088,19 +116194,27 @@
             "genre_public": "Metal / Hard Rock",
             "genre_source": "Garmonbozia",
             "genres_public": null,
-            "headliner": "ENSLAVED & SÓLSTAFIR",
+            "headliner": "Enslaved",
             "identity_aliases": [
+              "ENSLAVED & SÓLSTAFIR + GAAHLS WYRD",
+              "Enslaved",
               "ENSLAVED & SÓLSTAFIR"
             ],
             "image_source": "Élysée Montmartre",
             "image_url": "https://www.elyseemontmartre.com/wp-content/uploads/sites/2/enslaved-solstafir-gaahls-elysee-montmartre.jpg",
-            "openers": null,
+            "openers": [
+              "Gaahls Wyrd"
+            ],
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Enslaved",
+              "Sólstafir",
+              "Gaahls Wyrd"
+            ],
             "promoters": [
               "Garmonbozia"
             ],
-            "raw_title": null,
+            "raw_title": "ENSLAVED & SÓLSTAFIR + GAAHLS WYRD",
             "series_name": null,
             "sold_out": false,
             "start_time": null,
@@ -117785,10 +117899,10 @@
           "state_identity": "b17be160cdf51b4b9dd4e4a2222d2a7356891f0f4c960b7279f9780ee487eb97"
         }
       ],
-      "last_successful_at": "2026-12-27T23:44:10Z",
+      "last_successful_at": "2026-12-28T00:38:32Z",
       "source_name": "Élysée Montmartre"
     }
   },
-  "updated_at": "2026-12-27T23:44:10Z",
+  "updated_at": "2026-12-28T00:38:32Z",
   "version": 1
 }

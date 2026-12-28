@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-27T23:49:28Z",
+  "generatedAt": "2026-12-28T00:44:12Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -9350,13 +9350,17 @@
       "articleSearchTerms": [],
       "producers": [],
       "songwriters": [],
-      "genres": [],
+      "genres": [
+        "World"
+      ],
       "keywords": [],
       "musicBrainzId": null,
       "appleArtistId": null,
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
-      "identityEvidence": [],
+      "identityEvidence": [
+        "Preserves the previously published World classification from the Electric Eye review; official venue programme confirms the artist's gnawa, blues and Saharan heritage: https://www.cabaretsauvage.com/work/dendana-i-lilya-adad-27-12-26"
+      ],
       "articleCount": 1,
       "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
@@ -14449,8 +14453,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -15503,6 +15507,48 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Hafid Djemaï",
+      "slug": "hafid-djemai",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [
+        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+        "Barbès Café mandole/vocal credit: https://nwar-music.com/fr/barbes-cafe-la-suite"
+      ],
+      "articleCount": 1,
+      "directSubjectArticleCount": 0,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "8423756175365702035"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Haken",
       "slug": "haken",
       "aliases": [],
@@ -16189,6 +16235,48 @@
       ],
       "articleUrls": [
         "https://www.electriceyerock.com/2026/09/hi-stakes-elysee-montmartre-paris.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Hichem Takaoute",
+      "slug": "hichem-takaoute",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [
+        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+        "Bass credit: https://nwar-music.com/fr/barbes-cafe-la-suite"
+      ],
+      "articleCount": 1,
+      "directSubjectArticleCount": 0,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "8423756175365702035"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -17906,9 +17994,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse ‘Ed’ Davis",
+        "Jesse Ed Davis",
         "Jesse \"Ed\" Davis",
-        "Jesse Ed Davis"
+        "Jesse ‘Ed’ Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21556,6 +21644,48 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Lilya",
+      "slug": "lilya",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "ambiguous",
+      "identityEvidence": [
+        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+        "Official Cabaret Sauvage co-bill: https://www.cabaretsauvage.com/work/dendana-i-lilya-adad-27-12-26"
+      ],
+      "articleCount": 1,
+      "directSubjectArticleCount": 0,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "8423756175365702035"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Limp Bizkit",
       "slug": "limp-bizkit",
       "aliases": [],
@@ -21696,8 +21826,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and The Disciples of Soul",
         "Little Steven and the Disciples of Soul",
+        "Little Steven and The Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -24157,8 +24287,8 @@
       "aliases": [
         "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -28291,13 +28421,13 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L",
         "P.I.L.",
+        "P.I.L",
         "PiL",
         "PIL",
         "Public Image",
-        "Public Image Limited",
         "Public Image Limited.",
+        "Public Image Limited",
         "Public Image Ltd",
         "Public Image, Ltd.",
         "Public Image, Ltd"
@@ -29263,6 +29393,47 @@
         "https://www.electriceyerock.com/2019/02/album-review-rival-sons-feral-roots.html",
         "https://www.electriceyerock.com/2017/02/rival-sons-genting-arena-birmingham-uk.html",
         "https://www.electriceyerock.com/2014/11/rival-sons-trianon-paris-november-11.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Riyadh",
+      "slug": "riyadh",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "ambiguous",
+      "identityEvidence": [
+        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html; not the geographic name"
+      ],
+      "articleCount": 1,
+      "directSubjectArticleCount": 0,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "8423756175365702035"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -30724,6 +30895,50 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Sandra Hamaïdi",
+      "slug": "sandra-hamaidi",
+      "aliases": [
+        "Sandra Hamaidi"
+      ],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [
+        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+        "Official Barbès Café programme spelling: https://nwar-music.com/fr/barbes-cafe-la-suite"
+      ],
+      "articleCount": 1,
+      "directSubjectArticleCount": 0,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "8423756175365702035"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Sandra Nkaké",
       "slug": "sandra-nkake",
       "aliases": [],
@@ -31925,8 +32140,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & the Conspirators",
-        "Slash feat. Myles Kennedy & The Conspirators"
+        "Slash feat. Myles Kennedy & The Conspirators",
+        "Slash feat. Myles Kennedy & the Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -37949,8 +38164,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
@@ -41854,6 +42069,18 @@
     }
   ],
   "articleOverrides": {
+    "8423756175365702035": {
+      "secondaryArtists": [
+        "Lilya",
+        "Riyadh",
+        "Hichem Takaoute",
+        "Sandra Hamaïdi",
+        "Hafid Djemaï"
+      ],
+      "identityEvidence": [
+        "Editor-reviewed performers explicitly named in https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html; Dendana remains the titled subject."
+      ]
+    },
     "4660191043949614347": {
       "primaryArtists": [
         "Clint Eastwood",
