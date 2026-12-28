@@ -6767,7 +6767,7 @@
           "state_identity": "4350ad9c116121227e51d5bc6a2514d6e2bd64590ca033553e6fd772e3174af1"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "AEG Presents France"
     },
     "Accor Arena": {
@@ -11214,7 +11214,7 @@
           "state_identity": "0791fd02308344dabbfbacf0b567a566a1deecb5cb159a64b821dbcd240c2f00"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Accor Arena"
     },
     "Adidas Arena": {
@@ -12051,7 +12051,7 @@
           "state_identity": "b26877f7482ad5bf7258eb8bb88cd47ff5a792218c0125c59796095b7efc2a93"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Adidas Arena"
     },
     "Alhambra": {
@@ -14468,7 +14468,7 @@
           "state_identity": "9aeab491abd48561bf3028e64b027924386b93795c3b6ba7dc003c400559dc69"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Alhambra"
     },
     "Alias Production": {
@@ -16656,7 +16656,7 @@
           "state_identity": "e9a0fbb1d5985cbb83c6e7dd1b876ee691de0c665b1a510177b4afc96f7c5e7c"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Alias Production"
     },
     "Azimuth Productions": {
@@ -16928,7 +16928,7 @@
           "state_identity": "17257d5ba04f5b94532dec5063cc23b558cc53e5a1c695ea935732b816a38bc5"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Azimuth Productions"
     },
     "Backstage By The Mill": {
@@ -18304,7 +18304,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Backstage By The Mill"
     },
     "Bal Chavaux": {
@@ -20277,7 +20277,7 @@
           "state_identity": "b74e7c08910d66cef00d963f1e10c785e0992488601f165f0cc8bdb76000b0d8"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Bal Chavaux"
     },
     "Base Productions": {
@@ -21528,7 +21528,7 @@
           "state_identity": "707e4563cb44d14fd06c83ac37220cad835b0ecb71f20e0bbaf2c790c0ca471b"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Base Productions"
     },
     "Bataclan": {
@@ -23452,7 +23452,7 @@
           "state_identity": "ccfed868c351be14f25c5708f8b73366f0093c0ebf968bda68f3ee71184db23a"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Bataclan"
     },
     "Cabaret Sauvage": {
@@ -24539,7 +24539,7 @@
           "state_identity": "05525e0d8a699def6ccaed0643f5f7b05d7771db9dc3bf66bd7447936d6449c0"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Cabaret Sauvage"
     },
     "Café de la Danse": {
@@ -26104,7 +26104,7 @@
           "state_identity": "7a0d2016f63e2908463b78a0b185ff7a1a3f451a93bfff1f8324f9324da599a9"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Café de la Danse"
     },
     "Casino de Paris": {
@@ -27136,7 +27136,7 @@
           "state_identity": "908e6b0114a35298248e0acc7a1338bc31e399be3164ebfca5a03bb25c5e182d"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Casino de Paris"
     },
     "Corida": {
@@ -27320,48 +27320,6 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-04-12",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
-            "genre_public": "Folk / Country",
-            "genre_source": "https://www.allmusic.com/artist/damien-rice-mn0000667584",
-            "genres_public": null,
-            "headliner": "Damien Rice",
-            "identity_aliases": null,
-            "image_source": null,
-            "image_url": null,
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": [
-              "Corida"
-            ],
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": null,
-            "tags": null,
-            "ticket_status": null,
-            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/damien-rice-billet/idmanif/675299/codtypadh/PRM/numadh/01/codeconf/promo01/adhonly/idtier/52130886",
-            "venue": "Le Grand Rex"
-          },
-          "first_seen": "2026-10-16T15:52:33Z",
-          "public_id": "017f6f0323ae29ba",
-          "state_identity": "017f6f0323ae29ba382c39861c4b278a536d6c391952be7bee9e31823e80189b"
-        },
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
             "date": "2027-04-13",
             "department": "75",
             "event_title": null,
@@ -27404,29 +27362,22 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-04-17",
+            "date": "2027-04-14",
             "department": "75",
-            "event_title": "DUO JATEKOK – Rammstein on the beach",
+            "event_title": null,
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Rock",
-            "genre_evidence": [
-              {
-                "raw": "Rock",
-                "source": "La Cigale"
-              }
-            ],
-            "genre_method": "source_mapping",
-            "genre_public": "Rock / Indie / Punk",
-            "genre_source": "La Cigale",
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": "artist_mapping",
+            "genre_public": "Folk / Country",
+            "genre_source": "https://www.allmusic.com/artist/damien-rice-mn0000667584",
             "genres_public": null,
-            "headliner": "Duo Jatekok",
-            "identity_aliases": [
-              "DUO JATEKOK"
-            ],
-            "image_source": "La Cigale",
-            "image_url": "https://lacigale.fr/wp-content/uploads/2026/10/650x650-ctina-dubrovsky.jpg",
+            "headliner": "Damien Rice",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -27436,15 +27387,15 @@
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": null,
             "tags": null,
             "ticket_status": null,
-            "ticket_url": "https://lacigale.fr/evenements/duo-jatekok-rammstein-on-the-beach/",
-            "venue": "La Cigale"
+            "ticket_url": "https://www.ticketmaster.fr/fr/manifestation/damien-rice-billet/idmanif/675299/codtypadh/PRM/numadh/01/codeconf/promo01/adhonly/idtier/52130886",
+            "venue": "Le Grand Rex"
           },
-          "first_seen": "2026-10-07T12:12:30Z",
-          "public_id": "04edb71e15864633",
-          "state_identity": "04edb71e15864633b895c16f1015cfdf45b5e97058144f08ef718eca359e1c23"
+          "first_seen": "2026-10-24T23:21:53Z",
+          "public_id": "5c317fb4f5b8be31",
+          "state_identity": "5c317fb4f5b8be313e0c86067fbed092afb0633f00e5c904f6cf8af84b3625a3"
         },
         {
           "event": {
@@ -27453,7 +27404,49 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-05-13",
+            "date": "2027-04-18",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "Duo Jatekok",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": [
+              "Corida"
+            ],
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": null,
+            "tags": null,
+            "ticket_status": null,
+            "ticket_url": "https://billetterie.seetickets.fr/duo-jatekok-rammstein-on-the-beach-la-cigale-paris-17-avril-2027-css5-corida-pg101-ri11981267.html",
+            "venue": "La Cigale"
+          },
+          "first_seen": "2026-10-07T23:01:08Z",
+          "public_id": "342fa675c979aa97",
+          "state_identity": "342fa675c979aa9771650641a0d869bb979098b4738fb969b133b5db546e4ed5"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": null,
+            "city": "Paris",
+            "co_headliners": null,
+            "date": "2027-05-14",
             "department": "75",
             "event_title": null,
             "event_type": null,
@@ -27466,29 +27459,27 @@
             "genre_source": "Apple Music exact artist catalog",
             "genres_public": null,
             "headliner": "Marguerite Thiam",
-            "identity_aliases": [
-              "MARGUERITE THIAM"
-            ],
-            "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-©Margot-Berard.jpg",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": [
               "Corida"
             ],
-            "raw_title": "Marguerite Thiam",
+            "raw_title": null,
             "series_name": null,
             "sold_out": false,
-            "start_time": "20:00",
+            "start_time": null,
             "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://laboule-noire.fr/marguerite-thiam-3/",
+            "ticket_status": null,
+            "ticket_url": "https://link.dice.fm/v774612980e1",
             "venue": "La Boule Noire"
           },
-          "first_seen": "2026-10-30T18:06:11Z",
-          "public_id": "46ff67ea8d762cc2",
-          "state_identity": "46ff67ea8d762cc24e971b8a774604768c9f21f3fcac2e1160467cde834cbeb8"
+          "first_seen": "2026-11-14T22:31:48Z",
+          "public_id": "482d851b8c552377",
+          "state_identity": "482d851b8c5523773c46b5161a08046f405e47f16b053397cf5eb1936c30fd87"
         },
         {
           "event": {
@@ -27497,32 +27488,22 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-06-28",
+            "date": "2027-06-29",
             "department": "75",
             "event_title": null,
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Folk, Pop",
-            "genre_evidence": [
-              {
-                "raw": "Folk, Pop",
-                "source": "L’Olympia Bruno Coquatrix"
-              }
-            ],
-            "genre_method": "source_mapping",
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": "artist_mapping",
             "genre_public": "Folk / Country",
-            "genre_source": "L’Olympia Bruno Coquatrix",
-            "genres_public": [
-              "Folk / Country",
-              "Pop"
-            ],
+            "genre_source": "Editorial review of established artist identity and musical style",
+            "genres_public": null,
             "headliner": "Jack Johnson",
-            "identity_aliases": [
-              "Jack Johnson"
-            ],
-            "image_source": "L’Olympia Bruno Coquatrix",
-            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/jack-johnson-concert-olympia-paris-352x440.png.webp",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -27538,9 +27519,9 @@
             "ticket_url": "https://www.olympiahall.com/agenda/jack-johnson/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
-          "first_seen": "2026-10-19T08:23:06Z",
-          "public_id": "f2c3dd201230403d",
-          "state_identity": "f2c3dd201230403d6d597c561156e1a1f306e5eab4df3e49bd81ea82b5faa938"
+          "first_seen": "2026-10-20T23:58:37Z",
+          "public_id": "cf41b7fa5c5b3dd3",
+          "state_identity": "cf41b7fa5c5b3dd3a6b2ea52976d2ee3d010e0c5f6c0463fe5a615eb730d868c"
         },
         {
           "event": {
@@ -27549,32 +27530,22 @@
             "category": null,
             "city": "Paris",
             "co_headliners": null,
-            "date": "2027-06-30",
+            "date": "2027-07-01",
             "department": "75",
             "event_title": null,
             "event_type": null,
             "facebook_event_url": null,
             "festival_name": null,
-            "genre": "Folk, Pop",
-            "genre_evidence": [
-              {
-                "raw": "Folk, Pop",
-                "source": "L’Olympia Bruno Coquatrix"
-              }
-            ],
-            "genre_method": "source_mapping",
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": "artist_mapping",
             "genre_public": "Folk / Country",
-            "genre_source": "L’Olympia Bruno Coquatrix",
-            "genres_public": [
-              "Folk / Country",
-              "Pop"
-            ],
+            "genre_source": "Editorial review of established artist identity and musical style",
+            "genres_public": null,
             "headliner": "Jack Johnson",
-            "identity_aliases": [
-              "Jack Johnson"
-            ],
-            "image_source": "L’Olympia Bruno Coquatrix",
-            "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/jack-johnson-concert-olympia-paris-352x440.png.webp",
+            "identity_aliases": null,
+            "image_source": null,
+            "image_url": null,
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -27590,9 +27561,9 @@
             "ticket_url": "https://www.olympiahall.com/agenda/jack-johnson/",
             "venue": "L'Olympia Bruno Coquatrix"
           },
-          "first_seen": "2026-10-23T10:31:02Z",
-          "public_id": "0fa2d9440217e6ab",
-          "state_identity": "0fa2d9440217e6abb47fe0ca5df662c0ab149c9b119cb38b9879edb005f76589"
+          "first_seen": "2026-10-24T23:21:53Z",
+          "public_id": "60e5dbb75b5674e4",
+          "state_identity": "60e5dbb75b5674e460ad3c5e56cd880ba7547ed5f4a774dd62b086ccb401e24b"
         },
         {
           "event": {
@@ -27644,7 +27615,7 @@
           "state_identity": "a152b45f230852730effc306675d42b2f745a3e9e506cdfc6f861f36d1502e8c"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Corida"
     },
     "DICE": {
@@ -28249,7 +28220,7 @@
           "state_identity": "8c9aad0e475087911f0973fea2061308222b78b22ae5baa867c01754fba977b7"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "File7"
     },
     "Garmonbozia": {
@@ -30448,7 +30419,7 @@
           "state_identity": "96758d87facf9a2f648aa33d3484e895ab0edb9778c45c957558d75d93b34a70"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Garmonbozia"
     },
     "Glazart": {
@@ -30780,7 +30751,7 @@
           "state_identity": "72fdf2a3d86c798de81bb2c9d96b06aa98425c2c4aa59e0008b3581077482bdf"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Glazart"
     },
     "Gérard Drouot Productions": {
@@ -33848,7 +33819,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Gérard Drouot Productions"
     },
     "La Bellevilloise": {
@@ -34824,7 +34795,7 @@
           "state_identity": "1a7108976cce7334e0074a5d69cf2374d96349271205c9226cc3a627f48ce71f"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "La Bellevilloise"
     },
     "La Boule Noire": {
@@ -37651,16 +37622,14 @@
             "genres_public": null,
             "headliner": "Marguerite Thiam",
             "identity_aliases": [
-              "MARGUERITE THIAM"
+              "Marguerite Thiam"
             ],
             "image_source": "La Boule Noire",
             "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-©Margot-Berard.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": [
-              "Corida"
-            ],
+            "promoters": null,
             "raw_title": "Marguerite Thiam",
             "series_name": null,
             "sold_out": false,
@@ -37799,7 +37768,7 @@
           "state_identity": "10cea5db93dba20fc528760049dd661e66e7558f82082695c5bb06227eb0c926"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "La Boule Noire"
     },
     "La Cigale": {
@@ -40449,17 +40418,13 @@
             "genre_source": "La Cigale",
             "genres_public": null,
             "headliner": "Duo Jatekok",
-            "identity_aliases": [
-              "DUO JATEKOK"
-            ],
+            "identity_aliases": null,
             "image_source": "La Cigale",
             "image_url": "https://lacigale.fr/wp-content/uploads/2026/10/650x650-ctina-dubrovsky.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": [
-              "Corida"
-            ],
+            "promoters": null,
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -42297,7 +42262,7 @@
           "state_identity": "6a7120bd0f5b9f36c0d105327e86569f56d3fd96fc8e90aff3654783348b0426"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "La Cigale"
     },
     "La Gaîté Lyrique": {
@@ -43564,7 +43529,7 @@
           "state_identity": "27918942fa4f4630752bd4631ae2a74887c7a67208f6770dd2f47657beefe874"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "La Gaîté Lyrique"
     },
     "La Machine du Moulin Rouge": {
@@ -44560,7 +44525,7 @@
           "state_identity": "a724ea797608d5cd60c751623b28356e0e485aad807fdd8edad89ae8d77b178a"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "La Machine du Moulin Rouge"
     },
     "La Maroquinerie": {
@@ -49759,7 +49724,7 @@
           "state_identity": "b98f020651af0910698e2db4911b874ac13c2dc6f5e2e146f643d935f9a66a2a"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "La Maroquinerie"
     },
     "La Seine Musicale": {
@@ -51201,7 +51166,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "La Seine Musicale"
     },
     "Le Dôme de Paris": {
@@ -52171,7 +52136,7 @@
           "state_identity": "42ce6ecc71b5a21cb3f8044d688005ffaf6a510841923ed24bcd66059bf44579"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Le Dôme de Paris"
     },
     "Le Grand Rex": {
@@ -53317,7 +53282,7 @@
           "state_identity": "245f36a78698f2f3b5d8b70b33302765c24288686196cf25b548027f0464af68"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Le Grand Rex"
     },
     "Le Hasard Ludique": {
@@ -54182,7 +54147,7 @@
           "state_identity": "9c6948672c6acc0e87bfaa95ccf3823323cb58cbc2577b71629873ceac4a9a24"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Le Hasard Ludique"
     },
     "Le Pop-Up du Label": {
@@ -56677,7 +56642,7 @@
           "state_identity": "e27dde1a324792d259f5948579632b6222c84dfc7f47d10ff1722d20c480d013"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Le Pop-Up du Label"
     },
     "Le Trabendo": {
@@ -59851,7 +59816,7 @@
           "state_identity": "5506502e4f187648c50c0a84cf3098fb7c9b9c853aee12c5a8edf8e086154200"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Le Trabendo"
     },
     "Le Trianon": {
@@ -62809,7 +62774,7 @@
           "state_identity": "c7d98a1ac4f3a24d62ae31c12e4e3c0e52d6cc7705a869963c7ece6d0a438341"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Le Trianon"
     },
     "Le Zénith Paris – La Villette": {
@@ -67455,7 +67420,7 @@
           "state_identity": "8b24a0b3948ec592a4568d2a06afb90b308e8d87b9a527b00dbd2e1ae2698069"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Le Zénith Paris – La Villette"
     },
     "Les Étoiles": {
@@ -68120,7 +68085,7 @@
           "state_identity": "5c17e917d53ff55441590b3c276d81eb562f4b31e31e629e057680730d462cb9"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Les Étoiles"
     },
     "Live Nation": {
@@ -77681,7 +77646,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Live Nation"
     },
     "Los Production": {
@@ -78289,7 +78254,7 @@
           "state_identity": "10b5046bc7192c38a5f22bfa6d6552c7fd82bc1705f9661b0fcf1e4711fcc009"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Los Production"
     },
     "L’Olympia Bruno Coquatrix": {
@@ -82278,17 +82243,13 @@
               "Pop"
             ],
             "headliner": "Jack Johnson",
-            "identity_aliases": [
-              "Jack Johnson"
-            ],
+            "identity_aliases": null,
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/jack-johnson-concert-olympia-paris-352x440.png.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": [
-              "Corida"
-            ],
+            "promoters": null,
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -82330,17 +82291,13 @@
               "Pop"
             ],
             "headliner": "Jack Johnson",
-            "identity_aliases": [
-              "Jack Johnson"
-            ],
+            "identity_aliases": null,
             "image_source": "L’Olympia Bruno Coquatrix",
             "image_url": "https://www.olympiahall.com/wp-content/uploads/2026/10/jack-johnson-concert-olympia-paris-352x440.png.webp",
             "openers": null,
             "performance_marker": null,
             "performers": null,
-            "promoters": [
-              "Corida"
-            ],
+            "promoters": null,
             "raw_title": null,
             "series_name": null,
             "sold_out": false,
@@ -84311,7 +84268,7 @@
           "state_identity": "969e86060bfbf69c27623ad1cfb4d34f5a06fde44def11821fe6e64804044054"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "L’Olympia Bruno Coquatrix"
     },
     "New Morning": {
@@ -87194,7 +87151,7 @@
           "state_identity": "15f6177c1bb725b36bb1d9f9bebedc1db0a0991ff746a259bacc025af276d208"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "New Morning"
     },
     "Nouveau Casino": {
@@ -87983,7 +87940,7 @@
           "state_identity": "b6291222780cff48081e6aefb17268c0cafc16f614c378b26bed7ffb276db8f5"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Nouveau Casino"
     },
     "On the RoaD Again / ORDA": {
@@ -88073,7 +88030,7 @@
           "state_identity": "baf16b1e0fb38384a2c95841644bf8b1aa09b90d4e5a7c88cb8321915371d2d1"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "On the RoaD Again / ORDA"
     },
     "Persona Grata": {
@@ -89444,7 +89401,7 @@
           "state_identity": "ed00cbfbaea9e2243c56a3210ff6c2e1f2aff9315c913ff5d1ff53d0c596e79c"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Persona Grata"
     },
     "Petit Bain": {
@@ -91060,7 +91017,7 @@
           "state_identity": "05aba48b57093eaf7ca5a22bf67e185c0ae09f9c376bfe45003a2d493b9a5937"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Petit Bain"
     },
     "Plénitude Arena": {
@@ -91710,7 +91667,7 @@
           "state_identity": "5519fa10dcaf536ce3f152137b781a0f78ca010070a4f4b772ac15ebdbd6ad60"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Plénitude Arena"
     },
     "Point Éphémère": {
@@ -92670,7 +92627,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Point Éphémère"
     },
     "Radical Production": {
@@ -93663,12 +93620,12 @@
           "state_identity": "10f5008cd9e90ce8b8d8ea477bc5e6799d1cc88d7cf683b7329f67bd9e110628"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Radical Production"
     },
     "Rock en Seine": {
       "events": [],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Rock en Seine"
     },
     "Salle Pleyel": {
@@ -97238,7 +97195,7 @@
           "state_identity": "f5c12e948f2e3ff6d86869592dac086d4e5221fcc624c9e14f1e3754f923f599"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Salle Pleyel"
     },
     "Stade de France": {
@@ -98234,100 +98191,11 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Stade de France"
     },
     "Sunset/Sunside": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-28",
-            "department": "75",
-            "event_title": "Hommage à Henri Salvador",
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "event_context",
-            "genre_public": "Jazz / Blues",
-            "genre_source": "venue",
-            "genres_public": null,
-            "headliner": "Hugh Coltman",
-            "identity_aliases": [
-              "Hommage à Henri Salvador avec Hugh Coltman"
-            ],
-            "image_source": "Sunset/Sunside",
-            "image_url": "https://img.mapado.net/2026/9/24/6ab51f5c3eef9--s6ovx1wvtmmfcwnbvakqrvjrq4dd-q-hqbb5rbg22zqydmo4r.jpeg_thumbs/340-340.jpeg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": "Hommage à Henri Salvador avec Hugh Coltman",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "21:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://billetterie.sunset-sunside.com/event/866384-hommage-a-henri-salvador-avec-hugh-coltman",
-            "venue": "Sunset/Sunside — Sunside"
-          },
-          "first_seen": "2026-10-30T10:11:07Z",
-          "public_id": "3582a85aa9b9b871",
-          "state_identity": "3582a85aa9b9b871a31aab0f93854da4d88f19d3c8f922021286e9674ba0a6c8"
-        },
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": null,
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-28",
-            "department": "75",
-            "event_title": "Hommage à Joni Mitchell",
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": "Jazz legend",
-            "genre_evidence": [
-              {
-                "raw": "Jazz legend",
-                "source": "Sunset/Sunside"
-              }
-            ],
-            "genre_method": "source_mapping",
-            "genre_public": "Jazz / Blues",
-            "genre_source": "Sunset/Sunside",
-            "genres_public": null,
-            "headliner": "Liv Monaghan",
-            "identity_aliases": [
-              "Hommage à Joni Mitchell avec Liv Monaghan"
-            ],
-            "image_source": "Sunset/Sunside",
-            "image_url": "https://img.mapado.net/2026/11/12/6af59efc33171-080be757-dd9c-4dab-8a60-e0d6b270d563.webp.jpeg_thumbs/340-340.jpeg",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": "Hommage à Joni Mitchell avec Liv Monaghan",
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "20:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://billetterie.sunset-sunside.com/event/870990-hommage-a-joni-mitchell-avec-liv-monaghan",
-            "venue": "Sunset/Sunside — Sunset"
-          },
-          "first_seen": "2026-11-12T11:25:48Z",
-          "public_id": "258a117ad4df0051",
-          "state_identity": "258a117ad4df0051fcdc87ead8c72382aeec8a3c1b6d7980918abeeb518d2587"
-        },
         {
           "event": {
             "announced_at": null,
@@ -106534,7 +106402,7 @@
           "state_identity": "52ccc4701545affc9eca1dd3d92768ace1bd79df699f0b8c0d737ab9721ddaeb"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Sunset/Sunside"
     },
     "Supersonic": {
@@ -106563,8 +106431,7 @@
             "genres_public": null,
             "headliner": "Allan Védé",
             "identity_aliases": [
-              "Allan Védé + aleas + Caméscope",
-              "Allan Védé"
+              "Allan Védé + aleas + Caméscope"
             ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj-oY4Y3j1K99lB3qC_Wwy-3LNmb6ez3j-DurgpJgty_byVcwzwavdfMvrHhV02q7rmxkCNPhrJH0Bd4Hr7cVvLzVTLlX9qmz8Swe-oE_LyamGxWmUCZg5aFdMozYVIuXI61mMkvtG83qvNyFKxFFvi5v8EFQTd0gpaBhT2w-9QhPA1LVnS7Wxh6lsexpA/s72-w640-h426-c/Allan%20Ve%CC%81de%CC%8120261204Elyse%CC%81e%20MontmartreParis.JPG",
@@ -106581,9 +106448,9 @@
             "raw_title": "Allan Védé + aleas + Caméscope",
             "series_name": null,
             "sold_out": false,
-            "start_time": "19:00",
+            "start_time": null,
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": null,
             "ticket_url": "https://supersonic-club.fr/evenement/allan-vd-aleas-camscope-28th-dec-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -106676,10 +106543,10 @@
             ],
             "raw_title": "Back To 2000s / Tributes & DJ Sets",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://supersonic-club.fr/evenement/back-to-2000s-tributes-dj-sets-30th-dec-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -110849,7 +110716,7 @@
           "state_identity": "e6bfc357b4055091699757db7bcc3a4725152866e3bb65bf27de71fb0e269753"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Supersonic"
     },
     "U-Turn Touring": {
@@ -110904,7 +110771,7 @@
           "state_identity": "18f75479f16e8020c8a62da7d4eee79a00f21d63912fc044a5ec7aff2f0d45db"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "U-Turn Touring"
     },
     "Vedettes": {
@@ -112082,7 +111949,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Vedettes"
     },
     "VeryShow": {
@@ -114961,7 +114828,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "VeryShow"
     },
     "Zouave": {
@@ -115632,7 +115499,7 @@
           "state_identity": "e96c1d0fda86f8b9579182bfbfd454bea279d4a77166c480a7de5ee0cbc18b54"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Zouave"
     },
     "Élysée Montmartre": {
@@ -117947,10 +117814,10 @@
           "state_identity": "b17be160cdf51b4b9dd4e4a2222d2a7356891f0f4c960b7279f9780ee487eb97"
         }
       ],
-      "last_successful_at": "2026-12-28T18:54:15Z",
+      "last_successful_at": "2026-12-28T22:39:36Z",
       "source_name": "Élysée Montmartre"
     }
   },
-  "updated_at": "2026-12-28T18:54:15Z",
+  "updated_at": "2026-12-28T22:39:36Z",
   "version": 1
 }
