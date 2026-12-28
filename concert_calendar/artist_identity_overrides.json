@@ -2013,8 +2013,18 @@
       "members": [
         "Mille Petrozza"
       ],
+      "genres": [
+        "Thrash Metal",
+        "Heavy Metal"
+      ],
+      "excludedGenres": [
+        "World",
+        "Death Metal",
+        "Grindcore"
+      ],
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
+        "Reviewed Electric Eye artist relationship",
+        "Both Electric Eye concert reviews (Olympia 2023 and Zenith 2026) identify Kreator as Heavy Metal and Thrash Metal; the Krushers Of The World album review carries stale World, Death Metal and Grindcore labels which must not establish the band's genre identity: https://www.electriceyerock.com/2026/01/album-review-kreator-krushers-of-world.html"
       ]
     },
     "King’s X": {

@@ -658,6 +658,36 @@ class GenreIndexEvidenceTests(unittest.TestCase):
         self.assertEqual({"Pop"}, self.genres_for(index, "Elton John"))
         self.assertNotIn("P-Funk", self.genres_for(index, "Keefus Ciancia"))
 
+    def test_kreator_album_title_labels_do_not_contaminate_concert_review_genres(self):
+        artists = {
+            "kreator": {"n": "Kreator", "ar": [0, 1, 2], "identity": {}},
+            "songhoy-blues": {"n": "Songhoy Blues", "ar": [3], "identity": {}},
+        }
+        live_labels = ["Concerts", "Heavy Metal", "Kreator", "Metal", "Thrash Metal"]
+        articles = [
+            article("Kreator @ Le Zénith, Paris - March 24th, 2026",
+                    live_labels, ["kreator"], "concert_review"),
+            article("Album Review: Kreator - Krushers Of The World",
+                    ["Albums", "Death Metal", "Grindcore", "Heavy Metal", "Kreator",
+                     "Krushers Of The World", "Metal", "Thrash Metal", "World"],
+                    ["kreator"], "album_review"),
+            article("Kreator @ L'Olympia, Paris - February 27th, 2023",
+                    live_labels, ["kreator"], "concert_review"),
+            article("Songhoy Blues @ La Marbrerie, Montreuil",
+                    ["World"], ["songhoy-blues"], "concert_review"),
+        ]
+        for i, row in enumerate(articles):
+            row["u"] = f"https://www.electriceyerock.com/2026/03/review-{i}.html"
+        index = self.build(artists, articles)
+        self.assertEqual({"Heavy Metal", "Metal", "Thrash Metal"},
+                         self.genres_for(index, "Kreator"))
+        row = index["reviewGenres"]["kreator"]
+        self.assertEqual({"Heavy Metal", "Metal", "Thrash Metal"}, set(row["filter"]))
+        for i in (0, 2):
+            genres = index["reviewArticleGenres"][articles[i]["u"]]
+            self.assertEqual({"Heavy Metal", "Metal", "Thrash Metal"}, set(genres["filter"]))
+        self.assertIn("World", index["reviewGenres"]["songhoy-blues"]["filter"])
+
     def test_genre_outlier_audit_flags_without_deleting(self):
         artist = "Wide Spectrum"
         direct = [
