@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-28T09:30:23Z",
+  "generatedAt": "2026-12-28T10:04:24Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7273,8 +7273,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14456,8 +14456,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -17997,9 +17997,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
+        "Jesse Ed Davis",
         "Jesse ‘Ed’ Davis",
-        "Jesse \"Ed\" Davis",
-        "Jesse Ed Davis"
+        "Jesse \"Ed\" Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -20663,14 +20663,18 @@
       "articleSearchTerms": [],
       "producers": [],
       "songwriters": [],
-      "genres": [],
+      "genres": [
+        "Thrash Metal",
+        "Heavy Metal"
+      ],
       "keywords": [],
       "musicBrainzId": null,
       "appleArtistId": null,
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
+        "Reviewed Electric Eye artist relationship",
+        "Both Electric Eye concert reviews (Olympia 2023 and Zenith 2026) identify Kreator as Heavy Metal and Thrash Metal; the Krushers Of The World album review carries stale World, Death Metal and Grindcore labels which must not establish the band's genre identity: https://www.electriceyerock.com/2026/01/album-review-kreator-krushers-of-world.html"
       ],
       "articleCount": 4,
       "directSubjectArticleCount": 4,
@@ -21387,8 +21391,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Téléphone",
-        "Telephone"
+        "Telephone",
+        "Téléphone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -28425,16 +28429,16 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L",
         "P.I.L.",
-        "PiL",
+        "P.I.L",
         "PIL",
+        "PiL",
         "Public Image",
-        "Public Image Limited",
         "Public Image Limited.",
+        "Public Image Limited",
         "Public Image Ltd",
-        "Public Image, Ltd.",
-        "Public Image, Ltd"
+        "Public Image, Ltd",
+        "Public Image, Ltd."
       ],
       "alternateSpellings": [],
       "members": [
@@ -32145,8 +32149,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
