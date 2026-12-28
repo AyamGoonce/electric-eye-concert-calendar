@@ -626,6 +626,13 @@ class VenueNormalizationTests(unittest.TestCase):
 
         self.assertNotEqual(cigale.venue, boule_noire.venue)
 
+    def test_babour_sauvage_and_cabaret_sauvage_are_distinct(self):
+        babour = normalize_event_venue(make_event("Artist", "Babour Sauvage"))
+        cabaret = normalize_event_venue(make_event("Artist", "Cabaret Sauvage"))
+        self.assertEqual("Babour Sauvage", babour.venue)
+        self.assertEqual("Cabaret Sauvage", cabaret.venue)
+        self.assertNotEqual(babour.venue, cabaret.venue)
+
     def test_distinct_rooms_remain_distinct(self):
         sunset = normalize_event_venue(make_event("Artist", "Sunset"))
         sunside = normalize_event_venue(make_event("Artist", "Sunside"))
@@ -634,7 +641,7 @@ class VenueNormalizationTests(unittest.TestCase):
 
     def test_safe_spelling_and_article_variants_normalize(self):
         aliases = {
-            "Babour Sauvage": "Cabaret Sauvage",
+            "Péniche Babour Sauvage": "Babour Sauvage",
             "CIRQUE D'HIVER": "Cirque d'Hiver Bouglione",
             "Le Café de la Danse": "Café de la Danse",
             "L'ÉLYSÉE MONTMARTRE": "Élysée Montmartre",

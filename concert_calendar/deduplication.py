@@ -132,6 +132,9 @@ REVIEWED_EVENT_TITLES = {
     ("2027-01-24", "le grand rex", "metaphor: refantazio orchestra concert"): "Metaphor: ReFantazio Orchestra Concert",
     ("2027-08-20", "bal chavaux", "john bush"): "John Bush",
     ("2027-08-20", "bal chavaux", "john bush “celebrating the songs of anthrax 1993-2003"): "John Bush",
+    # Official programme: https://leconsulat.org/tiss/
+    # Scope the location suffix to the verified performance only.
+    ("2027-01-09", "le consulat voltaire", "tiss + au consulat"): "TISS+",
     ("2027-01-17", "bal chavaux", "afterhours"): "Afterhours",
     ("2027-01-17", "bal chavaux", "afterhours tour 2027 - quello che non c'è"): "Afterhours",
     ("2027-02-05", "la machine du moulin rouge", "lewis ofman"): "Lewis Ofman",

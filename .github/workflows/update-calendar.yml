@@ -1,6 +1,7 @@
 name: Update Electric Eye Concert Calendar
 
 on:
+  # 2026-12-28: retry guarded publication after scoped title and Babour venue regression fixes.
   # 2026-12-28: guarded publication of reviewed Babour Sauvage and Bal Chavaux venue identities and performer associations.
   # 2026-12-26: publish reviewed Clint Eastwood and Ennio Morricone article associations.
   # 2026-12-22: retry venue publication with independent Apple dashboard ownership guarded.

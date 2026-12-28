@@ -87,6 +87,15 @@ class PartialBillingAndFormatTests(unittest.TestCase):
         self.assertEqual("19:30", result[0].start_time)
         self.assertEqual("Full Band", result[0].event_title)
 
+    def test_reviewed_tiss_venue_suffix_is_event_scoped(self):
+        items = [
+            event("TISS + au Consulat", "2027-01-09", "Le Consulat Voltaire"),
+            event("TISS + au Consulat", "2027-01-10", "Le Consulat Voltaire"),
+        ]
+        result = deduplicate_events(items)
+        self.assertEqual({"2027-01-09": "TISS+", "2027-01-10": "TISS + au Consulat"},
+                         {item.date: item.headliner for item in result})
+
     def test_unverified_format_name_and_other_venue_are_preserved(self):
         items = [event("Unknown Full Band"), event("Artist au Different Venue")]
         result = deduplicate_events(items, billing_identity_catalog={})
