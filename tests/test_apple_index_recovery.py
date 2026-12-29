@@ -222,11 +222,24 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
     def test_reviewed_articles_replace_wrong_ready_and_reuse_catalogues(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS
         from urllib.parse import urlparse, parse_qs
-        names = {"571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers", "3202725": "W.A.S.P.", "117832": "Ugly Kid Joe"}
+        names = {"571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers", "3202725": "W.A.S.P.", "117832": "Ugly Kid Joe", "160726770": "Médéric Collignon", "275836340": "Christophe Monniot", "6771920479": "Wax'In"}
         calls = []
         def fetch(url):
             aid = parse_qs(urlparse(url).query)["id"][0]
             calls.append(aid)
+            if aid in {"160726770", "275836340", "6771920479"}:
+                releases = {
+                    "160726770": [("6775425315", "Hip Hop tout sAmplement"), ("1781941036", "ARSIS THESIS")],
+                    "275836340": [("1853815319", "HYPERSENSITIVITY")],
+                    "6771920479": [("6771956364", "Wax'In 2 - Live")],
+                }
+                return json.dumps({"results": [
+                    {"wrapperType": "collection", "artistId": aid, "artistName": names[aid],
+                     "collectionId": ident, "collectionName": title,
+                     "collectionViewUrl": "https://music.apple.com/fr/album/" + ident,
+                     "artworkUrl100": "https://example.com/100x100bb.jpg"}
+                    for ident, title in releases[aid]
+                ]})
             if aid == "117832":
                 return json.dumps({"results": [
                     {"wrapperType": "collection", "artistId": aid, "artistName": names[aid],
@@ -262,6 +275,61 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertTrue(all(i["recommendationProvenance"] == "RELATIONSHIP_BACKFILL" for i in morbid["categories"][0]["items"]))
         self.assertEqual(repair_reviewed_articles({p: (("", 1), v) for p, v in result.items()}, fetch=lambda _: self.fail("Valid payload should be retained")), {})
         self.assertEqual(repair_reviewed_articles({wrong_pid: (("", 1), wrong)}, previous=result, fetch=lambda _: self.fail("Verified history should be retained")), result)
+
+    def test_biometrix_four_embedded_albums_and_shared_artist_credit(self):
+        from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, public_linked_album
+        from urllib.parse import urlparse, parse_qs
+
+        pid = "1231161705796239091"
+        record = REVIEWED_ARTICLE_REPAIRS[pid]
+        self.assertEqual(record["primaryArtists"], ["Médéric Collignon", "Christophe Monniot", "Philippe Bussonnet"])
+        release = "6775425315"
+        art = "https://is1-ssl.mzstatic.com/image/thumb/100x100bb.jpg"
+        html = '<script type="application/ld+json">' + json.dumps({
+            "@type": "MusicAlbum", "name": "Hip Hop tout sAmplement",
+            "url": "https://music.apple.com/fr/album/" + release, "image": art,
+            "byArtist": [
+                {"name": "Yvan Robillard", "url": "https://music.apple.com/fr/artist/yvan-robillard/999"},
+                {"name": "Médéric Collignon", "url": "https://music.apple.com/fr/artist/mederic-collignon/160726770"},
+                {"name": "Emmanuel Harang", "url": "https://music.apple.com/fr/artist/emmanuel-harang/998"},
+            ],
+        }) + '</script>'
+        self.assertIsNone(public_linked_album(html, release, "fr"))
+        self.assertIsNone(public_linked_album(html, release, "fr", expected_artist_id="123"))
+        card = public_linked_album(html, release, "fr", expected_artist_id="160726770")
+        self.assertEqual(card["appleArtistId"], "160726770")
+        self.assertIn("Yvan Robillard", card["creator"])
+        self.assertIn("Médéric Collignon", card["creator"])
+        def album(aid, ident, title, name):
+            return {"wrapperType": "collection", "artistId": aid, "artistName": name,
+                    "collectionId": ident, "collectionName": title,
+                    "collectionViewUrl": "https://music.apple.com/fr/album/" + ident,
+                    "artworkUrl100": art}
+
+        def fetch(url):
+            if "music.apple.com/fr/album/" in url:
+                self.assertIn(release, url)
+                return html
+            ident = parse_qs(urlparse(url).query)["id"][0]
+            rows = {
+                "160726770": [album("160726770", "1101995090", "MoOvies", "Médéric Collignon"),
+                              album("160726770", "1781941036", "ARSIS THESIS", "Médéric Collignon")],
+                "275836340": [album("275836340", "1853815319", "HYPERSENSITIVITY", "Christophe Monniot")],
+                "6771920479": [],
+                "6771956364": [album("6771920479", "6771956364", "Wax'In 2 - Live", "Wax'In")],
+                release: [],
+            }
+            return json.dumps({"results": rows[ident]})
+
+        with patch("scripts.apple_index_recovery.REVIEWED_ARTICLE_REPAIRS", {pid: record}):
+            payload = repair_reviewed_articles({}, fetch=fetch)[pid]
+            self.assertEqual(payload["subject"]["primaryArtists"], ["Médéric Collignon", "Christophe Monniot", "Wax'In"])
+            items = payload["categories"][0]["items"]
+            self.assertEqual([i["title"] for i in items[:4]],
+                             ["Hip Hop tout sAmplement", "HYPERSENSITIVITY", "Wax'In 2 - Live", "ARSIS THESIS"])
+            self.assertEqual({i["appleArtistId"] for i in items}, {"160726770", "275836340", "6771920479"})
+            self.assertEqual(repair_reviewed_articles({}, previous={pid: payload},
+                fetch=lambda _: self.fail("Verified history should be retained")), {pid: payload})
 
     def test_ugly_kid_joe_replaces_genre_fallback_and_prioritizes_linked_releases(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS

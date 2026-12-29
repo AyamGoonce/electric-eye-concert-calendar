@@ -360,7 +360,7 @@ def repair_reviewed_articles(best, *, fetch=get_text, previous=None):
                                 card = None
                             if not card:
                                 try:
-                                    card = public_linked_album(fetch("https://music.apple.com/fr/album/" + ident + "?l=en"), ident, "fr")
+                                    card = public_linked_album(fetch("https://music.apple.com/fr/album/" + ident + "?l=en"), ident, "fr", expected_artist_id=aid)
                                 except Exception:
                                     card = None
                         if card and str(card.get("appleArtistId")) == aid:
@@ -3704,7 +3704,7 @@ def linked_album_row(row, ident, country):
             "relationshipContext":"Verified editorial Apple Music release","recommendationProvenance":"EDITORIAL_APPLE_RELEASE"}
 
 
-def public_linked_album(html, ident, country):
+def public_linked_album(html, ident, country, *, expected_artist_id=None):
     """Use published Apple Music structured metadata if Search API omits a
     streaming-only album. Require the exact album page, local URL and artist ID."""
     class Metadata(HTMLParser):
@@ -3728,7 +3728,7 @@ def public_linked_album(html, ident, country):
         a=urllib.parse.urlsplit(artist_url or "")
         if a.scheme!="https" or a.hostname!="music.apple.com" or "/artist/" not in a.path: return None
         aid=a.path.rstrip("/").rsplit("/",1)[-1]
-        if not aid.isdigit() or not title or not name: return None
+        if not aid.isdigit() or not title or not name or (expected_artist_id and aid != str(expected_artist_id)): return None
         if isinstance(art,dict): art=art.get("url") or art.get("contentUrl")
         if isinstance(art,list): art=art[0] if art else ""
         if not isinstance(art,str): return None
@@ -3744,12 +3744,15 @@ def public_linked_album(html, ident, country):
         for obj in nodes:
             if not isinstance(obj,dict) or obj.get("@type")!="MusicAlbum": continue
             artist=obj.get("byArtist") or {}
-            if isinstance(artist,list):
-                if len(artist)!=1: continue
-                artist=artist[0]
-            if not isinstance(artist,dict): continue
-            card=row(obj.get("name"),artist.get("name"),artist.get("url") or artist.get("@id"),obj.get("image"),obj.get("url") or parser.canonical)
-            if card: return card
+            credits=artist if isinstance(artist,list) else [artist]
+            if not all(isinstance(a,dict) for a in credits): continue
+            # A multi-artist release is only accepted with a reviewed exact
+            # artist ID. Retain all published artist names in its credit.
+            if len(credits)!=1 and not expected_artist_id: continue
+            names=[a.get("name") for a in credits if a.get("name")]
+            for a in credits:
+                card=row(obj.get("name"),", ".join(names),a.get("url") or a.get("@id"),obj.get("image"),obj.get("url") or parser.canonical)
+                if card: return card
     try: data=json.loads("".join(parser.parts))
     except (ValueError,TypeError): return None
     for page in data.get("data",[]):
@@ -3761,10 +3764,14 @@ def public_linked_album(html, ident, country):
             for item in section.get("items",[]):
                 title=item.get("title")
                 art=(item.get("artwork") or {}).get("dictionary",{}).get("url")
+                artist_links=[]
                 for link in item.get("subtitleLinks",[]):
                     d=(link.get("segue") or {}).get("destination",{}).get("contentDescriptor",{})
-                    if d.get("kind")!="artist": continue
-                    card=row(title,link.get("title"),d.get("url"),art,album_url)
+                    if d.get("kind")=="artist":
+                        artist_links.append((link.get("title"),d.get("url")))
+                for name, url in artist_links:
+                    credit=", ".join(n for n, _ in artist_links if n) if expected_artist_id else name
+                    card=row(title,credit,url,art,album_url)
                     if card: return card
     return None
 

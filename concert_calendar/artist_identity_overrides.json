@@ -192,6 +192,34 @@
     "Cavalera"
   ],
   "artists": {
+    "Médéric Collignon": {
+      "appleArtistId": "160726770",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Verified French Apple Music artist; ARSIS THESIS (1781941036) and co-credited Hip Hop tout sAmplement (6775425315) are linked in the BioMeTriX announcement."
+      ]
+    },
+    "Christophe Monniot": {
+      "appleArtistId": "275836340",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Verified French Apple Music artist and HYPERSENSITIVITY (1853815319), linked and embedded in the BioMeTriX announcement."
+      ]
+    },
+    "Philippe Bussonnet": {
+      "appleArtistId": "315422514",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Verified Apple Music artist identity; his catalogue includes credits on Wax'in, corroborating the article's described collaboration."
+      ]
+    },
+    "Wax'In": {
+      "appleArtistId": "6771920479",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Verified French Apple Music artist Wax'In (6771920479); Wax'In 2 - Live (6771956364) is linked and embedded in the BioMeTriX announcement."
+      ]
+    },
     "Ugly Kid Joe": {
       "appleArtistId": "117832",
       "appleIdentityConfidence": "HIGH",
@@ -3250,6 +3278,41 @@
     }
   },
   "articleOverrides": {
+    "1231161705796239091": {
+      "primaryArtists": [
+        "Médéric Collignon",
+        "Christophe Monniot",
+        "Philippe Bussonnet"
+      ],
+      "secondaryArtists": [
+        "Wax'In"
+      ],
+      "identityEvidence": [
+        "Editor-reviewed BioMeTriX concert announcement identifies Collignon, Monniot and Bussonnet; the four explicitly linked and embedded releases establish the recording catalogues of Collignon, Monniot and Wax'In. Wax'In represents the Collignon–Bussonnet collaboration rather than a solo recording credit."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/12/freaky-jungle-jazz-collignon-monniot.html",
+        "title": "Freaky Jungle Jazz: Collignon, Monniot & Bussonnet at the Sunset",
+        "recommendationArtists": [
+          "Médéric Collignon",
+          "Christophe Monniot",
+          "Wax'In"
+        ],
+        "strictMusicOwnership": true,
+        "preferredReleaseIds": {
+          "Médéric Collignon": [
+            "6775425315",
+            "1781941036"
+          ],
+          "Christophe Monniot": [
+            "1853815319"
+          ],
+          "Wax'In": [
+            "6771956364"
+          ]
+        }
+      }
+    },
     "4459046348694331439": {
       "primaryArtists": [
         "Ugly Kid Joe"
