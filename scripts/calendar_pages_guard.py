@@ -62,6 +62,22 @@ def assert_compatible(repo, base, head):
     print(f"Calendar baseline unchanged; accepted {len(paths)} independent Apple path changes.")
 
 
+def refresh_workspace(repo, baseline):
+    """Refresh the existing baseline checkout, accepting only Apple changes."""
+    repo=Path(repo)
+    if git(repo,"status","--porcelain").stdout.strip():
+        raise RuntimeError("Publication workspace has uncommitted changes.")
+    if rev(repo)!=rev(repo,baseline):
+        raise RuntimeError("Publication workspace is not at the recorded baseline.")
+    git(repo,"fetch","origin","refs/heads/gh-pages")
+    remote_head=rev(repo,"FETCH_HEAD")
+    assert_compatible(repo,baseline,remote_head)
+    git(repo,"merge","--ff-only",remote_head)
+    assert_compatible(repo,baseline,"HEAD")
+    if git(repo,"status","--porcelain").stdout.strip():
+        raise RuntimeError("Refreshed publication workspace has uncommitted changes.")
+
+
 def guarded_push(repo, attempts=4, retry_delay=3):
     """Push one local calendar commit, rebasing only over Apple-only changes."""
     repo=Path(repo)
@@ -100,14 +116,17 @@ def guarded_push(repo, attempts=4, retry_delay=3):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("action",choices=("check","push"))
+    parser.add_argument("action",choices=("check","refresh","push"))
     parser.add_argument("--repo",type=Path,required=True)
     parser.add_argument("--baseline")
     args=parser.parse_args()
-    if args.action=="check":
+    if args.action in ("check","refresh"):
         if not args.baseline:
-            parser.error("--baseline is required for check")
-        assert_compatible(args.repo,args.baseline,"HEAD")
+            parser.error("--baseline is required for "+args.action)
+        if args.action=="refresh":
+            refresh_workspace(args.repo,args.baseline)
+        else:
+            assert_compatible(args.repo,args.baseline,"HEAD")
     else:
         guarded_push(args.repo)
 

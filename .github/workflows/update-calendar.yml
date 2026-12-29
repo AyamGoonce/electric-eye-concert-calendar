@@ -203,19 +203,21 @@ jobs:
         if: steps.regression_validation.outputs.reused != 'true'
         run: node --test tests/artist_autolinker.test.js
 
-      - name: Check out current Pages branch
+      # Keep the history used by retention and ancestry guards, but do not
+      # download historical file contents. Reuse this workspace for the push.
+      - name: Check out Pages publication workspace (filtered history)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: gh-pages
-          path: pages
+          path: pages-write
           fetch-depth: 0
-          persist-credentials: false
+          filter: blob:none
 
       - name: Record last-known-good Pages release
         id: baseline
         run: |
-          echo "commit=$(git -C pages rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          echo "sha256=$(python -m concert_calendar.automation pointer-digest --pointer pages/proof/calendar-current.js)" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git -C pages-write rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(python -m concert_calendar.automation pointer-digest --pointer pages-write/proof/calendar-current.js)" >> "$GITHUB_OUTPUT"
 
       - name: Build and validate live calendar
         id: build
@@ -225,8 +227,8 @@ jobs:
         run: |
           arguments=(
             --output-dir output/automation
-            --published-pointer pages/proof/calendar-current.js
-            --published-state pages/proof/calendar-state.json
+            --published-pointer pages-write/proof/calendar-current.js
+            --published-state pages-write/proof/calendar-state.json
           )
           if [[ "$ALLOW_LARGE_CHANGE" == "true" ]]; then
             arguments+=(--allow-large-count-change)
@@ -250,16 +252,9 @@ jobs:
           sleep 60
           build_calendar
 
-      - name: Check out Pages publication workspace
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: gh-pages
-          path: pages-write
-          fetch-depth: 0
-
-      - name: Confirm publication baseline is unchanged
+      - name: Refresh Pages workspace and confirm publication baseline
         run: >-
-          python scripts/calendar_pages_guard.py check
+          python scripts/calendar_pages_guard.py refresh
           --repo pages-write
           --baseline "${{ steps.baseline.outputs.commit }}"
 
