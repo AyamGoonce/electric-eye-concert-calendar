@@ -1615,7 +1615,18 @@ MEDIA_WORKS = {
 }
 
 # Reviewed French Apple TV product URLs, verified against title and director.
+# Product identities corroborated by Apple's catalogue. Non-French
+# titles are regional discovery seeds only, never French storefront claims.
+REGIONAL_REVIEWED_TV = {"black sabbath": [
+    ("umc.cmc.3wuulrk63k7c7q73j2qo8w00l", "The End"),
+    ("umc.cmc.6hzlquzqy00oztortsguguem9", "Black Sabbath The End Live"),
+    ("umc.cmc.6nywriw0kgnltku45qo2lyabp", "Black Sabbath Live… Gathered In Their Masses"),
+    ("umc.cmc.6edyapdrqmyo7cxyvomh81cpa", "Black Sabbath - Paranoid"),
+]}
 REVIEWED_TV = {
+    "black sabbath": [
+        ("Black Sabbath - Paranoid", "Black Sabbath", "Documentary portrait of the band's album", "https://tv.apple.com/fr/movie/black-sabbath---paranoid/umc.cmc.6edyapdrqmyo7cxyvomh81cpa"),
+    ],
     "eric clapton": [
         ("Eric Clapton: Slowhand at 70 - Live at the Royal Albert Hall", "Eric Clapton", "Concert film", "https://tv.apple.com/fr/movie/eric-clapton--slowhand-at-70---live-at-the-royal-albert-hall/umc.cmc.57x7tgjvpjeesswjdj7tcfz11"),
         ("Eric Clapton: Planes, Trains and Eric", "Eric Clapton", "Tour documentary and concert film", "https://tv.apple.com/fr/movie/eric-clapton-planes-trains-and-eric/umc.cmc.1w7xc7qzk8qnkwxegc84obng3"),
@@ -2899,7 +2910,7 @@ def enrich_direct_music_videos(best, state, *, fetch=get_text, now=None, max_loo
                 and len(ids_by_name[next(iter(names_by_id[aid]))]) == 1}
     pending = [aid for aid in roots if aid in eligible
                and now >= state.get("musicvideo|" + aid, {}).get("retryAt", 0)]
-    pending.sort(key=lambda aid: (state.get("musicvideo|" + aid, {}).get("retryAt", 0),
+    pending.sort(key=lambda aid: (aid not in {"809772445","165907","462585"}, state.get("musicvideo|" + aid, {}).get("retryAt", 0),
                                   aid not in fallback_only, aid not in needs_direct))
     for aid in pending[:max_lookups]:
         name, key = roots[aid], "musicvideo|" + aid
@@ -2998,6 +3009,8 @@ def enrich_repertoire_catalogues(best, state):
                             {"VERIFIED_FILM_GRAPH", "VERIFIED_FILM_SUBJECT", "VERIFIED_APPLE_TV_CREDIT", "REVIEWED_APPLE_TV", "CROSS_MEDIA"}
                             and ("Film subject" in (item.get("relevanceReason") or "") or
                                  "Performance" in (item.get("relevanceReason") or "") or
+                                 (item.get("discoverySource")=="REVIEWED_APPLE_TV" and
+                                  re.search(r"concert|documentary|biographical",item.get("relevanceReason") or "",re.I)) or
                                  synopsis_is_film_subject(name, item.get("relevanceReason") or ""))):
                         pool[cat].append(dict(item,creator=name) if film_subject else item)
     repairs = {}

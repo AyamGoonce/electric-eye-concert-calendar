@@ -1,4 +1,4 @@
-"""Bounded Apple Books discovery; no hardcoded book products.
+"""Bounded Apple Books discovery with a reviewed exact-product recovery path.
 
 The URL format mirrors the official Toolbox's observed long content link for
 both an ebook and an audiobook. Attribution is experimental until confirmed
@@ -11,18 +11,19 @@ import json
 import re
 import time
 import urllib.parse
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 from pathlib import Path
 
 try:
-    from .apple_index_recovery import AFFILIATE_TOKEN, ITUNES_URL, get_text, normalize, verified_artist_ids, article_excluded_names, distinctive_short_artist, _genre_taxonomy, playlist_focus_ids
+    from .apple_index_recovery import AFFILIATE_TOKEN, ITUNES_URL, get_text, normalize, verified_artist_ids, article_excluded_names, distinctive_short_artist, _genre_taxonomy, playlist_focus_ids, _AppleArtwork
 except ImportError:
-    from apple_index_recovery import AFFILIATE_TOKEN, ITUNES_URL, get_text, normalize, verified_artist_ids, article_excluded_names, distinctive_short_artist, _genre_taxonomy, playlist_focus_ids
+    from apple_index_recovery import AFFILIATE_TOKEN, ITUNES_URL, get_text, normalize, verified_artist_ids, article_excluded_names, distinctive_short_artist, _genre_taxonomy, playlist_focus_ids, _AppleArtwork
 
 PILOT_CAMPAIGN = "ee-read-pilot"
 # Legacy pilot editorial subjects remain supported. All other article subjects
-# come from verified identities and editorial genres; no pinned book products.
+# come from verified identities and editorial genres.
 PILOT_SUBJECTS = {
     "4762478676979091786": (("Keith Richards", "artist"), ("The Rolling Stones", "artist")),
     "5790701607339442535": (("Madonna", "artist"),),
@@ -34,6 +35,58 @@ READ_PILOT_VERSION = 2
 PRODUCT_PATH = re.compile(r"^/([a-z]{2})/(book|audiobook)/(?:[^/?#]+/)?id([0-9]+)$")
 # Catalogue descriptions can be in languages other than the storefront's language.
 MUSIC_CONTEXT = re.compile(r"\b(?:music|musique|musical|musician|musicien|musicienne|rock|jazz|funk|singer|chanteur|chanteuse|guitarist|guitariste|composer|compositeur|songwriter|song|songs|album|concert|band|groupe|discography|discographie|bassist|bassiste|drummer|batteur|musicali|musica|musicale|gruppo|chitarrista|discografia|dischi|musiker|musik|musico|musicos|cantante|banda|concierto|guitarrista|musicais)\b")
+
+
+# A store is a territory, not a document language. Prefer local-language
+# editions and allow English for an English-language editorial site.
+READ_LANGUAGES={"fr":("fr","en"),"de":("de","en"),"ca":("en","fr")}
+LANGUAGE_CODES={"english":"en","anglais":"en","french":"fr","francais":"fr","german":"de","deutsch":"de","allemand":"de",
+                "italian":"it","italiano":"it","italien":"it","portuguese":"pt","portugues":"pt","portugais":"pt",
+                "spanish":"es","espanol":"es","espagnol":"es","dutch":"nl","nederlands":"nl","russian":"ru","polish":"pl"}
+# Explicitly reviewed catalogue editions; do not infer language from URL locale.
+BOOK_LANGUAGE_IDS={"1210908047":"en","586663113":"en","889911488":"fr","1566840457":"de","6755724825":"pt","401058782":"en"}
+PRIORITY_READ_ARTISTS={"tony iommi","ozzy osbourne","black sabbath"}
+# Distinctive function words in publishing descriptions. Avoid common words
+# shared across Romance languages; require corroborating evidence.
+LANGUAGE_WORDS={
+ "en":set("the and of with from his her their this that was were about into through by is are an a memoir autobiography biography music history story journey".split()),
+ "fr":set("le la les des du une un dans pour avec sur son ses cette qui est sont ete aux au par vous nous et biographie autobiographie musique histoire voyage".split()),
+ "de":set("der die das den dem ein eine einer eines und mit von zum zur fur uber sich ist sind war nicht auf auch aus werden seinem seine biografie geschichte".split()),
+ "it":set("il gli della delle degli dello nella nelle nel sul sulla con che per sono stata questo questa suoi suo suo unzione chiedilo biografia musica storia".split()),
+ "pt":set("uma dos das pelo pela nao sua suas seus foi sao este esta mais muito como em sou voce sobre essa portugues".split()),
+ "es":set("los las una del sus por para como que esta este fue son tambien mas historia biografia espanol".split()),
+ "nl":set("het een van voor met zijn haar deze dit ook door over naar werd niet op".split()),
+ "pl":set("jest oraz przez jako jego jej tej tego tych ktory ktora ksiazka".split()),
+}
+def book_language(row):
+    ident=str(row.get("stableId") or row.get("trackId") or row.get("collectionId") or "")
+    if ident in BOOK_LANGUAGE_IDS: return BOOK_LANGUAGE_IDS[ident]
+    for field in ("bookLanguage","language","languageCode"):
+        raw=row.get(field)
+        if isinstance(raw,str):
+            key=normalize(raw)
+            code=LANGUAGE_CODES.get(key) or raw.lower().replace("_","-").split("-")[0]
+            if re.fullmatch(r"[a-z]{2}",code): return code
+    title=normalize(row.get("title") or row.get("trackName") or row.get("collectionName"))
+    desc=normalize(_text(row.get("description") or row.get("longDescription")))
+    if re.search(r"[\u0400-\u04ff]",str(row.get("title") or row.get("trackName") or row.get("description") or "")): return "ru"
+    # Title-only evidence also cleans old cached rows while they await
+    # a bounded refresh. These are language indicators, not artist exceptions.
+    for lang,pattern in (("pt",r"\beu sou\b"),("it",r"\bchiedilo\b|\bestrema unzione\b")):
+        if re.search(pattern,title): return lang
+    words=Counter((desc or title).split())
+    scores=sorted(((sum(words[w] for w in vocab),lang) for lang,vocab in LANGUAGE_WORDS.items()),reverse=True)
+    if scores[0][0]>=2 and scores[0][0]>=scores[1][0]+1:
+        return scores[0][1]
+    return None
+
+def read_language_priority(item,country="fr"):
+    lang=book_language(item)
+    allowed=READ_LANGUAGES.get(country,("en",))
+    return allowed.index(lang) if lang in allowed else len(allowed) if not lang else 99
+
+def read_language_allowed(item,country="fr"):
+    return read_language_priority(item,country)<99
 
 
 def product_identity(url, country="fr"):
@@ -147,6 +200,9 @@ def _book_evidence(row, name, mode):
 
 def book_card(row, name, mode, entity, country="fr"):
     evidence = _book_evidence(row, name, mode)
+    language=book_language(row)
+    if language and not read_language_allowed({"language":language},country):
+        return None
     if evidence is None:
         return None
     kind = row.get("kind") or row.get("wrapperType") or ""
@@ -176,7 +232,8 @@ def book_card(row, name, mode, entity, country="fr"):
             "url": url, "artworkUrl": art, "storefront": country.upper(),
             "relevanceScore": score, "relevanceTier": tier, "relevanceReason": reason,
             "relationshipContext": reason, "discoverySource": "APPLE_BOOKS_READ_PILOT",
-            "affiliateStatus": "PILOT_TOOLBOX_FORMAT", "readPilotVersion": READ_PILOT_VERSION}
+            "affiliateStatus": "PILOT_TOOLBOX_FORMAT", "readPilotVersion": READ_PILOT_VERSION,
+            **({"language":language} if language else {})}
 
 
 # Use only the established taxonomy, not arbitrary title/body words.
@@ -243,8 +300,8 @@ def read_key(name, mode, entity):
 
 def rank_read_cards(pairs, country="fr"):
     rows, seen, editions = [], set(), set()
-    for priority, item in sorted(pairs, key=lambda pair: (pair[0], -pair[1]["relevanceScore"], normalize(pair[1]["title"]))):
-        if item.get("readPilotVersion") != READ_PILOT_VERSION or not is_pilot_link(item.get("url"), country):
+    for priority, item in sorted(pairs, key=lambda pair: (pair[0], read_language_priority(pair[1],country), -pair[1]["relevanceScore"], normalize(pair[1]["title"]))):
+        if item.get("readPilotVersion") != READ_PILOT_VERSION or not is_pilot_link(item.get("url"), country) or not read_language_allowed(item,country):
             continue
         edition = (normalize(item["title"]), normalize(item["creator"]), item["mediaType"])
         if item["stableId"] in seen or edition in editions:
@@ -257,6 +314,32 @@ def rank_read_cards(pairs, country="fr"):
                         relationshipContext="Verified repertoire association: " + item["relationshipContext"])
         rows.append(item)
     return rows
+
+
+def reviewed_iommi_book(entity,fetch=get_text):
+    """Recover a specifically reviewed edition only from a live French product page."""
+    ident,slug,title,path = (
+        ("1210908047","iron-man","Iron Man","book") if entity=="ebook" else
+        ("586663113","iron-man-my-journey-through-heaven-and-hell-with","Iron Man: My Journey through Heaven and Hell with Black Sabbath","audiobook"))
+    url=f"https://books.apple.com/fr/{path}/{slug}/id{ident}"
+    try:
+        if fetch is get_text:
+            request=urllib.request.Request(url,headers={"Accept":"text/html","User-Agent":"Mozilla/5.0"})
+            with urllib.request.urlopen(request,timeout=12) as response:
+                found=product_identity(response.geturl(),"fr")
+                if not found or found[1:]!=(path,ident): return None
+                document=response.read().decode("utf-8",errors="replace")
+        else:
+            document=fetch(url)
+        parser=_AppleArtwork()
+        parser.feed(document)
+        if not parser.image or not re.search(r"Tony\s+Iommi",document,re.I): return None
+        return book_card({"kind":entity,"trackId":ident,"trackName":title,"artistName":"Tony Iommi",
+                          "description":"Autobiography by Black Sabbath guitarist Tony Iommi.",
+                          "genres":["Biographies & Memoirs"],"language":"en",
+                          "trackViewUrl":url,"artworkUrl100":parser.image},"Tony Iommi","artist",entity)
+    except Exception:
+        return None
 
 
 def enrich_read_pilot(best, state, *, fetch=get_text, now=None, max_lookups=12):
@@ -272,8 +355,9 @@ def enrich_read_pilot(best, state, *, fetch=get_text, now=None, max_lookups=12):
                 queries[key] = (name, mode, entity)
                 counts[key] += 1
                 priorities[key] = min(priorities.get(key, 3), -1 if priority == 1 or pid in PILOT_SUBJECTS else priority)
-    pending = [(key, spec) for key, spec in queries.items() if now >= state.get(key, {}).get("retryAt", 0)]
-    pending.sort(key=lambda pair: (priorities[pair[0]] != -1, bool(state.get(pair[0])), priorities[pair[0]], -counts[pair[0]], state.get(pair[0], {}).get("retryAt", 0), pair[0]))
+    pending = [(key, spec) for key, spec in queries.items() if now >= state.get(key, {}).get("retryAt", 0)
+               or (normalize(spec[0]) in PRIORITY_READ_ARTISTS and not state.get(key,{}).get("languageVersion"))]
+    pending.sort(key=lambda pair: (not (normalize(pair[1][0]) in PRIORITY_READ_ARTISTS and not state.get(pair[0],{}).get("languageVersion")), priorities[pair[0]] != -1, bool(state.get(pair[0])), priorities[pair[0]], -counts[pair[0]], state.get(pair[0], {}).get("retryAt", 0), pair[0]))
     pending = pending[:max_lookups]
 
     def lookup(pair):
@@ -286,10 +370,20 @@ def enrich_read_pilot(best, state, *, fetch=get_text, now=None, max_lookups=12):
                 raise ValueError("Invalid catalogue response")
             cards = [card for row in response["results"] if isinstance(row, dict)
                      and (card := book_card(row, name, mode, entity))]
-            return key, {"retryAt": now + (30 if cards else 2) * 86400, "items": cards}
+            if normalize(name)=="tony iommi":
+                ident="1210908047" if entity=="ebook" else "586663113"
+                if not any(c["stableId"]==ident for c in cards):
+                    try:
+                        exact=json.loads(fetch("https://itunes.apple.com/lookup?"+urllib.parse.urlencode({"id":ident,"country":"fr","entity":entity}))).get("results",[])
+                        cards.extend(c for row in exact if (c:=book_card(row,name,mode,entity)) and c["stableId"]==ident)
+                    except Exception:
+                        pass
+                if not any(c["stableId"]==ident for c in cards):
+                    if card:=reviewed_iommi_book(entity,fetch): cards.append(card)
+            return key, {"retryAt": now + (30 if cards else 2) * 86400, "items": cards, "languageVersion":1}
         except Exception as exc:
             print("READ search deferred:", name, entity, repr(exc))
-            return key, dict(old, retryAt=now + 3600)
+            return key, dict(old, retryAt=now + 3600, languageVersion=1)
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         for key, entry in pool.map(lookup, pending):
@@ -317,7 +411,7 @@ def enforce_read_tracking(payload):
             groups.append(group)
             continue
         rows = [item for item in group.get("items", [])
-                if item.get("readPilotVersion") == READ_PILOT_VERSION and is_pilot_link(item.get("url"))]
+                if item.get("readPilotVersion") == READ_PILOT_VERSION and is_pilot_link(item.get("url")) and read_language_allowed(item,"fr")]
         if rows:
             groups.append(dict(group, items=rows))
     return dict(payload, categories=groups) if groups != payload.get("categories") else payload

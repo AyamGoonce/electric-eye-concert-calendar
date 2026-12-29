@@ -222,7 +222,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
     def test_reviewed_articles_replace_wrong_ready_and_reuse_catalogues(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS
         from urllib.parse import urlparse, parse_qs
-        names = {"1462415733": "Mimi Barks", "571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers", "3202725": "W.A.S.P.", "117832": "Ugly Kid Joe", "160726770": "Médéric Collignon", "275836340": "Christophe Monniot", "6771920479": "Wax'In"}
+        names = {"809772445": "Royal Blood", "1462415733": "Mimi Barks", "571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers", "3202725": "W.A.S.P.", "117832": "Ugly Kid Joe", "160726770": "Médéric Collignon", "275836340": "Christophe Monniot", "6771920479": "Wax'In"}
         calls = []
         def fetch(url):
             aid = parse_qs(urlparse(url).query)["id"][0]
@@ -240,6 +240,12 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
                      "artworkUrl100": "https://example.com/100x100bb.jpg"}
                     for ident, title in releases[aid]
                 ]})
+            if aid == "809772445":
+                return json.dumps({"results":[{"wrapperType":"collection","artistId":aid,"artistName":names[aid],
+                    "collectionId":ident,"collectionName":title,"collectionViewUrl":"https://music.apple.com/fr/album/"+ident,
+                    "artworkUrl100":"https://example.com/100x100bb.jpg"} for ident,title in [
+                    ("6800026500","Dead Company"),("900459268","Royal Blood"),("1687698518","Back To The Water Below"),
+                    ("1547968624","Typhoons"),("1759342172","Royal Blood (10th Anniversary Edition)")] ]})
             if aid == "1462415733":
                 return json.dumps({"results":[{"wrapperType":"collection","artistId":aid,"artistName":names[aid],
                     "collectionId":ident,"collectionName":title,"collectionViewUrl":"https://music.apple.com/fr/album/"+ident,
@@ -269,6 +275,10 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         for pid in ("4142856482248036021", "4243243810146613459", "95078631046937549"):
             self.assertEqual(result[pid]["subject"]["primaryArtists"], ["Uncle Acid and the Deadbeats"])
             self.assertEqual({i["appleArtistId"] for i in result[pid]["categories"][0]["items"]}, {"571069809"})
+        for pid,first in (("1917154051994941750","6800026500"),("1388763038165282254","6800026500"),("341795797691608547","900459268")):
+            rows=result[pid]["categories"][0]["items"]
+            self.assertEqual({i["appleArtistId"] for i in rows},{"809772445"})
+            self.assertTrue(rows[0]["canonicalAppleUrl"].endswith(first),rows[0])
         self.assertEqual(calls.count("571069809"), 1)
         self.assertEqual({i["appleArtistId"] for i in result[wrong_pid]["categories"][0]["items"]}, {"5046417", "530308904"})
         dendana = result["8423756175365702035"]
@@ -1261,6 +1271,28 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertEqual(watch[0]["discoverySource"],"REPERTOIRE_ARTIST")
         self.assertEqual(enrich_repertoire_catalogues({"1":(None,result),"2":(None,source)},{}),{})
 
+    def test_iommi_keeps_own_catalogue_and_adds_sabbath_films(self):
+        from scripts.apple_index_recovery import enrich_repertoire_catalogues
+        def article(pid,name,aid,groups):
+            return {"postId":pid,"subject":{"primaryArtists":[name]},"identity":{"level":"HIGH","artistIds":{name:aid}},
+                    "categories":[{"category":cat,"items":items} for cat,items in groups.items()]}
+        def album(name,aid,ident,title):
+            return {"stableId":ident,"category":"LISTEN","title":title,"creator":name,"appleArtistId":aid,
+                    "relevanceTier":"DIRECT","mediaType":"Album","canonicalAppleUrl":"https://music.apple.com/fr/album/"+ident,
+                    "artworkUrl":"https://example.test/a.jpg"}
+        own=album("Tony Iommi","462585","1","Fused")
+        band=album("Black Sabbath","165907","2","Paranoid")
+        film={"stableId":"umc.cmc.6edyapdrqmyo7cxyvomh81cpa","title":"Black Sabbath - Paranoid","creator":"Black Sabbath",
+              "relevanceTier":"DIRECT","category":"WATCH","mediaType":"Film","discoverySource":"REVIEWED_APPLE_TV",
+              "relevanceReason":"Concert documentary — Black Sabbath","canonicalAppleUrl":"https://tv.apple.com/fr/movie/black-sabbath-paranoid/umc.cmc.6edyapdrqmyo7cxyvomh81cpa",
+              "artworkUrl":"https://example.test/a.jpg"}
+        a=article("1","Tony Iommi","462585",{"LISTEN":[own]})
+        b=article("2","Black Sabbath","165907",{"LISTEN":[band],"WATCH":[film]})
+        p=enrich_repertoire_catalogues({"1":(None,a),"2":(None,b)},{})["1"]
+        self.assertEqual(p["identity"]["repertoireArtistIds"],{"Black Sabbath":"165907"})
+        self.assertEqual([x["title"] for x in p["categories"][0]["items"]],["Fused","Paranoid"])
+        self.assertEqual(p["categories"][1]["items"][0]["discoverySource"],"REPERTOIRE_ARTIST")
+
     def test_unpinned_catalogue_does_not_remove_definite_article(self):
         def row(i,name,aid):
             return {"wrapperType":"collection","artistName":name,"artistId":aid,"collectionId":i,
@@ -1595,6 +1627,33 @@ class AppleReadPilotTests(unittest.TestCase):
                      "description": "As a member of the Rolling Stones, Keith Richards created rock and roll music.",
                      "genres": ["Music"], "trackViewUrl": f"https://books.apple.com/fr/{path}/life/id{identifier}?uo=4",
                      "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/example/100x100bb.jpg"}, **kwargs)
+
+    def test_book_languages_local_then_english_and_filter_legacy(self):
+        from scripts.apple_read_pilot import book_card, rank_read_cards, read_language_allowed, enforce_read_tracking
+        def card(ident,lang,title):
+            return book_card(self.row(trackId=ident,language=lang,trackName=title,
+                trackViewUrl=f"https://books.apple.com/fr/book/life/id{ident}"),"Keith Richards","artist","ebook")
+        fr=card(1,"fr","Ma vie")
+        en=card(2,"en","Life")
+        self.assertIsNone(card(3,"it","La mia vita"))
+        self.assertIsNone(card(4,"pt","Minha vida"))
+        self.assertEqual([i["stableId"] for i in rank_read_cards([(0,en),(0,fr)])],["1","2"])
+        old=dict(en,title="Chiedilo al Dr. Ozzy"); old.pop("language")
+        self.assertFalse(read_language_allowed(old,"fr"))
+        old2=dict(old,title="Eu sou Ozzy")
+        self.assertFalse(read_language_allowed(old2,"fr"))
+        self.assertEqual(enforce_read_tracking({"categories":[{"category":"READ","items":[en,fr,old,old2]}]})["categories"][0]["items"],[en,fr])
+        self.assertFalse(read_language_allowed(fr,"us"))
+        self.assertTrue(read_language_allowed(fr,"ca"))
+
+    def test_iommi_verified_book_product_fallback(self):
+        from scripts.apple_read_pilot import reviewed_iommi_book
+        art='<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/art.jpg">'
+        def fetch(url):
+            self.assertIn("/fr/book/iron-man/id1210908047",url)
+            return art+"Tony Iommi"
+        self.assertEqual(reviewed_iommi_book("ebook",fetch)["stableId"],"1210908047")
+        self.assertIsNone(reviewed_iommi_book("ebook",lambda _:art+"Unrelated author"))
 
     def test_exact_observed_toolbox_urls(self):
         from scripts.apple_read_pilot import toolbox_book_link, is_pilot_link

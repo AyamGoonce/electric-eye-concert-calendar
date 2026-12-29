@@ -22,14 +22,14 @@ try:
     from .apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize, catalogue_name_key,
         verified_artist_ids, article_excluded_names, cross_media_item, merge_cards,
         card_key, _AppleArtwork, synopsis_is_film_subject, playlist_focus_ids, is_playlist_focus_card, rank_playlist_focus,
-        filter_watch_relevance, watch_relevance_kind, watch_priority)
-    from .apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link, read_subjects, read_query, rank_read_cards
+        filter_watch_relevance, watch_relevance_kind, watch_priority, REGIONAL_REVIEWED_TV)
+    from .apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link, read_subjects, read_query, rank_read_cards, read_language_allowed, read_language_priority, PRIORITY_READ_ARTISTS
 except ImportError:
     from apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize, catalogue_name_key,
         verified_artist_ids, article_excluded_names, cross_media_item, merge_cards,
         card_key, _AppleArtwork, synopsis_is_film_subject, playlist_focus_ids, is_playlist_focus_card, rank_playlist_focus,
-        filter_watch_relevance, watch_relevance_kind, watch_priority)
-    from apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link, read_subjects, read_query, rank_read_cards
+        filter_watch_relevance, watch_relevance_kind, watch_priority, REGIONAL_REVIEWED_TV)
+    from apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link, read_subjects, read_query, rank_read_cards, read_language_allowed, read_language_priority, PRIORITY_READ_ARTISTS
 
 try:
     from .apple_editorial_themes import SOURCE as THEME_SOURCE, payload_themes, parameters as theme_parameters, cache_key as theme_cache_key, theme_card, collect as collect_themes, apply_cards as apply_theme_cards
@@ -207,7 +207,7 @@ def fetch_tv(country, ident):
             "regionalEvidence":"LOCAL_TV_PRODUCT_PAGE","tvPersonIds":sorted(parser.people)}
 
 WATCH_DISCOVERY_VERSION = 2
-WATCH_ROLLOUT_POSTS = {"3469800381023921396", "7926973378583288561", "2984808427202524265", "5772372457744582490"}
+WATCH_ROLLOUT_POSTS = {"1917154051994941750", "1388763038165282254", "341795797691608547", "8541967892231220410", "1498468518662435532", "5345421111066808879", "8651833606385881831", "3469800381023921396", "7926973378583288561", "2984808427202524265", "5772372457744582490"}
 
 def film_evidence(row, name):
     """Only explicit subject or performer evidence, never soundtrack mentions."""
@@ -253,7 +253,7 @@ class Catalogue:
             result=[]
             fields={"wrapperType","kind","collectionType","trackId","collectionId","trackName","collectionName",
                 "artistId","artistName","collectionViewUrl","trackViewUrl","artworkUrl100","artworkUrl60",
-                "description","longDescription","genres","primaryGenreName","releaseDate","collectionPrice","trackPrice","currency"}
+                "description","longDescription","genres","primaryGenreName","releaseDate","collectionPrice","trackPrice","currency","language","languageCode","bookLanguage"}
             for row in rows:
                 if not isinstance(row,dict): continue
                 if artist_id and str(row.get("artistId"))!=artist_id: continue
@@ -432,7 +432,7 @@ def seed_regional_books(payloads, cache, budget, countries=COUNTRIES):
     # budget on the same popular titles before reaching the archive.
     def cache_key(key):
         return "|".join([key[0],"search",urllib.parse.urlencode(sorted(specs[key].items())),"","read-v3"])
-    keys = sorted(specs, key=lambda k: (priorities[k]!=-1, bool(cache.state.get(cache_key(k))), priorities[k], -counts[k], k))
+    keys = sorted(specs, key=lambda k: (normalize(k[1]) not in PRIORITY_READ_ARTISTS, priorities[k]!=-1, bool(cache.state.get(cache_key(k))), priorities[k], -counts[k], k))
     for key in keys:
         if used>=budget or cache.remaining<=0: break
         entry=cache.state.get(cache_key(key),{})
@@ -468,14 +468,17 @@ def publish_completed_read(payloads,jobs,cache,target,now,countries=COUNTRIES):
             job=jobs.get(country+"|"+pid,{})
             if not job.get("fingerprint") or job.get("identityRepairPending") or job.get("subjectFingerprint")!=subject_fp: continue
             rows=regional_read_cards(p,country,cached)
-            if not rows: continue
             path=target/country/(pid+".js")
             try:
                 prior=json.JSONDecoder().raw_decode(path.read_text(encoding="utf-8").split("window.__eeAppleRegionalReceive(",1)[1])[0]
             except (OSError,ValueError,IndexError): continue
             old=next((g["items"] for g in prior["categories"] if g["category"]=="READ"),[])
-            if rows==old or len(rows)<len(old): continue
-            prior["categories"]=[g for g in prior["categories"] if g["category"]!="READ"]+[{"category":"READ","items":rows}]
+            retained=[c for c in old if read_language_allowed(c,country)]
+            if len(rows)<len(retained):
+                rows=merge_cards(rows,retained)
+                rows.sort(key=lambda c:read_language_priority(c,country))
+            if rows==old: continue
+            prior["categories"]=[g for g in prior["categories"] if g["category"]!="READ"]+([{"category":"READ","items":rows}] if rows else [])
             prior["readPilotOnly"]=False
             prior["generatedAt"]=now
             write_overlay(path,prior)
@@ -725,7 +728,17 @@ def cached_tv_watch(payload,country,catalogue):
             index.setdefault((parts[0],parts[2]),[]).append(entry["value"])
         catalogue.tv_credit_index=index
     for name,aid in watch_artists(payload).items():
-        for card in catalogue.tv_credit_index.get((country,aid),[]):
+        reviewed=[]
+        for ident,title in REGIONAL_REVIEWED_TV.get(normalize(name),[]):
+            entry=catalogue.state.get(country+"|tv|"+ident,{})
+            card=entry.get("value")
+            if entry.get("expires",0)<=catalogue.now or not card or not local_product(card.get("canonicalAppleUrl"),country,ident) or not local_art(card.get("artworkUrl")): continue
+            # The verified global ID is only a seed; a local Apple product
+            # page with its own artwork must be checked before publishing.
+            reviewed.append(dict(card,creator=name,relevanceTier="DIRECT",relevanceScore=123,
+                relevanceReason="Concert film / documentary — "+name,relationshipContext=name+": verified film",
+                discoverySource="REVIEWED_APPLE_TV",regionalDiscovery="APPLE_TV_FILMOGRAPHY"))
+        for card in reviewed+catalogue.tv_credit_index.get((country,aid),[]):
             if normalize(name)!=normalize(card.get("creator")): continue
             if name in direct:
                 cards.append(card)
@@ -812,6 +825,11 @@ def seed_watch_fallback(payloads,cache,budget,countries=COUNTRIES):
     from collections import Counter
     counts=Counter()
     for pid,p in payloads.items():
+        for name in watch_artists(p):
+            for ident,_ in REGIONAL_REVIEWED_TV.get(normalize(name),[]):
+                for country in countries:
+                    if cache.state.get(country+"|tv|"+ident,{}).get("expires",0)<=cache.now:
+                        counts[country,ident]+=30
         candidates=watch_fallback_candidates(p)
         for c in candidates:
             if watch_relevance_kind(c) not in {"genre","related"}: continue
@@ -1147,7 +1165,7 @@ def run(proof,max_requests=100,max_posts=100):
             previous=json.JSONDecoder().raw_decode(path.read_text(encoding="utf-8").split("window.__eeAppleRegionalReceive(",1)[1])[0]
             # Theme books are governed by current label evidence, not by
             # the stale artist-book preservation policy.
-            prev_read=[c for c in next((g["items"] for g in previous["categories"] if g["category"]=="READ"),[]) if c.get("discoverySource")!=THEME_SOURCE]
+            prev_read=[c for c in next((g["items"] for g in previous["categories"] if g["category"]=="READ"),[]) if c.get("discoverySource")!=THEME_SOURCE and read_language_allowed(c,country)]
             next_read=[c for c in next((g["items"] for g in overlay["categories"] if g["category"]=="READ"),[]) if c.get("discoverySource")!=THEME_SOURCE]
             if (read_subjects(previous)==read_subjects(overlay) and len(prev_read)>len(next_read)
                     and all(is_pilot_link(c["url"],country) for c in prev_read)):

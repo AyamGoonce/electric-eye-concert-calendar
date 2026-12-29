@@ -192,6 +192,13 @@
     "Cavalera"
   ],
   "artists": {
+    "Royal Blood": {
+      "appleArtistId": "809772445",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Official Apple Music catalogue https://music.apple.com/us/artist/royal-blood/809772445 identifies Mike Kerr and Ben Thatcher, Dead Company and the 2014 debut; distinct from electronic artist 791891160."
+      ]
+    },
     "Mimi Barks": {
       "appleArtistId": "1462415733",
       "appleIdentityConfidence": "HIGH",
@@ -1190,7 +1197,8 @@
     },
     "Black Sabbath": {
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
+        "Reviewed Electric Eye artist relationship",
+        "Exact Apple artist catalogue verified against already-published releases: https://music.apple.com/us/artist/165907"
       ],
       "members": [
         "Ozzy Osbourne",
@@ -1199,7 +1207,9 @@
       ],
       "associatedActs": [
         "Rock N' Roll Doctors"
-      ]
+      ],
+      "appleArtistId": "165907",
+      "appleIdentityConfidence": "HIGH"
     },
     "Ozzy Osbourne": {
       "identityEvidence": [
@@ -1212,9 +1222,15 @@
     },
     "Tony Iommi": {
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
+        "Reviewed Electric Eye artist relationship",
+        "Exact Apple artist catalogue verified against already-published releases: https://music.apple.com/us/artist/462585"
       ],
       "associatedActs": [
+        "Black Sabbath"
+      ],
+      "appleArtistId": "462585",
+      "appleIdentityConfidence": "HIGH",
+      "repertoireArtists": [
         "Black Sabbath"
       ]
     },
@@ -3292,6 +3308,69 @@
     }
   },
   "articleOverrides": {
+    "1917154051994941750": {
+      "primaryArtists": [
+        "Royal Blood"
+      ],
+      "identityEvidence": [
+        "Reviewed Electric Eye article concerns Mike Kerr and Ben Thatcher, not the electronic homonym."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/10/royal-blood-turn-up-pressure-with-dead.html",
+        "title": "Royal Blood Turn Up the Pressure with Dead Company",
+        "strictMusicOwnership": true,
+        "preferredReleaseIds": {
+          "Royal Blood": [
+            "6800026500",
+            "1687698518",
+            "1547968624",
+            "1759342172"
+          ]
+        }
+      }
+    },
+    "1388763038165282254": {
+      "primaryArtists": [
+        "Royal Blood"
+      ],
+      "identityEvidence": [
+        "Reviewed Electric Eye article concerns Mike Kerr and Ben Thatcher, not the electronic homonym."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/08/royal-blood-announce-new-album-listen.html",
+        "title": "Royal Blood announce new album - Listen to the first single here.",
+        "strictMusicOwnership": true,
+        "preferredReleaseIds": {
+          "Royal Blood": [
+            "6800026500",
+            "1687698518",
+            "1547968624",
+            "1759342172"
+          ]
+        }
+      }
+    },
+    "341795797691608547": {
+      "primaryArtists": [
+        "Royal Blood"
+      ],
+      "identityEvidence": [
+        "Reviewed Electric Eye article concerns Mike Kerr and Ben Thatcher, not the electronic homonym."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2014/12/royal-blood-point-ephemere-paris.html",
+        "title": "Royal Blood @ Point Éphémère, Paris - December 18, 2014",
+        "strictMusicOwnership": true,
+        "preferredReleaseIds": {
+          "Royal Blood": [
+            "900459268",
+            "1687698518",
+            "1547968624",
+            "1759342172"
+          ]
+        }
+      }
+    },
     "3964454616000733615": {
       "primaryArtists": [
         "Mimi Barks"

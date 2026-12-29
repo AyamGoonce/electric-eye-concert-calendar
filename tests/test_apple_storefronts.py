@@ -25,6 +25,26 @@ def payload():
                 {"title":"French album","appleArtistId":"20044","canonicalAppleUrl":"https://music.apple.com/fr/album/11","category":"LISTEN","mediaType":"Album","relevanceTier":"DIRECT","price":{"value":15,"currency":"EUR"}}
             ]}]}
 class StorefrontTests(unittest.TestCase):
+    def test_reviewed_sabbath_films_require_local_verification(self):
+        from scripts.apple_storefronts import cached_tv_watch, rank_watch
+        ident="umc.cmc.6edyapdrqmyo7cxyvomh81cpa"
+        p={"postId":"1","subject":{"primaryArtists":["Black Sabbath"]},
+           "identity":{"level":"HIGH","artistIds":{"Black Sabbath":"165907"}},"categories":[]}
+        card={"stableId":ident,"category":"WATCH","mediaType":"Film","title":"Black Sabbath - Paranoid",
+              "canonicalAppleUrl":"https://tv.apple.com/us/movie/black-sabbath-paranoid/"+ident,
+              "url":"https://tv.apple.com/us/movie/black-sabbath-paranoid/"+ident,"artworkUrl":ART}
+        state={"us|tv|"+ident:{"value":card,"expires":20},"gb|tv|"+ident:{"value":card,"expires":20}}
+        c=Catalogue(state,now=10,max_requests=0)
+        rows=cached_tv_watch(p,"us",c)
+        self.assertEqual([x["stableId"] for x in rows],[ident])
+        self.assertEqual(rows[0]["relevanceTier"],"DIRECT")
+        self.assertEqual(cached_tv_watch(p,"gb",c),[])
+        related=dict(card,creator="Deep Purple",stableId="123",discoverySource="GENRE_ARTIST_FILM",relevanceTier="CONTEXTUAL")
+        self.assertEqual([x["stableId"] for x in rank_watch(p,rows+[related])],[ident])
+        iommi=dict(p,subject={"primaryArtists":["Tony Iommi"]},
+                   identity={"level":"HIGH","artistIds":{"Tony Iommi":"462585"},"repertoireArtistIds":{"Black Sabbath":"165907"}})
+        self.assertEqual(cached_tv_watch(iommi,"us",c)[0]["discoverySource"],"REPERTOIRE_ARTIST")
+
     def test_retired_overlay_is_removed_even_without_job(self):
         import gzip
         from scripts.apple_storefronts import run, write_overlay
