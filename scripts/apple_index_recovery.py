@@ -332,12 +332,41 @@ def repair_reviewed_articles(best, *, fetch=get_text, previous=None):
             pools, ids = [], {}
             for aid, (name, owner, fallback) in expected.items():
                 release_id = metadata.get("embeddedReleaseIds", {}).get(owner)
+                preferred = metadata.get("preferredReleaseIds", {}).get(owner, [])
                 try:
                     rows = catalogue(owner)
                 except Exception:
-                    if not release_id:
+                    if not release_id and not preferred:
                         raise
                     rows = []
+                if preferred:
+                    # Explicitly linked releases outrank ordinary catalogue
+                    # discovery. Missing streaming-only albums get a separate
+                    # exact-ID lookup, never a name-only substitute.
+                    def album_id(card):
+                        url = card.get("canonicalAppleUrl") or card.get("url") or ""
+                        return urllib.parse.urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1].removeprefix("id")
+
+                    by_id = {album_id(card): card for card in rows}
+                    lead = []
+                    for ident in preferred:
+                        card = by_id.get(ident)
+                        if not card:
+                            try:
+                                url = "https://itunes.apple.com/lookup?" + urllib.parse.urlencode({"id": ident, "country": "fr", "entity": "album"})
+                                found = json.loads(fetch(url)).get("results", [])
+                                card = next((c for r in found if (c := linked_album_row(r, ident, "fr")) and c["appleArtistId"] == aid), None)
+                            except Exception:
+                                card = None
+                            if not card:
+                                try:
+                                    card = public_linked_album(fetch("https://music.apple.com/fr/album/" + ident + "?l=en"), ident, "fr")
+                                except Exception:
+                                    card = None
+                        if card and str(card.get("appleArtistId")) == aid:
+                            lead.append(card)
+                    lead_ids = {album_id(card) for card in lead}
+                    rows = lead + [card for card in rows if album_id(card) not in lead_ids]
                 if not rows and release_id:
                     # Streaming-only releases may be missing from the artist
                     # lookup. Resolve the exact editorial album in France.

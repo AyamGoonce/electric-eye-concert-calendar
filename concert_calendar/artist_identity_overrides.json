@@ -192,6 +192,13 @@
     "Cavalera"
   ],
   "artists": {
+    "Ugly Kid Joe": {
+      "appleArtistId": "117832",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Verified French Apple Music catalogue Ugly Kid Joe (117832), America's Least Wanted (1440912426), and Rad Wings of Destiny (1871710808); both albums are explicitly linked in the reviewed Electric Eye concert announcement."
+      ]
+    },
     "Varukers": {
       "appleArtistId": "20546591",
       "appleIdentityConfidence": "HIGH",
@@ -3243,6 +3250,29 @@
     }
   },
   "articleOverrides": {
+    "4459046348694331439": {
+      "primaryArtists": [
+        "Ugly Kid Joe"
+      ],
+      "excludedArtists": [
+        "Ugly Kid Joe: America’s Least Wanted",
+        "AC/DC"
+      ],
+      "identityEvidence": [
+        "The headline, artist label and two explicit Apple album links identify Ugly Kid Joe as the subject. Previous subject parsing incorrectly included the album title, leaving no Apple artist ID and triggering unrelated AC/DC genre fallback."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/12/ugly-kid-joe-americas-least-wanted.html",
+        "title": "Ugly Kid Joe: America’s Least Wanted Return to Paris",
+        "strictMusicOwnership": true,
+        "preferredReleaseIds": {
+          "Ugly Kid Joe": [
+            "1440912426",
+            "1871710808"
+          ]
+        }
+      }
+    },
     "3469800381023921396": {
       "primaryArtists": [
         "W.A.S.P."

@@ -222,11 +222,19 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
     def test_reviewed_articles_replace_wrong_ready_and_reuse_catalogues(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS
         from urllib.parse import urlparse, parse_qs
-        names = {"571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers", "3202725": "W.A.S.P."}
+        names = {"571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers", "3202725": "W.A.S.P.", "117832": "Ugly Kid Joe"}
         calls = []
         def fetch(url):
             aid = parse_qs(urlparse(url).query)["id"][0]
             calls.append(aid)
+            if aid == "117832":
+                return json.dumps({"results": [
+                    {"wrapperType": "collection", "artistId": aid, "artistName": names[aid],
+                     "collectionId": ident, "collectionName": title,
+                     "collectionViewUrl": "https://music.apple.com/fr/album/" + ident,
+                     "artworkUrl100": "https://example.com/100x100bb.jpg"}
+                    for ident, title in [("1440912426", "America's Least Wanted"), ("1871710808", "Rad Wings of Destiny")]
+                ]})
             albums = ["Altars of Madness", "Blessed Are the Sick", "Covenant", "Domination", "Heretic"] if aid == "40582828" else ["Verified Album"]
             return json.dumps({"results": [{"wrapperType": "collection", "artistId": aid, "artistName": names[aid], "collectionId": aid + str(i), "collectionName": album, "collectionViewUrl": "https://music.apple.com/fr/album/" + aid + str(i), "artworkUrl100": "https://example.com/100x100bb.jpg"} for i, album in enumerate(albums)] + [{"wrapperType": "collection", "artistId": "999", "artistName": names[aid], "collectionId": 999, "collectionName": "Wrong same-name artist", "collectionViewUrl": "https://music.apple.com/fr/album/999", "artworkUrl100": "https://example.com/100x100bb.jpg"}]})
         wrong_pid = "4676265132935819652"
@@ -254,6 +262,43 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertTrue(all(i["recommendationProvenance"] == "RELATIONSHIP_BACKFILL" for i in morbid["categories"][0]["items"]))
         self.assertEqual(repair_reviewed_articles({p: (("", 1), v) for p, v in result.items()}, fetch=lambda _: self.fail("Valid payload should be retained")), {})
         self.assertEqual(repair_reviewed_articles({wrong_pid: (("", 1), wrong)}, previous=result, fetch=lambda _: self.fail("Verified history should be retained")), result)
+
+    def test_ugly_kid_joe_replaces_genre_fallback_and_prioritizes_linked_releases(self):
+        from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS
+        from urllib.parse import urlparse, parse_qs
+
+        pid = "4459046348694331439"
+        record = REVIEWED_ARTICLE_REPAIRS[pid]
+        wrong = {"postId": pid, "subject": {"primaryArtists": ["Ugly Kid Joe: America’s Least Wanted"]},
+                 "identity": {"level": "HIGH", "artistId": None},
+                 "categories": [{"category": "LISTEN", "items": [
+                     {"creator": "AC/DC", "appleArtistId": "5040714", "relevanceTier": "GENRE_FALLBACK"}]}]}
+
+        def album(ident, title, artist="117832"):
+            return {"wrapperType": "collection", "artistId": artist, "artistName": "Ugly Kid Joe",
+                    "collectionId": ident, "collectionName": title,
+                    "collectionViewUrl": "https://music.apple.com/fr/album/" + ident,
+                    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/100x100bb.jpg"}
+
+        def fetch(url):
+            ident = parse_qs(urlparse(url).query)["id"][0]
+            if ident == "117832":
+                return json.dumps({"results": [album("1268891338", "Stairway to Hell"),
+                    album("1440912426", "America's Least Wanted"), album("999", "Wrong artist", "5040714")]})
+            self.assertEqual(ident, "1871710808")
+            return json.dumps({"results": [album(ident, "Wrong artist", "5040714"),
+                album(ident, "Rad Wings of Destiny")]})
+
+        with patch("scripts.apple_index_recovery.REVIEWED_ARTICLE_REPAIRS", {pid: record}):
+            payload = repair_reviewed_articles({pid: (None, wrong)}, fetch=fetch)[pid]
+            self.assertEqual(payload["subject"]["primaryArtists"], ["Ugly Kid Joe"])
+            self.assertEqual(payload["identity"]["artistIds"], {"Ugly Kid Joe": "117832"})
+            items = payload["categories"][0]["items"]
+            self.assertEqual([i["title"] for i in items],
+                             ["America's Least Wanted", "Rad Wings of Destiny", "Stairway to Hell"])
+            self.assertEqual({i["appleArtistId"] for i in items}, {"117832"})
+            self.assertEqual(repair_reviewed_articles({}, previous={pid: payload},
+                fetch=lambda _: self.fail("Verified history should be retained")), {pid: payload})
 
     def test_wasp_concerts_and_article_scoped_wafp_tribute(self):
         from scripts.apple_index_recovery import (
