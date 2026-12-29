@@ -222,7 +222,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
     def test_reviewed_articles_replace_wrong_ready_and_reuse_catalogues(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS
         from urllib.parse import urlparse, parse_qs
-        names = {"571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers"}
+        names = {"571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers", "3202725": "W.A.S.P."}
         calls = []
         def fetch(url):
             aid = parse_qs(urlparse(url).query)["id"][0]
@@ -254,6 +254,49 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertTrue(all(i["recommendationProvenance"] == "RELATIONSHIP_BACKFILL" for i in morbid["categories"][0]["items"]))
         self.assertEqual(repair_reviewed_articles({p: (("", 1), v) for p, v in result.items()}, fetch=lambda _: self.fail("Valid payload should be retained")), {})
         self.assertEqual(repair_reviewed_articles({wrong_pid: (("", 1), wrong)}, previous=result, fetch=lambda _: self.fail("Verified history should be retained")), result)
+
+    def test_wasp_concerts_and_article_scoped_wafp_tribute(self):
+        from scripts.apple_index_recovery import (
+            IDENTITY_OVERRIDES, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS,
+            normalize, repair_reviewed_articles,
+        )
+        from urllib.parse import urlparse, parse_qs
+
+        wasp = ["3469800381023921396", "7926973378583288561"]
+        tribute = "2984808427202524265"
+        pids = wasp + [tribute]
+        records = {pid: REVIEWED_ARTICLE_REPAIRS[pid] for pid in pids}
+        self.assertEqual(REVIEWED_ARTIST_IDS[normalize("W.A.S.P.")], "3202725")
+        self.assertNotIn(normalize("W.A.F.P."), REVIEWED_ARTIST_IDS)
+        self.assertEqual(records[tribute]["primaryArtists"], ["W.A.F.P."])
+        self.assertEqual(records[tribute]["appleRecommendationRepair"]["recommendationArtists"], ["W.A.S.P."])
+        self.assertNotIn("W.A.F.P.", IDENTITY_OVERRIDES["aliases"])
+        lookups = []
+
+        def fetch(url):
+            lookups.append(parse_qs(urlparse(url).query)["id"][0])
+            return json.dumps({"results": [
+                {"wrapperType": "collection", "artistId": "3202725", "artistName": "W.A.S.P.",
+                 "collectionId": "210337187", "collectionName": "W.A.S.P.",
+                 "collectionViewUrl": "https://music.apple.com/fr/album/w-a-s-p/210337187",
+                 "artworkUrl100": "https://example.com/100x100bb.jpg"},
+                {"wrapperType": "collection", "artistId": "999", "artistName": "W.A.S.P.",
+                 "collectionId": "999", "collectionName": "Unrelated catalogue",
+                 "collectionViewUrl": "https://music.apple.com/fr/album/999",
+                 "artworkUrl100": "https://example.com/100x100bb.jpg"},
+            ]})
+
+        with patch("scripts.apple_index_recovery.REVIEWED_ARTICLE_REPAIRS", records):
+            result = repair_reviewed_articles({}, fetch=fetch)
+            self.assertEqual(set(result), set(pids))
+            self.assertEqual(lookups, ["3202725"])
+            for pid, payload in result.items():
+                self.assertEqual(payload["subject"]["primaryArtists"], ["W.A.S.P."])
+                self.assertEqual(payload["identity"]["artistIds"], {"W.A.S.P.": "3202725"})
+                self.assertEqual(payload["url"], records[pid]["appleRecommendationRepair"]["url"])
+                self.assertEqual({i["appleArtistId"] for g in payload["categories"] for i in g["items"]}, {"3202725"})
+            self.assertEqual(repair_reviewed_articles({}, previous=result,
+                fetch=lambda _: self.fail("Verified payloads should be retained")), result)
 
     def test_varukers_wrong_high_confidence_video_is_rebuilt_from_exact_artist(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS

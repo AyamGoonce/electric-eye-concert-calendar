@@ -1506,8 +1506,11 @@
       ]
     },
     "W.A.S.P.": {
+      "appleArtistId": "3202725",
+      "appleIdentityConfidence": "HIGH",
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
+        "Reviewed Electric Eye artist relationship",
+        "Verified French Apple Music artist catalogue W.A.S.P. (3202725), corroborated by the 1984 self-titled album (210337187) and the two indexed Electric Eye concert reviews."
       ],
       "associatedActs": [
         "W.A.F.P."
@@ -3240,6 +3243,48 @@
     }
   },
   "articleOverrides": {
+    "3469800381023921396": {
+      "primaryArtists": [
+        "W.A.S.P."
+      ],
+      "identityEvidence": [
+        "Indexed W.A.S.P. concert review at Le Forum; the article explicitly links the band's self-titled debut album."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2025/06/wasp-le-forum-vaureal-june-10th-2025.html",
+        "title": "W.A.S.P. @ Le Forum, Vauréal - June 10th, 2025",
+        "strictMusicOwnership": true
+      }
+    },
+    "7926973378583288561": {
+      "primaryArtists": [
+        "W.A.S.P."
+      ],
+      "identityEvidence": [
+        "Indexed W.A.S.P. concert review at Élysée-Montmartre; the editor confirms Apple embeds and links identify the band."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2017/10/wasp-elysee-montmartre-paris-october.html",
+        "title": "W.A.S.P. @ Élysée-Montmartre, Paris - October 29th, 2017",
+        "strictMusicOwnership": true
+      }
+    },
+    "2984808427202524265": {
+      "primaryArtists": [
+        "W.A.F.P."
+      ],
+      "identityEvidence": [
+        "The reviewed article explicitly identifies W.A.F.P. as a W.A.S.P. tribute band. The editor requested the original band's Apple recordings for this article only; the tribute band remains a separate indexed artist."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2025/03/wafp-quartier-general-oberkampf-paris.html",
+        "title": "W.A.F.P. @ Quartier Général Oberkampf, Paris - March 25th, 2025",
+        "recommendationArtists": [
+          "W.A.S.P."
+        ],
+        "strictMusicOwnership": true
+      }
+    },
     "5310330220034938391": {
       "primaryArtists": [
         "Varukers"
