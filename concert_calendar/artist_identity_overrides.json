@@ -192,6 +192,20 @@
     "Cavalera"
   ],
   "artists": {
+    "Mimi Barks": {
+      "appleArtistId": "1462415733",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Official Apple Music artist catalogue https://music.apple.com/us/artist/mimi-barks/1462415733 identifies THIS IS DOOM TRAP, DEADGIRL, Enter the Void and Dreamstate of Fear; Electric Eye's June 7, 2026 Nouveau Casino review explicitly describes Mimi Barks as the performer."
+      ]
+    },
+    "WARGASM (UK)": {
+      "appleArtistId": "1476730259",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Official Apple Music artist catalogue https://music.apple.com/us/artist/wargasm-uk/1476730259 identifies the UK duo and Venom; distinct from the Boston thrash ensemble Apple ID 22575637. Do not equate the two catalogue identities."
+      ]
+    },
     "Médéric Collignon": {
       "appleArtistId": "160726770",
       "appleIdentityConfidence": "HIGH",
@@ -3278,6 +3292,27 @@
     }
   },
   "articleOverrides": {
+    "3964454616000733615": {
+      "primaryArtists": [
+        "Mimi Barks"
+      ],
+      "identityEvidence": [
+        "Article title, review text and concert-review association identify only Mimi Barks as the reviewed performer. Wargasm is a contextual label for the separate same-night performance, not the recommendation subject."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/06/mimi-barks-nouveau-casino-paris-june.html",
+        "title": "Mimi Barks @ Nouveau Casino, Paris - June 7th, 2026",
+        "strictMusicOwnership": true,
+        "preferredReleaseIds": {
+          "Mimi Barks": [
+            "1770019002",
+            "1655190665",
+            "1510991914",
+            "6790761750"
+          ]
+        }
+      }
+    },
     "1231161705796239091": {
       "primaryArtists": [
         "Médéric Collignon",

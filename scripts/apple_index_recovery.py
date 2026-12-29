@@ -857,13 +857,27 @@ def reconcile_editorial_subjects(best, content_index, state, *, fetch=get_text, 
         repertoire = {normalize(r) for n in known for r in REVIEWED_ARTISTS.get(n, {}).get("repertoireArtists", [])}
         known = {n:a for n,a in known.items() if normalize(n) not in repertoire}
         bad_ids-=set(known.values())
+        # A legacy scalar ID is not a verified ownership mapping when the
+        # payload has several artist names. Once a titled subject is proved,
+        # discard that orphaned catalogue unless its owner is independently
+        # verified among the retained subjects. Do not discard verified
+        # co-headliners or explicitly linked non-subject repertoire.
+        legacy_id = str(identity.get("artistId") or "")
+        orphaned_legacy = (len(old_names)>1 and legacy_id.isdigit()
+                           and legacy_id not in known.values()
+                           and not any(a==legacy_id for a in old_ids.values()))
+        if orphaned_legacy:
+            bad_ids.add(legacy_id)
+        orphaned_names = {normalize(i.get("creator")) for i in listen
+                          if orphaned_legacy and str(i.get("appleArtistId") or "")==legacy_id}
+        orphaned_names -= {normalize(n) for n in known}
         # If the old payload had no valid identity, its generic fallback
         # is not an independent recommendation for the now-known subject.
         fallback_tiers={"CONTENT_GENRE_FALLBACK","GENRE_NEIGHBOR"}
         fallback_sources={"GENRE_NEIGHBOR","ARTICLE_CONTENT_GENRE"}
         def keep(i):
             return (str(i.get("appleArtistId") or "") not in bad_ids
-                    and normalize(i.get("creator")) not in {normalize(n) for n in conflicting if n not in known}
+                    and normalize(i.get("creator")) not in ({normalize(n) for n in conflicting if n not in known} | orphaned_names)
                     and i.get("relevanceTier") not in fallback_tiers
                     and i.get("recommendationProvenance") not in fallback_sources)
         direct=[i for i in listen if keep(i) and any(album_rows([i],n,a) for n,a in known.items())]

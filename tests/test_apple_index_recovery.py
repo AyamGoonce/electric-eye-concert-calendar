@@ -222,7 +222,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
     def test_reviewed_articles_replace_wrong_ready_and_reuse_catalogues(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS
         from urllib.parse import urlparse, parse_qs
-        names = {"571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers", "3202725": "W.A.S.P.", "117832": "Ugly Kid Joe", "160726770": "Médéric Collignon", "275836340": "Christophe Monniot", "6771920479": "Wax'In"}
+        names = {"1462415733": "Mimi Barks", "571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers", "3202725": "W.A.S.P.", "117832": "Ugly Kid Joe", "160726770": "Médéric Collignon", "275836340": "Christophe Monniot", "6771920479": "Wax'In"}
         calls = []
         def fetch(url):
             aid = parse_qs(urlparse(url).query)["id"][0]
@@ -240,6 +240,12 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
                      "artworkUrl100": "https://example.com/100x100bb.jpg"}
                     for ident, title in releases[aid]
                 ]})
+            if aid == "1462415733":
+                return json.dumps({"results":[{"wrapperType":"collection","artistId":aid,"artistName":names[aid],
+                    "collectionId":ident,"collectionName":title,"collectionViewUrl":"https://music.apple.com/fr/album/"+ident,
+                    "artworkUrl100":"https://example.com/100x100bb.jpg"} for ident,title in [
+                    ("1770019002","THIS IS DOOM TRAP"),("1655190665","DEADGIRL"),
+                    ("1510991914","Enter the Void"),("6790761750","Dreamstate of Fear")] ]})
             if aid == "117832":
                 return json.dumps({"results": [
                     {"wrapperType": "collection", "artistId": aid, "artistName": names[aid],
@@ -1172,6 +1178,56 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         # Exact same spelling with a competing ID must not be resolved by a guess.
         conflict=article("5","Another article",[name],{"level":"HIGH","artistId":"444"},[card(name,"444",401)])
         self.assertEqual(reconcile_editorial_subjects(dict(best,**{"5":conflict}),index,{},fetch=lambda _:self.fail("ambiguous"),now=10),{})
+
+    def test_editorial_reconciliation_removes_unmapped_legacy_artist_catalogue(self):
+        from scripts.apple_index_recovery import reconcile_editorial_subjects, verified_artist_ids
+        from urllib.parse import urlsplit, parse_qs
+        name="Example Performer"
+        title=name+" @ Nouveau Casino"
+        def card(creator,aid,ident,media="Album"):
+            return {"title":creator+" Release","creator":creator,"appleArtistId":aid,"mediaType":media,
+                    "relevanceTier":"DIRECT","artworkUrl":"https://example.com/art.jpg",
+                    "canonicalAppleUrl":"https://music.apple.com/fr/"+("album" if media=="Album" else "music-video")+"/"+ident}
+        old={"postId":"1","subject":{"title":title,"primaryArtists":[name,"Wrong Band"]},
+             "identity":{"level":"HIGH","artistId":"222"},
+             "categories":[{"category":"LISTEN","items":[card("Wrong Band","222","33")]},
+                           {"category":"WATCH","items":[card("Wrong Band","222","34","music-video")]}]}
+        idx={"articles":[{"pi":"1","t":title,"y":"concert_review","a":["example"],"l":[name,"Wrong Band"]}],
+             "artists":{"example":{"n":name,"da":[0],"identity":{"appleIdentityConfidence":"HIGH","appleArtistId":"111"}}}}
+        def fetch(url):
+            self.assertEqual(parse_qs(urlsplit(url).query)["id"],["111"])
+            return json.dumps({"results":[{"wrapperType":"collection","artistName":name,"artistId":"111","collectionId":i,
+                    "collectionName":"Release "+str(i),"collectionViewUrl":"https://music.apple.com/fr/album/"+str(i),
+                    "artworkUrl100":"https://example.com/100x100bb.jpg"} for i in (101,102,103)]})
+        revised=reconcile_editorial_subjects({"1":(None,old)},idx,{},fetch=fetch,now=1)["1"]
+        self.assertEqual(verified_artist_ids(revised),{name:"111"})
+        self.assertEqual([g["category"] for g in revised["categories"]],["LISTEN"])
+        self.assertEqual({i["appleArtistId"] for i in revised["categories"][0]["items"]},{"111"})
+
+    def test_mimi_barks_review_rejects_both_wargasm_catalogues(self):
+        from unittest.mock import patch
+        from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, verified_artist_ids
+        from urllib.parse import urlsplit, parse_qs
+        pid="3964454616000733615"
+        record=REVIEWED_ARTICLE_REPAIRS[pid]
+        wrong={"postId":pid,"subject":{"primaryArtists":["Mimi Barks","Wargasm"]},
+               "identity":{"level":"HIGH","artistId":"22575637"},
+               "categories":[{"category":"LISTEN","items":[{"creator":"Wargasm","appleArtistId":"22575637"}]}]}
+        ids=record["appleRecommendationRepair"]["preferredReleaseIds"]["Mimi Barks"]
+        def fetch(url):
+            self.assertEqual(parse_qs(urlsplit(url).query)["id"],["1462415733"])
+            def row(ident,name,aid):
+                return {"wrapperType":"collection","artistId":aid,"artistName":name,"collectionId":ident,
+                        "collectionName":"Release "+ident,"collectionViewUrl":"https://music.apple.com/fr/album/"+ident,
+                        "artworkUrl100":"https://example.com/100x100bb.jpg"}
+            return json.dumps({"results":[row(i,"Mimi Barks","1462415733") for i in ids]+[
+                row("123","Wargasm","22575637"),row("456","WARGASM (UK)","1476730259")]})
+        with patch("scripts.apple_index_recovery.REVIEWED_ARTICLE_REPAIRS",{pid:record}):
+            revised=repair_reviewed_articles({pid:(None,wrong)},fetch=fetch)[pid]
+            self.assertEqual(verified_artist_ids(revised),{"Mimi Barks":"1462415733"})
+            self.assertEqual(revised["subject"]["primaryArtists"],["Mimi Barks"])
+            self.assertEqual({i["appleArtistId"] for i in revised["categories"][0]["items"]},{"1462415733"})
+            self.assertEqual(repair_reviewed_articles({pid:(None,wrong)},fetch=lambda _: (_ for _ in ()).throw(OSError("temporary"))),{pid:None})
 
     def test_repertoire_project_identity_survives_title_variant_and_outranks_genre(self):
         from scripts.apple_index_recovery import reconcile_editorial_subjects, enrich_repertoire_catalogues, verified_artist_ids
