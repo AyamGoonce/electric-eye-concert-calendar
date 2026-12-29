@@ -1042,6 +1042,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         corrected = enrich_genre_artist_films(best,state,index,profile_fetch=None,now=21)
         self.assertEqual([i["title"] for i in corrected["1"]["categories"][-1]["items"]],
                          ["Saxon: Live", "Saxon Video"])
+        self.assertEqual([i["title"] for i in state["watch-genre-fallback|1"]["items"]],["Iron Maiden Concert"])
 
 
     def test_broad_genre_not_enough_and_stale_peer_is_removed(self):

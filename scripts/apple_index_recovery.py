@@ -2564,6 +2564,9 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
     reviewed artist metadata and exact-ID Wikidata P136 claims.
     """
     now = int(time.time()) if now is None else now
+    for key in list(state):
+        if key.startswith("watch-genre-fallback|") and key.split("|",1)[1] not in best:
+            state.pop(key)
     if taxonomy is None:
         taxonomy = json.loads((Path(__file__).resolve().parents[1] / "concert_calendar" /
                                "genre_taxonomy.json").read_text(encoding="utf-8"))
@@ -2785,11 +2788,12 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
         # Remove stale genre cards even when an article loses eligibility.
         direct = [i for i in old_watch if i.get("discoverySource") != "GENRE_ARTIST_FILM"
                   and i.get("recommendationProvenance") != "GENRE_ARTIST_FILM"]
-        # Genre peers never compete with an available artist-centred film
-        # catalogue. Hard Rock is already restricted by two-sided proof.
-        if (pid in REVIEWED_THEMES or (subject.get("primaryArtists") and not primary) or any(
-                has_artist_centred_film(n, direct, film_pools) for n in primary)):
+        # Generate the same bounded peer candidates even if France has
+        # direct films: a different storefront may not carry those titles.
+        # Keep the reserve in the proof queue, never in the French shelf.
+        if pid in REVIEWED_THEMES or (subject.get("primaryArtists") and not primary):
             genres = set()
+        suppress_french = any(has_artist_centred_film(n, direct, film_pools) for n in primary)
         seen = {card_key(i) for i in direct}
         found = {}
         for genre in sorted(genres):
@@ -2814,7 +2818,17 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
         videos = [i for i in direct if i not in films]
         contextual = [i for i in films if i.get("discoverySource") in {"RELATED_ARTIST_FILM", "REVIEWED_GENRE"}]
         own = [i for i in films if i not in contextual]
-        rows = merge_cards(own, videos, contextual, sorted(found.values(), key=lambda c: (-c["relevanceScore"], c.get("creator", ""), c.get("title", ""))))
+        candidates = sorted(found.values(), key=lambda c: (-c["relevanceScore"], c.get("creator", ""), c.get("title", "")))
+        reserve = filter_watch_relevance(old, candidates)[:8]
+        reserve_key = "watch-genre-fallback|" + str(pid)
+        if reserve:
+            previous = state.get(reserve_key,{})
+            ids = verified_artist_ids(old)
+            if previous.get("artistIds") != ids or previous.get("items") != reserve or previous.get("retryAt",0) < now+15*86400:
+                state[reserve_key] = {"artistIds": ids, "items": reserve, "retryAt": now+30*86400}
+        else:
+            state.pop(reserve_key, None)
+        rows = merge_cards(own, videos, contextual, [] if suppress_french else candidates)
         if rows == old_watch:
             continue
         groups = [g for g in old.get("categories", []) if g.get("category") != "WATCH"]

@@ -785,11 +785,14 @@ def rank_watch(payload,cards):
     return merge_cards(sorted(cards,key=rank))
 
 
+def watch_fallback_candidates(payload):
+    rows=[c for g in payload.get("categories",[]) if g["category"]=="WATCH"
+          for c in g["items"] if watch_relevance_kind(c) in {"genre","related"}]
+    return filter_watch_relevance(payload,merge_cards(rows,payload.get("_regionalGenreFallback",[])))
+
 def local_watch_fallback(payload,country,catalogue):
     """Reuse only currently region-verified fallback products; never rewrite URLs."""
-    candidates=[c for g in payload.get("categories",[]) if g["category"]=="WATCH"
-                for c in g["items"] if watch_relevance_kind(c) in {"genre","related"}]
-    candidates=filter_watch_relevance(payload,candidates)
+    candidates=watch_fallback_candidates(payload)
     lookup=catalogue.lookup(country,[i for c in candidates if (i:=raw_id(c)) and i.isdigit()])
     rows=[]
     for c in candidates:
@@ -809,21 +812,21 @@ def seed_watch_fallback(payloads,cache,budget,countries=COUNTRIES):
     from collections import Counter
     counts=Counter()
     for pid,p in payloads.items():
-        candidates=[c for g in p.get("categories",[]) if g["category"]=="WATCH" for c in g["items"]]
-        candidates=filter_watch_relevance(p,candidates)
-        if any(watch_relevance_kind(c) in {"direct","repertoire"} for c in candidates): continue
+        candidates=watch_fallback_candidates(p)
         for c in candidates:
             if watch_relevance_kind(c) not in {"genre","related"}: continue
             ident=raw_id(c)
-            if not ident or not ident.startswith("umc."): continue
+            if not ident: continue
             for country in countries:
-                key=country+"|tv|"+ident
+                key=country+("|product|" if ident.isdigit() else "|tv|")+ident
                 if cache.state.get(key,{}).get("expires",0)<=cache.now:
                     counts[country,ident]+=10 if pid in WATCH_ROLLOUT_POSTS else 1
     start=cache.remaining
     for (country,ident),_ in counts.most_common():
         if start-cache.remaining>=budget or cache.remaining<=0: break
-        try: cache.film(country,ident)
+        try:
+            if ident.isdigit(): cache.lookup(country,[ident])
+            else: cache.film(country,ident)
         except Deferred: continue
     return start-cache.remaining
 
@@ -954,6 +957,9 @@ def build_overlay(payload,country,catalogue,read_cached_only=False):
                 rest=[c for c in out[cat] if c not in direct_existing]
                 out[cat]=merge_cards(direct_existing,direct[cat],rest)
     out["WATCH"]=rank_watch(payload,merge_cards(out["WATCH"],watch_discovery(payload,country,catalogue)))
+    if not any(watch_relevance_kind(c) in {"direct","repertoire"} for c in out["WATCH"]):
+        fallback_cache=CachedRegionalCatalogue(catalogue.state,catalogue.now)
+        out["WATCH"]=rank_watch(payload,merge_cards(out["WATCH"],local_watch_fallback(payload,country,fallback_cache)))
     book_catalogue=CachedRegionalCatalogue(catalogue.state,catalogue.now) if read_cached_only else catalogue
     out["READ"]=regional_read_cards(payload,country,book_catalogue)
     for cat in ("LISTEN","WATCH"):
@@ -1114,6 +1120,10 @@ def run(proof,max_requests=100,max_posts=100):
     except (OSError,ValueError,AttributeError):
         fr_tv_state={}
     if not isinstance(fr_tv_state,dict): fr_tv_state={}
+    for pid,p in payloads.items():
+        reserve=fr_tv_state.get("watch-genre-fallback|"+pid,{})
+        if reserve.get("artistIds")==verified_artist_ids(p) and reserve.get("retryAt",0)>now:
+            p["_regionalGenreFallback"]=reserve.get("items",[])
     tv_seed_requests=seed_local_tv_catalogues(payloads,cache,max_requests//12,fr_tv_state,ranked)
     fallback_seed_requests=seed_watch_fallback(payloads,cache,max_requests//12)
     book_seed_requests=seed_regional_books(payloads,cache,max_requests//8)
