@@ -291,6 +291,44 @@ class StorefrontTests(unittest.TestCase):
             self.assertEqual(len(calls),4)
             self.assertEqual(publish_artist_watch(payloads,jobs,cache,target,11,("us",))[0],0)
 
+    def test_regional_tv_filmography_requires_local_reciprocal_subject_evidence(self):
+        from scripts.apple_storefronts import seed_local_tv_catalogues, publish_artist_watch, TVMetadata
+        p=payload()
+        person="umc.cpc.1234567890123456789012"
+        direct="umc.cmc.1234567890123456789012"
+        unrelated="umc.cmc.2234567890123456789012"
+        missing="umc.cmc.3234567890123456789012"
+        parser=TVMetadata("us")
+        parser.feed(f'<a href="/us/person/madonna/{person}">Madonna</a><a href="/fr/movie/other/{missing}">Other</a><a href="/us/movie/madonna/{direct}">Film</a>')
+        self.assertEqual(parser.people,{person})
+        self.assertEqual(parser.movies,{direct})
+        def people(country,ident):
+            self.assertEqual((country,ident),("us",person))
+            return {"title":"Madonna","movies":[direct,unrelated,missing]}
+        def film(country,ident):
+            return {"stableId":ident,"category":"WATCH","mediaType":"Film",
+                    "title":"Madonna Live" if ident!=unrelated else "Unrelated Drama",
+                    "description":"An unrelated drama." if ident==unrelated else "Madonna performs live in concert.",
+                    "canonicalAppleUrl":f"https://tv.apple.com/{country}/movie/{ident}",
+                    "url":f"https://tv.apple.com/{country}/movie/{ident}",
+                    "artworkUrl":ART,"storefront":country.upper(),
+                    "tvPersonIds":[] if ident==missing else [person]}
+        cache=Catalogue({},max_requests=10,now=10,people=people,tv=film)
+        initial={p["postId"]:p}
+        fr={"tvperson|20044":{"identityVersion":2,"person":person,"movies":[]}}
+        self.assertEqual(seed_local_tv_catalogues(initial,cache,10,fr,countries=("us",)),1)
+        self.assertEqual(seed_local_tv_catalogues(initial,cache,10,fr,countries=("us",)),3)
+        self.assertEqual(seed_local_tv_catalogues(initial,cache,10,fr,countries=("us",)),0)
+        with tempfile.TemporaryDirectory() as tmp:
+            changed,metrics=publish_artist_watch(initial,{},cache,Path(tmp),10,("us",))
+            self.assertEqual(changed,1)
+            raw=(Path(tmp)/"us"/(p["postId"]+".js")).read_text().split("window.__eeAppleRegionalReceive(",1)[1]
+            rows=next(g["items"] for g in json.JSONDecoder().raw_decode(raw)[0]["categories"] if g["category"]=="WATCH")
+            self.assertEqual([r["stableId"] for r in rows],[direct])
+            self.assertEqual(rows[0]["regionalDiscovery"],"APPLE_TV_FILMOGRAPHY")
+            self.assertEqual(metrics["us"]["pending"],1)
+            self.assertEqual(metrics["us"]["verifiedEmpty"],0)
+
     def test_watch_pending_is_not_verified_empty(self):
         from scripts.apple_storefronts import seed_artist_watch, publish_artist_watch
         p=payload()

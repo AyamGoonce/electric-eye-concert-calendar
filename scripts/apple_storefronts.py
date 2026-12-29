@@ -146,10 +146,13 @@ def fetch_json(url):
     return data["results"]
 
 class TVMetadata(_AppleArtwork):
-    def __init__(self):
+    def __init__(self, country="fr"):
         super().__init__()
+        self.country=country
         self.title=""
         self.desc=""
+        self.people=set()
+        self.movies=set()
     def handle_starttag(self,tag,attrs):
         super().handle_starttag(tag,attrs)
         a=dict(attrs)
@@ -157,6 +160,30 @@ class TVMetadata(_AppleArtwork):
             self.title=(a.get("content") or "").split(" - Apple")[0].strip()
         if tag=="meta" and a.get("property")=="og:description":
             self.desc=a.get("content") or ""
+        if tag=="a":
+            link=urllib.parse.urlsplit(urllib.parse.urljoin("https://tv.apple.com",a.get("href") or ""))
+            parts=link.path.strip("/").split("/")
+            if link.scheme=="https" and link.netloc=="tv.apple.com" and len(parts)>=3 and parts[0]==self.country:
+                if parts[1]=="person" and re.fullmatch(r"umc\.cpc\.[a-z0-9]{15,32}",parts[-1]):
+                    self.people.add(parts[-1])
+                if parts[1]=="movie" and re.fullmatch(r"umc\.cmc\.[a-z0-9]{15,32}",parts[-1]):
+                    self.movies.add(parts[-1])
+
+def fetch_tv_person(country,ident):
+    url="https://tv.apple.com/"+country+"/person/"+ident
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"text/html"}),timeout=12) as res:
+            actual=res.geturl()
+            if not local_product(actual,country,ident) or urllib.parse.urlsplit(actual).netloc!="tv.apple.com" or not urllib.parse.urlsplit(actual).path.startswith("/"+country+"/person/"):
+                return None
+            parser=TVMetadata(country)
+            parser.feed(res.read(5*1024*1024).decode("utf-8","replace"))
+    except urllib.error.HTTPError as e:
+        if e.code in {404,410}: return None
+        raise
+    if not parser.title or normalize(parser.title) in {"apple tv","apple"}:
+        return None
+    return {"title":parser.title,"movies":sorted(parser.movies)}
 
 def fetch_tv(country, ident):
     bundle=ident.startswith("umc.cmr.its.bun.")
@@ -164,9 +191,9 @@ def fetch_tv(country, ident):
     try:
         with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"text/html"}),timeout=12) as res:
             actual=res.geturl()
-            if not local_product(actual,country,ident):
+            if not local_product(actual,country,ident) or urllib.parse.urlsplit(actual).netloc!="tv.apple.com" or not urllib.parse.urlsplit(actual).path.startswith("/"+country+("/movie-bundle/" if bundle else "/movie/")):
                 return None
-            parser=TVMetadata()
+            parser=TVMetadata(country)
             parser.feed(res.read(5*1024*1024).decode("utf-8","replace"))
     except urllib.error.HTTPError as e:
         if e.code in {404,410}: return None
@@ -177,7 +204,7 @@ def fetch_tv(country, ident):
     return {"stableId":ident,"category":"WATCH","mediaType":"Movie Bundle" if bundle else "Film","title":parser.title,
             "description":parser.desc,"canonicalAppleUrl":actual,"url":affiliate_link(actual,"WATCH"),
             "artworkUrl":parser.image,"storefront":country.upper(),"price":None,
-            "regionalEvidence":"LOCAL_TV_PRODUCT_PAGE"}
+            "regionalEvidence":"LOCAL_TV_PRODUCT_PAGE","tvPersonIds":sorted(parser.people)}
 
 WATCH_DISCOVERY_VERSION = 2
 WATCH_ROLLOUT_POSTS = {"3469800381023921396", "7926973378583288561", "2984808427202524265", "5772372457744582490"}
@@ -216,8 +243,8 @@ def query_key(country, endpoint, params, artist_id=None, film_subject=None):
     return key
 
 class Catalogue:
-    def __init__(self,state, fetch=fetch_json, tv=fetch_tv, max_requests=100, now=None):
-        self.state=state;self.fetch=fetch;self.tv=tv;self.remaining=max_requests
+    def __init__(self,state, fetch=fetch_json, tv=fetch_tv, max_requests=100, now=None, people=fetch_tv_person):
+        self.state=state;self.fetch=fetch;self.tv=tv;self.people=people;self.remaining=max_requests
         self.now=int(time.time()) if now is None else now
     def request(self,country,endpoint,params,artist_id=None,cache_query=True,film_subject=None):
         key=query_key(country,endpoint,params,artist_id,film_subject)
@@ -616,6 +643,96 @@ def watch_discovery(payload,country,catalogue):
                 if card:
                     card.update(relation, regionalDiscovery="ARTIST_CATALOGUE")
                     cards.append(card)
+    return merge_cards(cards,cached_tv_watch(payload,country,catalogue))
+
+def tv_name_match(name,title):
+    key=normalize(name)
+    return bool(key and len(key)>=4 and re.search(r"(?<![a-z0-9])"+re.escape(key)+r"(?![a-z0-9])",normalize(title)))
+
+def tv_credit_card(card,name,person,country,movie):
+    if not card or person not in card.get("tvPersonIds",[]) or not local_product(card.get("canonicalAppleUrl"),country,movie) or not local_art(card.get("artworkUrl")):
+        return None
+    # Reciprocal credit proves identity, but not relevance. Only artist-centred
+    # films enter the independent regional queue; unrelated cast is not enough.
+    if not (tv_name_match(name,card.get("title")) or synopsis_is_film_subject(name,card.get("description") or "")):
+        return None
+    return dict(card,creator=name,relevanceTier="DIRECT",relevanceScore=118,
+                relevanceReason="Film subject — "+name,relationshipContext="Film subject — "+name,
+                discoverySource="VERIFIED_FILM_SUBJECT",regionalDiscovery="APPLE_TV_FILMOGRAPHY")
+
+def seed_local_tv_catalogues(payloads,cache,budget,fr_state,ranked=None,countries=COUNTRIES):
+    ranked=ranked or {}
+    artists={}
+    for pid,p in payloads.items():
+        for name,aid in watch_artists(p).items():
+            entry=fr_state.get("tvperson|"+aid,{})
+            person=entry.get("person","")
+            if entry.get("identityVersion")!=2 or not re.fullmatch(r"umc\.cpc\.[a-z0-9]{15,32}",person or ""):
+                continue
+            key=(aid,name,person)
+            artists[key]=min(artists.get(key,10**9),-50 if pid in WATCH_ROLLOUT_POSTS else ranked.get(pid,10**9))
+    start=cache.remaining
+    # Existing verified Music↔TV identity is a seed, not proof of regional
+    # availability. First discover local filmography, then verify local films.
+    pending=[]
+    for (aid,name,person),rank in artists.items():
+        for country in countries:
+            pk=country+"|tvperson|"+aid+"|"+person
+            entry=cache.state.get(pk,{})
+            if max(entry.get("expires",0),entry.get("retryAt",0))<=cache.now:
+                pending.append((rank,0,country,aid,name,person,pk,""))
+            page=entry.get("value") or {}
+            if entry.get("expires",0)<=cache.now or not tv_name_match(name,page.get("title")):
+                continue
+            french=set(fr_state.get("tvperson|"+aid,{}).get("movies",[]))
+            # The first three unchecked candidates per artist/country per run;
+            # regional-only IDs before those already known in France.
+            movies=sorted(set(page.get("movies",[])),key=lambda m:(m in french,m))
+            count=0
+            for movie in movies:
+                if not re.fullmatch(r"umc\.cmc\.[a-z0-9]{15,32}",movie): continue
+                key=country+"|tvcredit|"+aid+"|"+person+"|"+movie
+                old=cache.state.get(key,{})
+                if max(old.get("expires",0),old.get("retryAt",0))>cache.now: continue
+                pending.append((rank,1 if movie not in french else 2,country,aid,name,person,key,movie))
+                count+=1
+                if count==3: break
+    for _,_,country,aid,name,person,key,movie in sorted(pending):
+        if start-cache.remaining>=budget or cache.remaining<=0: break
+        try:
+            if movie:
+                cache.cached(key,lambda:tv_credit_card(cache.tv(country,movie),name,person,country,movie),30,14)
+            else:
+                def checked_person():
+                    page=cache.people(country,person)
+                    return page if page and tv_name_match(name,page.get("title")) else None
+                cache.cached(key,checked_person,30,14)
+        except Deferred as exc:
+            cache.state[key]=dict(cache.state.get(key,{}),retryAt=cache.now+1800)
+            print("Regional TV deferred",country,str(exc)[:180])
+    if hasattr(cache,"tv_credit_index"): del cache.tv_credit_index
+    return start-cache.remaining
+
+def cached_tv_watch(payload,country,catalogue):
+    cards=[]
+    direct=verified_artist_ids(payload)
+    # Index once per cache instead of scanning the entire queue per article.
+    if not hasattr(catalogue,"tv_credit_index"):
+        index={}
+        for key,entry in catalogue.state.items():
+            parts=key.split("|")
+            if len(parts)!=5 or parts[1]!="tvcredit" or entry.get("expires",0)<=catalogue.now or not entry.get("value"): continue
+            index.setdefault((parts[0],parts[2]),[]).append(entry["value"])
+        catalogue.tv_credit_index=index
+    for name,aid in watch_artists(payload).items():
+        for card in catalogue.tv_credit_index.get((country,aid),[]):
+            if normalize(name)!=normalize(card.get("creator")): continue
+            if name in direct:
+                cards.append(card)
+            else:
+                cards.append(dict(card,relevanceTier="CLOSELY_RELATED",relevanceScore=85,
+                    discoverySource="REPERTOIRE_ARTIST",recommendationProvenance="REPERTOIRE_ARTIST",
+                    relevanceReason="Repertoire performed by the article artist — "+name))
     return merge_cards(cards)
 
 def watch_coverage(payload,country,cache):
@@ -664,7 +781,7 @@ def rank_watch(payload,cards):
     cards=filter_watch_relevance(payload,cards)
     def rank(c):
         return (watch_priority(c),-float(c.get("relevanceScore") or 0),
-                not (c.get("regionalDiscovery")=="ARTIST_CATALOGUE" and raw_id(c) not in french))
+                not (c.get("regionalDiscovery") in {"ARTIST_CATALOGUE","APPLE_TV_FILMOGRAPHY"} and raw_id(c) not in french))
     return merge_cards(sorted(cards,key=rank))
 
 
@@ -717,16 +834,17 @@ def publish_artist_watch(payloads,jobs,cache,target,now,countries=COUNTRIES):
     changed=0
     metrics={}
     for country in countries:
-        counts={"complete":0,"partial":0,"pending":0,"verifiedEmpty":0,"regionalNewProducts":0}
+        counts={"complete":0,"partial":0,"pending":0,"verifiedEmpty":0,"regionalNewProducts":0,"tvSubjectProducts":0}
         for pid,p in payloads.items():
             checked,total=watch_coverage(p,country,cache)
             if not total: continue
             status="complete" if checked==total else "partial" if checked else "pending"
             counts[status]+=1
-            fresh=watch_discovery(p,country,cached) if checked else []
+            fresh=watch_discovery(p,country,cached) if checked else cached_tv_watch(p,country,cached)
             if status=="complete" and not fresh: counts["verifiedEmpty"]+=1
             fr={raw_id(c) for g in p.get("categories",[]) if g["category"]=="WATCH" for c in g["items"]}
             counts["regionalNewProducts"]+=sum(raw_id(c) not in fr for c in fresh)
+            counts["tvSubjectProducts"]+=sum(c.get("regionalDiscovery")=="APPLE_TV_FILMOGRAPHY" for c in fresh)
             key=country+"|"+pid
             job=jobs.get(key,{})
             if job.get("identityRepairPending"): continue
@@ -991,9 +1109,15 @@ def run(proof,max_requests=100,max_posts=100):
     # network budget for complete overlays, including independent discovery.
     theme_seed_requests=seed_regional_themes(payloads,cache,max_requests//10)
     film_seed_requests=seed_artist_watch(payloads,cache,max_requests//3,ranked)
+    try:
+        fr_tv_state=json.loads((proof/"apple-cross-media-queue.json").read_text(encoding="utf-8")).get("queries",{})
+    except (OSError,ValueError,AttributeError):
+        fr_tv_state={}
+    if not isinstance(fr_tv_state,dict): fr_tv_state={}
+    tv_seed_requests=seed_local_tv_catalogues(payloads,cache,max_requests//12,fr_tv_state,ranked)
     fallback_seed_requests=seed_watch_fallback(payloads,cache,max_requests//12)
     book_seed_requests=seed_regional_books(payloads,cache,max_requests//8)
-    seed_requests=theme_seed_requests+film_seed_requests+fallback_seed_requests+book_seed_requests+seed_regional_products(payloads,jobs,cache,max_requests//12)
+    seed_requests=theme_seed_requests+film_seed_requests+tv_seed_requests+fallback_seed_requests+book_seed_requests+seed_regional_products(payloads,jobs,cache,max_requests//12)
     completed=0
     for _,_,_,_,key,pid,country,fp in work:
         if completed>=max_posts or cache.remaining<=0: break
