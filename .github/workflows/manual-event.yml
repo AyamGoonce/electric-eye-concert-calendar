@@ -1,0 +1,133 @@
+name: Add or remove a concert (owner only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      event_url:
+        description: Public event URL (not a private invitation or signed link)
+        required: true
+        type: string
+      action:
+        description: Add/update or remove a manual event
+        required: true
+        type: choice
+        options:
+          - add-or-update
+          - remove
+        default: add-or-update
+      artist:
+        description: Artist or exact advertised billing (required if auto extraction fails)
+        required: false
+        type: string
+      date:
+        description: Concert date (YYYY-MM-DD) — required if auto extraction fails
+        required: false
+        type: string
+      venue:
+        description: Venue name (required if auto extraction fails)
+        required: false
+        type: string
+      city:
+        description: Municipality (required if auto extraction fails)
+        required: false
+        type: string
+      postcode:
+        description: Five-digit postcode (needed for unrecognized Île-de-France towns)
+        required: false
+        type: string
+      time:
+        description: Local start time (HH:MM), if confirmed
+        required: false
+        type: string
+      support:
+        description: Explicit support artists, separated by | (optional)
+        required: false
+        type: string
+      genre:
+        description: Source-confirmed music genre (optional)
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: electric-eye-manual-submission
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    # GitHub requires repository write access to dispatch; this additionally
+    # restricts the form to the actual owner and production source branch.
+    if: github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.ref == 'refs/heads/supersonic-scraper'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+
+    steps:
+      - name: Check out the current submission code and registry
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: supersonic-scraper
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /concert_calendar/__init__.py
+            /concert_calendar/manual_events.py
+            /concert_calendar/manual_events.json
+            /concert_calendar/models.py
+            /concert_calendar/geography.py
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Validate submission and prepare the registry
+        env:
+          EVENT_URL: ${{ inputs.event_url }}
+          EVENT_ACTION: ${{ inputs.action }}
+          EVENT_ARTIST: ${{ inputs.artist }}
+          EVENT_DATE: ${{ inputs.date }}
+          EVENT_VENUE: ${{ inputs.venue }}
+          EVENT_CITY: ${{ inputs.city }}
+          EVENT_POSTCODE: ${{ inputs.postcode }}
+          EVENT_TIME: ${{ inputs.time }}
+          EVENT_SUPPORT: ${{ inputs.support }}
+          EVENT_GENRE: ${{ inputs.genre }}
+        run: python -m concert_calendar.manual_events
+
+      - name: Save validated event with an optimistic registry version check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- concert_calendar/manual_events.json; then
+            echo "Registry already matches the submission."
+          else
+            python - <<'PY' > "$RUNNER_TEMP/manual-event-commit.json"
+          import base64, json, subprocess
+          from pathlib import Path
+          path = "concert_calendar/manual_events.json"
+          sha = subprocess.check_output(["git", "rev-parse", "HEAD:" + path], text=True).strip()
+          print(json.dumps({
+              "message": "Update owner-submitted concert registry",
+              "branch": "supersonic-scraper",
+              "sha": sha,
+              "content": base64.b64encode(Path(path).read_bytes()).decode("ascii"),
+          }))
+          PY
+            gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/concert_calendar/manual_events.json" \
+              --input "$RUNNER_TEMP/manual-event-commit.json" --jq '.commit.sha'
+          fi
+
+      - name: Request the existing guarded calendar refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-calendar.yml --ref supersonic-scraper
+
+      - name: Submission status
+        run: |
+          echo "The manual registry is saved. The normal calendar refresh has been requested." >> "$GITHUB_STEP_SUMMARY"
+          echo "Publication is separate and remains subject to all existing validation and rollback guards." >> "$GITHUB_STEP_SUMMARY"
