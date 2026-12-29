@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-29T17:29:20Z",
+  "generatedAt": "2026-12-29T23:42:31Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -4540,11 +4540,12 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "165907",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
+        "Reviewed Electric Eye artist relationship",
+        "Exact Apple artist catalogue verified against already-published releases: https://music.apple.com/us/artist/165907"
       ],
       "articleCount": 12,
       "directSubjectArticleCount": 4,
@@ -7316,8 +7317,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14499,8 +14500,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -18041,8 +18042,8 @@
       "slug": "jesse-ed-davis",
       "aliases": [
         "Jesse Ed Davis",
-        "Jesse \"Ed\" Davis",
-        "Jesse ‘Ed’ Davis"
+        "Jesse ‘Ed’ Davis",
+        "Jesse \"Ed\" Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21877,8 +21878,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -24379,10 +24380,10 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee and Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -24527,17 +24528,21 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "1462415733",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
-      "identityEvidence": [],
+      "identityEvidence": [
+        "Official Apple Music artist catalogue https://music.apple.com/us/artist/mimi-barks/1462415733 identifies THIS IS DOOM TRAP, DEADGIRL, Enter the Void and Dreamstate of Fear; Electric Eye's June 7, 2026 Nouveau Casino review explicitly describes Mimi Barks as the performer."
+      ],
       "articleCount": 1,
       "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
         "3964454616000733615"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "3964454616000733615"
+      ],
       "concertReviewArchiveArticleIds": [
         "3964454616000733615"
       ],
@@ -28558,16 +28563,16 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L.",
         "P.I.L",
+        "P.I.L.",
         "PIL",
         "PiL",
         "Public Image",
         "Public Image Limited",
         "Public Image Limited.",
-        "Public Image Ltd",
         "Public Image, Ltd",
-        "Public Image, Ltd."
+        "Public Image, Ltd.",
+        "Public Image Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -30415,10 +30420,12 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "809772445",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
-      "identityEvidence": [],
+      "identityEvidence": [
+        "Official Apple Music catalogue https://music.apple.com/us/artist/royal-blood/809772445 identifies Mike Kerr and Ben Thatcher, Dead Company and the 2014 debut; distinct from electronic artist 791891160."
+      ],
       "articleCount": 3,
       "directSubjectArticleCount": 3,
       "hideFromArtistIndex": false,
@@ -30427,7 +30434,11 @@
         "1388763038165282254",
         "341795797691608547"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "1917154051994941750",
+        "1388763038165282254",
+        "341795797691608547"
+      ],
       "concertReviewArchiveArticleIds": [
         "341795797691608547"
       ],
@@ -38304,8 +38315,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
@@ -39523,11 +39534,12 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "462585",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
+        "Reviewed Electric Eye artist relationship",
+        "Exact Apple artist catalogue verified against already-published releases: https://music.apple.com/us/artist/462585"
       ],
       "articleCount": 3,
       "directSubjectArticleCount": 2,
@@ -40207,8 +40219,8 @@
       "canonicalName": "Uncle Acid and the Deadbeats",
       "slug": "uncle-acid-and-the-deadbeats",
       "aliases": [
-        "Uncle Acid & The Deadbeats",
-        "Uncle Acid & the Deadbeats"
+        "Uncle Acid & the Deadbeats",
+        "Uncle Acid & The Deadbeats"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -42305,6 +42317,90 @@
     }
   ],
   "articleOverrides": {
+    "1917154051994941750": {
+      "primaryArtists": [
+        "Royal Blood"
+      ],
+      "identityEvidence": [
+        "Reviewed Electric Eye article concerns Mike Kerr and Ben Thatcher, not the electronic homonym."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/10/royal-blood-turn-up-pressure-with-dead.html",
+        "title": "Royal Blood Turn Up the Pressure with Dead Company",
+        "strictMusicOwnership": true,
+        "preferredReleaseIds": {
+          "Royal Blood": [
+            "6800026500",
+            "1687698518",
+            "1547968624",
+            "1759342172"
+          ]
+        }
+      }
+    },
+    "1388763038165282254": {
+      "primaryArtists": [
+        "Royal Blood"
+      ],
+      "identityEvidence": [
+        "Reviewed Electric Eye article concerns Mike Kerr and Ben Thatcher, not the electronic homonym."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/08/royal-blood-announce-new-album-listen.html",
+        "title": "Royal Blood announce new album - Listen to the first single here.",
+        "strictMusicOwnership": true,
+        "preferredReleaseIds": {
+          "Royal Blood": [
+            "6800026500",
+            "1687698518",
+            "1547968624",
+            "1759342172"
+          ]
+        }
+      }
+    },
+    "341795797691608547": {
+      "primaryArtists": [
+        "Royal Blood"
+      ],
+      "identityEvidence": [
+        "Reviewed Electric Eye article concerns Mike Kerr and Ben Thatcher, not the electronic homonym."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2014/12/royal-blood-point-ephemere-paris.html",
+        "title": "Royal Blood @ Point Éphémère, Paris - December 18, 2014",
+        "strictMusicOwnership": true,
+        "preferredReleaseIds": {
+          "Royal Blood": [
+            "900459268",
+            "1687698518",
+            "1547968624",
+            "1759342172"
+          ]
+        }
+      }
+    },
+    "3964454616000733615": {
+      "primaryArtists": [
+        "Mimi Barks"
+      ],
+      "identityEvidence": [
+        "Article title, review text and concert-review association identify only Mimi Barks as the reviewed performer. Wargasm is a contextual label for the separate same-night performance, not the recommendation subject."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/06/mimi-barks-nouveau-casino-paris-june.html",
+        "title": "Mimi Barks @ Nouveau Casino, Paris - June 7th, 2026",
+        "strictMusicOwnership": true,
+        "preferredReleaseIds": {
+          "Mimi Barks": [
+            "1770019002",
+            "1655190665",
+            "1510991914",
+            "6790761750"
+          ]
+        }
+      }
+    },
     "1231161705796239091": {
       "primaryArtists": [
         "Médéric Collignon",
