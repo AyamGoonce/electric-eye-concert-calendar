@@ -315,6 +315,27 @@ class StorefrontTests(unittest.TestCase):
         self.assertEqual(updated["categories"][-1]["items"],[{"title":"Artist film","discoverySource":"VERIFIED_FILM_SUBJECT"}])
         self.assertEqual(updated["categories"][0],p["categories"][0])
 
+    def test_cached_genre_fallback_restored_to_completed_overlay(self):
+        from scripts.apple_storefronts import publish_artist_watch, write_overlay, filter_watch_relevance
+        p=payload()
+        tv="umc.cmc.1234567890123456789012"
+        peer={"title":"Genre documentary","creator":"Peer","discoverySource":"GENRE_ARTIST_FILM","relevanceScore":68,
+              "mediaType":"Film","url":"https://tv.apple.com/fr/movie/"+tv}
+        p["categories"].append({"category":"WATCH","items":[peer]})
+        local=dict(peer,url="https://tv.apple.com/us/movie/"+tv,canonicalAppleUrl="https://tv.apple.com/us/movie/"+tv,storefront="US")
+        prior=dict(p,storefront="US",categories=[p["categories"][0]])
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp);path=target/"us"/(p["postId"]+".js")
+            write_overlay(path,prior)
+            jobs={"us|"+p["postId"]:{"fingerprint":"complete"}}
+            cache=Catalogue({"us|tv|"+tv:{"expires":100,"value":local}},now=10,max_requests=0)
+            changed,_=publish_artist_watch({p["postId"]:p},jobs,cache,target,10,("us",))
+            self.assertEqual(changed,1)
+            updated=json.JSONDecoder().raw_decode(path.read_text().split("window.__eeAppleRegionalReceive(",1)[1])[0]
+            self.assertEqual(updated["categories"][-1]["items"],[local])
+            self.assertEqual(jobs["us|"+p["postId"]]["fingerprint"],"complete")
+            self.assertEqual(cache.remaining,0)
+
     def test_regional_novel_direct_titles_rank_above_equal_score_french_titles(self):
         from scripts.apple_storefronts import rank_watch
         p=payload()

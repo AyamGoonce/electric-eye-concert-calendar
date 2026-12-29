@@ -942,26 +942,44 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         result = enrich_direct_music_videos({"1": (None, old)}, {}, now=10, max_lookups=0)
         self.assertEqual(result["1"]["categories"][0]["items"], [own, genre])
 
-    def test_related_film_uses_documented_two_band_hops_not_new_primary_artist(self):
-        from scripts.apple_index_recovery import discover_related_artists, enrich_film_graph
+    def test_related_film_only_one_shared_member_and_substantive_role(self):
+        from scripts.apple_index_recovery import discover_related_artists, enrich_film_graph, filter_structural_genre_fallback
         old = {"subject": {"primaryArtists": ["Primal Fear"]},
                "identity": {"level": "HIGH", "artistId": "1450453039"}, "categories": []}
         best = {"1": (None, old)}
         edges = discover_related_artists(best, {}, fetch=None, now=10)["1"]
-        edge = next(e for e in edges if e["name"] == "Helloween")
-        self.assertEqual(edge["path"], ["Primal Fear", "Ralf Scheepers", "Gamma Ray", "Kai Hansen", "Helloween"])
+        self.assertNotIn("Helloween", {e["name"] for e in edges})
+        edge = next(e for e in edges if e["name"] == "Gamma Ray")
+        self.assertEqual(edge["path"], ["Primal Fear", "Ralf Scheepers", "Gamma Ray"])
         tv = "umc.cmc.1234567890123456789012"
+        other = "umc.cmc.2222222222222222222222"
         def graph(url):
-            return json.dumps({"results":{"bindings":[{"key":{"value":"2320560"},"tv":{"value":tv},"role":{"value":"Soundtrack performer"}}]}})
+            return json.dumps({"results":{"bindings":[
+                {"key":{"value":str(edge["id"])},"tv":{"value":tv},"role":{"value":"Performance"}},
+                {"key":{"value":str(edge["id"])},"tv":{"value":other},"role":{"value":"Soundtrack performer"}}]}})
         def film(url):
-            return '<meta property="og:title" content="Helloween Film - Apple TV"><meta property="og:image" content="https://is1-ssl.mzstatic.com/image/600x900.jpg">'
+            return '<meta property="og:title" content="Gamma Ray Film - Apple TV"><meta property="og:image" content="https://is1-ssl.mzstatic.com/image/600x900.jpg">'
         result = enrich_film_graph(best, {}, graph_fetch=graph, film_fetch=film, now=10)
         self.assertEqual(result["1"]["subject"], old["subject"])
         cards = result["1"]["categories"][0]["items"]
-        card = next(i for i in cards if i.get("stableId") == tv)
-        self.assertIn("Gamma Ray", card["relationshipContext"])
-        self.assertEqual(card["discoverySource"], "RELATED_ARTIST_FILM")
-        self.assertLessEqual(card["relevanceScore"], 79)
+        self.assertEqual([i["stableId"] for i in cards], [tv])
+        self.assertEqual(cards[0]["relationshipDepth"],1)
+        self.assertEqual(filter_structural_genre_fallback(result["1"])["categories"][0]["items"],cards)
+
+    def test_watch_final_gate_falls_back_to_genre_and_removes_long_relationships(self):
+        from scripts.apple_index_recovery import filter_structural_genre_fallback
+        p={"subject":{"primaryArtists":["Pythies"],"genres":["grunge"]},
+           "identity":{"level":"HIGH","artistId":"1234"},"categories":[]}
+        peer={"title":"Pearl Jam Twenty","creator":"Pearl Jam","discoverySource":"GENRE_ARTIST_FILM","relevanceScore":68}
+        far={"title":"Metallica film","creator":"Metallica","discoverySource":"RELATED_ARTIST_FILM",
+             "relationshipContext":"Pythies → A → B → C → Metallica — Metallica — Performance"}
+        soundtrack={"title":"Film with one song","creator":"Pythies","discoverySource":"VERIFIED_FILM_GRAPH",
+                    "relevanceReason":"Pythies — Soundtrack performer","relevanceTier":"DIRECT"}
+        p["categories"]=[{"category":"WATCH","items":[far,soundtrack,peer]}]
+        self.assertEqual(filter_structural_genre_fallback(p)["categories"][0]["items"],[peer,soundtrack])
+        direct={"title":"Own video","creator":"Pythies","relevanceTier":"DIRECT","mediaType":"music-video"}
+        p["categories"][0]["items"].append(direct)
+        self.assertEqual(filter_structural_genre_fallback(p)["categories"][0]["items"],[direct,soundtrack])
 
     def test_film_merge_has_no_36_card_ceiling_and_bad_subject_is_not_queried(self):
         from scripts.apple_index_recovery import enrich_cross_media

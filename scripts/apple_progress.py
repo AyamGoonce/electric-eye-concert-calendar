@@ -10,8 +10,10 @@ from collections import Counter
 
 try:
     from .apple_retired_posts import is_retired
+    from .apple_index_recovery import watch_relevance_kind
 except ImportError:
     from apple_retired_posts import is_retired
+    from apple_index_recovery import watch_relevance_kind
 
 COUNTRIES=("fr","us","gb","ca","de","au")
 CATS=("LISTEN","WATCH","READ")
@@ -29,7 +31,9 @@ def snapshot(p,status):
     # Compare recommendation content/order, not regeneration timestamp or price.
     evidence=[[[(i.get("stableId"),i.get("canonicalAppleUrl") or i.get("url"),i.get("title"),i.get("creator")) for i in groups.get(c,[])] for c in CATS],status]
     digest=hashlib.sha256(json.dumps(evidence,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:20]
-    return {"counts":counts,"status":status,"signature":digest}
+    watch=Counter(watch_relevance_kind(i) for i in groups.get("WATCH",[]))
+    watch["regionalDiscovery"]=sum(bool(i.get("regionalDiscovery")) for i in groups.get("WATCH",[]))
+    return {"counts":counts,"status":status,"signature":digest,"watchEvidence":dict(watch)}
 
 def build(proof, now=None):
     now=now or datetime.now(timezone.utc).isoformat()
@@ -58,7 +62,7 @@ def build(proof, now=None):
             if pid not in rows or str(p.get("storefront","")).lower()!=country: continue
             status="partial" if p.get("regionalAvailability")=="CATALOGUE_VERIFIED_PARTIAL" else "complete"
             rows[pid]["stores"][country]=snapshot(p,status)
-    totals={country:{"published":0,"partial":0,"complete":0,"identity only":0,"pending":0,"readArticles":0,"watchArticles":0,"cards":[0,0,0]} for country in COUNTRIES}
+    totals={country:{"published":0,"partial":0,"complete":0,"identity only":0,"pending":0,"readArticles":0,"watchArticles":0,"watchEvidence":{},"cards":[0,0,0]} for country in COUNTRIES}
     events=[]
     for pid,row in rows.items():
         prev=prior.get(pid,{}).get("stores",{})
@@ -76,6 +80,8 @@ def build(proof, now=None):
             t[item["status"]]+=1
             t["readArticles"]+=int(item["counts"][2]>0)
             t["watchArticles"]+=int(item["counts"][1]>0)
+            for k,n in item.get("watchEvidence",{}).items():
+                t["watchEvidence"][k]=t["watchEvidence"].get(k,0)+n
             t["cards"]=[a+b for a,b in zip(t["cards"],item["counts"])]
     # READ queue counters represent searches, not products or article count.
     read={}

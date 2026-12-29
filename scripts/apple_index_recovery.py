@@ -1753,26 +1753,101 @@ def reviewed_theme_payloads(best, state, *, fetch=get_text, now=None, exclusive_
     return repaired
 
 
-def filter_structural_genre_fallback(payload):
-    """Suppress structural genre errors and weak artist-only WATCH fallback."""
-    # A shared genre is not evidence that an artist appears in a film.
-    # Preserve genuine themed articles and unfocused tracklist playlists.
+def watch_relevance_kind(card):
+    """Classify evidence, independently of the card's original ranking score."""
+    sources = {card.get("discoverySource"), card.get("recommendationProvenance")}
+    if sources & {"GENRE_ARTIST_FILM", "REVIEWED_GENRE"}:
+        return "genre"
+    if "RELATED_ARTIST_FILM" in sources:
+        return "related"
+    reason = str(card.get("relevanceReason") or "")
+    if ("Soundtrack performer" in reason and not any(role in reason for role in
+            ("Film subject", "Performance", "Film composer", "Cast credit"))):
+        return "incidental"
+    if "REPERTOIRE_ARTIST" in sources:
+        return "repertoire"
+    if card.get("relevanceTier") == "DIRECT" or sources & {
+            "VERIFIED_ARTIST_MUSIC_VIDEO", "VERIFIED_FILM_SUBJECT", "REVIEWED_APPLE_TV",
+            "VERIFIED_FILM_GRAPH", "VERIFIED_APPLE_TV_CREDIT", "EDITORIAL_THEME", "REVIEWED_THEME"}:
+        return "direct"
+    return "other"
+
+
+def valid_related_watch(card):
+    """Allow a direct member or ONE shared-member band, never a band chain.
+    A related artist must be the film subject/performer, not incidental credit.
+    The arrow-delimited provenance is also checked on historical cards.
+    """
+    context = str(card.get("relationshipContext") or card.get("relevanceReason") or "")
+    trail, _, role = context.partition(" — ")
+    if " → " not in trail or trail.count(" → ") > 2:
+        return False
+    if card.get("relationshipDepth", 1) != 1:
+        return False
+    return bool(re.search(r"film subject|\bperformance\b|concert|documentar|biograph|live on stage", role, re.I))
+
+
+def named_watch_subject(payload):
     subject = payload.get("subject") or {}
-    if verified_artist_ids(payload) and (not subject.get("playlistArtists") or playlist_focus_ids(payload)):
-        revised = []
-        changed = False
-        for group in payload.get("categories", []):
+    return bool(verified_artist_ids(payload) and
+                (not subject.get("playlistArtists") or playlist_focus_ids(payload)))
+
+
+def filter_watch_relevance(payload, cards):
+    """Own and editorial content wins; genuine genre peers are a fallback.
+    Keep direct film credits, but never let a soundtrack song displace music
+    videos. Limit genre/related fallback per artist to avoid one peer taking
+    over the entire shelf. Unfocused playlists and reviewed themes retain
+    their editorial discovery logic.
+    """
+    named = named_watch_subject(payload)
+    rows = [c for c in cards if watch_relevance_kind(c) != "related" or valid_related_watch(c)]
+    if not named:
+        return rows
+    subject = payload.get("subject") or {}
+    labels = {normalize(g) for g in subject.get("genres", []) + subject.get("readGenres", [])}
+    if "glam metal" in labels:
+        rows = [c for c in rows if not (watch_relevance_kind(c) == "genre" and
+                "shared musical genre glam rock" in normalize(c.get("relevanceReason")))]
+    direct = [c for c in rows if watch_relevance_kind(c) in {"direct", "repertoire"}]
+    if direct:
+        return [c for c in rows if watch_relevance_kind(c) not in {"genre", "related"}]
+    # A verified concert/biography by a genuine genre peer is preferable to
+    # a chain of unrelated band members. Retain up to 8 varied fallback cards.
+    preferred = [c for c in rows if watch_relevance_kind(c) in {"related", "genre"}]
+    preferred.sort(key=lambda c:(watch_relevance_kind(c) != "related", -float(c.get("relevanceScore") or 0)))
+    counts = {}
+    fallback = []
+    for c in preferred:
+        key = normalize(c.get("creator"))
+        if counts.get(key, 0) >= 3 or len(fallback) >= 8:
+            continue
+        counts[key] = counts.get(key, 0) + 1
+        fallback.append(c)
+    return fallback + [c for c in rows if watch_relevance_kind(c) not in {"genre", "related"}]
+
+
+def watch_priority(card):
+    return {"direct":0,"repertoire":1,"related":2,"genre":3,"other":4,"incidental":5}[watch_relevance_kind(card)]
+
+
+def filter_structural_genre_fallback(payload):
+    """Clean unsafe graph associations and rank relevant WATCH first."""
+    revised = []
+    changed = False
+    for group in payload.get("categories", []):
+        if group.get("category") == "WATCH":
             items = group.get("items", [])
-            if group.get("category") == "WATCH":
-                kept = [i for i in items if not any(i.get(field) == "GENRE_ARTIST_FILM"
-                        for field in ("discoverySource", "recommendationProvenance"))]
-                changed |= kept != items
-                if kept:
-                    revised.append(dict(group, items=kept))
-            else:
-                revised.append(group)
-        if changed:
-            payload = dict(payload, categories=revised)
+            kept = filter_watch_relevance(payload, items)
+            if named_watch_subject(payload):
+                kept = sorted(kept, key=watch_priority)
+            changed |= kept != items
+            if kept:
+                revised.append(dict(group, items=kept))
+        else:
+            revised.append(group)
+    if changed:
+        payload = dict(payload, categories=revised)
     names = {normalize(n) for n in (payload.get("subject") or {}).get("primaryArtists", [])}
     if not names or not names <= {"film", "movie", "movies", "films", "cinema", "soundtrack"}:
         return payload
@@ -2222,12 +2297,8 @@ def discover_related_artists(best, state, *, fetch=get_text, now=None, max_ids=3
         rows = local + state.get("artistrelations|" + str(aid), {}).get("edges", [])
         neighbor_cache[key] = rows
         return rows
-    # Cached one-hop bands are also eligible for expansion on later runs.
-    candidates = dict(roots)
-    for aid, name in roots.items():
-        for edge in neighbors(name, aid):
-            if edge.get("id") and edge.get("kind") == "band":
-                candidates.setdefault(edge["id"], edge["name"])
+    # Only the actual verified article artist is a discovery root.
+    candidates = roots
     due = sorted((aid for aid in candidates if now >= state.get("artistrelations|" + aid, {}).get("retryAt", 0)),
                  key=lambda aid: state.get("artistrelations|" + aid, {}).get("retryAt", 0))[:max_ids]
     if due and fetch is not None:
@@ -2254,7 +2325,7 @@ def discover_related_artists(best, state, *, fetch=get_text, now=None, max_ids=3
             visited = {normalize(name)}
             while frontier:
                 n, ident, depth, path = frontier.pop(0)
-                if depth >= 2:
+                if depth >= 1:
                     continue
                 for edge in neighbors(n, ident):
                     other, oid, via = edge.get("name"), edge.get("id"), edge.get("via")
@@ -2268,10 +2339,7 @@ def discover_related_artists(best, state, *, fetch=get_text, now=None, max_ids=3
                         existing = found.get(key)
                         if existing is None or next_depth < existing["depth"]:
                             found[key] = {"name": other, "id": oid, "depth": next_depth, "path": trail}
-                    # A second hop is allowed only through a documented band,
-                    # not a member's arbitrary collaborations.
-                    if edge.get("kind") == "band" and next_depth < 2:
-                        frontier.append((other, oid, next_depth, trail))
+
         if found:
             related[pid] = list(found.values())
     print(json.dumps({"artistRelationshipLookups": len(due) if fetch is not None else 0,
@@ -2362,10 +2430,11 @@ def enrich_film_graph(best, state, *, graph_fetch=get_text, film_fetch=get_text,
                 reason = "Film about " + name if key.startswith("genre:") else name + " — " + ", ".join(sorted(set(roles)))
                 edge = related_by_id.get(key)
                 if edge:
+                    if not set(roles) & {"Film subject", "Performance"}: continue
                     context = " → ".join(edge["path"]) + " — " + reason
                     found.append(dict(card, creator=name, relevanceScore=min(79, rank-20*edge["depth"]),
                                       relevanceTier="CLOSELY_RELATED", relevanceReason=context,
-                                      relationshipContext=context, discoverySource="RELATED_ARTIST_FILM"))
+                                      relationshipContext=context, discoverySource="RELATED_ARTIST_FILM", relationshipDepth=edge["depth"]))
                 else:
                     found.append(dict(card, creator=name, relevanceScore=(80 if key.startswith("genre:") else rank),
                                       relevanceReason=reason, relationshipContext=reason))
@@ -2376,7 +2445,7 @@ def enrich_film_graph(best, state, *, graph_fetch=get_text, film_fetch=get_text,
                 context = " → ".join(edge["path"]) + " — " + card["relevanceReason"]
                 found.append(dict(card, relevanceScore=min(79, card.get("relevanceScore", 100)-20*edge["depth"]),
                                   relevanceTier="CLOSELY_RELATED", discoverySource="RELATED_ARTIST_FILM",
-                                  relevanceReason=context, relationshipContext=context))
+                                  relevanceReason=context, relationshipContext=context, relationshipDepth=edge["depth"]))
         for genre in [k.split(":", 1)[1] for k in keys if k.startswith("genre:")]:
             for title, creator, reason, url in GENRE_TV.get(genre, []):
                 art = apple_reviewed_artwork(url, state, fetch=film_fetch, now=now)
@@ -2707,6 +2776,10 @@ def enrich_genre_artist_films(best, state, content_index, *, taxonomy=None, prof
         if "hard rock" in genres and ("hard rock" not in editorial or
                 (primary and "hard rock" not in inferred)):
             genres.discard("hard rock")
+        # Glam metal is not synonymous with glam rock: prefer the specific
+        # metal classification when both are attached to a metal artist.
+        if "glam metal" in editorial or "glam metal" in inferred:
+            genres.discard("glam rock")
         excluded = article_excluded_names(pid)
         old_watch = [i for g in old.get("categories", []) if g.get("category") == "WATCH" for i in g.get("items", [])]
         # Remove stale genre cards even when an article loses eligibility.

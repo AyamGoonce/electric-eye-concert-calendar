@@ -21,12 +21,14 @@ from pathlib import Path
 try:
     from .apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize, catalogue_name_key,
         verified_artist_ids, article_excluded_names, cross_media_item, merge_cards,
-        card_key, _AppleArtwork, synopsis_is_film_subject, playlist_focus_ids, is_playlist_focus_card, rank_playlist_focus)
+        card_key, _AppleArtwork, synopsis_is_film_subject, playlist_focus_ids, is_playlist_focus_card, rank_playlist_focus,
+        filter_watch_relevance, watch_relevance_kind, watch_priority)
     from .apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link, read_subjects, read_query, rank_read_cards
 except ImportError:
     from apple_index_recovery import (AFFILIATE_TOKEN, affiliate_link, normalize, catalogue_name_key,
         verified_artist_ids, article_excluded_names, cross_media_item, merge_cards,
-        card_key, _AppleArtwork, synopsis_is_film_subject, playlist_focus_ids, is_playlist_focus_card, rank_playlist_focus)
+        card_key, _AppleArtwork, synopsis_is_film_subject, playlist_focus_ids, is_playlist_focus_card, rank_playlist_focus,
+        filter_watch_relevance, watch_relevance_kind, watch_priority)
     from apple_read_pilot import PILOT_SUBJECTS, book_card, is_pilot_link, read_subjects, read_query, rank_read_cards
 
 try:
@@ -178,7 +180,7 @@ def fetch_tv(country, ident):
             "regionalEvidence":"LOCAL_TV_PRODUCT_PAGE"}
 
 WATCH_DISCOVERY_VERSION = 2
-WATCH_ROLLOUT_POSTS = {"3469800381023921396", "7926973378583288561", "2984808427202524265"}
+WATCH_ROLLOUT_POSTS = {"3469800381023921396", "7926973378583288561", "2984808427202524265", "5772372457744582490"}
 
 def film_evidence(row, name):
     """Only explicit subject or performer evidence, never soundtrack mentions."""
@@ -242,11 +244,12 @@ class Catalogue:
                 result.append({k:(v[:6000] if isinstance(v,str) and k in {"description","longDescription"} else v) for k,v in row.items() if k in fields})
             return result
         if cache_query:
-            return self.cached(key,query)
+            return self.cached(key,query,positive_days=30,empty_days=14) if (
+                params.get("entity")=="musicVideo" or film_subject is not None) else self.cached(key,query)
         rows=self.cached(key,query)
         self.state.pop(key,None)
         return rows
-    def cached(self,key,fn):
+    def cached(self,key,fn,positive_days=14,empty_days=2):
         entry=self.state.get(key,{})
         if entry.get("expires",0)>self.now:
             return entry["value"]
@@ -259,7 +262,7 @@ class Catalogue:
             if "value" in entry and entry["expires"]+7*DAY>self.now:
                 return entry["value"]
             raise Deferred(str(exc)) from exc
-        self.state[key]={"expires":self.now+(14 if value else 2)*DAY,"value":value}
+        self.state[key]={"expires":self.now+(positive_days if value else empty_days)*DAY,"value":value}
         return value
     def lookup(self,country,ids):
         result={}
@@ -638,8 +641,11 @@ def seed_artist_watch(payloads,cache,budget,ranked=None,countries=COUNTRIES):
     start=cache.remaining
     # Missing queries first, recent articles and repeated artists next.
     # Rotate query types/countries through equal-priority jobs.
+    # Complete a bounded artist/country group before advancing, instead of
+    # spreading one request across hundreds of artists and leaving them partial.
+    # Retain recent/repeated-artist prioritization and prefer absent to expired.
     pending=sorted(specs.items(),key=lambda kv:(bool(cache.state.get(kv[0],{}).get("expires")),
-                   kv[1][3]//50,-kv[1][2],kv[1][4],kv[1][3],kv[0]))
+                   kv[1][3]//50,-kv[1][2],kv[1][3],kv[1][0],kv[1][4],kv[0]))
     for key,(country,spec,_,_,_) in pending:
         if start-cache.remaining>=budget or cache.remaining<=0: break
         entry=cache.state.get(key,{})
@@ -653,15 +659,57 @@ def seed_artist_watch(payloads,cache,budget,ranked=None,countries=COUNTRIES):
     return start-cache.remaining
 
 def rank_watch(payload,cards):
-    """Require evidence beyond shared genre for a named musical subject."""
+    """Rank verified direct/related/fallback evidence before incidental credits."""
     french={raw_id(c) for g in payload.get("categories",[]) if g["category"]=="WATCH" for c in g["items"]}
-    if watch_artists(payload):
-        cards=[c for c in cards if not any(c.get(field)=="GENRE_ARTIST_FILM" for field in ("discoverySource","recommendationProvenance"))]
+    cards=filter_watch_relevance(payload,cards)
     def rank(c):
-        return (0 if c.get("relevanceTier")=="DIRECT" else 1 if c.get("discoverySource")=="REPERTOIRE_ARTIST" else 2,
-                -float(c.get("relevanceScore") or 0),
+        return (watch_priority(c),-float(c.get("relevanceScore") or 0),
                 not (c.get("regionalDiscovery")=="ARTIST_CATALOGUE" and raw_id(c) not in french))
     return merge_cards(sorted(cards,key=rank))
+
+
+def local_watch_fallback(payload,country,catalogue):
+    """Reuse only currently region-verified fallback products; never rewrite URLs."""
+    candidates=[c for g in payload.get("categories",[]) if g["category"]=="WATCH"
+                for c in g["items"] if watch_relevance_kind(c) in {"genre","related"}]
+    candidates=filter_watch_relevance(payload,candidates)
+    lookup=catalogue.lookup(country,[i for c in candidates if (i:=raw_id(c)) and i.isdigit()])
+    rows=[]
+    for c in candidates:
+        ident=raw_id(c)
+        if not ident: continue
+        if ident.isdigit():
+            row=lookup.get(ident)
+            card=regional_card(row,country,"WATCH",media_kind(c,"WATCH"),c) if row else None
+        else:
+            local=catalogue.film(country,ident)
+            card=dict(c,**local) if local else None
+        if card: rows.append(card)
+    return rows
+
+def seed_watch_fallback(payloads,cache,budget,countries=COUNTRIES):
+    """Share a bounded film-verification budget for genre-only articles."""
+    from collections import Counter
+    counts=Counter()
+    for pid,p in payloads.items():
+        candidates=[c for g in p.get("categories",[]) if g["category"]=="WATCH" for c in g["items"]]
+        candidates=filter_watch_relevance(p,candidates)
+        if any(watch_relevance_kind(c) in {"direct","repertoire"} for c in candidates): continue
+        for c in candidates:
+            if watch_relevance_kind(c) not in {"genre","related"}: continue
+            ident=raw_id(c)
+            if not ident or not ident.startswith("umc."): continue
+            for country in countries:
+                key=country+"|tv|"+ident
+                if cache.state.get(key,{}).get("expires",0)<=cache.now:
+                    counts[country,ident]+=10 if pid in WATCH_ROLLOUT_POSTS else 1
+    start=cache.remaining
+    for (country,ident),_ in counts.most_common():
+        if start-cache.remaining>=budget or cache.remaining<=0: break
+        try: cache.film(country,ident)
+        except Deferred: continue
+    return start-cache.remaining
+
 
 def publish_artist_watch(payloads,jobs,cache,target,now,countries=COUNTRIES):
     """Fan out cached artist discoveries without invalidating existing shelves."""
@@ -686,7 +734,7 @@ def publish_artist_watch(payloads,jobs,cache,target,now,countries=COUNTRIES):
             try:
                 prior=json.JSONDecoder().raw_decode(path.read_text(encoding="utf-8").split("window.__eeAppleRegionalReceive(",1)[1])[0]
             except (OSError,ValueError,IndexError):
-                if not fresh: continue
+                if not fresh and not local_watch_fallback(p,country,cached): continue
                 prior=build_overlay(p,country,cached)
                 prior["regionalAvailability"]="CATALOGUE_VERIFIED_PARTIAL"
             if editorial_subject_fingerprint(prior)!=editorial_subject_fingerprint(p): continue
@@ -694,6 +742,8 @@ def publish_artist_watch(payloads,jobs,cache,target,now,countries=COUNTRIES):
             # Don't discard previously verified products on a partial query
             # or transient failure. Full article rebuild handles availability.
             rows=rank_watch(p,merge_cards(old,fresh))
+            if not any(watch_relevance_kind(c) in {"direct","repertoire"} for c in rows):
+                rows=rank_watch(p,merge_cards(rows,local_watch_fallback(p,country,cached)))
             groups=[g for g in prior["categories"] if g["category"]!="WATCH"]
             if rows: groups.append({"category":"WATCH","items":rows})
             groups.sort(key=lambda g:("LISTEN","WATCH","READ").index(g["category"]))
@@ -717,6 +767,7 @@ def build_overlay(payload,country,catalogue,read_cached_only=False):
     exclusions=article_excluded_names(pid)
     ids={n:a for n,a in ids.items() if normalize(n) not in exclusions}
     existing={g["category"]:g["items"] for g in payload.get("categories",[])}
+    existing["WATCH"]=filter_watch_relevance(payload,existing.get("WATCH",[]))
     numeric=[ident for cat,cards in existing.items() if cat!="READ" for c in cards if c.get("discoverySource")!=THEME_SOURCE and (ident:=raw_id(c)) and ident.isdigit()]
     linked=(payload.get("identity") or {}).get("linkedAlbumIds",{})
     numeric.extend(i for i in linked if str(i).isdigit())
@@ -726,7 +777,6 @@ def build_overlay(payload,country,catalogue,read_cached_only=False):
     for cat in ("LISTEN","WATCH"):
         for card in existing.get(cat,[]):
             if card.get("discoverySource")==THEME_SOURCE: continue
-            if cat=="WATCH" and watch_artists(payload) and any(card.get(field)=="GENRE_ARTIST_FILM" for field in ("discoverySource","recommendationProvenance")): continue
             ident=raw_id(card)
             if not ident: continue
             if ident.isdigit() and localized.get(ident):
@@ -940,9 +990,10 @@ def run(proof,max_requests=100,max_posts=100):
     # lookups finish. Share batches across articles and preserve half the
     # network budget for complete overlays, including independent discovery.
     theme_seed_requests=seed_regional_themes(payloads,cache,max_requests//10)
-    film_seed_requests=seed_artist_watch(payloads,cache,max_requests//4,ranked)
+    film_seed_requests=seed_artist_watch(payloads,cache,max_requests//3,ranked)
+    fallback_seed_requests=seed_watch_fallback(payloads,cache,max_requests//12)
     book_seed_requests=seed_regional_books(payloads,cache,max_requests//8)
-    seed_requests=theme_seed_requests+film_seed_requests+book_seed_requests+seed_regional_products(payloads,jobs,cache,max_requests//2-theme_seed_requests-film_seed_requests-book_seed_requests)
+    seed_requests=theme_seed_requests+film_seed_requests+fallback_seed_requests+book_seed_requests+seed_regional_products(payloads,jobs,cache,max_requests//12)
     completed=0
     for _,_,_,_,key,pid,country,fp in work:
         if completed>=max_posts or cache.remaining<=0: break
