@@ -58,7 +58,7 @@ def build(proof, now=None):
             if pid not in rows or str(p.get("storefront","")).lower()!=country: continue
             status="partial" if p.get("regionalAvailability")=="CATALOGUE_VERIFIED_PARTIAL" else "complete"
             rows[pid]["stores"][country]=snapshot(p,status)
-    totals={country:{"published":0,"partial":0,"complete":0,"identity only":0,"pending":0,"readArticles":0,"cards":[0,0,0]} for country in COUNTRIES}
+    totals={country:{"published":0,"partial":0,"complete":0,"identity only":0,"pending":0,"readArticles":0,"watchArticles":0,"cards":[0,0,0]} for country in COUNTRIES}
     events=[]
     for pid,row in rows.items():
         prev=prior.get(pid,{}).get("stores",{})
@@ -75,6 +75,7 @@ def build(proof, now=None):
             t=totals[country]
             t[item["status"]]+=1
             t["readArticles"]+=int(item["counts"][2]>0)
+            t["watchArticles"]+=int(item["counts"][1]>0)
             t["cards"]=[a+b for a,b in zip(t["cards"],item["counts"])]
     # READ queue counters represent searches, not products or article count.
     read={}
@@ -119,3 +120,4 @@ def main():
     print("Dashboard:",result["articleCount"],"articles,",len(result["history"]),"recent changes")
 
 if __name__=="__main__": main()
+

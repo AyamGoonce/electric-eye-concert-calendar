@@ -245,6 +245,85 @@ class StorefrontTests(unittest.TestCase):
             self.assertEqual(cache.remaining,0)
             self.assertEqual(publish_completed_read({"123":p},jobs,cache,target,10,countries=("us",)),0)
 
+    def test_watch_queue_completes_shared_artist_and_fans_out_regional_only_products(self):
+        from scripts.apple_storefronts import seed_artist_watch, publish_artist_watch, watch_coverage, write_overlay
+        p=payload()
+        p["postId"]="123"
+        q=dict(p,postId="456")
+        calls=[]
+        def fetch(url):
+            params=parse_qs(urlsplit(url).query)
+            calls.append(params)
+            if params.get("entity")==["musicVideo"]:
+                if "id" in params:
+                    return [video(21),video(22),video(23)]
+                return [video(24),video(99,aid="999"),video(98,country="fr")]
+            if params.get("term")==["Madonna concert"]:
+                return [{"kind":"feature-movie","trackId":555,"trackName":"Madonna Live",
+                         "artistName":"Director","trackViewUrl":"https://itunes.apple.com/us/movie/id555",
+                         "artworkUrl100":ART,"longDescription":"Madonna performs live in concert."}]
+            return []
+        cache=Catalogue({},fetch=fetch,now=10,max_requests=20)
+        payloads={"123":p,"456":q}
+        self.assertEqual(seed_artist_watch(payloads,cache,10,countries=("us",)),4)
+        self.assertEqual(len(calls),4)
+        self.assertEqual(watch_coverage(p,"us",cache),(4,4))
+        self.assertEqual(seed_artist_watch(payloads,cache,10,countries=("us",)),0)
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp)
+            jobs={}
+            for pid in payloads:
+                old=dict(payloads[pid],storefront="US",categories=[{"category":"WATCH","items":[
+                    {"stableId":"88","title":"Genre peer","creator":"Unrelated artist",
+                     "url":"https://tv.apple.com/us/movie/id88","storefront":"US",
+                     "discoverySource":"GENRE_ARTIST_FILM","relevanceTier":"CLOSELY_RELATED"}]}])
+                write_overlay(target/"us"/(pid+".js"),old)
+            changed,metrics=publish_artist_watch(payloads,jobs,cache,target,10,("us",))
+            self.assertEqual(changed,2)
+            self.assertEqual(metrics["us"]["complete"],2)
+            self.assertEqual(metrics["us"]["regionalNewProducts"],10)
+            for pid in payloads:
+                raw=(target/"us"/(pid+".js")).read_text().split("window.__eeAppleRegionalReceive(",1)[1]
+                updated=json.JSONDecoder().raw_decode(raw)[0]
+                watch=next(g["items"] for g in updated["categories"] if g["category"]=="WATCH")
+                self.assertEqual({i["stableId"] for i in watch},{"21","22","23","24","555"})
+                self.assertNotIn("fingerprint",jobs["us|"+pid])
+            self.assertEqual(len(calls),4)
+            self.assertEqual(publish_artist_watch(payloads,jobs,cache,target,11,("us",))[0],0)
+
+    def test_watch_pending_is_not_verified_empty(self):
+        from scripts.apple_storefronts import seed_artist_watch, publish_artist_watch
+        p=payload()
+        def fail(url):
+            raise OSError("Temporary")
+        c=Catalogue({},fetch=fail,now=10,max_requests=20)
+        seed_artist_watch({p["postId"]:p},c,4,countries=("us",))
+        with tempfile.TemporaryDirectory() as tmp:
+            changed,metrics=publish_artist_watch({p["postId"]:p},{},c,Path(tmp),10,("us",))
+            self.assertEqual(changed,0)
+            self.assertEqual(metrics["us"]["pending"],1)
+            self.assertEqual(metrics["us"]["verifiedEmpty"],0)
+        self.assertEqual(seed_artist_watch({p["postId"]:p},c,4,countries=("us",)),0)
+
+    def test_french_final_gate_removes_genre_only_films_from_named_artist(self):
+        from scripts.apple_index_recovery import filter_structural_genre_fallback
+        p=payload()
+        p["categories"].append({"category":"WATCH","items":[
+            {"title":"Genre-only film","discoverySource":"GENRE_ARTIST_FILM"},
+            {"title":"Artist film","discoverySource":"VERIFIED_FILM_SUBJECT"}]})
+        updated=filter_structural_genre_fallback(p)
+        self.assertEqual(updated["categories"][-1]["items"],[{"title":"Artist film","discoverySource":"VERIFIED_FILM_SUBJECT"}])
+        self.assertEqual(updated["categories"][0],p["categories"][0])
+
+    def test_regional_novel_direct_titles_rank_above_equal_score_french_titles(self):
+        from scripts.apple_storefronts import rank_watch
+        p=payload()
+        shared={"canonicalAppleUrl":"https://music.apple.com/fr/music-video/21","relevanceTier":"DIRECT","relevanceScore":99}
+        p["categories"].append({"category":"WATCH","items":[shared]})
+        regional=dict(shared,canonicalAppleUrl="https://music.apple.com/us/music-video/22",regionalDiscovery="ARTIST_CATALOGUE")
+        shared=dict(shared,canonicalAppleUrl="https://music.apple.com/us/music-video/21")
+        self.assertEqual(rank_watch(p,[shared,regional]),[regional,shared])
+
     def test_browser_detection_and_payload_integrity(self):
         source=Path(__file__).resolve().parents[1]/"storefront/client.js"
         js="""const assert=require('assert');const a=require(process.argv[1]);
@@ -264,3 +343,4 @@ assert(!a.validOverlay(p,'us','123'));
         subprocess.run(["node","-e",js,str(source)],check=True)
 
 if __name__=="__main__": unittest.main()
+

@@ -177,14 +177,48 @@ def fetch_tv(country, ident):
             "artworkUrl":parser.image,"storefront":country.upper(),"price":None,
             "regionalEvidence":"LOCAL_TV_PRODUCT_PAGE"}
 
+WATCH_DISCOVERY_VERSION = 2
+WATCH_ROLLOUT_POSTS = {"3469800381023921396", "7926973378583288561", "2984808427202524265"}
+
+def film_evidence(row, name):
+    """Only explicit subject or performer evidence, never soundtrack mentions."""
+    desc = row.get("longDescription") or row.get("description") or ""
+    if synopsis_is_film_subject(name, desc):
+        evidence = cross_media_item(row, name, "movie")
+        if evidence and evidence.get("relevanceTier") == "DIRECT":
+            return evidence
+    # Concert films often describe a performance rather than a documentary
+    # subject. Require the exact artist credit in the title AND an explicit
+    # artist-as-performer relationship in the synopsis.
+    key = normalize(name)
+    if not key or len(key) < 4:
+        return None
+    n = r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])"
+    title = normalize(row.get("trackName"))
+    body = normalize(desc)
+    performance = r"(?:perform(?:s|ed|ing)?|plays?|live in concert|live on stage|concert performance|en concert|sur scene)"
+    if (re.search(n,title) and
+        (re.search(n+r" (?:\w+ ){0,3}"+performance,body) or
+         re.search(r"(?:concert|performance|concert film) (?:by|of|from|de) "+n,body))):
+        evidence = cross_media_item(row,name,"movie") or {}
+        return dict(evidence, creator=name, filmSubjectArtist=name, relevanceTier="DIRECT",
+                    relevanceScore=116, relevanceReason="Concert performance — "+name,
+                    discoverySource="VERIFIED_FILM_SUBJECT")
+    return None
+
+def query_key(country, endpoint, params, artist_id=None, film_subject=None):
+    key="|".join([country,endpoint,urllib.parse.urlencode(sorted(params.items())),artist_id or ""])
+    if params.get("media")=="movie":
+        key+="|subject-v2" if film_subject is None else "|watch-v2|"+film_subject
+    if params.get("media") in {"ebook","audiobook"}: key+="|read-v3"
+    return key
+
 class Catalogue:
     def __init__(self,state, fetch=fetch_json, tv=fetch_tv, max_requests=100, now=None):
         self.state=state;self.fetch=fetch;self.tv=tv;self.remaining=max_requests
         self.now=int(time.time()) if now is None else now
-    def request(self,country,endpoint,params,artist_id=None,cache_query=True):
-        key="|".join([country,endpoint,urllib.parse.urlencode(sorted(params.items())),artist_id or ""])
-        if params.get("media")=="movie": key+="|subject-v2"
-        if params.get("media") in {"ebook","audiobook"}: key+="|read-v3"
+    def request(self,country,endpoint,params,artist_id=None,cache_query=True,film_subject=None):
+        key=query_key(country,endpoint,params,artist_id,film_subject)
         def query():
             rows=self.fetch("https://itunes.apple.com/"+endpoint+"?"+urllib.parse.urlencode(dict(params,country=country)))
             result=[]
@@ -194,7 +228,10 @@ class Catalogue:
             for row in rows:
                 if not isinstance(row,dict): continue
                 if artist_id and str(row.get("artistId"))!=artist_id: continue
-                if params.get("media")=="movie" and not synopsis_is_film_subject(params["term"],row.get("longDescription") or row.get("description") or ""): continue
+                if params.get("media")=="movie":
+                    if film_subject is not None:
+                        if not film_evidence(row,film_subject): continue
+                    elif not synopsis_is_film_subject(params["term"],row.get("longDescription") or row.get("description") or ""): continue
                 if not local_product(row_url(row),country,row_id(row)): continue
                 if params.get("media") in {"ebook","audiobook"}:
                     term=params["term"]
@@ -340,7 +377,7 @@ def seed_repertoire_films(payloads, cache, budget, countries=COUNTRIES):
             if used>=budget or cache.remaining<=0: return used
             before=cache.remaining
             try:
-                cache.request(country,"search",{"term":name,"media":"movie","entity":"movie","limit":200})
+                cache.request(country,"search",{"term":name,"media":"movie","entity":"movie","limit":200},film_subject=name)
             except Deferred as exc:
                 print("Regional repertoire film search deferred",country,name,str(exc)[:180])
             used+=before-cache.remaining
@@ -521,7 +558,7 @@ def publish_cached_coverage(payloads,jobs,cache,target,now,countries=COUNTRIES):
                 old={k:v for k,v in old.items() if not k.startswith("partial")}
                 jobs[key]=old
             repertoire=(p.get("identity") or {}).get("repertoireArtistIds",{})
-            local_films=any(cached.request(country,"search",{"term":name,"media":"movie","entity":"movie","limit":200})
+            local_films=any(cached.request(country,"search",{"term":name,"media":"movie","entity":"movie","limit":200},film_subject=name)
                             for name in set(repertoire) | set(verified_artist_ids(p)))
             if not (ids & available[country]) and not local_films and not regional_read_cards(p,country,cached) and not collect_themes(p,country,lambda *args:theme_lookup(cache,*args,cached_only=True)): continue
             overlay=build_overlay(p,country,cached)
@@ -535,6 +572,144 @@ def publish_cached_coverage(payloads,jobs,cache,target,now,countries=COUNTRIES):
             count+=1
     return count
 
+
+def watch_artists(payload):
+    pid=str(payload["postId"])
+    ids=verified_artist_ids(payload)
+    subject=payload.get("subject") or {}
+    playlist=bool(subject.get("playlistArtists") or "playlist" in normalize(subject.get("title") or payload.get("title")) or "fridays-playlist" in str(payload.get("url") or ""))
+    focus=playlist_focus_ids(payload)
+    candidates=focus if playlist else {**(payload.get("identity") or {}).get("repertoireArtistIds",{}), **ids}
+    return {name:str(aid) for name,aid in candidates.items()
+            if normalize(name) not in article_excluded_names(pid) and str(aid).isdigit()}
+
+def watch_queries(name, aid):
+    # Always do both video discovery methods; a nonempty ID lookup is not
+    # proof that the search catalogue contains no additional music videos.
+    yield "lookup", {"id":aid,"entity":"musicVideo","limit":200}, aid, None
+    yield "search", {"term":name,"media":"music","entity":"musicVideo","limit":200}, aid, None
+    for term in (name, name+" concert"):
+        yield "search", {"term":term,"media":"movie","entity":"movie","limit":200}, None, name
+
+def watch_discovery(payload,country,catalogue):
+    ids=verified_artist_ids(payload)
+    cards=[]
+    for name,aid in watch_artists(payload).items():
+        related=name not in ids
+        relation = {"relevanceTier":"CLOSELY_RELATED","relevanceScore":85,
+                    "relevanceReason":"Repertoire performed by the article artist.",
+                    "relationshipContext":"Repertoire performed by the article artist — "+name,
+                    "discoverySource":"REPERTOIRE_ARTIST","recommendationProvenance":"REPERTOIRE_ARTIST"} if related else {}
+        for endpoint,params,artist_id,film_subject in watch_queries(name,aid):
+            for row in catalogue.request(country,endpoint,params,artist_id=artist_id,film_subject=film_subject):
+                if film_subject:
+                    evidence=film_evidence(row,name)
+                    card=regional_card(row,country,"WATCH","feature-movie",evidence) if evidence else None
+                else:
+                    if str(row.get("artistId"))!=aid or catalogue_name_key(row.get("artistName"))!=catalogue_name_key(name): continue
+                    card=regional_card(row,country,"WATCH","music-video")
+                    if card:
+                        card.update(relevanceTier="DIRECT",relevanceScore=99,relevanceReason="Official release by the verified article artist.",relationshipContext="Official release by "+name)
+                if card:
+                    card.update(relation, regionalDiscovery="ARTIST_CATALOGUE")
+                    cards.append(card)
+    return merge_cards(cards)
+
+def watch_coverage(payload,country,cache):
+    specs={(query_key(country,*spec[:3],film_subject=spec[3]))
+           for name,aid in watch_artists(payload).items() for spec in watch_queries(name,aid)}
+    checked=sum(cache.state.get(key,{}).get("expires",0)>cache.now for key in specs)
+    return checked,len(specs)
+
+def seed_artist_watch(payloads,cache,budget,ranked=None,countries=COUNTRIES):
+    """Demand-ranked queue of unique artist-country queries, not article jobs."""
+    ranked=ranked or {}
+    specs={}
+    for pid,p in payloads.items():
+        for name,aid in watch_artists(p).items():
+            for country in countries:
+                for order,spec in enumerate(watch_queries(name,aid)):
+                    endpoint,params,artist_id,film_subject=spec
+                    key=query_key(country,endpoint,params,artist_id,film_subject)
+                    if key not in specs:
+                        specs[key]=[country,spec,0,10**9,order]
+                    specs[key][2]+=1
+                    specs[key][3]=min(specs[key][3],(-50 if pid in WATCH_ROLLOUT_POSTS else ranked.get(pid,10**9)))
+    start=cache.remaining
+    # Missing queries first, recent articles and repeated artists next.
+    # Rotate query types/countries through equal-priority jobs.
+    pending=sorted(specs.items(),key=lambda kv:(bool(cache.state.get(kv[0],{}).get("expires")),
+                   kv[1][3]//50,-kv[1][2],kv[1][4],kv[1][3],kv[0]))
+    for key,(country,spec,_,_,_) in pending:
+        if start-cache.remaining>=budget or cache.remaining<=0: break
+        entry=cache.state.get(key,{})
+        if max(entry.get("expires",0),entry.get("retryAt",0))>cache.now: continue
+        endpoint,params,artist_id,film_subject=spec
+        try:
+            cache.request(country,endpoint,params,artist_id=artist_id,film_subject=film_subject)
+        except Deferred as exc:
+            cache.state[key]=dict(entry,retryAt=cache.now+1800)
+            print("Artist WATCH deferred",country,str(exc)[:180])
+    return start-cache.remaining
+
+def rank_watch(payload,cards):
+    """Require evidence beyond shared genre for a named musical subject."""
+    french={raw_id(c) for g in payload.get("categories",[]) if g["category"]=="WATCH" for c in g["items"]}
+    if watch_artists(payload):
+        cards=[c for c in cards if not any(c.get(field)=="GENRE_ARTIST_FILM" for field in ("discoverySource","recommendationProvenance"))]
+    def rank(c):
+        return (0 if c.get("relevanceTier")=="DIRECT" else 1 if c.get("discoverySource")=="REPERTOIRE_ARTIST" else 2,
+                -float(c.get("relevanceScore") or 0),
+                not (c.get("regionalDiscovery")=="ARTIST_CATALOGUE" and raw_id(c) not in french))
+    return merge_cards(sorted(cards,key=rank))
+
+def publish_artist_watch(payloads,jobs,cache,target,now,countries=COUNTRIES):
+    """Fan out cached artist discoveries without invalidating existing shelves."""
+    cached=CachedRegionalCatalogue(cache.state,now)
+    changed=0
+    metrics={}
+    for country in countries:
+        counts={"complete":0,"partial":0,"pending":0,"verifiedEmpty":0,"regionalNewProducts":0}
+        for pid,p in payloads.items():
+            checked,total=watch_coverage(p,country,cache)
+            if not total: continue
+            status="complete" if checked==total else "partial" if checked else "pending"
+            counts[status]+=1
+            fresh=watch_discovery(p,country,cached) if checked else []
+            if status=="complete" and not fresh: counts["verifiedEmpty"]+=1
+            fr={raw_id(c) for g in p.get("categories",[]) if g["category"]=="WATCH" for c in g["items"]}
+            counts["regionalNewProducts"]+=sum(raw_id(c) not in fr for c in fresh)
+            key=country+"|"+pid
+            job=jobs.get(key,{})
+            if job.get("identityRepairPending"): continue
+            path=target/country/(pid+".js")
+            try:
+                prior=json.JSONDecoder().raw_decode(path.read_text(encoding="utf-8").split("window.__eeAppleRegionalReceive(",1)[1])[0]
+            except (OSError,ValueError,IndexError):
+                if not fresh: continue
+                prior=build_overlay(p,country,cached)
+                prior["regionalAvailability"]="CATALOGUE_VERIFIED_PARTIAL"
+            if editorial_subject_fingerprint(prior)!=editorial_subject_fingerprint(p): continue
+            old=next((g["items"] for g in prior.get("categories",[]) if g["category"]=="WATCH"),[])
+            # Don't discard previously verified products on a partial query
+            # or transient failure. Full article rebuild handles availability.
+            rows=rank_watch(p,merge_cards(old,fresh))
+            groups=[g for g in prior["categories"] if g["category"]!="WATCH"]
+            if rows: groups.append({"category":"WATCH","items":rows})
+            groups.sort(key=lambda g:("LISTEN","WATCH","READ").index(g["category"]))
+            revised=rank_playlist_focus(dict(prior,categories=groups))
+            if revised==prior and path.exists(): continue
+            revised["generatedAt"]=now
+            write_overlay(path,revised)
+            if job.get("fingerprint"):
+                job["categories"]={g["category"]:len(g["items"]) for g in revised["categories"]}
+            else:
+                job.update(partialCount=sum(len(g["items"]) for g in revised["categories"]),
+                           partialSubjectFingerprint=editorial_subject_fingerprint(p),partialGeneratedAt=now)
+            jobs[key]=job
+            changed+=1
+        metrics[country]=counts
+    return changed,metrics
 
 def build_overlay(payload,country,catalogue,read_cached_only=False):
     pid=str(payload["postId"])
@@ -551,6 +726,7 @@ def build_overlay(payload,country,catalogue,read_cached_only=False):
     for cat in ("LISTEN","WATCH"):
         for card in existing.get(cat,[]):
             if card.get("discoverySource")==THEME_SOURCE: continue
+            if cat=="WATCH" and watch_artists(payload) and any(card.get(field)=="GENRE_ARTIST_FILM" for field in ("discoverySource","recommendationProvenance")): continue
             ident=raw_id(card)
             if not ident: continue
             if ident.isdigit() and localized.get(ident):
@@ -587,7 +763,7 @@ def build_overlay(payload,country,catalogue,read_cached_only=False):
                         "relationshipContext":"Repertoire performed by the article artist — "+name,
                         "discoverySource":"REPERTOIRE_ARTIST","recommendationProvenance":"REPERTOIRE_ARTIST"} if related else {}
             direct={"LISTEN":[],"WATCH":[]}
-            for cat,entity,expected in (("LISTEN","album","album"),("WATCH","musicVideo","music-video")):
+            for cat,entity,expected in (("LISTEN","album","album"),):
                 rows=catalogue.request(country,"lookup",{"id":aid,"entity":entity,"limit":200},artist_id=aid)
                 for row in rows:
                     if str(row.get("artistId"))!=aid or catalogue_name_key(row.get("artistName"))!=catalogue_name_key(name): continue
@@ -609,21 +785,14 @@ def build_overlay(payload,country,catalogue,read_cached_only=False):
                 direct_existing=[c for c in out[cat] if c.get("relevanceTier")=="DIRECT"]
                 rest=[c for c in out[cat] if c not in direct_existing]
                 out[cat]=merge_cards(direct_existing,direct[cat],rest)
-            # Direct film subject only for novel locale discovery; looser relationships need graph evidence.
-            for row in catalogue.request(country,"search",{"term":name,"media":"movie","entity":"movie","limit":200}):
-                desc=row.get("longDescription") or row.get("description") or ""
-                if not synopsis_is_film_subject(name,desc): continue
-                evidence=cross_media_item(row,name,"movie")
-                if not evidence or evidence.get("relevanceTier")!="DIRECT": continue
-                card=regional_card(row,country,"WATCH","feature-movie",evidence)
-                if card: out["WATCH"].append(dict(card,**relation))
+    out["WATCH"]=rank_watch(payload,merge_cards(out["WATCH"],watch_discovery(payload,country,catalogue)))
     book_catalogue=CachedRegionalCatalogue(catalogue.state,catalogue.now) if read_cached_only else catalogue
     out["READ"]=regional_read_cards(payload,country,book_catalogue)
     for cat in ("LISTEN","WATCH"):
         if any(c.get("discoverySource")=="REPERTOIRE_ARTIST" for c in out[cat]):
             out[cat]=[c for c in out[cat] if c.get("discoverySource")!="GENRE_ARTIST_FILM"]
-        out[cat].sort(key=lambda c:(0 if c.get("relevanceTier")=="DIRECT" else 1 if c.get("discoverySource")=="REPERTOIRE_ARTIST" else 2,
-                                  cat=="WATCH" and media_kind(c,"WATCH")!="feature-movie"))
+        if cat=="LISTEN":
+            out[cat].sort(key=lambda c:(0 if c.get("relevanceTier")=="DIRECT" else 1 if c.get("discoverySource")=="REPERTOIRE_ARTIST" else 2))
     groups=[{"category":cat,"items":merge_cards(cards)} for cat,cards in out.items() if cards]
     overlay={"schemaVersion":1,"storefrontVersion":VERSION,"postId":pid,"storefront":country.upper(),
             "subject":subject,"identity":payload.get("identity",{}),"categories":groups,
@@ -771,7 +940,7 @@ def run(proof,max_requests=100,max_posts=100):
     # lookups finish. Share batches across articles and preserve half the
     # network budget for complete overlays, including independent discovery.
     theme_seed_requests=seed_regional_themes(payloads,cache,max_requests//10)
-    film_seed_requests=seed_repertoire_films(payloads,cache,max_requests//8)
+    film_seed_requests=seed_artist_watch(payloads,cache,max_requests//4,ranked)
     book_seed_requests=seed_regional_books(payloads,cache,max_requests//8)
     seed_requests=theme_seed_requests+film_seed_requests+book_seed_requests+seed_regional_products(payloads,jobs,cache,max_requests//2-theme_seed_requests-film_seed_requests-book_seed_requests)
     completed=0
@@ -805,6 +974,8 @@ def run(proof,max_requests=100,max_posts=100):
         completed+=1
         print("Storefront",country,pid,jobs[key]["categories"])
     partial_written=publish_cached_coverage(payloads,jobs,cache,target,now)
+    watch_written,watch_metrics=publish_artist_watch(payloads,jobs,cache,target,now)
+    print("Artist WATCH catalogue fanout:",watch_written)
     print("Completed overlays enriched with READ:",publish_completed_read(payloads,jobs,cache,target,now))
     print("Regional thematic updates:",publish_regional_themes(payloads,jobs,cache,target,now))
     print("Regional playlist subject updates:",publish_cached_playlist_focus(payloads,jobs,cache,target,now))
@@ -821,12 +992,12 @@ def run(proof,max_requests=100,max_posts=100):
             (target/country/(pid+".js")).unlink(missing_ok=True)
     # Prune expired query results; compressed cache is never visitor data.
     for key in list(queries):
-        if queries[key].get("expires",0)+7*DAY<now: queries.pop(key)
+        if max(queries[key].get("expires",0),queries[key].get("retryAt",0))+7*DAY<now: queries.pop(key)
     target.mkdir(parents=True,exist_ok=True)
     tmp=state_path.with_suffix(".tmp")
     tmp.write_bytes(gzip.compress(json.dumps(state,ensure_ascii=False,separators=(",",":")).encode(),mtime=0))
     tmp.replace(state_path)
-    write_json(target/"manifest.json",{"version":VERSION,"countries":list(COUNTRIES),"updatedAt":now,"completed":sum(bool(v.get("fingerprint")) for v in jobs.values()),"pending":len(work)-completed,"partial":sum(bool(v.get("partialCount")) and (not v.get("fingerprint") or v.get("identityRepairPending")) for v in jobs.values())})
+    write_json(target/"manifest.json",{"version":VERSION,"countries":list(COUNTRIES),"updatedAt":now,"watchDiscoveryVersion":WATCH_DISCOVERY_VERSION,"watchDiscovery":watch_metrics,"completed":sum(bool(v.get("fingerprint")) for v in jobs.values()),"pending":len(work)-completed,"partial":sum(bool(v.get("partialCount")) and (not v.get("fingerprint") or v.get("identityRepairPending")) for v in jobs.values())})
     print(json.dumps({"completed":completed,"partialWritten":partial_written,"seedRequests":seed_requests,"requests":max_requests-cache.remaining,"pending":len(work)-completed}))
 
 if __name__=="__main__":
@@ -836,3 +1007,4 @@ if __name__=="__main__":
     parser.add_argument("--max-posts",type=int,default=100)
     args=parser.parse_args()
     run(args.proof,args.max_requests,args.max_posts)
+

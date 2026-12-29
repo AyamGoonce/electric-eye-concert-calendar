@@ -1754,7 +1754,25 @@ def reviewed_theme_payloads(best, state, *, fetch=get_text, now=None, exclusive_
 
 
 def filter_structural_genre_fallback(payload):
-    """Do not recommend genre neighbours from unverified film/movie pseudo-artists."""
+    """Suppress structural genre errors and weak artist-only WATCH fallback."""
+    # A shared genre is not evidence that an artist appears in a film.
+    # Preserve genuine themed articles and unfocused tracklist playlists.
+    subject = payload.get("subject") or {}
+    if verified_artist_ids(payload) and (not subject.get("playlistArtists") or playlist_focus_ids(payload)):
+        revised = []
+        changed = False
+        for group in payload.get("categories", []):
+            items = group.get("items", [])
+            if group.get("category") == "WATCH":
+                kept = [i for i in items if not any(i.get(field) == "GENRE_ARTIST_FILM"
+                        for field in ("discoverySource", "recommendationProvenance"))]
+                changed |= kept != items
+                if kept:
+                    revised.append(dict(group, items=kept))
+            else:
+                revised.append(group)
+        if changed:
+            payload = dict(payload, categories=revised)
     names = {normalize(n) for n in (payload.get("subject") or {}).get("primaryArtists", [])}
     if not names or not names <= {"film", "movie", "movies", "films", "cinema", "soundtrack"}:
         return payload

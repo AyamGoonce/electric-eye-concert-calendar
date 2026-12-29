@@ -13,6 +13,7 @@ class ProgressTests(unittest.TestCase):
             save()
             one=build(proof,"2026-01-01T00:00:00Z")
             self.assertEqual(one["history"],[])
+            self.assertEqual(one["totals"]["fr"]["watchArticles"],0)
             (proof/"apple-progress.json").write_text(json.dumps(one))
             p["generatedAt"]="2026-01-02";save()
             two=build(proof,"2026-01-02T00:00:00Z")
@@ -71,3 +72,4 @@ const fetch=async (url,opts)=>{
 """
         subprocess.run(["node","-e",harness+refresh+checks],check=True)
 if __name__=="__main__":unittest.main()
+
