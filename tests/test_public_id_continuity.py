@@ -111,6 +111,33 @@ class PublicIdContinuityTests(unittest.TestCase):
             ),
         )
 
+    def test_manual_flat_bill_correction_keeps_public_id(self):
+        from concert_calendar.manual_events import registry_events, update_registry
+        import json
+        import tempfile
+        from pathlib import Path
+        url = "https://shotgun.live/fr/events/example-concert"
+        fields = {"date": "2027-01-14", "venue": "L'Alimentation Générale",
+                  "city": "Paris", "postcode": "75011", "time": "20:00"}
+        old = update_registry([], "add-or-update", url, {
+            **fields, "artist": "SamSam Soom + Filantes + Capitaine Sky + CERO"
+        }, today=NOW.date())
+        current = update_registry(old, "add-or-update", url, {
+            "artist": "SamSam Soom | Filantes | Capitaine Sky | CERO"
+        }, today=NOW.date())
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "manual_events.json"
+            path.write_text(json.dumps(old), encoding="utf-8")
+            prior = registry_events(path, today=NOW.date())[0]
+            path.write_text(json.dumps(current), encoding="utf-8")
+            revised = registry_events(path, today=NOW.date())[0]
+        self.assert_continuity(prior, revised)
+        public = prepare_upcoming_events([revised], today=NOW.date())[0]
+        self.assertEqual(public["h"], "SamSam Soom")
+        self.assertEqual(public["ch"], ["Filantes", "Capitaine Sky", "CERO"])
+        self.assertEqual(public["o"], [])
+        self.assertEqual(public["t"], url)
+
     def test_venue_alias_change_keeps_public_id(self):
         self.assert_continuity(
             event(
