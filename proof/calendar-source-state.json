@@ -119,7 +119,7 @@
               "JGRREY"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-2-1.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-2-1.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -840,7 +840,7 @@
               "ALEXANDER STEWART"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/12/Event-Grid-Image.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/12/Event-Grid-Image.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -1435,7 +1435,7 @@
               "SLOW FICTION"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1080x1080.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1080x1080.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -1892,15 +1892,16 @@
             "performance_marker": null,
             "performers": null,
             "promoters": [
-              "AEG Presents France"
+              "AEG Presents France",
+              "Supersonic"
             ],
             "raw_title": "Master Peace",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
-            "ticket_url": "https://www.aegpresents.fr/event/master-peace/",
+            "ticket_status": "free",
+            "ticket_url": "https://supersonic-club.fr/evenement/master-peace-23rd-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
           "first_seen": "2026-10-13T17:01:22Z",
@@ -2151,7 +2152,7 @@
             "genres_public": null,
             "headliner": "Loveshy",
             "identity_aliases": [
-              "loveshy"
+              "Loveshy"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-11-15/5ac2aa90-ac02-4579-bd63-aed780b4e802.jpg?rect=0%2C704%2C2832%2C2832",
@@ -2159,9 +2160,10 @@
             "performance_marker": null,
             "performers": null,
             "promoters": [
-              "AEG Presents France"
+              "AEG Presents France",
+              "Supersonic"
             ],
-            "raw_title": "loveshy",
+            "raw_title": "Loveshy",
             "series_name": null,
             "sold_out": true,
             "start_time": "20:30",
@@ -2291,7 +2293,8 @@
             "performance_marker": null,
             "performers": null,
             "promoters": [
-              "AEG Presents France"
+              "AEG Presents France",
+              "Supersonic"
             ],
             "raw_title": "Grade 2",
             "series_name": null,
@@ -2650,7 +2653,8 @@
             "performance_marker": null,
             "performers": null,
             "promoters": [
-              "AEG Presents France"
+              "AEG Presents France",
+              "Supersonic"
             ],
             "raw_title": "Steinza",
             "series_name": null,
@@ -2685,16 +2689,19 @@
             "genre_source": null,
             "genres_public": null,
             "headliner": "Finn Forster",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Finn Forster"
+            ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiLMMnN2DrTJXlp4uy6zfainMW3FWKNpDKL0xKOHXXOCz0b_x2LUGU50I2KbSNm2XxzO0B2xMFi9kbofOOcsEdqVPCzrWzzDh5_aMEtHaNtv9JkGBl8jHzMs9za2B7uiV5HYyCGU_h_1EDAP97kdqo2s_Pbh5JCkwj0p4b0cpRwxFg_Se0isWbtDPrIphs/s72-w640-h426-c-rw/Finn%20Foster300425Le%20Ze%CC%81nithParis%2019_66.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
             "promoters": [
-              "AEG Presents France"
+              "AEG Presents France",
+              "Supersonic"
             ],
-            "raw_title": null,
+            "raw_title": "Finn Forster",
             "series_name": null,
             "sold_out": false,
             "start_time": null,
@@ -4592,7 +4599,9 @@
             "authoritative_billing": false,
             "category": null,
             "city": "Paris",
-            "co_headliners": null,
+            "co_headliners": [
+              "Neon Dreams"
+            ],
             "date": "2027-05-02",
             "department": "75",
             "event_title": null,
@@ -4607,17 +4616,22 @@
             "genres_public": null,
             "headliner": "Booshle G.",
             "identity_aliases": [
-              "Booshle G."
+              "Booshle G.",
+              "Booshle G. + Neon Dreams"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-10-23/b606335d-c91c-4c8e-b31c-52b94d27cade.jpg?rect=0%2C2120%2C5834%2C5834",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
-            "promoters": [
-              "AEG Presents France"
+            "performers": [
+              "Booshle G.",
+              "Neon Dreams"
             ],
-            "raw_title": "Booshle G.",
+            "promoters": [
+              "AEG Presents France",
+              "Supersonic"
+            ],
+            "raw_title": "Booshle G. + Neon Dreams",
             "series_name": null,
             "sold_out": false,
             "start_time": "20:30",
@@ -5691,15 +5705,16 @@
             "performance_marker": null,
             "performers": null,
             "promoters": [
-              "AEG Presents France"
+              "AEG Presents France",
+              "Supersonic"
             ],
             "raw_title": "Esmeralda Road",
             "series_name": null,
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://link.dice.fm/Jb452fe990fb",
+            "ticket_status": "free",
+            "ticket_url": "https://supersonic-club.fr/evenement/esmeralda-road-2nd-jun-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
           "first_seen": "2026-12-01T12:07:53Z",
@@ -6751,7 +6766,7 @@
           "state_identity": "4350ad9c116121227e51d5bc6a2514d6e2bd64590ca033553e6fd772e3174af1"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "AEG Presents France"
     },
     "Accor Arena": {
@@ -11150,7 +11165,7 @@
           "state_identity": "0791fd02308344dabbfbacf0b567a566a1deecb5cb159a64b821dbcd240c2f00"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Accor Arena"
     },
     "Adidas Arena": {
@@ -11987,7 +12002,7 @@
           "state_identity": "b26877f7482ad5bf7258eb8bb88cd47ff5a792218c0125c59796095b7efc2a93"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Adidas Arena"
     },
     "Alhambra": {
@@ -14404,7 +14419,7 @@
           "state_identity": "9aeab491abd48561bf3028e64b027924386b93795c3b6ba7dc003c400559dc69"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Alhambra"
     },
     "Alias Production": {
@@ -14516,23 +14531,28 @@
             "genres_public": null,
             "headliner": "Oscar Lindsey",
             "identity_aliases": [
-              "Oscar Lindsey"
+              "Oscar Lindsey",
+              "Oscar Lindsey + paō"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-10-14/13a570b1-2e0f-4fda-a2e3-2655aa6bbc4c.jpg?rect=743%2C0%2C2433%2C2433",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Oscar Lindsey",
+              "paō"
+            ],
             "promoters": [
-              "Alias Production"
+              "Alias Production",
+              "Supersonic"
             ],
             "raw_title": "Oscar Lindsey + paō",
             "series_name": null,
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://dice.fm/event/6acfbdc7191505000168f8b8",
+            "ticket_status": "free",
+            "ticket_url": "https://supersonic-club.fr/evenement/oscar-lindsey-pa-13th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
           "first_seen": "2026-10-19T18:29:04Z",
@@ -14655,23 +14675,28 @@
             "genres_public": null,
             "headliner": "Girl In The Year Above",
             "identity_aliases": [
-              "Girl In The Year Above"
+              "Girl In The Year Above",
+              "Girl In The Year Above + Markéta Vostrá"
             ],
             "image_source": "DICE",
             "image_url": "https://dice-media.imgix.net/attachments/2026-11-20/abcb8c6e-a825-4914-9d3f-cb9aeeeec5e6.jpg?rect=0%2C1565%2C3822%2C3822",
             "openers": null,
             "performance_marker": null,
-            "performers": null,
+            "performers": [
+              "Girl In The Year Above",
+              "Markéta Vostrá"
+            ],
             "promoters": [
-              "Alias Production"
+              "Alias Production",
+              "Supersonic"
             ],
             "raw_title": "Girl In The Year Above + Markéta Vostrá",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
-            "ticket_url": "https://dice.fm/event/6b0057597fa86a00010dc215",
+            "ticket_status": "free",
+            "ticket_url": "https://supersonic-club.fr/evenement/girl-in-the-year-above-markta-vostr-26th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
           "first_seen": "2026-11-24T16:17:06Z",
@@ -16582,7 +16607,7 @@
           "state_identity": "e9a0fbb1d5985cbb83c6e7dd1b876ee691de0c665b1a510177b4afc96f7c5e7c"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Alias Production"
     },
     "Azimuth Productions": {
@@ -16854,7 +16879,7 @@
           "state_identity": "17257d5ba04f5b94532dec5063cc23b558cc53e5a1c695ea935732b816a38bc5"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Azimuth Productions"
     },
     "Backstage By The Mill": {
@@ -18230,7 +18255,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Backstage By The Mill"
     },
     "Bal Chavaux": {
@@ -18534,10 +18559,10 @@
             ],
             "raw_title": "MATHIEU BOOGAERTS FULL BAND",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "19:30",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://balchavaux.fr/agenda/mathieu-boogaerts-full-band",
             "venue": "Bal Chavaux"
           },
@@ -20203,7 +20228,7 @@
           "state_identity": "b74e7c08910d66cef00d963f1e10c785e0992488601f165f0cc8bdb76000b0d8"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Bal Chavaux"
     },
     "Base Productions": {
@@ -21454,7 +21479,7 @@
           "state_identity": "707e4563cb44d14fd06c83ac37220cad835b0ecb71f20e0bbaf2c790c0ca471b"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Base Productions"
     },
     "Bataclan": {
@@ -23378,7 +23403,7 @@
           "state_identity": "ccfed868c351be14f25c5708f8b73366f0093c0ebf968bda68f3ee71184db23a"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Bataclan"
     },
     "Cabaret Sauvage": {
@@ -24465,7 +24490,7 @@
           "state_identity": "05525e0d8a699def6ccaed0643f5f7b05d7771db9dc3bf66bd7447936d6449c0"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Cabaret Sauvage"
     },
     "Café de la Danse": {
@@ -26030,51 +26055,11 @@
           "state_identity": "7a0d2016f63e2908463b78a0b185ff7a1a3f451a93bfff1f8324f9324da599a9"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Café de la Danse"
     },
     "Casino de Paris": {
       "events": [
-        {
-          "event": {
-            "announced_at": null,
-            "authoritative_billing": false,
-            "category": "concert",
-            "city": "Paris",
-            "co_headliners": null,
-            "date": "2026-12-30",
-            "department": "75",
-            "event_title": null,
-            "event_type": null,
-            "facebook_event_url": null,
-            "festival_name": null,
-            "genre": null,
-            "genre_evidence": [],
-            "genre_method": "artist_mapping",
-            "genre_public": "Chanson Française / Variétés",
-            "genre_source": "Electric Eye editorial classification — established recording artist",
-            "genres_public": null,
-            "headliner": "HENRI DES",
-            "identity_aliases": null,
-            "image_source": "Casino de Paris",
-            "image_url": "https://www.casinodeparis.fr/sites/hubber_site_casinodeparis8/files/styles/vignette_card_image/public/2026-09/1920x1080-henrides-paris.jpg?itok=O-6zbmwK",
-            "openers": null,
-            "performance_marker": null,
-            "performers": null,
-            "promoters": null,
-            "raw_title": null,
-            "series_name": null,
-            "sold_out": false,
-            "start_time": "16:00",
-            "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://www.casinodeparis.fr/fr/Henri-Des-50Eme-Anniversaire-De-La-Petite-Charlotte-29-Et-30-D%C3%A9cembre-2026-Billetterie-Paris",
-            "venue": "Casino de Paris"
-          },
-          "first_seen": "2026-09-23T13:09:44Z",
-          "public_id": "2d78fc5764a0ac27",
-          "state_identity": "2d78fc5764a0ac279923e7c62a35ebec1df27a5830dde1c788d976f68d2f3d9b"
-        },
         {
           "event": {
             "announced_at": null,
@@ -26828,6 +26813,46 @@
             "category": "concert",
             "city": "Paris",
             "co_headliners": null,
+            "date": "2027-09-27",
+            "department": "75",
+            "event_title": null,
+            "event_type": null,
+            "facebook_event_url": null,
+            "festival_name": null,
+            "genre": null,
+            "genre_evidence": [],
+            "genre_method": null,
+            "genre_public": null,
+            "genre_source": null,
+            "genres_public": null,
+            "headliner": "MONETOCHKA IN PARIS",
+            "identity_aliases": null,
+            "image_source": "Casino de Paris",
+            "image_url": "https://www.casinodeparis.fr/sites/hubber_site_casinodeparis8/files/styles/vignette_card_image/public/2026-12/web_1920x1080.jpg?itok=LGedj4kd",
+            "openers": null,
+            "performance_marker": null,
+            "performers": null,
+            "promoters": null,
+            "raw_title": null,
+            "series_name": null,
+            "sold_out": false,
+            "start_time": "20:00",
+            "tags": null,
+            "ticket_status": "tickets",
+            "ticket_url": "https://www.casinodeparis.fr/fr/Monetochka-In-Paris-En-Concert-27-Septembre-2027-Billetterie-Paris",
+            "venue": "Casino de Paris"
+          },
+          "first_seen": "2026-12-30T17:21:18Z",
+          "public_id": "3660885226e768c1",
+          "state_identity": "3660885226e768c12f121a10a37ec4e46e5f090e02f884e09faa55e6943f2b1e"
+        },
+        {
+          "event": {
+            "announced_at": null,
+            "authoritative_billing": false,
+            "category": "concert",
+            "city": "Paris",
+            "co_headliners": null,
             "date": "2027-10-03",
             "department": "75",
             "event_title": null,
@@ -27062,7 +27087,7 @@
           "state_identity": "908e6b0114a35298248e0acc7a1338bc31e399be3164ebfca5a03bb25c5e182d"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Casino de Paris"
     },
     "Corida": {
@@ -27175,7 +27200,7 @@
               "MARGUERITE THIAM"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/06/Format-Site-marg-thiam.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/06/Format-Site-marg-thiam.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -27570,7 +27595,7 @@
           "state_identity": "a152b45f230852730effc306675d42b2f745a3e9e506cdfc6f861f36d1502e8c"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Corida"
     },
     "DICE": {
@@ -28175,7 +28200,7 @@
           "state_identity": "8c9aad0e475087911f0973fea2061308222b78b22ae5baa867c01754fba977b7"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "File7"
     },
     "Garmonbozia": {
@@ -30374,7 +30399,7 @@
           "state_identity": "96758d87facf9a2f648aa33d3484e895ab0edb9778c45c957558d75d93b34a70"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Garmonbozia"
     },
     "Glazart": {
@@ -30706,7 +30731,7 @@
           "state_identity": "72fdf2a3d86c798de81bb2c9d96b06aa98425c2c4aa59e0008b3581077482bdf"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Glazart"
     },
     "Gérard Drouot Productions": {
@@ -33774,7 +33799,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Gérard Drouot Productions"
     },
     "La Bellevilloise": {
@@ -34830,7 +34855,7 @@
           "state_identity": "1a7108976cce7334e0074a5d69cf2374d96349271205c9226cc3a627f48ce71f"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "La Bellevilloise"
     },
     "La Boule Noire": {
@@ -34857,7 +34882,7 @@
             "headliner": "CHAKA & GUESTS",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-1-2048x2048.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-1-2048x2048.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -34977,7 +35002,7 @@
             "headliner": "5 EME ETAGE SANS ASCENSEUR",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-1.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-1.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35139,7 +35164,7 @@
               "JGRREY"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-2-1.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-2-1.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35185,7 +35210,7 @@
               "BLUE KATRICE + ANAYSA"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-7-1.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-7-1.png",
             "openers": null,
             "performance_marker": null,
             "performers": [
@@ -35230,7 +35255,7 @@
               "OUIDAD"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/Ouidad-1800x1800-1.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/Ouidad-1800x1800-1.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35272,7 +35297,7 @@
             "headliner": "ZALBECINO",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800-x-1800-site-web-.1.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800-x-1800-site-web-.1.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35312,7 +35337,7 @@
             "headliner": "RUOMA",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-3.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1800x1800-3.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35352,7 +35377,7 @@
             "headliner": "ACID GRAS",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-6.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800x1800-6.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35392,7 +35417,7 @@
             "headliner": "SAMSON",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/samson_boule_noire_1800x1800.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/samson_boule_noire_1800x1800.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35432,7 +35457,7 @@
             "headliner": "D2R + ELYAQUIM",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800X180099.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/1800X180099.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35474,7 +35499,7 @@
               "ALEXANDER STEWART"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/12/Event-Grid-Image.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/12/Event-Grid-Image.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35518,7 +35543,7 @@
               "Zukovstheworld"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/12/1800x1800-1.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/12/1800x1800-1.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35560,7 +35585,7 @@
               "MARGUERITE THIAM"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/06/Format-Site-marg-thiam.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/06/Format-Site-marg-thiam.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35602,7 +35627,7 @@
             "headliner": "PABLO MILLER",
             "identity_aliases": null,
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/12/Pablo-Miller-1800x1800-Site-Web.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/12/Pablo-Miller-1800x1800-Site-Web.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -35644,7 +35669,7 @@
               "UNPEOPLE"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/09/Design-sans-titre-15.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/09/Design-sans-titre-15.png",
             "openers": [
               "Native James"
             ],
@@ -35734,7 +35759,7 @@
               "SLOW FICTION"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1080x1080.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/10/1080x1080.png",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -37805,7 +37830,7 @@
           "state_identity": "10cea5db93dba20fc528760049dd661e66e7558f82082695c5bb06227eb0c926"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "La Boule Noire"
     },
     "La Cigale": {
@@ -42301,7 +42326,7 @@
           "state_identity": "6a7120bd0f5b9f36c0d105327e86569f56d3fd96fc8e90aff3654783348b0426"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "La Cigale"
     },
     "La Gaîté Lyrique": {
@@ -43568,7 +43593,7 @@
           "state_identity": "27918942fa4f4630752bd4631ae2a74887c7a67208f6770dd2f47657beefe874"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "La Gaîté Lyrique"
     },
     "La Machine du Moulin Rouge": {
@@ -44564,7 +44589,7 @@
           "state_identity": "a724ea797608d5cd60c751623b28356e0e485aad807fdd8edad89ae8d77b178a"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "La Machine du Moulin Rouge"
     },
     "La Maroquinerie": {
@@ -49759,7 +49784,7 @@
           "state_identity": "b98f020651af0910698e2db4911b874ac13c2dc6f5e2e146f643d935f9a66a2a"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "La Maroquinerie"
     },
     "La Seine Musicale": {
@@ -51201,7 +51226,7 @@
           "state_identity": "d74710d16ea3e26a57bd6cc2d23260f7c428e404806fe457e9b1c503fc4d5638"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "La Seine Musicale"
     },
     "Le Dôme de Paris": {
@@ -52211,7 +52236,7 @@
           "state_identity": "42ce6ecc71b5a21cb3f8044d688005ffaf6a510841923ed24bcd66059bf44579"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Le Dôme de Paris"
     },
     "Le Grand Rex": {
@@ -53357,7 +53382,7 @@
           "state_identity": "245f36a78698f2f3b5d8b70b33302765c24288686196cf25b548027f0464af68"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Le Grand Rex"
     },
     "Le Hasard Ludique": {
@@ -54222,7 +54247,7 @@
           "state_identity": "9c6948672c6acc0e87bfaa95ccf3823323cb58cbc2577b71629873ceac4a9a24"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Le Hasard Ludique"
     },
     "Le Pop-Up du Label": {
@@ -56717,7 +56742,7 @@
           "state_identity": "e27dde1a324792d259f5948579632b6222c84dfc7f47d10ff1722d20c480d013"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Le Pop-Up du Label"
     },
     "Le Trabendo": {
@@ -59891,7 +59916,7 @@
           "state_identity": "5506502e4f187648c50c0a84cf3098fb7c9b9c853aee12c5a8edf8e086154200"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Le Trabendo"
     },
     "Le Trianon": {
@@ -62849,7 +62874,7 @@
           "state_identity": "c7d98a1ac4f3a24d62ae31c12e4e3c0e52d6cc7705a869963c7ece6d0a438341"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Le Trianon"
     },
     "Le Zénith Paris – La Villette": {
@@ -64793,8 +64818,7 @@
             "category": null,
             "city": "Paris",
             "co_headliners": [
-              "In Flames",
-              "Trivium"
+              "In Flames"
             ],
             "date": "2027-04-07",
             "department": "75",
@@ -64815,8 +64839,8 @@
             "genres_public": null,
             "headliner": "Trivium",
             "identity_aliases": [
-              "In Flames",
-              "In Flames x Trivium"
+              "In Flames x Trivium",
+              "Trivium"
             ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJywJ4ufKbWe9toOKqtrRQqNBj7ZfRNXpoCyY1bL4GCB3lOymSXMKKBzhI15s6kliM-jjWx9nm0P_34MV_HiBgqkKqBR9qVEkZJ4SZB-KrGF02gvkeFUQ3k3h2UKKpf1ui3C5BdMEcgC8GztDTfhMpnJth1A7CMIAlWGo0jFBTIo5Do1MA-2GoZCyD/s72-w640-h426-c/Trivium01_02_2023OLYMPIAParis_17.jpg",
@@ -64826,8 +64850,8 @@
             ],
             "performance_marker": null,
             "performers": [
-              "In Flames",
-              "Trivium"
+              "Trivium",
+              "In Flames"
             ],
             "promoters": [
               "Live Nation"
@@ -67496,7 +67520,7 @@
           "state_identity": "8b24a0b3948ec592a4568d2a06afb90b308e8d87b9a527b00dbd2e1ae2698069"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Le Zénith Paris – La Villette"
     },
     "Les Étoiles": {
@@ -68161,7 +68185,7 @@
           "state_identity": "5c17e917d53ff55441590b3c276d81eb562f4b31e31e629e057680730d462cb9"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Les Étoiles"
     },
     "Live Nation": {
@@ -71990,18 +72014,25 @@
             "genre_source": "Live Nation",
             "genres_public": null,
             "headliner": "Will Linley",
-            "identity_aliases": null,
+            "identity_aliases": [
+              "Will Linley",
+              "Will Linley + Isaac Levi"
+            ],
             "image_source": "Live Nation",
             "image_url": "https://dynamicmedia.livenationinternational.com/d/k/w/077eda37-db07-42e1-8edc-bacffe0bfc0d.png",
             "openers": [
               "Isaac Levi"
             ],
             "performance_marker": null,
-            "performers": null,
-            "promoters": [
-              "Live Nation"
+            "performers": [
+              "Will Linley",
+              "Isaac Levi"
             ],
-            "raw_title": null,
+            "promoters": [
+              "Live Nation",
+              "Supersonic"
+            ],
+            "raw_title": "Will Linley + Isaac Levi",
             "series_name": null,
             "sold_out": false,
             "start_time": null,
@@ -72756,8 +72787,7 @@
             "category": null,
             "city": "Paris",
             "co_headliners": [
-              "In Flames",
-              "Trivium"
+              "In Flames"
             ],
             "date": "2027-04-07",
             "department": "75",
@@ -72778,8 +72808,8 @@
             "genres_public": null,
             "headliner": "Trivium",
             "identity_aliases": [
-              "In Flames",
-              "In Flames x Trivium"
+              "In Flames x Trivium",
+              "Trivium"
             ],
             "image_source": "Electric Eye concert review",
             "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJywJ4ufKbWe9toOKqtrRQqNBj7ZfRNXpoCyY1bL4GCB3lOymSXMKKBzhI15s6kliM-jjWx9nm0P_34MV_HiBgqkKqBR9qVEkZJ4SZB-KrGF02gvkeFUQ3k3h2UKKpf1ui3C5BdMEcgC8GztDTfhMpnJth1A7CMIAlWGo0jFBTIo5Do1MA-2GoZCyD/s72-w640-h426-c/Trivium01_02_2023OLYMPIAParis_17.jpg",
@@ -72789,8 +72819,8 @@
             ],
             "performance_marker": null,
             "performers": [
-              "In Flames",
-              "Trivium"
+              "Trivium",
+              "In Flames"
             ],
             "promoters": [
               "Live Nation"
@@ -73009,15 +73039,16 @@
             "performance_marker": null,
             "performers": null,
             "promoters": [
-              "Live Nation"
+              "Live Nation",
+              "Supersonic"
             ],
             "raw_title": "The Lilacs",
             "series_name": null,
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
-            "ticket_url": "https://www.livenation.fr/event/the-lilacs-paris-tickets-edp1670178",
+            "ticket_status": "free",
+            "ticket_url": "https://supersonic-club.fr/evenement/the-lilacs-10th-apr-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
           "first_seen": "2026-08-20T11:02:59Z",
@@ -77715,7 +77746,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Live Nation"
     },
     "Los Production": {
@@ -78323,7 +78354,7 @@
           "state_identity": "10b5046bc7192c38a5f22bfa6d6552c7fd82bc1705f9661b0fcf1e4711fcc009"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Los Production"
     },
     "L’Olympia Bruno Coquatrix": {
@@ -84343,7 +84374,7 @@
           "state_identity": "969e86060bfbf69c27623ad1cfb4d34f5a06fde44def11821fe6e64804044054"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "L’Olympia Bruno Coquatrix"
     },
     "Manual submissions": {
@@ -84400,7 +84431,7 @@
           "state_identity": "51ca040fa36c988c842d3a65d83c4034bc352b6721188eb12746ff90a1bac746"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Manual submissions"
     },
     "New Morning": {
@@ -87283,7 +87314,7 @@
           "state_identity": "15f6177c1bb725b36bb1d9f9bebedc1db0a0991ff746a259bacc025af276d208"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "New Morning"
     },
     "Nouveau Casino": {
@@ -88128,7 +88159,7 @@
           "state_identity": "b6291222780cff48081e6aefb17268c0cafc16f614c378b26bed7ffb276db8f5"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Nouveau Casino"
     },
     "On the RoaD Again / ORDA": {
@@ -88218,7 +88249,7 @@
           "state_identity": "baf16b1e0fb38384a2c95841644bf8b1aa09b90d4e5a7c88cb8321915371d2d1"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "On the RoaD Again / ORDA"
     },
     "Persona Grata": {
@@ -89589,7 +89620,7 @@
           "state_identity": "ed00cbfbaea9e2243c56a3210ff6c2e1f2aff9315c913ff5d1ff53d0c596e79c"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Persona Grata"
     },
     "Petit Bain": {
@@ -91204,7 +91235,7 @@
           "state_identity": "05aba48b57093eaf7ca5a22bf67e185c0ae09f9c376bfe45003a2d493b9a5937"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Petit Bain"
     },
     "Plénitude Arena": {
@@ -91854,7 +91885,7 @@
           "state_identity": "5519fa10dcaf536ce3f152137b781a0f78ca010070a4f4b772ac15ebdbd6ad60"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Plénitude Arena"
     },
     "Point Éphémère": {
@@ -92773,7 +92804,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Point Éphémère"
     },
     "Radical Production": {
@@ -93766,12 +93797,12 @@
           "state_identity": "10f5008cd9e90ce8b8d8ea477bc5e6799d1cc88d7cf683b7329f67bd9e110628"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Radical Production"
     },
     "Rock en Seine": {
       "events": [],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Rock en Seine"
     },
     "Salle Pleyel": {
@@ -97341,7 +97372,7 @@
           "state_identity": "f5c12e948f2e3ff6d86869592dac086d4e5221fcc624c9e14f1e3754f923f599"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Salle Pleyel"
     },
     "Stade de France": {
@@ -98337,7 +98368,7 @@
           "state_identity": "fe09a19b1f9017c016581239b03e23b45d12f9170cf34a833521ce5f7bd1d883"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Stade de France"
     },
     "Sunset/Sunside": {
@@ -98659,7 +98690,7 @@
             "sold_out": false,
             "start_time": "21:30",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": null,
             "ticket_url": "https://billetterie.sunset-sunside.com/event/863643-hommage-a-al-jarreau-avec-ronald-baker-soul-jazz-quintet",
             "venue": "Sunset/Sunside — Sunside"
           },
@@ -106419,7 +106450,7 @@
           "state_identity": "52ccc4701545affc9eca1dd3d92768ace1bd79df699f0b8c0d737ab9721ddaeb"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Sunset/Sunside"
     },
     "Supersonic": {
@@ -106460,7 +106491,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/back-to-2000s-tributes-dj-sets-30th-dec-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -106512,7 +106543,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/kollision-course-the-wealthy-hobos-marie-lavezzi-2nd-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -106553,10 +106584,10 @@
             ],
             "raw_title": "Sunday Tribute - Arctic Monkeys",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-arctic-monkeys-3rd-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -106608,7 +106639,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/lalos-rave-jojo-westloaf-imago-4th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -106660,7 +106691,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/indal-hollow-tide-kharoub-5th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -106712,7 +106743,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sonder-rage-weird-brainz-narnia-6th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -106764,7 +106795,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/autmata-baleine-lethal-sister-7th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -106816,7 +106847,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/trint-eastwood-my-thinking-face-your-new-favorite-tape-8th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -106868,7 +106899,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/big-trousers-crimson-effect-lava-bow-9th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -106909,10 +106940,10 @@
             ],
             "raw_title": "Sunday Tribute - David Bowie",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-david-bowie-10th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -106964,7 +106995,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/paul-dalobo-eye-no-non-haddock-12th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107016,7 +107047,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/cold-venus-revisited-labor-pinks-wife-13th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107068,7 +107099,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/slow-mass-outlander-hint-14th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107120,7 +107151,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/embers-sungrave-maudits-15th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107172,7 +107203,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/rasco-azur-age-the-family-reunion-16th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107213,10 +107244,10 @@
             ],
             "raw_title": "Sunday Tribute - Classic Hard Rock (Black Sabbath, Motorhead, Iron Maiden, Alice Cooper)",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-classic-hard-rock-black-sabbath-motorhead-iron-maiden-alice-cooper-17th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107265,10 +107296,10 @@
             ],
             "raw_title": "Blou Feet + Outcycle + Dora Surleau",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/blou-feet-outcycle-dora-surleau-18th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107320,7 +107351,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/knitting-lumio-godspeed-19th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107372,7 +107403,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/flame-parade-bird-voices-soft-michel-20th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107424,7 +107455,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/kuntessa-devah-spaghetti-kiss-21st-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107476,7 +107507,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/decasia-greyborn-starmonger-22nd-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107528,7 +107559,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/madmadmad-mercure-chrome-notjulia-23rd-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107569,10 +107600,10 @@
             ],
             "raw_title": "Sunday Tribute - Lana Del Rey",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-lana-del-rey-24th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107624,7 +107655,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/nerves-les-comptines-du-commandant-costo-longue-ride-25th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107676,7 +107707,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/eaves-wilder-namura-darwin-26th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107728,7 +107759,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/johnny-dynamite-franois-club-alexandra-datman-27th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107780,7 +107811,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/silk-venice-bliss-mildred-pierce-28th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107832,7 +107863,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/high-hi-sienna-club-polichinelle-29th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107884,7 +107915,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/kamarad-les-amricains-youth-opportunities-30th-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -107975,10 +108006,10 @@
             ],
             "raw_title": "Sunday Tribute - Linkin Park",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-linkin-park-31st-jan-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108022,7 +108053,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/night-nail-1st-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108066,7 +108097,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/aqualine-2nd-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108118,7 +108149,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/yesteban-the-gallant-club-thomas-hufnagel-4th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108168,7 +108199,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/nyght-lorsque-les-volcans-dorment-ft-allie-rozetta-vj-5th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108218,7 +108249,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/francis-pig-empyrean-6th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108259,10 +108290,10 @@
             ],
             "raw_title": "Sunday Tribute - The Beatles",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-the-beatles-7th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108306,7 +108337,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/yangin-8th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108358,7 +108389,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sweet-blossom-sabotage-penny-was-right-les-caballeros-9th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108402,7 +108433,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/farveblind-10th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108454,7 +108485,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/revolution-above-disorder-siz-mare-haute-11th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108504,7 +108535,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/skazz-saba-surmanidze-12th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108555,7 +108586,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/oscar-lindsey-pa-13th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108596,10 +108627,10 @@
             ],
             "raw_title": "Sunday Tribute - Rock Love Breakup Songs",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-rock-love-breakup-songs-14th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108649,7 +108680,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/bookspirit-the-reefs-15th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108701,7 +108732,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/calling-all-captains-chief-state-between-spaces-16th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108745,7 +108776,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/dcht-17th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108789,7 +108820,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/the-love-buzz-18th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108830,10 +108861,10 @@
             ],
             "raw_title": "Sunday Tribute - Anniversaire du Supersonic (Best Of Rock)",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-anniversaire-du-supersonic-best-of-rock-21st-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108875,10 +108906,10 @@
             ],
             "raw_title": "Master Peace",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/master-peace-23rd-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108926,10 +108957,10 @@
             ],
             "raw_title": "Girl In The Year Above + Markéta Vostrá",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/girl-in-the-year-above-markta-vostr-26th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -108976,10 +109007,10 @@
             ],
             "raw_title": "Hesse Kassel + Vertiges",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/hesse-kassel-vertiges-27th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109065,10 +109096,10 @@
             ],
             "raw_title": "Sunday Tribute - Queen",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-queen-28th-feb-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109112,7 +109143,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/honeybear-the-band-1st-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109156,7 +109187,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/winona-riders-2nd-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109245,7 +109276,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/keshavara-5th-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109295,7 +109326,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/the-spook-school-diving-school-6th-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109336,10 +109367,10 @@
             ],
             "raw_title": "Sunday Tribute - The Strokes",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-the-strokes-7th-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109391,7 +109422,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/oskar-haag-from-salem-jalouseetmoi-10th-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109435,7 +109466,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/art-12th-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109524,7 +109555,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/bombargo-13th-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109610,10 +109641,10 @@
             ],
             "raw_title": "Sunday Tribute - Dire Straits",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sunday-tribute-dire-straits-14th-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109657,7 +109688,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/sunnan-17th-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109709,7 +109740,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/bluai-pink-teeth-belle-initiative-18th-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109753,7 +109784,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/bug-teeth-19th-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109797,7 +109828,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/the-wldlfe-20th-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109894,10 +109925,10 @@
             ],
             "raw_title": "Monday Tribute - Led Zeppelin",
             "series_name": null,
-            "sold_out": true,
+            "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "sold_out",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/monday-tribute-led-zeppelin-29th-mar-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109941,7 +109972,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/the-faith-estate-3rd-apr-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -109985,7 +110016,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/worries-and-other-plants-5th-apr-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -110035,7 +110066,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/the-lilacs-10th-apr-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -110079,7 +110110,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/alberta-cross-13th-apr-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -110123,7 +110154,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/wrest-20th-apr-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -110167,7 +110198,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/the-kairos-22nd-apr-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -110217,7 +110248,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/blackout-problems-sunsign-24th-apr-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -110309,7 +110340,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/nite-bliss-my-heart-x-cliff-estatof-1st-may-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -110404,7 +110435,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/ise-4th-may-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -110448,7 +110479,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/velvet-two-stripes-5th-may-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -110621,7 +110652,7 @@
             "sold_out": false,
             "start_time": "19:00",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "free",
             "ticket_url": "https://supersonic-club.fr/evenement/esmeralda-road-2nd-jun-supersonic-paris-tickets/",
             "venue": "Supersonic"
           },
@@ -110630,7 +110661,7 @@
           "state_identity": "e6bfc357b4055091699757db7bcc3a4725152866e3bb65bf27de71fb0e269753"
         }
       ],
-      "last_successful_at": "2026-12-30T11:31:15Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Supersonic"
     },
     "U-Turn Touring": {
@@ -110685,7 +110716,7 @@
           "state_identity": "18f75479f16e8020c8a62da7d4eee79a00f21d63912fc044a5ec7aff2f0d45db"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "U-Turn Touring"
     },
     "Vedettes": {
@@ -111860,7 +111891,7 @@
           "state_identity": "654ccc3ab13eae495d6c893cb714413264cc2035c32a83c6ac1543a7046e2167"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Vedettes"
     },
     "VeryShow": {
@@ -112026,7 +112057,7 @@
               "OUIDAD"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/Ouidad-1800x1800-1.jpg.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/11/Ouidad-1800x1800-1.jpg",
             "openers": null,
             "performance_marker": null,
             "performers": null,
@@ -112432,7 +112463,7 @@
               "UNPEOPLE"
             ],
             "image_source": "La Boule Noire",
-            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/09/Design-sans-titre-15.png.webp",
+            "image_url": "https://laboule-noire.fr/wp-content/uploads/2026/09/Design-sans-titre-15.png",
             "openers": [
               "Native James"
             ],
@@ -114739,7 +114770,7 @@
           "state_identity": "76b0d54487c520bb79de67e9aeea897ba241e21c34f2a21d697e3d55156609fb"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "VeryShow"
     },
     "Zouave": {
@@ -114782,10 +114813,10 @@
             ],
             "raw_title": "MATHIEU BOOGAERTS FULL BAND",
             "series_name": null,
-            "sold_out": false,
+            "sold_out": true,
             "start_time": "19:30",
             "tags": null,
-            "ticket_status": "tickets",
+            "ticket_status": "sold_out",
             "ticket_url": "https://balchavaux.fr/agenda/mathieu-boogaerts-full-band",
             "venue": "Bal Chavaux"
           },
@@ -115410,7 +115441,7 @@
           "state_identity": "e96c1d0fda86f8b9579182bfbfd454bea279d4a77166c480a7de5ee0cbc18b54"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Zouave"
     },
     "Élysée Montmartre": {
@@ -117723,10 +117754,10 @@
           "state_identity": "b17be160cdf51b4b9dd4e4a2222d2a7356891f0f4c960b7279f9780ee487eb97"
         }
       ],
-      "last_successful_at": "2026-12-30T12:31:14Z",
+      "last_successful_at": "2026-12-30T17:21:18Z",
       "source_name": "Élysée Montmartre"
     }
   },
-  "updated_at": "2026-12-30T12:31:14Z",
+  "updated_at": "2026-12-30T17:21:18Z",
   "version": 1
 }

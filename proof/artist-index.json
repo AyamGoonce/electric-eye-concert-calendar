@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-30T12:41:29Z",
+  "generatedAt": "2026-12-30T17:27:32Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7317,8 +7317,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -12503,10 +12503,13 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 3,
+      "articleCount": 6,
       "directSubjectArticleCount": 0,
       "hideFromArtistIndex": true,
       "articleIds": [
+        "1487827650377782818",
+        "9218351681080916069",
+        "5956057993592769065",
         "8936115794068836505",
         "7829326842414138496",
         "6738311452493419943"
@@ -12514,6 +12517,9 @@
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
+        "https://www.electriceyerock.com/2024/07/metal-diabolus-in-musica.html",
+        "https://www.electriceyerock.com/2022/10/black-indians-of-new-orlean-musee-quai.html",
+        "https://www.electriceyerock.com/2020/10/musee-de-la-musique-paris.html",
         "https://www.electriceyerock.com/2020/10/renaud-putain-dexpo-la-cite-de-la.html",
         "https://www.electriceyerock.com/2019/08/play-it-loud-metropolitan-museum-of-art.html",
         "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
@@ -14500,8 +14506,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk All Stars",
+        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -14530,12 +14536,11 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 4,
+      "articleCount": 3,
       "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
         "7690306726200342881",
-        "3672398215585424523",
         "4379148512202738137",
         "5788900228042170207"
       ],
@@ -14543,7 +14548,6 @@
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2026/12/fridays-playlist-maceo-i-want-you-to.html",
-        "https://www.electriceyerock.com/2026/03/a-conversation-with-fred-wesley-video.html",
         "https://www.electriceyerock.com/2020/10/fridays-mondays-playlist-bootsy-collins.html",
         "https://www.electriceyerock.com/2018/07/george-clinton-parliamentfunkadelic.html"
       ],
@@ -18648,10 +18652,12 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "466941",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
-      "identityEvidence": [],
+      "identityEvidence": [
+        "Verified exact Apple Music artist catalogue: https://music.apple.com/us/artist/466941"
+      ],
       "articleCount": 3,
       "directSubjectArticleCount": 3,
       "hideFromArtistIndex": false,
@@ -18660,7 +18666,10 @@
         "6688351780588991041",
         "8888545019230039750"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "6762678792352595545",
+        "6688351780588991041"
+      ],
       "concertReviewArchiveArticleIds": [
         "8888545019230039750"
       ],
@@ -20989,10 +20998,11 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 2,
+      "articleCount": 3,
       "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "2302651306340093114",
         "1430847515270941768",
         "1359080831214302656"
       ],
@@ -21001,6 +21011,7 @@
         "1359080831214302656"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/07/rip-jennifer-finch.html",
         "https://www.electriceyerock.com/2026/07/jennifer-finch-diagnosed-with-brain.html",
         "https://www.electriceyerock.com/2024/06/l7-trianon-paris-june-18th-2024.html"
       ],
@@ -21387,8 +21398,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Téléphone",
-        "Telephone"
+        "Telephone",
+        "Téléphone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -21830,8 +21841,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -24334,8 +24345,8 @@
       "aliases": [
         "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -26000,8 +26011,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason's Saucerful of Secrets",
         "Nick Mason’s Saucerful of Secrets",
+        "Nick Mason's Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -28520,11 +28531,11 @@
         "PiL",
         "PIL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
-        "Public Image, Ltd",
+        "Public Image Limited.",
+        "Public Image, Ltd.",
         "Public Image Ltd",
-        "Public Image, Ltd."
+        "Public Image, Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -31124,45 +31135,6 @@
     },
     {
       "schemaVersion": 1,
-      "canonicalName": "SatchVai",
-      "slug": "satchvai",
-      "aliases": [],
-      "alternateSpellings": [],
-      "members": [],
-      "formerMembers": [],
-      "associatedActs": [],
-      "sideProjects": [],
-      "collaborators": [],
-      "searchLinks": [],
-      "searchAssociations": [],
-      "searchAliasLinks": {},
-      "searchArticleIds": [],
-      "articleSearchTerms": [],
-      "producers": [],
-      "songwriters": [],
-      "genres": [],
-      "keywords": [],
-      "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
-      "ambiguityClass": "distinctive",
-      "identityEvidence": [],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
-      "hideFromArtistIndex": false,
-      "articleIds": [
-        "9026119614484493666"
-      ],
-      "reviewedArticleIds": [],
-      "concertReviewArchiveArticleIds": [],
-      "articleUrls": [
-        "https://www.electriceyerock.com/2026/10/album-review-satchvai-sea-of-emotion.html"
-      ],
-      "lastIdentityUpdatedAt": null,
-      "lastAppleCatalogueUpdatedAt": null
-    },
-    {
-      "schemaVersion": 1,
       "canonicalName": "Saxon",
       "slug": "saxon",
       "aliases": [],
@@ -32243,8 +32215,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -33646,7 +33618,9 @@
       "schemaVersion": 1,
       "canonicalName": "Steve Vai",
       "slug": "steve-vai",
-      "aliases": [],
+      "aliases": [
+        "Steve Via"
+      ],
       "alternateSpellings": [],
       "members": [],
       "formerMembers": [],
@@ -33663,10 +33637,12 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "465118",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
-      "identityEvidence": [],
+      "identityEvidence": [
+        "Verified exact Apple Music artist catalogue: https://music.apple.com/us/artist/465118"
+      ],
       "articleCount": 5,
       "directSubjectArticleCount": 3,
       "hideFromArtistIndex": false,
@@ -33677,7 +33653,10 @@
         "6688351780588991041",
         "5248723782043069241"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "6762678792352595545",
+        "6688351780588991041"
+      ],
       "concertReviewArchiveArticleIds": [
         "5248723782043069241"
       ],
@@ -37970,6 +37949,7 @@
       "canonicalName": "The SatchVai Band",
       "slug": "the-satchvai-band",
       "aliases": [
+        "SatchVai",
         "Satchvai Band"
       ],
       "alternateSpellings": [],
@@ -37997,17 +37977,22 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 1,
-      "directSubjectArticleCount": 1,
+      "articleCount": 2,
+      "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "9026119614484493666",
         "3978641594581631474"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "9026119614484493666",
+        "3978641594581631474"
+      ],
       "concertReviewArchiveArticleIds": [
         "3978641594581631474"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/10/album-review-satchvai-sea-of-emotion.html",
         "https://www.electriceyerock.com/2025/06/the-satchvai-band-palais-des-congres.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -40210,8 +40195,8 @@
       "canonicalName": "Uncle Acid and the Deadbeats",
       "slug": "uncle-acid-and-the-deadbeats",
       "aliases": [
-        "Uncle Acid & The Deadbeats",
-        "Uncle Acid & the Deadbeats"
+        "Uncle Acid & the Deadbeats",
+        "Uncle Acid & The Deadbeats"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -43045,6 +43030,114 @@
             "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/67/26/1e/67261e17-cd3e-8448-77b5-3e38d3aa3766/00050087281557.rgb.jpg/600x600bb.jpg"
           }
         ]
+      }
+    },
+    "9026119614484493666": {
+      "primaryArtists": [
+        "The SatchVai Band"
+      ],
+      "identityEvidence": [
+        "Reviewed article co-headlines Joe Satriani and Steve Vai; Apple credits collaborative releases to both individual artists."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/10/album-review-satchvai-sea-of-emotion.html",
+        "title": "Album Review: SatchVai - The Sea of Emotion",
+        "recommendationArtists": [
+          "Joe Satriani",
+          "Steve Vai"
+        ],
+        "reuseVerifiedCatalogues": true,
+        "balanceArtistRecommendations": true,
+        "sharedReleaseIds": [
+          "6804731236",
+          "6790394334",
+          "1807186560",
+          "1878819581"
+        ],
+        "strictMusicOwnership": true,
+        "preferredReleaseIds": {
+          "Joe Satriani": [
+            "6804731236",
+            "6790394334"
+          ]
+        }
+      }
+    },
+    "6762678792352595545": {
+      "primaryArtists": [
+        "Joe Satriani",
+        "Steve Vai"
+      ],
+      "identityEvidence": [
+        "Reviewed article co-headlines Joe Satriani and Steve Vai; Apple credits collaborative releases to both individual artists."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/09/joe-satriani-and-steve-vai-announce.html",
+        "title": "Joe Satriani and Steve Vai Announce First Album Together",
+        "recommendationArtists": [
+          "Joe Satriani",
+          "Steve Vai"
+        ],
+        "reuseVerifiedCatalogues": true,
+        "balanceArtistRecommendations": true,
+        "sharedReleaseIds": [
+          "6804731236",
+          "6790394334",
+          "1807186560",
+          "1878819581"
+        ],
+        "strictMusicOwnership": true
+      }
+    },
+    "3978641594581631474": {
+      "primaryArtists": [
+        "The SatchVai Band"
+      ],
+      "identityEvidence": [
+        "Reviewed article co-headlines Joe Satriani and Steve Vai; Apple credits collaborative releases to both individual artists."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2025/06/the-satchvai-band-palais-des-congres.html",
+        "title": "The SatchVai Band @ Palais des Congrès, Paris - June 22nd, 2025",
+        "recommendationArtists": [
+          "Joe Satriani",
+          "Steve Vai"
+        ],
+        "reuseVerifiedCatalogues": true,
+        "balanceArtistRecommendations": true,
+        "sharedReleaseIds": [
+          "6804731236",
+          "6790394334",
+          "1807186560",
+          "1878819581"
+        ],
+        "strictMusicOwnership": true
+      }
+    },
+    "6688351780588991041": {
+      "primaryArtists": [
+        "Joe Satriani",
+        "Steve Vai"
+      ],
+      "identityEvidence": [
+        "Reviewed article co-headlines Joe Satriani and Steve Vai; Apple credits collaborative releases to both individual artists."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2025/01/satchvai-band-announce-band-line-up.html",
+        "title": "Joe Satriani and Steve Vai announce SatchVai Band line-up",
+        "recommendationArtists": [
+          "Joe Satriani",
+          "Steve Vai"
+        ],
+        "reuseVerifiedCatalogues": true,
+        "balanceArtistRecommendations": true,
+        "sharedReleaseIds": [
+          "6804731236",
+          "6790394334",
+          "1807186560",
+          "1878819581"
+        ],
+        "strictMusicOwnership": true
       }
     }
   }
