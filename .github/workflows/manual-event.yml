@@ -16,7 +16,7 @@ on:
           - remove
         default: add-or-update
       artist:
-        description: Artist or exact advertised billing (required if auto extraction fails)
+        description: Artist or co-billed performers separated by | (required if auto extraction fails)
         required: false
         type: string
       date:

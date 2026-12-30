@@ -70,6 +70,69 @@ class ManualEventTests(unittest.TestCase):
         self.assertEqual(result[0]["performers"], ["Artist A", "Artist B"])
         self.assertEqual(result[0]["support"], "")
 
+    def registry_row_event(self, rows):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "registry.json"
+            path.write_text(json.dumps(rows), encoding="utf-8")
+            events = registry_events(path, today=TODAY)
+        self.assertEqual(len(events), 1)
+        return events[0]
+
+    def test_manual_pipe_billing_has_separate_co_headliners_and_support(self):
+        rows = self.submit(fields={**MANUAL,
+            "artist": "SamSam Soom | Filantes | Capitaine Sky | CERO"})
+        self.assertEqual(rows[0]["artist"], "SamSam Soom + Filantes + Capitaine Sky + CERO")
+        self.assertEqual(rows[0]["performers"], ["SamSam Soom", "Filantes", "Capitaine Sky", "CERO"])
+        event = self.registry_row_event(rows)
+        self.assertEqual(event.headliner, "SamSam Soom")
+        self.assertEqual(event.co_headliners, ["Filantes", "Capitaine Sky", "CERO"])
+        self.assertEqual(event.openers, ["Support A", "Support B"])
+        self.assertEqual(event.performers, ["SamSam Soom", "Filantes", "Capitaine Sky", "CERO",
+                                          "Support A", "Support B"])
+        self.assertEqual(event.identity_aliases, [rows[0]["artist"]])
+        self.assertEqual(event.ticket_url, URL)
+        self.assertEqual(event.start_time, "20:30")
+
+    def test_literal_plus_preserved_in_single_or_co_billed_artist(self):
+        single = self.submit(fields={**MANUAL, "artist": "Florence + The Machine"})
+        event = self.registry_row_event(single)
+        self.assertEqual(event.headliner, "Florence + The Machine")
+        self.assertIsNone(event.co_headliners)
+        pair = self.submit(fields={**MANUAL, "artist": "Florence + The Machine | Artist B"})
+        event = self.registry_row_event(pair)
+        self.assertEqual(event.headliner, "Florence + The Machine")
+        self.assertEqual(event.co_headliners, ["Artist B"])
+
+    def test_owned_bill_updates_keep_or_replace_explicit_roster(self):
+        rows = self.submit(fields={**MANUAL, "artist": "Artist A | Artist B"})
+        rows = self.submit(rows, fields={"time": "21:00"})
+        self.assertEqual(self.registry_row_event(rows).co_headliners, ["Artist B"])
+        rows = self.submit(rows, fields={"artist": "Artist C"})
+        event = self.registry_row_event(rows)
+        self.assertEqual(event.headliner, "Artist C")
+        self.assertIsNone(event.co_headliners)
+
+    def test_automatic_structured_roster_exports_separate_performers(self):
+        rows = self.submit(fetch=Mock(return_value=page(music_event(
+            performer=[{"name": "Artist A"}, {"name": "Artist B"}]
+        ))))
+        event = self.registry_row_event(rows)
+        self.assertEqual(event.headliner, "Artist A")
+        self.assertEqual(event.co_headliners, ["Artist B"])
+        self.assertIsNone(event.openers)
+
+    def test_explicit_support_not_promoted_by_co_billing(self):
+        rows = self.submit(fields={**MANUAL,
+            "artist": "Artist A | Support A | Artist B"})
+        event = self.registry_row_event(rows)
+        self.assertEqual(event.co_headliners, ["Artist B"])
+        self.assertEqual(event.openers, ["Support A", "Support B"])
+
+    def test_invalid_manual_delimiter_rejected(self):
+        for artist in ["Artist A |", "| Artist B", "Artist A || Artist B", "Artist A | Artist A"]:
+            with self.subTest(artist=artist), self.assertRaises(SubmissionError):
+                self.submit(fields={**MANUAL, "artist": artist})
+
     def test_blocked_page_fails_without_mutating_previous_rows(self):
         rows = self.submit(fields=MANUAL)
         copy = json.loads(json.dumps(rows))

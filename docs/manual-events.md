@@ -17,9 +17,16 @@ the submission fails without modifying the registry. Run the form again,
 entering Artist, Date (YYYY-MM-DD), Venue and City. A complete submission never
 needs to fetch the ticketing site, so it works even for Shotgun's blocked pages.
 Include a five-digit postcode for a city not in the existing geography lookup.
-Date/time are Europe/Paris local time. No guessed time is assigned. Optional
-support acts may be separated by `|`; enter only explicitly advertised support,
-not co-headliners. Genre is an optional confirmed source genre, passed to the
+Date/time are Europe/Paris local time. No guessed time is assigned. For a
+multi-artist bill, enter the co-billed performers in Artist separated by
+`|` (for example `Artist A | Artist B | Artist C`). They remain one concert
+with separate artist identities and display with `+` between them.
+A literal `+` in an artist name is not a manual separator, so legitimate
+compound artist names stay intact. Optional support acts may also be separated
+by `|`; enter only explicitly advertised support, not co-headliners.
+Structured MusicEvent performer arrays are converted into the same co-billing.
+When a previously flat manual bill is corrected, the former billing is retained
+as event-state continuity evidence to preserve the published link and first-seen date. Genre is an optional confirmed source genre, passed to the
 existing genre resolver. Unverified or missing genres stay blank. Use the same
 event URL and date to correct existing details; leave optional fields blank to
 preserve previously stored values and put `-` in postcode, time, support or

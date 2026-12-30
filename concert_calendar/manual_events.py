@@ -46,6 +46,21 @@ def clean(value, label, limit=500):
     return value
 
 
+def manual_billing(value):
+    """Treat only an explicit pipe as a separator; '+' can be part of a name."""
+    if "|" not in value:
+        return value, []
+    names = [clean(part, "performer", 250) for part in value.split("|")]
+    if any(not name for name in names):
+        raise SubmissionError("Enter a performer name on both sides of each | separator.")
+    names = list(dict.fromkeys(names))
+    if len(names) < 2:
+        raise SubmissionError("Enter distinct co-billed performer names.")
+    if len(names) > 50:
+        raise SubmissionError("Too many performer credits.")
+    return " + ".join(names), names
+
+
 def canonical_url(value):
     """Only public HTTPS event links; strip tracking, not identity parameters."""
     if not isinstance(value, str) or not value.strip() or len(value) > 2000:
@@ -317,6 +332,8 @@ def update_registry(rows, action, url, fields, *, today=None, fetch=fetch_public
         raise SubmissionError("Unknown submission action.")
     details = dict(existing or {})
     details["url"] = url
+    if values["artist"]:
+        values["artist"], manual_performers = manual_billing(values["artist"])
     for field, value in values.items():
         if value:
             details[field] = "" if field in {"postcode", "time", "support", "genre"} and value == "-" else value
@@ -334,9 +351,9 @@ def update_registry(rows, action, url, fields, *, today=None, fetch=fetch_public
             if not details.get(field) and not values.get(field):
                 details[field] = automatic.get(field, [] if field == "performers" else "")
     if values["artist"]:
-        # A supplied artist is a reviewed billing, not an invitation to assign
-        # hierarchy to unrelated or incomplete structured performer credits.
-        details["performers"] = []
+        # Explicit manual billing supersedes any automatically extracted roster.
+        # Only the deliberate list delimiter declares separate co-billed acts.
+        details["performers"] = manual_performers
     result = validate_record(details)
     if validate_date(result["date"]) < today:
         raise SubmissionError("Only today or future concerts can be added.")
@@ -359,11 +376,28 @@ def registry_events(path=REGISTRY, *, today=None):
         openers = list(dict.fromkeys(
             part.strip() for part in row["support"].split("|") if part.strip()
         ))
-        performers = row["performers"] or [row["artist"], *openers]
+        structured = row["performers"]
+        headliner = row["artist"]
+        co_headliners = []
+        identity_aliases = None
+        # The complete explicit roster must match the advertised bill. This
+        # also handles schema.org MusicEvent performer arrays without needing
+        # a catalogue match or guessing at punctuation in individual names.
+        if len(structured) >= 2 and row["artist"] == " + ".join(structured):
+            headliner = structured[0]
+            support_keys = {name.casefold() for name in openers}
+            co_headliners = [name for name in structured[1:]
+                             if name.casefold() not in support_keys]
+            # State migration only: preserve the existing public event ID
+            # when a formerly flat bill becomes structured.
+            identity_aliases = [row["artist"]]
+        openers = [name for name in openers if name.casefold() != headliner.casefold()]
+        performers = list(dict.fromkeys([*(structured or [headliner]), *openers]))
         records.append(ConcertEvent(
-            date=row["date"], headliner=row["artist"], venue=row["venue"],
+            date=row["date"], headliner=headliner, venue=row["venue"],
             city=row["city"], department=row["department"],
-            openers=openers or None, genre=row["genre"] or None,
+            openers=openers or None, co_headliners=co_headliners or None,
+            identity_aliases=identity_aliases, genre=row["genre"] or None,
             ticket_url=row["url"], start_time=row["time"] or None,
             event_title=row["event_title"] or None, raw_title=row["event_title"] or row["artist"],
             event_type="concert", performers=performers,
