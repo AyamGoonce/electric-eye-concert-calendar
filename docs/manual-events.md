@@ -6,7 +6,7 @@ a concert (owner only) → Run workflow** and leave the branch at
 
 Choose Add/update, paste a public event URL, and submit. The workflow tries a
 single ordinary request to the page only if artist, date, venue or city are
-missing. It reads a single unambiguous schema.org MusicEvent (or, with explicit
+missing, or optional artwork extraction is explicitly requested. It reads a single unambiguous schema.org MusicEvent (or, with explicit
 artist billing, Event) and never attempts to overcome a site challenge. No
 browser login, private URL, secret, ticket purchaser data or private invitation
 should be supplied. The repository and its Actions history are public; only
@@ -14,7 +14,7 @@ the owner can execute the form.
 
 If the listing cannot be fetched or doesn't contain all necessary evidence,
 the submission fails without modifying the registry. Run the form again,
-entering Artist, Date (YYYY-MM-DD), Venue and City. A complete submission never
+entering Artist, Date (YYYY-MM-DD), Venue and City. A complete submission with a direct artwork URL (or no artwork request) never
 needs to fetch the ticketing site, so it works even for Shotgun's blocked pages.
 Include a five-digit postcode for a city not in the existing geography lookup.
 Date/time are Europe/Paris local time. No guessed time is assigned. For a
@@ -27,10 +27,20 @@ by `|`; enter only explicitly advertised support, not co-headliners.
 Structured MusicEvent performer arrays are converted into the same co-billing.
 When a previously flat manual bill is corrected, the former billing is retained
 as event-state continuity evidence to preserve the published link and first-seen date. Genre is an optional confirmed source genre, passed to the
-existing genre resolver. Unverified or missing genres stay blank. Use the same
+existing genre resolver. Unverified or missing genres stay blank.
+
+For optional artwork, enter a stable public HTTPS image URL in Image URL only
+if you have permission to display the promotional artwork. Enter `auto` to
+explicitly authorize extracting a structured event image from the same listing;
+this makes at most one ordinary listing request and does not retry blocked pages.
+If optional extraction fails, the concert is still saved and existing artwork
+is retained. Leave Image URL blank to preserve existing artwork or enter `-`
+to clear it. The image is a low-priority fallback, never replacing existing
+higher-priority official source artwork. The scheduled calendar reads only the
+registry without requesting submitted links or downloading images. Use the same
 event URL and date to correct existing details; leave optional fields blank to
-preserve previously stored values and put `-` in postcode, time, support or
-genre to clear them. For multiple concerts sharing one ticket URL, enter the
+preserve previously stored values and put `-` in postcode, time, support, genre or
+image URL to clear them. For multiple concerts sharing one ticket URL, enter the
 date explicitly. To change a date, remove the old URL/date first.
 
 To remove a manually submitted concert, choose Remove and enter its original
