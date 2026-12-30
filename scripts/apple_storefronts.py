@@ -466,14 +466,17 @@ def publish_completed_read(payloads,jobs,cache,target,now,countries=COUNTRIES):
         subject_fp=editorial_subject_fingerprint(p)
         for country in countries:
             job=jobs.get(country+"|"+pid,{})
-            if not job.get("fingerprint") or job.get("identityRepairPending") or job.get("subjectFingerprint")!=subject_fp: continue
-            rows=regional_read_cards(p,country,cached)
+            complete=bool(job.get("fingerprint") and not job.get("identityRepairPending") and job.get("subjectFingerprint")==subject_fp)
+            # Even an incomplete overlay may carry a now-disproven language
+            # from an earlier cache. Clean it without adding new products.
+            if not complete and not job.get("partialCount"): continue
             path=target/country/(pid+".js")
             try:
                 prior=json.JSONDecoder().raw_decode(path.read_text(encoding="utf-8").split("window.__eeAppleRegionalReceive(",1)[1])[0]
             except (OSError,ValueError,IndexError): continue
             old=next((g["items"] for g in prior["categories"] if g["category"]=="READ"),[])
             retained=[c for c in old if read_language_allowed(c,country)]
+            rows=regional_read_cards(p,country,cached) if complete else retained
             if len(rows)<len(retained):
                 rows=merge_cards(rows,retained)
                 rows.sort(key=lambda c:read_language_priority(c,country))
@@ -482,7 +485,10 @@ def publish_completed_read(payloads,jobs,cache,target,now,countries=COUNTRIES):
             prior["readPilotOnly"]=False
             prior["generatedAt"]=now
             write_overlay(path,prior)
-            job.setdefault("categories",{})["READ"]=len(rows)
+            if complete:
+                job.setdefault("categories",{})["READ"]=len(rows)
+            else:
+                job["partialCount"]=sum(len(g["items"]) for g in prior["categories"])
             changed+=1
     return changed
 

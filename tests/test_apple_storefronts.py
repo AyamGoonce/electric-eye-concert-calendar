@@ -236,6 +236,26 @@ class StorefrontTests(unittest.TestCase):
             self.assertEqual(watch[0]["creator"],"Example Band")
             self.assertIn("at=1010lScn",watch[0]["url"])
 
+    def test_regional_cached_hungarian_removed_even_without_new_search(self):
+        from scripts.apple_storefronts import publish_completed_read, write_overlay, editorial_subject_fingerprint
+        from scripts.apple_read_pilot import book_card
+        p={"postId":"123","subject":{"primaryArtists":["Ozzy Osbourne"]},
+           "identity":{"level":"HIGH","artistIds":{"Ozzy Osbourne":"121724"}},"categories":[]}
+        good=book_card(book(401058782,name="Ozzy Osbourne",title="I Am Ozzy"),"Ozzy Osbourne","artist","ebook","us")
+        bad=[]
+        for ident,title in (("1578759881","Bízz bennem, a nevem dr. Ozzy"),("6807838929","Utolsó kenet")):
+            url=f"https://books.apple.com/us/book/test/id{ident}"
+            bad.append(dict(good,stableId=ident,title=title,language="en",url=toolbox_book_link(url,ident,"us"),canonicalAppleUrl=url))
+        for job in ({"fingerprint":"complete","subjectFingerprint":editorial_subject_fingerprint(p)},{"partialCount":3}):
+            with tempfile.TemporaryDirectory() as tmp:
+                target=Path(tmp)
+                path=target/"us/123.js"
+                write_overlay(path,dict(p,categories=[{"category":"READ","items":[good,*bad]}]))
+                cache=Catalogue({},now=10,max_requests=0)
+                self.assertEqual(publish_completed_read({"123":p},{"us|123":job},cache,target,10,countries=("us",)),1)
+                overlay=json.JSONDecoder().raw_decode(path.read_text().split("window.__eeAppleRegionalReceive(",1)[1])[0]
+                self.assertEqual(overlay["categories"][0]["items"],[good])
+
     def test_sitewide_regional_repertoire_books_enrich_completed_overlay(self):
         from scripts.apple_storefronts import seed_regional_books, publish_completed_read, write_overlay, editorial_subject_fingerprint
         p={"postId":"123","subject":{"primaryArtists":["Example Project"]},

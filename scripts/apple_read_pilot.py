@@ -32,6 +32,7 @@ PILOT_SUBJECTS = {
 }
 PILOT_QUERY_PREFIX = "readpilot-v3|"
 READ_PILOT_VERSION = 2
+READ_LANGUAGE_VERSION = 2
 PRODUCT_PATH = re.compile(r"^/([a-z]{2})/(book|audiobook)/(?:[^/?#]+/)?id([0-9]+)$")
 # Catalogue descriptions can be in languages other than the storefront's language.
 MUSIC_CONTEXT = re.compile(r"\b(?:music|musique|musical|musician|musicien|musicienne|rock|jazz|funk|singer|chanteur|chanteuse|guitarist|guitariste|composer|compositeur|songwriter|song|songs|album|concert|band|groupe|discography|discographie|bassist|bassiste|drummer|batteur|musicali|musica|musicale|gruppo|chitarrista|discografia|dischi|musiker|musik|musico|musicos|cantante|banda|concierto|guitarrista|musicais)\b")
@@ -42,9 +43,12 @@ MUSIC_CONTEXT = re.compile(r"\b(?:music|musique|musical|musician|musicien|musici
 READ_LANGUAGES={"fr":("fr","en"),"de":("de","en"),"ca":("en","fr")}
 LANGUAGE_CODES={"english":"en","anglais":"en","french":"fr","francais":"fr","german":"de","deutsch":"de","allemand":"de",
                 "italian":"it","italiano":"it","italien":"it","portuguese":"pt","portugues":"pt","portugais":"pt",
-                "spanish":"es","espanol":"es","espagnol":"es","dutch":"nl","nederlands":"nl","russian":"ru","polish":"pl"}
+                "spanish":"es","espanol":"es","espagnol":"es","dutch":"nl","nederlands":"nl","russian":"ru","polish":"pl",
+                "hungarian":"hu","hongrois":"hu","magyar":"hu","hun":"hu","eng":"en","fra":"fr","fre":"fr","deu":"de","ger":"de"}
 # Explicitly reviewed catalogue editions; do not infer language from URL locale.
-BOOK_LANGUAGE_IDS={"1210908047":"en","586663113":"en","889911488":"fr","1566840457":"de","6755724825":"pt","401058782":"en"}
+BOOK_LANGUAGE_IDS={"1210908047":"en","586663113":"en","889911488":"fr","1566840457":"de","6755724825":"pt","401058782":"en",
+                   # Apple Books product pages explicitly identify these editions as Hungarian.
+                   "1578759881":"hu","6807838929":"hu","6739769205":"hu"}
 PRIORITY_READ_ARTISTS={"tony iommi","ozzy osbourne","black sabbath"}
 # Distinctive function words in publishing descriptions. Avoid common words
 # shared across Romance languages; require corroborating evidence.
@@ -57,28 +61,52 @@ LANGUAGE_WORDS={
  "es":set("los las una del sus por para como que esta este fue son tambien mas historia biografia espanol".split()),
  "nl":set("het een van voor met zijn haar deze dit ook door over naar werd niet op".split()),
  "pl":set("jest oraz przez jako jego jej tej tego tych ktory ktora ksiazka".split()),
+ "hu":set("az egy hogy nem meg volt vannak lesz lehet amikor ahol amely aki akik azt ezt minden kozben mikozben miert mar most majd csak vagy hogyan hanem utan elott tobb mint kozott szerint eve evben evek soran eletet zenekar konyv magyar hangos konyve szerzo fejezet kenet utolso bennem nevem".split()),
 }
-def book_language(row):
+def book_language_evidence(row):
     ident=str(row.get("stableId") or row.get("trackId") or row.get("collectionId") or "")
-    if ident in BOOK_LANGUAGE_IDS: return BOOK_LANGUAGE_IDS[ident]
-    for field in ("bookLanguage","language","languageCode"):
+    if ident in BOOK_LANGUAGE_IDS: return BOOK_LANGUAGE_IDS[ident], "reviewed_product"
+    # Cached cards used to store inferred language under the same key as
+    # authoritative metadata. Re-check distinctive title evidence before
+    # trusting a legacy/inferred label, but never override explicit metadata.
+    cached = bool(row.get("readPilotVersion"))
+    trusted = row.get("languageSource") in {"catalogue", "reviewed_product"}
+    title_raw=str(row.get("title") or row.get("trackName") or row.get("collectionName") or "")
+    title=normalize(title_raw)
+    desc_raw=_text(row.get("description") or row.get("longDescription"))
+    desc=normalize(desc_raw)
+    def title_evidence():
+        if re.search(r"[\u0400-\u04ff]",title_raw): return "ru"
+        if re.search(r"\bbizz bennem\b|\butolso kenet\b",title) or (re.search(r"[őűŐŰ]",title_raw) and len(set(title.split()) & LANGUAGE_WORDS["hu"])>=2): return "hu"
+        if re.search(r"\beu sou\b",title): return "pt"
+        if re.search(r"\bchiedilo\b|\bestrema unzione\b",title): return "it"
+        return None
+    if cached and not trusted and (lang:=title_evidence()):
+        return lang, "heuristic"
+    for field in ("bookLanguage","languageCode","language"):
         raw=row.get(field)
         if isinstance(raw,str):
             key=normalize(raw)
             code=LANGUAGE_CODES.get(key) or raw.lower().replace("_","-").split("-")[0]
-            if re.fullmatch(r"[a-z]{2}",code): return code
-    title=normalize(row.get("title") or row.get("trackName") or row.get("collectionName"))
-    desc=normalize(_text(row.get("description") or row.get("longDescription")))
-    if re.search(r"[\u0400-\u04ff]",str(row.get("title") or row.get("trackName") or row.get("description") or "")): return "ru"
-    # Title-only evidence also cleans old cached rows while they await
-    # a bounded refresh. These are language indicators, not artist exceptions.
-    for lang,pattern in (("pt",r"\beu sou\b"),("it",r"\bchiedilo\b|\bestrema unzione\b")):
-        if re.search(pattern,title): return lang
-    words=Counter((desc or title).split())
-    scores=sorted(((sum(words[w] for w in vocab),lang) for lang,vocab in LANGUAGE_WORDS.items()),reverse=True)
-    if scores[0][0]>=2 and scores[0][0]>=scores[1][0]+1:
-        return scores[0][1]
-    return None
+            if re.fullmatch(r"[a-z]{2}",code):
+                return code, row.get("languageSource") or ("legacy" if cached else "catalogue")
+    if lang:=title_evidence(): return lang, "heuristic"
+    if re.search(r"[\u0400-\u04ff]",desc_raw): return "ru", "heuristic"
+    if re.search(r"[őűŐŰ]",desc_raw) and len(set(desc.split()) & LANGUAGE_WORDS["hu"])>=2:
+        return "hu", "heuristic"
+    # Count distinct function words, not repeated words or artist names.
+    # An unrepresented language must not become English just because of
+    # incidental English song titles, band names or the article "a".
+    words=set((desc or title).split())-{"a","rock","music","album","band"}
+    scores=sorted(((len(words & vocab),lang) for lang,vocab in LANGUAGE_WORDS.items()),reverse=True)
+    if scores[0][0]>=3 and scores[0][0]>=scores[1][0]+2:
+        return scores[0][1], "heuristic"
+    return None, None
+
+
+def book_language(row):
+    return book_language_evidence(row)[0]
+
 
 def read_language_priority(item,country="fr"):
     lang=book_language(item)
@@ -200,7 +228,7 @@ def _book_evidence(row, name, mode):
 
 def book_card(row, name, mode, entity, country="fr"):
     evidence = _book_evidence(row, name, mode)
-    language=book_language(row)
+    language,language_source=book_language_evidence(row)
     if language and not read_language_allowed({"language":language},country):
         return None
     if evidence is None:
@@ -233,7 +261,7 @@ def book_card(row, name, mode, entity, country="fr"):
             "relevanceScore": score, "relevanceTier": tier, "relevanceReason": reason,
             "relationshipContext": reason, "discoverySource": "APPLE_BOOKS_READ_PILOT",
             "affiliateStatus": "PILOT_TOOLBOX_FORMAT", "readPilotVersion": READ_PILOT_VERSION,
-            **({"language":language} if language else {})}
+            **({"language":language,"languageSource":language_source} if language else {})}
 
 
 # Use only the established taxonomy, not arbitrary title/body words.
@@ -356,8 +384,8 @@ def enrich_read_pilot(best, state, *, fetch=get_text, now=None, max_lookups=12):
                 counts[key] += 1
                 priorities[key] = min(priorities.get(key, 3), -1 if priority == 1 or pid in PILOT_SUBJECTS else priority)
     pending = [(key, spec) for key, spec in queries.items() if now >= state.get(key, {}).get("retryAt", 0)
-               or (normalize(spec[0]) in PRIORITY_READ_ARTISTS and not state.get(key,{}).get("languageVersion"))]
-    pending.sort(key=lambda pair: (not (normalize(pair[1][0]) in PRIORITY_READ_ARTISTS and not state.get(pair[0],{}).get("languageVersion")), priorities[pair[0]] != -1, bool(state.get(pair[0])), priorities[pair[0]], -counts[pair[0]], state.get(pair[0], {}).get("retryAt", 0), pair[0]))
+               or (normalize(spec[0]) in PRIORITY_READ_ARTISTS and state.get(key,{}).get("languageVersion",0)<READ_LANGUAGE_VERSION)]
+    pending.sort(key=lambda pair: (not (normalize(pair[1][0]) in PRIORITY_READ_ARTISTS and state.get(pair[0],{}).get("languageVersion",0)<READ_LANGUAGE_VERSION), priorities[pair[0]] != -1, bool(state.get(pair[0])), priorities[pair[0]], -counts[pair[0]], state.get(pair[0], {}).get("retryAt", 0), pair[0]))
     pending = pending[:max_lookups]
 
     def lookup(pair):
@@ -380,10 +408,10 @@ def enrich_read_pilot(best, state, *, fetch=get_text, now=None, max_lookups=12):
                         pass
                 if not any(c["stableId"]==ident for c in cards):
                     if card:=reviewed_iommi_book(entity,fetch): cards.append(card)
-            return key, {"retryAt": now + (30 if cards else 2) * 86400, "items": cards, "languageVersion":1}
+            return key, {"retryAt": now + (30 if cards else 2) * 86400, "items": cards, "languageVersion":READ_LANGUAGE_VERSION}
         except Exception as exc:
             print("READ search deferred:", name, entity, repr(exc))
-            return key, dict(old, retryAt=now + 3600, languageVersion=1)
+            return key, dict(old, retryAt=now + 3600, languageVersion=READ_LANGUAGE_VERSION)
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         for key, entry in pool.map(lookup, pending):

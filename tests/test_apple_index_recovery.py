@@ -1646,6 +1646,55 @@ class AppleReadPilotTests(unittest.TestCase):
         self.assertFalse(read_language_allowed(fr,"us"))
         self.assertTrue(read_language_allowed(fr,"ca"))
 
+    def test_hungarian_verified_editions_override_cached_english(self):
+        from scripts.apple_read_pilot import (book_card, book_language_evidence, read_language_allowed,
+                                               rank_read_cards, enforce_read_tracking, enrich_read_pilot, read_key)
+        good=book_card(self.row(trackId=401058782,trackName="I Am Ozzy",artistName="Ozzy Osbourne",
+                                trackViewUrl="https://books.apple.com/fr/book/i-am-ozzy/id401058782"),
+                       "Ozzy Osbourne","artist","ebook")
+        wrong=[]
+        from scripts.apple_read_pilot import toolbox_book_link
+        for ident,title in (("1578759881","Bízz bennem, a nevem dr. Ozzy"),("6807838929","Utolsó kenet")):
+            url="https://books.apple.com/fr/book/test/id"+ident
+            cached=dict(good,stableId=ident,title=title,language="en",languageSource="catalogue",
+                        url=toolbox_book_link(url,ident),canonicalAppleUrl=url)
+            wrong.append(cached)
+            self.assertEqual(book_language_evidence(cached),("hu","reviewed_product"))
+            self.assertFalse(read_language_allowed(cached,"fr"))
+            self.assertFalse(read_language_allowed(cached,"gb"))
+            self.assertIsNone(book_card(self.row(trackId=ident,trackName=title,artistName="Ozzy Osbourne",
+                language="en",trackViewUrl=url),"Ozzy Osbourne","artist","ebook"))
+        payload={"postId":"8651833606385881831","subject":{"primaryArtists":["Ozzy Osbourne"]},
+                 "identity":{"level":"HIGH","artistIds":{"Ozzy Osbourne":"121724"}},
+                 "categories":[{"category":"READ","items":[good,*wrong]}]}
+        self.assertEqual(enforce_read_tracking(payload)["categories"][0]["items"],[good])
+        self.assertEqual(rank_read_cards([(0,i) for i in [*wrong,good]]),[good])
+        key=read_key("Ozzy Osbourne","artist","ebook")
+        state={key:{"items":[good,*wrong],"languageVersion":1,"retryAt":99999}, read_key("Ozzy Osbourne","artist","audiobook"):{"items":[],"languageVersion":2,"retryAt":99999}}
+        # Cache-only publication must clean the cards even when no requests run.
+        result=enrich_read_pilot({payload["postId"]:(None,payload)},state,now=1,max_lookups=0)
+        self.assertEqual(result[payload["postId"]]["categories"][0]["items"],[good])
+        calls=[]
+        def fetch(url):
+            calls.append(url)
+            raise OSError("Temporary outage")
+        result=enrich_read_pilot({payload["postId"]:(None,payload)},state,now=2,max_lookups=1,fetch=fetch)
+        self.assertEqual(len(calls),1)
+        self.assertIn("entity=ebook",calls[0])
+        self.assertEqual(result[payload["postId"]]["categories"][0]["items"],[good])
+
+    def test_language_provenance_and_hungarian_detection(self):
+        from scripts.apple_read_pilot import book_language_evidence
+        self.assertEqual(book_language_evidence({"language":"Hungarian"}),("hu","catalogue"))
+        self.assertEqual(book_language_evidence({"languageCode":"hun"}),("hu","catalogue"))
+        self.assertEqual(book_language_evidence({"title":"English title","description":
+            "Az egy zenekar, amely az évek során több mint egy könyvet írt. Black Sabbath and the rock band."}),
+            ("hu","heuristic"))
+        self.assertEqual(book_language_evidence({"description":"Black Sabbath rock album a a a a a a"}),(None,None))
+        self.assertEqual(book_language_evidence({"language":"en","title":"A study of Ernő Rubik"}),("en","catalogue"))
+        self.assertEqual(book_language_evidence({"stableId":"123","readPilotVersion":2,
+            "title":"Bízz bennem, a nevem dr. Ozzy","language":"en"}),("hu","heuristic"))
+
     def test_iommi_verified_book_product_fallback(self):
         from scripts.apple_read_pilot import reviewed_iommi_book
         art='<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/art.jpg">'
