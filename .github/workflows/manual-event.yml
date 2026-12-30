@@ -47,6 +47,10 @@ on:
         description: Source-confirmed music genre (optional)
         required: false
         type: string
+      image_url:
+        description: Approved promotional artwork (public HTTPS image URL, auto to extract, - to clear; optional)
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -77,6 +81,7 @@ jobs:
             /concert_calendar/manual_events.json
             /concert_calendar/models.py
             /concert_calendar/geography.py
+            /concert_calendar/event_images.py
 
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
@@ -95,6 +100,7 @@ jobs:
           EVENT_TIME: ${{ inputs.time }}
           EVENT_SUPPORT: ${{ inputs.support }}
           EVENT_GENRE: ${{ inputs.genre }}
+          EVENT_IMAGE_URL: ${{ inputs.image_url }}
         run: python -m concert_calendar.manual_events
 
       - name: Save validated event with an optimistic registry version check

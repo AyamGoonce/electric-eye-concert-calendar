@@ -133,6 +133,82 @@ class ManualEventTests(unittest.TestCase):
             with self.subTest(artist=artist), self.assertRaises(SubmissionError):
                 self.submit(fields={**MANUAL, "artist": artist})
 
+    def test_explicit_artwork_url_saved_without_fetch_and_can_be_cleared(self):
+        image = "https://assets.example.com/artwork/poster.jpg"
+        fetch = Mock(side_effect=SubmissionError("HTTP 429"))
+        rows = self.submit(fields={**MANUAL, "image_url": image}, fetch=fetch)
+        fetch.assert_not_called()
+        event = self.registry_row_event(rows)
+        self.assertEqual(event.image_url, image)
+        self.assertEqual(event.image_source, "Manual submissions")
+        from concert_calendar.production_export import event_to_data
+        public = event_to_data(event)
+        self.assertEqual(public["im"], image)
+        self.assertEqual(public["is"], "Manual submissions")
+        rows = self.submit(rows, fields={"time": "21:00"})
+        self.assertEqual(self.registry_row_event(rows).image_url, image)
+        rows = self.submit(rows, fields={"image_url": "-"})
+        self.assertIsNone(self.registry_row_event(rows).image_url)
+        self.assertIsNone(self.registry_row_event(rows).image_source)
+
+    def test_auto_artwork_opt_in_reuses_listing_response(self):
+        image = "https://assets.example.com/artwork/poster.jpg"
+        fetch = Mock(return_value=page(music_event(image={"url": image, "width": 600, "height": 400})))
+        rows = self.submit(fields={"image_url": "auto"}, fetch=fetch)
+        fetch.assert_called_once_with(URL)
+        self.assertEqual(self.registry_row_event(rows).image_url, image)
+        # Without explicit opt-in, a listing's image is not published.
+        rows = self.submit(fetch=fetch)
+        self.assertIsNone(self.registry_row_event(rows).image_url)
+
+    def test_auto_artwork_blocked_or_ineligible_does_not_block_complete_submission(self):
+        image = "https://assets.example.com/artwork/poster.jpg"
+        rows = self.submit(fields={**MANUAL, "image_url": image})
+        blocked = Mock(side_effect=SubmissionError("HTTP 429"))
+        rows = self.submit(rows, fields={"image_url": "auto"}, fetch=blocked)
+        blocked.assert_called_once_with(URL)
+        self.assertEqual(self.registry_row_event(rows).image_url, image)
+        mismatch = Mock(return_value=page(music_event(startDate="2027-01-22", image=image)))
+        rows = self.submit(rows, fields={"image_url": "auto"}, fetch=mismatch)
+        self.assertEqual(self.registry_row_event(rows).image_url, image)
+        rows = self.submit(fields={**MANUAL, "image_url": "auto"}, fetch=blocked)
+        self.assertIsNone(self.registry_row_event(rows).image_url)
+
+    def test_auto_artwork_rejects_small_generic_or_signed_images(self):
+        for image in [
+            {"url": "https://assets.example.com/artwork/poster.jpg", "width": 20, "height": 20},
+            "https://assets.example.com/site-logo.png",
+            "https://assets.example.com/artwork/poster.jpg?token=private",
+        ]:
+            with self.subTest(image=image):
+                rows = self.submit(fields={"image_url": "auto"}, fetch=Mock(return_value=page(music_event(image=image))))
+                self.assertIsNone(self.registry_row_event(rows).image_url)
+
+    def test_direct_artwork_rejects_unsafe_urls(self):
+        for image in [
+            "http://assets.example.com/poster.jpg",
+            "https://127.0.0.1/poster.jpg",
+            "https://assets.example.com/poster.jpg?signature=private",
+            "https://assets.example.com/logo.svg",
+        ]:
+            with self.subTest(image=image), self.assertRaises(SubmissionError):
+                self.submit(fields={**MANUAL, "image_url": image})
+
+    def test_manual_artwork_does_not_replace_official_artwork(self):
+        from concert_calendar.deduplication import merge_events
+        from concert_calendar.models import ConcertEvent
+        manual = self.registry_row_event(self.submit(fields={**MANUAL,
+            "image_url": "https://assets.example.com/artwork/poster.jpg"}))
+        official = ConcertEvent(date=manual.date, headliner=manual.headliner,
+            venue=manual.venue, city=manual.city, department=manual.department,
+            image_url="https://venue.example.com/artwork.jpg", image_source="Petit Bain")
+        merge_events(official, manual)
+        self.assertEqual(official.image_url, "https://venue.example.com/artwork.jpg")
+        official.image_url = None
+        official.image_source = None
+        merge_events(official, manual)
+        self.assertEqual(official.image_url, manual.image_url)
+
     def test_blocked_page_fails_without_mutating_previous_rows(self):
         rows = self.submit(fields=MANUAL)
         copy = json.loads(json.dumps(rows))

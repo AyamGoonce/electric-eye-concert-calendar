@@ -22,12 +22,13 @@ from concert_calendar.geography import (
     find_ile_de_france_city, is_ile_de_france_department,
 )
 from concert_calendar.models import ConcertEvent
+from concert_calendar.event_images import official_image_url, structured_image_url
 
 
 REGISTRY = Path(__file__).with_name("manual_events.json")
 PARIS = ZoneInfo("Europe/Paris")
 MAX_HTML_BYTES = 2_500_000
-FIELDS = ("artist", "date", "venue", "city", "postcode", "time", "support", "genre")
+FIELDS = ("artist", "date", "venue", "city", "postcode", "time", "support", "genre", "image_url")
 REQUIRED = ("artist", "date", "venue", "city")
 SENSITIVE_QUERY_KEYS = {"token", "access_token", "auth", "password", "secret", "api_key",
                         "apikey", "signature", "sig", "key", "code"}
@@ -89,6 +90,28 @@ def canonical_url(value):
     query = [(k, v) for k, v in query
              if not k.casefold().startswith("utm_") and k.casefold() not in {"fbclid", "gclid"}]
     return urlunsplit(("https", host.lower(), parts.path or "/", urlencode(query), ""))
+
+
+def approved_image_url(value):
+    """Validate an owner-approved public promotional image URL; no download."""
+    if not value:
+        return ""
+    try:
+        candidate = canonical_url(value)
+        if official_image_url(candidate):
+            return candidate
+    except (SubmissionError, ValueError):
+        pass
+    raise SubmissionError("Use a stable public HTTPS artwork URL (no credentials, signed links, SVGs or generic logos).")
+
+
+def listing_image(value):
+    """Accept only structured event artwork, not arbitrary page decorations."""
+    try:
+        candidate = structured_image_url(value)
+        return approved_image_url(candidate) if candidate else ""
+    except (SubmissionError, ValueError, TypeError):
+        return ""
 
 
 def assert_public_host(url):
@@ -238,6 +261,7 @@ def event_metadata(html):
                 "venue": string(location.get("name")), "city": string(address.get("addressLocality")),
                 "postcode": string(address.get("postalCode")),
                 "event_title": string(obj.get("name")), "performers": performers,
+                "image_url": listing_image(obj.get("image")),
             }
             if event_date and metadata["venue"]:
                 key = (event_date, event_time, metadata["venue"], metadata["city"],
@@ -264,7 +288,8 @@ def validate_record(record):
         raise SubmissionError("Invalid manual registry row.")
     row = {"url": canonical_url(record.get("url", ""))}
     for field in FIELDS:
-        row[field] = clean(record.get(field, ""), field, 500)
+        row[field] = clean(record.get(field, ""), field, 2000 if field == "image_url" else 500)
+    row["image_url"] = approved_image_url(row["image_url"])
     missing = [field for field in REQUIRED if not row[field]]
     if missing:
         raise SubmissionError("Missing required event details: " + ", ".join(missing) + ".")
@@ -316,7 +341,9 @@ def update_registry(rows, action, url, fields, *, today=None, fetch=fetch_public
     """Return a new registry after all validation; never mutate the original."""
     today = today or datetime.now(PARIS).date()
     url = canonical_url(url)
-    values = {field: clean(fields.get(field, ""), field) for field in FIELDS}
+    values = {field: clean(fields.get(field, ""), field, 2000 if field == "image_url" else 500)
+              for field in FIELDS}
+    image_request = values.pop("image_url")
     if values["date"]:
         validate_date(values["date"])
     matches = [row for row in rows if row["url"] == url
@@ -337,6 +364,7 @@ def update_registry(rows, action, url, fields, *, today=None, fetch=fetch_public
     for field, value in values.items():
         if value:
             details[field] = "" if field in {"postcode", "time", "support", "genre"} and value == "-" else value
+    automatic = None
     if any(not details.get(field) for field in REQUIRED):
         try:
             automatic = event_metadata(fetch(url))
@@ -348,12 +376,32 @@ def update_registry(rows, action, url, fields, *, today=None, fetch=fetch_public
         if details.get("date") and automatic["date"] != details["date"]:
             raise SubmissionError("The page's date differs from the submitted date; fill all required fields.")
         for field in (*FIELDS, "event_title", "performers"):
-            if not details.get(field) and not values.get(field):
+            if field != "image_url" and not details.get(field) and not values.get(field):
                 details[field] = automatic.get(field, [] if field == "performers" else "")
     if values["artist"]:
         # Explicit manual billing supersedes any automatically extracted roster.
         # Only the deliberate list delimiter declares separate co-billed acts.
         details["performers"] = manual_performers
+    if image_request == "-":
+        details["image_url"] = ""
+    elif image_request.casefold() == "auto":
+        # Explicit owner opt-in only. Reuse an already fetched listing; if an
+        # otherwise complete submission cannot fetch artwork, save the event
+        # anyway, never silently replace previously approved artwork.
+        try:
+            if automatic is None:
+                automatic = event_metadata(fetch(url))
+            if automatic["date"] != details["date"]:
+                raise SubmissionError("The listing date differs from the submitted date.")
+            if clean(automatic["venue"], "venue").casefold() != clean(details["venue"], "venue").casefold():
+                raise SubmissionError("The listing venue differs from the submitted venue.")
+            if not automatic.get("image_url"):
+                raise SubmissionError("No suitable structured event artwork found.")
+            details["image_url"] = automatic["image_url"]
+        except SubmissionError as exc:
+            print(f"Optional artwork not changed: {exc} Enter an approved direct image URL instead.")
+    elif image_request:
+        details["image_url"] = approved_image_url(image_request)
     result = validate_record(details)
     if validate_date(result["date"]) < today:
         raise SubmissionError("Only today or future concerts can be added.")
@@ -401,6 +449,8 @@ def registry_events(path=REGISTRY, *, today=None):
             ticket_url=row["url"], start_time=row["time"] or None,
             event_title=row["event_title"] or None, raw_title=row["event_title"] or row["artist"],
             event_type="concert", performers=performers,
+            image_url=row["image_url"] or None,
+            image_source="Manual submissions" if row["image_url"] else None,
         ))
     return records
 

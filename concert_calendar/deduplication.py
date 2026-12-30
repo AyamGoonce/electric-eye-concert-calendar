@@ -30,6 +30,7 @@ TARGET_VENUE_IMAGE_SOURCES = {
 }
 
 DISCOVERY_IMAGE_SOURCES = {
+    "Manual submissions",  # Owner-approved artwork fills gaps, never replaces official imagery.
     "Los Production",
     "On the RoaD Again / ORDA",
 }
