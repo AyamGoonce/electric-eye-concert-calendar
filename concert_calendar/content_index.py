@@ -13,6 +13,8 @@ from urllib.parse import urlparse
 
 import requests
 
+from concert_calendar.article_dates import concert_date_from_title
+
 
 
 FEED_URL = "https://www.electriceyerock.com/feeds/posts/summary"
@@ -941,14 +943,24 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
             if normalize_artist(canonical) not in excluded_artists and canonical not in matched_names:
                 matched_names.append(canonical)
 
+        # For concert coverage, the public index's display/sort date is the
+        # explicit performance date. Preserve the Blogger publication date
+        # independently; all non-concert article dates retain their semantics.
+        is_concert = article_type == "concert_review" or (
+            article_type == "other" and canonical_article_url in review_archive_urls
+        )
+        event_date = concert_date_from_title(title) if is_concert else None
         article = {
             "u": url,
             "t": title,
-            "d": published,
+            "d": event_date or published,
+            "pd": published,
             "y": article_type,
             "a": [],
             "l": labels,
         }
+        if is_concert:
+            article["ed"] = event_date  # null means no confirmed performance date
         if article_type == "other" and canonical_article_url in review_archive_urls:
             article["reviewArchive"] = True
         if post_id:
@@ -1016,8 +1028,10 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
             )
         ]
         if heroes:
-            hero = max(heroes, key=lambda article: article["d"])
-            item["crh"] = {"im": hero["im"], "u": hero["u"], "d": hero["d"]}
+            # Keep the existing latest-published photo choice used by the
+            # calendar/recommendation consumers; this change is editorial dates only.
+            hero = max(heroes, key=lambda article: article["pd"])
+            item["crh"] = {"im": hero["im"], "u": hero["u"], "d": hero["pd"]}
         item["identity"] = {
             "schemaVersion": 1,
             "canonicalName": canonical,

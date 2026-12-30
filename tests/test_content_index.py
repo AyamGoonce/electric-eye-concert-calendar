@@ -25,6 +25,47 @@ def entry(title, labels, date="2026-01-01", image=None):
 
 
 class ContentIndexTests(unittest.TestCase):
+    def test_event_dates_are_distinct_from_publication_dates(self):
+        fixtures = [
+            entry("Example Band @ Bataclan, Paris - December 14th, 2026",
+                  ["Concert Review", "Example Band"], "2026-12-15"),
+            entry("An announcement for December 14th, 2026",
+                  ["News", "Example Band"], "2026-12-01"),
+            entry("Example Band @ Bataclan, Paris", ["Concert Review"], "2026-12-20"),
+            entry("French Band @ Bataclan, Paris - 20 mai 2017",
+                  ["Concert Review", "French Band"], "2017-05-21"),
+            entry("Example Other @ Bataclan, Paris - September 3rd, 2019",
+                  [], "2019-09-04"),
+        ]
+        rows = build_index(fixtures)["articles"]
+        self.assertEqual(["2026-12-14", "2026-12-01", "2026-12-20", "2017-05-20", "2019-09-03"],
+                         [row["d"] for row in rows])
+        self.assertEqual(["2026-12-15", "2026-12-01", "2026-12-20", "2017-05-21", "2019-09-04"],
+                         [row["pd"] for row in rows])
+        self.assertEqual("2026-12-14", rows[0]["ed"])
+        self.assertNotIn("ed", rows[1])
+        self.assertIsNone(rows[2]["ed"])
+
+    def test_date_parser_handles_house_title_variants_and_rejects_ambiguity(self):
+        from concert_calendar.article_dates import concert_date_from_title
+        cases = {
+            "Prince @ Le Zénith, Paris - June 6th, 2014 (2nd Show)": "2014-06-06",
+            "Trust @ L'Olympia, Paris - October, 19th 2022": "2022-10-19",
+            "Ange @ le Trianon, Paris - 31 janvier 2020": "2020-01-31",
+            "Renaud @ Le Zénith, Paris - 20 mai 2017": "2017-05-20",
+            "Band – 1er août 2026": "2026-08-01",
+            "Staples Jr. Singers @ La Maroquinerie, Paris - January 30th, 2023": "2023-01-30",
+            "Duff McKagan @ Trabendo, Paris - September 3rd, 2019": "2019-09-03",
+            "The Fleshtones @ Divan du Monde, Paris - December 8, 2014": "2014-12-08",
+            "Band @ Hall - February 30th, 2026": None,
+            "Band @ Hall - Devember 19th, 2026": None,
+            "Band @ Hall - June 20th, 2026 and June 21st, 2026": None,
+            "Band @ Hall - 2026": None,
+        }
+        for title, expected in cases.items():
+            with self.subTest(title=title):
+                self.assertEqual(expected, concert_date_from_title(title))
+
     def test_missing_review_label_recovers_from_independent_editorial_label(self):
         review = entry("Example Gnome @ Bataclan, Paris - December 14th, 2026",
                        ["Concert Review", "Bataclan", "Stoner Metal"], "2026-12-14")

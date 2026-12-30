@@ -22,6 +22,30 @@ def entry(title, url, date="2026-01-01", labels=None):
 
 
 class VenueArticleAssociationTests(unittest.TestCase):
+    def test_concert_date_is_not_blogger_publication_date(self):
+        entries = [
+            entry("Walter Trout @ La Cigale, Paris - May 26th, 2019",
+                  "https://www.electriceyerock.com/trout.html", "2019-05-27"),
+            entry("Kris Barras Band @ La Cigale, Paris - May 26th, 2019",
+                  "https://www.electriceyerock.com/barras.html", "2019-05-28"),
+            entry("A concert @ La Cigale, Paris - May 27th, 2019",
+                  "https://www.electriceyerock.com/next.html", "2019-05-27"),
+        ]
+        records = build_venue_article_associations(entries, {"La Cigale"})["La Cigale"]
+        self.assertEqual(["2019-05-27", "2019-05-26", "2019-05-26"],
+                         [record["date"] for record in records])
+        self.assertEqual({"2019-05-27", "2019-05-28"},
+                         {record["publishedDate"] for record in records[1:]})
+
+    def test_invalid_event_date_is_not_inferred_from_publication(self):
+        record, diagnostics = build_venue_article_associations([
+            entry("Ferals @ La Dame de Canton, Paris - Devember 19th, 2026",
+                  "https://www.electriceyerock.com/ferals.html", "2026-12-19"),
+        ], {"La Dame de Canton"}, include_diagnostics=True)
+        self.assertEqual("", record["La Dame de Canton"][0]["date"])
+        self.assertEqual("2026-12-19", record["La Dame de Canton"][0]["publishedDate"])
+        self.assertEqual(1, len(diagnostics["unresolvedConcertDates"]))
+
 
     def test_structured_review_resolves_known_venue(self):
         entries = [
