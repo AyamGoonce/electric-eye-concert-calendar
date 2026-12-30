@@ -4,6 +4,7 @@ from collections import defaultdict
 import re
 from typing import Any, Iterable
 
+from concert_calendar.article_dates import concert_date_from_title
 from concert_calendar.content_index import (
     alternate_url,
     classify_article,
@@ -71,8 +72,13 @@ def _article_record(entry: dict[str, Any]) -> dict[str, Any] | None:
     if not title or not url:
         return None
 
+    # The venue archive describes performances, not publication chronology.
+    # An undated/ambiguous title has no confirmed event date. Keep the
+    # publication date separately; never use it to create a concert bill.
+    event_date = concert_date_from_title(title)
     record = {
-        "date": published,
+        "date": event_date or "",
+        "publishedDate": published,
         "title": title,
         "url": url,
     }
@@ -116,6 +122,7 @@ def build_venue_article_associations(
         "associatedReviews": 0,
         "unresolvedReviews": [],
         "resolvedOutsideRegistry": [],
+        "unresolvedConcertDates": [],
     }
 
     for entry in entries:
@@ -179,6 +186,11 @@ def build_venue_article_associations(
         if article is None:
             continue
 
+        if not article["date"]:
+            diagnostics["unresolvedConcertDates"].append({
+                "title": article["title"], "url": article["url"],
+                "publishedDate": article["publishedDate"],
+            })
         associations[canonical].append(article)
         diagnostics["associatedReviews"] += 1
 
@@ -186,6 +198,7 @@ def build_venue_article_associations(
         articles.sort(
             key=lambda article: (
                 article.get("date") or "",
+                article.get("publishedDate") or "",
                 article["title"].casefold(),
                 article["url"],
             ),
