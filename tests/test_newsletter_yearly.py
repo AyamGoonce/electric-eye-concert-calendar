@@ -12,7 +12,7 @@ from newsletter.render import render_newsletter
 from newsletter.publishing import edition_path
 from newsletter.github_publish import publish_edition
 from newsletter.archive import build_archive
-from test_newsletter_snapshot import article
+from tests.test_newsletter_snapshot import article
 
 PARIS = ZoneInfo("Europe/Paris")
 
