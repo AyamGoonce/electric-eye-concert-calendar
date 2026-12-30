@@ -13,6 +13,9 @@ def edition_path(snapshot):
     frequency = snapshot.get("frequency")
     identifier = snapshot.get("identifier", "")
 
+    if frequency == "yearly" and re.fullmatch(r"[0-9]{4}", identifier) and 1 <= int(identifier) <= 9998:
+        return f"yearly/{identifier}.html"
+
     if frequency == "monthly" and MONTH.fullmatch(identifier):
         return f"monthly/{identifier}.html"
 

@@ -25,7 +25,8 @@ class NewsletterArchivePublishTests(unittest.TestCase):
             {"type": "file", "path": "monthly/index.html"},
         ]
 
-        self.session.get.side_effect = [weekly, monthly]
+        yearly = Mock(status_code=404)
+        self.session.get.side_effect = [weekly, monthly, yearly]
 
     @patch("newsletter.archive_publish.publish_page")
     def test_publishes_complete_archive(self, publish_page):
@@ -38,7 +39,7 @@ class NewsletterArchivePublishTests(unittest.TestCase):
 
         self.assertEqual(
             result["counts"],
-            {"weekly": 2, "monthly": 1},
+            {"weekly": 2, "monthly": 1, "yearly": 0},
         )
         self.assertEqual(publish_page.call_count, 2)
 

@@ -17,14 +17,17 @@ def build_snapshot(entries, events, period, publication_date):
     if not entries:
         raise ValueError("Blogger feed is unexpectedly empty")
 
-    if not events:
+    if not events and period["frequency"] != "yearly":
         raise ValueError("Published calendar is unexpectedly empty")
 
     articles = extract_articles(entries, period)
 
-    concerts = filter_concerts_by_venue(
+    yearly = period["frequency"] == "yearly"
+    concerts = [] if yearly else filter_concerts_by_venue(
         extract_concerts(events, period, publication_date)
     )
+    if yearly and not any(articles.values()):
+        raise ValueError("Annual edition would contain no articles")
 
     return {
         "schema_version": 1,

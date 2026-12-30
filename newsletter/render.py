@@ -50,12 +50,12 @@ def render_article(article):
     """
 
 
-def render_section(kind, articles):
+def render_section(kind, articles, *, yearly=False):
     if not articles:
         return ""
 
-    title = SECTION_TITLES[kind]
-    initial = 8
+    title = SECTION_TITLES.get(kind, "Other articles")
+    initial = len(articles) if yearly else 8
 
     cards = []
     for index, article in enumerate(articles):
@@ -70,10 +70,13 @@ def render_section(kind, articles):
         if len(articles) > initial else ""
     )
 
+    heading = (f'<a href="{html(SECTION_URLS[kind])}">{html(title)}</a>'
+               if kind in SECTION_URLS else html(title))
+    anchor = f' id="section-{kind}"' if yearly else ""
     return f"""
-    <section class="ee-section">
+    <section class="ee-section"{anchor}>
       <div class="ee-section-heading">
-        <h2><a href="{html(SECTION_URLS[kind])}">{html(title)}</a></h2>
+        <h2>{heading}</h2>
         <span>{len(articles)} articles</span>
       </div>
       <div class="ee-article-grid">{''.join(cards)}</div>
@@ -137,7 +140,11 @@ def render_newsletter(snapshot):
     identifier = snapshot["identifier"]
     is_monthly = snapshot["frequency"] == "monthly"
 
-    if is_monthly:
+    yearly = snapshot["frequency"] == "yearly"
+    if yearly:
+        edition_title = f"{identifier} in Review"
+        frequency_title = "Yearly Newsletter"
+    elif is_monthly:
         year, month = map(int, identifier.split("-"))
         edition_title = date(year, month, 1).strftime("%B %Y")
         frequency_title = "Monthly Newsletter"
@@ -145,12 +152,29 @@ def render_newsletter(snapshot):
         edition_title = identifier
         frequency_title = "Weekly Newsletter"
 
+    kinds = list(SECTION_TITLES)
+    if yearly:
+        kinds.append("other")
     sections = "".join(
-        render_section(kind, snapshot["articles"].get(kind, []))
-        for kind in SECTION_TITLES
+        render_section(kind, snapshot["articles"].get(kind, []), yearly=yearly)
+        for kind in kinds
     )
 
-    sections += render_concerts(snapshot["concerts"])
+    navigation = ""
+    if yearly:
+        counts = {kind: len(snapshot["articles"].get(kind, [])) for kind in kinds}
+        links = "".join(
+            f'<a href="#section-{kind}"><strong>{count}</strong> {html(SECTION_TITLES.get(kind, "Other articles"))}</a>'
+            for kind, count in counts.items() if count
+        )
+        publication_date = date.fromisoformat(snapshot["publication_date"])
+        preview = (
+            f'<p>Preview as of {html(publication_date.isoformat())} — the year is not yet complete.</p>'
+            if publication_date < date(int(identifier) + 1, 1, 1) else ""
+        )
+        navigation = f'<nav class="ee-year-nav" aria-label="Article categories"><h2>{sum(counts.values())} articles</h2>{preview}<div>{links}</div></nav>'
+    else:
+        sections += render_concerts(snapshot["concerts"])
 
     stylesheet = """
     :root {
@@ -227,6 +251,11 @@ def render_newsletter(snapshot):
       font-weight: bold;
     }
     .ee-forum a { color: var(--accent); }
+    .ee-year-nav { padding: 28px 0 0; text-align: center; }
+    .ee-year-nav h2 { margin: 0 0 16px; }
+    .ee-year-nav div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .ee-year-nav a { padding: 10px 16px; border: 1px solid var(--line); background: var(--panel); }
+    .ee-year-nav strong { color: var(--accent); margin-right: 4px; }
     .ee-section { padding-top: 55px; }
     .ee-section-heading {
       display: flex;
@@ -410,6 +439,7 @@ def render_newsletter(snapshot):
         </a>
       </nav>
     </header>
+    {navigation}
     {sections}
     <aside class="ee-forum">
       <a href="https://www.electriceyerock.com/p/forums.html">

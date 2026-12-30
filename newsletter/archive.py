@@ -12,12 +12,13 @@ MONTHLY = re.compile(r"^monthly/(\d{4}-\d{2})\.html$")
 
 def build_archive(paths):
     """Build an archive from actual published newsletter paths."""
-    editions = {"weekly": [], "monthly": []}
+    editions = {"weekly": [], "monthly": [], "yearly": []}
 
     for path in set(paths):
         for frequency, pattern in (
             ("weekly", WEEKLY),
             ("monthly", MONTHLY),
+            ("yearly", re.compile(r"^yearly/(\d{4})\.html$")),
         ):
             match = pattern.fullmatch(path)
             if not match:
@@ -33,6 +34,11 @@ def build_archive(paths):
                         f"Week {week} — "
                         f"{start.strftime('%B')} {start.day}, {year}"
                     )
+                elif frequency == "yearly":
+                    if not 1 <= int(identifier) <= 9998:
+                        continue
+                    start = date(int(identifier), 1, 1)
+                    label = f"{identifier} in Review"
                 else:
                     year, month = map(int, identifier.split("-"))
                     start = date(year, month, 1)

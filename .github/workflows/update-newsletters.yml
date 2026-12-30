@@ -11,6 +11,19 @@ on:
           - weekly
           - monthly
           - templates
+          - yearly
+      year:
+        description: Yearly edition year (blank selects previous year)
+        required: false
+        type: string
+      yearly_mode:
+        description: Yearly action (ignored for other frequencies)
+        type: choice
+        default: preview
+        options:
+          - preview
+          - publish
+          - regenerate
   workflow_run:
     workflows:
       - Update Electric Eye Concert Calendar
@@ -21,6 +34,9 @@ on:
     - cron: "37 6 * * 1"
     - cron: "17 5 1 * *"
     - cron: "37 6 1 * *"
+    # January 1, 06:47 and 08:07 CET (backup run).
+    - cron: "47 5 1 1 *"
+    - cron: "7 7 1 1 *"
 
 permissions:
   contents: read
@@ -31,6 +47,7 @@ concurrency:
 
 jobs:
   publish:
+    if: github.event.schedule != '47 5 1 1 *' && github.event.schedule != '7 7 1 1 *' && (github.event_name != 'workflow_dispatch' || inputs.frequency != 'yearly')
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -129,3 +146,50 @@ jobs:
               --frequency monthly \
               --identifier "${{ steps.monthly_publication.outputs.identifier }}"
           fi
+
+  yearly:
+    if: (github.event_name == 'workflow_dispatch' && inputs.frequency == 'yearly') || github.event.schedule == '47 5 1 1 *' || github.event.schedule == '7 7 1 1 *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: supersonic-scraper
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run newsletter regression tests
+        run: python -m unittest discover -s tests -p 'test_newsletter_*.py'
+      - name: Generate annual preview
+        if: github.event_name == 'workflow_dispatch' && inputs.yearly_mode == 'preview'
+        env:
+          YEAR: ${{ inputs.year }}
+        run: |
+          args=(--frequency yearly --output annual-preview/index.html)
+          if [ -n "$YEAR" ]; then args+=(--year "$YEAR"); fi
+          python -m newsletter.run "${args[@]}"
+      - name: Upload annual preview
+        if: github.event_name == 'workflow_dispatch' && inputs.yearly_mode == 'preview'
+        uses: actions/upload-artifact@v4
+        with:
+          name: electric-eye-annual-preview
+          path: annual-preview/index.html
+          if-no-files-found: error
+      - name: Publish completed annual edition
+        if: github.event_name == 'schedule' || inputs.yearly_mode == 'publish' || inputs.yearly_mode == 'regenerate'
+        env:
+          NEWSLETTER_PUBLISH_TOKEN: ${{ secrets.NEWSLETTER_PUBLISH_TOKEN }}
+          YEAR: ${{ inputs.year }}
+          MODE: ${{ inputs.yearly_mode }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          args=(--frequency yearly --publish)
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            args+=(--scheduled)
+          else
+            if [ -n "$YEAR" ]; then args+=(--year "$YEAR"); fi
+            if [ "$MODE" = "regenerate" ]; then args+=(--regenerate); fi
+          fi
+          python -m newsletter.run "${args[@]}"

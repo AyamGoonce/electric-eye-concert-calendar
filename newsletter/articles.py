@@ -89,6 +89,8 @@ def extract_articles(entries, period):
     start = period["start"]
     end = period["end_exclusive"]
     sections = {kind: [] for kind in ARTICLE_TYPES}
+    if period.get("frequency") == "yearly":
+        sections["other"] = []
     seen = set()
 
     for entry in entries:

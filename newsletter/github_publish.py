@@ -1,4 +1,4 @@
-"""Create-only publishing to the independent Electric Eye newsletter repository."""
+"""Safe publication to the independent Electric Eye newsletter repository."""
 
 import base64
 import os
@@ -11,9 +11,11 @@ API_BASE = f"https://api.github.com/repos/{DESTINATION_REPOSITORY}"
 TIMEOUT = 30
 
 
-def publish_edition(snapshot, html, *, token=None, session=None):
-    """Create a newsletter edition without overwriting an existing file."""
+def publish_edition(snapshot, html, *, regenerate=False, token=None, session=None):
+    """Create an edition; only explicitly regenerated yearly editions may be replaced."""
     path = edition_path(snapshot)
+    if regenerate and snapshot["frequency"] != "yearly":
+        raise ValueError("Only annual editions may be regenerated")
 
     if not isinstance(html, str) or not html.strip():
         raise ValueError("Cannot publish empty newsletter HTML")
@@ -32,14 +34,17 @@ def publish_edition(snapshot, html, *, token=None, session=None):
 
     response = session.get(url, headers=headers, timeout=TIMEOUT)
 
-    if response.status_code == 200:
+    sha = None
+    if response.status_code == 200 and regenerate:
+        sha = response.json()["sha"]
+    elif response.status_code == 200:
         return {
             "action": "skip",
             "path": path,
             "reason": "Edition already published",
         }
 
-    if response.status_code != 404:
+    if response.status_code != 404 and sha is None:
         response.raise_for_status()
         raise RuntimeError("Could not determine publication status")
 
@@ -49,6 +54,9 @@ def publish_edition(snapshot, html, *, token=None, session=None):
         "branch": "main",
     }
 
+    if sha:
+        payload["sha"] = sha
+
     response = session.put(
         url,
         json=payload,
@@ -56,10 +64,10 @@ def publish_edition(snapshot, html, *, token=None, session=None):
         timeout=TIMEOUT,
     )
 
-    # GitHub's create-file API returns HTTP 201.
+    # GitHub returns HTTP 201 for creation and 200 for a SHA-guarded update.
     # HTTP 409/422 can occur if another run created the file first.
     # We fail safely rather than retry with an overwrite.
-    if response.status_code != 201:
+    if response.status_code != (200 if sha else 201):
         response.raise_for_status()
         raise RuntimeError(
             f"Unexpected GitHub publication response: {response.status_code}"
@@ -68,7 +76,7 @@ def publish_edition(snapshot, html, *, token=None, session=None):
     result = response.json()
 
     return {
-        "action": "created",
+        "action": "updated" if sha else "created",
         "path": path,
         "commit": result["commit"]["sha"],
     }

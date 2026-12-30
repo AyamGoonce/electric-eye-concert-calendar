@@ -10,7 +10,7 @@ def render_archive_page():
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Newsletter Archives | Electric Eye</title>
   <meta name="description"
-        content="Browse all Electric Eye weekly and monthly newsletters.">
+        content="Browse all Electric Eye weekly, monthly and yearly newsletters.">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -44,7 +44,7 @@ def render_archive_page():
       ELECTRIC EYE
     </a></p>
     <h1>Newsletter Archives</h1>
-    <p>Browse previous weekly and monthly editions.</p>
+    <p>Browse previous weekly, monthly and yearly editions.</p>
 
     <section>
       <h2>Weekly Editions</h2>
@@ -54,6 +54,10 @@ def render_archive_page():
     <section>
       <h2>Monthly Editions</h2>
       <ul id="monthly"><li class="empty">Loading…</li></ul>
+    </section>
+    <section>
+      <h2>Yearly Editions</h2>
+      <ul id="yearly"><li class="empty">Loading…</li></ul>
     </section>
   </main>
 
@@ -69,7 +73,7 @@ def render_archive_page():
 
         const archive = await response.json();
 
-        for (const frequency of ["weekly", "monthly"]) {
+        for (const frequency of ["weekly", "monthly", "yearly"]) {
           const list = document.getElementById(frequency);
           const entries = archive.editions[frequency] || [];
           list.replaceChildren();
@@ -85,7 +89,7 @@ def render_archive_page():
           for (const entry of entries) {
             const expected = frequency === "weekly"
               ? /^weekly\\/\\d{4}-W\\d{2}\\.html$/
-              : /^monthly\\/\\d{4}-\\d{2}\\.html$/;
+              : frequency === "monthly" ? /^monthly\\/\\d{4}-\\d{2}\\.html$/ : /^yearly\\/\\d{4}\\.html$/;
 
             if (!expected.test(entry.path)) continue;
 
@@ -98,7 +102,7 @@ def render_archive_page():
           }
         }
       } catch (error) {
-        for (const frequency of ["weekly", "monthly"]) {
+        for (const frequency of ["weekly", "monthly", "yearly"]) {
           document.getElementById(frequency).textContent =
             "The archive is temporarily unavailable.";
         }

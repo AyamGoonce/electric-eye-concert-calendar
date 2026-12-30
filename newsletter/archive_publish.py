@@ -24,13 +24,15 @@ def publish_archive(*, token=None, session=None):
 
     paths = []
 
-    for frequency in ("weekly", "monthly"):
+    for frequency in ("weekly", "monthly", "yearly"):
         response = session.get(
             f"{API_BASE}/contents/{frequency}",
             params={"ref": "main"},
             headers=headers,
             timeout=TIMEOUT,
         )
+        if frequency == "yearly" and response.status_code == 404:
+            continue
         response.raise_for_status()
         entries = response.json()
 
@@ -72,6 +74,6 @@ def publish_archive(*, token=None, session=None):
         "page": page_result,
         "counts": {
             frequency: len(archive["editions"][frequency])
-            for frequency in ("weekly", "monthly")
+            for frequency in ("weekly", "monthly", "yearly")
         },
     }
