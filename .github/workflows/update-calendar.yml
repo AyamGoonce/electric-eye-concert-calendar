@@ -204,14 +204,20 @@ jobs:
         run: node --test tests/artist_autolinker.test.js
 
       # Keep the history used by retention and ancestry guards, but do not
-      # download historical file contents. Reuse this workspace for the push.
-      - name: Check out Pages publication workspace (filtered history)
+      # download historical file contents, or unrelated Apple payloads.
+      # Git keeps excluded paths tracked; the guarded push protects their ownership.
+      # Reuse this workspace for the push.
+      - name: Check out Pages publication workspace (filtered history, sparse worktree)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: gh-pages
           path: pages-write
           fetch-depth: 0
-          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/proof/apple-*
+            !/proof/storefronts/
 
       - name: Record last-known-good Pages release
         id: baseline

@@ -82,6 +82,52 @@ class PagesGuardTests(unittest.TestCase):
         self.assertEqual((clone/"proof/apple-payload-123.js").read_text(),"during verification")
         self.assertEqual((clone/"proof/apple-progress.json").read_text(),"during build")
 
+    def test_sparse_filtered_workspace_keeps_unrelated_files_without_downloading(self):
+        self.commit(self.calendar,"proof/apple-payload-123.js","initial Apple payload")
+        self.commit(self.calendar,"proof/storefronts/us/123.js","initial storefront")
+        self.commit(self.calendar,"proof/calendar-data.old.js","old calendar data")
+        git(self.calendar,"push","origin","HEAD:gh-pages")
+        baseline=rev(self.calendar)
+        git(self.apple,"pull","--ff-only")
+        git(self.remote,"config","uploadpack.allowFilter","true")
+        clone=self.root/"sparse"
+        subprocess.run(["git","clone","--no-checkout","--filter=blob:none",
+                        "--branch","gh-pages",self.remote.as_uri(),str(clone)],
+                       check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        self.configure(clone)
+        git(clone,"sparse-checkout","set","--no-cone",
+            "/*","!/proof/apple-*","!/proof/storefronts/")
+        git(clone,"checkout","gh-pages")
+        self.assertFalse((clone/"proof/apple-payload-123.js").exists())
+        self.assertFalse((clone/"proof/storefronts/us/123.js").exists())
+        apple_blob=git(self.calendar,"rev-parse","HEAD:proof/apple-payload-123.js")
+        self.assertIn("?"+apple_blob,git(clone,"rev-list","--objects","--all","--missing=print").splitlines())
+        self.commit(self.apple,"proof/apple-progress.json","during build")
+        git(self.apple,"push","origin","HEAD:gh-pages")
+        refresh_workspace(clone,baseline)
+        self.assertFalse((clone/"proof/apple-progress.json").exists())
+        self.commit(clone,"proof/candidates/test/calendar.js","candidate")
+        guarded_push(clone,retry_delay=0)
+        git(self.apple,"pull","--ff-only")
+        self.commit(self.apple,"proof/apple-payload-123.js","updated Apple payload")
+        git(self.apple,"push","origin","HEAD:gh-pages")
+        (clone/"proof/calendar-current.js").write_text("new")
+        (clone/"proof/calendar-data.old.js").unlink()
+        # The publication workflow stages this whole directory. Sparse paths
+        # must remain tracked, not become unintended deletions.
+        git(clone,"add","-A","proof")
+        git(clone,"commit","-m","promote")
+        guarded_push(clone,retry_delay=0)
+        self.assertFalse((clone/"proof/apple-payload-123.js").exists())
+        self.assertEqual(git(self.remote,"show","gh-pages:proof/apple-payload-123.js"),"updated Apple payload")
+        self.assertEqual(git(self.remote,"show","gh-pages:proof/storefronts/us/123.js"),"initial storefront")
+        self.assertEqual(git(self.remote,"show","gh-pages:proof/apple-progress.json"),"during build")
+        git(clone,"revert","--no-edit","HEAD")
+        guarded_push(clone,retry_delay=0)
+        self.assertEqual(git(self.remote,"show","gh-pages:proof/calendar-current.js"),"old")
+        self.assertEqual(git(self.remote,"show","gh-pages:proof/calendar-data.old.js"),"old calendar data")
+        self.assertEqual(git(self.remote,"show","gh-pages:proof/apple-payload-123.js"),"updated Apple payload")
+
     def test_refresh_rejects_concurrent_calendar_change(self):
         clone=self.filtered_checkout()
         self.commit(self.apple,"proof/calendar-state.json","concurrent calendar")
