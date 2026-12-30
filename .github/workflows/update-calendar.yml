@@ -161,31 +161,23 @@ jobs:
           key: independent-genre-research-v2-${{ runner.os }}-${{ github.run_id }}
           restore-keys: independent-genre-research-v2-${{ runner.os }}-
 
-      # An identical push runs the same Python and Node regression suites.
-      # Reuse its successful verdict only for the exact source revision.
-      # If the API is unavailable, the result is missing, or the SHA differs,
-      # retain the complete in-workflow tests (fail-safe).
-      - name: Reuse successful regression validation for exact revision
+      # Reuse a proven verdict only for an identical revision, or the
+      # identical code in a verified single-file manual registry update.
+      # Missing evidence or API failure falls back to the full suites.
+      - name: Determine required regression validation
         id: regression_validation
-        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+        run: python scripts/calendar_regression_reuse.py
+
+      - name: Validate registry-only change
+        if: steps.regression_validation.outputs.mode == 'registry-only'
         run: |
-          reused=false
-          if validated_shas="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/test-calendar-on-push.yml/runs?head_sha=${GITHUB_SHA}&event=push&status=success&per_page=20" --jq '.workflow_runs[].head_sha' 2>/dev/null)"; then
-            if grep -Fxq "${GITHUB_SHA}" <<< "$validated_shas"; then
-              echo "Identical commit ${GITHUB_SHA} passed the independent full regression workflow."
-              reused=true
-            else
-              echo "No successful independent validation for this exact SHA; running tests."
-            fi
-          else
-            echo "Independent validation could not be checked; running full tests."
-          fi
-          echo "reused=$reused" >> "$GITHUB_OUTPUT"
+          python -m unittest tests.test_manual_events
+          python -c "from concert_calendar.manual_events import read_registry, registry_events; print(f'Validated {len(read_registry())} registry records; {len(registry_events())} unique upcoming events')"
 
       - name: Run calendar tests
-        if: steps.regression_validation.outputs.reused != 'true'
+        if: steps.regression_validation.outputs.mode != 'exact' && steps.regression_validation.outputs.mode != 'registry-only'
         shell: bash
         run: |
           tests=()
@@ -200,22 +192,30 @@ jobs:
           python -m unittest "${tests[@]}"
 
       - name: Run artist auto-linker regression
-        if: steps.regression_validation.outputs.reused != 'true'
+        if: steps.regression_validation.outputs.mode != 'exact' && steps.regression_validation.outputs.mode != 'registry-only'
         run: node --test tests/artist_autolinker.test.js
 
-      - name: Check out current Pages branch
+      # Keep the history used by retention and ancestry guards, but do not
+      # download historical file contents, or unrelated Apple payloads.
+      # Git keeps excluded paths tracked; the guarded push protects their ownership.
+      # Reuse this workspace for the push.
+      - name: Check out Pages publication workspace (filtered history, sparse worktree)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: gh-pages
-          path: pages
+          path: pages-write
           fetch-depth: 0
-          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/proof/apple-*
+            !/proof/storefronts/
 
       - name: Record last-known-good Pages release
         id: baseline
         run: |
-          echo "commit=$(git -C pages rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          echo "sha256=$(python -m concert_calendar.automation pointer-digest --pointer pages/proof/calendar-current.js)" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git -C pages-write rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(python -m concert_calendar.automation pointer-digest --pointer pages-write/proof/calendar-current.js)" >> "$GITHUB_OUTPUT"
 
       - name: Build and validate live calendar
         id: build
@@ -225,8 +225,8 @@ jobs:
         run: |
           arguments=(
             --output-dir output/automation
-            --published-pointer pages/proof/calendar-current.js
-            --published-state pages/proof/calendar-state.json
+            --published-pointer pages-write/proof/calendar-current.js
+            --published-state pages-write/proof/calendar-state.json
           )
           if [[ "$ALLOW_LARGE_CHANGE" == "true" ]]; then
             arguments+=(--allow-large-count-change)
@@ -250,16 +250,9 @@ jobs:
           sleep 60
           build_calendar
 
-      - name: Check out Pages publication workspace
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: gh-pages
-          path: pages-write
-          fetch-depth: 0
-
-      - name: Confirm publication baseline is unchanged
+      - name: Refresh Pages workspace and confirm publication baseline
         run: >-
-          python scripts/calendar_pages_guard.py check
+          python scripts/calendar_pages_guard.py refresh
           --repo pages-write
           --baseline "${{ steps.baseline.outputs.commit }}"
 
