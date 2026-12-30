@@ -1077,6 +1077,23 @@ def load_events_with_report(
             flush=True,
         )
 
+    # Interpret official admission after all merges (including retained or
+    # ticketing-source records) so exhausted priority passes cannot be
+    # misreported as sold-out admission. No additional network requests.
+    from concert_calendar.admission_policy import apply_supersonic_admission_policy
+    admission_corrections = []
+    for event in deduplicated_events:
+        diagnostic = apply_supersonic_admission_policy(event)
+        if diagnostic:
+            admission_corrections.append(diagnostic)
+    source_diagnostics.extend(admission_corrections)
+    if admission_corrections:
+        print(
+            f"SUPERSONIC ADMISSION | corrected={len(admission_corrections)} | "
+            f"priority_pass_exhausted={sum(item['kind'] == 'priority_pass_exhaustion_not_admission' for item in admission_corrections)}",
+            flush=True,
+        )
+
     failed_names = {item["source_name"] for item in source_health if item["status"] == "failed"}
     healthy_names = {item["source_name"] for item in source_health if item["status"] != "failed"}
     for event in deduplicated_events:
