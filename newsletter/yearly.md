@@ -42,3 +42,23 @@ python -m newsletter.run --frequency yearly --year 2026 --output annual-preview/
 The runner validates that each expected article link appears exactly once in the
 rendered HTML. The existing Blogger reader requires the complete feed, and any
 empty annual result fails rather than publishing an empty edition.
+
+## Annual editorial navigation and Blogger integration
+
+The annual edition promotes posts explicitly tagged `Best of` whose headline
+matches `Album of YYYY:` for the edition year into an Albums of the Year
+section. Each article still appears exactly once. Weekly and monthly sections
+are unchanged. Annual concert and album review sections have independent genre
+filters derived from the existing taxonomy and article labels, with an
+Uncategorized fallback and the usual eight-card initial limit. Category
+navigation remains visible during scrolling.
+
+The current Blogger page loader is maintained in
+`newsletter/blogger-loader.html`. Copy its viewer and script into the newsletter
+Blogger page's HTML editor (replace the existing newsletter viewer/script,
+retaining any unrelated page content). It supports `?year=2026`, existing
+`?week=2026-W52` and `?month=2026-12`, and the default latest weekly/monthly
+manifest. Annual editions use a scrollable viewing area with a full-page link
+so sticky navigation works inside an embedded document. Other editions keep
+their existing auto-height behavior. The annual URL becomes available once the
+corresponding year is published; the source commit does not edit Blogger itself.

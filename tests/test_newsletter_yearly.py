@@ -56,6 +56,48 @@ class YearlyTests(unittest.TestCase):
         self.assertIn("13 articles", html)
         self.assertIn("year is not yet complete", html)
 
+    def test_annual_editorial_features(self):
+        from newsletter.articles import extract_articles
+        from newsletter.yearly_features import article_browse_genres
+        from collections import Counter
+        def labeled(post_id, title, labels):
+            row = article(post_id, labels[0])
+            row["title"]["$t"] = title
+            row["category"] = [{"term": label} for label in labels]
+            return row
+        entries = [
+            labeled("1", "Rock Album of 2026: Example", ["News", "Best of"]),
+            labeled("2", "Rock Album of 2025: Example", ["News", "Best of"]),
+            labeled("3", "Other Best of article", ["News", "Best of"]),
+            labeled("4", "Rock Album of 2026: Unmarked", ["News"]),
+            labeled("5", "Band @ Venue, Paris", ["Concert Review", "Blues Rock"]),
+            labeled("6", "Unknown @ Venue, Paris", ["Concert Review"]),
+        ]
+        now = datetime(2026, 12, 30, tzinfo=PARIS)
+        # Test fixture timestamps fall within October 2026.
+        period = reporting_period("yearly", now=now, year=2026)
+        snapshot = build_snapshot(entries, [], period, now.date().isoformat())
+        self.assertEqual(len(snapshot["articles"]["albums_of_year"]), 1)
+        self.assertEqual(len(snapshot["articles"]["news"]), 3)
+        self.assertEqual(sum(len(items) for items in snapshot["articles"].values()), 6)
+        genres = article_browse_genres("Band @ Venue", ["Blues Rock"])
+        self.assertIn("Rock", genres)
+        self.assertIn("Blues", genres)
+        self.assertEqual(article_browse_genres("Jungle @ Venue", ["Jungle"]), [])
+        doc = BeautifulSoup(render_newsletter(snapshot), "html.parser")
+        self.assertEqual(doc.select(".ee-section")[0]["id"], "section-albums_of_year")
+        self.assertEqual(len(doc.select("#section-albums_of_year .ee-article")), 1)
+        options = [opt["value"] for opt in doc.select("#genre-concert_review option")]
+        self.assertIn("Blues", options)
+        self.assertIn("Rock", options)
+        self.assertIn("Uncategorized", options)
+        self.assertEqual(Counter(a["href"] for a in doc.select(".ee-article h3 a")).most_common()[0][1], 1)
+        weekly = {"frequency": "weekly", "identifier": "2026-W41", "start": "2026-10-05", "end_exclusive": "2026-10-12"}
+        standard = extract_articles(entries, weekly)
+        self.assertNotIn("albums_of_year", standard)
+        self.assertEqual(len(standard["news"]), 4)
+        self.assertNotIn("genres", standard["concert_review"][0])
+
     def test_annual_path_and_archive(self):
         snapshot = {"frequency": "yearly", "identifier": "2026"}
         self.assertEqual(edition_path(snapshot), "yearly/2026.html")

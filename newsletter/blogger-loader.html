@@ -1,20 +1,14 @@
 <div id="ee-newsletter-viewer">
-  <p id="ee-newsletter-status">Loading Electric Eye newsletter…</p>
-  <iframe
-    id="ee-newsletter-frame"
-    title="Electric Eye Newsletter"
-    style="display:none;width:100%;border:0;min-height:600px"
-    scrolling="no"
-    referrerpolicy="no-referrer"
-  ></iframe>
+<p id="ee-newsletter-status">Loading Electric Eye newsletter…</p>
+<iframe id="ee-newsletter-frame" referrerpolicy="no-referrer" scrolling="no" style="border: 0; display: none; min-height: 600px; width: 100%;" title="Electric Eye Newsletter">
+</iframe>
 </div>
 
 <script>
 (function() {
   "use strict";
 
-  /* Independent newsletter hosting. Set this after deployment. */
-  var NEWSLETTER_ORIGIN = "https://ayamgoonce.github.io/electric-eye-newsletters";
+  var NEWSLETTER_ORIGIN = "https://newsletter.electriceyerock.com";
 
   var frame = document.getElementById("ee-newsletter-frame");
   var status = document.getElementById("ee-newsletter-status");
@@ -22,28 +16,58 @@
 
   var month = params.get("month");
   var week = params.get("week");
+  var year = params.get("year");
+  var selected = ["week", "month", "year"].filter(function(key) {
+    return params.has(key);
+  });
   var filename = null;
 
-  if (month && !week && /^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+  if (selected.length === 1 && month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
     filename = "monthly/" + month + ".html";
-  } else if (week && !month &&
+  } else if (selected.length === 1 && week &&
              /^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/.test(week)) {
     filename = "weekly/" + week + ".html";
+  } else if (selected.length === 1 && year && /^[1-9]\d{3}$/.test(year) && year !== "9999") {
+    filename = "yearly/" + year + ".html";
   }
 
-  var useLatest = !month && !week;
+  var useLatest = selected.length === 0;
 
   if (!filename && !useLatest) {
-    status.textContent = "Select a valid weekly or monthly newsletter edition.";
+    status.textContent =
+      "Select a valid weekly, monthly or yearly newsletter edition.";
     return;
   }
 
-  var editionUrl = filename ? NEWSLETTER_ORIGIN + "/" + filename : null;
+  var editionUrl = filename
+    ? NEWSLETTER_ORIGIN + "/" + filename
+    : null;
+
   var ready = false;
+  var yearly = filename && filename.indexOf("yearly/") === 0;
+
+  // Keep the annual document scrollable inside the viewing area, so its
+  // sticky category navigation works even when thousands of cards are open.
+  // Weekly/monthly editions retain the original seamless auto-height behavior.
+  if (yearly) {
+    frame.setAttribute("scrolling", "auto");
+    frame.style.height = "85vh";
+    frame.style.minHeight = "400px";
+
+    var fullPage = document.createElement("a");
+    fullPage.href = editionUrl;
+    fullPage.textContent = "Open yearly edition in full page";
+    fullPage.target = "_blank";
+    fullPage.rel = "noopener noreferrer";
+    fullPage.style.display = "none";
+    fullPage.style.marginBottom = "12px";
+    frame.parentNode.insertBefore(fullPage, frame);
+  }
 
   function unavailable() {
     if (ready) return;
-    status.textContent = "This newsletter edition is currently unavailable.";
+    status.textContent =
+      "This newsletter edition is currently unavailable.";
     frame.style.display = "none";
   }
 
@@ -58,20 +82,23 @@
       ready = true;
       status.style.display = "none";
       frame.style.display = "block";
+      if (yearly) fullPage.style.display = "inline-block";
       return;
     }
 
-    if (data.type === "electric-eye-newsletter-height") {
+    if (!yearly && data.type === "electric-eye-newsletter-height") {
       var height = Number(data.height);
-      if (!Number.isFinite(height) || height < 200 || height > 100000) return;
+      if (!Number.isFinite(height) || height < 200 || height > 100000) {
+        return;
+      }
       frame.style.height = Math.ceil(height) + "px";
     }
   });
 
   frame.addEventListener("error", unavailable);
 
-  // The ready message, not the iframe load event, confirms an edition.
-  // Show a fallback if no confirmation arrives within 15 seconds.
+  // The ready message confirms that an edition loaded.
+  // Display a fallback if no confirmation arrives within 15 seconds.
   window.setTimeout(unavailable, 15000);
 
   function displayEdition(url) {
@@ -81,20 +108,31 @@
   if (editionUrl) {
     displayEdition(editionUrl);
   } else {
-    // Classic script loading works across GitHub Pages and Blogger origins.
+    // Fetch a fresh newsletter manifest on every page visit.
+    // The timestamp prevents reuse of a stale cached latest.js.
     var script = document.createElement("script");
-    script.src = NEWSLETTER_ORIGIN + "/latest.js";
+    var cacheBuster = Date.now().toString();
+
+    script.src =
+      NEWSLETTER_ORIGIN +
+      "/latest.js?v=" +
+      encodeURIComponent(cacheBuster);
+
     script.onload = function() {
       var manifest = window.ElectricEyeNewsletterLatest;
-      var path = manifest && manifest.latest && manifest.latest.path;
+      var path = manifest &&
+                 manifest.latest &&
+                 manifest.latest.path;
 
-      if (!path || !/^(weekly\/\d{4}-W\d{2}|monthly\/\d{4}-\d{2})\.html$/.test(path)) {
+      if (!path ||
+          !/^(weekly\/\d{4}-W\d{2}|monthly\/\d{4}-\d{2})\.html$/.test(path)) {
         unavailable();
         return;
       }
 
       displayEdition(NEWSLETTER_ORIGIN + "/" + path);
     };
+
     script.onerror = unavailable;
     document.head.appendChild(script);
   }

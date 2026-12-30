@@ -89,7 +89,10 @@ def extract_articles(entries, period):
     start = period["start"]
     end = period["end_exclusive"]
     sections = {kind: [] for kind in ARTICLE_TYPES}
-    if period.get("frequency") == "yearly":
+    yearly = period.get("frequency") == "yearly"
+    if yearly:
+        from newsletter.yearly_features import article_browse_genres, is_album_of_year
+        sections["albums_of_year"] = []
         sections["other"] = []
     seen = set()
 
@@ -116,6 +119,8 @@ def extract_articles(entries, period):
             for item in entry.get("category", [])
         ]
         kind = classify_article(title, labels)
+        if yearly and kind in ("news", "album_review", "other") and is_album_of_year(title, labels, period["identifier"]):
+            kind = "albums_of_year"
 
         if kind not in sections:
             continue
@@ -127,7 +132,7 @@ def extract_articles(entries, period):
             continue
         seen.add(identity)
 
-        sections[kind].append({
+        article = {
             "id": post_id,
             "title": title,
             "url": url,
@@ -139,7 +144,10 @@ def extract_articles(entries, period):
             "image": newsletter_image_url(
                 (entry.get("media$thumbnail") or {}).get("url")
             ),
-        })
+        }
+        if yearly and kind in ("concert_review", "album_review"):
+            article["genres"] = article_browse_genres(title, labels)
+        sections[kind].append(article)
 
     for articles in sections.values():
         articles.sort(

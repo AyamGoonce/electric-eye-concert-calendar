@@ -1,5 +1,6 @@
 """Standalone HTML preview renderer for Electric Eye newsletters."""
 
+from collections import Counter
 from datetime import date
 from html import escape
 import json
@@ -54,14 +55,17 @@ def render_section(kind, articles, *, yearly=False):
     if not articles:
         return ""
 
-    title = SECTION_TITLES.get(kind, "Other articles")
+    title = SECTION_TITLES.get(kind, "Albums of the Year" if kind == "albums_of_year" else "Other articles")
     initial = 8
 
+    filterable = yearly and kind in ("concert_review", "album_review")
     cards = []
     for index, article in enumerate(articles):
         hidden = " ee-extra" if index >= initial else ""
+        genres = article.get("genres") or ["Uncategorized"]
+        genre_data = f' data-genres="{html(json.dumps(genres, ensure_ascii=False))}"' if filterable else ""
         cards.append(
-            f'<div class="ee-entry{hidden}">{render_article(article)}</div>'
+            f'<div class="ee-entry{hidden}"{genre_data}>{render_article(article)}</div>'
         )
 
     button = (
@@ -70,15 +74,28 @@ def render_section(kind, articles, *, yearly=False):
         if len(articles) > initial else ""
     )
 
+    genre_filter = ""
+    if filterable:
+        counts = Counter(genre for article in articles
+                         for genre in (article.get("genres") or ["Uncategorized"]))
+        options = "".join(
+            f'<option value="{html(genre)}">{html(genre)} ({count})</option>'
+            for genre, count in sorted(counts.items(), key=lambda item: (item[0] == "Uncategorized", item[0].casefold()))
+        )
+        genre_filter = f'<div class="ee-genre-filter" hidden><label for="genre-{kind}">Genre</label><select id="genre-{kind}"><option value="">All genres ({len(articles)})</option>{options}</select><span class="ee-filter-status" aria-live="polite"></span></div>'
+        if not button:
+            button = '<button class="ee-expand" type="button" aria-expanded="false" hidden>Show all ↓</button>'
+
     heading = (f'<a href="{html(SECTION_URLS[kind])}">{html(title)}</a>'
                if kind in SECTION_URLS else html(title))
     anchor = f' id="section-{kind}"' if yearly else ""
     return f"""
-    <section class="ee-section"{anchor}>
+    <section class="ee-section{ " ee-filterable" if filterable else "" }"{anchor}>
       <div class="ee-section-heading">
         <h2>{heading}</h2>
         <span>{len(articles)} articles</span>
       </div>
+      {genre_filter}
       <div class="ee-article-grid">{''.join(cards)}</div>
       {button}
     </section>
@@ -154,7 +171,7 @@ def render_newsletter(snapshot):
 
     kinds = list(SECTION_TITLES)
     if yearly:
-        kinds.append("other")
+        kinds = ["albums_of_year", *kinds, "other"]
     sections = "".join(
         render_section(kind, snapshot["articles"].get(kind, []), yearly=yearly)
         for kind in kinds
@@ -164,7 +181,7 @@ def render_newsletter(snapshot):
     if yearly:
         counts = {kind: len(snapshot["articles"].get(kind, [])) for kind in kinds}
         links = "".join(
-            f'<a href="#section-{kind}"><strong>{count}</strong> {html(SECTION_TITLES.get(kind, "Other articles"))}</a>'
+            f'<a href="#section-{kind}"><strong>{count}</strong> {html(SECTION_TITLES.get(kind, "Albums of the Year" if kind == "albums_of_year" else "Other articles"))}</a>'
             for kind, count in counts.items() if count
         )
         publication_date = date.fromisoformat(snapshot["publication_date"])
@@ -172,7 +189,7 @@ def render_newsletter(snapshot):
             f'<p>Preview as of {html(publication_date.isoformat())} — the year is not yet complete.</p>'
             if publication_date < date(int(identifier) + 1, 1, 1) else ""
         )
-        navigation = f'<nav class="ee-year-nav" aria-label="Article categories"><h2>{sum(counts.values())} articles</h2>{preview}<div>{links}</div></nav>'
+        navigation = f'<div class="ee-year-stats"><h2>{sum(counts.values())} articles</h2>{preview}</div><nav class="ee-year-nav" aria-label="Article categories"><div>{links}</div></nav>'
     else:
         sections += render_concerts(snapshot["concerts"])
 
@@ -251,10 +268,15 @@ def render_newsletter(snapshot):
       font-weight: bold;
     }
     .ee-forum a { color: var(--accent); }
-    .ee-year-nav { padding: 28px 0 0; text-align: center; }
-    .ee-year-nav h2 { margin: 0 0 16px; }
-    .ee-year-nav div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .ee-year-nav a { padding: 10px 16px; border: 1px solid var(--line); background: var(--panel); }
+    .ee-year-stats { padding: 28px 0 14px; text-align: center; }
+    .ee-year-stats h2, .ee-year-stats p { margin: 0 0 8px; }
+    .ee-year-nav { position: sticky; top: 0; z-index: 20; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .ee-year-nav div { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .ee-year-nav a { flex: 0 0 auto; padding: 8px 12px; border: 1px solid var(--line); background: var(--panel); font-size: 13px; white-space: nowrap; }
+    .ee-section[id^="section-"] { scroll-margin-top: 72px; }
+    .ee-genre-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+    .ee-genre-filter select { max-width: 100%; color: var(--text); background: var(--panel); border: 1px solid var(--line); padding: 9px; font: inherit; }
+    .ee-genre-filter[hidden], .ee-expand[hidden] { display: none; }
     .ee-year-nav strong { color: var(--accent); margin-right: 4px; }
     .ee-section { padding-top: 55px; }
     .ee-section-heading {
@@ -366,7 +388,38 @@ def render_newsletter(snapshot):
         }, parentOrigin);
       }
 
+      document.querySelectorAll('.ee-filterable').forEach(function(section) {
+        var control = section.querySelector('.ee-genre-filter');
+        var select = control.querySelector('select');
+        var status = control.querySelector('.ee-filter-status');
+        var button = section.querySelector('.ee-expand');
+        var cards = Array.from(section.querySelectorAll('.ee-entry'));
+        var expanded = false;
+
+        function update() {
+          var selected = select.value;
+          var matched = 0;
+          cards.forEach(function(card) {
+            var genres = JSON.parse(card.getAttribute('data-genres') || '[]');
+            var matches = !selected || genres.indexOf(selected) !== -1;
+            var visible = matches && (expanded || matched < 8);
+            if (matches) matched += 1;
+            card.style.display = visible ? 'block' : 'none';
+          });
+          button.hidden = matched <= 8;
+          button.setAttribute('aria-expanded', String(expanded && matched > 8));
+          button.textContent = expanded ? 'Show fewer ↑' : 'Show all ' + matched + ' articles ↓';
+          status.textContent = selected ? matched + ' of ' + cards.length + ' articles' : '';
+          reportHeight();
+        }
+        control.hidden = false;
+        select.addEventListener('change', function() { expanded = false; update(); });
+        button.addEventListener('click', function() { expanded = !expanded; update(); });
+        update();
+      });
+
       document.querySelectorAll('.ee-expand').forEach(function(button) {
+        if (button.closest('.ee-filterable')) return;
         var collapsedLabel = button.textContent;
         button.addEventListener('click', function() {
           var section = button.closest('.ee-section');
