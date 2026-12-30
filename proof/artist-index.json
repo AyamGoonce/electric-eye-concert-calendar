@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-30T06:49:10Z",
+  "generatedAt": "2026-12-30T10:58:02Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7317,8 +7317,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14500,8 +14500,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk All Stars",
+        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -16182,12 +16182,11 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 3,
+      "articleCount": 2,
       "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
       "articleIds": [
         "7213580509485151050",
-        "1236032165753589625",
         "2938833331470193571"
       ],
       "reviewedArticleIds": [],
@@ -16196,7 +16195,6 @@
       ],
       "articleUrls": [
         "https://www.electriceyerock.com/2026/05/hermano-la-maroquinerie-paris-may-7th.html",
-        "https://www.electriceyerock.com/2026/05/solace-la-maroquinerie-paris-may-7th.html",
         "https://www.electriceyerock.com/2025/11/john-garcia-to-bring-hermano-back-to.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -18041,8 +18039,8 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse ‘Ed’ Davis",
         "Jesse \"Ed\" Davis",
+        "Jesse ‘Ed’ Davis",
         "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
@@ -18781,17 +18779,15 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [],
-      "articleCount": 2,
+      "articleCount": 1,
       "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
-        "7213580509485151050",
         "2938833331470193571"
       ],
       "reviewedArticleIds": [],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
-        "https://www.electriceyerock.com/2026/05/hermano-la-maroquinerie-paris-may-7th.html",
         "https://www.electriceyerock.com/2025/11/john-garcia-to-bring-hermano-back-to.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -20925,50 +20921,6 @@
     },
     {
       "schemaVersion": 1,
-      "canonicalName": "Kyuss",
-      "slug": "kyuss",
-      "aliases": [],
-      "alternateSpellings": [],
-      "members": [
-        "Brant Bjork Trio",
-        "John Garcia"
-      ],
-      "formerMembers": [],
-      "associatedActs": [],
-      "sideProjects": [],
-      "collaborators": [],
-      "searchLinks": [],
-      "searchAssociations": [],
-      "searchAliasLinks": {},
-      "searchArticleIds": [],
-      "articleSearchTerms": [],
-      "producers": [],
-      "songwriters": [],
-      "genres": [],
-      "keywords": [],
-      "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
-      "ambiguityClass": "distinctive",
-      "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
-      ],
-      "articleCount": 1,
-      "directSubjectArticleCount": 0,
-      "hideFromArtistIndex": false,
-      "articleIds": [
-        "7213580509485151050"
-      ],
-      "reviewedArticleIds": [],
-      "concertReviewArchiveArticleIds": [],
-      "articleUrls": [
-        "https://www.electriceyerock.com/2026/05/hermano-la-maroquinerie-paris-may-7th.html"
-      ],
-      "lastIdentityUpdatedAt": null,
-      "lastAppleCatalogueUpdatedAt": null
-    },
-    {
-      "schemaVersion": 1,
       "canonicalName": "L.A. Guns",
       "slug": "l-a-guns",
       "aliases": [],
@@ -21435,8 +21387,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -21878,8 +21830,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and The Disciples of Soul",
         "Little Steven and the Disciples of Soul",
+        "Little Steven and The Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -24380,10 +24332,10 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee and Friends play Motörhead",
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -26048,8 +26000,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason’s Saucerful of Secrets",
         "Nick Mason's Saucerful of Secrets",
+        "Nick Mason’s Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -28568,11 +28520,11 @@
         "PIL",
         "PiL",
         "Public Image",
-        "Public Image Limited",
         "Public Image Limited.",
-        "Public Image Ltd",
+        "Public Image Limited",
+        "Public Image, Ltd.",
         "Public Image, Ltd",
-        "Public Image, Ltd."
+        "Public Image Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -33546,6 +33498,45 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Steve Earle & the Dukes",
+      "slug": "steve-earle-the-dukes",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "4990618957356963517"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2018/07/steve-earle-dukes-trabendo-paris-july.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Steve Hackett",
       "slug": "steve-hackett",
       "aliases": [
@@ -36082,8 +36073,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E-Street Band",
         "E Street Band",
+        "E-Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -38315,8 +38306,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi/Trucks Band",
-        "Tedeschi Trucks Band"
+        "Tedeschi Trucks Band",
+        "Tedeschi/Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
@@ -40219,8 +40210,8 @@
       "canonicalName": "Uncle Acid and the Deadbeats",
       "slug": "uncle-acid-and-the-deadbeats",
       "aliases": [
-        "Uncle Acid & The Deadbeats",
-        "Uncle Acid & the Deadbeats"
+        "Uncle Acid & the Deadbeats",
+        "Uncle Acid & The Deadbeats"
       ],
       "alternateSpellings": [],
       "members": [],
