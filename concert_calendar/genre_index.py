@@ -186,6 +186,8 @@ def build_review_article_genres(content_index: dict, taxonomy: dict) -> dict:
 def build_genre_index(
     mappings_path: str | Path = MAPPINGS_PATH,
     content_index: dict | None = None,
+    *,
+    published_external_evidence: dict | None = None,
 ) -> dict:
     mappings = json.loads(
         Path(mappings_path).read_text(encoding="utf-8")
@@ -551,60 +553,71 @@ def build_genre_index(
 
             return True
 
-        # 1. MusicBrainz direct.
-        musicbrainz_results = resolve_musicbrainz_genres(
-            unresolved_content_artists
-        )
-
-        remaining = []
-
-        for artist in unresolved_content_artists:
-            identity_key = normalize_artist(artist)
-            result = musicbrainz_results.get(identity_key) or {}
-
-            if apply_external_genres(
-                artist,
-                {
-                    genre
-                    for genre in result.get("genres") or []
-                    if (result.get("scores") or {}).get(genre, 2) >= 2
-                },
-                "musicbrainz",
-            ):
-                continue
-
-            remaining.append(artist)
-
-        # Relationship metadata is not direct artist genre evidence.
-        # Continue to exact-artist providers instead of inheriting genres
-        # from bandmates, collaborators or associated acts.
-
-        # 3. Wikidata.
-        next_remaining = []
-
-        for artist in remaining:
-            result = wikidata_detailed_lookup(artist)
-
-            if apply_external_genres(
-                artist,
-                set(result.get("genres") or []),
-                "wikidata",
-            ):
-                continue
-
-            next_remaining.append(artist)
-
-        remaining = next_remaining
-
-        # 4. Apple/iTunes.
-        for artist in remaining:
-            result = apple_detailed_lookup(artist)
-
-            apply_external_genres(
-                artist,
-                set(result.get("genres") or []),
-                "apple",
+        if published_external_evidence is not None:
+            # Editorial-only refreshes use exact-name, previously published
+            # external evidence without launching new provider research.
+            # Current editorial and reviewed mappings still take precedence.
+            for artist in unresolved_content_artists:
+                evidence = published_external_evidence.get(artist, {})
+                for provider in ("musicbrainz", "wikidata", "apple"):
+                    direct = {genre for genre, sources in evidence.items() if provider in sources}
+                    if apply_external_genres(artist, direct, provider):
+                        break
+        else:
+            # 1. MusicBrainz direct.
+            musicbrainz_results = resolve_musicbrainz_genres(
+                unresolved_content_artists
             )
+
+            remaining = []
+
+            for artist in unresolved_content_artists:
+                identity_key = normalize_artist(artist)
+                result = musicbrainz_results.get(identity_key) or {}
+
+                if apply_external_genres(
+                    artist,
+                    {
+                        genre
+                        for genre in result.get("genres") or []
+                        if (result.get("scores") or {}).get(genre, 2) >= 2
+                    },
+                    "musicbrainz",
+                ):
+                    continue
+
+                remaining.append(artist)
+
+            # Relationship metadata is not direct artist genre evidence.
+            # Continue to exact-artist providers instead of inheriting genres
+            # from bandmates, collaborators or associated acts.
+
+            # 3. Wikidata.
+            next_remaining = []
+
+            for artist in remaining:
+                result = wikidata_detailed_lookup(artist)
+
+                if apply_external_genres(
+                    artist,
+                    set(result.get("genres") or []),
+                    "wikidata",
+                ):
+                    continue
+
+                next_remaining.append(artist)
+
+            remaining = next_remaining
+
+            # 4. Apple/iTunes.
+            for artist in remaining:
+                result = apple_detailed_lookup(artist)
+
+                apply_external_genres(
+                    artist,
+                    set(result.get("genres") or []),
+                    "apple",
+                )
 
     hidden_artist_keys = {
         normalize_artist(artist)

@@ -1,0 +1,126 @@
+name: Refresh Electric Eye Index
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+# The calendar and index share publication pointers, so never allow their
+# publishers to overlap. Independent Apple updates retain their own ownership.
+concurrency:
+  group: electric-eye-gh-pages-publication
+  cancel-in-progress: false
+
+jobs:
+  refresh-index:
+    if: github.ref == 'refs/heads/supersonic-scraper'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CANDIDATE: proof/candidates/index-${{ github.run_id }}-${{ github.run_attempt }}
+      SITE: https://archive.electriceyerock.com
+    steps:
+      - name: Check out automation source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install --requirement requirements.txt
+
+      - name: Validate index refresh and publication guards
+        run: python -m unittest tests.test_index_refresh tests.test_content_index tests.test_calendar_pages_guard tests.test_genre_index tests.test_venue_articles tests.test_venue_index
+
+      - name: Check out Pages publication workspace
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: pages-write
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/proof/apple-*
+            !/proof/storefronts/
+
+      - name: Record published baseline
+        id: baseline
+        run: echo "commit=$(git -C pages-write rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Build index from Blogger and the published concert snapshot
+        run: python -m concert_calendar.index_refresh build --pages pages-write --output output/index-refresh
+
+      - name: Refresh Pages workspace and confirm publication baseline
+        run: >-
+          python scripts/calendar_pages_guard.py refresh
+          --repo pages-write
+          --baseline "${{ steps.baseline.outputs.commit }}"
+
+      - name: Check Pages branch publishing configuration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.source.branch')" = "gh-pages"
+
+      - name: Stage and publish immutable index candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m concert_calendar.index_refresh stage --output output/index-refresh --candidate "pages-write/$CANDIDATE"
+          git -C pages-write config user.name "github-actions[bot]"
+          git -C pages-write config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C pages-write add -A -- "$CANDIDATE"
+          git -C pages-write commit -m "Stage editorial index candidate"
+          python scripts/calendar_pages_guard.py push --repo pages-write
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+
+      - name: Verify hosted candidate before changing live pointers
+        run: >-
+          python -m concert_calendar.index_refresh verify
+          --output output/index-refresh
+          --base-url "$SITE/$CANDIDATE"
+
+      - name: Promote verified editorial index only
+        id: promote
+        run: |
+          python -m concert_calendar.index_refresh promote --candidate "pages-write/$CANDIDATE" --pages pages-write
+          rm -r -- "pages-write/$CANDIDATE"
+          git -C pages-write add -A -- proof artist genre
+          python -m concert_calendar.index_refresh check-diff --pages pages-write --candidate "$CANDIDATE"
+          git -C pages-write commit -m "Publish verified editorial index"
+          python scripts/calendar_pages_guard.py push --repo pages-write
+          echo "commit=$(git -C pages-write rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy and verify live index and unchanged calendar
+        id: final_verify
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+          python -m concert_calendar.index_refresh verify --output output/index-refresh --base-url "$SITE" --live
+
+      - name: Restore last-known-good index if verification failed
+        if: steps.final_verify.outcome == 'failure' && steps.promote.outputs.commit != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git -C pages-write revert --no-edit "${{ steps.promote.outputs.commit }}"
+          python scripts/calendar_pages_guard.py push --repo pages-write
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+          python -m concert_calendar.index_refresh snapshot --pages pages-write --output output/index-restored
+          python -m concert_calendar.index_refresh verify --output output/index-restored --base-url "$SITE" --live
+          exit 1
+
+      - name: Report verified index publication
+        if: steps.final_verify.outcome == 'success'
+        run: |
+          echo "Editorial content, genres, artists and venue index refreshed." >> "$GITHUB_STEP_SUMMARY"
+          echo "Calendar snapshot, source state, event state and concert routes unchanged." >> "$GITHUB_STEP_SUMMARY"
