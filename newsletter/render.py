@@ -55,7 +55,7 @@ def render_section(kind, articles, *, yearly=False):
         return ""
 
     title = SECTION_TITLES.get(kind, "Other articles")
-    initial = len(articles) if yearly else 8
+    initial = 8
 
     cards = []
     for index, article in enumerate(articles):
@@ -367,6 +367,7 @@ def render_newsletter(snapshot):
       }
 
       document.querySelectorAll('.ee-expand').forEach(function(button) {
+        var collapsedLabel = button.textContent;
         button.addEventListener('click', function() {
           var section = button.closest('.ee-section');
           var expanded = button.getAttribute('aria-expanded') === 'true';
@@ -376,7 +377,9 @@ def render_newsletter(snapshot):
           });
 
           button.setAttribute('aria-expanded', String(!expanded));
-          button.textContent = expanded ? 'Show all ↓' : 'Show fewer ↑';
+          button.textContent = expanded
+            ? (section.id.indexOf('section-') === 0 ? collapsedLabel : 'Show all ↓')
+            : 'Show fewer ↑';
 
           reportHeight();
         });

@@ -5,7 +5,10 @@ renderer as the weekly/monthly editions. It includes all published posts in the
 selected Paris calendar year, with the established editorial classification and
 an Other articles section for otherwise unclassified posts. Within each section
 articles are newest first. The annual web page includes a total, section counts,
-category anchors and lazy-loaded thumbnails; it omits upcoming calendar events.
+category anchors and lazy-loaded thumbnails. Like the weekly and monthly
+editions, each section initially displays up to eight cards in a responsive
+grid and can be expanded to display every article or collapsed again. It omits
+upcoming calendar events.
 
 ## From GitHub Actions
 
