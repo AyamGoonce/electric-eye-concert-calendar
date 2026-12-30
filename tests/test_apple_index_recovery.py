@@ -222,7 +222,7 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
     def test_reviewed_articles_replace_wrong_ready_and_reuse_catalogues(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, REVIEWED_ARTIST_IDS
         from urllib.parse import urlparse, parse_qs
-        names = {"809772445": "Royal Blood", "1462415733": "Mimi Barks", "571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers", "3202725": "W.A.S.P.", "117832": "Ugly Kid Joe", "160726770": "Médéric Collignon", "275836340": "Christophe Monniot", "6771920479": "Wax'In"}
+        names = {"466941":"Joe Satriani","465118":"Steve Vai","809772445": "Royal Blood", "1462415733": "Mimi Barks", "571069809": "Uncle Acid & The Deadbeats", "20044": "Madonna", "490131": "Crowded House", "3184277": "Sex Pistols", "5046417": "The Wildhearts", "530308904": "Ginger Wildheart", "1297652829": "Steve Hill", "40582828": "Morbid Angel", "1535861417": "Dendana", "1808201361": "Lilya", "1097913773": "Ryadh", "1585357533": "Hicham", "20546591": "The Varukers", "3202725": "W.A.S.P.", "117832": "Ugly Kid Joe", "160726770": "Médéric Collignon", "275836340": "Christophe Monniot", "6771920479": "Wax'In"}
         calls = []
         def fetch(url):
             aid = parse_qs(urlparse(url).query)["id"][0]
@@ -240,6 +240,13 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
                      "artworkUrl100": "https://example.com/100x100bb.jpg"}
                     for ident, title in releases[aid]
                 ]})
+            if aid in {"466941","465118"}:
+                releases=[("6804731236","SatchVai: The Sea Of Emotion","Joe Satriani & Steve Vai"),
+                          ("6790394334","SatchVai: The Sea of Emotion","Joe Satriani & Steve Vai"),
+                          ("4669411","Surfing with the Alien","Joe Satriani")] if aid=="466941" else [("4651181","Passion and Warfare","Steve Vai")]
+                return json.dumps({"results":[{"wrapperType":"collection","artistId":aid,"artistName":name,
+                    "collectionId":ident,"collectionName":title,"collectionViewUrl":"https://music.apple.com/fr/album/"+ident,
+                    "artworkUrl100":"https://example.com/100x100bb.jpg"} for ident,title,name in releases]})
             if aid == "809772445":
                 return json.dumps({"results":[{"wrapperType":"collection","artistId":aid,"artistName":names[aid],
                     "collectionId":ident,"collectionName":title,"collectionViewUrl":"https://music.apple.com/fr/album/"+ident,
@@ -291,6 +298,38 @@ class AppleArtistIndexRecoveryTests(unittest.TestCase):
         self.assertTrue(all(i["recommendationProvenance"] == "RELATIONSHIP_BACKFILL" for i in morbid["categories"][0]["items"]))
         self.assertEqual(repair_reviewed_articles({p: (("", 1), v) for p, v in result.items()}, fetch=lambda _: self.fail("Valid payload should be retained")), {})
         self.assertEqual(repair_reviewed_articles({wrong_pid: (("", 1), wrong)}, previous=result, fetch=lambda _: self.fail("Verified history should be retained")), result)
+
+    def test_satchvai_uses_verified_existing_catalogues_and_balances_watch(self):
+        from scripts.apple_index_recovery import repair_reviewed_articles, rank_reviewed_collaboration, filter_structural_genre_fallback
+        from unittest.mock import patch
+        import scripts.apple_index_recovery as recovery
+        ids={"Joe Satriani":"466941","Steve Vai":"465118"}
+        def card(ident,name,cat="LISTEN",title=None):
+            typ="album" if cat=="LISTEN" else "music-video"
+            return {"title":title or ident,"creator":name,"appleArtistId":ids[name],
+                    "stableId":ident,"category":cat,"mediaType":typ,"relevanceTier":"DIRECT",
+                    "canonicalAppleUrl":f"https://music.apple.com/fr/{typ}/{ident}",
+                    "artworkUrl":"https://is1-ssl.mzstatic.com/image/art.jpg"}
+        joe=[card("11","Joe Satriani"),card("12","Joe Satriani")]
+        vai=[card("21","Steve Vai"),card("22","Steve Vai")]
+        joint=dict(card("6804731236","Joe Satriani",title="SatchVai: The Sea Of Emotion"),creator="Joe Satriani & Steve Vai")
+        old_edition=dict(joint,stableId="6790394334",canonicalAppleUrl="https://music.apple.com/fr/album/6790394334")
+        videos=[card("31","Joe Satriani","WATCH"),card("32","Joe Satriani","WATCH"),card("41","Steve Vai","WATCH"),card("42","Steve Vai","WATCH")]
+        news="6762678792352595545"; review="9026119614484493666"; concert="3978641594581631474"
+        source={"postId":news,"subject":{"primaryArtists":list(ids)},"identity":{"level":"HIGH","artistIds":ids},
+                "categories":[{"category":"LISTEN","items":joe+vai+[joint,old_edition]},{"category":"WATCH","items":videos}]}
+        records={pid:recovery.REVIEWED_ARTICLE_REPAIRS[pid] for pid in (news,review,concert)}
+        with patch.object(recovery,"REVIEWED_ARTICLE_REPAIRS",records):
+            results=repair_reviewed_articles({news:(None,source)},fetch=lambda _:self.fail("Reuse exact verified local catalogue"))
+            self.assertEqual(set(results),{review,concert})
+            for pid,payload in results.items():
+                ranked=filter_structural_genre_fallback(rank_reviewed_collaboration(payload))
+                self.assertEqual(ranked["categories"][0]["items"][0]["title"],"SatchVai: The Sea Of Emotion")
+                self.assertEqual({i["appleArtistId"] for i in ranked["categories"][0]["items"][:4]},set(ids.values()))
+                self.assertEqual([i["creator"] for i in ranked["categories"][1]["items"]],["Joe Satriani","Steve Vai"]*2)
+            ranked=rank_reviewed_collaboration(source)
+            self.assertEqual([i["creator"] for i in ranked["categories"][1]["items"]],["Joe Satriani","Steve Vai"]*2)
+            self.assertEqual(rank_reviewed_collaboration(ranked),ranked)
 
     def test_biometrix_four_embedded_albums_and_shared_artist_credit(self):
         from scripts.apple_index_recovery import repair_reviewed_articles, REVIEWED_ARTICLE_REPAIRS, public_linked_album

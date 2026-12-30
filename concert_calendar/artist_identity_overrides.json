@@ -178,7 +178,9 @@
     "Public Image": "Public Image Ltd.",
     "Public Image, Ltd": "Public Image Ltd.",
     "Public Image Limited.": "Public Image Ltd.",
-    "Wildhearts": "The Wildhearts"
+    "Wildhearts": "The Wildhearts",
+    "SatchVai": "The SatchVai Band",
+    "Steve Via": "Steve Vai"
   },
   "nonArtistIdentities": [
     "Play It Loud",
@@ -321,29 +323,52 @@
     "Madonna": {
       "appleArtistId": "20044",
       "appleIdentityConfidence": "HIGH",
-      "identityEvidence": ["Verified Apple Music artist catalogue for Madonna"]
+      "identityEvidence": [
+        "Verified Apple Music artist catalogue for Madonna"
+      ]
     },
     "Primal Fear": {
       "appleArtistId": "1450453039",
       "appleIdentityConfidence": "HIGH",
-      "members": ["Ralf Scheepers", "Mat Sinner"],
-      "genres": ["Power Metal"],
-      "identityEvidence": ["Official Primal Fear biography and Apple Music artist page"]
+      "members": [
+        "Ralf Scheepers",
+        "Mat Sinner"
+      ],
+      "genres": [
+        "Power Metal"
+      ],
+      "identityEvidence": [
+        "Official Primal Fear biography and Apple Music artist page"
+      ]
     },
     "Gamma Ray": {
       "appleArtistId": "3264233",
       "appleIdentityConfidence": "HIGH",
-      "members": ["Kai Hansen"],
-      "formerMembers": ["Ralf Scheepers"],
-      "genres": ["Power Metal"],
-      "identityEvidence": ["Official Gamma Ray biography and Apple Music Power Plant album artist credit"]
+      "members": [
+        "Kai Hansen"
+      ],
+      "formerMembers": [
+        "Ralf Scheepers"
+      ],
+      "genres": [
+        "Power Metal"
+      ],
+      "identityEvidence": [
+        "Official Gamma Ray biography and Apple Music Power Plant album artist credit"
+      ]
     },
     "Helloween": {
       "appleArtistId": "2320560",
       "appleIdentityConfidence": "HIGH",
-      "members": ["Kai Hansen"],
-      "genres": ["Power Metal"],
-      "identityEvidence": ["Official Gamma Ray biography establishes Kai Hansen's Helloween membership; Apple Music artist page"]
+      "members": [
+        "Kai Hansen"
+      ],
+      "genres": [
+        "Power Metal"
+      ],
+      "identityEvidence": [
+        "Official Gamma Ray biography establishes Kai Hansen's Helloween membership; Apple Music artist page"
+      ]
     },
     "Allen Toussaint": {
       "identityEvidence": [
@@ -378,17 +403,23 @@
     "Miles Davis": {
       "appleArtistId": "44984",
       "appleIdentityConfidence": "HIGH",
-      "identityEvidence": ["Reviewed Apple Music artist page and explicit Jazz/Funk Fusion playlist mention"]
+      "identityEvidence": [
+        "Reviewed Apple Music artist page and explicit Jazz/Funk Fusion playlist mention"
+      ]
     },
     "Donald Byrd": {
       "appleArtistId": "44684",
       "appleIdentityConfidence": "HIGH",
-      "identityEvidence": ["Reviewed Apple Music artist page and explicit Jazz/Funk Fusion playlist mention"]
+      "identityEvidence": [
+        "Reviewed Apple Music artist page and explicit Jazz/Funk Fusion playlist mention"
+      ]
     },
     "Roy Ayers": {
       "appleArtistId": "1373769335",
       "appleIdentityConfidence": "HIGH",
-      "identityEvidence": ["Reviewed Apple Music artist page and explicit Jazz/Funk Fusion playlist mention"]
+      "identityEvidence": [
+        "Reviewed Apple Music artist page and explicit Jazz/Funk Fusion playlist mention"
+      ]
     },
     "Herbie Hancock": {
       "identityEvidence": [
@@ -989,7 +1020,9 @@
       "ambiguityClass": "common_word",
       "appleArtistId": "1807481577",
       "appleIdentityConfidence": "HIGH",
-      "repertoireArtists": ["King Crimson"],
+      "repertoireArtists": [
+        "King Crimson"
+      ],
       "members": [
         "Adrian Belew",
         "Tony Levin",
@@ -3305,6 +3338,20 @@
         "Canadian blues-rock guitarist: Dear Illusion, Solo Recordings, official Apple Music catalogue"
       ],
       "ambiguityClass": "ambiguous"
+    },
+    "Joe Satriani": {
+      "appleArtistId": "466941",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Verified exact Apple Music artist catalogue: https://music.apple.com/us/artist/466941"
+      ]
+    },
+    "Steve Vai": {
+      "appleArtistId": "465118",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Verified exact Apple Music artist catalogue: https://music.apple.com/us/artist/465118"
+      ]
     }
   },
   "articleOverrides": {
@@ -3647,18 +3694,33 @@
       }
     },
     "5790701607339442535": {
-      "primaryArtists": ["Madonna"],
-      "excludedArtists": ["School Is"],
-      "identityEvidence": ["Reviewed headline, Madonna label and article about Madonna's School remix"],
+      "primaryArtists": [
+        "Madonna"
+      ],
+      "excludedArtists": [
+        "School Is"
+      ],
+      "identityEvidence": [
+        "Reviewed headline, Madonna label and article about Madonna's School remix"
+      ],
       "appleRecommendationRepair": {
         "url": "https://www.electriceyerock.com/2026/12/school-is-back-in-session-for-madonna.html",
         "title": "School Is Back in Session for Madonna"
       }
     },
     "2073130613575012966": {
-      "playlistArtists": ["Miles Davis", "Herbie Hancock", "Donald Byrd", "Roy Ayers"],
-      "excludedArtists": ["Architects"],
-      "identityEvidence": ["Reviewed ordinary-word false positive: architects in the jazz-funk playlist is not the metalcore band"]
+      "playlistArtists": [
+        "Miles Davis",
+        "Herbie Hancock",
+        "Donald Byrd",
+        "Roy Ayers"
+      ],
+      "excludedArtists": [
+        "Architects"
+      ],
+      "identityEvidence": [
+        "Reviewed ordinary-word false positive: architects in the jazz-funk playlist is not the metalcore band"
+      ]
     },
     "2449100182166302159": {
       "primaryArtists": [
@@ -4030,6 +4092,114 @@
             "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/67/26/1e/67261e17-cd3e-8448-77b5-3e38d3aa3766/00050087281557.rgb.jpg/600x600bb.jpg"
           }
         ]
+      }
+    },
+    "9026119614484493666": {
+      "primaryArtists": [
+        "The SatchVai Band"
+      ],
+      "identityEvidence": [
+        "Reviewed article co-headlines Joe Satriani and Steve Vai; Apple credits collaborative releases to both individual artists."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/10/album-review-satchvai-sea-of-emotion.html",
+        "title": "Album Review: SatchVai - The Sea of Emotion",
+        "recommendationArtists": [
+          "Joe Satriani",
+          "Steve Vai"
+        ],
+        "reuseVerifiedCatalogues": true,
+        "balanceArtistRecommendations": true,
+        "sharedReleaseIds": [
+          "6804731236",
+          "6790394334",
+          "1807186560",
+          "1878819581"
+        ],
+        "strictMusicOwnership": true,
+        "preferredReleaseIds": {
+          "Joe Satriani": [
+            "6804731236",
+            "6790394334"
+          ]
+        }
+      }
+    },
+    "6762678792352595545": {
+      "primaryArtists": [
+        "Joe Satriani",
+        "Steve Vai"
+      ],
+      "identityEvidence": [
+        "Reviewed article co-headlines Joe Satriani and Steve Vai; Apple credits collaborative releases to both individual artists."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2026/09/joe-satriani-and-steve-vai-announce.html",
+        "title": "Joe Satriani and Steve Vai Announce First Album Together",
+        "recommendationArtists": [
+          "Joe Satriani",
+          "Steve Vai"
+        ],
+        "reuseVerifiedCatalogues": true,
+        "balanceArtistRecommendations": true,
+        "sharedReleaseIds": [
+          "6804731236",
+          "6790394334",
+          "1807186560",
+          "1878819581"
+        ],
+        "strictMusicOwnership": true
+      }
+    },
+    "3978641594581631474": {
+      "primaryArtists": [
+        "The SatchVai Band"
+      ],
+      "identityEvidence": [
+        "Reviewed article co-headlines Joe Satriani and Steve Vai; Apple credits collaborative releases to both individual artists."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2025/06/the-satchvai-band-palais-des-congres.html",
+        "title": "The SatchVai Band @ Palais des Congrès, Paris - June 22nd, 2025",
+        "recommendationArtists": [
+          "Joe Satriani",
+          "Steve Vai"
+        ],
+        "reuseVerifiedCatalogues": true,
+        "balanceArtistRecommendations": true,
+        "sharedReleaseIds": [
+          "6804731236",
+          "6790394334",
+          "1807186560",
+          "1878819581"
+        ],
+        "strictMusicOwnership": true
+      }
+    },
+    "6688351780588991041": {
+      "primaryArtists": [
+        "Joe Satriani",
+        "Steve Vai"
+      ],
+      "identityEvidence": [
+        "Reviewed article co-headlines Joe Satriani and Steve Vai; Apple credits collaborative releases to both individual artists."
+      ],
+      "appleRecommendationRepair": {
+        "url": "https://www.electriceyerock.com/2025/01/satchvai-band-announce-band-line-up.html",
+        "title": "Joe Satriani and Steve Vai announce SatchVai Band line-up",
+        "recommendationArtists": [
+          "Joe Satriani",
+          "Steve Vai"
+        ],
+        "reuseVerifiedCatalogues": true,
+        "balanceArtistRecommendations": true,
+        "sharedReleaseIds": [
+          "6804731236",
+          "6790394334",
+          "1807186560",
+          "1878819581"
+        ],
+        "strictMusicOwnership": true
       }
     }
   },

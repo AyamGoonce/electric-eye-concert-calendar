@@ -45,6 +45,24 @@ class StorefrontTests(unittest.TestCase):
                    identity={"level":"HIGH","artistIds":{"Tony Iommi":"462585"},"repertoireArtistIds":{"Black Sabbath":"165907"}})
         self.assertEqual(cached_tv_watch(iommi,"us",c)[0]["discoverySource"],"REPERTOIRE_ARTIST")
 
+    def test_satchvai_local_overlay_balances_both_local_catalogues(self):
+        def row(i,name,aid):
+            return album(i,aid=aid,name=name)
+        p={"postId":"9026119614484493666","subject":{"primaryArtists":["Joe Satriani","Steve Vai"]},
+           "identity":{"level":"HIGH","artistIds":{"Joe Satriani":"466941","Steve Vai":"465118"}},"categories":[]}
+        def fetch(url):
+            q=parse_qs(urlsplit(url).query)
+            if q.get("entity")==["album"]:
+                aid=q.get("id",[""])[0]
+                if aid=="466941": return [row(11,"Joe Satriani",aid),row(12,"Joe Satriani",aid),row(13,"Joe Satriani",aid)]
+                if aid=="465118": return [row(21,"Steve Vai",aid),row(22,"Steve Vai",aid),row(23,"Steve Vai",aid)]
+            return []
+        cache=Catalogue({},fetch=fetch,now=10,max_requests=50)
+        overlay=build_overlay(p,"us",cache)
+        cards=overlay["categories"][0]["items"]
+        self.assertEqual([x["creator"] for x in cards],["Joe Satriani","Steve Vai"]*3)
+        self.assertTrue(all("/us/" in x["canonicalAppleUrl"] for x in cards))
+
     def test_retired_overlay_is_removed_even_without_job(self):
         import gzip
         from scripts.apple_storefronts import run, write_overlay

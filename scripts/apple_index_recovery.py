@@ -334,7 +334,18 @@ def repair_reviewed_articles(best, *, fetch=get_text, previous=None):
                 release_id = metadata.get("embeddedReleaseIds", {}).get(owner)
                 preferred = metadata.get("preferredReleaseIds", {}).get(owner, [])
                 try:
-                    rows = catalogue(owner)
+                    rows = []
+                    if metadata.get("reuseVerifiedCatalogues"):
+                        rows = merge_cards([i for _, source in best.values()
+                            if aid in verified_artist_ids(source).values()
+                            for g in source.get("categories", []) if g.get("category") == "LISTEN"
+                            for i in g.get("items", [])
+                            if str(i.get("appleArtistId"))==aid and i.get("relevanceTier")=="DIRECT"
+                            and i.get("artworkUrl") and affiliate_link(i.get("url") or i.get("canonicalAppleUrl"),"LISTEN")
+                            and (catalogue_name_key(i.get("creator"))==catalogue_name_key(owner)
+                                 or card_key(i) in metadata.get("sharedReleaseIds",[]))])
+                    if not rows:
+                        rows = catalogue(owner)
                 except Exception:
                     if not release_id and not preferred:
                         raise
@@ -394,11 +405,26 @@ def repair_reviewed_articles(best, *, fetch=get_text, previous=None):
                 pools.append(rows)
                 ids[owner] = aid
             items = [rows[n] for n in range(max(map(len, pools))) for rows in pools if n < len(rows)]
+            if metadata.get("reuseVerifiedCatalogues"): items=merge_cards(items)
             payload = {"schemaVersion": 1, "postId": pid, "title": metadata["title"], "url": metadata["url"], "storefront": "FR",
                        "subject": {"title": metadata["title"], "primaryArtists": names, "people": []},
                        "identity": {"level": "INDEX_VERIFIED", "artistIds": ids,
                                     "subjectArtistIds": {name: REVIEWED_ARTIST_IDS[normalize(name)] for name in names}},
                        "categories": [{"category": "LISTEN", "items": items}]}
+            if metadata.get("reuseVerifiedCatalogues"):
+                # Recover verified recordings/videos already present on other
+                # articles. Keep non-music cards scoped to the current article;
+                # the ordinary READ/film discovery stages enrich both subjects.
+                videos=merge_cards([i for _, source in best.values()
+                    if set(verified_artist_ids(source).values()) & set(expected)
+                    for g in source.get("categories",[]) if g.get("category")=="WATCH"
+                    for i in g.get("items",[]) if str(i.get("appleArtistId")) in expected
+                    and i.get("relevanceTier")=="DIRECT"
+                    and normalize(i.get("mediaType")).replace(" ","")=="musicvideo"
+                    and catalogue_name_key(i.get("creator"))==catalogue_name_key(expected[str(i["appleArtistId"])][1])
+                    and i.get("artworkUrl") and affiliate_link(i.get("url") or i.get("canonicalAppleUrl"),"WATCH")])
+                if videos: payload["categories"].append({"category":"WATCH","items":videos})
+                payload["categories"].extend(g for g in current.get("categories",[]) if g.get("category")=="READ")
             if not valid(payload):
                 raise ValueError("Reviewed payload validation failed")
             repairs[pid] = payload
@@ -1873,6 +1899,7 @@ def filter_structural_genre_fallback(payload):
             revised.append(group)
     if changed:
         payload = dict(payload, categories=revised)
+    payload=rank_reviewed_collaboration(payload)
     names = {normalize(n) for n in (payload.get("subject") or {}).get("primaryArtists", [])}
     if not names or not names <= {"film", "movie", "movies", "films", "cinema", "soundtrack"}:
         return payload
@@ -4131,8 +4158,41 @@ def is_playlist_focus_card(card,focus,category):
     return False
 
 
+def rank_reviewed_collaboration(payload):
+    """For reviewed co-headliners, lead with a joint release and mix both catalogues.
+    Stable within each artist; never remove a recommendation or invent local availability.
+    """
+    meta=REVIEWED_ARTICLE_REPAIRS.get(str(payload.get("postId")),{}).get("appleRecommendationRepair",{})
+    if not meta.get("balanceArtistRecommendations"): return payload
+    ids=verified_artist_ids(payload)
+    order=[ids[n] for n in meta.get("recommendationArtists",[]) if n in ids]
+    if len(order)<2: return payload
+    groups=[]
+    for group in payload.get("categories",[]):
+        cat=group.get("category")
+        if cat not in {"LISTEN","WATCH"}:
+            groups.append(group); continue
+        lead=[]; pools={aid:[] for aid in order}; tail=[]
+        for c in group.get("items",[]):
+            aid=str(c.get("appleArtistId") or "")
+            if cat=="LISTEN" and card_key(c) in meta.get("sharedReleaseIds",[]) and aid in pools and c.get("relevanceTier")=="DIRECT":
+                lead.append(c)
+            elif aid in pools and c.get("relevanceTier")=="DIRECT":
+                pools[aid].append(c)
+            else:
+                tail.append(c)
+        # One shared album up front, then both individual artists. Other
+        # joint singles/releases remain available after that first mixed row.
+        lead.sort(key=lambda i:meta["sharedReleaseIds"].index(card_key(i)))
+        mixed=[pool[n] for n in range(max(map(len,pools.values()),default=0)) for pool in pools.values() if n<len(pool)]
+        rows=lead[:1]+mixed[:min(3,len(mixed))]+lead[1:]+mixed[min(3,len(mixed)):]+tail
+        groups.append(dict(group,items=rows))
+    return dict(payload,categories=groups) if groups!=payload.get("categories") else payload
+
+
 def rank_playlist_focus(payload):
     """Stable partition only. Every pre-existing recommendation survives."""
+    payload=rank_reviewed_collaboration(payload)
     focus=playlist_focus_ids(payload)
     if not focus:
         return payload
