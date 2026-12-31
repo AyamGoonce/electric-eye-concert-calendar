@@ -65,8 +65,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/5040714",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/66c662b6-6e2f-4930-8610-912e24c63ed1",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/6750402929",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/66c662b6-6e2f-4930-8610-912e24c63ed1",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/acdc/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/66c662b6-6e2f-4930-8610-912e24c63ed1",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.acdc.com/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "66c662b6-6e2f-4930-8610-912e24c63ed1",
       "name": "AC/DC"
     },
     "accept": {
@@ -266,8 +300,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/80417",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b616d6f0-ec1f-4c69-8a79-12a97ece7372",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/anthrax",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b616d6f0-ec1f-4c69-8a79-12a97ece7372",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/anthrax/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "b616d6f0-ec1f-4c69-8a79-12a97ece7372",
       "name": "Anthrax"
     },
     "arabrot": {
@@ -354,8 +411,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/187616241",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a8d77515-f7b7-4d71-9646-8446a3b2a341",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/avatarmetal",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a8d77515-f7b7-4d71-9646-8446a3b2a341",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/avatarmetal/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a8d77515-f7b7-4d71-9646-8446a3b2a341",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://avatarmetal.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a8d77515-f7b7-4d71-9646-8446a3b2a341",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCyaPf0E-PRRZH3UvvxNPeEw",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "a8d77515-f7b7-4d71-9646-8446a3b2a341",
       "name": "Avatar"
     },
     "axelle-red": {
@@ -377,8 +479,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/590713869",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/d5765860-abca-4246-9e2b-fc2e55aeed81",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/ayronjonesmusic",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/d5765860-abca-4246-9e2b-fc2e55aeed81",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/ayronjonesmusic/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/d5765860-abca-4246-9e2b-fc2e55aeed81",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://ayronjonesmusic.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/d5765860-abca-4246-9e2b-fc2e55aeed81",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCWuA_qI3Xfy3faTcIxVjCTA",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "d5765860-abca-4246-9e2b-fc2e55aeed81",
       "name": "Ayron Jones"
     },
     "backyard-babies": {
@@ -436,8 +583,53 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/1807481577",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/aff74a2c-de0c-487d-b7fd-24caea74047d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/BEATtourofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/aff74a2c-de0c-487d-b7fd-24caea74047d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/officialbeattour/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/aff74a2c-de0c-487d-b7fd-24caea74047d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://beat-tour.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/aff74a2c-de0c-487d-b7fd-24caea74047d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCKyCiS1MenjGpheaafuqdAA",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "aff74a2c-de0c-487d-b7fd-24caea74047d",
       "name": "BEAT"
     },
     "beck": {
@@ -544,8 +736,42 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/165907",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5182c1d9-c7d2-4dad-afa0-ccfeada921a8",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/BlackSabbath",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5182c1d9-c7d2-4dad-afa0-ccfeada921a8",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/blacksabbath/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5182c1d9-c7d2-4dad-afa0-ccfeada921a8",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.blacksabbath.com/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "5182c1d9-c7d2-4dad-afa0-ccfeada921a8",
       "name": "Black Sabbath"
     },
     "black-spirituals": {
@@ -577,8 +803,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/282386446",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/1576a26e-f77d-47ac-87f2-4f610c141ac6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/BlackberrySmoke",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/1576a26e-f77d-47ac-87f2-4f610c141ac6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UClEMmhYh_L1ZV7Nw6iq-2ng",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "1576a26e-f77d-47ac-87f2-4f610c141ac6",
       "name": "Blackberry Smoke"
     },
     "bleu-reine": {
@@ -642,8 +891,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/462006",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/72c536dc-7137-4477-a521-567eeb840fa8",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/bobdylan",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/72c536dc-7137-4477-a521-567eeb840fa8",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/bobdylan/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/72c536dc-7137-4477-a521-567eeb840fa8",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://bobdylan.com/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "72c536dc-7137-4477-a521-567eeb840fa8",
       "name": "Bob Dylan"
     },
     "bob-mould": {
@@ -735,8 +1018,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/85932",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/4dbf5678-7a31-406a-abbe-232f8ac2cd63",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/bryanadamsofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/4dbf5678-7a31-406a-abbe-232f8ac2cd63",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/bryanadams/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "4dbf5678-7a31-406a-abbe-232f8ac2cd63",
       "name": "Bryan Adams"
     },
     "burning-rain": {
@@ -777,8 +1083,31 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/1434563614",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/84638ab0-46f0-4bd7-90e2-b1ebc573c65c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/goryend",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/84638ab0-46f0-4bd7-90e2-b1ebc573c65c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/cancerofficialband/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "84638ab0-46f0-4bd7-90e2-b1ebc573c65c",
       "name": "Cancer"
     },
     "candlemass": {
@@ -799,8 +1128,42 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/28692971",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/af8e4cc5-ef54-458d-a194-7b210acf638f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/cannibalcorpse",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/af8e4cc5-ef54-458d-a194-7b210acf638f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/cannibalcorpseofficial/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/af8e4cc5-ef54-458d-a194-7b210acf638f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/user/cannibalcorpse",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "af8e4cc5-ef54-458d-a194-7b210acf638f",
       "name": "Cannibal Corpse"
     },
     "carcass": {
@@ -817,8 +1180,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/42159435",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/d50a4b89-ff1f-4659-9fde-f76f8d5b3c89",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/OfficialCarcass",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/d50a4b89-ff1f-4659-9fde-f76f8d5b3c89",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/carcassband/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "d50a4b89-ff1f-4659-9fde-f76f8d5b3c89",
       "name": "Carcass"
     },
     "carissa-johnson": {
@@ -1036,8 +1422,53 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/490131",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/9854d99f-d954-4c0f-9ae5-58a0cdd885f5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/crowdedhouse",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/9854d99f-d954-4c0f-9ae5-58a0cdd885f5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/crowdedhousehq/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/9854d99f-d954-4c0f-9ae5-58a0cdd885f5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.crowdedhouse.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/9854d99f-d954-4c0f-9ae5-58a0cdd885f5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCaY4Qzbi0DVPX-c5Pvf-yxg",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "9854d99f-d954-4c0f-9ae5-58a0cdd885f5",
       "name": "Crowded House"
     },
     "cryptodira": {
@@ -1182,8 +1613,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/135532",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/79491354-3d83-40e3-9d8e-7592d58d790a",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/officialdeeppurple",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/79491354-3d83-40e3-9d8e-7592d58d790a",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/deeppurple_official/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "79491354-3d83-40e3-9d8e-7592d58d790a",
       "name": "Deep Purple"
     },
     "degeyter": {
@@ -1230,8 +1684,31 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/1535861417",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/cb6beef7-85b0-4dc4-96e2-97c83e5d5d42",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/dendanaofficiel",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/cb6beef7-85b0-4dc4-96e2-97c83e5d5d42",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/dendanaofficiel/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "cb6beef7-85b0-4dc4-96e2-97c83e5d5d42",
       "name": "Dendana"
     },
     "depeche-mode": {
@@ -1268,8 +1745,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/30462631",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/93e8c41e-8e4f-4d08-bbf5-bc1a903b2423",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/dvntownsend",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/93e8c41e-8e4f-4d08-bbf5-bc1a903b2423",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/dvntownsend/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/93e8c41e-8e4f-4d08-bbf5-bc1a903b2423",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://hevydevy.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/93e8c41e-8e4f-4d08-bbf5-bc1a903b2423",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UC8KIhclVaK0Des9uMrJlt1w",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "93e8c41e-8e4f-4d08-bbf5-bc1a903b2423",
       "name": "Devin Townsend"
     },
     "dewolff": {
@@ -1386,8 +1908,20 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/1643000",
           "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f2da4752-8db0-4e54-8f30-680acaa8e1cf",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCklgXRPwbwIncyTn76V2QVA",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "f2da4752-8db0-4e54-8f30-680acaa8e1cf",
       "name": "Duff McKagan"
     },
     "duke-garwood": {
@@ -1564,8 +2098,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/123853",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/618b6900-0618-4f1e-b835-bccb17f84294",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/ericclapton",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/618b6900-0618-4f1e-b835-bccb17f84294",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/ericclapton/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/618b6900-0618-4f1e-b835-bccb17f84294",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCtCOFqqGGGunX71nfZgPQOQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "618b6900-0618-4f1e-b835-bccb17f84294",
       "name": "Eric Clapton"
     },
     "eric-johnson": {
@@ -1648,8 +2216,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/720222195",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b7be8029-5ebe-4e4b-bc0c-a4d4756463c7",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/fantasticnegrito",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b7be8029-5ebe-4e4b-bc0c-a4d4756463c7",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/fantasticnegrito/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b7be8029-5ebe-4e4b-bc0c-a4d4756463c7",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCHxx0po38MFjACpGCsoUw1g",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "b7be8029-5ebe-4e4b-bc0c-a4d4756463c7",
       "name": "Fantastic Negrito"
     },
     "ferals": {
@@ -1849,8 +2451,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/109997",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f9ef7a22-4262-4596-a2a8-1d19345b8e50",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/GarbageOfficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f9ef7a22-4262-4596-a2a8-1d19345b8e50",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/garbage/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f9ef7a22-4262-4596-a2a8-1d19345b8e50",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.garbage.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f9ef7a22-4262-4596-a2a8-1d19345b8e50",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UC3YcyjpsCueqnbN1YP9aQjQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "f9ef7a22-4262-4596-a2a8-1d19345b8e50",
       "name": "Garbage"
     },
     "gary-clark-jr": {
@@ -1960,8 +2607,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/6808996",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f47fc54d-b334-4321-8218-00c5b11d4dd1",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/gogolbordello",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f47fc54d-b334-4321-8218-00c5b11d4dd1",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/gogolbordello/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f47fc54d-b334-4321-8218-00c5b11d4dd1",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/user/GogolBordello",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "f47fc54d-b334-4321-8218-00c5b11d4dd1",
       "name": "Gogol Bordello"
     },
     "gonzalo-rubalcaba": {
@@ -2059,8 +2740,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/3969358",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/eaed2193-e026-493b-ac57-113360407b06",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/halestormrocks",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/eaed2193-e026-493b-ac57-113360407b06",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/halestormrocks/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/eaed2193-e026-493b-ac57-113360407b06",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/user/HalestormRocks",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "eaed2193-e026-493b-ac57-113360407b06",
       "name": "Halestorm"
     },
     "hana-lili": {
@@ -2121,8 +2836,42 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/2320560",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/765774a0-2060-469b-8b7d-612eea48579b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/helloweenofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/765774a0-2060-469b-8b7d-612eea48579b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/helloweenofficial/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/765774a0-2060-469b-8b7d-612eea48579b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCJ_GGoAmF-LTtmV_2P5q8Dw",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "765774a0-2060-469b-8b7d-612eea48579b",
       "name": "Helloween"
     },
     "herbie-hancock": {
@@ -2295,8 +3044,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/546381",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ca891d65-d9b0-4258-89f7-e6ba29d83767",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/ironmaiden",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ca891d65-d9b0-4258-89f7-e6ba29d83767",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/ironmaiden/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "ca891d65-d9b0-4258-89f7-e6ba29d83767",
       "name": "Iron Maiden"
     },
     "israel-nash": {
@@ -2358,8 +3130,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/534599711",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/841e05cf-ac66-4c25-9572-c898fe6f5f20",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/Jaredjamesnichols",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/841e05cf-ac66-4c25-9572-c898fe6f5f20",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/jaredjamesnichols/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/841e05cf-ac66-4c25-9572-c898fe6f5f20",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.reverbnation.com/jaredjamesnichols",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "841e05cf-ac66-4c25-9572-c898fe6f5f20",
       "name": "Jared James Nichols"
     },
     "jason-isbell": {
@@ -2403,8 +3209,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/476310",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/14a4bc78-1c2d-4ca7-8d1b-9b58076a2a17",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/jeffbeck",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/14a4bc78-1c2d-4ca7-8d1b-9b58076a2a17",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/jeffbeckofficial/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/14a4bc78-1c2d-4ca7-8d1b-9b58076a2a17",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCd5c-3Ff2IiBqSQaT8FHHRg",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "14a4bc78-1c2d-4ca7-8d1b-9b58076a2a17",
       "name": "Jeff Beck"
     },
     "jeffrey-foucault": {
@@ -2461,8 +3301,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/44596725",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ece57992-dc2e-4f67-a269-fa43626c1a3d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/officialjethrotull",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ece57992-dc2e-4f67-a269-fa43626c1a3d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/jethrotull_/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ece57992-dc2e-4f67-a269-fa43626c1a3d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://jethrotull.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ece57992-dc2e-4f67-a269-fa43626c1a3d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCyZe0Uc78q7aEA7bFKtZ-oA",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "ece57992-dc2e-4f67-a269-fa43626c1a3d",
       "name": "Jethro Tull"
     },
     "jimi-hendrix": {
@@ -2523,8 +3408,53 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/466941",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/29762c82-bb92-4acd-b1fb-09cc4da250d2",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/joesatriani",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/29762c82-bb92-4acd-b1fb-09cc4da250d2",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/joesatriani/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/29762c82-bb92-4acd-b1fb-09cc4da250d2",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.satriani.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/29762c82-bb92-4acd-b1fb-09cc4da250d2",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCiynI3-MFYbiZ6FQqWNLh7w",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "29762c82-bb92-4acd-b1fb-09cc4da250d2",
       "name": "Joe Satriani"
     },
     "joey-valence-brae": {
@@ -2624,8 +3554,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/390133",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/6a60adeb-c68a-4efd-b16f-04da75a866a5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/JonnyLang",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/6a60adeb-c68a-4efd-b16f-04da75a866a5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/jonnylangband/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/6a60adeb-c68a-4efd-b16f-04da75a866a5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCvzK1-_h58gvKCNsYbfUVFQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "6a60adeb-c68a-4efd-b16f-04da75a866a5",
       "name": "Jonny Lang"
     },
     "josie": {
@@ -2719,8 +3683,31 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/241666",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f0ed72a3-ae8f-4cf7-b51d-2696a2330230",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/officialkeef",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f0ed72a3-ae8f-4cf7-b51d-2696a2330230",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/user/officialkeef",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "f0ed72a3-ae8f-4cf7-b51d-2696a2330230",
       "name": "Keith Richards"
     },
     "kelly-hansen": {
@@ -2785,8 +3772,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/627204",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b38225b8-8e5f-42aa-bcdc-7bae5b5bdab3",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/kingcrimsonofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b38225b8-8e5f-42aa-bcdc-7bae5b5bdab3",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/kingcrimsonhq/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b38225b8-8e5f-42aa-bcdc-7bae5b5bdab3",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.dgmlive.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b38225b8-8e5f-42aa-bcdc-7bae5b5bdab3",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCBxEf1UWDjbIEoh2MAQR7zQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "b38225b8-8e5f-42aa-bcdc-7bae5b5bdab3",
       "name": "King Crimson"
     },
     "king-s-x": {
@@ -2843,8 +3875,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/985349425",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/2534e48e-8ebe-444e-9def-448b93171cbc",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/krisbarrasband",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/2534e48e-8ebe-444e-9def-448b93171cbc",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/krisbarras/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/2534e48e-8ebe-444e-9def-448b93171cbc",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCx6hSbEY0Xw0_45i0ybcvNw",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "2534e48e-8ebe-444e-9def-448b93171cbc",
       "name": "Kris Barras Band"
     },
     "kula-shaker": {
@@ -2952,8 +4018,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/710489185",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/dda5815a-fd69-4c18-81f0-f11dcaee5641",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/leylamccallamusic",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/dda5815a-fd69-4c18-81f0-f11dcaee5641",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/leylacello/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "dda5815a-fd69-4c18-81f0-f11dcaee5641",
       "name": "Leyla McCalla"
     },
     "lil2hood-aka-fla-h": {
@@ -2994,8 +4083,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/105544",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/8f9d6bb2-dba4-4cca-9967-cc02b9f4820c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/limpbizkit",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/8f9d6bb2-dba4-4cca-9967-cc02b9f4820c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/limpbizkit/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "8f9d6bb2-dba4-4cca-9967-cc02b9f4820c",
       "name": "Limp Bizkit"
     },
     "lisette-garcia": {
@@ -3034,6 +4146,7 @@
           "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "09cbb94a-c594-4674-8255-87112032a751",
       "name": "Lloyd Cole"
     },
     "loading-data": {
@@ -3104,8 +4217,42 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/20044",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/79239441-bfd5-4981-a70c-55c3f15c1287",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/madonna",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/79239441-bfd5-4981-a70c-55c3f15c1287",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/madonna/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/79239441-bfd5-4981-a70c-55c3f15c1287",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.madonna.com/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "79239441-bfd5-4981-a70c-55c3f15c1287",
       "name": "Madonna"
     },
     "maggie-lindemann": {
@@ -3157,8 +4304,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/1483469623",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/955bc3c8-36d4-47e8-9648-f6728c613583",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/marcuskingofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/955bc3c8-36d4-47e8-9648-f6728c613583",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/realmarcusking/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/955bc3c8-36d4-47e8-9648-f6728c613583",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.marcuskingofficial.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/955bc3c8-36d4-47e8-9648-f6728c613583",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UC6dwaC5J_YiXXsRCZhqK3yw",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "955bc3c8-36d4-47e8-9648-f6728c613583",
       "name": "Marcus King"
     },
     "marcus-miller": {
@@ -3180,8 +4372,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/79550945",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b7dc7c76-53f1-49ac-8dc2-d469ed7f8e65",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/Mardukofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b7dc7c76-53f1-49ac-8dc2-d469ed7f8e65",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/mardukofficial/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b7dc7c76-53f1-49ac-8dc2-d469ed7f8e65",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCCTLuUQUDNQK6qj_SiOnzyw",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "b7dc7c76-53f1-49ac-8dc2-d469ed7f8e65",
       "name": "Marduk"
     },
     "maren-morris": {
@@ -3203,8 +4429,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/3197100",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/1932f5b6-0b7b-4050-b1df-833ca89e5f44",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/MarillionOfficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/1932f5b6-0b7b-4050-b1df-833ca89e5f44",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/marillionofficial/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/1932f5b6-0b7b-4050-b1df-833ca89e5f44",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.marillion.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/1932f5b6-0b7b-4050-b1df-833ca89e5f44",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCZRP6c2JuCCZhG4jMjYaYtw",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "1932f5b6-0b7b-4050-b1df-833ca89e5f44",
       "name": "Marillion"
     },
     "marilyn-manson": {
@@ -3281,8 +4552,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/48820563",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c5f9e699-7b0d-4030-86dd-7acc8250d147",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/mayhemofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c5f9e699-7b0d-4030-86dd-7acc8250d147",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/thetruemayhem/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c5f9e699-7b0d-4030-86dd-7acc8250d147",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCLwilHUz4El9wZz78DCFoWQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "c5f9e699-7b0d-4030-86dd-7acc8250d147",
       "name": "Mayhem"
     },
     "mederic-collignon": {
@@ -3316,8 +4621,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/488289",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a9044915-8be3-4c7e-b11f-9e2d2ea0a91e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/Megadeth",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a9044915-8be3-4c7e-b11f-9e2d2ea0a91e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/Megadeth/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a9044915-8be3-4c7e-b11f-9e2d2ea0a91e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.megadeth.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a9044915-8be3-4c7e-b11f-9e2d2ea0a91e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UC-Ugu5IBFgrYuHBAW2DjmZQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "a9044915-8be3-4c7e-b11f-9e2d2ea0a91e",
       "name": "Megadeth"
     },
     "megan-moroney": {
@@ -3360,8 +4710,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/3996865",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/Metallica",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/metallica/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.metallica.com/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab",
       "name": "Metallica"
     },
     "method-of-defiance": {
@@ -3392,8 +4776,42 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/365667",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b5ffc3aa-b868-4b88-905f-d73d51dbe51c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/mickjaggerofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b5ffc3aa-b868-4b88-905f-d73d51dbe51c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/mickjagger/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b5ffc3aa-b868-4b88-905f-d73d51dbe51c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCCZYNJ9oHAVago0SAxKYXbQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "b5ffc3aa-b868-4b88-905f-d73d51dbe51c",
       "name": "Mick Jagger"
     },
     "midnight-oil": {
@@ -3429,8 +4847,42 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/44984",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/MilesDavis",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/milesdavis/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.milesdavis.com/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
       "name": "Miles Davis"
     },
     "militarie-gun": {
@@ -3451,8 +4903,42 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/1462415733",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c4ac8ca3-2c06-48b7-b57f-116f3c8e0982",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/mimibarksofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c4ac8ca3-2c06-48b7-b57f-116f3c8e0982",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/mimibarks/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c4ac8ca3-2c06-48b7-b57f-116f3c8e0982",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://mimibarks.com/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "c4ac8ca3-2c06-48b7-b57f-116f3c8e0982",
       "name": "Mimi Barks"
     },
     "ministry": {
@@ -3484,8 +4970,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/484127836",
           "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/26bdb4b1-53a6-4826-b532-de61e9b464fe",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/mononeon/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/26bdb4b1-53a6-4826-b532-de61e9b464fe",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCrqcwlUjeTQ6NO8e6M2PL-A",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "26bdb4b1-53a6-4826-b532-de61e9b464fe",
       "name": "MonoNeon"
     },
     "monster-truck": {
@@ -3535,8 +5044,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/383968",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/013fa897-86db-41d3-8e9f-386c8a34f4e6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/Morrissey",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/013fa897-86db-41d3-8e9f-386c8a34f4e6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/officialmoz/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/013fa897-86db-41d3-8e9f-386c8a34f4e6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.morrisseycentral.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/013fa897-86db-41d3-8e9f-386c8a34f4e6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCd1yjHMjahhWKUnl2qRyo0A",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "013fa897-86db-41d3-8e9f-386c8a34f4e6",
       "name": "Morrissey"
     },
     "morten-harket": {
@@ -3603,8 +5157,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/56367",
           "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/071ab0f1-ac3f-48f6-9ee6-11b72eb73e57",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/murrayheadmusic/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/071ab0f1-ac3f-48f6-9ee6-11b72eb73e57",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://murrayhead.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/071ab0f1-ac3f-48f6-9ee6-11b72eb73e57",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCMYFyPQSsOVG1u6Hk8W8qaA",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "071ab0f1-ac3f-48f6-9ee6-11b72eb73e57",
       "name": "Murray Head"
     },
     "myrkur": {
@@ -3649,8 +5237,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/18870024",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ce7bba8b-026b-4aa6-bddb-f98ed6d595e4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/officialnapalmdeath",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ce7bba8b-026b-4aa6-bddb-f98ed6d595e4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/theofficialnapalmdeath/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ce7bba8b-026b-4aa6-bddb-f98ed6d595e4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.napalmdeath.org/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "ce7bba8b-026b-4aa6-bddb-f98ed6d595e4",
       "name": "Napalm Death"
     },
     "nas": {
@@ -3742,8 +5364,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/1444798144",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f946e6cc-437d-44d8-8a73-4e3aca4fa1b5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/O.R.k.band",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f946e6cc-437d-44d8-8a73-4e3aca4fa1b5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/orkband/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f946e6cc-437d-44d8-8a73-4e3aca4fa1b5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCr57imwHcMMK_YFXwJqMlFw",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "f946e6cc-437d-44d8-8a73-4e3aca4fa1b5",
       "name": "O.R.K."
     },
     "oasis": {
@@ -3811,6 +5467,10 @@
           "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "f002e30d-401c-44b1-82e0-d6796870594d",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "Obscura"
     },
     "ocean-grove": {
@@ -3843,8 +5503,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/3196120",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c14b4180-dc87-481e-b17a-64e4150f90f6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/Opeth",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c14b4180-dc87-481e-b17a-64e4150f90f6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/officialopeth/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c14b4180-dc87-481e-b17a-64e4150f90f6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.opeth.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c14b4180-dc87-481e-b17a-64e4150f90f6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCmQSJTFZaXN85gYk6W3XbdQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "c14b4180-dc87-481e-b17a-64e4150f90f6",
       "name": "Opeth"
     },
     "oranssi-pazuzu": {
@@ -3961,8 +5666,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/12224",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ba550d0e-adac-4864-b88b-407cab5e76af",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/PaulMcCartney",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ba550d0e-adac-4864-b88b-407cab5e76af",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/paulmccartney/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ba550d0e-adac-4864-b88b-407cab5e76af",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.paulmccartney.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/ba550d0e-adac-4864-b88b-407cab5e76af",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCvGnJy9RnXX0kGSnDPKCZzQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "ba550d0e-adac-4864-b88b-407cab5e76af",
       "name": "Paul McCartney"
     },
     "paul-personne": {
@@ -3990,8 +5740,31 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/89643611",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/1dbc1f29-19b7-49de-950d-e7b7391f56f0",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/Pestilenceofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/1dbc1f29-19b7-49de-950d-e7b7391f56f0",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/pestilenceofficial/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "1dbc1f29-19b7-49de-950d-e7b7391f56f0",
       "name": "Pestilence"
     },
     "peter-buck": {
@@ -4214,8 +5987,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/165176",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/deeea939-7f89-4762-b09f-79269cd70d3b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/QueensrycheOfficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/deeea939-7f89-4762-b09f-79269cd70d3b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/queensrycheofficial/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/deeea939-7f89-4762-b09f-79269cd70d3b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.queensrycheofficial.com/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "deeea939-7f89-4762-b09f-79269cd70d3b",
       "name": "Queensrÿche"
     },
     "rammstein": {
@@ -4243,8 +6050,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/2766105",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/de1edf40-2b3d-4ddd-873c-e4f59585ba92",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/RenaudOfficiel",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/de1edf40-2b3d-4ddd-873c-e4f59585ba92",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/renaud.officiel/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/de1edf40-2b3d-4ddd-873c-e4f59585ba92",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCgAzLzRqbhv6Ipcf5_VuoMQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "de1edf40-2b3d-4ddd-873c-e4f59585ba92",
       "name": "Renaud"
     },
     "renaud-et-ses-invites": {
@@ -4266,8 +6107,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/271874135",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/3f7574d9-94f3-46dc-8228-9d7358019d9f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/RhiannonGiddensMusic",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/3f7574d9-94f3-46dc-8228-9d7358019d9f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/rhiannongiddens/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/3f7574d9-94f3-46dc-8228-9d7358019d9f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.rhiannongiddens.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/3f7574d9-94f3-46dc-8228-9d7358019d9f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCTQvn1-6IhiMo994ivalgmA",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "3f7574d9-94f3-46dc-8228-9d7358019d9f",
       "name": "Rhiannon Giddens"
     },
     "rhonda-smith": {
@@ -4304,8 +6190,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/496692",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/3f575ecd-627d-4f08-a89f-abd46d469c7e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/RideOX4",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/3f575ecd-627d-4f08-a89f-abd46d469c7e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/rideox4official/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/3f575ecd-627d-4f08-a89f-abd46d469c7e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.thebandride.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/3f575ecd-627d-4f08-a89f-abd46d469c7e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCIesQAH8Z8SbA2rR6Ujx_Xw",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "3f575ecd-627d-4f08-a89f-abd46d469c7e",
       "name": "Ride"
     },
     "ringo-starr": {
@@ -4327,8 +6258,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/413542573",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/2aff9c10-2145-4851-a656-898aeb434ad5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/rivalsons",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/2aff9c10-2145-4851-a656-898aeb434ad5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/rivalsons/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/2aff9c10-2145-4851-a656-898aeb434ad5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/user/RivalSons",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "2aff9c10-2145-4851-a656-898aeb434ad5",
       "name": "Rival Sons"
     },
     "rob-zombie": {
@@ -4538,8 +6503,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/117747948",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/707d26d5-51ee-42b2-9bc4-19884689d51c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/saintvitusofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/707d26d5-51ee-42b2-9bc4-19884689d51c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/saintvitusofficial/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "707d26d5-51ee-42b2-9bc4-19884689d51c",
       "name": "Saint Vitus"
     },
     "sam-quealey": {
@@ -4583,8 +6571,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/3632744",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/bbd80354-597e-4d53-94e4-92b3a7cb8f2c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/SaxonOfficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/bbd80354-597e-4d53-94e4-92b3a7cb8f2c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/saxon.official/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/bbd80354-597e-4d53-94e4-92b3a7cb8f2c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCq5aTWMw1bH7eoT5ijEBQ6w",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "bbd80354-597e-4d53-94e4-92b3a7cb8f2c",
       "name": "Saxon"
     },
     "scary-goldings": {
@@ -4641,8 +6663,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/918092",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/1d93c839-22e7-4f76-ad84-d27039efc048",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/sepultura",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/1d93c839-22e7-4f76-ad84-d27039efc048",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/sepultura/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/1d93c839-22e7-4f76-ad84-d27039efc048",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.sepultura.com.br/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "1d93c839-22e7-4f76-ad84-d27039efc048",
       "name": "Sepultura"
     },
     "sex-pistols": {
@@ -4658,8 +6714,31 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/3184277",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e5db18cb-4b1f-496d-a308-548b611090d3",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/sexpistolsofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e5db18cb-4b1f-496d-a308-548b611090d3",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/sexpistols/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "e5db18cb-4b1f-496d-a308-548b611090d3",
       "name": "Sex Pistols"
     },
     "shadow-of-intent": {
@@ -4676,8 +6755,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/897993639",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e49da23b-5624-49a8-8351-5a43b2d3d4e8",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/ShadowofIntentCT",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e49da23b-5624-49a8-8351-5a43b2d3d4e8",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/shadowofintentofficial/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e49da23b-5624-49a8-8351-5a43b2d3d4e8",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.shadowofintent.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e49da23b-5624-49a8-8351-5a43b2d3d4e8",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCjTXC0W1gKzpXG28CPzGVcw",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "e49da23b-5624-49a8-8351-5a43b2d3d4e8",
       "name": "Shadow of Intent"
     },
     "shakkalo": {
@@ -4736,8 +6860,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/645533",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f41490ce-fe39-435d-86c0-ab5ce098b423",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/simpleminds",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f41490ce-fe39-435d-86c0-ab5ce098b423",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/simplemindsmusic/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f41490ce-fe39-435d-86c0-ab5ce098b423",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.simpleminds.com/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "f41490ce-fe39-435d-86c0-ab5ce098b423",
       "name": "Simple Minds"
     },
     "simple-plan": {
@@ -4754,8 +6912,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/150861",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b345af35-205e-4eca-8006-029e5c20127e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/simpleplan",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b345af35-205e-4eca-8006-029e5c20127e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/simpleplan/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b345af35-205e-4eca-8006-029e5c20127e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://officialsimpleplan.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b345af35-205e-4eca-8006-029e5c20127e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCKI33Zd-b17rDIcPSv9E_-w",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "b345af35-205e-4eca-8006-029e5c20127e",
       "name": "Simple Plan"
     },
     "simply-red": {
@@ -4824,8 +7027,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/543473",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e1e05cce-3922-44e1-8f20-015abe5e309d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/socialdistortion",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e1e05cce-3922-44e1-8f20-015abe5e309d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/socialdistortion/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e1e05cce-3922-44e1-8f20-015abe5e309d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCa-TUmJpU-jaz4gNtNR9G3g",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "e1e05cce-3922-44e1-8f20-015abe5e309d",
       "name": "Social Distortion"
     },
     "soilwork": {
@@ -4932,8 +7169,20 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/544227",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5ab6ca23-9e17-43f2-ad92-869d28bdbf11",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/stanleyclarkemusic",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "5ab6ca23-9e17-43f2-ad92-869d28bdbf11",
       "name": "Stanley Clarke"
     },
     "staples-jr-singers": {
@@ -4996,8 +7245,53 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/465118",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5e7ccd92-6277-451a-aab9-1efd587c50f3",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/stevevai",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5e7ccd92-6277-451a-aab9-1efd587c50f3",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/stevevaihimself/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5e7ccd92-6277-451a-aab9-1efd587c50f3",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.vai.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5e7ccd92-6277-451a-aab9-1efd587c50f3",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCdkBa5GZKEAfiTjqfqotWhQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "5e7ccd92-6277-451a-aab9-1efd587c50f3",
       "name": "Steve Vai"
     },
     "stevie-wonder": {
@@ -5056,8 +7350,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/73638605",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5db9f569-cadd-4f8b-b460-d4031b0b3716",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/suffocation",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5db9f569-cadd-4f8b-b460-d4031b0b3716",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/suffocationofficial/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5db9f569-cadd-4f8b-b460-d4031b0b3716",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.suffocationofficial.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5db9f569-cadd-4f8b-b460-d4031b0b3716",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCclo9P5aWVQ97jSWVgRknPQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "5db9f569-cadd-4f8b-b460-d4031b0b3716",
       "name": "Suffocation"
     },
     "sugar": {
@@ -5171,8 +7510,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/455094955",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/6f274512-701a-43b1-b533-7833af213ba0",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/sylvainemusic",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/6f274512-701a-43b1-b533-7833af213ba0",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/sylvainemusic/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/6f274512-701a-43b1-b533-7833af213ba0",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.sylvainemusic.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/6f274512-701a-43b1-b533-7833af213ba0",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCYoMxOgKpnqGrj-impj1wDQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "6f274512-701a-43b1-b533-7833af213ba0",
       "name": "Sylvaine"
     },
     "symphony-x": {
@@ -5214,8 +7598,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/1462541757",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/35feae82-8b2c-4f8f-ae7a-af5662848947",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/teddyswims404",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/35feae82-8b2c-4f8f-ae7a-af5662848947",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/teddyswims/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/35feae82-8b2c-4f8f-ae7a-af5662848947",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://teddyswims.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/35feae82-8b2c-4f8f-ae7a-af5662848947",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCb-ikMqe9iS8GjG7WgGwCrQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "35feae82-8b2c-4f8f-ae7a-af5662848947",
       "name": "Teddy Swims"
     },
     "teenage-fanclub": {
@@ -5333,8 +7762,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/3184019",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/77d21c13-846f-4f48-9546-873949eff6ae",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/OfficialDamned",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/77d21c13-846f-4f48-9546-873949eff6ae",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/eternally_damned/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/77d21c13-846f-4f48-9546-873949eff6ae",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCzutsHtxpt5NlFFF_vQUHpQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "77d21c13-846f-4f48-9546-873949eff6ae",
       "name": "The Damned"
     },
     "the-darkness": {
@@ -5549,8 +8012,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/278648772",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e8f55abb-a6d5-4e5f-81b4-14f9cc320519",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/thepineapplethief",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e8f55abb-a6d5-4e5f-81b4-14f9cc320519",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/thepineapplethief/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e8f55abb-a6d5-4e5f-81b4-14f9cc320519",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.pineapplethief.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e8f55abb-a6d5-4e5f-81b4-14f9cc320519",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCiM2ZsguGDiGfsL2sUNatXQ",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "e8f55abb-a6d5-4e5f-81b4-14f9cc320519",
       "name": "The Pineapple Thief"
     },
     "the-pixies": {
@@ -5616,8 +8124,31 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/1249595",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b071f9fa-14b0-4217-8e97-eb41da73f598",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/therollingstones",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b071f9fa-14b0-4217-8e97-eb41da73f598",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/therollingstones/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "b071f9fa-14b0-4217-8e97-eb41da73f598",
       "name": "The Rolling Stones"
     },
     "the-satchvai-band": {
@@ -5641,8 +8172,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/452501576",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5b03776b-6987-4ccb-81ed-1c5fe00f9dfa",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/thesheepdogs",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5b03776b-6987-4ccb-81ed-1c5fe00f9dfa",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://thesheepdogs.com/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "5b03776b-6987-4ccb-81ed-1c5fe00f9dfa",
       "name": "The Sheepdogs"
     },
     "the-sirens": {
@@ -5679,8 +8233,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/39949399",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/20e264d7-b4d5-4e49-8931-a9c67ff07f04",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/thesubways",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/20e264d7-b4d5-4e49-8931-a9c67ff07f04",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/thesubways/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/20e264d7-b4d5-4e49-8931-a9c67ff07f04",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UC-Tua-qFl4U6zueJWA3Gdzg",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "20e264d7-b4d5-4e49-8931-a9c67ff07f04",
       "name": "The Subways"
     },
     "the-tedeschi-trucks-band": {
@@ -5747,8 +8335,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/61499",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/9fdaa16b-a6c4-4831-b87c-bc9ca8ce7eaa",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/thewho",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/9fdaa16b-a6c4-4831-b87c-bc9ca8ce7eaa",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/officialthewho/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/9fdaa16b-a6c4-4831-b87c-bc9ca8ce7eaa",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.thewho.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/9fdaa16b-a6c4-4831-b87c-bc9ca8ce7eaa",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCq8x90UTaVXcNHuWa6OQgjA",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "9fdaa16b-a6c4-4831-b87c-bc9ca8ce7eaa",
       "name": "The Who"
     },
     "the-wildhearts": {
@@ -5764,8 +8397,31 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/5046417",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/d0d93f12-bb1a-4053-99f7-bcf5e63cf844",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/TheWildhearts",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/d0d93f12-bb1a-4053-99f7-bcf5e63cf844",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/thewildhearts/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "d0d93f12-bb1a-4053-99f7-bcf5e63cf844",
       "name": "The Wildhearts"
     },
     "the-winery-dogs": {
@@ -5788,8 +8444,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/13128523",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/85226286-349a-4046-8dcf-f75b32baa6b1",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/Therapyofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/85226286-349a-4046-8dcf-f75b32baa6b1",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/user/Therapyquestionmark",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "85226286-349a-4046-8dcf-f75b32baa6b1",
       "name": "Therapy?"
     },
     "therion": {
@@ -5871,8 +8550,20 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/462585",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e5fa0175-2e93-4ca7-90c3-33f239381252",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/tonyiomm",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "e5fa0175-2e93-4ca7-90c3-33f239381252",
       "name": "Tony Iommi"
     },
     "tony-levin": {
@@ -5958,8 +8649,20 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/117832",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/91f32a6b-fc11-45b6-a243-4dd90eaee781",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/uglykidjoetheband",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "91f32a6b-fc11-45b6-a243-4dd90eaee781",
       "name": "Ugly Kid Joe"
     },
     "uncle-acid-and-the-deadbeats": {
@@ -5975,8 +8678,31 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/571069809",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e5edd3b8-2a81-42c4-93a4-c19a10713295",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/uncleacid",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e5edd3b8-2a81-42c4-93a4-c19a10713295",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCyOgOmJXlljJqenteOXSboA",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "e5edd3b8-2a81-42c4-93a4-c19a10713295",
       "name": "Uncle Acid and the Deadbeats"
     },
     "unsane": {
@@ -5998,8 +8724,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/139775",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f1548c5b-329e-4036-921c-02213a04b525",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/uriahheepofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f1548c5b-329e-4036-921c-02213a04b525",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/uriahheepofficial/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f1548c5b-329e-4036-921c-02213a04b525",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/@UriahHeepNetwork",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "f1548c5b-329e-4036-921c-02213a04b525",
       "name": "Uriah Heep"
     },
     "varukers": {
@@ -6078,8 +8838,31 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/3202725",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/171cbc8f-8ab3-4aec-9916-f0bdbe26bb79",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/W.A.S.P.Nation",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/171cbc8f-8ab3-4aec-9916-f0bdbe26bb79",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/waspnationofficial/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "171cbc8f-8ab3-4aec-9916-f0bdbe26bb79",
       "name": "W.A.S.P."
     },
     "walter-trout": {
@@ -6097,8 +8880,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/75178476",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/efddcf31-943b-49f0-aef1-cf5539d8048b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/waltertroutband",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/efddcf31-943b-49f0-aef1-cf5539d8048b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/user/TheWaltertrout",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "efddcf31-943b-49f0-aef1-cf5539d8048b",
       "name": "Walter Trout"
     },
     "warbringer": {
@@ -6177,8 +8983,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/147603",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/9e53f84d-ef44-4c16-9677-5fd4d78cbd7d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/wilcohq",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/9e53f84d-ef44-4c16-9677-5fd4d78cbd7d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/wilco/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "9e53f84d-ef44-4c16-9677-5fd4d78cbd7d",
       "name": "Wilco"
     },
     "wino": {
