@@ -8,3 +8,14 @@
 @media(max-width:520px){.ee-archive-nav{padding:20px 16px 0}}
 
 .ee-article-card .ee-album-art-link{display:flex;flex:0 0 96px;flex-direction:column;align-items:center;gap:5px;text-decoration:none}.ee-article-card .ee-album-thumb{flex:none;width:96px;height:96px;object-fit:contain}.ee-article-card .ee-apple-badge{flex:none;width:96px;height:auto;object-fit:contain;border-radius:0}@media(max-width:520px){.ee-article-card .ee-album-art-link{flex-basis:72px}.ee-article-card .ee-album-thumb,.ee-article-card .ee-apple-badge{width:72px}.ee-article-card .ee-album-thumb{height:72px}}
+
+
+.ee-social-card {align-items:flex-start}
+.ee-social-card>div {flex:1}
+.ee-social-card>time,.ee-social-card time {margin:0 0 6px}
+.ee-social-excerpt {margin:0 0 10px;line-height:1.55;overflow-wrap:anywhere;white-space:normal}
+.ee-social-links {display:flex;flex-wrap:wrap;gap:8px 16px}
+.ee-social-links a {font-size:.84rem;color:var(--ee-red)}
+.ee-social-more {margin-top:14px;padding:10px 15px;border:1px solid var(--ee-line);border-radius:4px;background:#fff;color:var(--ee-ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.ee-social-more:hover,.ee-social-more:focus-visible {border-color:var(--ee-red);color:var(--ee-red)}
+.ee-social-more[hidden] {display:none}

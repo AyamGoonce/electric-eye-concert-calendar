@@ -372,13 +372,142 @@
         list.append(item);
       });
       section.append(list);
-      mount.append(section);
+      var social = document.getElementById("ee-social-media");
+      if (social && social.parentNode === mount) mount.insertBefore(section, social);
+      else mount.append(section);
     }).catch(function () { /* Album feed failure must not affect existing coverage. */ });
+  }
+
+  // Social posts are a separate optional feed, indexed by exact canonical artist slug.
+  var socialFeed = "https://raw.githubusercontent.com/AyamGoonce/electric-eye-social-public/main/public/";
+  var socialPageSize = 6;
+  function socialDate(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    var d = new Date(value + "T12:00:00Z");
+    return !isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+  }
+
+  function socialLink(value, platform) {
+    var url = safeImage(value);
+    if (!url || url.port || url.hash) return null;
+    if (platform === "facebook" && /^(?:www\.|m\.)?facebook\.com$/.test(url.hostname)) {
+      if (url.pathname === "/photo.php") return /^\?fbid=\d+$/.test(url.search) ? url : null;
+      return url.pathname !== "/" && !url.search ? url : null;
+    }
+    if (platform === "instagram" && /^(?:www\.)?instagram\.com$/.test(url.hostname) &&
+        /^\/p\/[A-Za-z0-9_-]+\/?$/.test(url.pathname) && !url.search) return url;
+    return null;
+  }
+
+  function socialThumbnail(item, group) {
+    var t = group.thumbnail;
+    if (!t || t.source !== "Electric Eye article photograph") return;
+    var image = safeImage(t.url);
+    var article = safeImage(t.article_url);
+    if (!image || !article || image.port || article.port ||
+        !/^(?:blogger\.googleusercontent\.com|[1-4]\.bp\.blogspot\.com)$/.test(image.hostname) ||
+        !/^(?:www\.)?electriceyerock\.com$/.test(article.hostname) ||
+        !/^\/\d{4}\/\d{2}\/[^/]+\.html$/.test(article.pathname)) return;
+    var link = document.createElement("a");
+    link.href = article.href;
+    link.title = "Electric Eye article photograph";
+    link.setAttribute("aria-label", "View the related Electric Eye article");
+    thumbnail(link, image.href, false);
+    item.append(link);
+  }
+
+  async function loadSocial(slug) {
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 12000);
+    try {
+      var response = await fetch(socialFeed + "current.json", {cache: "no-cache", signal: controller.signal});
+      if (!response.ok) throw new Error("Social manifest unavailable");
+      var manifest = await response.json();
+      if (manifest.schema_version !== 1 || manifest.mode !== "public" ||
+          !manifest.artists || typeof manifest.artists !== "object") throw new Error("Invalid social manifest");
+      if (!Object.prototype.hasOwnProperty.call(manifest.artists, slug)) return [];
+      var entry = manifest.artists[slug];
+      if (!entry || !/^[a-f0-9]{64}$/.test(entry.sha256) ||
+          entry.asset !== slug + "." + entry.sha256.slice(0, 16) + ".json" ||
+          !Number.isSafeInteger(entry.count) || entry.count <= 0) throw new Error("Invalid social asset");
+      response = await fetch(socialFeed + entry.asset, {signal: controller.signal});
+      if (!response.ok) throw new Error("Social asset unavailable");
+      var bytes = await response.arrayBuffer();
+      var digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)))
+        .map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      if (digest !== entry.sha256) throw new Error("Social checksum mismatch");
+      var data = JSON.parse(new TextDecoder().decode(bytes));
+      if (data.schema_version !== 1 || data.artist_slug !== slug ||
+          !Array.isArray(data.groups) || data.groups.length !== entry.count) throw new Error("Invalid social payload");
+      return data.groups.filter(function (group) {
+        return group && socialDate(group.date) && Array.isArray(group.posts) &&
+          group.posts.length >= 1 && group.posts.length <= 2 && group.posts.every(function (post) {
+            return post && socialDate(post.date) && typeof post.excerpt === "string" &&
+              post.excerpt.length <= 560 && socialLink(post.url, post.platform);
+          }) && new Set(group.posts.map(function (p) { return p.platform; })).size === group.posts.length;
+      }).sort(function (a,b) { return b.date.localeCompare(a.date); });
+    } finally { clearTimeout(timeout); }
+  }
+
+  function renderSocial() {
+    var mount = document.getElementById("ee-artist-results");
+    if (!mount || !mount.dataset.ready || !mount.querySelector("h1") ||
+        mount.dataset.socialRequested) return;
+    mount.dataset.socialRequested = "1";
+    var slug = new URLSearchParams(location.search).get("artist") ||
+      (location.pathname.match(/\/artist\/([^/]+)\/?$/) || [])[1] || "";
+    try { slug = decodeURIComponent(slug); } catch (_) { return; }
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
+    loadSocial(slug).then(function (groups) {
+      if (!groups.length) return;
+      var section = document.createElement("section");
+      section.id = "ee-social-media";
+      text(section, "h2", "Social Media");
+      var list = document.createElement("ul");
+      section.append(list);
+      var shown = 0;
+      var more = document.createElement("button");
+      more.type = "button";
+      more.className = "ee-social-more";
+      var appendPage = function () {
+        groups.slice(shown, shown + socialPageSize).forEach(function (group) {
+          var item = document.createElement("li");
+          item.className = "ee-article-card ee-social-card";
+          socialThumbnail(item, group);
+          var copy = document.createElement("div");
+          var time = text(copy, "time", humanDate(group.date));
+          time.dateTime = group.date;
+          var excerpt = group.posts.find(function (p) { return p.excerpt.trim(); });
+          if (excerpt) text(copy, "p", excerpt.excerpt, "ee-social-excerpt");
+          var links = document.createElement("div");
+          links.className = "ee-social-links";
+          group.posts.forEach(function (post) {
+            var link = document.createElement("a");
+            link.href = socialLink(post.url, post.platform).href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = post.platform === "facebook" ? "Facebook" : "Instagram";
+            links.append(link);
+          });
+          copy.append(links);
+          item.append(copy);
+          list.append(item);
+        });
+        shown = Math.min(shown + socialPageSize, groups.length);
+        more.textContent = "Show more (" + (groups.length - shown) + " remaining)";
+        more.hidden = shown === groups.length;
+      };
+      more.addEventListener("click", appendPage);
+      appendPage();
+      section.append(more);
+      mount.append(section);
+    }).catch(function () { /* Keep all original archive sections available on feed failure. */ });
   }
 
   function renderWithAlbums() {
     render();
     renderAlbums();
+    renderSocial();
   }
 
   document.addEventListener("DOMContentLoaded", renderWithAlbums);
@@ -393,3 +522,4 @@
 
   renderWithAlbums();
 }());
+
