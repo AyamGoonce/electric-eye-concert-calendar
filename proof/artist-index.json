@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-31T12:17:23Z",
+  "generatedAt": "2026-12-31T12:51:45Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -4293,8 +4293,8 @@
       "canonicalName": "Bireli Lagrene",
       "slug": "bireli-lagrene",
       "aliases": [
-        "Biréli Lagrene",
-        "Biréli Lagrène"
+        "Biréli Lagrène",
+        "Biréli Lagrene"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14509,8 +14509,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -18046,9 +18046,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
+        "Jesse \"Ed\" Davis",
         "Jesse ‘Ed’ Davis",
-        "Jesse Ed Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -24348,8 +24348,8 @@
       "aliases": [
         "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -26014,8 +26014,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason’s Saucerful of Secrets",
         "Nick Mason's Saucerful of Secrets",
+        "Nick Mason’s Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -28531,14 +28531,14 @@
       "aliases": [
         "P.I.L",
         "P.I.L.",
-        "PIL",
         "PiL",
+        "PIL",
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
+        "Public Image, Ltd",
         "Public Image, Ltd.",
-        "Public Image Ltd",
-        "Public Image, Ltd"
+        "Public Image Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -32218,8 +32218,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -38300,8 +38300,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi Trucks Band",
-        "Tedeschi/Trucks Band"
+        "Tedeschi/Trucks Band",
+        "Tedeschi Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
@@ -38776,10 +38776,11 @@
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ],
-      "articleCount": 4,
-      "directSubjectArticleCount": 4,
+      "articleCount": 5,
+      "directSubjectArticleCount": 5,
       "hideFromArtistIndex": false,
       "articleIds": [
+        "8675281416958811293",
         "7317617811454782659",
         "6778507636949637902",
         "4876874756519699693",
@@ -38791,6 +38792,7 @@
         "5491913680070058092"
       ],
       "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/the-song-isnt-over-who-announce-new.html",
         "https://www.electriceyerock.com/2026/05/the-who-share-you-better-you-bet-live.html",
         "https://www.electriceyerock.com/2025/04/the-who-reportedly-sack-zak.html",
         "https://www.electriceyerock.com/2023/06/the-who-la-defense-arena-nanterre-june.html",
