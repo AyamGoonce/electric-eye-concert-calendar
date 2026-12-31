@@ -5,6 +5,13 @@ This module contains presentation/geographic metadata only.
 """
 
 VENUE_METADATA_ADDITIONS = {
+    # Owner-reviewed historical festival site; approximate map coordinates.
+    "Base Aérienne 217": {
+        "city": "Brétigny-sur-Orge", "department": "91",
+        "address": "Brétigny-sur-Orge, Essonne, France",
+        "lat": 48.598067, "lng": 2.329860,
+        "website": "", "type": "festival/site", "map_zoom": 14,
+    },
     # Separate barge across the canal from the Cabaret Sauvage tent.
     # Address/site: https://www.baboursauvage.com/
     # Coordinates: https://www.openstreetmap.org/node/12963952686

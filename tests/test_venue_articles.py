@@ -22,6 +22,22 @@ def entry(title, url, date="2026-01-01", labels=None):
 
 
 class VenueArticleAssociationTests(unittest.TestCase):
+    def test_base_aerienne_217_historical_reviews(self):
+        from concert_calendar.venues import resolve_venue_name
+        from concert_calendar.venue_index import build_venue_index
+        from concert_calendar.venue_articles import MANUAL_REVIEW_URL_VENUES
+        venue = 'Base Aérienne 217'
+        for alias in (venue, 'BA 217', 'Base Aérienne de Brétigny'):
+            self.assertEqual(venue, resolve_venue_name(alias))
+        self.assertIsNone(resolve_venue_name('Download Paris'))
+        entries = [entry('Artist @ Download Paris - June 15th, 2018', url)
+                   for url in MANUAL_REVIEW_URL_VENUES]
+        articles = build_venue_article_associations(entries)
+        self.assertEqual(3, len(articles[venue]))
+        record = build_venue_index([], articles=articles)[venue]
+        self.assertTrue(record['mapReady'])
+        self.assertEqual((48.598067, 2.329860), (record['lat'], record['lng']))
+
     def test_concert_date_is_not_blogger_publication_date(self):
         entries = [
             entry("Walter Trout @ La Cigale, Paris - May 26th, 2019",

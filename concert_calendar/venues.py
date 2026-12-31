@@ -10,6 +10,11 @@ VENUE_METADATA = reviewed_venue_metadata()
 
 
 VENUE_ALIASES = {
+    "base aerienne 217": "Base Aérienne 217",
+    "ba 217": "Base Aérienne 217",
+    "ba217": "Base Aérienne 217",
+    "base aerienne de bretigny": "Base Aérienne 217",
+    "base aerienne de bretigny sur orge": "Base Aérienne 217",
     "accor arena": "Accor Arena",
     "adidas arena": "Adidas Arena",
     "adidas arena paris": "Adidas Arena",
@@ -234,6 +239,7 @@ VENUE_ALIASES = {
 # Only verified venue identities belong here.  These values correct stale or
 # missing source geography; they are not guesses based on the venue spelling.
 VENUE_GEOGRAPHY = {
+    "Base Aérienne 217": ("Brétigny-sur-Orge", "91"),
     # Only verified venue identities belong here. These values correct stale or
     # missing source geography; they are not guesses based on venue spelling.
     "Stade de France": ("Saint-Denis", "93"),

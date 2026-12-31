@@ -24,6 +24,14 @@ MANUAL_REVIEW_VENUES = {
 }
 
 
+# Owner-confirmed festival reviews; do not globally alias Download Paris.
+MANUAL_REVIEW_URL_VENUES = {
+    "https://www.electriceyerock.com/2018/06/ozzy-osbourne-download-paris-june-15th.html": "Base Aérienne 217",
+    "https://www.electriceyerock.com/2018/06/opeth-download-paris-june-15the-2018.html": "Base Aérienne 217",
+    "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html": "Base Aérienne 217",
+}
+
+
 def _review_location(title: str) -> tuple[str, str] | None:
     """
     Extract venue and optional city from Electric Eye's structured review title.
@@ -139,7 +147,7 @@ def build_venue_article_associations(
 
         diagnostics["concertReviews"] += 1
 
-        canonical = MANUAL_REVIEW_VENUES.get(title)
+        canonical = MANUAL_REVIEW_URL_VENUES.get(alternate_url(entry)) or MANUAL_REVIEW_VENUES.get(title)
 
         raw_venue = ""
         city = ""
