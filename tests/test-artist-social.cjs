@@ -8,10 +8,11 @@ const source=fs.readFileSync(process.env.EE_ARTIST_RENDERER || path.resolve(__di
 class Element {
   constructor(tag){this.tagName=tag;this.children=[];this.dataset={};this.events={};this.textContent="";}
   append(...nodes){nodes.forEach(n=>{n.parentNode=this;this.children.push(n);});}
-  insertBefore(node,other){node.parentNode=this;this.children.splice(this.children.indexOf(other),0,node);}
+  insertBefore(node,other){if(node.parentNode)node.remove();node.parentNode=this;this.children.splice(this.children.indexOf(other),0,node);}
+  remove(){if(this.parentNode){this.parentNode.children.splice(this.parentNode.children.indexOf(this),1);this.parentNode=null;}}
   setAttribute(name,value){this[name]=value;}
   addEventListener(name,fn){this.events[name]=fn;}
-  querySelector(tag){return this.children.find(n=>n.tagName===tag)||null;}
+  querySelector(tag){return this.children.find(n=>tag.startsWith(".")?(n.className||"").split(" ").includes(tag.slice(1)):n.tagName===tag)||null;}
 }
 function all(node,predicate){return [node,...node.children.flatMap(n=>all(n,predicate))].filter(predicate);}
 function fixture(options={}){
@@ -21,6 +22,7 @@ function fixture(options={}){
     {platform:"instagram",url:"https://www.instagram.com/p/ABC"+i+"/",date:"2026-12-"+String(i+1).padStart(2,"0"),excerpt:"Instagram caption"}
   ]}));
   if(options.thumbnail) groups[9].thumbnail=options.thumbnail;
+  if(options.socialThumbnail) groups[9].social_thumbnail=options.socialThumbnail;
   if(options.badUrl) groups[0].posts[0].url="https://malicious.test/path";
   const blob=Buffer.from(JSON.stringify({schema_version:1,artist_slug:options.wrongSlug?"other":"example",groups}));
   const hash=createHash("sha256").update(blob).digest("hex");
@@ -76,4 +78,29 @@ test("unsafe thumbnail hosts remain excluded",async()=>{
   const f=fixture({thumbnail:{url:"https://malicious.test/s72-c/photo.jpg",source:"Electric Eye article photograph",article_url:"https://www.electriceyerock.com/2026/12/example.html"}});
   await wait(f.section);
   assert.equal(all(f.section(),n=>n.tagName==="img").length,0);
+});
+
+test("uses a recent Meta CDN preview for its own post",async()=>{
+  const url="https://scontent.cdninstagram.com/v/t51.2885-15/photo.jpg?oe=abcdef&oh=signed";
+  const f=fixture({socialThumbnail:{url,platform:"instagram",post_url:"https://www.instagram.com/p/ABC9/"}});
+  await wait(f.section);
+  const photo=all(f.section(),n=>n.tagName==="img")[0];
+  assert.ok(photo);assert.equal(photo.src,url);assert.equal(photo.referrerPolicy,"no-referrer");
+});
+test("rejects foreign preview URLs and credentials",async()=>{
+  for (const url of ["https://evil.test/photo.jpg","https://scontent.cdninstagram.com/photo.jpg?access_token=secret"]) {
+    const f=fixture({socialThumbnail:{url,platform:"instagram",post_url:"https://www.instagram.com/p/ABC9/"}});
+    await wait(f.section);assert.equal(all(f.section(),n=>n.tagName==="img").length,0);
+  }
+});
+
+test("expired social preview falls back to uncropped article photograph",async()=>{
+  const f=fixture({socialThumbnail:{url:"https://scontent.cdninstagram.com/photo.jpg?oe=expired",platform:"instagram",post_url:"https://www.instagram.com/p/ABC9/"},
+    thumbnail:{url:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s72-c-rw/photo.jpg",source:"Electric Eye article photograph",article_url:"https://www.electriceyerock.com/2026/12/example.html"}});
+  await wait(f.section);
+  const photo=all(f.section(),n=>n.tagName==="img")[0];
+  photo.onerror();
+  const fallback=all(f.section(),n=>n.tagName==="img");
+  assert.equal(fallback.length,1);
+  assert.match(fallback[0].src,/\/s640\//);
 });
