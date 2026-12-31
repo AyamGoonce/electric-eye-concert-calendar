@@ -243,6 +243,35 @@ SELECT DISTINCT ?item ?apple ?label ?prop ?value WHERE {
         return list(data.get("entities", {}).values())
 
 
+def owned_album_id(item, name, aid):
+    """A direct catalogue album (including legacy verified-catalogue rows).
+    Never treat genre, related, playlist, or unsupported provenance as ownership."""
+    if (item.get("relevanceTier") != "DIRECT" or normalized(item.get("creator")) != name
+            or str(item.get("appleArtistId")) != aid):
+        return None
+    provenance = item.get("recommendationProvenance")
+    stable = str(item.get("stableId") or "")
+    if provenance == "EXACT_SUBJECT" and DIGITS.fullmatch(stable):
+        return stable
+    if provenance not in (None, "EXACT_SUBJECT"):
+        return None
+    if provenance is None and (item.get("relevanceReason") != "Album by the article's verified artist."
+                               or item.get("relationshipContext") != "Album by the article's verified artist."):
+        return None
+    if normalized(item.get("mediaType")) != "album":
+        return None
+    try:
+        u = urlsplit(item.get("canonicalAppleUrl") or "")
+        if u.scheme != "https" or u.hostname != "music.apple.com" or u.username or u.password or u.port or u.fragment:
+            return None
+        m = re.fullmatch(r"/(?:[a-z]{2}/)?album/(?:[^/]+/)?([1-9][0-9]{0,19})", u.path)
+        if not m or (stable and stable != m.group(1)):
+            return None
+        return m.group(1)
+    except ValueError:
+        return None
+
+
 def verified_apple_payloads(artists, proof):
     """Reuse only strong exact-subject catalogue evidence, never genre fallbacks."""
     result = {}
@@ -288,11 +317,14 @@ def verified_apple_payloads(artists, proof):
                 aid = str(identity.get("artistId", ""))
                 if not DIGITS.fullmatch(aid):
                     continue
-                owned = {str(i.get("stableId")) for cat in payload.get("categories", []) for i in cat.get("items", [])
-                         if cat.get("category") == "LISTEN" and i.get("relevanceTier") == "DIRECT"
-                         and i.get("recommendationProvenance") == "EXACT_SUBJECT" and normalized(i.get("creator")) == name
-                         and str(i.get("appleArtistId")) == aid and i.get("stableId")}
-                if len(owned) >= 2:
+                cards = [i for cat in payload.get("categories", []) for i in cat.get("items", [])
+                         if cat.get("category") == "LISTEN"]
+                owned = {v for i in cards if (v := owned_album_id(i, name, aid))}
+                # The legacy format may lack stableId, but retain at least
+                # one explicitly exact-subject card per article.
+                explicit = any(i.get("recommendationProvenance") == "EXACT_SUBJECT"
+                               and owned_album_id(i, name, aid) for i in cards)
+                if len(owned) >= 2 and explicit:
                     votes[aid].add(str(pid))
             except (ValueError, TypeError, AttributeError):
                 continue
@@ -503,3 +535,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
