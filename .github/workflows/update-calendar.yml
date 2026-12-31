@@ -196,11 +196,11 @@ jobs:
             module="${module//\//.}"
             tests+=("$module")
           done
-          python -m unittest "${tests[@]}"
+          python -u -m unittest --durations 20 "${tests[@]}"
 
       - name: Run artist auto-linker regression
         if: steps.regression_validation.outputs.mode != 'exact' && steps.regression_validation.outputs.mode != 'registry-only'
-        run: node --test tests/artist_autolinker.test.js
+        run: node --test tests/artist_autolinker.test.js tests/test-artist-social.cjs
 
       # Keep the history used by retention and ancestry guards, but do not
       # download historical file contents, or unrelated Apple payloads.
