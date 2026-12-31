@@ -91,5 +91,34 @@ class HistoricalRelationshipTest(unittest.TestCase):
             candidates=mb.extract(path,{"same name"},set(),db,{"jane example","joe example"})
             self.assertEqual(candidates[gids[0]]["members"],{"jane example":{gids[1]},"joe example":{gids[2]}})
 
+    def test_authored_review_title_identity_and_manifest(self):
+        import hashlib, json, tempfile
+        from pathlib import Path
+        from scripts.artist_external_links import verified_apple_payloads
+        a={"slug":"same-name","canonicalName":"Same Name","articleIds":["123"],"ambiguityClass":"ambiguous"}
+        article={"pi":"123","t":"Album Review: Same Name - Midnight Thunder","a":["same-name"],"y":"album_review"}
+        card={"creator":"Same Name","title":"Midnight Thunder","appleArtistId":"456",
+              "stableId":"789","canonicalAppleUrl":"https://music.apple.com/fr/album/midnight-thunder/789","mediaType":"Album","relevanceTier":"DIRECT","recommendationProvenance":"EXACT_SUBJECT"}
+        payload={"postId":"123","identity":{"level":"HIGH","artistId":"456"},"subject":{"primaryArtists":["Same Name"]},
+                 "categories":[{"category":"LISTEN","items":[card]}]}
+        with tempfile.TemporaryDirectory() as d:
+            proof=Path(d)
+            def write_index():
+                data="window.ElectricEyeContentIndex=Object.freeze("+json.dumps({"artists":{"same-name":{"n":"Same Name","da":[0]}},"articles":[article]})+");"
+                digest=hashlib.sha256(data.encode()).hexdigest()
+                filename="electric-eye-content."+digest[:16]+".js"
+                (proof/filename).write_text(data)
+                (proof/"electric-eye-content-current.js").write_text("window.ElectricEyeContentManifest=Object.freeze("+json.dumps({"data":filename,"sha256":digest})+");")
+            write_index()
+            (proof/"apple-payload-123.js").write_text("window.__EE_APPLE_STATIC_PAYLOAD__="+json.dumps(payload)+";")
+            self.assertEqual(verified_apple_payloads([a],proof),{"same-name":("456",["123"])})
+            article["t"]="Same Name concert photo gallery"
+            write_index()
+            self.assertEqual(verified_apple_payloads([a],proof),{})
+            article["t"]="Album Review: Same Name - Midnight Thunder"
+            article["a"]=["another-artist"]
+            write_index()
+            self.assertEqual(verified_apple_payloads([a],proof),{})
+
 if __name__=="__main__":
     unittest.main()
