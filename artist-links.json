@@ -3975,6 +3975,25 @@
       "links": {},
       "name": "Pere Ubu"
     },
+    "pestilence": {
+      "anchors": {
+        "apple": "89643611"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "Electric Eye Shred Fest announcement identifies the Dutch death metal band: https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html",
+            "Agonia Records biography confirms the Dutch progressive death metal act: https://agoniarecords.com/en/pestilence",
+            "Apple Music catalogue corroborates Consuming Impulse, Testimony of the Ancients and Exitivm: https://music.apple.com/us/artist/pestilence/89643611"
+          ],
+          "source": "Electric Eye reviewed identity",
+          "url": "https://music.apple.com/artist/89643611",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "name": "Pestilence"
+    },
     "peter-buck": {
       "anchors": {},
       "links": {},

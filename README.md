@@ -1,23 +1,148 @@
 # Electric Eye artist external links
 
-Indexed artists: **935**
+Indexed artists: **936**
 
 | Link | Verified/corroborated |
 |---|---:|
 | website | 2 |
 | facebook | 1 |
 | instagram | 1 |
-| appleMusic | 116 |
+| appleMusic | 117 |
 | youtube | 2 |
 
-Artists with at least one link: **116**
+Artists with at least one link: **117**
 Corroborated MusicBrainz identities: **0**
 
 ## Identity resolution
 
 | State | Artists |
 |---|---:|
-| not_checked | 935 |
+| not_checked | 936 |
+
+## Resolved artists
+
+**117** artists with at least one verified link; **1** with all five.
+Most complete profiles first; missing links are shown as —.
+
+| Artist | Links | Website | Facebook | Instagram | Apple Music | YouTube |
+|---|---:|---|---|---|---|---|
+| [Obscura](https://archive.electriceyerock.com/artist/obscura/) | 5/5 | [Website](https://realmofobscura.com/) | [Facebook](https://www.facebook.com/RealmOfObscura/) | [Instagram](https://www.instagram.com/realmofobscura/) | [Apple Music](https://music.apple.com/us/artist/obscura/42373693?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/RealmOfObscura) |
+| [Sugar](https://archive.electriceyerock.com/artist/sugar/) | 3/5 | [Website](https://sugarcopperblue.com/) | — | — | [Apple Music](https://music.apple.com/artist/530175867?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCfy-C9TYYPR7WWV4TQwszow) |
+| [AC/DC](https://archive.electriceyerock.com/artist/ac-dc/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/5040714?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Alice Cooper](https://archive.electriceyerock.com/artist/alice-cooper/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/393703?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Anthrax](https://archive.electriceyerock.com/artist/anthrax/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/80417?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Avatar](https://archive.electriceyerock.com/artist/avatar/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/187616241?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Ayron Jones](https://archive.electriceyerock.com/artist/ayron-jones/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/590713869?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [BEAT](https://archive.electriceyerock.com/artist/beat/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1807481577?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Black Sabbath](https://archive.electriceyerock.com/artist/black-sabbath/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/165907?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Blackberry Smoke](https://archive.electriceyerock.com/artist/blackberry-smoke/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/282386446?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Bob Dylan](https://archive.electriceyerock.com/artist/bob-dylan/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/462006?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Bryan Adams](https://archive.electriceyerock.com/artist/bryan-adams/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/85932?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Cancer](https://archive.electriceyerock.com/artist/cancer/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1434563614?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Cannibal Corpse](https://archive.electriceyerock.com/artist/cannibal-corpse/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/28692971?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Carcass](https://archive.electriceyerock.com/artist/carcass/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/42159435?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Christophe Monniot](https://archive.electriceyerock.com/artist/christophe-monniot/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/275836340?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Crowded House](https://archive.electriceyerock.com/artist/crowded-house/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/490131?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [D-A-D](https://archive.electriceyerock.com/artist/d-a-d/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/14746431?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Deep Purple](https://archive.electriceyerock.com/artist/deep-purple/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/135532?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Dendana](https://archive.electriceyerock.com/artist/dendana/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1535861417?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Devin Townsend](https://archive.electriceyerock.com/artist/devin-townsend/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/30462631?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Duff McKagan](https://archive.electriceyerock.com/artist/duff-mckagan/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1643000?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Eric Clapton](https://archive.electriceyerock.com/artist/eric-clapton/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/123853?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Fantastic Negrito](https://archive.electriceyerock.com/artist/fantastic-negrito/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/720222195?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Ferals](https://archive.electriceyerock.com/artist/ferals/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1891424682?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Garbage](https://archive.electriceyerock.com/artist/garbage/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/109997?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Ginger Wildheart](https://archive.electriceyerock.com/artist/ginger-wildheart/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/530308904?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Gogol Bordello](https://archive.electriceyerock.com/artist/gogol-bordello/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/6808996?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Gov't Mule](https://archive.electriceyerock.com/artist/gov-t-mule/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/4926499?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Halestorm](https://archive.electriceyerock.com/artist/halestorm/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/3969358?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Helloween](https://archive.electriceyerock.com/artist/helloween/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/2320560?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Hicham](https://archive.electriceyerock.com/artist/hicham/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1585357533?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Humanist](https://archive.electriceyerock.com/artist/humanist/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1464943831?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [I Am Morbid](https://archive.electriceyerock.com/artist/i-am-morbid/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1532401153?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Iron Maiden](https://archive.electriceyerock.com/artist/iron-maiden/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/546381?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Jared James Nichols](https://archive.electriceyerock.com/artist/jared-james-nichols/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/534599711?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Jeff Beck](https://archive.electriceyerock.com/artist/jeff-beck/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/476310?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Jethro Tull](https://archive.electriceyerock.com/artist/jethro-tull/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/44596725?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Joe Satriani](https://archive.electriceyerock.com/artist/joe-satriani/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/466941?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [John McLaughlin](https://archive.electriceyerock.com/artist/john-mclaughlin/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/83013?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Jonny Lang](https://archive.electriceyerock.com/artist/jonny-lang/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/390133?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Keb' Mo'](https://archive.electriceyerock.com/artist/keb-mo/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/483315?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Keith Richards](https://archive.electriceyerock.com/artist/keith-richards/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/241666?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [King Crimson](https://archive.electriceyerock.com/artist/king-crimson/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/627204?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Kris Barras Band](https://archive.electriceyerock.com/artist/kris-barras-band/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/985349425?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Leyla McCalla](https://archive.electriceyerock.com/artist/leyla-mccalla/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/710489185?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Lilya](https://archive.electriceyerock.com/artist/lilya/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1808201361?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Limp Bizkit](https://archive.electriceyerock.com/artist/limp-bizkit/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/105544?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Lloyd Cole](https://archive.electriceyerock.com/artist/lloyd-cole/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/530142?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Madonna](https://archive.electriceyerock.com/artist/madonna/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/20044?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Marcus King](https://archive.electriceyerock.com/artist/marcus-king/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1483469623?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Marduk](https://archive.electriceyerock.com/artist/marduk/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/79550945?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Marillion](https://archive.electriceyerock.com/artist/marillion/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/3197100?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Mayhem](https://archive.electriceyerock.com/artist/mayhem/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/48820563?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Megadeth](https://archive.electriceyerock.com/artist/megadeth/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/488289?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Metallica](https://archive.electriceyerock.com/artist/metallica/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/3996865?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Mick Jagger](https://archive.electriceyerock.com/artist/mick-jagger/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/365667?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Miles Davis](https://archive.electriceyerock.com/artist/miles-davis/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/44984?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Mimi Barks](https://archive.electriceyerock.com/artist/mimi-barks/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1462415733?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [MonoNeon](https://archive.electriceyerock.com/artist/mononeon/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/484127836?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Morbid Angel](https://archive.electriceyerock.com/artist/morbid-angel/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/40582828?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Morrissey](https://archive.electriceyerock.com/artist/morrissey/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/383968?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Murray Head](https://archive.electriceyerock.com/artist/murray-head/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/56367?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Médéric Collignon](https://archive.electriceyerock.com/artist/mederic-collignon/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/160726770?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Namakis](https://archive.electriceyerock.com/artist/namakis/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1818895151?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Napalm Death](https://archive.electriceyerock.com/artist/napalm-death/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/18870024?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [O.R.K.](https://archive.electriceyerock.com/artist/o-r-k/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1444798144?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Opeth](https://archive.electriceyerock.com/artist/opeth/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/3196120?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Paul McCartney](https://archive.electriceyerock.com/artist/paul-mccartney/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/12224?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Pestilence](https://archive.electriceyerock.com/artist/pestilence/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/89643611?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Philippe Bussonnet](https://archive.electriceyerock.com/artist/philippe-bussonnet/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/315422514?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Popa Chubby](https://archive.electriceyerock.com/artist/popa-chubby/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/856512?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Primal Fear](https://archive.electriceyerock.com/artist/primal-fear/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1450453039?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Pythies](https://archive.electriceyerock.com/artist/pythies/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1687939414?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Queensrÿche](https://archive.electriceyerock.com/artist/queensryche/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/165176?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Renaud](https://archive.electriceyerock.com/artist/renaud/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/2766105?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Rhiannon Giddens](https://archive.electriceyerock.com/artist/rhiannon-giddens/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/271874135?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Ride](https://archive.electriceyerock.com/artist/ride/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/496692?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Rival Sons](https://archive.electriceyerock.com/artist/rival-sons/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/413542573?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Royal Blood](https://archive.electriceyerock.com/artist/royal-blood/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/809772445?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Run Ronie Run](https://archive.electriceyerock.com/artist/run-ronie-run/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1606177169?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Ryadh](https://archive.electriceyerock.com/artist/ryadh/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1097913773?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Saint Vitus](https://archive.electriceyerock.com/artist/saint-vitus/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/117747948?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Saxon](https://archive.electriceyerock.com/artist/saxon/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/3632744?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Sepultura](https://archive.electriceyerock.com/artist/sepultura/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/918092?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Sex Pistols](https://archive.electriceyerock.com/artist/sex-pistols/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/3184277?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Shadow of Intent](https://archive.electriceyerock.com/artist/shadow-of-intent/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/897993639?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [shoom](https://archive.electriceyerock.com/artist/shoom/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1631301099?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Simple Minds](https://archive.electriceyerock.com/artist/simple-minds/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/645533?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Simple Plan](https://archive.electriceyerock.com/artist/simple-plan/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/150861?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Skynd](https://archive.electriceyerock.com/artist/skynd/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1380807294?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Social Distortion](https://archive.electriceyerock.com/artist/social-distortion/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/543473?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Stanley Clarke](https://archive.electriceyerock.com/artist/stanley-clarke/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/544227?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Steve Hill](https://archive.electriceyerock.com/artist/steve-hill/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1297652829?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Steve Vai](https://archive.electriceyerock.com/artist/steve-vai/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/465118?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Suffocation](https://archive.electriceyerock.com/artist/suffocation/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/73638605?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Sylvaine](https://archive.electriceyerock.com/artist/sylvaine/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/455094955?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Teddy Swims](https://archive.electriceyerock.com/artist/teddy-swims/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1462541757?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [The Damned](https://archive.electriceyerock.com/artist/the-damned/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/3184019?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [The Ladyboys](https://archive.electriceyerock.com/artist/the-ladyboys/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1849854224?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [The Pineapple Thief](https://archive.electriceyerock.com/artist/the-pineapple-thief/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/278648772?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [The Rolling Stones](https://archive.electriceyerock.com/artist/the-rolling-stones/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1249595?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [The Sheepdogs](https://archive.electriceyerock.com/artist/the-sheepdogs/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/452501576?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [The Subways](https://archive.electriceyerock.com/artist/the-subways/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/39949399?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [The Who](https://archive.electriceyerock.com/artist/the-who/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/61499?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [The Wildhearts](https://archive.electriceyerock.com/artist/the-wildhearts/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/5046417?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Therapy?](https://archive.electriceyerock.com/artist/therapy/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/13128523?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Tony Iommi](https://archive.electriceyerock.com/artist/tony-iommi/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/462585?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Ugly Kid Joe](https://archive.electriceyerock.com/artist/ugly-kid-joe/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/117832?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Uncle Acid and the Deadbeats](https://archive.electriceyerock.com/artist/uncle-acid-and-the-deadbeats/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/571069809?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Uriah Heep](https://archive.electriceyerock.com/artist/uriah-heep/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/139775?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Varukers](https://archive.electriceyerock.com/artist/varukers/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/20546591?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [W.A.S.P.](https://archive.electriceyerock.com/artist/w-a-s-p/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/3202725?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Walter Trout](https://archive.electriceyerock.com/artist/walter-trout/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/75178476?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Wax'In](https://archive.electriceyerock.com/artist/wax-in/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/6771920479?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Wilco](https://archive.electriceyerock.com/artist/wilco/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/147603?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Wu-Tang Clan](https://archive.electriceyerock.com/artist/wu-tang-clan/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/200986?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 
 ## Review queue
 
@@ -630,6 +755,7 @@ Corroborated MusicBrainz identities: **0**
 | Paul McCartney | website, facebook, instagram, youtube |  |  |
 | Paul Personne | website, facebook, instagram, appleMusic, youtube |  |  |
 | Pere Ubu | website, facebook, instagram, appleMusic, youtube |  |  |
+| Pestilence | website, facebook, instagram, youtube |  |  |
 | Peter Buck | website, facebook, instagram, appleMusic, youtube |  |  |
 | Peter Hook & The Light | website, facebook, instagram, appleMusic, youtube |  |  |
 | Phil Spalding | website, facebook, instagram, appleMusic, youtube |  |  |
