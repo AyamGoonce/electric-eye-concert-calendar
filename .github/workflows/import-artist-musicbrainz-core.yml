@@ -1,11 +1,7 @@
 name: Import MusicBrainz CC0 Artist Link Snapshot
 
 on:
-  push:
-    branches: [supersonic-scraper]
-    paths:
-      - ".github/workflows/import-artist-musicbrainz-core.yml"
-      - "scripts/artist_musicbrainz_core.py"
+  # Code changes are validated separately; do not download on every edit.
   schedule:
     - cron: "11 3 2 * *"
   workflow_dispatch:
