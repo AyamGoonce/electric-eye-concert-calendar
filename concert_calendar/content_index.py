@@ -1341,9 +1341,27 @@ def write_assets(output_dir, index):
         permitted = sorted(excluded & reviewed_guests & set(article["a"]))
         if permitted:
             scoped_autolinks[urlparse(article["u"]).path] = permitted
+    # A sole direct editorial association can link straight to the publication.
+    # Multiple or indirect associations still need the artist browsing page.
+    direct_article_urls = {}
+    for slug, artist in sorted(index["artists"].items()):
+        associated = artist["ar"]
+        if len(associated) != 1 or associated[0] not in artist.get("da", []):
+            continue
+        url = index["articles"][associated[0]]["u"]
+        try:
+            parsed = urlparse(url)
+            if (parsed.scheme == "https"
+                    and parsed.netloc in {"www.electriceyerock.com", "electriceyerock.com"}
+                    and re.fullmatch(r"/\d{4}/\d{2}/[^/]+\.html", parsed.path)
+                    and not parsed.query and not parsed.fragment):
+                direct_article_urls[slug] = url
+        except ValueError:
+            continue
     compact = {
         "schema": 1,
         "artistPage": ARTIST_PAGE_URL,
+        "directArticleUrls": direct_article_urls,
         "proseAutolinkExclusions": sorted(excluded),
         "proseAutolinkArticleAllowlist": scoped_autolinks,
         "terms": {
