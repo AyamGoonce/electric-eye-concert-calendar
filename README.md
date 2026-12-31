@@ -5,13 +5,13 @@ Indexed artists: **936**
 | Link | Verified/corroborated |
 |---|---:|
 | website | 2 |
-| facebook | 1 |
-| instagram | 1 |
+| facebook | 2 |
+| instagram | 2 |
 | appleMusic | 117 |
 | youtube | 2 |
 
 Artists with at least one link: **117**
-Corroborated MusicBrainz identities: **0**
+Corroborated MusicBrainz identities: **1**
 
 ## Identity resolution
 
@@ -21,13 +21,13 @@ Corroborated MusicBrainz identities: **0**
 
 ## Resolved artists
 
-**117** artists with at least one verified link; **1** with all five.
+**117** artists with at least one verified link; **2** with all five.
 Most complete profiles first; missing links are shown as —.
 
 | Artist | Links | Website | Facebook | Instagram | Apple Music | YouTube |
 |---|---:|---|---|---|---|---|
 | [Obscura](https://archive.electriceyerock.com/artist/obscura/) | 5/5 | [Website](https://realmofobscura.com/) | [Facebook](https://www.facebook.com/RealmOfObscura/) | [Instagram](https://www.instagram.com/realmofobscura/) | [Apple Music](https://music.apple.com/us/artist/obscura/42373693?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/RealmOfObscura) |
-| [Sugar](https://archive.electriceyerock.com/artist/sugar/) | 3/5 | [Website](https://sugarcopperblue.com/) | — | — | [Apple Music](https://music.apple.com/artist/530175867?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCfy-C9TYYPR7WWV4TQwszow) |
+| [Sugar](https://archive.electriceyerock.com/artist/sugar/) | 5/5 | [Website](https://sugarcopperblue.com/) | [Facebook](https://www.facebook.com/sugarcopperblue) | [Instagram](https://www.instagram.com/sugarcopperblue/) | [Apple Music](https://music.apple.com/artist/530175867?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCfy-C9TYYPR7WWV4TQwszow) |
 | [AC/DC](https://archive.electriceyerock.com/artist/ac-dc/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/5040714?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Alice Cooper](https://archive.electriceyerock.com/artist/alice-cooper/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/393703?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Anthrax](https://archive.electriceyerock.com/artist/anthrax/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/80417?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
@@ -902,7 +902,6 @@ Most complete profiles first; missing links are shown as —.
 | Stream of Passion | website, facebook, instagram, appleMusic, youtube |  |  |
 | Suede | website, facebook, instagram, appleMusic, youtube |  |  |
 | Suffocation | website, facebook, instagram, youtube |  |  |
-| Sugar | facebook, instagram |  |  |
 | Suicidal Angels | website, facebook, instagram, appleMusic, youtube |  |  |
 | Sunflower Bean | website, facebook, instagram, appleMusic, youtube |  |  |
 | Sungazer | website, facebook, instagram, appleMusic, youtube |  |  |
