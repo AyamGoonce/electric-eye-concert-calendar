@@ -1338,6 +1338,32 @@ var EE_ARCHIVE_REVIEWS=[];
         self.assertIn('"Down":"down"', compact)
         self.assertIn('"proseAutolinkExclusions":["down"]', compact)
 
+    def test_bireli_lagrene_reviewed_spelling_variants_enrich_calendar_dates(self):
+        index = build_index([
+            entry("Bireli Lagrene @ Studio Sextan, Malakoff - March 17th, 2026",
+                  ["Concert Review", "Bireli Lagrene"], "2026-03-17"),
+            entry("Album Review: Biréli Lagrène", ["Album Review", "Biréli Lagrène"], "2026-12-29"),
+            entry("Ambré @ Le Trianon, Paris - August 31st, 2026",
+                  ["Concert Review", "Ambré"], "2026-08-31"),
+        ], generated_at="2026-12-31T02:00:00Z")
+        events = [
+            ConcertEvent(date=day, headliner=name, venue="Studio Raspail",
+                         city="Paris", department="75")
+            for day, name in [
+                ("2027-01-29", "Biréli Lagrene"), ("2027-01-30", "Biréli Lagrene"),
+                ("2027-02-01", "Biréli Lagrène"), ("2027-02-02", "Bireli Lagrene"),
+                ("2027-03-08", "Ambre"),
+            ]
+        ]
+        enrich_events(events, index)
+        self.assertEqual("Bireli Lagrene", index["artists"]["bireli-lagrene"]["n"])
+        self.assertEqual(2, len(index["artists"]["bireli-lagrene"]["ar"]))
+        for event in events[:4]:
+            self.assertEqual("bireli-lagrene", event.electric_eye_links[0]["slug"])
+            self.assertEqual(event.headliner, event.electric_eye_links[0]["display"])
+            self.assertEqual(2, event.electric_eye_links[0]["total"])
+        self.assertIsNone(events[-1].electric_eye_links)
+
     def test_exact_index_match_enriches_links_and_prefers_review_hero(self):
         image = "https://blogger.googleusercontent.com/example/s72-c/photo.jpg"
         index = build_index([
