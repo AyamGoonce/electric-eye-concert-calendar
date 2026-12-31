@@ -10,10 +10,16 @@ import time
 from urllib.parse import urlsplit, urlencode
 from urllib.request import Request, urlopen
 
-from artist_external_links import DIGITS, apple_url, editorial_direct_articles, entry_link, validate_registry
-from artist_archive_apple import direct_article, valid_card
-from apple_index_recovery import catalogue_name_key, normalize
-from preview_authored_release_identity import inventory, COUNTRIES
+try:
+    from .artist_external_links import DIGITS, apple_url, editorial_direct_articles, entry_link, validate_registry
+    from .artist_archive_apple import direct_article, valid_card
+    from .apple_index_recovery import catalogue_name_key, normalize
+    from .preview_authored_release_identity import inventory, COUNTRIES
+except ImportError:
+    from artist_external_links import DIGITS, apple_url, editorial_direct_articles, entry_link, validate_registry
+    from artist_archive_apple import direct_article, valid_card
+    from apple_index_recovery import catalogue_name_key, normalize
+    from preview_authored_release_identity import inventory, COUNTRIES
 
 SOURCE = "Electric Eye authored album review and exact Apple artist metadata"
 
