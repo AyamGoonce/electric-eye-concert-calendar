@@ -299,7 +299,7 @@ class ContentIndexTests(unittest.TestCase):
         self.assertEqual(["loading-data"], index["articles"][4]["a"])
         self.assertEqual(["the-hollywood-vampires"], index["articles"][5]["a"])
 
-    def test_reviewed_single_article_artists_link_to_artist_pages(self):
+    def test_reviewed_single_article_artists_keep_cross_article_shortcuts(self):
         fixtures = []
         reviewed = [
             ("The Ladyboys", "the-ladyboys", "8467572246638059202",
@@ -329,9 +329,10 @@ class ContentIndexTests(unittest.TestCase):
             write_assets(directory, index)
             compact = Path(directory, "electric-eye-artist-lookup.js").read_text()
             payload = json.loads(compact.split("Object.freeze(", 1)[1].split(");", 1)[0])
-            for name, slug, _, _, _ in reviewed:
+            for i, (name, slug, _, _, _) in enumerate(reviewed):
                 self.assertEqual(slug, payload["terms"][name])
-                self.assertNotIn(slug, payload["directArticleUrls"])
+                self.assertEqual(fixtures[i]["link"][0]["href"],
+                                 payload["directArticleUrls"][slug])
             self.assertEqual(control["link"][0]["href"],
                              payload["directArticleUrls"]["example-band"])
 

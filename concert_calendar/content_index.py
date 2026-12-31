@@ -1348,13 +1348,10 @@ def write_assets(output_dir, index):
             scoped_autolinks[urlparse(article["u"]).path] = permitted
     # A sole direct editorial association can link straight to the publication.
     # Multiple or indirect associations still need the artist browsing page.
-    # Reviewed exceptions route to their real artist page even with one article,
-    # so the autolinker does not suppress a link back to the current post.
+    # The autolinker falls back to the artist page when the destination is
+    # the current article, so this shortcut is useful without per-artist rules.
     direct_article_urls = {}
-    reviewed_artists = reviewed_overrides.get("artists", {})
     for slug, artist in sorted(index["artists"].items()):
-        if reviewed_artists.get(artist["n"], {}).get("preferArtistPage"):
-            continue
         associated = artist["ar"]
         if len(associated) != 1 or associated[0] not in artist.get("da", []):
             continue

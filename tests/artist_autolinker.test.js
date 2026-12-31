@@ -217,3 +217,40 @@ test("artist page displays available news and concert thumbnails without placeho
   assert.equal(concert.children[0].src, "https://example.test/concert.jpg");
   assert.match(concert.children[1].href, /#event-example$/);
 });
+
+test("single-article shortcuts fall back to artist pages only on the current article", () => {
+  const jawhar = "https://www.electriceyerock.com/2025/11/jawhar-palais-de-la-porte-doree-paris.html";
+  const ladyboys = "https://www.electriceyerock.com/2026/12/the-ladyboys-la-dame-de-canton-paris.html";
+  const source = fs.readFileSync("concert_calendar/static/artist-autolinker.js", "utf8");
+  for (const [href, expected] of [
+    [jawhar, ["/artist/jawhar/", ladyboys]],
+    [jawhar + "?m=1#comments", ["/artist/jawhar/", ladyboys]],
+    [jawhar.replace("www.", ""), ["/artist/jawhar/", ladyboys]],
+    [ladyboys, [jawhar, "/artist/the-ladyboys/"]],
+    ["https://www.electriceyerock.com/2026/12/other.html", [jawhar, ladyboys]],
+  ]) {
+    const root = new Element("div", {classes: ["post-body"]});
+    const text = new TextNode("Jawhar, The Ladyboys, Sparks, Down, jawhar.", root);
+    const lowerCase = new TextNode("jawhar", root);
+    const nodes = [lowerCase, text];
+    const document = {
+      documentElement: {dataset: {}}, readyState: "complete",
+      querySelectorAll: () => [root],
+      createTreeWalker() { let index = 0; return {nextNode: () => nodes[index++] || null}; },
+      createDocumentFragment() { return {children: [], append(node) { this.children.push(node); }}; },
+      createTextNode: value => new TextNode(value, null),
+      createElement: tag => new Element(tag), addEventListener() {},
+    };
+    const window = {
+      location: new URL(href),
+      ElectricEyeArtistLookup: {
+        artistPage: "/artist/", proseAutolinkExclusions: ["down"],
+        terms: {Jawhar: "jawhar", "The Ladyboys": "the-ladyboys", Sparks: "sparks", Down: "down"},
+        directArticleUrls: {jawhar, "the-ladyboys": ladyboys},
+      },
+    };
+    vm.runInNewContext(source, {window, document, NodeFilter: {SHOW_TEXT: 4}, Set, Object, RegExp, URL, encodeURIComponent});
+    assert.deepEqual(linkedText(text).map(link => link.href), [...expected, "/artist/sparks/"], href);
+    assert.equal(linkedText(lowerCase).length, 0, "lowercase single-word safeguard is preserved");
+  }
+});
