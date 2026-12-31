@@ -3,12 +3,25 @@ from unittest.mock import Mock, patch
 
 import requests
 from concert_calendar.support_billing import extract_support_from_blocks, support_from_soup
-from concert_calendar.scrapers import aeg, olympia, trabendo
+from concert_calendar.scrapers import aeg, gdp, olympia, trabendo
 from concert_calendar.models import ConcertEvent
 from bs4 import BeautifulSoup
 
 
 class OfficialSupportBillingTests(unittest.TestCase):
+    def test_gdp_card_support_is_separate_and_explicit(self):
+        html = """<div class="gdpEvtCardCtnt">
+        <div class="gdpEvtCardName"><a href="/fr/catalogue/mastodon">Mastodon</a></div>
+        <time class="gdpEvtCardDate" datetime="2027-03-14"></time>
+        <div class="gdpEvtCardCity">Paris</div>
+        <div class="gdpEvtCardVenue">Olympia</div>
+        <p>Première partie : Monolord + A &amp; B</p>
+        <p>Le groupe a joué avec Anthrax en première partie.</p>
+        </div>"""
+        event = gdp.parse_card(BeautifulSoup(html, "html.parser").div)
+        self.assertEqual("Mastodon", event.headliner)
+        self.assertEqual(["Monolord", "A & B"], event.openers)
+
     def test_explicit_label_and_prose(self):
         blocks = [
             "Première partie : Hopsydian",

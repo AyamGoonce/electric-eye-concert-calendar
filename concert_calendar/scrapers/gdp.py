@@ -4,6 +4,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from concert_calendar.models import ConcertEvent
+from concert_calendar.support_billing import support_from_soup
 
 
 SOURCE_NAME = "Gérard Drouot Productions"
@@ -107,7 +108,7 @@ def parse_card(card):
         venue=venue,
         city=city,
         department="",
-        openers=(festival["openers"] if festival else None),
+        openers=(festival["openers"] if festival else support_from_soup(card, headliner) or None),
         promoters=["GDP"],
         genre=genre,
         ticket_url=ticket_url,
