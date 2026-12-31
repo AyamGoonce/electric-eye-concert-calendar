@@ -70,6 +70,48 @@ class PartialBillingAndFormatTests(unittest.TestCase):
                 self.assertEqual(principals[1:], item.co_headliners or [])
                 self.assertEqual(support, item.openers or [])
 
+    def test_graveyard_blues_pills_spiders_are_one_scoped_concert(self):
+        from concert_calendar.content_index import enrich_events
+        from concert_calendar.event_state import canonical_event_identity
+
+        day, venue = "2027-03-09", "Élysée Montmartre"
+        ticket = "https://www.elyseemontmartre.com/fr/programmation/graveyard-blues-pills/"
+        previously_published = event("Graveyard", day, venue, co_headliners=["Blues Pills"])
+        items = [
+            event("Graveyard & Blues Pills", day, venue,
+                  ticket_url=ticket, source_names=[venue]),
+            event("Graveyard", day, venue, co_headliners=["Blues Pills"],
+                  performers=["Graveyard", "Blues Pills"],
+                  ticket_url=ticket, source_names=["Garmonbozia"]),
+            event("Graveyard + Blues Pills + Spiders", day, venue,
+                  ticket_url=ticket, source_names=["Ticketing"]),
+        ]
+        result = deduplicate_events(items, billing_identity_catalog={
+            "graveyard": "Graveyard", "blues pills": "Blues Pills", "spiders": "Spiders",
+        })
+        self.assertEqual(1, len(result))
+        item = result[0]
+        self.assertEqual("Graveyard", item.headliner)
+        self.assertEqual(["Blues Pills"], item.co_headliners)
+        self.assertEqual(["Spiders"], item.openers)
+        self.assertEqual(["Graveyard", "Blues Pills", "Spiders"], item.performers)
+        self.assertEqual(canonical_event_identity(previously_published),
+                         canonical_event_identity(item))
+        enrich_events(result, {"artists": {
+            "blues-pills": {"n": "Blues Pills", "ar": [0, 1, 2]},
+            "spiders": {"n": "Spiders", "ar": [2, 3]},
+        }})
+        self.assertEqual([("blues-pills", "co_headliner"), ("spiders", "opener")],
+                         [(link["slug"], link["role"]) for link in item.electric_eye_links])
+        self.assertEqual(4, item.electric_eye_links[0]["total"])
+
+        for other_day, other_venue in (("2027-03-10", venue), (day, "Other Venue")):
+            unrelated = event("Graveyard", other_day, other_venue,
+                              co_headliners=["Blues Pills"],
+                              performers=["Graveyard", "Blues Pills"])
+            resolve_artist_billings([unrelated], identity_catalog={})
+            self.assertNotIn("Spiders", unrelated.openers or [])
+
     def test_mathieu_format_variants_and_venue_alias_merge(self):
         ticket = "https://balchavaux.fr/agenda/mathieu-boogaerts-full-band"
         items = [

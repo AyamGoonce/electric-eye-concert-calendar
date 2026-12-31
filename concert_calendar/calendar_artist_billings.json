@@ -517,6 +517,34 @@
       "venue": "Élysée Montmartre",
       "evidence": "Official venue and promoter explicitly identify co-headliners and support https://www.elyseemontmartre.com/fr/programmation/enslaved-solstafir-gaahls-wyrd/ ; https://billetterie.seetickets.fr/enslaved-solstafir-gaahls-wyrd-concert-elysee-montmartre-paris-16-fevrier-2027-css5-garmonbozia-pg101-ri11976609.html",
       "reviewDate": "2026-12-28"
+    },
+    "Graveyard & Blues Pills": {
+      "artists": [
+        "Graveyard",
+        "Blues Pills",
+        "Spiders"
+      ],
+      "openers": [
+        "Spiders"
+      ],
+      "eventDate": "2027-03-09",
+      "venue": "Élysée Montmartre",
+      "evidence": "Élysée Montmartre official event page and Garmonbozia official ticketing explicitly identify Graveyard and Blues Pills as co-headliners with Spiders as support: https://www.elyseemontmartre.com/en/event/graveyard-blues-pills/ ; https://billetterie.seetickets.fr/graveyard-blues-pills-concert-elysee-montmartre-paris-09-mars-2027-css5-garmonbozia-pg101-ri11966579.html",
+      "reviewDate": "2026-12-31"
+    },
+    "Graveyard & Blues Pills + Spiders": {
+      "artists": [
+        "Graveyard",
+        "Blues Pills",
+        "Spiders"
+      ],
+      "openers": [
+        "Spiders"
+      ],
+      "eventDate": "2027-03-09",
+      "venue": "Élysée Montmartre",
+      "evidence": "Élysée Montmartre official event page and Garmonbozia official ticketing explicitly identify Graveyard and Blues Pills as co-headliners with Spiders as support: https://www.elyseemontmartre.com/en/event/graveyard-blues-pills/ ; https://billetterie.seetickets.fr/graveyard-blues-pills-concert-elysee-montmartre-paris-09-mars-2027-css5-garmonbozia-pg101-ri11966579.html",
+      "reviewDate": "2026-12-31"
     }
   },
   "reviewedDescriptions": {
