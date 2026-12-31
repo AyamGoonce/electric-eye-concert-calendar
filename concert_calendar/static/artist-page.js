@@ -380,7 +380,7 @@
 
   // Social posts are a separate optional feed, indexed by exact canonical artist slug.
   var socialFeed = "https://raw.githubusercontent.com/AyamGoonce/electric-eye-social-public/main/public/";
-  var socialPageSize = 6;
+  var socialPageSize = 8;
   function socialDate(value) {
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
     var d = new Date(value + "T12:00:00Z");
@@ -410,6 +410,7 @@
         !/^\/\d{4}\/\d{2}\/[^/]+\.html$/.test(article.pathname)) return;
     var link = document.createElement("a");
     link.href = article.href;
+    link.className = "ee-social-thumb";
     link.title = "Electric Eye article photograph";
     link.setAttribute("aria-label", "View the related Electric Eye article");
     thumbnail(link, image.href, false);
@@ -475,10 +476,14 @@
           item.className = "ee-article-card ee-social-card";
           socialThumbnail(item, group);
           var copy = document.createElement("div");
+          copy.className = "ee-social-copy";
           var time = text(copy, "time", humanDate(group.date));
           time.dateTime = group.date;
           var excerpt = group.posts.find(function (p) { return p.excerpt.trim(); });
-          if (excerpt) text(copy, "p", excerpt.excerpt, "ee-social-excerpt");
+          if (excerpt) {
+            var caption = text(copy, "p", excerpt.excerpt, "ee-social-excerpt");
+            caption.title = excerpt.excerpt;
+          }
           var links = document.createElement("div");
           links.className = "ee-social-links";
           group.posts.forEach(function (post) {
