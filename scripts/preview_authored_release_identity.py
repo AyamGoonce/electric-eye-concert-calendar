@@ -9,9 +9,14 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
-from artist_external_links import editorial_direct_articles, validate_registry
-from artist_archive_apple import direct_article, valid_card
-from apple_index_recovery import catalogue_name_key, linked_album_row, normalize
+try:
+    from .artist_external_links import editorial_direct_articles, validate_registry
+    from .artist_archive_apple import direct_article, valid_card
+    from .apple_index_recovery import catalogue_name_key, linked_album_row, normalize
+except ImportError:
+    from artist_external_links import editorial_direct_articles, validate_registry
+    from artist_archive_apple import direct_article, valid_card
+    from apple_index_recovery import catalogue_name_key, linked_album_row, normalize
 
 COUNTRIES = ("fr", "us")
 SEARCH = "https://itunes.apple.com/search"
