@@ -444,7 +444,7 @@ def build(index, overrides, old, proof, *, client=None, limit=0):
     manual = overrides.get("artists", {})
     official = index.get("officialSites", {})
     apple_evidence = verified_apple_payloads(artists, proof)
-    archive_authored = editorial_direct_articles(proof) if any(r.get("editorialAppleEvidence") for r in prior.values()) else {}
+    archive_authored = editorial_direct_articles(proof) if any(r.get("editorialAppleEvidence") or r.get("editorialReviewTitleEvidence") for r in prior.values()) else {}
     result = {}
     due = []
     for a in artists:
@@ -467,6 +467,17 @@ def build(index, overrides, old, proof, *, client=None, limit=0):
                 record.pop("editorialAppleEvidence", None)
                 if record["links"].get("appleMusic", {}).get("source") == SOURCE:
                     record["links"].pop("appleMusic")
+        review_evidence = []
+        if record.get("editorialReviewTitleEvidence"):
+            if __package__:
+                from .artist_review_title_anchors import retained_review_evidence, SOURCE as REVIEW_SOURCE
+            else:
+                from artist_review_title_anchors import retained_review_evidence, SOURCE as REVIEW_SOURCE
+            review_evidence = retained_review_evidence(slug, record, archive_authored)
+            if not review_evidence:
+                record.pop("editorialReviewTitleEvidence", None)
+                if record["links"].get("appleMusic", {}).get("source") == REVIEW_SOURCE:
+                    record["links"].pop("appleMusic")
         # The editorial identity is authoritative, not a homonymous catalogue candidate.
         if a.get("appleIdentityConfidence") == "HIGH" and DIGITS.fullmatch(str(a.get("appleArtistId", ""))):
             anchors["apple"] = str(a["appleArtistId"])
@@ -480,6 +491,9 @@ def build(index, overrides, old, proof, *, client=None, limit=0):
         elif archive_evidence:
             anchors["apple"] = archive_evidence[0]["card"]["appleArtistId"]
             record["editorialAppleEvidence"] = archive_evidence
+        elif review_evidence:
+            anchors["apple"] = review_evidence[0]["card"]["appleArtistId"]
+            record["editorialReviewTitleEvidence"] = review_evidence
         elif record["links"].get("appleMusic", {}).get("confidence") == "verified":
             # Never keep an old reviewed index ID after the identity was removed.
             if record["links"]["appleMusic"].get("source") == "Electric Eye reviewed identity":
@@ -506,6 +520,10 @@ def build(index, overrides, old, proof, *, client=None, limit=0):
             raise ValueError("New Apple identity conflicts with authored archive evidence: " + slug)
         if archive_evidence and record["links"].get("appleMusic", {}).get("source") != SOURCE:
             record.pop("editorialAppleEvidence", None)
+        if review_evidence and anchors.get("apple") != review_evidence[0]["card"]["appleArtistId"]:
+            raise ValueError("New Apple identity conflicts with authored review evidence: " + slug)
+        if review_evidence and record["links"].get("appleMusic", {}).get("source") != REVIEW_SOURCE:
+            record.pop("editorialReviewTitleEvidence", None)
         previous_anchors = record.get("anchors", {})
         if previous_anchors and any(previous_anchors.get(k) != anchors.get(k) for k in previous_anchors):
             record["links"] = {p: v for p, v in record["links"].items() if v["source"] not in {"Wikidata", "MusicBrainz CC0 core snapshot"}}
