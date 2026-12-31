@@ -9338,9 +9338,156 @@
       "name": "Erica Manzoli"
     },
     "ethel-cain": {
-      "anchors": {},
-      "links": {},
-      "name": "Ethel Cain"
+      "anchors": {
+        "apple": "1474427879"
+      },
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/1474427879",
+          "source": "Electric Eye authored album review and exact Apple artist metadata",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/01/album-review-ethel-cain-perverts.html (exact reviewed release Perverts)"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/mothercain",
+          "source": "MusicBrainz CC0 core snapshot",
+          "evidence": [
+            "https://musicbrainz.org/artist/677e31f1-4035-463c-8ca4-41175440c919",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "website": {
+          "url": "https://www.daughtersofcain.com/",
+          "source": "MusicBrainz CC0 core snapshot",
+          "evidence": [
+            "https://musicbrainz.org/artist/677e31f1-4035-463c-8ca4-41175440c919",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/mothercain/",
+          "source": "MusicBrainz CC0 core snapshot",
+          "evidence": [
+            "https://musicbrainz.org/artist/677e31f1-4035-463c-8ca4-41175440c919",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCdRxl_zUkt98NQtGaVvdqBQ",
+          "source": "MusicBrainz CC0 core snapshot",
+          "evidence": [
+            "https://musicbrainz.org/artist/677e31f1-4035-463c-8ca4-41175440c919",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        }
+      },
+      "name": "Ethel Cain",
+      "editorialReviewTitleEvidence": [
+        {
+          "slug": "ethel-cain",
+          "name": "Ethel Cain",
+          "postId": "6319825604469575302",
+          "title": "Album Review: Ethel Cain - Perverts",
+          "articleUrl": "https://www.electriceyerock.com/2025/01/album-review-ethel-cain-perverts.html",
+          "releaseTitle": "Perverts",
+          "storefront": "fr",
+          "card": {
+            "category": "LISTEN",
+            "stableId": "1781666357",
+            "title": "Perverts",
+            "creator": "Ethel Cain",
+            "appleArtistId": "1474427879",
+            "canonicalAppleUrl": "https://music.apple.com/fr/album/perverts/1781666357?uo=4",
+            "url": "https://geo.music.apple.com/fr/album/perverts/1781666357?uo=4&at=1010lScn&ct=ee-related&app=music&ls=1",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/d1/fa/e1d1faae-072c-0806-e2b1-41f06917002c/199066077030.jpg/100x100bb.jpg",
+            "mediaType": "Album",
+            "storefront": "FR",
+            "relevanceTier": "DIRECT",
+            "relevanceScore": 125,
+            "relevanceReason": "Exact creator and release title from authored review",
+            "relationshipContext": "Editorial title search preview, not an explicit embed",
+            "recommendationProvenance": "EDITORIAL_REVIEW_TITLE_PREVIEW"
+          },
+          "artistMetadata": {
+            "fr": [
+              {
+                "artistId": "1474427879",
+                "artistName": "Ethel Cain",
+                "artistUrl": "https://music.apple.com/fr/artist/ethel-cain/1474427879?uo=4",
+                "storefront": "fr"
+              }
+            ],
+            "us": [
+              {
+                "artistId": "1474427879",
+                "artistName": "Ethel Cain",
+                "artistUrl": "https://music.apple.com/us/artist/ethel-cain/1474427879?uo=4",
+                "storefront": "us"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "ethel-cain",
+          "name": "Ethel Cain",
+          "postId": "6319825604469575302",
+          "title": "Album Review: Ethel Cain - Perverts",
+          "articleUrl": "https://www.electriceyerock.com/2025/01/album-review-ethel-cain-perverts.html",
+          "releaseTitle": "Perverts",
+          "storefront": "us",
+          "card": {
+            "category": "LISTEN",
+            "stableId": "1781666357",
+            "title": "Perverts",
+            "creator": "Ethel Cain",
+            "appleArtistId": "1474427879",
+            "canonicalAppleUrl": "https://music.apple.com/us/album/perverts/1781666357?uo=4",
+            "url": "https://geo.music.apple.com/us/album/perverts/1781666357?uo=4&at=1010lScn&ct=ee-related&app=music&ls=1",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/d1/fa/e1d1faae-072c-0806-e2b1-41f06917002c/199066077030.jpg/100x100bb.jpg",
+            "mediaType": "Album",
+            "storefront": "US",
+            "relevanceTier": "DIRECT",
+            "relevanceScore": 125,
+            "relevanceReason": "Exact creator and release title from authored review",
+            "relationshipContext": "Editorial title search preview, not an explicit embed",
+            "recommendationProvenance": "EDITORIAL_REVIEW_TITLE_PREVIEW"
+          },
+          "artistMetadata": {
+            "fr": [
+              {
+                "artistId": "1474427879",
+                "artistName": "Ethel Cain",
+                "artistUrl": "https://music.apple.com/fr/artist/ethel-cain/1474427879?uo=4",
+                "storefront": "fr"
+              }
+            ],
+            "us": [
+              {
+                "artistId": "1474427879",
+                "artistName": "Ethel Cain",
+                "artistUrl": "https://music.apple.com/us/artist/ethel-cain/1474427879?uo=4",
+                "storefront": "us"
+              }
+            ]
+          }
+        }
+      ],
+      "musicbrainz": "677e31f1-4035-463c-8ca4-41175440c919"
     },
     "europe": {
       "anchors": {
@@ -18071,9 +18218,145 @@
       "name": "Ministry"
     },
     "mogwai": {
-      "anchors": {},
-      "links": {},
-      "name": "Mogwai"
+      "anchors": {
+        "apple": "2989748"
+      },
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/2989748",
+          "source": "Electric Eye authored album review and exact Apple artist metadata",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/01/album-review-mogwai-bad-fire.html (exact reviewed release The Bad Fire)"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/mogwai",
+          "source": "MusicBrainz CC0 core snapshot",
+          "evidence": [
+            "https://musicbrainz.org/artist/d700b3f5-45af-4d02-95ed-57d301bda93e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCqEG1Kwq26Zv2JfqdAwj9kg",
+          "source": "MusicBrainz CC0 core snapshot",
+          "evidence": [
+            "https://musicbrainz.org/artist/d700b3f5-45af-4d02-95ed-57d301bda93e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/mogwaiband/",
+          "source": "MusicBrainz CC0 core snapshot",
+          "evidence": [
+            "https://musicbrainz.org/artist/d700b3f5-45af-4d02-95ed-57d301bda93e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        }
+      },
+      "name": "Mogwai",
+      "editorialReviewTitleEvidence": [
+        {
+          "slug": "mogwai",
+          "name": "Mogwai",
+          "postId": "4933254026652259376",
+          "title": "Album Review: Mogwai - The Bad Fire",
+          "articleUrl": "https://www.electriceyerock.com/2025/01/album-review-mogwai-bad-fire.html",
+          "releaseTitle": "The Bad Fire",
+          "storefront": "fr",
+          "card": {
+            "category": "LISTEN",
+            "stableId": "1772317963",
+            "title": "The Bad Fire",
+            "creator": "Mogwai",
+            "appleArtistId": "2989748",
+            "canonicalAppleUrl": "https://music.apple.com/fr/album/the-bad-fire/1772317963?uo=4",
+            "url": "https://geo.music.apple.com/fr/album/the-bad-fire/1772317963?uo=4&at=1010lScn&ct=ee-related&app=music&ls=1",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/07/7c/16/077c16f2-34a0-7f08-9c98-d32315b46b0d/5051083209281_cover.jpg/100x100bb.jpg",
+            "mediaType": "Album",
+            "storefront": "FR",
+            "relevanceTier": "DIRECT",
+            "relevanceScore": 125,
+            "relevanceReason": "Exact creator and release title from authored review",
+            "relationshipContext": "Editorial title search preview, not an explicit embed",
+            "recommendationProvenance": "EDITORIAL_REVIEW_TITLE_PREVIEW"
+          },
+          "artistMetadata": {
+            "fr": [
+              {
+                "artistId": "2989748",
+                "artistName": "Mogwai",
+                "artistUrl": "https://music.apple.com/fr/artist/mogwai/2989748?uo=4",
+                "storefront": "fr"
+              }
+            ],
+            "us": [
+              {
+                "artistId": "2989748",
+                "artistName": "Mogwai",
+                "artistUrl": "https://music.apple.com/us/artist/mogwai/2989748?uo=4",
+                "storefront": "us"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "mogwai",
+          "name": "Mogwai",
+          "postId": "4933254026652259376",
+          "title": "Album Review: Mogwai - The Bad Fire",
+          "articleUrl": "https://www.electriceyerock.com/2025/01/album-review-mogwai-bad-fire.html",
+          "releaseTitle": "The Bad Fire",
+          "storefront": "us",
+          "card": {
+            "category": "LISTEN",
+            "stableId": "1772756309",
+            "title": "The Bad Fire",
+            "creator": "Mogwai",
+            "appleArtistId": "2989748",
+            "canonicalAppleUrl": "https://music.apple.com/us/album/the-bad-fire/1772756309?uo=4",
+            "url": "https://geo.music.apple.com/us/album/the-bad-fire/1772756309?uo=4&at=1010lScn&ct=ee-related&app=music&ls=1",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/86/5b/97/865b9728-82db-87f8-8354-f18ed8b5b03e/48966.jpg/100x100bb.jpg",
+            "mediaType": "Album",
+            "storefront": "US",
+            "relevanceTier": "DIRECT",
+            "relevanceScore": 125,
+            "relevanceReason": "Exact creator and release title from authored review",
+            "relationshipContext": "Editorial title search preview, not an explicit embed",
+            "recommendationProvenance": "EDITORIAL_REVIEW_TITLE_PREVIEW"
+          },
+          "artistMetadata": {
+            "fr": [
+              {
+                "artistId": "2989748",
+                "artistName": "Mogwai",
+                "artistUrl": "https://music.apple.com/fr/artist/mogwai/2989748?uo=4",
+                "storefront": "fr"
+              }
+            ],
+            "us": [
+              {
+                "artistId": "2989748",
+                "artistName": "Mogwai",
+                "artistUrl": "https://music.apple.com/us/artist/mogwai/2989748?uo=4",
+                "storefront": "us"
+              }
+            ]
+          }
+        }
+      ],
+      "musicbrainz": "d700b3f5-45af-4d02-95ed-57d301bda93e"
     },
     "monolord": {
       "anchors": {
@@ -21693,9 +21976,156 @@
       "name": "Ride"
     },
     "ringo-starr": {
-      "anchors": {},
-      "links": {},
-      "name": "Ringo Starr"
+      "anchors": {
+        "apple": "52017"
+      },
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/52017",
+          "source": "Electric Eye authored album review and exact Apple artist metadata",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/01/album-review-ringo-starr-look-up.html (exact reviewed release Look Up)"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "website": {
+          "url": "https://www.ringostarr.com/",
+          "source": "MusicBrainz CC0 core snapshot",
+          "evidence": [
+            "https://musicbrainz.org/artist/300c4c73-33ac-4255-9d57-4e32627f5e13",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/ringostarrmusic",
+          "source": "MusicBrainz CC0 core snapshot",
+          "evidence": [
+            "https://musicbrainz.org/artist/300c4c73-33ac-4255-9d57-4e32627f5e13",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/ringostarrmusic/",
+          "source": "MusicBrainz CC0 core snapshot",
+          "evidence": [
+            "https://musicbrainz.org/artist/300c4c73-33ac-4255-9d57-4e32627f5e13",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCqESxycliXwDheOseXqmq8w",
+          "source": "MusicBrainz CC0 core snapshot",
+          "evidence": [
+            "https://musicbrainz.org/artist/300c4c73-33ac-4255-9d57-4e32627f5e13",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        }
+      },
+      "name": "Ringo Starr",
+      "editorialReviewTitleEvidence": [
+        {
+          "slug": "ringo-starr",
+          "name": "Ringo Starr",
+          "postId": "313127878301500762",
+          "title": "Album Review: Ringo Starr - Look Up",
+          "articleUrl": "https://www.electriceyerock.com/2025/01/album-review-ringo-starr-look-up.html",
+          "releaseTitle": "Look Up",
+          "storefront": "fr",
+          "card": {
+            "category": "LISTEN",
+            "stableId": "1773188611",
+            "title": "Look Up",
+            "creator": "Ringo Starr",
+            "appleArtistId": "52017",
+            "canonicalAppleUrl": "https://music.apple.com/fr/album/look-up/1773188611?uo=4",
+            "url": "https://geo.music.apple.com/fr/album/look-up/1773188611?uo=4&at=1010lScn&ct=ee-related&app=music&ls=1",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3d/7d/94/3d7d9453-fd25-d2b0-c9a4-dff539ae2730/24UMGIM96081.rgb.jpg/100x100bb.jpg",
+            "mediaType": "Album",
+            "storefront": "FR",
+            "relevanceTier": "DIRECT",
+            "relevanceScore": 125,
+            "relevanceReason": "Exact creator and release title from authored review",
+            "relationshipContext": "Editorial title search preview, not an explicit embed",
+            "recommendationProvenance": "EDITORIAL_REVIEW_TITLE_PREVIEW"
+          },
+          "artistMetadata": {
+            "fr": [
+              {
+                "artistId": "52017",
+                "artistName": "Ringo Starr",
+                "artistUrl": "https://music.apple.com/fr/artist/ringo-starr/52017?uo=4",
+                "storefront": "fr"
+              }
+            ],
+            "us": [
+              {
+                "artistId": "52017",
+                "artistName": "Ringo Starr",
+                "artistUrl": "https://music.apple.com/us/artist/ringo-starr/52017?uo=4",
+                "storefront": "us"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "ringo-starr",
+          "name": "Ringo Starr",
+          "postId": "313127878301500762",
+          "title": "Album Review: Ringo Starr - Look Up",
+          "articleUrl": "https://www.electriceyerock.com/2025/01/album-review-ringo-starr-look-up.html",
+          "releaseTitle": "Look Up",
+          "storefront": "us",
+          "card": {
+            "category": "LISTEN",
+            "stableId": "1773188611",
+            "title": "Look Up",
+            "creator": "Ringo Starr",
+            "appleArtistId": "52017",
+            "canonicalAppleUrl": "https://music.apple.com/us/album/look-up/1773188611?uo=4",
+            "url": "https://geo.music.apple.com/us/album/look-up/1773188611?uo=4&at=1010lScn&ct=ee-related&app=music&ls=1",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3d/7d/94/3d7d9453-fd25-d2b0-c9a4-dff539ae2730/24UMGIM96081.rgb.jpg/100x100bb.jpg",
+            "mediaType": "Album",
+            "storefront": "US",
+            "relevanceTier": "DIRECT",
+            "relevanceScore": 125,
+            "relevanceReason": "Exact creator and release title from authored review",
+            "relationshipContext": "Editorial title search preview, not an explicit embed",
+            "recommendationProvenance": "EDITORIAL_REVIEW_TITLE_PREVIEW"
+          },
+          "artistMetadata": {
+            "fr": [
+              {
+                "artistId": "52017",
+                "artistName": "Ringo Starr",
+                "artistUrl": "https://music.apple.com/fr/artist/ringo-starr/52017?uo=4",
+                "storefront": "fr"
+              }
+            ],
+            "us": [
+              {
+                "artistId": "52017",
+                "artistName": "Ringo Starr",
+                "artistUrl": "https://music.apple.com/us/artist/ringo-starr/52017?uo=4",
+                "storefront": "us"
+              }
+            ]
+          }
+        }
+      ],
+      "musicbrainz": "300c4c73-33ac-4255-9d57-4e32627f5e13"
     },
     "rival-sons": {
       "anchors": {
@@ -22258,9 +22688,111 @@
       "name": "Royal Blood"
     },
     "royal-trux": {
-      "anchors": {},
-      "links": {},
-      "name": "Royal Trux"
+      "anchors": {
+        "apple": "64417794"
+      },
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/64417794",
+          "source": "Electric Eye authored album review and exact Apple artist metadata",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/03/album-review-royal-trux-white-stuff.html (exact reviewed release White Stuff)"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        }
+      },
+      "name": "Royal Trux",
+      "editorialReviewTitleEvidence": [
+        {
+          "slug": "royal-trux",
+          "name": "Royal Trux",
+          "postId": "1263376807180641527",
+          "title": "Album Review: Royal Trux - White Stuff",
+          "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-royal-trux-white-stuff.html",
+          "releaseTitle": "White Stuff",
+          "storefront": "fr",
+          "card": {
+            "category": "LISTEN",
+            "stableId": "1446847176",
+            "title": "White Stuff",
+            "creator": "Royal Trux",
+            "appleArtistId": "64417794",
+            "canonicalAppleUrl": "https://music.apple.com/fr/album/white-stuff/1446847176?uo=4",
+            "url": "https://geo.music.apple.com/fr/album/white-stuff/1446847176?uo=4&at=1010lScn&ct=ee-related&app=music&ls=1",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/45/19/be/4519be4a-1c07-651f-5d6c-7768a81f381d/193483290348.jpg/100x100bb.jpg",
+            "mediaType": "Album",
+            "storefront": "FR",
+            "relevanceTier": "DIRECT",
+            "relevanceScore": 125,
+            "relevanceReason": "Exact creator and release title from authored review",
+            "relationshipContext": "Editorial title search preview, not an explicit embed",
+            "recommendationProvenance": "EDITORIAL_REVIEW_TITLE_PREVIEW"
+          },
+          "artistMetadata": {
+            "fr": [
+              {
+                "artistId": "64417794",
+                "artistName": "Royal Trux",
+                "artistUrl": "https://music.apple.com/fr/artist/royal-trux/64417794?uo=4",
+                "storefront": "fr"
+              }
+            ],
+            "us": [
+              {
+                "artistId": "64417794",
+                "artistName": "Royal Trux",
+                "artistUrl": "https://music.apple.com/us/artist/royal-trux/64417794?uo=4",
+                "storefront": "us"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "royal-trux",
+          "name": "Royal Trux",
+          "postId": "1263376807180641527",
+          "title": "Album Review: Royal Trux - White Stuff",
+          "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-royal-trux-white-stuff.html",
+          "releaseTitle": "White Stuff",
+          "storefront": "us",
+          "card": {
+            "category": "LISTEN",
+            "stableId": "1446847176",
+            "title": "White Stuff",
+            "creator": "Royal Trux",
+            "appleArtistId": "64417794",
+            "canonicalAppleUrl": "https://music.apple.com/us/album/white-stuff/1446847176?uo=4",
+            "url": "https://geo.music.apple.com/us/album/white-stuff/1446847176?uo=4&at=1010lScn&ct=ee-related&app=music&ls=1",
+            "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/45/19/be/4519be4a-1c07-651f-5d6c-7768a81f381d/193483290348.jpg/100x100bb.jpg",
+            "mediaType": "Album",
+            "storefront": "US",
+            "relevanceTier": "DIRECT",
+            "relevanceScore": 125,
+            "relevanceReason": "Exact creator and release title from authored review",
+            "relationshipContext": "Editorial title search preview, not an explicit embed",
+            "recommendationProvenance": "EDITORIAL_REVIEW_TITLE_PREVIEW"
+          },
+          "artistMetadata": {
+            "fr": [
+              {
+                "artistId": "64417794",
+                "artistName": "Royal Trux",
+                "artistUrl": "https://music.apple.com/fr/artist/royal-trux/64417794?uo=4",
+                "storefront": "fr"
+              }
+            ],
+            "us": [
+              {
+                "artistId": "64417794",
+                "artistName": "Royal Trux",
+                "artistUrl": "https://music.apple.com/us/artist/royal-trux/64417794?uo=4",
+                "storefront": "us"
+              }
+            ]
+          }
+        }
+      ]
     },
     "rozedale": {
       "anchors": {},
