@@ -10,8 +10,8 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
 from artist_external_links import editorial_direct_articles, validate_registry
-from artist_archive_apple import direct_article
-from apple_index_recovery import catalogue_name_key, linked_album_row
+from artist_archive_apple import direct_article, valid_card
+from apple_index_recovery import catalogue_name_key, linked_album_row, normalize
 
 COUNTRIES = ("fr", "us")
 SEARCH = "https://itunes.apple.com/search"
@@ -36,7 +36,7 @@ def inventory(registry, authored):
             if not match:
                 continue
             creator, title = (v.strip() for v in match.groups())
-            album = catalogue_name_key(title)
+            album = normalize(title)
             if catalogue_name_key(creator) != key or album == key or not album:
                 continue
             labels = {catalogue_name_key(v) for v in p.get("l", [])}
@@ -60,10 +60,11 @@ def search(country, name, title):
     for raw in payload["results"]:
         if catalogue_name_key(raw.get("artistName")) != catalogue_name_key(name):
             continue
-        if catalogue_name_key(raw.get("collectionName")) != catalogue_name_key(title):
+        if normalize(raw.get("collectionName")) != normalize(title):
             continue
         card = linked_album_row(raw, str(raw.get("collectionId", "")), country)
-        if card:
+        if card and valid_card(card, card["stableId"], country):
+            card.update(relevanceReason="Exact creator and release title from authored review", relationshipContext="Editorial title search preview, not an explicit embed", recommendationProvenance="EDITORIAL_REVIEW_TITLE_PREVIEW")
             results[(card["stableId"], card["appleArtistId"])] = card
     return list(results.values())
 
@@ -83,13 +84,14 @@ def preview(registry, rows, cache):
     stats = Counter()
     for r in rows:
         for country in COUNTRIES:
-            key = "|".join((r["slug"], r["postId"], country))
+            key = json.dumps([r["slug"], r["postId"], r["name"], r["releaseTitle"], country], ensure_ascii=False)
             if key not in cache:
                 pending.add(r["slug"])
                 continue
             for card in cache[key]:
                 if (catalogue_name_key(card["creator"]) != catalogue_name_key(r["name"]) or
-                        catalogue_name_key(card["title"]) != catalogue_name_key(r["releaseTitle"])):
+                        normalize(card["title"]) != normalize(r["releaseTitle"]) or
+                        not valid_card(card, card["stableId"], country)):
                     continue
                 aid = card["appleArtistId"]
                 owners[aid].add(r["slug"])
@@ -134,7 +136,7 @@ def main():
         if stopped:
             break
         for country in COUNTRIES:
-            key = "|".join((row["slug"], row["postId"], country))
+            key = json.dumps([row["slug"], row["postId"], row["name"], row["releaseTitle"], country], ensure_ascii=False)
             if key in cache:
                 continue
             if count >= args.max_requests:
