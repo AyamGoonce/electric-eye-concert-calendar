@@ -4,14 +4,14 @@ Indexed artists: **936**
 
 | Link | Verified/corroborated |
 |---|---:|
-| website | 148 |
-| facebook | 316 |
-| instagram | 289 |
-| appleMusic | 435 |
-| youtube | 222 |
+| website | 155 |
+| facebook | 332 |
+| instagram | 301 |
+| appleMusic | 448 |
+| youtube | 236 |
 
-Artists with at least one link: **435**
-Corroborated MusicBrainz identities: **352**
+Artists with at least one link: **451**
+Corroborated MusicBrainz identities: **374**
 
 ## Identity resolution
 
@@ -21,7 +21,7 @@ Corroborated MusicBrainz identities: **352**
 
 ## Resolved artists
 
-**435** artists with at least one verified link; **93** with all five.
+**451** artists with at least one verified link; **96** with all five.
 Most complete profiles first; missing links are shown as —.
 
 | Artist | Links | Website | Facebook | Instagram | Apple Music | YouTube |
@@ -50,6 +50,7 @@ Most complete profiles first; missing links are shown as —.
 | [Dimmu Borgir](https://archive.electriceyerock.com/artist/dimmu-borgir/) | 5/5 | [Website](https://www.dimmu-borgir.com/) | [Facebook](https://www.facebook.com/dimmuborgir) | [Instagram](https://www.instagram.com/dimmuborgir/) | [Apple Music](https://music.apple.com/artist/15621683?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCgg-TIB8uG0tlGnJvVe0y6g) |
 | [Dream Theater](https://archive.electriceyerock.com/artist/dream-theater/) | 5/5 | [Website](https://dreamtheater.net/) | [Facebook](https://www.facebook.com/dreamtheater) | [Instagram](https://www.instagram.com/dreamtheaterofficial/) | [Apple Music](https://music.apple.com/artist/730091?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCBHhdnYxvu94yefpeZABY9g) |
 | [Eivør](https://archive.electriceyerock.com/artist/eiv-r/) | 5/5 | [Website](https://www.eivor.com/) | [Facebook](https://www.facebook.com/104957091587) | [Instagram](https://www.instagram.com/eivormusic/) | [Apple Music](https://music.apple.com/artist/259306836?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCjKO6we36tPNC9hCeXUNvgQ) |
+| [Elegant Weapons](https://archive.electriceyerock.com/artist/elegant-weapons/) | 5/5 | [Website](https://elegantweaponsband.com/) | [Facebook](https://www.facebook.com/elegantweaponsband) | [Instagram](https://www.instagram.com/elegantweaponsband/) | [Apple Music](https://music.apple.com/artist/1668543611?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCqdC4CpGCouDxCCQ83qwB1g) |
 | [Epica](https://archive.electriceyerock.com/artist/epica/) | 5/5 | [Website](https://www.epica.nl/) | [Facebook](https://www.facebook.com/epica) | [Instagram](https://www.instagram.com/epicaofficial/) | [Apple Music](https://music.apple.com/artist/185933496?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC82lIgiaLTBkzhEebHWoazA) |
 | [Eric Johnson](https://archive.electriceyerock.com/artist/eric-johnson/) | 5/5 | [Website](https://www.ericjohnson.com/) | [Facebook](https://www.facebook.com/OfficialEricJohnson) | [Instagram](https://www.instagram.com/officialericjohnson/) | [Apple Music](https://music.apple.com/artist/194697?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC3JKXXWqrpNebvdeN1sBpkA) |
 | [Fontaines D.C.](https://archive.electriceyerock.com/artist/fontaines-d-c/) | 5/5 | [Website](https://fontainesdc.com/) | [Facebook](https://www.facebook.com/fontainesband) | [Instagram](https://www.instagram.com/fontainesband/) | [Apple Music](https://music.apple.com/artist/1341828470?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCVtO4Hc3qiKScQBad51RAIQ) |
@@ -66,6 +67,7 @@ Most complete profiles first; missing links are shown as —.
 | [Jethro Tull](https://archive.electriceyerock.com/artist/jethro-tull/) | 5/5 | [Website](https://jethrotull.com/) | [Facebook](https://www.facebook.com/officialjethrotull) | [Instagram](https://www.instagram.com/jethrotull_/) | [Apple Music](https://music.apple.com/artist/44596725?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCyZe0Uc78q7aEA7bFKtZ-oA) |
 | [Joe Satriani](https://archive.electriceyerock.com/artist/joe-satriani/) | 5/5 | [Website](https://www.satriani.com/) | [Facebook](https://www.facebook.com/joesatriani) | [Instagram](https://www.instagram.com/joesatriani/) | [Apple Music](https://music.apple.com/artist/466941?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCiynI3-MFYbiZ6FQqWNLh7w) |
 | [Katatonia](https://archive.electriceyerock.com/artist/katatonia/) | 5/5 | [Website](https://katatonia.com/) | [Facebook](https://www.facebook.com/katatonia) | [Instagram](https://www.instagram.com/katatoniaband/) | [Apple Music](https://music.apple.com/artist/73592787?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCoe-mXCnuAlAxeDtAsYlCNg) |
+| [Keb' Mo'](https://archive.electriceyerock.com/artist/keb-mo/) | 5/5 | [Website](https://kebmo.com/) | [Facebook](https://www.facebook.com/kebmo) | [Instagram](https://www.instagram.com/kebmomusic/) | [Apple Music](https://music.apple.com/artist/483315?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCl9AgUauofjFUHMlOKd_K6Q) |
 | [King Crimson](https://archive.electriceyerock.com/artist/king-crimson/) | 5/5 | [Website](https://www.dgmlive.com/) | [Facebook](https://www.facebook.com/kingcrimsonofficial) | [Instagram](https://www.instagram.com/kingcrimsonhq/) | [Apple Music](https://music.apple.com/artist/627204?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCBxEf1UWDjbIEoh2MAQR7zQ) |
 | [Lacuna Coil](https://archive.electriceyerock.com/artist/lacuna-coil/) | 5/5 | [Website](https://www.lacunacoil.com/) | [Facebook](https://www.facebook.com/lacunacoil) | [Instagram](https://www.instagram.com/lacunacoilofficial/) | [Apple Music](https://music.apple.com/artist/18030160?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC2yGvqVB_kK0FC1eUifENGQ) |
 | [Macklemore](https://archive.electriceyerock.com/artist/macklemore/) | 5/5 | [Website](https://macklemore.com/) | [Facebook](https://www.facebook.com/Macklemore) | [Instagram](https://www.instagram.com/macklemore/) | [Apple Music](https://music.apple.com/artist/283347662?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCXYRdIXDdeZIf816EWAr5zQ) |
@@ -88,6 +90,7 @@ Most complete profiles first; missing links are shown as —.
 | [Pure Reason Revolution](https://archive.electriceyerock.com/artist/pure-reason-revolution/) | 5/5 | [Website](https://www.purereasonrevolutionofficial.com/) | [Facebook](https://www.facebook.com/purereasonrevolution) | [Instagram](https://www.instagram.com/purereasonrevolution_official/) | [Apple Music](https://music.apple.com/artist/42271645?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCrD5QTpbra3SmSrWvo75Yjw) |
 | [Rhiannon Giddens](https://archive.electriceyerock.com/artist/rhiannon-giddens/) | 5/5 | [Website](https://www.rhiannongiddens.com/) | [Facebook](https://www.facebook.com/RhiannonGiddensMusic) | [Instagram](https://www.instagram.com/rhiannongiddens/) | [Apple Music](https://music.apple.com/artist/271874135?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCTQvn1-6IhiMo994ivalgmA) |
 | [Ride](https://archive.electriceyerock.com/artist/ride/) | 5/5 | [Website](https://www.thebandride.com/) | [Facebook](https://www.facebook.com/RideOX4) | [Instagram](https://www.instagram.com/rideox4official/) | [Apple Music](https://music.apple.com/artist/496692?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCIesQAH8Z8SbA2rR6Ujx_Xw) |
+| [Scary Pockets](https://archive.electriceyerock.com/artist/scary-pockets/) | 5/5 | [Website](https://www.scarypocketsfunk.com/) | [Facebook](https://www.facebook.com/scarypockets) | [Instagram](https://www.instagram.com/scarypockets/) | [Apple Music](https://music.apple.com/artist/1243834167?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC-2JUs_G21BrJ0efehwGkUw) |
 | [Shadow of Intent](https://archive.electriceyerock.com/artist/shadow-of-intent/) | 5/5 | [Website](https://www.shadowofintent.com/) | [Facebook](https://www.facebook.com/ShadowofIntentCT) | [Instagram](https://www.instagram.com/shadowofintentofficial/) | [Apple Music](https://music.apple.com/artist/897993639?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCjTXC0W1gKzpXG28CPzGVcw) |
 | [Simple Plan](https://archive.electriceyerock.com/artist/simple-plan/) | 5/5 | [Website](https://officialsimpleplan.com/) | [Facebook](https://www.facebook.com/simpleplan) | [Instagram](https://www.instagram.com/simpleplan/) | [Apple Music](https://music.apple.com/artist/150861?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCKI33Zd-b17rDIcPSv9E_-w) |
 | [Slash](https://archive.electriceyerock.com/artist/slash/) | 5/5 | [Website](https://slashonline.com/) | [Facebook](https://www.facebook.com/slash) | [Instagram](https://www.instagram.com/slash/) | [Apple Music](https://music.apple.com/artist/115556?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC6WCQjfkWnDWvFfw_YDrq5g) |
@@ -145,6 +148,7 @@ Most complete profiles first; missing links are shown as —.
 | [Deicide](https://archive.electriceyerock.com/artist/deicide/) | 4/5 | — | [Facebook](https://www.facebook.com/OfficialDeicide) | [Instagram](https://www.instagram.com/deicideofficial/) | [Apple Music](https://music.apple.com/artist/16644222?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCLlcSXKe_5hfPwDUIlp0z4w) |
 | [Delta Goodrem](https://archive.electriceyerock.com/artist/delta-goodrem/) | 4/5 | — | [Facebook](https://www.facebook.com/DeltaGoodremMusic) | [Instagram](https://www.instagram.com/deltagoodrem/) | [Apple Music](https://music.apple.com/artist/17262801?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/DeltaGoodremVEVO) |
 | [Dido](https://archive.electriceyerock.com/artist/dido/) | 4/5 | [Website](https://www.didomusic.com/) | [Facebook](https://www.facebook.com/dido) | [Instagram](https://www.instagram.com/dido/) | [Apple Music](https://music.apple.com/artist/20646?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Dinosaur Jr.](https://archive.electriceyerock.com/artist/dinosaur-jr/) | 4/5 | — | [Facebook](https://www.facebook.com/DinosaurJr) | [Instagram](https://www.instagram.com/dinosaurjr/) | [Apple Music](https://music.apple.com/artist/509577?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCfo74Lcf9bcQJd2MMq-XBzw) |
 | [DITZ](https://archive.electriceyerock.com/artist/ditz/) | 4/5 | [Website](https://ditzband.com/) | [Facebook](https://www.facebook.com/ditzband) | [Instagram](https://www.instagram.com/ditzband/) | [Apple Music](https://music.apple.com/artist/1258978899?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Dopelord](https://archive.electriceyerock.com/artist/dopelord/) | 4/5 | — | [Facebook](https://www.facebook.com/Dopelord666) | [Instagram](https://www.instagram.com/dopelord_666/) | [Apple Music](https://music.apple.com/artist/1069619036?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/dopelord666) |
 | [Down](https://archive.electriceyerock.com/artist/down/) | 4/5 | — | [Facebook](https://www.facebook.com/down) | [Instagram](https://www.instagram.com/down_nola/) | [Apple Music](https://music.apple.com/artist/149695?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCdNmSqBXH6xFvNK61i0K-qQ) |
@@ -165,7 +169,9 @@ Most complete profiles first; missing links are shown as —.
 | [Franz Ferdinand](https://archive.electriceyerock.com/artist/franz-ferdinand/) | 4/5 | [Website](https://franzferdinand.com/) | [Facebook](https://www.facebook.com/officialfranzferdinand) | [Instagram](https://www.instagram.com/franz_ferdinand/) | [Apple Music](https://music.apple.com/artist/6596751?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Ghost](https://archive.electriceyerock.com/artist/ghost/) | 4/5 | [Website](https://ghost-official.com/) | [Facebook](https://www.facebook.com/thebandghost) | [Instagram](https://www.instagram.com/thebandghost/) | [Apple Music](https://music.apple.com/artist/600730426?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Gogol Bordello](https://archive.electriceyerock.com/artist/gogol-bordello/) | 4/5 | — | [Facebook](https://www.facebook.com/gogolbordello) | [Instagram](https://www.instagram.com/gogolbordello/) | [Apple Music](https://music.apple.com/artist/6808996?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/GogolBordello) |
+| [Gov't Mule](https://archive.electriceyerock.com/artist/gov-t-mule/) | 4/5 | — | [Facebook](https://www.facebook.com/govtmule) | [Instagram](https://www.instagram.com/govtmule/) | [Apple Music](https://music.apple.com/artist/4926499?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC287KlHNFH9zHXCNu516WTw) |
 | [Gregory Alan Isakov](https://archive.electriceyerock.com/artist/gregory-alan-isakov/) | 4/5 | — | [Facebook](https://www.facebook.com/gregoryalanisakov) | [Instagram](https://www.instagram.com/gregoryalanisakov/) | [Apple Music](https://music.apple.com/artist/286359362?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/SuitcaseTown) |
+| [Guns N' Roses](https://archive.electriceyerock.com/artist/guns-n-roses/) | 4/5 | [Website](https://www.gunsnroses.com/) | [Facebook](https://www.facebook.com/gunsnroses) | [Instagram](https://www.instagram.com/gunsnroses/) | [Apple Music](https://music.apple.com/artist/106621?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Halestorm](https://archive.electriceyerock.com/artist/halestorm/) | 4/5 | — | [Facebook](https://www.facebook.com/halestormrocks) | [Instagram](https://www.instagram.com/halestormrocks/) | [Apple Music](https://music.apple.com/artist/3969358?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/HalestormRocks) |
 | [Hatebreed](https://archive.electriceyerock.com/artist/hatebreed/) | 4/5 | [Website](https://www.hatebreed.com/) | [Facebook](https://www.facebook.com/hatebreed) | [Instagram](https://www.instagram.com/hatebreedofficial/) | [Apple Music](https://music.apple.com/artist/90291?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Heartworms](https://archive.electriceyerock.com/artist/heartworms/) | 4/5 | — | [Facebook](https://www.facebook.com/heartwormsband) | [Instagram](https://www.instagram.com/iamheartworms/) | [Apple Music](https://music.apple.com/artist/1541044533?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCgsDvhVZujYfmx9eP70i14A) |
@@ -182,6 +188,7 @@ Most complete profiles first; missing links are shown as —.
 | [Jonny Lang](https://archive.electriceyerock.com/artist/jonny-lang/) | 4/5 | — | [Facebook](https://www.facebook.com/JonnyLang) | [Instagram](https://www.instagram.com/jonnylangband/) | [Apple Music](https://music.apple.com/artist/390133?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCvzK1-_h58gvKCNsYbfUVFQ) |
 | [Judas Priest](https://archive.electriceyerock.com/artist/judas-priest/) | 4/5 | [Website](https://www.judaspriest.com/) | [Facebook](https://www.facebook.com/OfficialJudasPriest) | [Instagram](https://www.instagram.com/judaspriest/) | [Apple Music](https://music.apple.com/artist/154707?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Julia Cumming](https://archive.electriceyerock.com/artist/julia-cumming/) | 4/5 | [Website](https://juliacumming.com/) | — | [Instagram](https://www.instagram.com/juliacumming/) | [Apple Music](https://music.apple.com/artist/1064737383?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/@Julia_Cumming) |
+| [King’s X](https://archive.electriceyerock.com/artist/king-s-x/) | 4/5 | [Website](https://www.kingsxrocks.com/) | [Facebook](https://www.facebook.com/KingsXFanPage) | — | [Apple Music](https://music.apple.com/artist/157250?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCKPi0krtGBOdUP9iSIyaB4A) |
 | [Klone](https://archive.electriceyerock.com/artist/klone/) | 4/5 | — | [Facebook](https://www.facebook.com/kloneband) | [Instagram](https://www.instagram.com/kloneband/) | [Apple Music](https://music.apple.com/artist/97762083?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCL4NJjjHMAJG0TUB1uhG4Hg) |
 | [Korn](https://archive.electriceyerock.com/artist/korn/) | 4/5 | [Website](https://kornofficial.com/) | [Facebook](https://www.facebook.com/korn) | [Instagram](https://www.instagram.com/korn_official/) | [Apple Music](https://music.apple.com/artist/466532?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Kreator](https://archive.electriceyerock.com/artist/kreator/) | 4/5 | — | [Facebook](https://www.facebook.com/KreatorOfficial) | [Instagram](https://www.instagram.com/kreatorofficial/) | [Apple Music](https://music.apple.com/artist/3258504?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/Kreatorofficial) |
@@ -200,6 +207,7 @@ Most complete profiles first; missing links are shown as —.
 | [Miles Davis](https://archive.electriceyerock.com/artist/miles-davis/) | 4/5 | [Website](https://www.milesdavis.com/) | [Facebook](https://www.facebook.com/MilesDavis) | [Instagram](https://www.instagram.com/milesdavis/) | [Apple Music](https://music.apple.com/artist/44984?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Mimi Barks](https://archive.electriceyerock.com/artist/mimi-barks/) | 4/5 | [Website](https://mimibarks.com/) | [Facebook](https://www.facebook.com/mimibarksofficial) | [Instagram](https://www.instagram.com/mimibarks/) | [Apple Music](https://music.apple.com/artist/1462415733?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Motionless in White](https://archive.electriceyerock.com/artist/motionless-in-white/) | 4/5 | — | [Facebook](https://www.facebook.com/motionlessinwhite) | [Instagram](https://www.instagram.com/motionlessinwhite/) | [Apple Music](https://music.apple.com/artist/266666216?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC5MWh1k90KULpPOeXAzoIZA) |
+| [Motörhead](https://archive.electriceyerock.com/artist/motorhead/) | 4/5 | — | [Facebook](https://www.facebook.com/OfficialMotorhead) | [Instagram](https://www.instagram.com/officialmotorhead/) | [Apple Music](https://music.apple.com/artist/539605?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCbPCDmtTU-W4SdA8abZtWpA) |
 | [Mudhoney](https://archive.electriceyerock.com/artist/mudhoney/) | 4/5 | [Website](https://web.archive.org/web/19981207073708/http://www.repriserec.com/mudhoney/) | — | [Instagram](https://www.instagram.com/mudhoney_/) | [Apple Music](https://music.apple.com/artist/191949?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCDTbr5CIsgVAwXxUIfukV6w) |
 | [Murray Head](https://archive.electriceyerock.com/artist/murray-head/) | 4/5 | [Website](https://murrayhead.com/) | — | [Instagram](https://www.instagram.com/murrayheadmusic/) | [Apple Music](https://music.apple.com/artist/56367?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCMYFyPQSsOVG1u6Hk8W8qaA) |
 | [Napalm Death](https://archive.electriceyerock.com/artist/napalm-death/) | 4/5 | [Website](https://www.napalmdeath.org/) | [Facebook](https://www.facebook.com/officialnapalmdeath) | [Instagram](https://www.instagram.com/theofficialnapalmdeath/) | [Apple Music](https://music.apple.com/artist/18870024?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
@@ -239,11 +247,13 @@ Most complete profiles first; missing links are shown as —.
 | [The Damned](https://archive.electriceyerock.com/artist/the-damned/) | 4/5 | — | [Facebook](https://www.facebook.com/OfficialDamned) | [Instagram](https://www.instagram.com/eternally_damned/) | [Apple Music](https://music.apple.com/artist/3184019?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCzutsHtxpt5NlFFF_vQUHpQ) |
 | [The Darkness](https://archive.electriceyerock.com/artist/the-darkness/) | 4/5 | — | [Facebook](https://www.facebook.com/thedarknessofficial) | [Instagram](https://www.instagram.com/theactualdarkness/) | [Apple Music](https://music.apple.com/artist/2417388?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/TheActualDarkness) |
 | [The Dead Daisies](https://archive.electriceyerock.com/artist/the-dead-daisies/) | 4/5 | — | [Facebook](https://www.facebook.com/TheDeadDaisies) | [Instagram](https://www.instagram.com/thedeaddaisies/) | [Apple Music](https://music.apple.com/artist/633396508?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCoxkhyIxLwNc0cWaJkhbL6g) |
+| [The Dresden Dolls](https://archive.electriceyerock.com/artist/the-dresden-dolls/) | 4/5 | — | [Facebook](https://www.facebook.com/dresdendolls) | [Instagram](https://www.instagram.com/dresdendolls/) | [Apple Music](https://music.apple.com/artist/5964840?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCxzvI-C7qNsPgKQ94l2-xNg) |
 | [The Hollywood Vampires](https://archive.electriceyerock.com/artist/the-hollywood-vampires/) | 4/5 | — | [Facebook](https://www.facebook.com/hollywoodvampires) | [Instagram](https://www.instagram.com/hollywoodvampires/) | [Apple Music](https://music.apple.com/artist/294758731?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCYA2RU65R5XDnTo81b1N_tQ) |
 | [The Horrors](https://archive.electriceyerock.com/artist/the-horrors/) | 4/5 | — | [Facebook](https://www.facebook.com/horrorsofficial) | [Instagram](https://www.instagram.com/tom_furse/) | [Apple Music](https://music.apple.com/artist/214526280?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/@horrorsofficial) |
 | [The Kid LAROI](https://archive.electriceyerock.com/artist/the-kid-laroi/) | 4/5 | — | [Facebook](https://www.facebook.com/thekidlaroi) | [Instagram](https://www.instagram.com/thekidlaroi/) | [Apple Music](https://music.apple.com/artist/1435848034?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC6G2vAJrt407lwiynW116Eg) |
 | [The National](https://archive.electriceyerock.com/artist/the-national/) | 4/5 | [Website](https://americanmary.com/) | [Facebook](https://www.facebook.com/thenationalofficial) | [Instagram](https://www.instagram.com/thenational/) | [Apple Music](https://music.apple.com/artist/51075707?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [The Obsessed](https://archive.electriceyerock.com/artist/the-obsessed/) | 4/5 | [Website](https://www.theobsessedofficial.com/) | [Facebook](https://www.facebook.com/TheObsessedOfficial) | [Instagram](https://www.instagram.com/theobsessedofficial/) | [Apple Music](https://music.apple.com/artist/39276087?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [The Pixies](https://archive.electriceyerock.com/artist/the-pixies/) | 4/5 | [Website](https://www.pixiesmusic.com/) | — | [Instagram](https://www.instagram.com/pixiesofficial/) | [Apple Music](https://music.apple.com/artist/2730151?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/PixiesOfficialTV) |
 | [The Pretty Reckless](https://archive.electriceyerock.com/artist/the-pretty-reckless/) | 4/5 | — | [Facebook](https://www.facebook.com/theprettyreckless) | [Instagram](https://www.instagram.com/theprettyreckless/) | [Apple Music](https://music.apple.com/artist/363203347?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/PrettyRecklessVEVO) |
 | [The Smashing Pumpkins](https://archive.electriceyerock.com/artist/the-smashing-pumpkins/) | 4/5 | — | [Facebook](https://www.facebook.com/smashingpumpkins) | [Instagram](https://www.instagram.com/smashingpumpkins/) | [Apple Music](https://music.apple.com/artist/1646302?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCnGcjQlLO8x7jsfw3r6U9ww) |
 | [The Subways](https://archive.electriceyerock.com/artist/the-subways/) | 4/5 | — | [Facebook](https://www.facebook.com/thesubways) | [Instagram](https://www.instagram.com/thesubways/) | [Apple Music](https://music.apple.com/artist/39949399?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC-Tua-qFl4U6zueJWA3Gdzg) |
@@ -283,8 +293,10 @@ Most complete profiles first; missing links are shown as —.
 | [Europe](https://archive.electriceyerock.com/artist/europe/) | 3/5 | — | [Facebook](https://www.facebook.com/europetheband) | [Instagram](https://www.instagram.com/officialeuropetheband/) | [Apple Music](https://music.apple.com/artist/461932?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Ex Hex](https://archive.electriceyerock.com/artist/ex-hex/) | 3/5 | — | — | [Instagram](https://www.instagram.com/exhexband/) | [Apple Music](https://music.apple.com/artist/835023665?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/@ExHexVEVO) |
 | [Exhorder](https://archive.electriceyerock.com/artist/exhorder/) | 3/5 | — | [Facebook](https://www.facebook.com/ExhorderNOLA) | [Instagram](https://www.instagram.com/exhorderofficial/) | [Apple Music](https://music.apple.com/artist/106228497?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Exodus](https://archive.electriceyerock.com/artist/exodus/) | 3/5 | — | [Facebook](https://www.facebook.com/exodusattack) | [Instagram](https://www.instagram.com/exodusbandofficial/) | — | [YouTube](https://www.youtube.com/channel/UCu-HD6pfH1GqUUe-BWvfhNw) |
 | [Fishbone](https://archive.electriceyerock.com/artist/fishbone/) | 3/5 | — | [Facebook](https://www.facebook.com/fishbonemusic) | — | [Apple Music](https://music.apple.com/artist/334337?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/fishbonedotnet) |
 | [Gary Clark Jr.](https://archive.electriceyerock.com/artist/gary-clark-jr/) | 3/5 | — | — | [Instagram](https://www.instagram.com/garyclarkjr/) | [Apple Music](https://music.apple.com/artist/266463936?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCqOvoj8ToHKN5YzyBGZCgUQ) |
+| [Humanity's Last Breath](https://archive.electriceyerock.com/artist/humanity-s-last-breath/) | 3/5 | — | [Facebook](https://www.facebook.com/humanityslastbreath) | [Instagram](https://www.instagram.com/humanityslastbreathofficial/) | [Apple Music](https://music.apple.com/artist/387105055?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [In Flames](https://archive.electriceyerock.com/artist/in-flames/) | 3/5 | — | [Facebook](https://www.facebook.com/inflames) | [Instagram](https://www.instagram.com/inflames/) | [Apple Music](https://music.apple.com/artist/15866128?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Iron Maiden](https://archive.electriceyerock.com/artist/iron-maiden/) | 3/5 | — | [Facebook](https://www.facebook.com/ironmaiden) | [Instagram](https://www.instagram.com/ironmaiden/) | [Apple Music](https://music.apple.com/artist/546381?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Joanne Shaw Taylor](https://archive.electriceyerock.com/artist/joanne-shaw-taylor/) | 3/5 | [Website](https://www.joanneshawtaylor.com/) | [Facebook](https://www.facebook.com/joanneshawtaylor) | — | [Apple Music](https://music.apple.com/artist/303952824?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
@@ -315,8 +327,10 @@ Most complete profiles first; missing links are shown as —.
 | [Sex Pistols](https://archive.electriceyerock.com/artist/sex-pistols/) | 3/5 | — | [Facebook](https://www.facebook.com/sexpistolsofficial) | [Instagram](https://www.instagram.com/sexpistols/) | [Apple Music](https://music.apple.com/artist/3184277?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Shooter Jennings](https://archive.electriceyerock.com/artist/shooter-jennings/) | 3/5 | — | [Facebook](https://www.facebook.com/ShooterJennings) | [Instagram](https://www.instagram.com/shooterjennings/) | [Apple Music](https://music.apple.com/artist/28920622?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Sigur Rós](https://archive.electriceyerock.com/artist/sigur-ros/) | 3/5 | — | [Facebook](https://www.facebook.com/sigurros) | [Instagram](https://www.instagram.com/sigurros/) | [Apple Music](https://music.apple.com/artist/73720797?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Six Feet Under](https://archive.electriceyerock.com/artist/six-feet-under/) | 3/5 | — | [Facebook](https://www.facebook.com/sixfeetunder) | — | [Apple Music](https://music.apple.com/artist/28917807?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/SiXfEeTuNdEr) |
 | [Slipknot](https://archive.electriceyerock.com/artist/slipknot/) | 3/5 | — | [Facebook](https://www.facebook.com/slipknot) | [Instagram](https://www.instagram.com/slipknot/) | [Apple Music](https://music.apple.com/artist/6907568?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Teenage Fanclub](https://archive.electriceyerock.com/artist/teenage-fanclub/) | 3/5 | — | [Facebook](https://www.facebook.com/teenagefanclub.music) | [Instagram](https://www.instagram.com/teenagefanclubofficial/) | [Apple Music](https://music.apple.com/artist/1295756?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Terrorizer](https://archive.electriceyerock.com/artist/terrorizer/) | 3/5 | — | [Facebook](https://www.facebook.com/terrorizerofficial) | [Instagram](https://www.instagram.com/terrorizerofficial/) | [Apple Music](https://music.apple.com/artist/45445107?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Tesla](https://archive.electriceyerock.com/artist/tesla/) | 3/5 | — | [Facebook](https://www.facebook.com/teslaband) | [Instagram](https://www.instagram.com/teslaband/) | [Apple Music](https://music.apple.com/artist/113592?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [The Cult](https://archive.electriceyerock.com/artist/the-cult/) | 3/5 | — | [Facebook](https://www.facebook.com/officialcult) | — | [Apple Music](https://music.apple.com/artist/150548?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/TheCULTofficial) |
 | [The Datsuns](https://archive.electriceyerock.com/artist/the-datsuns/) | 3/5 | — | [Facebook](https://www.facebook.com/thedatsuns) | — | [Apple Music](https://music.apple.com/artist/2985487?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCcpBQ_hHGh_KbXWW7pAB1Dg) |
@@ -329,6 +343,7 @@ Most complete profiles first; missing links are shown as —.
 | [The Temperance Movement](https://archive.electriceyerock.com/artist/the-temperance-movement/) | 3/5 | — | [Facebook](https://www.facebook.com/TheTemperanceMovement) | [Instagram](https://www.instagram.com/thetemperancemovement/) | [Apple Music](https://music.apple.com/artist/557622313?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [The Waterboys](https://archive.electriceyerock.com/artist/the-waterboys/) | 3/5 | — | [Facebook](https://www.facebook.com/TheWaterboysOfficial) | [Instagram](https://www.instagram.com/waterboysmusic/) | [Apple Music](https://music.apple.com/artist/541457?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [The Wildhearts](https://archive.electriceyerock.com/artist/the-wildhearts/) | 3/5 | — | [Facebook](https://www.facebook.com/TheWildhearts) | [Instagram](https://www.instagram.com/thewildhearts/) | [Apple Music](https://music.apple.com/artist/5046417?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [The Winery Dogs](https://archive.electriceyerock.com/artist/the-winery-dogs/) | 3/5 | — | [Facebook](https://www.facebook.com/TheWineryDogs) | — | [Apple Music](https://music.apple.com/artist/648233989?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/thewinerydogs) |
 | [Therapy?](https://archive.electriceyerock.com/artist/therapy/) | 3/5 | — | [Facebook](https://www.facebook.com/Therapyofficial) | — | [Apple Music](https://music.apple.com/artist/13128523?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/Therapyquestionmark) |
 | [Todd Rundgren](https://archive.electriceyerock.com/artist/todd-rundgren/) | 3/5 | — | [Facebook](https://www.facebook.com/toddrundgren) | [Instagram](https://www.instagram.com/the_todd_rundgren/) | [Apple Music](https://music.apple.com/artist/482336?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Tremonti](https://archive.electriceyerock.com/artist/tremonti/) | 3/5 | — | — | [Instagram](https://www.instagram.com/tremontiofficial/) | [Apple Music](https://music.apple.com/artist/327441648?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/TremontiOfficial) |
@@ -348,15 +363,18 @@ Most complete profiles first; missing links are shown as —.
 | [Dewolff](https://archive.electriceyerock.com/artist/dewolff/) | 2/5 | — | [Facebook](https://www.facebook.com/dewolfficial) | — | [Apple Music](https://music.apple.com/artist/289362213?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Drink The Sea](https://archive.electriceyerock.com/artist/drink-the-sea/) | 2/5 | — | — | [Instagram](https://www.instagram.com/drinktheseaofficial/) | [Apple Music](https://music.apple.com/artist/1813895668?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Duff McKagan](https://archive.electriceyerock.com/artist/duff-mckagan/) | 2/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1643000?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCklgXRPwbwIncyTn76V2QVA) |
+| [Flamin’ Groovies](https://archive.electriceyerock.com/artist/flamin-groovies/) | 2/5 | — | [Facebook](https://www.facebook.com/Flamin-Groovies-85760453541) | — | [Apple Music](https://music.apple.com/artist/69837834?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Fred Wesley](https://archive.electriceyerock.com/artist/fred-wesley/) | 2/5 | — | — | — | [Apple Music](https://music.apple.com/artist/250514?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/FredWesleyTV) |
 | [John Fogerty](https://archive.electriceyerock.com/artist/john-fogerty/) | 2/5 | — | — | [Instagram](https://www.instagram.com/johnfogerty/) | [Apple Music](https://music.apple.com/artist/147445?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [John Mayall](https://archive.electriceyerock.com/artist/john-mayall/) | 2/5 | — | — | — | [Apple Music](https://music.apple.com/artist/44649?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/fortybelowrecords1) |
+| [Les Insus?](https://archive.electriceyerock.com/artist/les-insus/) | 2/5 | — | — | — | [Apple Music](https://music.apple.com/artist/14793839?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC-957PoabzTlG6CzWvgaprA) |
 | [Mavis Staples](https://archive.electriceyerock.com/artist/mavis-staples/) | 2/5 | — | [Facebook](https://www.facebook.com/mavisstaples) | — | [Apple Music](https://music.apple.com/artist/49985?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Mike Tramp](https://archive.electriceyerock.com/artist/mike-tramp/) | 2/5 | — | [Facebook](https://www.facebook.com/MikeTrampOfficial) | — | [Apple Music](https://music.apple.com/artist/7267915?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Patti Smith](https://archive.electriceyerock.com/artist/patti-smith/) | 2/5 | — | — | — | [Apple Music](https://music.apple.com/artist/13762?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCZ75jeE46GMKNBvXXKiUCiA) |
 | [Primal Scream](https://archive.electriceyerock.com/artist/primal-scream/) | 2/5 | — | [Facebook](https://www.facebook.com/primalscreamofficial) | — | [Apple Music](https://music.apple.com/artist/718829?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Raphael Saadiq](https://archive.electriceyerock.com/artist/raphael-saadiq/) | 2/5 | — | [Facebook](https://www.facebook.com/raphaelsaadiq) | — | [Apple Music](https://music.apple.com/artist/14213?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Robin Trower](https://archive.electriceyerock.com/artist/robin-trower/) | 2/5 | — | [Facebook](https://www.facebook.com/RobinTrower) | — | [Apple Music](https://music.apple.com/artist/13382?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Smith/Kotzen](https://archive.electriceyerock.com/artist/smith-kotzen/) | 2/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1542616131?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC47cLu5PACv9oZB3rCrnI9Q) |
 | [Sonny Landreth](https://archive.electriceyerock.com/artist/sonny-landreth/) | 2/5 | — | [Facebook](https://www.facebook.com/SonnyLandreth) | — | [Apple Music](https://music.apple.com/artist/4211510?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Stanley Clarke](https://archive.electriceyerock.com/artist/stanley-clarke/) | 2/5 | — | [Facebook](https://www.facebook.com/stanleyclarkemusic) | — | [Apple Music](https://music.apple.com/artist/544227?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Stray Cats](https://archive.electriceyerock.com/artist/stray-cats/) | 2/5 | — | — | — | [Apple Music](https://music.apple.com/artist/554105?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCXa6Zx78hAdpxWndrhLr3Ug) |
@@ -394,22 +412,18 @@ Most complete profiles first; missing links are shown as —.
 | [GA-20](https://archive.electriceyerock.com/artist/ga-20/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1444384518?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Ginger Wildheart](https://archive.electriceyerock.com/artist/ginger-wildheart/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/530308904?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Girl Tones](https://archive.electriceyerock.com/artist/girl-tones/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1761267584?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
-| [Gov't Mule](https://archive.electriceyerock.com/artist/gov-t-mule/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/4926499?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
-| [Guns N' Roses](https://archive.electriceyerock.com/artist/guns-n-roses/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/106621?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Gyasi](https://archive.electriceyerock.com/artist/gyasi/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1462471294?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Gypsy Mitchell](https://archive.electriceyerock.com/artist/gypsy-mitchell/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1671235057?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Heavy Pettin](https://archive.electriceyerock.com/artist/heavy-pettin/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/184408611?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Hermano](https://archive.electriceyerock.com/artist/hermano/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/6813886?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Hicham](https://archive.electriceyerock.com/artist/hicham/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1585357533?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Humanist](https://archive.electriceyerock.com/artist/humanist/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1464943831?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
-| [Humanity's Last Breath](https://archive.electriceyerock.com/artist/humanity-s-last-breath/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/387105055?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [I Am Morbid](https://archive.electriceyerock.com/artist/i-am-morbid/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1532401153?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [JD McPherson](https://archive.electriceyerock.com/artist/jd-mcpherson/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/398896732?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [John McLaughlin](https://archive.electriceyerock.com/artist/john-mclaughlin/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/83013?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Jonas De Kesel](https://archive.electriceyerock.com/artist/jonas-de-kesel/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1750672773?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Josie](https://archive.electriceyerock.com/artist/josie/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1693398848?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Justyna Kelley](https://archive.electriceyerock.com/artist/justyna-kelley/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/352097941?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
-| [Keb' Mo'](https://archive.electriceyerock.com/artist/keb-mo/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/483315?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Killer Kin](https://archive.electriceyerock.com/artist/killer-kin/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1496546441?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Laura Cox](https://archive.electriceyerock.com/artist/laura-cox/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/20022?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Lilya](https://archive.electriceyerock.com/artist/lilya/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1808201361?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
@@ -448,10 +462,12 @@ Most complete profiles first; missing links are shown as —.
 | [Suede](https://archive.electriceyerock.com/artist/suede/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/31209505?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [The Claypool/Lennon Delirium](https://archive.electriceyerock.com/artist/the-claypool-lennon-delirium/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1092250261?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [The Commoners](https://archive.electriceyerock.com/artist/the-commoners/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/948762323?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [The Crimson ProjeKct](https://archive.electriceyerock.com/artist/the-crimson-projekct/) | 1/5 | — | [Facebook](https://www.facebook.com/thecrimsonprojekct) | — | — | — |
 | [The Darts](https://archive.electriceyerock.com/artist/the-darts/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1146114068?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [The Honnet Brothers](https://archive.electriceyerock.com/artist/the-honnet-brothers/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1796380226?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [The Ladyboys](https://archive.electriceyerock.com/artist/the-ladyboys/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1849854224?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [The Quireboys](https://archive.electriceyerock.com/artist/the-quireboys/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/14845708?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [The SatchVai Band](https://archive.electriceyerock.com/artist/the-satchvai-band/) | 1/5 | [Website](https://satchvaiband.com/) | — | — | — | — |
 | [The Soledad Brothers](https://archive.electriceyerock.com/artist/the-soledad-brothers/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/13134963?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Tokyo Blade](https://archive.electriceyerock.com/artist/tokyo-blade/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/260742200?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Toto](https://archive.electriceyerock.com/artist/toto/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/462614?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
@@ -653,7 +669,7 @@ Most complete profiles first; missing links are shown as —.
 | Dhani Harrison | website, facebook, instagram, youtube |  |  |
 | Dido | youtube |  |  |
 | Die Antwoord | website, facebook, instagram, appleMusic, youtube |  |  |
-| Dinosaur Jr. | website, facebook, instagram, appleMusic, youtube |  |  |
+| Dinosaur Jr. | website |  |  |
 | Disembodied Tyrant | website, facebook, instagram, appleMusic, youtube |  |  |
 | DITZ | youtube |  |  |
 | DJ Cry Baby | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -688,7 +704,6 @@ Most complete profiles first; missing links are shown as —.
 | El Altar Del Holocausto | website, facebook, instagram, youtube |  |  |
 | Electric Callboy | website, facebook, instagram, appleMusic, youtube |  |  |
 | Electric Jaguar Baby | website, facebook, instagram, appleMusic, youtube |  |  |
-| Elegant Weapons | website, facebook, instagram, appleMusic, youtube |  |  |
 | Elliot Easton | website, facebook, instagram, appleMusic, youtube |  |  |
 | Elliott Murphy | website, facebook, instagram, youtube |  |  |
 | Élodie Frégé | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -709,7 +724,7 @@ Most complete profiles first; missing links are shown as —.
 | Ex Hex | website, facebook |  |  |
 | Exhorder | website, youtube |  |  |
 | Existance | website, facebook, instagram, appleMusic, youtube |  |  |
-| Exodus | website, facebook, instagram, appleMusic, youtube |  |  |
+| Exodus | website, appleMusic |  |  |
 | Eyehategod | website |  |  |
 | Fantastic Negrito | website |  |  |
 | Ferals | website, facebook, instagram, youtube |  |  |
@@ -719,7 +734,7 @@ Most complete profiles first; missing links are shown as —.
 | Fish | website, facebook, instagram, appleMusic, youtube |  |  |
 | Fishbone | website, instagram |  |  |
 | Fixation | website, facebook, instagram, appleMusic, youtube |  |  |
-| Flamin’ Groovies | website, facebook, instagram, appleMusic, youtube |  |  |
+| Flamin’ Groovies | website, instagram, youtube |  |  |
 | Flea & the Honora Band | website, facebook, instagram, appleMusic, youtube |  |  |
 | Fleshgod Apocalypse | website |  |  |
 | Floor Jansen | facebook |  |  |
@@ -762,10 +777,10 @@ Most complete profiles first; missing links are shown as —.
 | Gogol Bordello | website |  |  |
 | Gonzalo Rubalcaba | website, facebook, instagram, appleMusic, youtube |  |  |
 | Gorgoroth | website, facebook, instagram, appleMusic, youtube |  |  |
-| Gov't Mule | website, facebook, instagram, youtube |  |  |
+| Gov't Mule | website |  |  |
 | Gregory Alan Isakov | website |  |  |
 | Grove | website, facebook, instagram, appleMusic, youtube |  |  |
-| Guns N' Roses | website, facebook, instagram, youtube |  |  |
+| Guns N' Roses | youtube |  |  |
 | Gus G | website, facebook, instagram, appleMusic, youtube |  |  |
 | Gyasi | website, facebook, instagram, youtube |  |  |
 | Gypsy Mitchell | website, facebook, instagram, youtube |  |  |
@@ -792,7 +807,7 @@ Most complete profiles first; missing links are shown as —.
 | Howling Giant | website, facebook, instagram, appleMusic, youtube |  |  |
 | Hugues Aufray | website, facebook, instagram, appleMusic, youtube |  |  |
 | Humanist | website, facebook, instagram, youtube |  |  |
-| Humanity's Last Breath | website, facebook, instagram, youtube |  |  |
+| Humanity's Last Breath | website, youtube |  |  |
 | I Am Morbid | website, facebook, instagram, youtube |  |  |
 | Ice Nine Kills | website, facebook, instagram, appleMusic, youtube |  |  |
 | Iggor Cavalera | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -859,7 +874,6 @@ Most complete profiles first; missing links are shown as —.
 | Karen O & Danger Mouse | website, facebook, instagram, appleMusic, youtube |  |  |
 | Kathrine Shepard | website, facebook, instagram, appleMusic, youtube |  |  |
 | Katie Henry | website, facebook, instagram, appleMusic, youtube |  |  |
-| Keb' Mo' | website, facebook, instagram, youtube |  |  |
 | Keefus Ciancia | website, facebook, instagram, appleMusic, youtube |  |  |
 | Keith Richards | website, instagram |  |  |
 | Kelly Hansen | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -871,7 +885,7 @@ Most complete profiles first; missing links are shown as —.
 | Kiefer Sutherland | website, facebook, instagram, appleMusic, youtube |  |  |
 | Killer Kin | website, facebook, instagram, youtube |  |  |
 | Kimberose | website, facebook, instagram, appleMusic, youtube |  |  |
-| King’s X | website, facebook, instagram, appleMusic, youtube |  |  |
+| King’s X | instagram |  |  |
 | Kingston Livingston | website, facebook, instagram, appleMusic, youtube |  |  |
 | KISS | website, youtube |  |  |
 | Klone | website |  |  |
@@ -893,7 +907,7 @@ Most complete profiles first; missing links are shown as —.
 | Las Robertas | website, facebook, instagram, appleMusic, youtube |  |  |
 | Laura Cox | website, facebook, instagram, youtube |  |  |
 | Lee Fields & the Expressions | youtube |  |  |
-| Les Insus? | website, facebook, instagram, appleMusic, youtube |  |  |
+| Les Insus? | website, facebook, instagram |  |  |
 | Lettuce | website, facebook, instagram, appleMusic, youtube |  |  |
 | Lev Radagan | website, facebook, instagram, appleMusic, youtube |  |  |
 | Lex Koritni | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -963,7 +977,7 @@ Most complete profiles first; missing links are shown as —.
 | Morten Harket | website, facebook, instagram, appleMusic, youtube |  |  |
 | Mothica | website, facebook, instagram, appleMusic, youtube |  |  |
 | Motionless in White | website |  |  |
-| Motörhead | website, facebook, instagram, appleMusic, youtube |  |  |
+| Motörhead | website |  |  |
 | Mr. Big | website, youtube |  |  |
 | MRCY | website, facebook, instagram, appleMusic, youtube |  |  |
 | Ms. Lauryn Hill | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -1097,7 +1111,6 @@ Most complete profiles first; missing links are shown as —.
 | Sanguisugabogg | website, facebook, instagram, appleMusic, youtube |  |  |
 | Saxon | website |  |  |
 | Scary Goldings | website, facebook, instagram, youtube |  |  |
-| Scary Pockets | website, facebook, instagram, appleMusic, youtube |  |  |
 | Schizophrenia | website, facebook, instagram, appleMusic, youtube |  |  |
 | Scour | website, facebook, instagram, appleMusic, youtube |  |  |
 | Seal | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -1114,11 +1127,11 @@ Most complete profiles first; missing links are shown as —.
 | Simon McBride | website, facebook, instagram, appleMusic, youtube |  |  |
 | Simple Minds | youtube |  |  |
 | Simply Red | website, facebook, instagram, appleMusic, youtube |  |  |
-| Six Feet Under | website, facebook, instagram, appleMusic, youtube |  |  |
+| Six Feet Under | website, instagram |  |  |
 | Skunk Anansie | website |  |  |
 | Skynd | website, facebook, instagram, youtube |  |  |
 | Slipknot | website, youtube |  |  |
-| Smith/Kotzen | website, facebook, instagram, appleMusic, youtube |  |  |
+| Smith/Kotzen | website, facebook, instagram |  |  |
 | Social Distortion | website |  |  |
 | Soilwork | website, facebook, instagram, appleMusic, youtube |  |  |
 | Solace | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -1162,7 +1175,7 @@ Most complete profiles first; missing links are shown as —.
 | Tarja Turunen | website, facebook, instagram, appleMusic, youtube |  |  |
 | Teenage Fanclub | website, youtube |  |  |
 | Tentative | website, facebook, instagram, appleMusic, youtube |  |  |
-| Terrorizer | website, facebook, instagram, appleMusic, youtube |  |  |
+| Terrorizer | website, youtube |  |  |
 | Tesla | website, youtube |  |  |
 | Tesseract | website, facebook, instagram, appleMusic, youtube |  |  |
 | The 69 Eyes | website |  |  |
@@ -1175,7 +1188,7 @@ Most complete profiles first; missing links are shown as —.
 | The Claypool/Lennon Delirium | website, facebook, instagram, youtube |  |  |
 | The Cleopatras | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Commoners | website, facebook, instagram, youtube |  |  |
-| The Crimson ProjeKct | website, facebook, instagram, appleMusic, youtube |  |  |
+| The Crimson ProjeKct | website, instagram, appleMusic, youtube |  |  |
 | The Cult | website, instagram |  |  |
 | The Cure | youtube |  |  |
 | The Damned | website |  |  |
@@ -1185,7 +1198,7 @@ Most complete profiles first; missing links are shown as —.
 | The Dead Daisies | website |  |  |
 | The Dip | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Divine Comedy | website, facebook, instagram, appleMusic, youtube |  |  |
-| The Dresden Dolls | website, facebook, instagram, appleMusic, youtube |  |  |
+| The Dresden Dolls | website |  |  |
 | The DSM IV | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Exploited | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Fleshtones | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -1213,7 +1226,7 @@ Most complete profiles first; missing links are shown as —.
 | The Musical Box | website, facebook, instagram, appleMusic, youtube |  |  |
 | The National | youtube |  |  |
 | The Obsessed | youtube |  |  |
-| The Pixies | website, facebook, instagram, appleMusic, youtube |  |  |
+| The Pixies | facebook |  |  |
 | The Posies | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Pretenders | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Pretty Reckless | website |  |  |
@@ -1223,7 +1236,7 @@ Most complete profiles first; missing links are shown as —.
 | The Raven Age | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Residents | website, instagram |  |  |
 | The Rolling Stones | website, youtube |  |  |
-| The SatchVai Band | website, facebook, instagram, appleMusic, youtube |  |  |
+| The SatchVai Band | facebook, instagram, appleMusic, youtube |  |  |
 | The Sheepdogs | instagram, youtube |  |  |
 | The Sirens | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Smashing Pumpkins | website |  |  |
@@ -1239,7 +1252,7 @@ Most complete profiles first; missing links are shown as —.
 | The Wallflowers | website |  |  |
 | The Waterboys | website, youtube |  |  |
 | The Wildhearts | website, youtube |  |  |
-| The Winery Dogs | website, facebook, instagram, appleMusic, youtube |  |  |
+| The Winery Dogs | website, instagram |  |  |
 | Therapy? | website, instagram |  |  |
 | These New Puritans | website, instagram, youtube |  |  |
 | Thirty Seconds To Mars | website, facebook, instagram, appleMusic, youtube |  |  |

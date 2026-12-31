@@ -500,6 +500,13 @@
         }
       },
       "musicbrainz": "66c662b6-6e2f-4930-8610-912e24c63ed1",
+      "musicbrainzMemberEvidence": [
+        "angus young",
+        "brian johnson",
+        "chris slade",
+        "cliff williams",
+        "malcolm young"
+      ],
       "name": "AC/DC"
     },
     "accept": {
@@ -553,6 +560,11 @@
         }
       },
       "musicbrainz": "41f4d85a-0bd7-4602-a3e3-8c47f36efb0a",
+      "musicbrainzMemberEvidence": [
+        "christopher williams",
+        "mark tornillo",
+        "wolf hoffmann"
+      ],
       "name": "Accept"
     },
     "ace-frehley": {
@@ -637,6 +649,10 @@
         }
       },
       "musicbrainz": "40b8a690-94e4-4c82-ad0f-73f4b841e46a",
+      "musicbrainzMemberEvidence": [
+        "roger miret",
+        "vinnie stigma"
+      ],
       "name": "Agnostic Front"
     },
     "ags-connolly": {
@@ -920,6 +936,10 @@
         }
       },
       "musicbrainz": "60a23fda-a440-4ab9-a344-7dfdd2ed341a",
+      "musicbrainzMemberEvidence": [
+        "mark tremonti",
+        "myles kennedy"
+      ],
       "name": "Alter Bridge"
     },
     "ambre": {
@@ -1433,6 +1453,12 @@
         }
       },
       "musicbrainz": "b616d6f0-ec1f-4c69-8a79-12a97ece7372",
+      "musicbrainzMemberEvidence": [
+        "charlie benante",
+        "frank bello",
+        "joey belladonna",
+        "scott ian"
+      ],
       "name": "Anthrax"
     },
     "arabrot": {
@@ -2816,6 +2842,12 @@
         }
       },
       "musicbrainz": "aff74a2c-de0c-487d-b7fd-24caea74047d",
+      "musicbrainzMemberEvidence": [
+        "adrian belew",
+        "danny carey",
+        "steve vai",
+        "tony levin"
+      ],
       "name": "BEAT"
     },
     "beck": {
@@ -3458,6 +3490,11 @@
         }
       },
       "musicbrainz": "5182c1d9-c7d2-4dad-afa0-ccfeada921a8",
+      "musicbrainzMemberEvidence": [
+        "geezer butler",
+        "ozzy osbourne",
+        "tony iommi"
+      ],
       "name": "Black Sabbath"
     },
     "black-spirituals": {
@@ -3514,6 +3551,12 @@
         }
       },
       "musicbrainz": "1576a26e-f77d-47ac-87f2-4f610c141ac6",
+      "musicbrainzMemberEvidence": [
+        "brandon still",
+        "charlie starr",
+        "paul jackson",
+        "richard turner"
+      ],
       "name": "Blackberry Smoke"
     },
     "bleu-reine": {
@@ -3610,6 +3653,10 @@
         }
       },
       "musicbrainz": "c7423e0c-ab3e-4ab4-be10-cdff5a9d3062",
+      "musicbrainzMemberEvidence": [
+        "buck dharma",
+        "eric bloom"
+      ],
       "name": "Blue Öyster Cult"
     },
     "blues-pills": {
@@ -4547,6 +4594,10 @@
         }
       },
       "musicbrainz": "b41b38d4-ef3e-4f37-8c75-cfe9af999696",
+      "musicbrainzMemberEvidence": [
+        "brad shultz",
+        "matt shultz"
+      ],
       "name": "Cage The Elephant"
     },
     "cancer": {
@@ -4678,6 +4729,12 @@
         }
       },
       "musicbrainz": "af8e4cc5-ef54-458d-a194-7b210acf638f",
+      "musicbrainzMemberEvidence": [
+        "alex webster",
+        "erik rutan",
+        "paul mazurkiewicz",
+        "rob barrett"
+      ],
       "name": "Cannibal Corpse"
     },
     "carcass": {
@@ -4719,6 +4776,10 @@
         }
       },
       "musicbrainz": "d50a4b89-ff1f-4659-9fde-f76f8d5b3c89",
+      "musicbrainzMemberEvidence": [
+        "bill steer",
+        "jeff walker"
+      ],
       "name": "Carcass"
     },
     "carissa-johnson": {
@@ -5306,6 +5367,11 @@
         }
       },
       "musicbrainz": "0cdb0359-5698-487d-9aae-a25fb4dcdc4d",
+      "musicbrainzMemberEvidence": [
+        "dan maines",
+        "neil fallon",
+        "tim sult"
+      ],
       "name": "Clutch"
     },
     "cocorosie": {
@@ -5514,6 +5580,10 @@
         }
       },
       "musicbrainz": "0f6e80ef-1972-4dee-8896-dc9955f1beeb",
+      "musicbrainzMemberEvidence": [
+        "pepper keenan",
+        "woody weatherman"
+      ],
       "name": "Corrosion of Conformity"
     },
     "cory-seznec": {
@@ -7139,7 +7209,70 @@
     },
     "dinosaur-jr": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/77c167d2-4965-4421-830a-9815e4956475",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: j mascis",
+            "Reviewed band member: lou barlow",
+            "Reviewed band member: murph"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/509577",
+          "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/77c167d2-4965-4421-830a-9815e4956475",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: j mascis",
+            "Reviewed band member: lou barlow",
+            "Reviewed band member: murph"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/DinosaurJr",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/77c167d2-4965-4421-830a-9815e4956475",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: j mascis",
+            "Reviewed band member: lou barlow",
+            "Reviewed band member: murph"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/dinosaurjr/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/77c167d2-4965-4421-830a-9815e4956475",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: j mascis",
+            "Reviewed band member: lou barlow",
+            "Reviewed band member: murph"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCfo74Lcf9bcQJd2MMq-XBzw",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "77c167d2-4965-4421-830a-9815e4956475",
+      "musicbrainzMemberEvidence": [
+        "j mascis",
+        "lou barlow",
+        "murph"
+      ],
       "name": "Dinosaur Jr."
     },
     "disembodied-tyrant": {
@@ -7576,6 +7709,13 @@
         }
       },
       "musicbrainz": "28503ab7-8bf2-4666-a7bd-2644bfc7cb1d",
+      "musicbrainzMemberEvidence": [
+        "james labrie",
+        "john myung",
+        "john petrucci",
+        "jordan rudess",
+        "mike portnoy"
+      ],
       "name": "Dream Theater"
     },
     "drink-the-sea": {
@@ -7607,6 +7747,13 @@
         }
       },
       "musicbrainz": "9532a91c-a499-46d6-b2d6-1b5f21a77f18",
+      "musicbrainzMemberEvidence": [
+        "alain johannes",
+        "barrett martin",
+        "duke garwood",
+        "lisette garcia",
+        "peter buck"
+      ],
       "name": "Drink The Sea"
     },
     "drive-by-truckers": {
@@ -8236,7 +8383,84 @@
     },
     "elegant-weapons": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/aa484aaa-1f8d-4bad-b6d5-e2483d4bd708",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: christopher williams",
+            "Reviewed band member: richie faulkner",
+            "Reviewed band member: ronnie romero"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/1668543611",
+          "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/aa484aaa-1f8d-4bad-b6d5-e2483d4bd708",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: christopher williams",
+            "Reviewed band member: richie faulkner",
+            "Reviewed band member: ronnie romero"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/elegantweaponsband",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/aa484aaa-1f8d-4bad-b6d5-e2483d4bd708",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: christopher williams",
+            "Reviewed band member: richie faulkner",
+            "Reviewed band member: ronnie romero"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/elegantweaponsband/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/aa484aaa-1f8d-4bad-b6d5-e2483d4bd708",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: christopher williams",
+            "Reviewed band member: richie faulkner",
+            "Reviewed band member: ronnie romero"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://elegantweaponsband.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/aa484aaa-1f8d-4bad-b6d5-e2483d4bd708",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: christopher williams",
+            "Reviewed band member: richie faulkner",
+            "Reviewed band member: ronnie romero"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCqdC4CpGCouDxCCQ83qwB1g",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "aa484aaa-1f8d-4bad-b6d5-e2483d4bd708",
+      "musicbrainzMemberEvidence": [
+        "christopher williams",
+        "richie faulkner",
+        "ronnie romero"
+      ],
       "name": "Elegant Weapons"
     },
     "elliot-easton": {
@@ -8800,6 +9024,13 @@
         }
       },
       "musicbrainz": "ccfe7a3c-1a45-4984-a8d0-644549cefe61",
+      "musicbrainzMemberEvidence": [
+        "ian haugland",
+        "joey tempest",
+        "john levén",
+        "john norum",
+        "mic michaeli"
+      ],
       "name": "Europe"
     },
     "euros-childs": {
@@ -8910,7 +9141,56 @@
     },
     "exodus": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/18e9bfd5-db23-4bc1-be0f-5710e5d656e4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: gary holt",
+            "Reviewed band member: rob dukes",
+            "Reviewed band member: tom hunting"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/exodusattack",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/18e9bfd5-db23-4bc1-be0f-5710e5d656e4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: gary holt",
+            "Reviewed band member: rob dukes",
+            "Reviewed band member: tom hunting"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/exodusbandofficial/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/18e9bfd5-db23-4bc1-be0f-5710e5d656e4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: gary holt",
+            "Reviewed band member: rob dukes",
+            "Reviewed band member: tom hunting"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCu-HD6pfH1GqUUe-BWvfhNw",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "18e9bfd5-db23-4bc1-be0f-5710e5d656e4",
+      "musicbrainzMemberEvidence": [
+        "gary holt",
+        "rob dukes",
+        "tom hunting"
+      ],
       "name": "Exodus"
     },
     "eyehategod": {
@@ -9205,7 +9485,39 @@
     },
     "flamin-groovies": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c826bda4-4f4f-4746-81ba-5f66ac9c95e5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: chris wilson",
+            "Reviewed band member: cyril jordan"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/69837834",
+          "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c826bda4-4f4f-4746-81ba-5f66ac9c95e5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: chris wilson",
+            "Reviewed band member: cyril jordan"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/Flamin-Groovies-85760453541",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "c826bda4-4f4f-4746-81ba-5f66ac9c95e5",
+      "musicbrainzMemberEvidence": [
+        "chris wilson",
+        "cyril jordan"
+      ],
       "name": "Flamin’ Groovies"
     },
     "flea-the-honora-band": {
@@ -9568,6 +9880,11 @@
         }
       },
       "musicbrainz": "67f66c07-6e61-4026-ade5-7e782fad3a5d",
+      "musicbrainzMemberEvidence": [
+        "dave grohl",
+        "pat smear",
+        "taylor hawkins"
+      ],
       "name": "Foo Fighters"
     },
     "forbidden": {
@@ -10107,6 +10424,11 @@
     "generation-sex": {
       "anchors": {},
       "links": {},
+      "musicbrainz": "61fa2e26-551b-45b6-ac14-883587a2274a",
+      "musicbrainzMemberEvidence": [
+        "billy idol",
+        "steve jones"
+      ],
       "name": "Generation Sex"
     },
     "genesis": {
@@ -10197,6 +10519,11 @@
         }
       },
       "musicbrainz": "8e3fcd7d-bda1-4ca0-b987-b8528d2ee74e",
+      "musicbrainzMemberEvidence": [
+        "mike rutherford",
+        "phil collins",
+        "tony banks"
+      ],
       "name": "Genesis"
     },
     "george-clinton": {
@@ -10432,8 +10759,42 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/4926499",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f8796712-19fd-49ca-9cc7-99c30215b3cd",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/govtmule",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f8796712-19fd-49ca-9cc7-99c30215b3cd",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/govtmule/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f8796712-19fd-49ca-9cc7-99c30215b3cd",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UC287KlHNFH9zHXCNu516WTw",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "f8796712-19fd-49ca-9cc7-99c30215b3cd",
       "name": "Gov't Mule"
     },
     "green-lung": {
@@ -10604,8 +10965,56 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/106621",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/eeb1195b-f213-4ce1-b28c-8565211f8e43",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: axl rose",
+            "Reviewed band member: duff mckagan",
+            "Reviewed band member: slash"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/gunsnroses",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/eeb1195b-f213-4ce1-b28c-8565211f8e43",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: axl rose",
+            "Reviewed band member: duff mckagan",
+            "Reviewed band member: slash"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/gunsnroses/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/eeb1195b-f213-4ce1-b28c-8565211f8e43",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: axl rose",
+            "Reviewed band member: duff mckagan",
+            "Reviewed band member: slash"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.gunsnroses.com/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "eeb1195b-f213-4ce1-b28c-8565211f8e43",
+      "musicbrainzMemberEvidence": [
+        "axl rose",
+        "duff mckagan",
+        "slash"
+      ],
       "name": "Guns N' Roses"
     },
     "gus-g": {
@@ -10854,6 +11263,10 @@
         }
       },
       "musicbrainz": "eaed2193-e026-493b-ac57-113360407b06",
+      "musicbrainzMemberEvidence": [
+        "joe hottinger",
+        "lzzy hale"
+      ],
       "name": "Halestorm"
     },
     "hana-lili": {
@@ -11477,8 +11890,31 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/387105055",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f2883c50-5a86-46f4-9f94-6567cc0a07f1",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/humanityslastbreath",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f2883c50-5a86-46f4-9f94-6567cc0a07f1",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/humanityslastbreathofficial/",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "f2883c50-5a86-46f4-9f94-6567cc0a07f1",
       "name": "Humanity's Last Breath"
     },
     "hypocrisy": {
@@ -11860,6 +12296,12 @@
         }
       },
       "musicbrainz": "ca891d65-d9b0-4258-89f7-e6ba29d83767",
+      "musicbrainzMemberEvidence": [
+        "adrian smith",
+        "bruce dickinson",
+        "nicko mcbrain",
+        "steve harris"
+      ],
       "name": "Iron Maiden"
     },
     "israel-nash": {
@@ -13135,6 +13577,13 @@
         }
       },
       "musicbrainz": "6b335658-22c8-485d-93de-0bc29a1d0349",
+      "musicbrainzMemberEvidence": [
+        "glenn tipton",
+        "ian hill",
+        "richie faulkner",
+        "rob halford",
+        "scott travis"
+      ],
       "name": "Judas Priest"
     },
     "julia-cumming": {
@@ -13417,8 +13866,53 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/483315",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/280ddd36-ac7d-4446-8689-a548d6f3458e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/kebmo",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/280ddd36-ac7d-4446-8689-a548d6f3458e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/kebmomusic/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/280ddd36-ac7d-4446-8689-a548d6f3458e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://kebmo.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/280ddd36-ac7d-4446-8689-a548d6f3458e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCl9AgUauofjFUHMlOKd_K6Q",
+          "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "280ddd36-ac7d-4446-8689-a548d6f3458e",
       "name": "Keb' Mo'"
     },
     "keefus-ciancia": {
@@ -13590,11 +14084,81 @@
         }
       },
       "musicbrainz": "b38225b8-8e5f-42aa-bcdc-7bae5b5bdab3",
+      "musicbrainzMemberEvidence": [
+        "adrian belew",
+        "gavin harrison",
+        "pat mastelotto",
+        "robert fripp",
+        "tony levin"
+      ],
       "name": "King Crimson"
     },
     "king-s-x": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c8f5272e-8a94-4807-9099-70181e92fc46",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: doug pinnick",
+            "Reviewed band member: jerry gaskill",
+            "Reviewed band member: ty tabor"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/157250",
+          "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c8f5272e-8a94-4807-9099-70181e92fc46",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: doug pinnick",
+            "Reviewed band member: jerry gaskill",
+            "Reviewed band member: ty tabor"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/KingsXFanPage",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c8f5272e-8a94-4807-9099-70181e92fc46",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: doug pinnick",
+            "Reviewed band member: jerry gaskill",
+            "Reviewed band member: ty tabor"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.kingsxrocks.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c8f5272e-8a94-4807-9099-70181e92fc46",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: doug pinnick",
+            "Reviewed band member: jerry gaskill",
+            "Reviewed band member: ty tabor"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCKPi0krtGBOdUP9iSIyaB4A",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "c8f5272e-8a94-4807-9099-70181e92fc46",
+      "musicbrainzMemberEvidence": [
+        "doug pinnick",
+        "jerry gaskill",
+        "ty tabor"
+      ],
       "name": "King’s X"
     },
     "kingston-livingston": {
@@ -13641,6 +14205,11 @@
         }
       },
       "musicbrainz": "e1f1e33e-2e4c-4d43-b91b-7064068d3283",
+      "musicbrainzMemberEvidence": [
+        "ace frehley",
+        "gene simmons",
+        "paul stanley"
+      ],
       "name": "KISS"
     },
     "klone": {
@@ -14560,7 +15129,39 @@
     },
     "les-insus": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a4e34a43-d8de-48eb-9ec6-349b62756590",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: louis bertignac",
+            "Reviewed band member: richard kolinka"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/14793839",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a4e34a43-d8de-48eb-9ec6-349b62756590",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: louis bertignac",
+            "Reviewed band member: richard kolinka"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UC-957PoabzTlG6CzWvgaprA",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "a4e34a43-d8de-48eb-9ec6-349b62756590",
+      "musicbrainzMemberEvidence": [
+        "louis bertignac",
+        "richard kolinka"
+      ],
       "name": "Les Insus?"
     },
     "lettuce": {
@@ -14683,6 +15284,10 @@
         }
       },
       "musicbrainz": "8f9d6bb2-dba4-4cca-9967-cc02b9f4820c",
+      "musicbrainzMemberEvidence": [
+        "fred durst",
+        "wes borland"
+      ],
       "name": "Limp Bizkit"
     },
     "lisette-garcia": {
@@ -15630,6 +16235,11 @@
         }
       },
       "musicbrainz": "1932f5b6-0b7b-4050-b1df-833ca89e5f44",
+      "musicbrainzMemberEvidence": [
+        "pete trewavas",
+        "steve hogarth",
+        "steve rothery"
+      ],
       "name": "Marillion"
     },
     "marilyn-manson": {
@@ -16231,6 +16841,12 @@
         }
       },
       "musicbrainz": "65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab",
+      "musicbrainzMemberEvidence": [
+        "james hetfield",
+        "kirk hammett",
+        "lars ulrich",
+        "robert trujillo"
+      ],
       "name": "Metallica"
     },
     "method-of-defiance": {
@@ -17103,7 +17719,65 @@
     },
     "motorhead": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/57961a97-3796-4bf7-9f02-a985a8979ae9",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: lemmy kilmister",
+            "Reviewed band member: mikkey dee"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/539605",
+          "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/57961a97-3796-4bf7-9f02-a985a8979ae9",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: lemmy kilmister",
+            "Reviewed band member: mikkey dee"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/OfficialMotorhead",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/57961a97-3796-4bf7-9f02-a985a8979ae9",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: lemmy kilmister",
+            "Reviewed band member: mikkey dee"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/officialmotorhead/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/57961a97-3796-4bf7-9f02-a985a8979ae9",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: lemmy kilmister",
+            "Reviewed band member: mikkey dee"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCbPCDmtTU-W4SdA8abZtWpA",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "57961a97-3796-4bf7-9f02-a985a8979ae9",
+      "musicbrainzMemberEvidence": [
+        "lemmy kilmister",
+        "mikkey dee"
+      ],
       "name": "Motörhead"
     },
     "mouth-culture": {
@@ -17262,6 +17936,10 @@
         }
       },
       "musicbrainz": "bd1180c4-4252-461f-94dc-543906c02522",
+      "musicbrainzMemberEvidence": [
+        "billy sheehan",
+        "paul gilbert"
+      ],
       "name": "Mr. Big"
     },
     "mrcy": {
@@ -17916,6 +18594,10 @@
         }
       },
       "musicbrainz": "39ab1aed-75e0-4140-bd47-540276886b60",
+      "musicbrainzMemberEvidence": [
+        "liam gallagher",
+        "noel gallagher"
+      ],
       "name": "Oasis"
     },
     "obituary": {
@@ -18324,6 +19006,12 @@
           "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "2d3b1855-679e-44b4-9294-3c4b705cf6e1",
+      "musicbrainzMemberEvidence": [
+        "amythyst kiah",
+        "leyla mccalla",
+        "rhiannon giddens"
+      ],
       "name": "Our Native Daughters"
     },
     "overkill": {
@@ -19355,6 +20043,10 @@
         }
       },
       "musicbrainz": "68950696-ee9a-49b2-a8c2-d1d6c19355cc",
+      "musicbrainzMemberEvidence": [
+        "john lydon",
+        "john mcgeoch"
+      ],
       "name": "Public Image Ltd."
     },
     "public-service-broadcasting": {
@@ -19681,6 +20373,10 @@
         }
       },
       "musicbrainz": "deeea939-7f89-4762-b09f-79269cd70d3b",
+      "musicbrainzMemberEvidence": [
+        "michael wilton",
+        "todd la torre"
+      ],
       "name": "Queensrÿche"
     },
     "rammstein": {
@@ -19985,6 +20681,10 @@
         }
       },
       "musicbrainz": "3f575ecd-627d-4f08-a89f-abd46d469c7e",
+      "musicbrainzMemberEvidence": [
+        "andy bell",
+        "mark gardener"
+      ],
       "name": "Ride"
     },
     "ringo-starr": {
@@ -20970,7 +21670,78 @@
     },
     "scary-pockets": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e42d8a6b-1857-420e-8d46-c26465e87a59",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: jack conte",
+            "Reviewed band member: ryan lerman"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/1243834167",
+          "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e42d8a6b-1857-420e-8d46-c26465e87a59",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: jack conte",
+            "Reviewed band member: ryan lerman"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/scarypockets",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e42d8a6b-1857-420e-8d46-c26465e87a59",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: jack conte",
+            "Reviewed band member: ryan lerman"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/scarypockets/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e42d8a6b-1857-420e-8d46-c26465e87a59",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: jack conte",
+            "Reviewed band member: ryan lerman"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.scarypocketsfunk.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e42d8a6b-1857-420e-8d46-c26465e87a59",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: jack conte",
+            "Reviewed band member: ryan lerman"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UC-2JUs_G21BrJ0efehwGkUw",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "e42d8a6b-1857-420e-8d46-c26465e87a59",
+      "musicbrainzMemberEvidence": [
+        "jack conte",
+        "ryan lerman"
+      ],
       "name": "Scary Pockets"
     },
     "schizophrenia": {
@@ -21129,6 +21900,12 @@
         }
       },
       "musicbrainz": "e5db18cb-4b1f-496d-a308-548b611090d3",
+      "musicbrainzMemberEvidence": [
+        "glen matlock",
+        "john lydon",
+        "paul cook",
+        "steve jones"
+      ],
       "name": "Sex Pistols"
     },
     "shadow-of-intent": {
@@ -21424,6 +22201,10 @@
         }
       },
       "musicbrainz": "f41490ce-fe39-435d-86c0-ab5ce098b423",
+      "musicbrainzMemberEvidence": [
+        "charlie burchill",
+        "jim kerr"
+      ],
       "name": "Simple Minds"
     },
     "simple-plan": {
@@ -21496,7 +22277,52 @@
     },
     "six-feet-under": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5a8688d2-696f-4060-9dd0-f772886ff95b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: chris barnes",
+            "Reviewed band member: jack owen"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/28917807",
+          "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5a8688d2-696f-4060-9dd0-f772886ff95b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: chris barnes",
+            "Reviewed band member: jack owen"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/sixfeetunder",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/5a8688d2-696f-4060-9dd0-f772886ff95b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: chris barnes",
+            "Reviewed band member: jack owen"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/user/SiXfEeTuNdEr",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "5a8688d2-696f-4060-9dd0-f772886ff95b",
+      "musicbrainzMemberEvidence": [
+        "chris barnes",
+        "jack owen"
+      ],
       "name": "Six Feet Under"
     },
     "skunk-anansie": {
@@ -21724,11 +22550,47 @@
         }
       },
       "musicbrainz": "a466c2a2-6517-42fb-a160-1087c3bafd9f",
+      "musicbrainzMemberEvidence": [
+        "corey taylor",
+        "jim root"
+      ],
       "name": "Slipknot"
     },
     "smith-kotzen": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/6554bc62-6ac4-4447-bc8e-fe402c54b87f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: adrian smith",
+            "Reviewed band member: richie kotzen"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/1542616131",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/6554bc62-6ac4-4447-bc8e-fe402c54b87f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: adrian smith",
+            "Reviewed band member: richie kotzen"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UC47cLu5PACv9oZB3rCrnI9Q",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "6554bc62-6ac4-4447-bc8e-fe402c54b87f",
+      "musicbrainzMemberEvidence": [
+        "adrian smith",
+        "richie kotzen"
+      ],
       "name": "Smith/Kotzen"
     },
     "snow-patrol": {
@@ -22567,6 +23429,10 @@
         }
       },
       "musicbrainz": "f319b57a-a494-40f6-a467-3d196d3484e6",
+      "musicbrainzMemberEvidence": [
+        "ron mael",
+        "russell mael"
+      ],
       "name": "Sparks"
     },
     "spiders": {
@@ -23526,6 +24392,12 @@
         }
       },
       "musicbrainz": "5db9f569-cadd-4f8b-b460-d4031b0b3716",
+      "musicbrainzMemberEvidence": [
+        "derek boyer",
+        "eric morotti",
+        "ricky myers",
+        "terrance hobbs"
+      ],
       "name": "Suffocation"
     },
     "sugar": {
@@ -23587,6 +24459,11 @@
         }
       },
       "musicbrainz": "e3347fbd-2595-480e-926d-278566debf9d",
+      "musicbrainzMemberEvidence": [
+        "bob mould",
+        "david barbe",
+        "malcolm travis"
+      ],
       "name": "Sugar"
     },
     "suicidal-angels": {
@@ -24279,6 +25156,10 @@
         }
       },
       "musicbrainz": "148ddea2-6839-4354-8e2c-5dfadf136b7f",
+      "musicbrainzMemberEvidence": [
+        "jack black",
+        "kyle gass"
+      ],
       "name": "Tenacious D"
     },
     "tentative": {
@@ -24288,7 +25169,52 @@
     },
     "terrorizer": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/7cd29567-b431-4989-9870-a81bc5596dd2",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: david vincent",
+            "Reviewed band member: pete sandoval"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/45445107",
+          "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/7cd29567-b431-4989-9870-a81bc5596dd2",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: david vincent",
+            "Reviewed band member: pete sandoval"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/terrorizerofficial",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/7cd29567-b431-4989-9870-a81bc5596dd2",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: david vincent",
+            "Reviewed band member: pete sandoval"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/terrorizerofficial/",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "7cd29567-b431-4989-9870-a81bc5596dd2",
+      "musicbrainzMemberEvidence": [
+        "david vincent",
+        "pete sandoval"
+      ],
       "name": "Terrorizer"
     },
     "tesla": {
@@ -24646,6 +25572,10 @@
         }
       },
       "musicbrainz": "02ceff75-7363-493e-a78d-912dc86c7460",
+      "musicbrainzMemberEvidence": [
+        "chris robinson",
+        "rich robinson"
+      ],
       "name": "The Black Crowes"
     },
     "the-black-lips": {
@@ -24787,7 +25717,28 @@
     },
     "the-crimson-projekct": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/37abc279-f281-4543-8e98-8fd0510b65b4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: adrian belew",
+            "Reviewed band member: pat mastelotto",
+            "Reviewed band member: tony levin"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/thecrimsonprojekct",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "37abc279-f281-4543-8e98-8fd0510b65b4",
+      "musicbrainzMemberEvidence": [
+        "adrian belew",
+        "pat mastelotto",
+        "tony levin"
+      ],
       "name": "The Crimson ProjeKct"
     },
     "the-cult": {
@@ -24829,6 +25780,10 @@
         }
       },
       "musicbrainz": "8846e4ff-0c19-4af2-872b-7a8dc7497f68",
+      "musicbrainzMemberEvidence": [
+        "billy duffy",
+        "ian astbury"
+      ],
       "name": "The Cult"
     },
     "the-cure": {
@@ -24908,6 +25863,10 @@
         }
       },
       "musicbrainz": "69ee3720-a7cb-4402-b48d-a02c366f2bcf",
+      "musicbrainzMemberEvidence": [
+        "robert smith",
+        "simon gallup"
+      ],
       "name": "The Cure"
     },
     "the-damned": {
@@ -24961,6 +25920,11 @@
         }
       },
       "musicbrainz": "77d21c13-846f-4f48-9546-873949eff6ae",
+      "musicbrainzMemberEvidence": [
+        "captain sensible",
+        "dave vanian",
+        "rat scabies"
+      ],
       "name": "The Damned"
     },
     "the-darkness": {
@@ -25381,7 +26345,65 @@
     },
     "the-dresden-dolls": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/107c7983-0728-46ea-8550-77e698adf690",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: amanda palmer",
+            "Reviewed band member: brian viglione"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/5964840",
+          "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/107c7983-0728-46ea-8550-77e698adf690",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: amanda palmer",
+            "Reviewed band member: brian viglione"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/dresdendolls",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/107c7983-0728-46ea-8550-77e698adf690",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: amanda palmer",
+            "Reviewed band member: brian viglione"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/dresdendolls/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/107c7983-0728-46ea-8550-77e698adf690",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: amanda palmer",
+            "Reviewed band member: brian viglione"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCxzvI-C7qNsPgKQ94l2-xNg",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "107c7983-0728-46ea-8550-77e698adf690",
+      "musicbrainzMemberEvidence": [
+        "amanda palmer",
+        "brian viglione"
+      ],
       "name": "The Dresden Dolls"
     },
     "the-dsm-iv": {
@@ -25794,6 +26816,11 @@
         }
       },
       "musicbrainz": "d30a1d2b-e88d-4470-89cb-69d8c335ce3d",
+      "musicbrainzMemberEvidence": [
+        "alice cooper",
+        "joe perry",
+        "johnny depp"
+      ],
       "name": "The Hollywood Vampires"
     },
     "the-honnet-brothers": {
@@ -26668,11 +27695,73 @@
         }
       },
       "musicbrainz": "e8f55abb-a6d5-4e5f-81b4-14f9cc320519",
+      "musicbrainzMemberEvidence": [
+        "bruce soord",
+        "gavin harrison"
+      ],
       "name": "The Pineapple Thief"
     },
     "the-pixies": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b6b2bb8d-54a9-491f-9607-7b546023b433",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: black francis",
+            "Reviewed band member: joey santiago"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/2730151",
+          "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b6b2bb8d-54a9-491f-9607-7b546023b433",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: black francis",
+            "Reviewed band member: joey santiago"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/pixiesofficial/",
+          "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b6b2bb8d-54a9-491f-9607-7b546023b433",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: black francis",
+            "Reviewed band member: joey santiago"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.pixiesmusic.com/",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/b6b2bb8d-54a9-491f-9607-7b546023b433",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: black francis",
+            "Reviewed band member: joey santiago"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/user/PixiesOfficialTV",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "b6b2bb8d-54a9-491f-9607-7b546023b433",
+      "musicbrainzMemberEvidence": [
+        "black francis",
+        "joey santiago"
+      ],
       "name": "The Pixies"
     },
     "the-posies": {
@@ -27028,11 +28117,36 @@
         }
       },
       "musicbrainz": "b071f9fa-14b0-4217-8e97-eb41da73f598",
+      "musicbrainzMemberEvidence": [
+        "charlie watts",
+        "keith richards",
+        "mick jagger",
+        "ronnie wood"
+      ],
       "name": "The Rolling Stones"
     },
     "the-satchvai-band": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/9620e5d2-df6c-4cb1-832a-6bb7d749025e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: joe satriani",
+            "Reviewed band member: steve vai"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://satchvaiband.com/",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "9620e5d2-df6c-4cb1-832a-6bb7d749025e",
+      "musicbrainzMemberEvidence": [
+        "joe satriani",
+        "steve vai"
+      ],
       "name": "The SatchVai Band"
     },
     "the-sheepdogs": {
@@ -27187,6 +28301,11 @@
         }
       },
       "musicbrainz": "ba0d6274-db14-4ef5-b28d-657ebde1a396",
+      "musicbrainzMemberEvidence": [
+        "billy corgan",
+        "james iha",
+        "jimmy chamberlin"
+      ],
       "name": "The Smashing Pumpkins"
     },
     "the-soledad-brothers": {
@@ -27368,6 +28487,10 @@
         }
       },
       "musicbrainz": "e33e1ccf-a3b9-4449-a66a-0091e8f55a60",
+      "musicbrainzMemberEvidence": [
+        "derek trucks",
+        "susan tedeschi"
+      ],
       "name": "The Tedeschi Trucks Band"
     },
     "the-temperance-movement": {
@@ -27919,6 +29042,11 @@
         }
       },
       "musicbrainz": "9fdaa16b-a6c4-4831-b87c-bc9ca8ce7eaa",
+      "musicbrainzMemberEvidence": [
+        "pete townshend",
+        "roger daltrey",
+        "zak starkey"
+      ],
       "name": "The Who"
     },
     "the-wildhearts": {
@@ -27963,7 +29091,56 @@
     },
     "the-winery-dogs": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/cd59e6bf-9720-4c9e-bac8-bf77db63824c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: billy sheehan",
+            "Reviewed band member: mike portnoy",
+            "Reviewed band member: richie kotzen"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/648233989",
+          "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/cd59e6bf-9720-4c9e-bac8-bf77db63824c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: billy sheehan",
+            "Reviewed band member: mike portnoy",
+            "Reviewed band member: richie kotzen"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/TheWineryDogs",
+          "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/cd59e6bf-9720-4c9e-bac8-bf77db63824c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "Reviewed band member: billy sheehan",
+            "Reviewed band member: mike portnoy",
+            "Reviewed band member: richie kotzen"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/user/thewinerydogs",
+          "verifiedOn": "2026-12-31"
+        }
+      },
+      "musicbrainz": "cd59e6bf-9720-4c9e-bac8-bf77db63824c",
+      "musicbrainzMemberEvidence": [
+        "billy sheehan",
+        "mike portnoy",
+        "richie kotzen"
+      ],
       "name": "The Winery Dogs"
     },
     "therapy": {
@@ -28496,6 +29673,12 @@
         }
       },
       "musicbrainz": "a57fb9e3-ac21-4c53-87f1-e3b25cb6944a",
+      "musicbrainzMemberEvidence": [
+        "mike portnoy",
+        "neal morse",
+        "pete trewavas",
+        "roine stolt"
+      ],
       "name": "Transatlantic"
     },
     "tremonti": {
@@ -28815,6 +29998,11 @@
         }
       },
       "musicbrainz": "a3cb23fc-acd3-4ce0-8f36-1e5aa6a18432",
+      "musicbrainzMemberEvidence": [
+        "adam clayton",
+        "bono",
+        "the edge"
+      ],
       "name": "U2"
     },
     "ugly-kid-joe": {
@@ -29614,6 +30802,10 @@
         }
       },
       "musicbrainz": "9e53f84d-ef44-4c16-9677-5fd4d78cbd7d",
+      "musicbrainzMemberEvidence": [
+        "jeff tweedy",
+        "nels cline"
+      ],
       "name": "Wilco"
     },
     "wino": {
@@ -30026,6 +31218,11 @@
         }
       },
       "musicbrainz": "a81259a0-a2f5-464b-866e-71220f2739f1",
+      "musicbrainzMemberEvidence": [
+        "billy gibbons",
+        "dusty hill",
+        "frank beard"
+      ],
       "name": "ZZ Top"
     }
   },
