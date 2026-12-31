@@ -63,6 +63,14 @@
         if (!url) return;
         var link = document.createElement("a");
         link.className = "ee-external-icon ee-external-" + platform;
+        // Match the existing Electric Eye Apple affiliate settings. Keep the
+        // registry canonical; add tracking only after validating the destination.
+        if (platform === "appleMusic") {
+          url.searchParams.set("at", "1010lScn");
+          url.searchParams.set("app", "music");
+          url.searchParams.set("ct", "ee-artist-index");
+          url.searchParams.set("ls", "1");
+        }
         link.href = url.href;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
