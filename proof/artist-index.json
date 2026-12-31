@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-31T12:51:45Z",
+  "generatedAt": "2026-12-31T15:33:11Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -7320,8 +7320,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -12782,17 +12782,22 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
-      "ambiguityClass": "distinctive",
-      "identityEvidence": [],
+      "appleArtistId": "1891424682",
+      "appleIdentityConfidence": "HIGH",
+      "ambiguityClass": "ambiguous",
+      "identityEvidence": [
+        "Electric Eye review identifies the Paris heavy-rock duo and links directly to the debut EP: https://www.electriceyerock.com/2026/12/ferals-la-dame-de-canton-paris-devember.html",
+        "The linked FERALS EP (6816896062) credits Apple Music artist 1891424682: https://music.apple.com/us/artist/ferals/1891424682"
+      ],
       "articleCount": 1,
       "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
         "5560118024484060769"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "5560118024484060769"
+      ],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2026/12/ferals-la-dame-de-canton-paris-devember.html"
@@ -14509,8 +14514,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk All Stars",
+        "George Clinton and The P-Funk All-Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -18046,9 +18051,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
+        "Jesse Ed Davis",
         "Jesse \"Ed\" Davis",
-        "Jesse ‘Ed’ Davis",
-        "Jesse Ed Davis"
+        "Jesse ‘Ed’ Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -24348,8 +24353,8 @@
       "aliases": [
         "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead"
+        "Mikkey Dee & Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -26014,8 +26019,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason's Saucerful of Secrets",
         "Nick Mason’s Saucerful of Secrets",
+        "Nick Mason's Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -28536,8 +28541,8 @@
         "Public Image",
         "Public Image Limited.",
         "Public Image Limited",
-        "Public Image, Ltd",
         "Public Image, Ltd.",
+        "Public Image, Ltd",
         "Public Image Ltd"
       ],
       "alternateSpellings": [],
@@ -36061,8 +36066,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E-Street Band",
         "E Street Band",
+        "E-Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -36744,17 +36749,22 @@
       "genres": [],
       "keywords": [],
       "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
+      "appleArtistId": "1849854224",
+      "appleIdentityConfidence": "HIGH",
       "ambiguityClass": "distinctive",
-      "identityEvidence": [],
+      "identityEvidence": [
+        "Official La Dame de Canton programme identifies the Lille glam rock group and Livin’ On a Daydream EP: https://www.damedecanton.com/en/event-details/the-ladyboys-x-ferals",
+        "Apple Music artist catalogue corroborates Livin’ On a Daydream: https://music.apple.com/us/artist/the-ladyboys/1849854224"
+      ],
       "articleCount": 1,
       "directSubjectArticleCount": 1,
       "hideFromArtistIndex": false,
       "articleIds": [
         "8467572246638059202"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "8467572246638059202"
+      ],
       "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2026/12/the-ladyboys-la-dame-de-canton-paris.html"
@@ -42304,6 +42314,22 @@
     }
   ],
   "articleOverrides": {
+    "8467572246638059202": {
+      "primaryArtists": [
+        "The Ladyboys"
+      ],
+      "identityEvidence": [
+        "Reviewed concert subject, corroborated by the published Electric Eye index and official La Dame de Canton bill."
+      ]
+    },
+    "5560118024484060769": {
+      "primaryArtists": [
+        "Ferals"
+      ],
+      "identityEvidence": [
+        "Reviewed concert subject, corroborated by the published Electric Eye index and the article’s embedded Apple Music release."
+      ]
+    },
     "1341413658388034014": {
       "primaryArtists": [
         "Sugar"
