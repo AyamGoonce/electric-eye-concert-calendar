@@ -155,17 +155,19 @@ class Wikidata:
                 data = json.loads(raw)
                 if "error" in data:
                     if data["error"].get("code") in {"maxlag", "ratelimited"}:
-                        time.sleep(5 * (attempt + 1))
+                        print("Wikidata deferred request: " + str(data["error"].get("code")), flush=True)
+                        time.sleep(20 * (attempt + 1))
                         continue
                     raise RuntimeError("Wikidata error: " + str(data["error"].get("code")))
                 return data
             except HTTPError as exc:
                 if exc.code not in {429, 500, 502, 503, 504}:
                     raise
+                print("Wikidata HTTP " + str(exc.code) + "; backing off", flush=True)
                 delay = exc.headers.get("Retry-After", "")
                 if delay.isdigit() and int(delay) > 60:
                     raise RuntimeError("Wikidata requested a longer backoff") from exc
-                time.sleep(max(5 * (attempt + 1), int(delay) if delay.isdigit() else 0))
+                time.sleep(max(20 * (attempt + 1), int(delay) if delay.isdigit() else 0))
         raise RuntimeError("Wikidata unavailable; leaving previous publication unchanged")
 
     def candidates(self, name):
@@ -342,6 +344,12 @@ def build(index, overrides, old, proof, *, client=None, limit=0):
             if not previous:
                 record["links"][platform] = entry_link(url, "Wikidata", ["https://www.wikidata.org/wiki/" + entity["id"],
                                                                       "Corroborated by existing artist identity anchor"])
+    for slug, record in result.items():
+        previous_links = prior.get(slug, {}).get("links", {})
+        for platform, item in record["links"].items():
+            before = previous_links.get(platform, {})
+            if before and all(before.get(k) == item.get(k) for k in ("url", "source", "evidence", "confidence")):
+                item["verifiedOn"] = before["verifiedOn"]
     return validate_registry({"schemaVersion": 1, "artists": result})
 
 

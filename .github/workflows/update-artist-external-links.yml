@@ -33,7 +33,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       LINK_BRANCH: artist-links-public
-      LOOKUP_LIMIT: ${{ github.event_name == 'push' && '30' || inputs.limit || '120' }}
+      LOOKUP_LIMIT: ${{ github.event_name == 'push' && '0' || inputs.limit || '30' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
