@@ -104,3 +104,40 @@ test("expired social preview falls back to uncropped article photograph",async()
   assert.equal(fallback.length,1);
   assert.match(fallback[0].src,/\/s640\//);
 });
+
+test("official profile icons use verified identity and reject cross-platform or wrong slug records", async()=>{
+  const mount=new Element("main");
+  const document={createElement:tag=>new Element(tag),getElementById:id=>id==="ee-artist-results"?mount:null,addEventListener(){}};
+  const artist={n:"Example",ar:[],identity:{appleArtistId:"12345",appleIdentityConfidence:"HIGH"}};
+  const window={ElectricEyeContentIndex:{artists:{example:artist},articles:[]},ElectricEyeConcertData:[],ElectricEyeGenreData:{genres:[]}};
+  const link=(url,confidence="verified")=>({url,confidence,evidence:["official source"],source:"Editorial review"});
+  const payload={schemaVersion:1,artists:{example:{name:"Example",anchors:{apple:"12345"},links:{
+    website:link("https://example.test/"),facebook:link("https://www.facebook.com/example"),
+    instagram:link("https://www.instagram.com/example"),appleMusic:link("https://music.apple.com/us/artist/example/12345"),
+    youtube:link("https://www.youtube.com/channel/UCfy-C9TYYPR7WWV4TQwszow")}}}};
+  let calls=0;
+  const fetch=async url=>{
+    if(url.includes("artist-links-public")){calls++;return {ok:true,json:async()=>payload};}
+    return {ok:false};
+  };
+  vm.runInNewContext(source,{document,window,location:{search:"",pathname:"/artist/example/"},URLSearchParams,URL,Intl,Date,Set,fetch,AbortController,setTimeout,clearTimeout});
+  const icons=()=>all(mount,n=>(n.className||"").split(" ").includes("ee-external-icon"));
+  await wait(()=>icons().length===5);
+  assert.equal(icons().length,5);
+  assert.equal(calls,1);
+  assert.ok(icons().every(n=>n["aria-label"]&&n.rel==="noopener noreferrer"));
+  assert.equal(icons()[3].href,"https://music.apple.com/us/artist/example/12345");
+});
+test("profile feed conflicts and unsafe URLs cannot replace the reviewed catalogue",async()=>{
+  for (const bad of ["name","anchor","url","confidence"]) {
+    const mount=new Element("main");
+    const document={createElement:tag=>new Element(tag),getElementById:id=>id==="ee-artist-results"?mount:null,addEventListener(){}};
+    const window={ElectricEyeContentIndex:{artists:{example:{n:"Example",ar:[],identity:{appleArtistId:"12345",appleIdentityConfidence:"HIGH"}}},articles:[]},ElectricEyeConcertData:[],ElectricEyeGenreData:{genres:[]}};
+    const record={name:bad==="name"?"Homonym":"Example",anchors:{apple:bad==="anchor"?"999":"12345"},links:{facebook:{url:"https://evil.test/facebook",confidence:"verified",evidence:["x"]},appleMusic:{url:"https://music.apple.com/artist/999",confidence:"verified",evidence:["x"]},instagram:{url:"https://instagram.com/example",confidence:"uncertain",evidence:["x"]}}};
+    const fetch=async url=>url.includes("artist-links-public")?{ok:true,json:async()=>({schemaVersion:1,artists:{example:record}})}:{ok:false};
+    vm.runInNewContext(source,{document,window,location:{search:"",pathname:"/artist/example/"},URLSearchParams,URL,Intl,Date,Set,fetch,AbortController,setTimeout,clearTimeout});
+    await new Promise(r=>setTimeout(r,20));
+    const icons=all(mount,n=>(n.className||"").includes("ee-external-icon"));
+    assert.deepEqual(icons.map(n=>n.href),["https://music.apple.com/artist/12345"],bad);
+  }
+});

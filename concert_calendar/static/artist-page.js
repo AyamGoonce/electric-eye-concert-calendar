@@ -28,6 +28,76 @@
     } catch (_) { return null; }
   }
 
+  var externalLinkFeed = "https://raw.githubusercontent.com/AyamGoonce/electric-eye-concert-calendar/artist-links-public/artist-links.json";
+  var externalPlatforms = {website:"Official website", facebook:"Facebook", instagram:"Instagram", appleMusic:"Apple Music", youtube:"YouTube"};
+
+  function safeProfile(platform, value) {
+    if (typeof value !== "string" || value.length > 400 || /[\\\s]/.test(value)) return null;
+    var u = safeImage(value);
+    if (!u || u.port || u.search || u.hash) return null;
+    var host = u.hostname, path = u.pathname.replace(/\/$/, "");
+    var blocked = /(?:^|\.)(facebook\.com|instagram\.com|youtube\.com|youtu\.be|apple\.com|wikidata\.org|wikipedia\.org|musicbrainz\.org|linktr\.ee|spotify\.com)$/;
+    if (platform === "website") return !blocked.test(host) && /\.[a-z]{2,63}$/.test(host) ? u : null;
+    if (platform === "appleMusic") return host === "music.apple.com" && /^\/(?:[a-z]{2}\/)?artist\/(?:[^/]+\/)?[1-9][0-9]{0,19}$/.test(path) ? u : null;
+    if (platform === "youtube") return /^(www\.)?youtube\.com$/.test(host) && /^\/(?:@[A-Za-z0-9_.-]{1,100}|channel\/UC[A-Za-z0-9_-]{22}|(?:user|c)\/[A-Za-z0-9_.-]{1,100})$/.test(path) ? u : null;
+    if (platform === "facebook" || platform === "instagram") {
+      var domain = platform + ".com", name = path.slice(1).toLowerCase();
+      return (host === domain || host === "www." + domain) && /^\/[A-Za-z0-9_.-]{1,100}$/.test(path) &&
+        !/^(share|sharer|search|watch|videos|reels?|p|explore|accounts|login|about|posts|events|groups|pages|redirect|intent|channel|user|c)$/.test(name) ? u : null;
+    }
+    return null;
+  }
+
+  function renderExternalLinks(title, artist, slug) {
+    if (!artist || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
+    var links = {}, row;
+    var identity = artist.identity || {};
+    var aid = identity.appleIdentityConfidence === "HIGH" && /^[1-9][0-9]{0,19}$/.test(String(identity.appleArtistId)) ? String(identity.appleArtistId) : "";
+    if (artist.os) links.website = artist.os;
+    if (aid) links.appleMusic = "https://music.apple.com/artist/" + aid;
+    function draw() {
+      var fresh = document.createElement("span");
+      fresh.className = "ee-artist-external";
+      Object.keys(externalPlatforms).forEach(function (platform) {
+        var url = safeProfile(platform, links[platform]);
+        if (!url) return;
+        var link = document.createElement("a");
+        link.className = "ee-external-icon ee-external-" + platform;
+        link.href = url.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.title = externalPlatforms[platform];
+        link.setAttribute("aria-label", externalPlatforms[platform] + " — " + artist.n);
+        fresh.append(link);
+      });
+      if (row) row.remove();
+      row = fresh;
+      title.append(row);
+    }
+    draw();
+    if (typeof fetch !== "function" || typeof AbortController !== "function") return;
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 6000);
+    fetch(externalLinkFeed, {signal:controller.signal, cache:"no-cache"}).then(function (response) {
+      if (!response.ok) throw new Error("Artist links unavailable");
+      return response.json();
+    }).then(function (data) {
+      if (!data || data.schemaVersion !== 1 || !data.artists || !Object.prototype.hasOwnProperty.call(data.artists, slug)) return;
+      var record = data.artists[slug];
+      if (!record || record.name !== artist.n || !record.links) return;
+      // Refuse the entire optional record if a newer reviewed Apple identity disagrees.
+      if (aid && record.anchors && record.anchors.apple && record.anchors.apple !== aid) return;
+      Object.keys(externalPlatforms).forEach(function (platform) {
+        var item = record.links[platform];
+        if (!item || !/^(verified|corroborated)$/.test(item.confidence) || !Array.isArray(item.evidence) || !item.evidence.length || !safeProfile(platform, item.url)) return;
+        if (platform === "appleMusic" && aid && item.url.replace(/\/$/, "").split("/").pop() !== aid) return;
+        if (!links[platform] || item.source === "Editorial review") links[platform] = item.url;
+      });
+      draw();
+    }).catch(function () { /* Missing or stale registry never blocks artist coverage. */ })
+      .finally(function () { clearTimeout(timeout); });
+  }
+
   function thumbnail(parent, value, square) {
     var url = safeImage(value);
     if (!url) return;
@@ -159,7 +229,8 @@
     mount.dataset.ready = "1";
 
     var home=document.createElement("a");home.href="https://www.electriceyerock.com/p/welcome-to-electric-eye.html";home.textContent="Electric Eye";home.className="ee-page-kicker ee-home-link";mount.append(home);
-    text(mount, "h1", artistName, "ee-artist-title");
+    var title = text(mount, "h1", artistName, "ee-artist-title");
+    renderExternalLinks(title, artist, slug);
 
     var articleIds = artist ? (artist.ar || []) : [];
 
@@ -184,20 +255,6 @@
         "Electric Eye artist archive.",
         "ee-page-context"
       );
-    }
-
-    if (artist && artist.os) {
-      var actions = document.createElement("div");
-      actions.className = "ee-page-actions";
-
-      var official = document.createElement("a");
-      official.href = artist.os;
-      official.target = "_blank";
-      official.rel = "noopener noreferrer";
-      official.textContent = "Official Site";
-
-      actions.append(official);
-      mount.append(actions);
     }
 
     if (articleIds.length) {
