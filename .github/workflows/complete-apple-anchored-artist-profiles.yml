@@ -1,0 +1,99 @@
+name: Complete Profiles from Exact Apple Identities
+on:
+  workflow_dispatch:
+  push:
+    branches: [supersonic-scraper]
+    paths:
+      - ".github/workflows/complete-apple-anchored-artist-profiles.yml"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: electric-eye-artist-external-links
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -p 'test_artist_wikidata*crossrefs.py' -v
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /proof/artist-index.json
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: artist-links-public
+          path: registry
+          persist-credentials: false
+      - name: Build and verify additive missing-platform candidate
+        run: |
+          set -euo pipefail
+          python scripts/artist_wikidata_apple_crossrefs.py --registry registry/artist-links.json --index published/proof/artist-index.json --output candidate
+          git -C registry rev-parse HEAD > candidate/base-sha
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from scripts.artist_external_links import validate_registry
+          old=validate_registry(json.load(open("registry/artist-links.json")))["artists"]
+          new=validate_registry(json.load(open("candidate/artist-links.json")))["artists"]
+          assert set(old)==set(new)
+          for slug,r in old.items():
+              n=new[slug]
+              assert r["name"]==n["name"] and r.get("anchors")==n.get("anchors")
+              assert r.get("musicbrainz")==n.get("musicbrainz")
+              assert not r.get("wikidata") or r["wikidata"]==n.get("wikidata")
+              assert all(n["links"].get(p)==v for p,v in r["links"].items())
+              for p,v in n["links"].items():
+                  if p not in r["links"]:
+                      assert r["links"] and n.get("wikidata") and v["source"]=="Wikidata"
+          print(open("candidate/wikidata-stats.json").read())
+          print("Existing links overwritten: 0")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-apple-wikidata-profile-candidate
+          path: candidate/
+          if-no-files-found: error
+  publish:
+    needs: preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: artist-links-public
+          path: registry
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-apple-wikidata-profile-candidate
+          path: candidate
+      - name: Publish only validated additive changes
+        run: |
+          set -euo pipefail
+          test "$(git -C registry rev-parse HEAD)" = "$(cat candidate/base-sha)"
+          cp candidate/artist-links.json candidate/README.md registry/
+          git -C registry config user.name "github-actions[bot]"
+          git -C registry config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C registry add artist-links.json README.md
+          if ! git -C registry diff --cached --quiet; then
+            git -C registry commit -m "Complete profiles using exact Apple and Wikidata identity anchors"
+            git -C registry push origin HEAD:refs/heads/artist-links-public
+          fi
+          head=$(git -C registry rev-parse HEAD)
+          test "$(git -C registry ls-remote origin refs/heads/artist-links-public | cut -f1)" = "$head"
+          echo "Published registry commit: $head" >> "$GITHUB_STEP_SUMMARY"
