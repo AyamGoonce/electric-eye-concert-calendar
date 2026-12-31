@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 import json
@@ -272,15 +273,77 @@ def owned_album_id(item, name, aid):
         return None
 
 
+def editorial_direct_articles(proof):
+    """Read the content-addressed published editorial index, never payload's own claims.
+    Missing index is permitted for old callers; an invalid present index fails closed."""
+    manifest = proof / "electric-eye-content-current.js"
+    if not manifest.is_file():
+        return {}
+    raw = manifest.read_text()
+    prefix = "window.ElectricEyeContentManifest=Object.freeze("
+    if not raw.startswith(prefix):
+        raise ValueError("Invalid editorial content manifest")
+    meta, _ = json.JSONDecoder().raw_decode(raw[len(prefix):])
+    filename = meta["data"]
+    if not re.fullmatch(r"electric-eye-content\.[0-9a-f]{16}\.js", filename):
+        raise ValueError("Invalid editorial content filename")
+    data = (proof / filename).read_bytes()
+    if hashlib.sha256(data).hexdigest() != meta["sha256"]:
+        raise ValueError("Editorial content digest mismatch")
+    raw = data.decode("utf-8")
+    prefix = "window.ElectricEyeContentIndex=Object.freeze("
+    if not raw.startswith(prefix):
+        raise ValueError("Invalid editorial content index")
+    index, _ = json.JSONDecoder().raw_decode(raw[len(prefix):])
+    result = {}
+    for slug,a in index["artists"].items():
+        articles = {}
+        for offset in a.get("da",[]):
+            post = index["articles"][offset]
+            if slug in post.get("a",[]) and post.get("y") in {"news","album_review","concert_review","interview"}:
+                articles[str(post["pi"])] = post
+        result[slug] = (a["n"],articles)
+    return result
+
+
+def reviewed_album_title_matches(post, card, name):
+    """Explicit authored album-review headline and exact catalogue album title."""
+    if post.get("y") != "album_review" or normalized(card.get("mediaType")) != "album":
+        return False
+    try:
+        u=urlsplit(card.get("canonicalAppleUrl") or "")
+        if u.scheme != "https" or u.hostname != "music.apple.com" or u.username or u.password or u.port or u.fragment:
+            return False
+        m=re.fullmatch(r"/(?:[a-z]{2}/)?album/(?:[^/]+/)?([1-9][0-9]{0,19})",u.path)
+        if not m or (card.get("stableId") and str(card["stableId"]) != m.group(1)):
+            return False
+    except ValueError:
+        return False
+    def words(value):
+        return " ".join(re.findall(r"[^\W_]+", normalized(value), re.UNICODE))
+    title = words(post.get("t"))
+    album = words(card.get("title"))
+    artist = words(name)
+    if not album or album == artist or len(album) < 8 or (len(album.split()) < 2 and len(album) < 12):
+        return False
+    return f" {album} " in f" {title} " and f" {artist} " in f" {title} "
+
+
 def verified_apple_payloads(artists, proof):
     """Reuse only strong exact-subject catalogue evidence, never genre fallbacks."""
     result = {}
+    authored = editorial_direct_articles(proof)
     for a in artists:
         eligible = set(a.get("articleIds", []))
         direct = set(a.get("reviewedArticleIds", [])) | set(a.get("concertReviewArchiveArticleIds", []))
         editorial = defaultdict(set)
         votes = defaultdict(set)
+        title_votes = defaultdict(set)
         name = normalized(a["canonicalName"])
+        author_name, posts = authored.get(a["slug"], ("", {}))
+        if normalized(author_name) != name:
+            posts = {}
+        direct |= set(posts)
         for pid in eligible:
             if not DIGITS.fullmatch(str(pid)):
                 continue
@@ -310,11 +373,19 @@ def verified_apple_payloads(artists, proof):
                                and i.get("recommendationProvenance") == "EDITORIAL_APPLE_RELEASE"
                                for cat in payload.get("categories", []) for i in cat.get("items", []) if cat.get("category") == "LISTEN"):
                             editorial[aid].add(str(pid))
-                if identity.get("level") != "HIGH" or pid not in direct:
+                level = identity.get("level")
+                verified_index = (level == "INDEX_VERIFIED" and identity.get("verificationSource") in
+                                  {"EDITORIAL_INDEX_EXACT_CATALOGUE","CONTENT_INDEX_CATALOGUE"} and str(pid) in posts)
+                if (level != "HIGH" and not verified_index) or str(pid) not in direct:
                     continue
                 if [normalized(v) for v in subject.get("primaryArtists", [])] != [name]:
                     continue
                 aid = str(identity.get("artistId", ""))
+                named = {str(v) for n,v in identity.get("artistIds", {}).items() if normalized(n)==name and DIGITS.fullmatch(str(v))}
+                if verified_index and len(named)==1:
+                    if aid and aid not in named:
+                        continue
+                    aid = next(iter(named))
                 if not DIGITS.fullmatch(aid):
                     continue
                 cards = [i for cat in payload.get("categories", []) for i in cat.get("items", [])
@@ -326,9 +397,17 @@ def verified_apple_payloads(artists, proof):
                                and owned_album_id(i, name, aid) for i in cards)
                 if len(owned) >= 2 and explicit:
                     votes[aid].add(str(pid))
+                if str(pid) in posts and explicit and any(
+                        owned_album_id(i,name,aid) and reviewed_album_title_matches(posts[str(pid)],i,name)
+                        for i in cards):
+                    title_votes[aid].add(str(pid))
             except (ValueError, TypeError, AttributeError):
                 continue
-        # Two separate editorial articles are required; ambiguity is never inferred.
+        # A reviewed album title is independent editorial release evidence;
+        # competing explicit or catalogue IDs still block any automatic choice.
+        for aid,pids in title_votes.items():
+            editorial[aid].update(pids)
+        # Otherwise two separate direct editorial articles are required.
         if len(editorial) == 1 and not (set(votes) - set(editorial)):
             aid, pids = next(iter(editorial.items()))
             result[a["slug"]] = (aid, sorted(pids))
