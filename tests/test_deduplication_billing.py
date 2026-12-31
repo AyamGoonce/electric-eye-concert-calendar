@@ -99,9 +99,10 @@ class CrossSourceBillingDeduplicationTests(unittest.TestCase):
         item = event("GRAVEYARD & BLUES PILLS", venue="Élysée Montmartre", date="2027-03-09")
         result = deduplicate_events([item])
         self.assertEqual(1, len(result))
-        self.assertEqual("GRAVEYARD", result[0].headliner)
-        self.assertEqual(["BLUES PILLS"], result[0].co_headliners)
-        self.assertEqual(["SPIDERS"], result[0].openers)
+        self.assertEqual("Graveyard", result[0].headliner)
+        self.assertEqual(["Blues Pills"], result[0].co_headliners)
+        self.assertEqual(["Spiders"], result[0].openers)
+        self.assertEqual(["Graveyard", "Blues Pills", "Spiders"], result[0].performers)
 
     def test_reviewed_evil_invaders_bill_roles(self):
         item = event("EVIL INVADERS & EXHORDER & HEATHEN", venue="Petit Bain", date="2027-03-21")

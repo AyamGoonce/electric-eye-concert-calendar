@@ -1,4 +1,5 @@
 name: Update Electric Eye Concert Calendar
+# 2026-12-31: retry after consolidating the legacy Graveyard billing rule and canonical-case test.
 # 2026-12-31: publish verified Spiders support billing for Graveyard and Blues Pills.
 # 2026-12-30: retry guarded publication after annual-newsletter test import correction.
 # 2026-12-30: publish reviewed Supersonic Club admission and approved manual artwork together.

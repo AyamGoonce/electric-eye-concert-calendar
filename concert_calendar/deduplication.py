@@ -299,14 +299,6 @@ REVIEWED_EVENT_BILLS = (
         "ticket_path": "/agenda/baby-berserk-no-sex-last-night-exchpoptrue-nevroses-nocturnes",
     },
     {
-        "date": "2027-03-09",
-        "venue": "Élysée Montmartre",
-        "artists": ("graveyard and blues pills",),
-        "headliner": "GRAVEYARD",
-        "co_headliners": ["BLUES PILLS"],
-        "openers": ["SPIDERS"],
-    },
-    {
         "date": "2027-03-21",
         "venue": "Petit Bain",
         "artists": ("evil invaders and exhorder and heathen",),
