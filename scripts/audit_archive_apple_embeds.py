@@ -12,10 +12,11 @@ from artist_external_links import editorial_direct_articles, normalized
 from apple_index_recovery import linked_apple_albums, catalogue_name_key
 
 FEED="https://www.electriceyerock.com/feeds/posts/default"
-def posts(max_pages=25, page_size=100):
+def posts(max_pages=100, page_size=100):
     seen=set()
+    start=1
     for page in range(max_pages):
-        url=FEED+"?"+urlencode({"alt":"json","orderby":"published","max-results":page_size,"start-index":1+page*page_size})
+        url=FEED+"?"+urlencode({"alt":"json","orderby":"published","max-results":page_size,"start-index":start})
         request=Request(url,headers={"User-Agent":"ElectricEyeArtistAnchorArchive/1.0","Accept":"application/json"})
         with urlopen(request,timeout=60) as response:
             data=json.load(response)["feed"]
@@ -26,9 +27,21 @@ def posts(max_pages=25, page_size=100):
                 continue
             seen.add(pid)
             yield pid,entry
-        print("Archive feed page",page+1,"unique articles",len(seen),flush=True)
-        if len(entries)<page_size:
+        total_raw=data.get("openSearch$totalResults",{}).get("$t")
+        total=int(total_raw) if str(total_raw).isdigit() else None
+        next_link=any(link.get("rel")=="next" for link in data.get("link",[]))
+        print("Archive feed page",page+1,"start",start,"returned",len(entries),"unique articles",len(seen),"reported total",total,flush=True)
+        if not entries:
+            if total is not None and len(seen)<total:
+                raise RuntimeError("Archive feed stopped before reported total")
             return
+        start+=len(entries)
+        if total is not None and start>total:
+            if len(seen)<total:
+                raise RuntimeError("Archive feed returned duplicate or skipped articles")
+            return
+        if total is None and not next_link:
+            raise RuntimeError("Archive feed has no completeness evidence")
         time.sleep(1)
     raise RuntimeError("Archive feed exceeded bounded page limit; inventory incomplete")
 
