@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "artists": {
+    "obscura": {
+      "name": "Obscura",
+      "links": {
+        "website": {"url": "https://realmofobscura.com/", "evidence": ["https://realmofobscura.com/", "https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html"]},
+        "facebook": {"url": "https://www.facebook.com/RealmOfObscura/", "evidence": ["https://realmofobscura.com/obscura-visits-sheet-happens-toronto/"]},
+        "instagram": {"url": "https://www.instagram.com/realmofobscura/", "evidence": ["https://realmofobscura.com/obscura-visits-sheet-happens-toronto/"]},
+        "youtube": {"url": "https://www.youtube.com/user/RealmOfObscura", "evidence": ["https://realmofobscura.com/new-drum-playthrough/", "https://getonthestage.com/obscura-mortification-of-the-vulgar-sun-official-4k-music-video/"]},
+        "appleMusic": {"url": "https://music.apple.com/us/artist/obscura/42373693", "evidence": ["https://music.apple.com/us/artist/obscura/42373693", "https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html"]}
+      }
+    },
+    "sugar": {
+      "name": "Sugar",
+      "links": {
+        "website": {"url": "https://sugarcopperblue.com/", "evidence": ["https://sugarcopperblue.com/"]},
+        "youtube": {"url": "https://www.youtube.com/channel/UCfy-C9TYYPR7WWV4TQwszow", "evidence": ["https://sugarcopperblue.com/", "https://www.youtube.com/channel/UCfy-C9TYYPR7WWV4TQwszow"]}
+      }
+    }
+  }
+}

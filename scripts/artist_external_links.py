@@ -1,0 +1,392 @@
+"""Conservative artist-link enrichment. No MusicBrainz or social-platform API calls."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import re
+import time
+import unicodedata
+from urllib.parse import urlencode, urlsplit
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+
+PLATFORMS = ("website", "facebook", "instagram", "appleMusic", "youtube")
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+DIGITS = re.compile(r"[1-9][0-9]{0,19}\Z")
+QID = re.compile(r"Q[1-9][0-9]*\Z")
+MBID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\Z")
+HANDLE = re.compile(r"[A-Za-z0-9_.-]{1,100}\Z")
+RESERVED = {"share", "sharer", "search", "watch", "videos", "reels", "reel", "p", "explore", "accounts", "login", "about", "posts", "events", "groups", "pages", "redirect", "intent", "channel", "user", "c"}
+BLOCKED_SITE = {"facebook.com", "instagram.com", "youtube.com", "youtu.be", "music.apple.com", "apple.com", "wikipedia.org", "wikidata.org", "musicbrainz.org", "linktr.ee", "spotify.com"}
+PROPERTIES = {"website": "P856", "facebook": "P2013", "instagram": "P2003", "appleMusic": "P2850", "youtube": "P2397"}
+API = "https://www.wikidata.org/w/api.php"
+UA = "ElectricEyeArtistLinks/1.0 (https://www.electriceyerock.com/p/contact-us.html)"
+TODAY = datetime.now(timezone.utc).date()
+
+
+def normalized(value):
+    return " ".join(unicodedata.normalize("NFKC", str(value or "")).casefold().split())
+
+
+def apple_url(artist_id):
+    return "https://music.apple.com/artist/" + str(artist_id) if DIGITS.fullmatch(str(artist_id)) else None
+
+
+def safe_url(platform, value):
+    if not isinstance(value, str) or len(value) > 400 or any(ord(c) < 33 or ord(c) > 126 for c in value) or "\\" in value:
+        return None
+    try:
+        u = urlsplit(value)
+        host = u.hostname or ""
+        if u.scheme != "https" or u.username or u.password or u.port or u.query or u.fragment:
+            return None
+        if not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}", host):
+            return None
+    except ValueError:
+        return None
+    path = u.path.rstrip("/")
+    parts = path.split("/")[1:]
+    if platform == "website":
+        if any(host == x or host.endswith("." + x) for x in BLOCKED_SITE):
+            return None
+    elif platform in ("facebook", "instagram"):
+        base = platform + ".com"
+        if host not in {base, "www." + base} or len(parts) != 1 or not HANDLE.fullmatch(parts[0]) or parts[0].lower() in RESERVED:
+            return None
+    elif platform == "youtube":
+        if host not in {"youtube.com", "www.youtube.com"}:
+            return None
+        if len(parts) == 1 and parts[0].startswith("@") and HANDLE.fullmatch(parts[0][1:]):
+            pass
+        elif len(parts) == 2 and parts[0] == "channel" and re.fullmatch(r"UC[A-Za-z0-9_-]{22}", parts[1]):
+            pass
+        elif len(parts) == 2 and parts[0] in {"user", "c"} and HANDLE.fullmatch(parts[1]):
+            pass
+        else:
+            return None
+    elif platform == "appleMusic":
+        if host != "music.apple.com" or not re.fullmatch(r"/(?:[a-z]{2}/)?artist/(?:[^/]+/)?[1-9][0-9]{0,19}", path):
+            return None
+    else:
+        return None
+    return value
+
+
+def claim_values(entity, prop):
+    claims = entity.get("claims", {}).get(prop, [])
+    valid = [c for c in claims if c.get("rank") != "deprecated" and not c.get("qualifiers", {}).get("P582")]
+    preferred = [c for c in valid if c.get("rank") == "preferred"]
+    values = []
+    for c in preferred or valid:
+        v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+        if isinstance(v, str) and v not in values:
+            values.append(v)
+    return values
+
+
+def entity_names(entity):
+    return {normalized(v.get("value")) for v in entity.get("labels", {}).values()} | {
+        normalized(v.get("value")) for vals in entity.get("aliases", {}).values() for v in vals
+    }
+
+
+def eligible_entities(artist, entities, anchors):
+    names = {normalized(artist["canonicalName"]), *map(normalized, artist.get("aliases", []))}
+    exact = [e for e in entities if QID.fullmatch(str(e.get("id", ""))) and names & entity_names(e)]
+    matched = []
+    for e in exact:
+        # A name alone, even an apparently unique one, is never enough.
+        apple = set(claim_values(e, "P2850"))
+        mb = set(claim_values(e, "P434"))
+        websites = {safe_url("website", v) for v in claim_values(e, "P856")}
+        aid = anchors.get("apple")
+        mbid = anchors.get("musicbrainz")
+        site = anchors.get("website")
+        if aid and apple and aid not in apple:
+            continue
+        if mbid and mb and mbid not in mb:
+            continue
+        if (aid and aid in apple) or (mbid and mbid in mb) or (site and site.rstrip("/") in {v.rstrip("/") for v in websites if v}):
+            matched.append(e)
+    return exact, matched
+
+
+def wikidata_links(e):
+    result = {}
+    for platform, prop in PROPERTIES.items():
+        values = claim_values(e, prop)
+        urls = []
+        for v in values:
+            if platform == "website":
+                url = v
+            elif platform == "appleMusic":
+                url = apple_url(v)
+            elif platform == "youtube":
+                url = "https://www.youtube.com/channel/" + v
+            else:
+                url = "https://www." + platform + ".com/" + v
+            url = safe_url(platform, url)
+            if url and url not in urls:
+                urls.append(url)
+        # Multiple competing active identities must be reviewed, not guessed.
+        if len(urls) == 1:
+            result[platform] = urls[0]
+    return result
+
+
+class Wikidata:
+    def __init__(self):
+        self.last = 0.0
+
+    def request(self, **params):
+        params.update(format="json", formatversion=2, maxlag=5)
+        for attempt in range(3):
+            time.sleep(max(0, 0.8 - (time.monotonic() - self.last)))
+            self.last = time.monotonic()
+            req = Request(API + "?" + urlencode(params), headers={"User-Agent": UA, "Accept": "application/json"})
+            try:
+                with urlopen(req, timeout=25) as response:
+                    raw = response.read(8_000_001)
+                if len(raw) > 8_000_000:
+                    raise RuntimeError("Wikidata response too large")
+                data = json.loads(raw)
+                if "error" in data:
+                    if data["error"].get("code") in {"maxlag", "ratelimited"}:
+                        time.sleep(5 * (attempt + 1))
+                        continue
+                    raise RuntimeError("Wikidata error: " + str(data["error"].get("code")))
+                return data
+            except HTTPError as exc:
+                if exc.code not in {429, 500, 502, 503, 504}:
+                    raise
+                delay = exc.headers.get("Retry-After", "")
+                if delay.isdigit() and int(delay) > 60:
+                    raise RuntimeError("Wikidata requested a longer backoff") from exc
+                time.sleep(max(5 * (attempt + 1), int(delay) if delay.isdigit() else 0))
+        raise RuntimeError("Wikidata unavailable; leaving previous publication unchanged")
+
+    def candidates(self, name):
+        search = self.request(action="wbsearchentities", search=name, language="en", type="item", limit=12)
+        ids = [r["id"] for r in search.get("search", []) if QID.fullmatch(r.get("id", ""))]
+        if not ids:
+            return []
+        data = self.request(action="wbgetentities", ids="|".join(ids), props="labels|aliases|claims", languages="en|fr|de|es|it|nl", languagefallback=1)
+        return list(data.get("entities", {}).values())
+
+
+def verified_apple_payloads(artists, proof):
+    """Reuse only strong exact-subject catalogue evidence, never genre fallbacks."""
+    result = {}
+    for a in artists:
+        eligible = set(a.get("articleIds", []))
+        direct = set(a.get("reviewedArticleIds", [])) | set(a.get("concertReviewArchiveArticleIds", []))
+        editorial = defaultdict(set)
+        votes = defaultdict(set)
+        name = normalized(a["canonicalName"])
+        for pid in eligible:
+            if not DIGITS.fullmatch(str(pid)):
+                continue
+            path = proof / f"apple-payload-{pid}.js"
+            if not path.is_file() or path.stat().st_size > 3_000_000:
+                continue
+            try:
+                raw = path.read_text()
+                prefix = "window.__EE_APPLE_STATIC_PAYLOAD__="
+                if not raw.startswith(prefix):
+                    continue
+                payload = json.loads(raw[len(prefix):].strip().rstrip(";"))
+                identity = payload.get("identity", {})
+                subject = payload.get("subject", {})
+                if str(payload.get("postId")) != str(pid):
+                    continue
+                if identity.get("source") == "EDITORIAL_APPLE_RELEASE":
+                    ids = {str(v) for n, v in identity.get("artistIds", {}).items() if normalized(n) == name and DIGITS.fullmatch(str(v))}
+                    if len(ids) == 1 and name in {normalized(n) for n in subject.get("primaryArtists", [])}:
+                        aid = next(iter(ids))
+                        linked = identity.get("linkedAlbumIds", {})
+                        if any(str(i.get("stableId")) in linked and str(linked[str(i.get("stableId"))]) == aid
+                               and str(i.get("appleArtistId")) == aid and normalized(i.get("creator")) == name
+                               and i.get("recommendationProvenance") == "EDITORIAL_APPLE_RELEASE"
+                               for cat in payload.get("categories", []) for i in cat.get("items", []) if cat.get("category") == "LISTEN"):
+                            editorial[aid].add(str(pid))
+                if identity.get("level") != "HIGH" or pid not in direct:
+                    continue
+                if [normalized(v) for v in subject.get("primaryArtists", [])] != [name]:
+                    continue
+                aid = str(identity.get("artistId", ""))
+                if not DIGITS.fullmatch(aid):
+                    continue
+                owned = {str(i.get("stableId")) for cat in payload.get("categories", []) for i in cat.get("items", [])
+                         if cat.get("category") == "LISTEN" and i.get("relevanceTier") == "DIRECT"
+                         and i.get("recommendationProvenance") == "EXACT_SUBJECT" and normalized(i.get("creator")) == name
+                         and str(i.get("appleArtistId")) == aid and i.get("stableId")}
+                if len(owned) >= 2:
+                    votes[aid].add(str(pid))
+            except (ValueError, TypeError, AttributeError):
+                continue
+        # Two separate editorial articles are required; ambiguity is never inferred.
+        if len(editorial) == 1 and not (set(votes) - set(editorial)):
+            aid, pids = next(iter(editorial.items()))
+            result[a["slug"]] = (aid, sorted(pids))
+        elif not editorial and len(votes) == 1 and a.get("ambiguityClass") not in {"ambiguous", "common_word"}:
+            aid, pids = next(iter(votes.items()))
+            if len(pids) >= 2:
+                result[a["slug"]] = (aid, sorted(pids))
+    return result
+
+
+def entry_link(url, source, evidence, *, manual=False):
+    return {"url": url, "source": source, "evidence": evidence, "verifiedOn": TODAY.isoformat(),
+            "confidence": "verified" if manual else "corroborated"}
+
+
+def validate_registry(data):
+    if data.get("schemaVersion") != 1 or not isinstance(data.get("artists"), dict):
+        raise ValueError("Invalid registry")
+    for slug, record in data["artists"].items():
+        if not SLUG.fullmatch(slug) or not record.get("name"):
+            raise ValueError("Invalid artist")
+        for platform, link in record.get("links", {}).items():
+            if (not safe_url(platform, link.get("url")) or link.get("confidence") not in {"verified", "corroborated"}
+                    or not link.get("evidence") or not link.get("source") or not link.get("verifiedOn")):
+                raise ValueError("Invalid link: " + slug + "/" + platform)
+    return data
+
+
+def build(index, overrides, old, proof, *, client=None, limit=0):
+    artists = [a for a in index["artists"] if not a.get("hideFromArtistIndex") and SLUG.fullmatch(a["slug"])]
+    if not artists:
+        raise ValueError("Empty artist index")
+    prior = validate_registry(old)["artists"] if old else {}
+    manual = overrides.get("artists", {})
+    official = index.get("officialSites", {})
+    apple_evidence = verified_apple_payloads(artists, proof)
+    result = {}
+    due = []
+    for a in artists:
+        slug, name = a["slug"], a["canonicalName"]
+        m = manual.get(slug, {})
+        if m and m.get("name") != name:
+            raise ValueError("Manual identity name mismatch: " + slug)
+        old_record = prior.get(slug, {})
+        record = dict(old_record) if old_record.get("name") == name else {"name": name, "links": {}}
+        record["links"] = dict(record.get("links", {}))
+        anchors = {}
+        # The editorial identity is authoritative, not a homonymous catalogue candidate.
+        if a.get("appleIdentityConfidence") == "HIGH" and DIGITS.fullmatch(str(a.get("appleArtistId", ""))):
+            anchors["apple"] = str(a["appleArtistId"])
+            record["links"]["appleMusic"] = entry_link(apple_url(anchors["apple"]), "Electric Eye reviewed identity",
+                                                        a.get("identityEvidence") or ["Reviewed artist-index Apple identity"], manual=True)
+        elif slug in apple_evidence:
+            aid, pids = apple_evidence[slug]
+            anchors["apple"] = aid
+            record["links"].setdefault("appleMusic", entry_link(apple_url(aid), "Electric Eye exact Apple catalogue",
+                                                               ["Verified direct catalogue in article " + pid for pid in pids]))
+        elif record["links"].get("appleMusic", {}).get("confidence") == "verified":
+            # Never keep an old reviewed index ID after the identity was removed.
+            if record["links"]["appleMusic"].get("source") == "Electric Eye reviewed identity":
+                record["links"].pop("appleMusic")
+        if MBID.fullmatch(str(a.get("musicBrainzId", ""))) and a.get("identityEvidence"):
+            anchors["musicbrainz"] = a["musicBrainzId"]
+        web = safe_url("website", official.get(name))
+        if web:
+            anchors["website"] = web
+            record["links"]["website"] = entry_link(web, "Electric Eye reviewed website", [web], manual=True)
+        for platform, value in m.get("links", {}).items():
+            url = safe_url(platform, value["url"])
+            if not url or not value.get("evidence"):
+                raise ValueError("Invalid manual link: " + slug + "/" + platform)
+            record["links"][platform] = entry_link(url, "Editorial review", value["evidence"], manual=True)
+            if platform == "website":
+                anchors["website"] = url
+            if platform == "appleMusic":
+                aid = url.rstrip("/").rsplit("/", 1)[-1]
+                if anchors.get("apple") and anchors["apple"] != aid:
+                    raise ValueError("Manual Apple identity conflicts with reviewed index: " + slug)
+                anchors["apple"] = aid
+        previous_anchors = record.get("anchors", {})
+        if previous_anchors and any(previous_anchors.get(k) != anchors.get(k) for k in previous_anchors):
+            record["links"] = {p: v for p, v in record["links"].items() if v["source"] != "Wikidata"}
+            record.pop("checkedOn", None)
+            record.pop("wikidata", None)
+        record["anchors"] = anchors
+        result[slug] = record
+        if record.get("checkedOn", "") <= (TODAY - timedelta(days=120)).isoformat() or previous_anchors != anchors:
+            due.append((not bool(anchors), record.get("checkedOn", ""), slug, a))
+    for _, _, slug, artist in sorted(due)[:limit]:
+        if client is None:
+            break
+        record = result[slug]
+        exact, matches = eligible_entities(artist, client.candidates(artist["canonicalName"]), record["anchors"])
+        record["checkedOn"] = TODAY.isoformat()
+        record["candidates"] = [e["id"] for e in exact]
+        record["conflicts"] = []
+        if len(matches) != 1:
+            record["resolution"] = "ambiguous" if len(matches) > 1 or exact else "not_found"
+            continue
+        entity = matches[0]
+        if record.get("wikidata") and record["wikidata"] != entity["id"]:
+            record["resolution"] = "identity_conflict"
+            continue
+        record["wikidata"] = entity["id"]
+        record["resolution"] = "corroborated"
+        for platform, url in wikidata_links(entity).items():
+            previous = record["links"].get(platform)
+            if previous and previous["url"].rstrip("/") != url.rstrip("/"):
+                if not (platform == "appleMusic" and previous["url"].rsplit("/", 1)[-1] == url.rsplit("/", 1)[-1]):
+                    record["conflicts"].append(platform)
+                continue
+            if not previous:
+                record["links"][platform] = entry_link(url, "Wikidata", ["https://www.wikidata.org/wiki/" + entity["id"],
+                                                                      "Corroborated by existing artist identity anchor"])
+    return validate_registry({"schemaVersion": 1, "artists": result})
+
+
+def report(data):
+    rows = data["artists"]
+    counts = Counter(p for r in rows.values() for p in r["links"])
+    states = Counter(r.get("resolution", "not_checked") for r in rows.values())
+    lines = ["# Electric Eye artist external links", "", f"Indexed artists: **{len(rows)}**", "",
+             "| Link | Verified/corroborated |", "|---|---:|"]
+    lines += [f"| {p} | {counts[p]} |" for p in PLATFORMS]
+    lines += ["", f"Artists with at least one link: **{sum(bool(r['links']) for r in rows.values())}**",
+              "", "## Identity resolution", "", "| State | Artists |", "|---|---:|"]
+    lines += [f"| {k} | {v} |" for k, v in sorted(states.items())]
+    lines += ["", "## Review queue", "", "| Artist | Missing | Candidates | Conflicts |", "|---|---|---|---|"]
+    def esc(s):
+        return str(s).replace("|", "\\|").replace("\n", " ").replace("<", "&lt;").replace(">", "&gt;")
+    for slug, r in sorted(rows.items()):
+        missing = [p for p in PLATFORMS if p not in r["links"]]
+        if missing or r.get("conflicts"):
+            candidates = ", ".join(f"[{q}](https://www.wikidata.org/wiki/{q})" for q in r.get("candidates", []) if QID.fullmatch(q))
+            lines.append(f"| {esc(r['name'])} | {', '.join(missing)} | {candidates} | {', '.join(r.get('conflicts', []))} |")
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--proof", type=Path, required=True)
+    parser.add_argument("--previous", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--manual", type=Path, default=Path("concert_calendar/artist_external_link_overrides.json"))
+    parser.add_argument("--identity-overrides", type=Path, default=Path("concert_calendar/artist_identity_overrides.json"))
+    parser.add_argument("--limit", type=int, default=100)
+    args = parser.parse_args()
+    if not 0 <= args.limit <= 400:
+        parser.error("limit must be 0–400")
+    index = json.loads((args.proof / "artist-index.json").read_text())
+    index["officialSites"] = json.loads(args.identity_overrides.read_text()).get("officialSites", {})
+    manual = json.loads(args.manual.read_text())
+    old = json.loads(args.previous.read_text()) if args.previous.is_file() else None
+    data = build(index, manual, old, args.proof, client=Wikidata() if args.limit else None, limit=args.limit)
+    args.output.mkdir(parents=True, exist_ok=True)
+    (args.output / "artist-links.json").write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+    (args.output / "README.md").write_text(report(data))
+    print(report(data).split("## Review queue")[0])
+
+
+if __name__ == "__main__":
+    main()

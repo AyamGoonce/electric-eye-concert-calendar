@@ -1,0 +1,99 @@
+name: Update Electric Eye Artist External Links
+
+on:
+  push:
+    branches: [supersonic-scraper]
+    paths:
+      - ".github/workflows/update-artist-external-links.yml"
+      - "scripts/artist_external_links.py"
+      - "concert_calendar/artist_external_link_overrides.json"
+  schedule:
+    - cron: "43 1,7,13,19 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximum artist lookups (0 = local evidence only, max 400)"
+        required: false
+        default: "120"
+        type: string
+
+permissions:
+  contents: write
+
+# This job owns its own data-only branch. No calendar/Pages lock or deployment.
+concurrency:
+  group: electric-eye-artist-external-links
+  cancel-in-progress: false
+
+jobs:
+  enrich:
+    if: github.ref == 'refs/heads/supersonic-scraper'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LINK_BRANCH: artist-links-public
+      LOOKUP_LIMIT: ${{ github.event_name == 'push' && '30' || inputs.limit || '120' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Validate identity resolution and link policies
+        run: python -m unittest discover -s tests -p test_artist_external_links.py
+      - name: Read current published editorial identity and Apple evidence
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proof/artist-index.json
+            /proof/apple-payload-*.js
+      - name: Restore independent registry
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git init -b "$LINK_BRANCH" link-publication
+          git -C link-publication remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          set +e
+          git -C link-publication ls-remote --exit-code origin "refs/heads/$LINK_BRANCH"
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            git -C link-publication fetch --depth=1 origin "refs/heads/$LINK_BRANCH"
+            git -C link-publication checkout -B "$LINK_BRANCH" FETCH_HEAD
+          elif [ "$status" -ne 2 ]; then
+            exit "$status"
+          fi
+          test -s published/proof/artist-index.json
+      - name: Build candidate without changing live data
+        run: |
+          python scripts/artist_external_links.py --proof published/proof \
+            --previous link-publication/artist-links.json --output candidate --limit "$LOOKUP_LIMIT"
+          test -s candidate/artist-links.json
+          test -s candidate/README.md
+          sed '/^## Review queue/,$d' candidate/README.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish only independently owned registry and report
+        run: |
+          set -euo pipefail
+          cp candidate/artist-links.json candidate/README.md link-publication/
+          git -C link-publication config user.name "github-actions[bot]"
+          git -C link-publication config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C link-publication add -- artist-links.json README.md
+          if git -C link-publication diff --cached --quiet; then
+            echo "Registry unchanged" >> "$GITHUB_STEP_SUMMARY"
+          else
+            git -C link-publication commit -m "Publish validated artist external link registry"
+            git -C link-publication push origin "HEAD:refs/heads/$LINK_BRANCH"
+          fi
+          head=$(git -C link-publication rev-parse HEAD)
+          test "$(git -C link-publication ls-remote origin "refs/heads/$LINK_BRANCH" | cut -f1)" = "$head"
+          echo "[Artist links coverage](https://github.com/$GITHUB_REPOSITORY/tree/$LINK_BRANCH)" >> "$GITHUB_STEP_SUMMARY"
+          # Verify the exact immutable public bytes; branch raw URLs may be cached.
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 30 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$head/artist-links.json" -o hosted-links.json
+          cmp candidate/artist-links.json hosted-links.json
