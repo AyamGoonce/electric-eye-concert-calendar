@@ -39,6 +39,10 @@ TYPES = {
 }
 COUNTS = {"artist": 19, "l_artist_url": 9, "link": 11, "link_type": 16, "url": 5}
 NULL = r"\N"
+MEMBER_GUID = "5be4c609-9afa-4ea0-910b-12ffb71e3821"
+
+def candidate_name(value):
+    return normalized(value).replace("’", "'").replace("‘", "'")
 
 
 def apple_profile(value):
@@ -89,7 +93,11 @@ def audit_candidates(path):
     return result
 
 
-def extract(archive, names, ids, db):
+def extract(archive, names, ids, db, member_names=None):
+    counts = dict(COUNTS)
+    if member_names is not None:
+        counts["l_artist_artist"] = 9
+    names = {candidate_name(n) for n in names} | {candidate_name(n) for n in (member_names or set())}
     db.executescript("""
         PRAGMA journal_mode=OFF;
         PRAGMA synchronous=OFF;
@@ -97,7 +105,8 @@ def extract(archive, names, ids, db):
         PRAGMA max_page_count=524288;
         CREATE TABLE artist(id INTEGER PRIMARY KEY, mbid TEXT, name TEXT);
         CREATE TABLE edge(artist INTEGER, link INTEGER, url INTEGER);
-        CREATE TABLE link(id INTEGER PRIMARY KEY, type INTEGER);
+        CREATE TABLE link(id INTEGER PRIMARY KEY, type INTEGER, active INTEGER);
+        CREATE TABLE membership(member INTEGER, link INTEGER, band INTEGER);
         CREATE TABLE type(id INTEGER PRIMARY KEY, kind TEXT);
         CREATE TABLE url(id INTEGER PRIMARY KEY, value TEXT);
     """)
@@ -105,24 +114,25 @@ def extract(archive, names, ids, db):
     candidate_ids = set()
     link_ids = set()
     url_ids = set()
+    member_link_ids = set()
     with tarfile.open(archive, mode="r|bz2") as stream:
         for member in stream:
             name = member.name.removeprefix("./")
             if not name.startswith("mbdump/") or name.count("/") != 1:
                 continue
             table = name.split("/")[-1]
-            if table not in COUNTS:
+            if table not in counts:
                 continue
             if not member.isfile() or table in seen:
                 raise ValueError("Invalid core table: " + table)
             batch = []
-            target = {"l_artist_url": "edge", "link_type": "type"}.get(table, table)
+            target = {"l_artist_url": "edge", "l_artist_artist": "membership", "link_type": "type"}.get(table, table)
             for raw in stream.extractfile(member):
                 row = raw.decode("utf-8").rstrip("\n").split("\t")
-                if len(row) != COUNTS[table]:
+                if len(row) != counts[table]:
                     raise ValueError(f"Unexpected MusicBrainz {table} table schema: {len(row)} columns")
                 if table == "artist":
-                    if normalized(row[2]) not in names and row[1] not in ids:
+                    if candidate_name(row[2]) not in names and row[1] not in ids:
                         continue
                     item = (int(row[0]), row[1], row[2])
                     candidate_ids.add(item[0])
@@ -132,16 +142,27 @@ def extract(archive, names, ids, db):
                         continue
                     link_ids.add(item[1])
                     url_ids.add(item[2])
-                elif table == "link":
-                    if row[10] != "f" or any(v != NULL for v in row[5:8]):
+                elif table == "l_artist_artist":
+                    item = (int(row[2]), int(row[1]), int(row[3]))
+                    if "artist" in seen and (item[0] not in candidate_ids or item[2] not in candidate_ids):
                         continue
-                    item = (int(row[0]), int(row[1]))
-                    if "l_artist_url" in seen and item[0] not in link_ids:
+                    member_link_ids.add(item[1])
+                elif table == "link":
+                    active = row[10] == "f" and all(v == NULL for v in row[5:8])
+                    if not active and member_names is None:
+                        continue
+                    item = (int(row[0]), int(row[1]), int(active))
+                    if "l_artist_url" in seen and (member_names is None or "l_artist_artist" in seen) and item[0] not in link_ids and item[0] not in member_link_ids:
                         continue
                 elif table == "link_type":
-                    if row[4:6] != ["artist", "url"] or row[12] != "f":
+                    if row[12] != "f":
                         continue
-                    kind = TYPES.get(row[3])
+                    if row[4:6] == ["artist", "artist"] and row[3] == MEMBER_GUID and member_names is not None:
+                        kind = "member"
+                    elif row[4:6] == ["artist", "url"]:
+                        kind = TYPES.get(row[3])
+                    else:
+                        continue
                     if not kind:
                         continue
                     item = (int(row[0]), kind)
@@ -161,10 +182,10 @@ def extract(archive, names, ids, db):
             db.commit()
             seen.add(table)
             print("Extracted CC0 table", table, flush=True)
-            if set(COUNTS) == seen:
+            if set(counts) == seen:
                 break
-    if seen != set(COUNTS):
-        raise ValueError("Missing MusicBrainz core tables: " + ", ".join(sorted(set(COUNTS) - seen)))
+    if seen != set(counts):
+        raise ValueError("Missing MusicBrainz core tables: " + ", ".join(sorted(set(counts) - seen)))
     if not db.execute("SELECT COUNT(*) FROM type").fetchone()[0]:
         raise ValueError("No recognized MusicBrainz relation types")
     result = defaultdict(lambda: {"links": defaultdict(set), "qid": set()})
@@ -172,21 +193,38 @@ def extract(archive, names, ids, db):
         SELECT artist.mbid, artist.name, type.kind, url.value
         FROM artist JOIN edge ON edge.artist=artist.id JOIN link ON link.id=edge.link
         JOIN type ON type.id=link.type JOIN url ON url.id=edge.url
+        WHERE link.active=1
     """):
         if not MBID.fullmatch(mbid):
             continue
         row = result[mbid]
         row["name"] = name
         add_relation(row, kind, value)
+    if member_names is not None:
+        for mbid, band_name, member_id, member_name in db.execute("""
+            SELECT band.mbid, band.name, person.mbid, person.name
+            FROM membership JOIN artist band ON band.id=membership.band
+            JOIN artist person ON person.id=membership.member
+            JOIN link ON link.id=membership.link JOIN type ON type.id=link.type
+            WHERE type.kind='member'
+        """):
+            if MBID.fullmatch(mbid) and MBID.fullmatch(member_id):
+                row = result[mbid]
+                row["name"] = band_name
+                row.setdefault("members", {}).setdefault(candidate_name(member_name), set()).add(member_id)
     return result
 
 
 def enrich(registry, index, candidates, snapshot):
     by_name = defaultdict(list)
     for mbid, c in candidates.items():
-        by_name[normalized(c["name"])].append((mbid, c))
+        by_name[candidate_name(c["name"])].append((mbid, c))
     artists = {a["slug"]: a for a in index["artists"]}
     apple_owners = defaultdict(set)
+    apple_mbid_owners = defaultdict(set)
+    for mbid,c in candidates.items():
+        for url in c["links"].get("appleMusic", set()):
+            apple_mbid_owners[url.rstrip("/").rsplit("/",1)[-1]].add(mbid)
     for slug, record in registry["artists"].items():
         if aid := record.get("anchors", {}).get("apple"):
             apple_owners[aid].add(slug)
@@ -194,7 +232,7 @@ def enrich(registry, index, candidates, snapshot):
         a = artists.get(slug)
         if not a or a["canonicalName"] != record["name"]:
             continue
-        names = {normalized(a["canonicalName"]), *map(normalized, a.get("aliases", []))}
+        names = {candidate_name(a["canonicalName"]), *map(candidate_name, a.get("aliases", []))}
         anchor = record.get("anchors", {})
         options = {}
         for name in names:
@@ -202,6 +240,9 @@ def enrich(registry, index, candidates, snapshot):
         explicit = anchor.get("musicbrainz") or record.get("musicbrainz")
         if explicit in candidates:
             options[explicit] = candidates[explicit]
+        editorial_members = {candidate_name(n) for n in [*a.get("members", []), *a.get("formerMembers", [])] if n}
+        if not a.get("identityEvidence"):
+            editorial_members = set()
         matches = []
         for mbid, c in options.items():
             aids = {v.rstrip("/").rsplit("/", 1)[-1] for v in c["links"].get("appleMusic", set())}
@@ -212,20 +253,33 @@ def enrich(registry, index, candidates, snapshot):
                 continue
             if record.get("wikidata") and c["qid"] and record["wikidata"] not in c["qid"]:
                 continue
+            if anchor.get("website") and sites and anchor["website"].rstrip("/") not in sites:
+                continue
+            members = sorted(n for n in editorial_members & c.get("members", {}).keys()
+                             if len(c["members"][n]) == 1)
+            member_ids = {next(iter(c["members"][n])) for n in members}
+            member_match = len(member_ids) >= 2 and len(members) >= 2
+            # A member-based anchor is independent of name, but cannot override existing conflicting IDs.
             if ((anchor.get("apple") in aids and apple_owners[anchor["apple"]] == {slug}) or explicit == mbid
-                    or anchor.get("website", "").rstrip("/") in sites or record.get("wikidata") in c["qid"]):
-                matches.append((mbid, c))
+                    or anchor.get("website", "").rstrip("/") in sites or record.get("wikidata") in c["qid"] or member_match):
+                matches.append((mbid, c, members if member_match else []))
         if len(matches) != 1:
             continue
-        mbid, c = matches[0]
+        mbid, c, members = matches[0]
         if record.get("musicbrainz") and record["musicbrainz"] != mbid:
             record["musicbrainzConflict"] = True
             continue
         record["musicbrainz"] = mbid
+        if members:
+            record["musicbrainzMemberEvidence"] = members
         for platform, values in c["links"].items():
             if len(values) != 1:
                 continue
             url = next(iter(values))
+            if platform == "appleMusic" and platform not in record["links"]:
+                aid = url.rstrip("/").rsplit("/",1)[-1]
+                if apple_owners.get(aid, set()) - {slug} or apple_mbid_owners[aid] != {mbid}:
+                    continue
             if platform in record["links"]:
                 if record["links"][platform]["url"].rstrip("/") != url.rstrip("/"):
                     if platform == "appleMusic" and record["links"][platform]["url"].rsplit("/", 1)[-1] == url.rsplit("/", 1)[-1]:
@@ -236,7 +290,7 @@ def enrich(registry, index, candidates, snapshot):
                 continue
             record["links"][platform] = entry_link(url, "MusicBrainz CC0 core snapshot",
                 ["https://musicbrainz.org/artist/" + mbid, "Official core data snapshot " + snapshot,
-                 "Corroborated with existing Electric Eye identity"])
+                 "Corroborated with existing Electric Eye identity", *["Reviewed band member: " + name for name in members]])
     return validate_registry(registry)
 
 
@@ -252,7 +306,8 @@ def main():
     args = parser.parse_args()
     registry = validate_registry(json.loads(args.registry.read_text()))
     index = json.loads(args.index.read_text())
-    names = {normalized(n) for a in index["artists"] for n in [a["canonicalName"], *a.get("aliases", [])]}
+    names = {candidate_name(n) for a in index["artists"] for n in [a["canonicalName"], *a.get("aliases", [])]}
+    member_names = {candidate_name(n) for a in index["artists"] if a.get("identityEvidence") for n in [*a.get("members", []), *a.get("formerMembers", [])] if n}
     ids = {r["anchors"]["musicbrainz"] for r in registry["artists"].values() if r.get("anchors", {}).get("musicbrainz")}
     ids.update(r["musicbrainz"] for r in registry["artists"].values() if r.get("musicbrainz"))
     if args.audit:
@@ -262,7 +317,7 @@ def main():
         with tempfile.TemporaryDirectory() as d:
             db = sqlite3.connect(Path(d) / "core.sqlite")
             try:
-                candidates = extract(args.archive, names, ids, db)
+                candidates = extract(args.archive, names, ids, db, member_names)
                 result = enrich(registry, index, candidates, args.snapshot)
             finally:
                 db.close()
