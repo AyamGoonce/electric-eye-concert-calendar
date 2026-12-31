@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
 
+from concert_calendar.artist_billings import load_artist_identity_evidence, load_billing_reviews
 from concert_calendar.deduplication import deduplicate_events
 from concert_calendar.event_state import parse_timestamp, utc_iso
 from concert_calendar.geography import is_ile_de_france_event, normalize_event_geography
@@ -183,13 +184,35 @@ def write_source_state(path: Path, state: dict) -> str:
     return hashlib.sha256(body).hexdigest()
 
 
-def _independent_same_venue_match(fresh: ConcertEvent, retained: ConcertEvent, source: str) -> bool:
+def _retention_deduplicator():
+    """Reuse the reviewed input files within one retention scan only.
+
+    Each comparison still runs the full deduplication pipeline on its own
+    event copies; only the static reviewed evidence is loaded once.
+    """
+    context = None
+
+    def compare(events):
+        nonlocal context
+        if context is None:
+            context = {
+                "billing_reviews": load_billing_reviews(),
+                "billing_identity_catalog": load_artist_identity_evidence(),
+            }
+        return deduplicate_events(events, **context)
+
+    return compare
+
+
+def _independent_same_venue_match(
+    fresh: ConcertEvent, retained: ConcertEvent, source: str, *, deduplicate=None,
+) -> bool:
     """Only corroborate the same performance, not a superseded venue move."""
     return (
         source not in (fresh.source_names or [])
         and fresh.date[:10] == retained.date[:10]
         and normalize_venue_key(fresh.venue) == normalize_venue_key(retained.venue)
-        and len(deduplicate_events([deepcopy(fresh), deepcopy(retained)])) == 1
+        and len((deduplicate or deduplicate_events)([deepcopy(fresh), deepcopy(retained)])) == 1
     )
 
 
@@ -207,6 +230,7 @@ def hydrate_failed_sources(
     now = now.astimezone(timezone.utc)
     today = now.astimezone(PARIS).date()
     restored = []
+    deduplicate = _retention_deduplicator()
     healthy_by_date = defaultdict(list)
     fresh_by_source = defaultdict(list)
     for fresh in healthy_events:
@@ -294,7 +318,7 @@ def hydrate_failed_sources(
             matching_fresh = [
                 fresh
                 for fresh in healthy_by_date[retained.date[:10]]
-                if len(deduplicate_events([
+                if len(deduplicate([
                     deepcopy(fresh), deepcopy(retained),
                 ])) == 1
             ]
@@ -318,7 +342,7 @@ def hydrate_failed_sources(
                 # Several independent cards are fine only when all of them
                 # strictly deduplicate as a single show together. Other dates,
                 # venues and separate sets cannot acquire this identity hint.
-                one_show = bool(corroborated) and len(deduplicate_events([
+                one_show = bool(corroborated) and len(deduplicate([
                     deepcopy(retained), *(deepcopy(fresh) for fresh in corroborated)
                 ])) == 1
                 if one_show and prior_key:
@@ -335,7 +359,7 @@ def hydrate_failed_sources(
                     health["status"] == "partial"
                     and any(name in (fresh.source_names or []) for fresh in matching_fresh)
                 ) or any(
-                    _independent_same_venue_match(fresh, retained, name)
+                    _independent_same_venue_match(fresh, retained, name, deduplicate=deduplicate)
                     for fresh in matching_fresh
                 ):
                     # Keep the failed source's corroborated safety net, but
@@ -415,6 +439,7 @@ def validate_retained_identities(
 ) -> None:
     """Ensure replay did not silently mint a route or reset NEW state."""
 
+    deduplicate = _retention_deduplicator()
     current_by_public_id = {
         getattr(event, "_public_id", None): event for event in events
     }
@@ -461,7 +486,7 @@ def validate_retained_identities(
                         f"Malformed retained {source} event for {public_id}"
                     ) from exc
                 if any(
-                    _independent_same_venue_match(fresh, retained, source)
+                    _independent_same_venue_match(fresh, retained, source, deduplicate=deduplicate)
                     for fresh in events
                 ):
                     continue

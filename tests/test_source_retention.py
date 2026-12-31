@@ -307,14 +307,23 @@ class SourceRetentionTests(unittest.TestCase):
             for row in published_rows
         }
 
-        rows, report = run([
-            scraper(
-                venue,
-                inventory(25, prefix="Zenith", venue=venue),
-                load_path="fallback",
-                fallback_source="Live Nation",
-            )
-        ], prior, now=NOW + timedelta(hours=6))
+        from concert_calendar import source_retention
+        with (
+            patch.object(source_retention, "load_billing_reviews",
+                         wraps=source_retention.load_billing_reviews) as reviews,
+            patch.object(source_retention, "load_artist_identity_evidence",
+                         wraps=source_retention.load_artist_identity_evidence) as identities,
+        ):
+            rows, report = run([
+                scraper(
+                    venue,
+                    inventory(25, prefix="Zenith", venue=venue),
+                    load_path="fallback",
+                    fallback_source="Live Nation",
+                )
+            ], prior, now=NOW + timedelta(hours=6))
+        reviews.assert_called_once_with()
+        identities.assert_called_once_with()
         candidate_state = reconcile_state(
             rows,
             published_state,

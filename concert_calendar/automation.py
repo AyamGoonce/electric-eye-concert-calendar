@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, replace
 from datetime import date, datetime, timezone
 import hashlib
@@ -1429,8 +1430,13 @@ def verify_hosted(args) -> int:
     pointer_url = args.base_url.rstrip("/") + "/calendar-current.js"
     deadline = time.monotonic() + args.timeout
     last_error = None
+    started = time.monotonic()
+    attempt = 0
 
     while time.monotonic() < deadline:
+        attempt += 1
+        attempt_started = time.monotonic()
+        stage = "calendar pointer propagation"
         try:
             pointer_body, pointer_type = fetch(pointer_url + f"?verify={args.sha256[:16]}")
             match = POINTER_PATTERN.search(pointer_body.decode("utf-8"))
@@ -1439,6 +1445,11 @@ def verify_hosted(args) -> int:
             manifest = json.loads(match.group(1))
             if manifest.get("sha256") != args.sha256:
                 raise ProductionValidationError("Hosted pointer has not propagated")
+            print(
+                f"HOSTED VERIFY | attempt={attempt} | pointer=ready "
+                f"| elapsed={time.monotonic() - started:.2f}s", flush=True,
+            )
+            stage = "calendar data and state"
             data_url = args.base_url.rstrip("/") + "/" + manifest["data"]
             data_body, data_type = fetch(data_url + f"?verify={args.sha256[:16]}")
             if hashlib.sha256(data_body).hexdigest() != args.sha256:
@@ -1471,39 +1482,36 @@ def verify_hosted(args) -> int:
                 validate_source_state(json.loads(source_state_body))
             except (SourceStateError, UnicodeError, json.JSONDecodeError) as error:
                 raise ProductionValidationError("Hosted source state is invalid") from error
-            for stable in (
-                "calendar-renderer.js",
-                "calendar.css",
-                "venues-renderer.js",
-                "venues.css",
-                "venue-sidebar.js",
-                "venue-sidebar.css",
-                "genres-renderer.js",
-                "genres.css",
-            ):
-                body, content_type = fetch(
-                    args.base_url.rstrip("/") + "/" + stable + f"?verify={args.sha256[:16]}"
-                )
-                if not body or not any(
-                    value in content_type for value in ("javascript", "css")
-                ):
-                    raise ProductionValidationError(f"Hosted {stable} is invalid")
-            for stable in (
+            stage = "stable assets and index pointers"
+            stable_started = time.monotonic()
+            stable_assets = (
+                "calendar-renderer.js", "calendar.css", "venues-renderer.js",
+                "venues.css", "venue-sidebar.js", "venue-sidebar.css",
+                "genres-renderer.js", "genres.css",
                 "electric-eye-artist-lookup.js", "electric-eye-content-current.js",
                 "artist-page.js", "artist-page.css", "artist-autolinker.js", "artist.html",
-                "coverage-page.js", "coverage.html",
-                "archive-index.js", "archive-index.css",
-            ):
-                body, content_type = fetch(
-                    args.base_url.rstrip("/") + "/" + stable + f"?verify={args.sha256[:16]}"
-                )
+                "coverage-page.js", "coverage.html", "archive-index.js", "archive-index.css",
+            )
+            # These assets are independent once the expected calendar pointer
+            # has propagated. Keep concurrency bounded and validate every response.
+            base = args.base_url.rstrip("/") + "/"
+            suffix = f"?verify={args.sha256[:16]}"
+            names = (*stable_assets, "genre-current.js", "venue-current.js")
+            with ThreadPoolExecutor(max_workers=4) as executor:
+                responses = dict(zip(
+                    names, executor.map(lambda name: fetch(base + name + suffix), names)
+                ))
+            for stable in stable_assets:
+                body, content_type = responses[stable]
                 expected_types = ("html",) if stable.endswith(".html") else ("javascript", "css")
                 if not body or not any(value in content_type for value in expected_types):
                     raise ProductionValidationError(f"Hosted {stable} is invalid")
-            genre_pointer_body, genre_pointer_type = fetch(
-                args.base_url.rstrip("/") + "/genre-current.js"
-                + f"?verify={args.sha256[:16]}"
+            print(
+                f"HOSTED VERIFY | attempt={attempt} | stable_assets={len(stable_assets)} "
+                f"| elapsed={time.monotonic() - stable_started:.2f}s", flush=True,
             )
+            stage = "genre, content and venue data"
+            genre_pointer_body, genre_pointer_type = responses["genre-current.js"]
 
             if "javascript" not in genre_pointer_type:
                 raise ProductionValidationError(
@@ -1541,10 +1549,7 @@ def verify_hosted(args) -> int:
                     "Hosted genre data is invalid"
                 )
 
-            content_pointer_body, _ = fetch(
-                args.base_url.rstrip("/") + "/electric-eye-content-current.js"
-                + f"?verify={args.sha256[:16]}"
-            )
+            content_pointer_body, _ = responses["electric-eye-content-current.js"]
             content_match = re.search(
                 rb"ElectricEyeContentManifest=Object\.freeze\((\{.*?\})\)",
                 content_pointer_body,
@@ -1561,10 +1566,7 @@ def verify_hosted(args) -> int:
                 or "javascript" not in content_type
             ):
                 raise ProductionValidationError("Hosted content index is invalid")
-            venue_pointer_body, venue_pointer_type = fetch(
-                args.base_url.rstrip("/") + "/venue-current.js"
-                + f"?verify={args.sha256[:16]}"
-            )
+            venue_pointer_body, venue_pointer_type = responses["venue-current.js"]
             venue_match = POINTER_PATTERN.search(
                 venue_pointer_body.decode("utf-8")
             )
@@ -1593,11 +1595,17 @@ def verify_hosted(args) -> int:
 
             print(
                 f"Hosted publication verified: {manifest['count']} events, "
-                f"SHA-256 {args.sha256}"
+                f"SHA-256 {args.sha256} | attempts={attempt} "
+                f"| elapsed={time.monotonic() - started:.2f}s", flush=True,
             )
             return 0
         except Exception as error:
             last_error = error
+            print(
+                f"HOSTED VERIFY | attempt={attempt} | stage={stage} "
+                f"| elapsed={time.monotonic() - attempt_started:.2f}s "
+                f"| retry={error}", flush=True,
+            )
             time.sleep(15)
 
     raise ProductionValidationError(

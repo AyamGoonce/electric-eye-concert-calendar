@@ -159,8 +159,18 @@ class EtoilesRestTests(TestCase):
         session = Mock()
         session.get.side_effect = self._load_responses()
 
-        with patch("concert_calendar.scrapers.etoiles.requests.Session", return_value=session):
-            events = etoiles.load_events(today=date(2026, 9, 23))
+        with TemporaryDirectory() as directory:
+            default_cache = Path(directory) / "restored-production-cache.json"
+            sentinel = '{"sentinel": "restored cache must remain unchanged"}'
+            default_cache.write_text(sentinel, encoding="utf-8")
+            with (
+                patch.object(etoiles, "DETAIL_CACHE_PATH", default_cache),
+                patch("concert_calendar.scrapers.etoiles.requests.Session", return_value=session),
+            ):
+                events = etoiles.load_events(
+                    today=date(2026, 9, 23), cache_path=Path(directory) / "fixture-cache.json"
+                )
+            self.assertEqual(sentinel, default_cache.read_text(encoding="utf-8"))
 
         rows = [(event.date, event.headliner) for event in events]
         self.assertEqual([
@@ -216,8 +226,12 @@ class EtoilesRestTests(TestCase):
             ], headers={"X-WP-TotalPages": "1", "X-WP-Total": "2"}),
             response(text=detail("BOUNDARY", "2 oct.", "19:00", ("Ven 2 oct",))),
         ]
-        with patch.object(etoiles.requests, "Session", return_value=session):
-            events = etoiles.load_events(today=date(2026, 9, 23))
+        with TemporaryDirectory() as directory, patch.object(
+            etoiles.requests, "Session", return_value=session
+        ):
+            events = etoiles.load_events(
+                today=date(2026, 9, 23), cache_path=Path(directory) / "fixture-cache.json"
+            )
         self.assertEqual(["BOUNDARY"], [event.headliner for event in events])
         self.assertNotIn("https://www.etoiles.paris/evenement/old/",
                          [call.args[0] for call in session.get.call_args_list])

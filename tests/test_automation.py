@@ -239,11 +239,25 @@ class AutomationValidationTests(unittest.TestCase):
                 return body, kind
 
             args = type("Args", (), {"base_url": base, "sha256": digest, "timeout": .1})()
-            with patch.object(automation, "fetch", side_effect=fetch):
+            with patch.object(automation, "fetch", side_effect=fetch) as hosted_fetch:
                 self.assertEqual(0, verify_hosted(args))
+            paths = [call.args[0].split("?", 1)[0] for call in hosted_fetch.call_args_list]
+            self.assertEqual(1, paths.count(base + "/electric-eye-content-current.js"))
+            for name in ("artist-page.css", "genre-current.js", "venue-current.js"):
+                self.assertIn(base + "/" + name, paths)
+
+            # A concurrent request must not bypass stable-asset validation.
+            (generated / "artist-page.css").write_bytes(b"")
+            with patch.object(automation, "fetch", side_effect=fetch), \
+                 patch.object(automation.time, "sleep", return_value=None), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(ProductionValidationError, "artist-page.css"):
+                    verify_hosted(args)
+            (generated / "artist-page.css").write_text("artist-page.css", encoding="utf-8")
             (generated / SOURCE_STATE_FILENAME).write_text("{}", encoding="utf-8")
             with patch.object(automation, "fetch", side_effect=fetch), \
-                 patch.object(automation.time, "sleep", return_value=None):
+                 patch.object(automation.time, "sleep", return_value=None), \
+                 contextlib.redirect_stdout(io.StringIO()):
                 with self.assertRaisesRegex(ProductionValidationError, "source state"):
                     verify_hosted(args)
 

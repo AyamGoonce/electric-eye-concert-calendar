@@ -53,7 +53,7 @@ jobs:
             module="${module//\//.}"
             tests+=("$module")
           done
-          python -m unittest "${tests[@]}"
+          python -u -m unittest --durations 20 "${tests[@]}"
 
       - name: Run artist auto-linker regression
-        run: node --test tests/artist_autolinker.test.js
+        run: node --test tests/artist_autolinker.test.js tests/test-artist-social.cjs
