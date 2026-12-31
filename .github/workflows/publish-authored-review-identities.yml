@@ -1,0 +1,126 @@
+name: Publish Verified Authored Album Review Identities
+on:
+  workflow_dispatch:
+  push:
+    branches: [supersonic-scraper]
+    paths:
+      - ".github/workflows/publish-authored-review-identities.yml"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: electric-eye-artist-external-links
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Run regression tests
+        run: |
+          python -m unittest discover -s tests -p 'test_artist_*links.py'
+          python -m unittest discover -s tests -p test_artist_review_title_anchors.py -v
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proof/artist-index.json
+            /proof/electric-eye-content-current.js
+            /proof/electric-eye-content.*.js
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: artist-links-public
+          path: registry
+          persist-credentials: false
+      - name: Restore exact review and typed MusicBrainz preview artifacts
+        run: |
+          gh run download 53045316273 --name authored-review-identity-preview --dir review
+          gh run download 53034524597 --name musicbrainz-identity-audit --dir audit
+      - name: Verify artist-ID metadata and build additive candidate
+        run: |
+          set -euo pipefail
+          python scripts/artist_review_title_anchors.py --proof published/proof --registry registry/artist-links.json --preview review/release-corroboration-preview.json --output candidate
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, copy
+          from pathlib import Path
+          from scripts.artist_external_links import validate_registry, report
+          from scripts.artist_review_title_anchors import retained_review_evidence, SOURCE
+          from scripts.artist_external_links import editorial_direct_articles
+          from scripts.artist_musicbrainz_core import enrich, audit_candidates
+          old=validate_registry(json.load(open("registry/artist-links.json")))["artists"]
+          base=validate_registry(json.load(open("candidate/artist-links.json")))
+          new_slugs={s for s,r in base["artists"].items() if not old[s]["links"] and r["links"]}
+          idx=json.load(open("published/proof/artist-index.json"))
+          enriched=enrich(copy.deepcopy(base),idx,audit_candidates(Path("audit/audit.json")),"20261230-002619")
+          for s in new_slugs:
+              base["artists"][s]=enriched["artists"][s]
+          new=base["artists"]
+          authored=editorial_direct_articles(Path("published/proof"))
+          assert set(old)==set(new)
+          for s,r in old.items():
+              n=new[s]
+              assert r["name"]==n["name"]
+              assert all(n["links"].get(p)==v for p,v in r["links"].items())
+              if s not in new_slugs:
+                  assert n==r
+              else:
+                  assert not r["links"] and not r.get("anchors") and n["links"]["appleMusic"]["source"]==SOURCE
+                  assert retained_review_evidence(s,n,authored)
+                  for p,v in n["links"].items():
+                      assert p=="appleMusic" or (v["source"]=="MusicBrainz CC0 core snapshot" and n.get("musicbrainz"))
+          Path("candidate/artist-links.json").write_text(json.dumps(base,ensure_ascii=False,indent=2))
+          Path("candidate/README.md").write_text(report(base))
+          assert "at=1010lScn" in Path("candidate/README.md").read_text()
+          print(open("candidate/review-anchor-stats.json").read())
+          print("New linked artists:",len(new_slugs))
+          print("New links:",sum(len(new[s]["links"])-len(r["links"]) for s,r in old.items()))
+          print("Existing links overwritten: 0")
+          PY
+          git -C registry rev-parse HEAD > candidate/base-sha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-authored-review-id-candidate
+          path: candidate/
+          if-no-files-found: error
+  publish:
+    needs: preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: artist-links-public
+          path: registry
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-authored-review-id-candidate
+          path: candidate
+      - name: Publish only validated additive changes
+        run: |
+          set -euo pipefail
+          test "$(git -C registry rev-parse HEAD)" = "$(cat candidate/base-sha)"
+          cp candidate/artist-links.json candidate/README.md registry/
+          git -C registry config user.name "github-actions[bot]"
+          git -C registry config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C registry add artist-links.json README.md
+          if ! git -C registry diff --cached --quiet; then
+            git -C registry commit -m "Publish exact authored review artist IDs and corroborated profiles"
+            git -C registry push origin HEAD:refs/heads/artist-links-public
+          fi
+          head=$(git -C registry rev-parse HEAD)
+          test "$(git -C registry ls-remote origin refs/heads/artist-links-public | cut -f1)" = "$head"
+          echo "Published registry commit: $head" >> "$GITHUB_STEP_SUMMARY"
