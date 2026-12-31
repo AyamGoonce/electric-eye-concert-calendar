@@ -136,9 +136,50 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/166566",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "url": "https://a-ha.com",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q156305",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/officialaha",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q156305",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/officialaha",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q156305",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCeEi1My3KTXHT0SG1JkR9gA",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q156305",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "A-Ha"
+      "name": "A-Ha",
+      "wikidata": "Q156305"
     },
     "a-perfect-circle": {
       "anchors": {},
@@ -789,9 +830,30 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/393703",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/AliceCooper",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q332032",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCJQa4Ah9-Qf36bl1JhkAaYA",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q332032",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Alice Cooper"
+      "name": "Alice Cooper",
+      "wikidata": "Q332032"
     },
     "alicia-witt": {
       "anchors": {
@@ -1475,9 +1537,40 @@
           "source": "Electric Eye authored Apple album embed",
           "url": "https://music.apple.com/artist/268152253",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/annekevangiersbergenofficial",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q234019",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/annekeannique",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q234019",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCm_94rBrpfStzau3yI3MrYA",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q234019",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Anneke Van Giersbergen"
+      "name": "Anneke Van Giersbergen",
+      "wikidata": "Q234019"
     },
     "anthrax": {
       "anchors": {
@@ -6057,9 +6150,20 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/14746431",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/d.landafterdark",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1151246",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "D-A-D"
+      "name": "D-A-D",
+      "wikidata": "Q1151246"
     },
     "d-k-harrell": {
       "anchors": {},
@@ -8346,9 +8450,40 @@
           "source": "Electric Eye authored Apple album embed",
           "url": "https://music.apple.com/artist/67927",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "url": "https://www.eagleeyecherry.com",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q435398",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/EagleEyeCherryofficial",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q435398",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/eagle_eyecherry",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q435398",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Eagle Eye Cherry"
+      "name": "Eagle Eye Cherry",
+      "wikidata": "Q435398"
     },
     "eagles-of-death-metal": {
       "anchors": {
@@ -16306,9 +16441,40 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/120376453",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/LivKristineOfficial",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q236103",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/liv_kristine_official",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q236103",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCDbJi6ii0Id-7F6aqF7mzSA",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q236103",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Liv Kristine"
+      "name": "Liv Kristine",
+      "wikidata": "Q236103"
     },
     "lloyd-cole": {
       "anchors": {
@@ -17177,9 +17343,40 @@
           "source": "Electric Eye authored Apple album embed",
           "url": "https://music.apple.com/artist/251375",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/MarilynManson",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q186327",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/marilynmanson",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q186327",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCbirjI1K3MGu0-Y1gTBNR5w",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q186327",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Marilyn Manson"
+      "name": "Marilyn Manson",
+      "wikidata": "Q186327"
     },
     "marvin-gaye": {
       "anchors": {},
@@ -18639,9 +18836,40 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/40582828",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/officialmorbidangelpage",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q309001",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/morbidangelband",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q309001",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCUDMrCf1SbVEIt4Ee6TE-2w",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q309001",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Morbid Angel"
+      "name": "Morbid Angel",
+      "wikidata": "Q309001"
     },
     "morcheeba": {
       "anchors": {},
@@ -20698,9 +20926,30 @@
           "source": "Electric Eye authored Apple album embed",
           "url": "https://music.apple.com/artist/116622",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/official.ubu",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1500073",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/pereubuofficial",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1500073",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Pere Ubu"
+      "name": "Pere Ubu",
+      "wikidata": "Q1500073"
     },
     "pestilence": {
       "anchors": {
@@ -22683,9 +22932,40 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/809772445",
           "verifiedOn": "2026-12-31"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/RoyalBloodUK",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q16632343",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/royalblooduk",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q16632343",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCNkhZlHm1ccjIcDyt7W1Opg",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q16632343",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Royal Blood"
+      "name": "Royal Blood",
+      "wikidata": "Q16632343"
     },
     "royal-trux": {
       "anchors": {
@@ -23619,9 +23899,30 @@
           "source": "Electric Eye authored Apple album embed",
           "url": "https://music.apple.com/artist/527938",
           "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/shonenknifeofficial",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1891518",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCgrY4NYto5MDucBFGwn2BsA",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1891518",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Shonen Knife"
+      "name": "Shonen Knife",
+      "wikidata": "Q1891518"
     },
     "shoom": {
       "anchors": {
@@ -25241,9 +25542,30 @@
           "source": "Electric Eye authored Apple album embed",
           "url": "https://music.apple.com/artist/459702",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "url": "https://spiritualized.com/",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1144015",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/officialspzd",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1144015",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Spiritualized"
+      "name": "Spiritualized",
+      "wikidata": "Q1144015"
     },
     "spite-house": {
       "anchors": {},
@@ -26066,9 +26388,30 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/31209505",
           "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/suedehq",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q826255",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCdNf1p4SVbcFWKJULVNvl3A",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q826255",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Suede"
+      "name": "Suede",
+      "wikidata": "Q826255"
     },
     "suffocation": {
       "anchors": {
@@ -33037,9 +33380,30 @@
           "source": "Electric Eye exact Apple catalogue",
           "url": "https://music.apple.com/artist/200986",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "url": "https://wutangclan.com/",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q52463",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/wutangclan",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q52463",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Wu-Tang Clan"
+      "name": "Wu-Tang Clan",
+      "wikidata": "Q52463"
     },
     "wynchester": {
       "anchors": {},
@@ -33252,9 +33616,40 @@
           "source": "Electric Eye authored Apple album embed",
           "url": "https://music.apple.com/artist/1113745293",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "url": "https://ziavictoria.com/",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q123702489",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/ziavictoria",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q123702489",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCctLZgijFX0wZnhpyBiQ6Nw",
+          "source": "Wikidata",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q123702489",
+            "Exact independently verified Apple artist ID"
+          ],
+          "verifiedOn": "2026-12-31",
+          "confidence": "corroborated"
         }
       },
-      "name": "Zia Victoria"
+      "name": "Zia Victoria",
+      "wikidata": "Q123702489"
     },
     "zz-top": {
       "anchors": {
