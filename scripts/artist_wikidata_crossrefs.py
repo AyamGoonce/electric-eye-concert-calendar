@@ -62,7 +62,9 @@ def apply(registry, plans, entities):
     for slug, (qid, mbid, a) in plans.items():
         r = registry["artists"][slug]
         e = entities.get(qid, {})
-        anchor = dict(r.get("anchors", {}), musicbrainz=mbid)
+        anchor = dict(r.get("anchors", {}))
+        if mbid:
+            anchor["musicbrainz"] = mbid
         aid = anchor.get("apple")
         if not aid and (url := r["links"].get("appleMusic", {}).get("url")):
             aid = url.rstrip("/").rsplit("/", 1)[-1]
@@ -71,10 +73,10 @@ def apply(registry, plans, entities):
         apple = set(claim_values(e, "P2850"))
         mb = set(claim_values(e, "P434"))
         # Backlink to independently verified MBID or Apple ID, no name-only match.
-        if (mb and mb != {mbid}) or (anchor.get("apple") and apple and apple != {anchor["apple"]}):
+        if (mbid and mb and mb != {mbid}) or (anchor.get("apple") and apple and apple != {anchor["apple"]}):
             stats["identity_conflict"] += 1
             continue
-        if not ((mb == {mbid}) or (anchor.get("apple") and apple == {anchor["apple"]})):
+        if not ((mbid and mb == {mbid}) or (anchor.get("apple") and apple == {anchor["apple"]})):
             stats["no_exact_backlink"] += 1
             continue
         if len(eligible_entities(a, [e], anchor)[1]) != 1:
@@ -102,7 +104,7 @@ def apply(registry, plans, entities):
                 stats["shared_link_rejected"] += 1
                 continue
             r["links"][platform] = entry_link(url, "Wikidata", ["https://www.wikidata.org/wiki/" + qid,
-                "Exact existing artist identity and typed MusicBrainz snapshot cross-reference " + mbid])
+                ("Exact existing artist identity and typed MusicBrainz snapshot cross-reference " + mbid) if mbid else "Exact independently verified Apple artist ID"])
             r["wikidata"] = qid
             stats["added_" + platform] += 1
         if r.get("wikidata") == qid:
