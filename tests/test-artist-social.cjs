@@ -20,6 +20,7 @@ function fixture(options={}){
     {platform:"facebook",url:"https://www.facebook.com/example/posts/"+i,date:"2026-12-"+String(i+1).padStart(2,"0"),excerpt:"Test <script> post"},
     {platform:"instagram",url:"https://www.instagram.com/p/ABC"+i+"/",date:"2026-12-"+String(i+1).padStart(2,"0"),excerpt:"Instagram caption"}
   ]}));
+  if(options.thumbnail) groups[9].thumbnail=options.thumbnail;
   if(options.badUrl) groups[0].posts[0].url="https://malicious.test/path";
   const blob=Buffer.from(JSON.stringify({schema_version:1,artist_slug:options.wrongSlug?"other":"example",groups}));
   const hash=createHash("sha256").update(blob).digest("hex");
@@ -58,4 +59,21 @@ for(const option of ["failed","badChecksum","wrongSlug","noArtist"]){
 test("reject unsafe platform URLs",async()=>{
   const f=fixture({badUrl:true});await wait(f.section);const s=f.section();
   s.children[2].events.click();assert.equal(s.children[1].children.length,9);
+});
+
+test("article image requests an uncropped higher-resolution variant",async()=>{
+  const original="https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s72-c-rw/photo.jpg";
+  const f=fixture({thumbnail:{url:original,source:"Electric Eye article photograph",article_url:"https://www.electriceyerock.com/2026/12/example.html"}});
+  await wait(f.section);
+  const photo=all(f.section(),n=>n.tagName==="img")[0];
+  assert.ok(photo);
+  assert.equal(photo.src,"https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s640/photo.jpg");
+  assert.equal(photo.loading,"lazy");
+  photo.onerror();
+  assert.equal(photo.src,original);
+});
+test("unsafe thumbnail hosts remain excluded",async()=>{
+  const f=fixture({thumbnail:{url:"https://malicious.test/s72-c/photo.jpg",source:"Electric Eye article photograph",article_url:"https://www.electriceyerock.com/2026/12/example.html"}});
+  await wait(f.section);
+  assert.equal(all(f.section(),n=>n.tagName==="img").length,0);
 });
