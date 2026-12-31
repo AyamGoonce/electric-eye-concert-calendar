@@ -4,7 +4,6 @@ on:
   push:
     branches: [supersonic-scraper]
     paths:
-      - ".github/workflows/update-artist-external-links.yml"
       - "concert_calendar/artist_external_link_overrides.json"
   schedule:
     - cron: "43 1,7,13,19 * * *"
@@ -52,6 +51,7 @@ jobs:
           sparse-checkout: |
             /proof/artist-index.json
             /proof/apple-payload-*.js
+            /proof/electric-eye-content*.js
       - name: Restore independent registry
         run: |
           set -euo pipefail
