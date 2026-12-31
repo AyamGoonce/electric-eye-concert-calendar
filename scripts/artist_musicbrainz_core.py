@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 import json
+import re
+from urllib.parse import urlsplit
 from pathlib import Path
 import sqlite3
 import tarfile
@@ -16,11 +18,11 @@ import tempfile
 
 try:
     from scripts.artist_external_links import (
-        MBID, PLATFORMS, QID, entry_link, normalized, report, safe_url, validate_registry,
+        MBID, PLATFORMS, QID, apple_url, entry_link, normalized, report, safe_url, validate_registry,
     )
 except ModuleNotFoundError:
     from artist_external_links import (
-        MBID, PLATFORMS, QID, entry_link, normalized, report, safe_url, validate_registry,
+        MBID, PLATFORMS, QID, apple_url, entry_link, normalized, report, safe_url, validate_registry,
     )
 
 TYPES = {
@@ -29,9 +31,62 @@ TYPES = {
     "6a540e5b-58c6-4192-b6ba-dbc71ec8fcf0": "youtube",
     "d86c9450-b6d0-4760-a275-e7547495b48b": "youtube",
     "64785d6c-2eeb-4f86-9418-b6c2d6c53c13": "appleMusic",
+    # Historical artist-level links use these generic relationship types.
+    # Host + exact artist path are still required; album URLs never qualify.
+    "63cc5d1f-f096-4c94-a43f-ecb32ea94161": "appleMusic",
+    "f8319a2f-f824-4617-81c8-be6560b3b203": "appleMusic",
+    "689870a4-a1e4-4912-b17f-7b2664215698": "wikidata",
 }
 COUNTS = {"artist": 19, "l_artist_url": 9, "link": 11, "link_type": 16, "url": 5}
 NULL = r"\N"
+
+
+def apple_profile(value):
+    """Collapse artist IDs across storefronts and historic iTunes URLs only."""
+    if not isinstance(value, str) or len(value) > 400 or any(ord(c) < 33 or ord(c) > 126 for c in value) or "\\" in value:
+        return None
+    try:
+        u = urlsplit(value)
+        if u.scheme != "https" or u.hostname not in {"music.apple.com", "itunes.apple.com"} or u.username or u.password or u.port or u.query or u.fragment:
+            return None
+        m = re.fullmatch(r"/(?:[a-z]{2}/)?artist/(?:[^/]+/)?(?:id)?([1-9][0-9]{0,19})/?", u.path)
+        return apple_url(m.group(1)) if m else None
+    except ValueError:
+        return None
+
+
+def add_relation(row, kind, value):
+    if kind == "wikidata":
+        m = re.fullmatch(r"https://www\.wikidata\.org/wiki/(Q[1-9][0-9]*)/?", value)
+        if m:
+            row["qid"].add(m.group(1))
+    elif kind == "appleMusic":
+        canonical = apple_profile(value)
+        if canonical:
+            row["links"]["appleMusic"].add(canonical)
+    else:
+        for p in (("facebook", "instagram") if kind == "social" else (kind,)):
+            if safe_url(p, value):
+                row["links"][p].add(value)
+
+
+def audit_candidates(path):
+    """Reuse the raw, typed, active relationships extracted by the read-only audit.
+    Do not use the report's broad preview URLs or its matching decisions."""
+    result = {}
+    for artist in json.loads(path.read_text()):
+        for c in artist["options"]:
+            mbid = c["mbid"]
+            if not MBID.fullmatch(mbid):
+                raise ValueError("Invalid audited MBID")
+            row = result.setdefault(mbid, {"name": c["name"], "links": defaultdict(set), "qid": set()})
+            if row["name"] != c["name"]:
+                raise ValueError("Conflicting audited artist names")
+            for relation, guid, value in c["raw"]:
+                kind = TYPES.get(guid)
+                if kind:
+                    add_relation(row, kind, value)
+    return result
 
 
 def extract(archive, names, ids, db):
@@ -86,7 +141,7 @@ def extract(archive, names, ids, db):
                 elif table == "link_type":
                     if row[4:6] != ["artist", "url"] or row[12] != "f":
                         continue
-                    kind = TYPES.get(row[3], "wikidata" if row[6] == "wikidata" else None)
+                    kind = TYPES.get(row[3])
                     if not kind:
                         continue
                     item = (int(row[0]), kind)
@@ -95,7 +150,7 @@ def extract(archive, names, ids, db):
                     if "l_artist_url" in seen and item[0] not in url_ids:
                         continue
                     # Keep only candidate-profile URLs, not album/video/review URLs.
-                    if not any(safe_url(p, item[1]) for p in PLATFORMS) and not item[1].startswith("https://www.wikidata.org/wiki/Q"):
+                    if not apple_profile(item[1]) and not any(safe_url(p, item[1]) for p in PLATFORMS) and not item[1].startswith("https://www.wikidata.org/wiki/Q"):
                         continue
                 batch.append(item)
                 if len(batch) == 10_000:
@@ -122,14 +177,7 @@ def extract(archive, names, ids, db):
             continue
         row = result[mbid]
         row["name"] = name
-        if kind == "wikidata":
-            q = value.rstrip("/").rsplit("/", 1)[-1]
-            if QID.fullmatch(q):
-                row["qid"].add(q)
-        else:
-            for p in (("facebook", "instagram") if kind == "social" else (kind,)):
-                if safe_url(p, value):
-                    row["links"][p].add(value)
+        add_relation(row, kind, value)
     return result
 
 
@@ -138,6 +186,10 @@ def enrich(registry, index, candidates, snapshot):
     for mbid, c in candidates.items():
         by_name[normalized(c["name"])].append((mbid, c))
     artists = {a["slug"]: a for a in index["artists"]}
+    apple_owners = defaultdict(set)
+    for slug, record in registry["artists"].items():
+        if aid := record.get("anchors", {}).get("apple"):
+            apple_owners[aid].add(slug)
     for slug, record in registry["artists"].items():
         a = artists.get(slug)
         if not a or a["canonicalName"] != record["name"]:
@@ -147,17 +199,20 @@ def enrich(registry, index, candidates, snapshot):
         options = {}
         for name in names:
             options.update(by_name.get(name, []))
+        explicit = anchor.get("musicbrainz") or record.get("musicbrainz")
+        if explicit in candidates:
+            options[explicit] = candidates[explicit]
         matches = []
         for mbid, c in options.items():
-            aids = {v.rsplit("/", 1)[-1] for v in c["links"].get("appleMusic", set())}
+            aids = {v.rstrip("/").rsplit("/", 1)[-1] for v in c["links"].get("appleMusic", set())}
             sites = {v.rstrip("/") for v in c["links"].get("website", set())}
-            if anchor.get("apple") and aids and anchor["apple"] not in aids:
+            if anchor.get("apple") and aids and aids != {anchor["apple"]}:
                 continue
-            if anchor.get("musicbrainz") and mbid != anchor["musicbrainz"]:
+            if explicit and mbid != explicit:
                 continue
             if record.get("wikidata") and c["qid"] and record["wikidata"] not in c["qid"]:
                 continue
-            if (anchor.get("apple") in aids or anchor.get("musicbrainz") == mbid
+            if ((anchor.get("apple") in aids and apple_owners[anchor["apple"]] == {slug}) or explicit == mbid
                     or anchor.get("website", "").rstrip("/") in sites or record.get("wikidata") in c["qid"]):
                 matches.append((mbid, c))
         if len(matches) != 1:
@@ -187,7 +242,9 @@ def enrich(registry, index, candidates, snapshot):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--archive", required=True, type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--archive", type=Path)
+    source.add_argument("--audit", type=Path)
     parser.add_argument("--registry", required=True, type=Path)
     parser.add_argument("--index", required=True, type=Path)
     parser.add_argument("--snapshot", required=True)
@@ -197,13 +254,18 @@ def main():
     index = json.loads(args.index.read_text())
     names = {normalized(n) for a in index["artists"] for n in [a["canonicalName"], *a.get("aliases", [])]}
     ids = {r["anchors"]["musicbrainz"] for r in registry["artists"].values() if r.get("anchors", {}).get("musicbrainz")}
-    with tempfile.TemporaryDirectory() as d:
-        db = sqlite3.connect(Path(d) / "core.sqlite")
-        try:
-            candidates = extract(args.archive, names, ids, db)
-            result = enrich(registry, index, candidates, args.snapshot)
-        finally:
-            db.close()
+    ids.update(r["musicbrainz"] for r in registry["artists"].values() if r.get("musicbrainz"))
+    if args.audit:
+        candidates = audit_candidates(args.audit)
+        result = enrich(registry, index, candidates, args.snapshot)
+    else:
+        with tempfile.TemporaryDirectory() as d:
+            db = sqlite3.connect(Path(d) / "core.sqlite")
+            try:
+                candidates = extract(args.archive, names, ids, db)
+                result = enrich(registry, index, candidates, args.snapshot)
+            finally:
+                db.close()
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "artist-links.json").write_text(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
     (args.output / "README.md").write_text(report(result))
@@ -212,3 +274,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
