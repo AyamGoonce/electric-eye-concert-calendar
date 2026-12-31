@@ -1,10 +1,6 @@
 name: Expand Verified Artist Profile Anchors
 
 on:
-  push:
-    branches: [supersonic-scraper]
-    paths:
-      - ".github/workflows/expand-verified-artist-profile-anchors.yml"
   workflow_dispatch:
 
 permissions:
@@ -115,8 +111,8 @@ jobs:
           print(f"Artists improved: {sum(len(new[k]['links'])>len(v['links']) for k,v in old.items())}")
           print(f"Corroborated identities: {sum(bool(v.get('musicbrainz')) for v in new.values())}")
           print("Existing links overwritten: 0")
-          print(f"New Apple anchors: {sum(bool(v.get(\x27anchors\x27,{}).get(\x27apple\x27)) and not old[k].get(\x27anchors\x27,{}).get(\x27apple\x27) for k,v in new.items())}")
-          print(f"Identities with reviewed member evidence: {sum(bool(v.get(\x27musicbrainzMemberEvidence\x27)) for v in new.values())}")
+          print(f"New Apple anchors: {sum(bool(v.get('anchors',{}).get('apple')) and not old[k].get('anchors',{}).get('apple') for k,v in new.items())}")
+          print(f"Identities with reviewed member evidence: {sum(bool(v.get('musicbrainzMemberEvidence')) for v in new.values())}")
           print("Monitoring:")
           for slug in ("ac-dc","black-sabbath","king-crimson","metallica","the-rolling-stones","alice-cooper","guns-n-roses"):
               print(slug, ", ".join(sorted(new[slug]["links"])))
