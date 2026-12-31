@@ -95,6 +95,27 @@ class ArtistExternalLinksTest(unittest.TestCase):
             path.write_text("window.__EE_APPLE_STATIC_PAYLOAD__=" + json.dumps(payload) + ";if(window.__eeAppleStaticReceive)window.__eeAppleStaticReceive(window.__EE_APPLE_STATIC_PAYLOAD__);")
             self.assertEqual(links.verified_apple_payloads([a], Path(d)), {})
 
+    def test_batch_uses_verified_anchors_and_rejects_wrong_name(self):
+        from unittest.mock import patch
+        from io import BytesIO
+        def row(qid, aid, **fields):
+            return {k: {"value": v} for k, v in
+                    {"item": "http://www.wikidata.org/entity/" + qid, "apple": aid, **fields}.items()}
+        rows = [row("Q1", "530175867", label="Sugar"),
+                row("Q1", "530175867", prop="P2850", value="530175867"),
+                row("Q1", "530175867", prop="P2003", value="official"),
+                row("Q2", "530175867", label="Different Artist"),
+                row("Q2", "530175867", prop="P2850", value="530175867"),
+                row("Q2", "530175867", prop="P2003", value="wrong")]
+        with tempfile.TemporaryDirectory() as d, patch.object(links, "urlopen", return_value=BytesIO(
+                json.dumps({"results": {"bindings": rows}}).encode())) as request:
+            data = links.build({"artists": [artist(), artist("Unknown", "unknown", None)]}, {}, None,
+                               Path(d), client=links.Wikidata(), limit=2)
+            self.assertEqual(request.call_count, 1)
+            self.assertEqual(data["artists"]["sugar"]["links"]["instagram"]["url"], "https://www.instagram.com/official")
+            self.assertEqual(data["artists"]["unknown"]["resolution"], "needs_anchor")
+            self.assertEqual(data["artists"]["unknown"]["links"], {})
+
     def test_provider_error_does_not_mutate_previous(self):
         class Failing:
             def candidates(self, name):

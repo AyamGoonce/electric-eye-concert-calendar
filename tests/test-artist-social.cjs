@@ -126,7 +126,7 @@ test("official profile icons use verified identity and reject cross-platform or 
   assert.equal(icons().length,5);
   assert.equal(calls,1);
   assert.ok(icons().every(n=>n["aria-label"]&&n.rel==="noopener noreferrer"));
-  assert.equal(icons()[3].href,"https://music.apple.com/us/artist/example/12345");
+  assert.equal(icons()[3].href,"https://music.apple.com/us/artist/example/12345?at=1010lScn&app=music&ct=ee-artist-index&ls=1");
 });
 test("profile feed conflicts and unsafe URLs cannot replace the reviewed catalogue",async()=>{
   for (const bad of ["name","anchor","url","confidence"]) {
@@ -138,6 +138,6 @@ test("profile feed conflicts and unsafe URLs cannot replace the reviewed catalog
     vm.runInNewContext(source,{document,window,location:{search:"",pathname:"/artist/example/"},URLSearchParams,URL,Intl,Date,Set,fetch,AbortController,setTimeout,clearTimeout});
     await new Promise(r=>setTimeout(r,20));
     const icons=all(mount,n=>(n.className||"").includes("ee-external-icon"));
-    assert.deepEqual(icons.map(n=>n.href),["https://music.apple.com/artist/12345"],bad);
+    assert.deepEqual(icons.map(n=>n.href),["https://music.apple.com/artist/12345?at=1010lScn&app=music&ct=ee-artist-index&ls=1"],bad);
   }
 });

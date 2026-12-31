@@ -170,6 +170,70 @@ class Wikidata:
                 time.sleep(max(20 * (attempt + 1), int(delay) if delay.isdigit() else 0))
         raise RuntimeError("Wikidata unavailable; leaving previous publication unchanged")
 
+    def batch_candidates(self, ids):
+        """One official SPARQL query per small group of independently known IDs.
+
+        This avoids individual search/entity requests for every anchored artist.
+        Missing/unavailable results are not retried through alternative hosts.
+        """
+        ids = sorted({str(aid) for aid in ids if DIGITS.fullmatch(str(aid))})
+        if not ids:
+            return {}
+        if len(ids) > 40:
+            result = {}
+            for start in range(0, len(ids), 40):
+                result.update(self.batch_candidates(ids[start:start + 40]))
+            return result
+        values = " ".join(json.dumps(aid) for aid in ids)
+        properties = " ".join(f'(p:{prop} ps:{prop} "{prop}")' for prop in [*PROPERTIES.values(), "P434"])
+        query = """
+SELECT DISTINCT ?item ?apple ?label ?prop ?value WHERE {
+ VALUES ?apple { %s }
+ ?item wdt:P2850 ?apple; p:P2850 ?anchor .
+ ?anchor ps:P2850 ?apple .
+ FILTER NOT EXISTS { ?anchor pq:P582 ?ended }
+ FILTER NOT EXISTS { ?anchor wikibase:rank wikibase:DeprecatedRank }
+ { ?item rdfs:label ?label . FILTER(LANG(?label) IN ("en","fr","de","es","it","nl")) }
+ UNION { ?item skos:altLabel ?label . FILTER(LANG(?label) IN ("en","fr","de","es","it","nl")) }
+ UNION {
+  VALUES (?p ?ps ?prop) { %s }
+  ?item ?p ?statement . ?statement ?ps ?value .
+  FILTER NOT EXISTS { ?statement pq:P582 ?end }
+  FILTER NOT EXISTS { ?statement wikibase:rank wikibase:DeprecatedRank }
+ }
+}
+""" % (values, properties)
+        req = Request("https://query.wikidata.org/sparql?" + urlencode({"query": query, "format": "json"}),
+                      headers={"User-Agent": UA, "Accept": "application/sparql-results+json"})
+        try:
+            with urlopen(req, timeout=60) as response:
+                raw = response.read(8_000_001)
+            if len(raw) > 8_000_000:
+                raise RuntimeError("Wikidata query response too large")
+            data = json.loads(raw)["results"]["bindings"]
+        except HTTPError as exc:
+            raise RuntimeError(f"Wikidata batch query HTTP {exc.code}; existing registry retained") from exc
+        entities = {}
+        for row in data:
+            aid = row.get("apple", {}).get("value", "")
+            qid = row.get("item", {}).get("value", "").rsplit("/", 1)[-1]
+            if aid not in ids or not QID.fullmatch(qid):
+                continue
+            e = entities.setdefault((aid, qid), {"id": qid, "labels": {}, "aliases": {"en": []}, "claims": {}})
+            label = row.get("label", {}).get("value")
+            if label and {"value": label} not in e["aliases"]["en"]:
+                e["aliases"]["en"].append({"value": label})
+            prop = row.get("prop", {}).get("value")
+            value = row.get("value", {}).get("value")
+            if prop in {*PROPERTIES.values(), "P434"} and isinstance(value, str):
+                claim = {"rank": "normal", "mainsnak": {"datavalue": {"value": value}}}
+                if claim not in e["claims"].setdefault(prop, []):
+                    e["claims"][prop].append(claim)
+        result = defaultdict(list)
+        for (aid, _), e in entities.items():
+            result[aid].append(e)
+        return result
+
     def candidates(self, name):
         search = self.request(action="wbsearchentities", search=name, language="en", type="item", limit=12)
         ids = [r["id"] for r in search.get("search", []) if QID.fullmatch(r.get("id", ""))]
@@ -288,8 +352,8 @@ def build(index, overrides, old, proof, *, client=None, limit=0):
         elif slug in apple_evidence:
             aid, pids = apple_evidence[slug]
             anchors["apple"] = aid
-            record["links"].setdefault("appleMusic", entry_link(apple_url(aid), "Electric Eye exact Apple catalogue",
-                                                               ["Verified direct catalogue in article " + pid for pid in pids]))
+            record["links"]["appleMusic"] = entry_link(apple_url(aid), "Electric Eye exact Apple catalogue",
+                                                               ["Verified direct catalogue in article " + pid for pid in pids])
         elif record["links"].get("appleMusic", {}).get("confidence") == "verified":
             # Never keep an old reviewed index ID after the identity was removed.
             if record["links"]["appleMusic"].get("source") == "Electric Eye reviewed identity":
@@ -322,11 +386,19 @@ def build(index, overrides, old, proof, *, client=None, limit=0):
         result[slug] = record
         if record.get("checkedOn", "") <= (TODAY - timedelta(days=120)).isoformat() or previous_anchors != anchors:
             due.append((not bool(anchors), record.get("checkedOn", ""), slug, a))
-    for _, _, slug, artist in sorted(due)[:limit]:
+    selected = sorted(due)[:limit]
+    batch = client.batch_candidates([result[slug]["anchors"].get("apple") for _, _, slug, _ in selected]) if selected and hasattr(client, "batch_candidates") else None
+    for _, _, slug, artist in selected:
         if client is None:
             break
         record = result[slug]
-        exact, matches = eligible_entities(artist, client.candidates(artist["canonicalName"]), record["anchors"])
+        if batch is not None and not record["anchors"]:
+            record["checkedOn"] = TODAY.isoformat()
+            record["resolution"] = "needs_anchor"
+            continue
+        aid = record["anchors"].get("apple")
+        candidates = batch.get(aid, []) if batch is not None and aid else client.candidates(artist["canonicalName"])
+        exact, matches = eligible_entities(artist, candidates, record["anchors"])
         record["checkedOn"] = TODAY.isoformat()
         record["candidates"] = [e["id"] for e in exact]
         record["conflicts"] = []

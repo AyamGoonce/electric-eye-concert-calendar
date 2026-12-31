@@ -66,18 +66,20 @@ jobs:
         id: dump
         run: |
           set -euo pipefail
-          latest=$(curl --fail --silent --show-error --max-time 30 "$DUMP_BASE/LATEST" | tr -d '\r\n')
-          [[ "$latest" =~ ^[0-9]{8}-[0-9]{6}$ ]]
+          latest=$(curl --fail --silent --show-error --location --proto-redir "=https" --max-time 30 "$DUMP_BASE/LATEST" | tr -d '\r\n')
+          [[ "$latest" =~ ^[0-9]{8}-[0-9]{6}$ ]] || { echo "Official LATEST response was not a snapshot date"; exit 1; }
+          echo "Official core snapshot: $latest"
           # Reserve two GiB for filtered SQLite rows and one GiB for safety.
           available=$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1 | tr -d ' ')
           max=$(( available - 3221225472 ))
-          test "$max" -gt 0
+          test "$max" -gt 0 || { echo "Insufficient free disk for core import"; exit 1; }
           if [ "$max" -gt 11000000000 ]; then max=11000000000; fi
           cd "$RUNNER_TEMP"
-          curl --fail --silent --show-error --max-time 60 "$DUMP_BASE/$latest/SHA256SUMS" -o core-checksums
-          awk '$2 == "mbdump.tar.bz2" && length($1)==64 {print}' core-checksums > core-checksum
-          test "$(wc -l < core-checksum)" -eq 1
-          curl --fail --silent --show-error --location --max-time 2400 --max-filesize "$max" \
+          curl --fail --silent --show-error --location --proto-redir "=https" --max-time 60 "$DUMP_BASE/$latest/SHA256SUMS" -o core-checksums
+          awk '{name=$2; sub(/^\*/, "", name); sub(/^\.\//, "", name); if (name=="mbdump.tar.bz2" && length($1)==64 && $1 ~ /^[a-fA-F0-9]+$/) print $1 "  mbdump.tar.bz2"}' core-checksums > core-checksum
+          test "$(wc -l < core-checksum)" -eq 1 || { echo "Official checksum file did not contain exactly one core checksum"; exit 1; }
+          echo "Core download cap: $max bytes"
+          curl --fail --silent --show-error --location --proto-redir "=https" --max-time 2400 --max-filesize "$max" \
             "$DUMP_BASE/$latest/mbdump.tar.bz2" -o mbdump.tar.bz2
           sha256sum --check core-checksum
           echo "snapshot=$latest" >> "$GITHUB_OUTPUT"
