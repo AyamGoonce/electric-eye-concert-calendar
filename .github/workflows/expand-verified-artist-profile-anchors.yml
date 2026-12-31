@@ -1,0 +1,160 @@
+name: Expand Verified Artist Profile Anchors
+
+on:
+  push:
+    branches: [supersonic-scraper]
+    paths:
+      - ".github/workflows/expand-verified-artist-profile-anchors.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: electric-eye-artist-external-links
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -p 'test_artist_*links.py'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proof/artist-index.json
+            /proof/apple-payload-*.js
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: artist-links-public
+          path: registry
+          persist-credentials: false
+      - name: Build new direct editorial Apple anchor candidates
+        run: |
+          set -euo pipefail
+          python scripts/artist_external_links.py --proof published/proof --previous registry/artist-links.json --output rebuilt --limit 0
+          python - <<'PY'
+          import json, copy
+          from collections import defaultdict
+          from pathlib import Path
+          old=json.load(open("registry/artist-links.json"))
+          fresh=json.load(open("rebuilt/artist-links.json"))
+          result=copy.deepcopy(old)
+          owners=defaultdict(set)
+          for dataset in (old,fresh):
+              for slug,r in dataset["artists"].items():
+                  if aid:=r.get("anchors",{}).get("apple"):
+                      owners[aid].add(slug)
+          added=[]
+          for slug,r in result["artists"].items():
+              f=fresh["artists"].get(slug,{})
+              if f.get("name") != r["name"] or r.get("anchors",{}).get("apple"):
+                  continue
+              aid=f.get("anchors",{}).get("apple")
+              link=f.get("links",{}).get("appleMusic")
+              if not aid or owners[aid]!={slug} or not link or link.get("source") not in {"Electric Eye exact Apple catalogue","Electric Eye reviewed identity","Editorial review"}:
+                  continue
+              existing=r["links"].get("appleMusic")
+              if existing and existing["url"].rstrip("/").rsplit("/",1)[-1]!=aid:
+                  continue
+              r.setdefault("anchors",{})["apple"]=aid
+              if not existing:
+                  r["links"]["appleMusic"]=link
+              added.append(slug)
+          Path("base").mkdir(exist_ok=True)
+          Path("base/artist-links.json").write_text(json.dumps(result,ensure_ascii=False))
+          print("New independent Apple anchors:",len(added),", ".join(added))
+          PY
+      - name: Restore exact verified cached snapshot (never download)
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/mb-core/20261230-002619/mbdump.tar.bz2
+          key: mb-core-v1-20261230-002619-complete
+          fail-on-cache-miss: true
+      - name: Build candidate with typed membership and exact identity anchors
+        run: |
+          set -euo pipefail
+          python scripts/artist_musicbrainz_core.py --archive "$RUNNER_TEMP/mb-core/20261230-002619/mbdump.tar.bz2" --registry base/artist-links.json --index published/proof/artist-index.json --snapshot 20261230-002619 --output candidate
+          git -C registry rev-parse HEAD > candidate/base-sha
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from collections import Counter
+          from scripts.artist_external_links import validate_registry
+          old = validate_registry(json.load(open("registry/artist-links.json")))["artists"]
+          new = validate_registry(json.load(open("candidate/artist-links.json")))["artists"]
+          assert set(old) == set(new), "Artist inventory changed"
+          for slug, r in old.items():
+              assert r["name"] == new[slug]["name"]
+              assert all(new[slug].get("anchors",{}).get(k)==v for k,v in r.get("anchors",{}).items()), "Anchor changed"
+              assert all(new[slug]["links"].get(p) == v for p,v in r["links"].items()), "Existing link changed"
+              assert not r.get("musicbrainz") or r["musicbrainz"] == new[slug].get("musicbrainz")
+              for p,v in new[slug]["links"].items():
+                  if p not in r["links"]:
+                      assert (v["source"] == "MusicBrainz CC0 core snapshot" and new[slug].get("musicbrainz")) or (p=="appleMusic" and new[slug].get("anchors",{}).get("apple") and v["source"] in {"Electric Eye exact Apple catalogue","Electric Eye reviewed identity","Editorial review"})
+          b=Counter(p for r in old.values() for p in r["links"])
+          a=Counter(p for r in new.values() for p in r["links"])
+          print("## Validated before/after")
+          print("| Platform | Before | After |\n|---|---:|---:|")
+          for p in ("website","facebook","instagram","appleMusic","youtube"):
+              print(f"| {p} | {b[p]} | {a[p]} |")
+          print(f"Artists improved: {sum(len(new[k]['links'])>len(v['links']) for k,v in old.items())}")
+          print(f"Corroborated identities: {sum(bool(v.get('musicbrainz')) for v in new.values())}")
+          print("Existing links overwritten: 0")
+          print(f"New Apple anchors: {sum(bool(v.get(\x27anchors\x27,{}).get(\x27apple\x27)) and not old[k].get(\x27anchors\x27,{}).get(\x27apple\x27) for k,v in new.items())}")
+          print(f"Identities with reviewed member evidence: {sum(bool(v.get(\x27musicbrainzMemberEvidence\x27)) for v in new.values())}")
+          print("Monitoring:")
+          for slug in ("ac-dc","black-sabbath","king-crimson","metallica","the-rolling-stones","alice-cooper","guns-n-roses"):
+              print(slug, ", ".join(sorted(new[slug]["links"])))
+          assert "at=1010lScn" in open("candidate/README.md").read()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-artist-links-candidate
+          path: candidate/
+          if-no-files-found: error
+  publish:
+    needs: preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: artist-links-public
+          path: registry
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-artist-links-candidate
+          path: candidate
+      - name: Publish only validated additive changes
+        run: |
+          set -euo pipefail
+          test "$(git -C registry rev-parse HEAD)" = "$(cat candidate/base-sha)"
+          cp candidate/artist-links.json candidate/README.md registry/
+          git -C registry config user.name "github-actions[bot]"
+          git -C registry config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C registry add artist-links.json README.md
+          if ! git -C registry diff --cached --quiet; then
+            git -C registry commit -m "Publish expanded exact editorial and membership-corroborated profiles"
+            git -C registry push origin HEAD:refs/heads/artist-links-public
+          fi
+          head=$(git -C registry rev-parse HEAD)
+          test "$(git -C registry ls-remote origin refs/heads/artist-links-public | cut -f1)" = "$head"
+          echo "Published registry commit: $head" >> "$GITHUB_STEP_SUMMARY"
