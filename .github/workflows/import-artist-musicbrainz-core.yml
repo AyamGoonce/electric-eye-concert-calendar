@@ -103,6 +103,7 @@ jobs:
           sparse-checkout: |
             /proof/artist-index.json
             /proof/apple-payload-*.js
+            /proof/electric-eye-content*.js
       - name: Restore independent registry
         run: |
           set -euo pipefail
