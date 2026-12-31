@@ -23,12 +23,8 @@
   }
 
   function sortKey(value) {
-    var normalized = normalize(value);
-
-    return normalized.replace(
-      /^(?:the|a|an|le|la|les)\s+/,
-      ""
-    );
+    // Strip articles only when separated by actual whitespace, not punctuation.
+    return normalize((value || "").trim().replace(/^(?:the|a|an|le|la|les)\s+/i, ""));
   }
 
   function firstLetter(value) {
