@@ -51,8 +51,22 @@
       "name": "Absu"
     },
     "ac-dc": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "5040714"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1342756235464456825",
+            "Verified direct catalogue in article 5856958886926760162",
+            "Verified direct catalogue in article 7246169822937525098"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/5040714",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "AC/DC"
     },
     "accept": {
@@ -121,8 +135,26 @@
       "name": "Alfredo Rodriguez"
     },
     "alice-cooper": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "393703"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 3267356194098094593",
+            "Verified direct catalogue in article 341873997760119461",
+            "Verified direct catalogue in article 4421320008573648684",
+            "Verified direct catalogue in article 6840481356925569921",
+            "Verified direct catalogue in article 7549708975977909650",
+            "Verified direct catalogue in article 8058070843325432654",
+            "Verified direct catalogue in article 956968394353413210"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/393703",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Alice Cooper"
     },
     "alicia-witt": {
@@ -221,8 +253,21 @@
       "name": "Anneke Van Giersbergen"
     },
     "anthrax": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "80417"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 102355838428625003",
+            "Verified direct catalogue in article 8514374804181020959"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/80417",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Anthrax"
     },
     "arabrot": {
@@ -296,8 +341,21 @@
       "name": "Avantasia"
     },
     "avatar": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "187616241"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2904953285468478888",
+            "Verified direct catalogue in article 3393132238230191595"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/187616241",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Avatar"
     },
     "axelle-red": {
@@ -306,8 +364,21 @@
       "name": "Axelle Red"
     },
     "ayron-jones": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "590713869"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 4458741023074812467",
+            "Verified direct catalogue in article 4460939711604008958"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/590713869",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Ayron Jones"
     },
     "backyard-babies": {
@@ -493,8 +564,21 @@
       "name": "Black Veil Brides"
     },
     "blackberry-smoke": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "282386446"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1969085765949357253",
+            "Verified direct catalogue in article 3451408225231715896"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/282386446",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Blackberry Smoke"
     },
     "bleu-reine": {
@@ -543,8 +627,23 @@
       "name": "Bo Diddley"
     },
     "bob-dylan": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "462006"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 4030177600895368052",
+            "Verified direct catalogue in article 4497790897886174957",
+            "Verified direct catalogue in article 4731229946716403831",
+            "Verified direct catalogue in article 8240295387377360011"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/462006",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Bob Dylan"
     },
     "bob-mould": {
@@ -623,8 +722,21 @@
       "name": "Brujeria"
     },
     "bryan-adams": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "85932"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2523809035045593189",
+            "Verified direct catalogue in article 7421370916778773225"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/85932",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Bryan Adams"
     },
     "burning-rain": {
@@ -692,8 +804,21 @@
       "name": "Cannibal Corpse"
     },
     "carcass": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "42159435"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2737668372081751484",
+            "Verified direct catalogue in article 7260977990000463664"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/42159435",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Carcass"
     },
     "carissa-johnson": {
@@ -941,8 +1066,21 @@
       "name": "Cyndi Lauper"
     },
     "d-a-d": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "14746431"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2814202681200089031",
+            "Verified direct catalogue in article 2870574629477136077"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/14746431",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "D-A-D"
     },
     "d-k-harrell": {
@@ -1031,8 +1169,21 @@
       "name": "Decapitated"
     },
     "deep-purple": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "135532"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2950416177840983586",
+            "Verified direct catalogue in article 4378426236043195186"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/135532",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Deep Purple"
     },
     "degeyter": {
@@ -1104,8 +1255,21 @@
       "name": "Devangelic"
     },
     "devin-townsend": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "30462631"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2042728165980252837",
+            "Verified direct catalogue in article 7999121479596314204"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/30462631",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Devin Townsend"
     },
     "dewolff": {
@@ -1209,8 +1373,21 @@
       "name": "Drive-By Truckers"
     },
     "duff-mckagan": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1643000"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 4055493161722057770",
+            "Verified direct catalogue in article 8593241868697225527"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/1643000",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Duff McKagan"
     },
     "duke-garwood": {
@@ -1374,8 +1551,21 @@
       "name": "Epica"
     },
     "eric-clapton": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "123853"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 4868829360120189881",
+            "Verified direct catalogue in article 7989545750155558787"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/123853",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Eric Clapton"
     },
     "eric-johnson": {
@@ -1444,8 +1634,22 @@
       "name": "Eyehategod"
     },
     "fantastic-negrito": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "720222195"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 3238188428152261263",
+            "Verified direct catalogue in article 8384960900160449170",
+            "Verified direct catalogue in article 9123153530844571684"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/720222195",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Fantastic Negrito"
     },
     "ferals": {
@@ -1632,8 +1836,21 @@
       "name": "Gans"
     },
     "garbage": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "109997"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 7733934893588440717",
+            "Verified direct catalogue in article 8655796508493972819"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/109997",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Garbage"
     },
     "gary-clark-jr": {
@@ -1729,8 +1946,22 @@
       "name": "Godsleep"
     },
     "gogol-bordello": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "6808996"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 686683043273130742",
+            "Verified direct catalogue in article 7763652124365716246",
+            "Verified direct catalogue in article 962787080823286928"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/6808996",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Gogol Bordello"
     },
     "gonzalo-rubalcaba": {
@@ -1744,8 +1975,23 @@
       "name": "Gorgoroth"
     },
     "gov-t-mule": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "4926499"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 6552731648461486696",
+            "Verified direct catalogue in article 6672300345679873802",
+            "Verified direct catalogue in article 7447942750666479244",
+            "Verified direct catalogue in article 842379005049820687"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/4926499",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Gov't Mule"
     },
     "green-lung": {
@@ -1799,8 +2045,22 @@
       "name": "Haken"
     },
     "halestorm": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "3969358"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1008662494542736331",
+            "Verified direct catalogue in article 2873035756082618812",
+            "Verified direct catalogue in article 7908702992916700410"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/3969358",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Halestorm"
     },
     "hana-lili": {
@@ -1939,8 +2199,21 @@
       "name": "Hugues Aufray"
     },
     "humanist": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1464943831"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 8011969686758942650",
+            "Verified direct catalogue in article 842686749237003390"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/1464943831",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Humanist"
     },
     "humanity-s-last-breath": {
@@ -2006,8 +2279,24 @@
       "name": "Infected Rain"
     },
     "iron-maiden": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "546381"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1013368678849109914",
+            "Verified direct catalogue in article 5253083620390741059",
+            "Verified direct catalogue in article 5309724327077103570",
+            "Verified direct catalogue in article 6773035069243546442",
+            "Verified direct catalogue in article 8091008848481026673"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/546381",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Iron Maiden"
     },
     "israel-nash": {
@@ -2056,8 +2345,21 @@
       "name": "Jane's Addiction"
     },
     "jared-james-nichols": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "534599711"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1281976931004426518",
+            "Verified direct catalogue in article 2271403461628075170"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/534599711",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Jared James Nichols"
     },
     "jason-isbell": {
@@ -2086,8 +2388,23 @@
       "name": "JD McPherson"
     },
     "jeff-beck": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "476310"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 258061909540315964",
+            "Verified direct catalogue in article 5026586123874537903",
+            "Verified direct catalogue in article 8325574670267436352",
+            "Verified direct catalogue in article 854731306838916045"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/476310",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Jeff Beck"
     },
     "jeffrey-foucault": {
@@ -2131,8 +2448,21 @@
       "name": "Jessica Hernandez & the Deltas"
     },
     "jethro-tull": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "44596725"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 19062744244282763",
+            "Verified direct catalogue in article 5369746492523905615"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/44596725",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Jethro Tull"
     },
     "jimi-hendrix": {
@@ -2238,8 +2568,21 @@
       "name": "John McGeoch"
     },
     "john-mclaughlin": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "83013"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2260864955456505357",
+            "Verified direct catalogue in article 2932159454732915316"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/83013",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "John McLaughlin"
     },
     "john-parr": {
@@ -2268,8 +2611,21 @@
       "name": "Jonathan Frith"
     },
     "jonny-lang": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "390133"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2699010209187252021",
+            "Verified direct catalogue in article 2884035839611152931"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/390133",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Jonny Lang"
     },
     "josie": {
@@ -2328,8 +2684,21 @@
       "name": "Katie Henry"
     },
     "keb-mo": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "483315"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 7025511646121489325",
+            "Verified direct catalogue in article 9102061057880445300"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/483315",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Keb' Mo'"
     },
     "keefus-ciancia": {
@@ -2400,8 +2769,24 @@
       "name": "Kimberose"
     },
     "king-crimson": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "627204"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2508702198050233138",
+            "Verified direct catalogue in article 5196387953909219674",
+            "Verified direct catalogue in article 6079774829657245216",
+            "Verified direct catalogue in article 6618389109161826794",
+            "Verified direct catalogue in article 7600646654184497591"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/627204",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "King Crimson"
     },
     "king-s-x": {
@@ -2445,8 +2830,21 @@
       "name": "Kreator"
     },
     "kris-barras-band": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "985349425"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2547368597847191689",
+            "Verified direct catalogue in article 4671448874052103135"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/985349425",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Kris Barras Band"
     },
     "kula-shaker": {
@@ -2540,8 +2938,22 @@
       "name": "Lex Koritni"
     },
     "leyla-mccalla": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "710489185"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 4614189874994554436",
+            "Verified direct catalogue in article 5585354422424850219",
+            "Verified direct catalogue in article 880770991428518838"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/710489185",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Leyla McCalla"
     },
     "lil2hood-aka-fla-h": {
@@ -2569,8 +2981,21 @@
       "name": "Lilya"
     },
     "limp-bizkit": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "105544"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 402855955698708333",
+            "Verified direct catalogue in article 6074366950004105640"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/105544",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Limp Bizkit"
     },
     "lisette-garcia": {
@@ -2594,8 +3019,21 @@
       "name": "Liv Kristine"
     },
     "lloyd-cole": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "530142"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 4261253263129336215",
+            "Verified direct catalogue in article 5828370490786402691"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/530142",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Lloyd Cole"
     },
     "loading-data": {
@@ -2706,8 +3144,21 @@
       "name": "Manowar"
     },
     "marcus-king": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1483469623"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 35986851620332117",
+            "Verified direct catalogue in article 7845370898917560189"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/1483469623",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Marcus King"
     },
     "marcus-miller": {
@@ -2716,8 +3167,21 @@
       "name": "Marcus Miller"
     },
     "marduk": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "79550945"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 6086752628745122039",
+            "Verified direct catalogue in article 6545487266749727562"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/79550945",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Marduk"
     },
     "maren-morris": {
@@ -2726,8 +3190,21 @@
       "name": "Maren Morris"
     },
     "marillion": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "3197100"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 106093189903637830",
+            "Verified direct catalogue in article 4164336143821318795"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/3197100",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Marillion"
     },
     "marilyn-manson": {
@@ -2791,8 +3268,21 @@
       "name": "Mayday Parade"
     },
     "mayhem": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "48820563"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 3345923602393911710",
+            "Verified direct catalogue in article 4432062965152404256"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/48820563",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Mayhem"
     },
     "mederic-collignon": {
@@ -2813,8 +3303,21 @@
       "name": "Médéric Collignon"
     },
     "megadeth": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "488289"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1251632869922327269",
+            "Verified direct catalogue in article 4899891289179715882"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/488289",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Megadeth"
     },
     "megan-moroney": {
@@ -2843,8 +3346,22 @@
       "name": "Mereki"
     },
     "metallica": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "3996865"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 6235124858684994271",
+            "Verified direct catalogue in article 6253673180231839360",
+            "Verified direct catalogue in article 8057084301440051790"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/3996865",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Metallica"
     },
     "method-of-defiance": {
@@ -2954,8 +3471,21 @@
       "name": "Monolord"
     },
     "mononeon": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "484127836"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1887333461601402275",
+            "Verified direct catalogue in article 1908402188566888045"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/484127836",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "MonoNeon"
     },
     "monster-truck": {
@@ -2992,8 +3522,21 @@
       "name": "Morcheeba"
     },
     "morrissey": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "383968"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 7098620415654595839",
+            "Verified direct catalogue in article 8251751456293931944"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/383968",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Morrissey"
     },
     "morten-harket": {
@@ -3047,8 +3590,21 @@
       "name": "Múr"
     },
     "murray-head": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "56367"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 7274247106568454519",
+            "Verified direct catalogue in article 7746978182417971678"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/56367",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Murray Head"
     },
     "myrkur": {
@@ -3062,13 +3618,39 @@
       "name": "Nails"
     },
     "namakis": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1818895151"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 4406676466855762633"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/1818895151",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Namakis"
     },
     "napalm-death": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "18870024"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2283109314976078958",
+            "Verified direct catalogue in article 4677787757479673655",
+            "Verified direct catalogue in article 8860365014610725696"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/18870024",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Napalm Death"
     },
     "nas": {
@@ -3147,8 +3729,21 @@
       "name": "North Mississippi Allstars"
     },
     "o-r-k": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1444798144"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 6790535469227330804",
+            "Verified direct catalogue in article 6926407168340504258"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/1444798144",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "O.R.K."
     },
     "oasis": {
@@ -3234,8 +3829,22 @@
       "name": "Ollie Halsall"
     },
     "opeth": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "3196120"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 3370528218160896550",
+            "Verified direct catalogue in article 7585512112430171734",
+            "Verified direct catalogue in article 7862455767615482243"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/3196120",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Opeth"
     },
     "oranssi-pazuzu": {
@@ -3339,8 +3948,21 @@
       "name": "Patty Griffin"
     },
     "paul-mccartney": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "12224"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2800623550643988046",
+            "Verified direct catalogue in article 311406651220854802"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/12224",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Paul McCartney"
     },
     "paul-personne": {
@@ -3411,8 +4033,23 @@
       "name": "Point Mort"
     },
     "popa-chubby": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "856512"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 3755524163522691070",
+            "Verified direct catalogue in article 4648068387740684559",
+            "Verified direct catalogue in article 7550535291629082499",
+            "Verified direct catalogue in article 8425485801655347107"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/856512",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Popa Chubby"
     },
     "poppy": {
@@ -3513,8 +4150,20 @@
       "name": "Pynk Beard"
     },
     "pythies": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1687939414"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 5772372457744582490"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/1687939414",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Pythies"
     },
     "q-lazzarus": {
@@ -3533,8 +4182,21 @@
       "name": "Queens of the Stone Age"
     },
     "queensryche": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "165176"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1965193256796018806",
+            "Verified direct catalogue in article 5980535586157484716"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/165176",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Queensrÿche"
     },
     "rammstein": {
@@ -3548,8 +4210,22 @@
       "name": "Raphael Saadiq"
     },
     "renaud": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "2766105"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 7162705483818491789",
+            "Verified direct catalogue in article 8148178070063673120",
+            "Verified direct catalogue in article 8936115794068836505"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/2766105",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Renaud"
     },
     "renaud-et-ses-invites": {
@@ -3558,8 +4234,21 @@
       "name": "Renaud et ses invités"
     },
     "rhiannon-giddens": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "271874135"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 5601868476386082780",
+            "Verified direct catalogue in article 8207512140508742371"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/271874135",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Rhiannon Giddens"
     },
     "rhonda-smith": {
@@ -3583,8 +4272,21 @@
       "name": "Richie Kotzen"
     },
     "ride": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "496692"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 4963568173953223428",
+            "Verified direct catalogue in article 6213543105162032719"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/496692",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Ride"
     },
     "ringo-starr": {
@@ -3593,8 +4295,21 @@
       "name": "Ringo Starr"
     },
     "rival-sons": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "413542573"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 6273683431305424056",
+            "Verified direct catalogue in article 6867183966642460527"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/413542573",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Rival Sons"
     },
     "rob-zombie": {
@@ -3725,8 +4440,21 @@
       "name": "Rufus Wainwright"
     },
     "run-ronie-run": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1606177169"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 3885865571629525118",
+            "Verified direct catalogue in article 8634511851285315494"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/1606177169",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Run Ronie Run"
     },
     "runaway-club": {
@@ -3778,8 +4506,21 @@
       "name": "Saint Agnes"
     },
     "saint-vitus": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "117747948"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2476085617346995896",
+            "Verified direct catalogue in article 4183701701498254342"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/117747948",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Saint Vitus"
     },
     "sam-quealey": {
@@ -3808,8 +4549,23 @@
       "name": "Sanguisugabogg"
     },
     "saxon": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "3632744"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1187246599756127249",
+            "Verified direct catalogue in article 3425731535692836192",
+            "Verified direct catalogue in article 6761206288601186130",
+            "Verified direct catalogue in article 7828597900472878431"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/3632744",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Saxon"
     },
     "scary-goldings": {
@@ -3853,8 +4609,21 @@
       "name": "Semblant"
     },
     "sepultura": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "918092"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2875126126799512694",
+            "Verified direct catalogue in article 4890680990561064661"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/918092",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Sepultura"
     },
     "sex-pistols": {
@@ -3875,8 +4644,21 @@
       "name": "Sex Pistols"
     },
     "shadow-of-intent": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "897993639"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 5864529424721613819",
+            "Verified direct catalogue in article 925533643887414350"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/897993639",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Shadow of Intent"
     },
     "shakkalo": {
@@ -3890,8 +4672,20 @@
       "name": "Shonen Knife"
     },
     "shoom": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1631301099"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 6552269212140432839"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/1631301099",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "shoom"
     },
     "shooter-jennings": {
@@ -3910,13 +4704,39 @@
       "name": "Simon McBride"
     },
     "simple-minds": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "645533"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 7684874170929927555",
+            "Verified direct catalogue in article 8690793191467125810"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/645533",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Simple Minds"
     },
     "simple-plan": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "150861"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 4805434841715920754",
+            "Verified direct catalogue in article 8920245158921729825"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/150861",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Simple Plan"
     },
     "simply-red": {
@@ -3935,8 +4755,20 @@
       "name": "Skunk Anansie"
     },
     "skynd": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1380807294"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 4066924598008132427"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/1380807294",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Skynd"
     },
     "slash": {
@@ -3960,8 +4792,21 @@
       "name": "Snow Patrol"
     },
     "social-distortion": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "543473"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 302281547519125947",
+            "Verified direct catalogue in article 7909047564460051209"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/543473",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Social Distortion"
     },
     "soilwork": {
@@ -4055,8 +4900,21 @@
       "name": "Squeeze"
     },
     "stanley-clarke": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "544227"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 5526710174405907803",
+            "Verified direct catalogue in article 6462224717822718747"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/544227",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Stanley Clarke"
     },
     "staples-jr-singers": {
@@ -4164,8 +5022,23 @@
       "name": "Suede"
     },
     "suffocation": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "73638605"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 3679372925349122105",
+            "Verified direct catalogue in article 7482153151242345190",
+            "Verified direct catalogue in article 8516309543507457940",
+            "Verified direct catalogue in article 8743592201649610626"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/73638605",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Suffocation"
     },
     "sugar": {
@@ -4242,8 +5115,22 @@
       "name": "Swim School"
     },
     "sylvaine": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "455094955"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2733971865712198569",
+            "Verified direct catalogue in article 3054404812360724483",
+            "Verified direct catalogue in article 5183160429486920935"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/455094955",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Sylvaine"
     },
     "symphony-x": {
@@ -4272,8 +5159,21 @@
       "name": "Tarja Turunen"
     },
     "teddy-swims": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1462541757"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2119804581019565450",
+            "Verified direct catalogue in article 4202752226140505228"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/1462541757",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Teddy Swims"
     },
     "teenage-fanclub": {
@@ -4377,8 +5277,22 @@
       "name": "The Cure"
     },
     "the-damned": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "3184019"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 8004641375720694456",
+            "Verified direct catalogue in article 8603912031917985328",
+            "Verified direct catalogue in article 952266493007969607"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/3184019",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "The Damned"
     },
     "the-darkness": {
@@ -4580,8 +5494,21 @@
       "name": "The Obsessed"
     },
     "the-pineapple-thief": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "278648772"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1742617576512338186",
+            "Verified direct catalogue in article 5751257022307079855"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/278648772",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "The Pineapple Thief"
     },
     "the-pixies": {
@@ -4657,8 +5584,23 @@
       "name": "The SatchVai Band"
     },
     "the-sheepdogs": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "452501576"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 396836948261662320",
+            "Verified direct catalogue in article 6721524756972944959",
+            "Verified direct catalogue in article 7386825068849865225",
+            "Verified direct catalogue in article 8684474788530987392"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/452501576",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "The Sheepdogs"
     },
     "the-sirens": {
@@ -4682,8 +5624,21 @@
       "name": "The Sophs"
     },
     "the-subways": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "39949399"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 6260710461089796181",
+            "Verified direct catalogue in article 7310013483654516437"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/39949399",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "The Subways"
     },
     "the-tedeschi-trucks-band": {
@@ -4737,8 +5692,21 @@
       "name": "The Weeknd"
     },
     "the-who": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "61499"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 4876874756519699693",
+            "Verified direct catalogue in article 5491913680070058092"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/61499",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "The Who"
     },
     "the-wildhearts": {
@@ -4764,8 +5732,22 @@
       "name": "The Winery Dogs"
     },
     "therapy": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "13128523"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 2396912765593023630",
+            "Verified direct catalogue in article 5555022776457705772",
+            "Verified direct catalogue in article 6566596584849475020"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/13128523",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Therapy?"
     },
     "therion": {
@@ -4961,8 +5943,21 @@
       "name": "Unsane"
     },
     "uriah-heep": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "139775"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1429636807267963176",
+            "Verified direct catalogue in article 6179733245503248515"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/139775",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Uriah Heep"
     },
     "varukers": {
@@ -5046,8 +6041,22 @@
       "name": "W.A.S.P."
     },
     "walter-trout": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "75178476"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 4436509390834159803",
+            "Verified direct catalogue in article 4682825929832214059",
+            "Verified direct catalogue in article 6525015088382394746"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/75178476",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Walter Trout"
     },
     "warbringer": {
@@ -5113,8 +6122,21 @@
       "name": "Whitesnake"
     },
     "wilco": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "147603"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1199240275850032097",
+            "Verified direct catalogue in article 7407471343929664398"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/147603",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Wilco"
     },
     "wino": {
@@ -5163,8 +6185,21 @@
       "name": "Written By Wolves"
     },
     "wu-tang-clan": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "200986"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "Verified direct catalogue in article 1483096049335788607",
+            "Verified direct catalogue in article 6920285089983876321"
+          ],
+          "source": "Electric Eye exact Apple catalogue",
+          "url": "https://music.apple.com/artist/200986",
+          "verifiedOn": "2026-12-31"
+        }
+      },
       "name": "Wu-Tang Clan"
     },
     "wynchester": {

@@ -7,10 +7,11 @@ Indexed artists: **935**
 | website | 2 |
 | facebook | 1 |
 | instagram | 1 |
-| appleMusic | 39 |
+| appleMusic | 116 |
 | youtube | 2 |
 
-Artists with at least one link: **39**
+Artists with at least one link: **116**
+Corroborated MusicBrainz identities: **0**
 
 ## Identity resolution
 
@@ -32,7 +33,7 @@ Artists with at least one link: **39**
 | Abel Selaocoe | website, facebook, instagram, appleMusic, youtube |  |  |
 | Aborted | website, facebook, instagram, appleMusic, youtube |  |  |
 | Absu | website, facebook, instagram, appleMusic, youtube |  |  |
-| AC/DC | website, facebook, instagram, appleMusic, youtube |  |  |
+| AC/DC | website, facebook, instagram, youtube |  |  |
 | Accept | website, facebook, instagram, appleMusic, youtube |  |  |
 | Ace Frehley | website, facebook, instagram, appleMusic, youtube |  |  |
 | Acid Bath | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -46,7 +47,7 @@ Artists with at least one link: **39**
 | Alain Souchon | website, facebook, instagram, appleMusic, youtube |  |  |
 | Alberta Cross | website, facebook, instagram, appleMusic, youtube |  |  |
 | Alfredo Rodriguez | website, facebook, instagram, appleMusic, youtube |  |  |
-| Alice Cooper | website, facebook, instagram, appleMusic, youtube |  |  |
+| Alice Cooper | website, facebook, instagram, youtube |  |  |
 | Alicia Witt | website, facebook, instagram, appleMusic, youtube |  |  |
 | Alien Weaponry | website, facebook, instagram, appleMusic, youtube |  |  |
 | Allan Védé | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -66,7 +67,7 @@ Artists with at least one link: **39**
 | Angra | website, facebook, instagram, appleMusic, youtube |  |  |
 | Anne Sila | website, facebook, instagram, appleMusic, youtube |  |  |
 | Anneke Van Giersbergen | website, facebook, instagram, appleMusic, youtube |  |  |
-| Anthrax | website, facebook, instagram, appleMusic, youtube |  |  |
+| Anthrax | website, facebook, instagram, youtube |  |  |
 | Arabrot | website, facebook, instagram, appleMusic, youtube |  |  |
 | Arch Enemy | website, facebook, instagram, appleMusic, youtube |  |  |
 | Architects | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -81,9 +82,9 @@ Artists with at least one link: **39**
 | Audrey McGraw | website, facebook, instagram, appleMusic, youtube |  |  |
 | Aura Noir | website, facebook, instagram, appleMusic, youtube |  |  |
 | Avantasia | website, facebook, instagram, appleMusic, youtube |  |  |
-| Avatar | website, facebook, instagram, appleMusic, youtube |  |  |
+| Avatar | website, facebook, instagram, youtube |  |  |
 | Axelle Red | website, facebook, instagram, appleMusic, youtube |  |  |
-| Ayron Jones | website, facebook, instagram, appleMusic, youtube |  |  |
+| Ayron Jones | website, facebook, instagram, youtube |  |  |
 | Backyard Babies | website, facebook, instagram, appleMusic, youtube |  |  |
 | Bad Religion | website, facebook, instagram, appleMusic, youtube |  |  |
 | Barrett Martin | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -115,7 +116,7 @@ Artists with at least one link: **39**
 | Black Spirituals | website, facebook, instagram, appleMusic, youtube |  |  |
 | Black Stone Cherry | website, facebook, instagram, appleMusic, youtube |  |  |
 | Black Veil Brides | website, facebook, instagram, appleMusic, youtube |  |  |
-| Blackberry Smoke | website, facebook, instagram, appleMusic, youtube |  |  |
+| Blackberry Smoke | website, facebook, instagram, youtube |  |  |
 | Bleu Reine | website, facebook, instagram, appleMusic, youtube |  |  |
 | Block of Flats | website, facebook, instagram, appleMusic, youtube |  |  |
 | Blood Ceremony | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -125,7 +126,7 @@ Artists with at least one link: **39**
 | Blue Öyster Cult | website, facebook, instagram, appleMusic, youtube |  |  |
 | Blues Pills | website, facebook, instagram, appleMusic, youtube |  |  |
 | Bo Diddley | website, facebook, instagram, appleMusic, youtube |  |  |
-| Bob Dylan | website, facebook, instagram, appleMusic, youtube |  |  |
+| Bob Dylan | website, facebook, instagram, youtube |  |  |
 | Bob Mould | website, facebook, instagram, appleMusic, youtube |  |  |
 | Bokassa | website, facebook, instagram, appleMusic, youtube |  |  |
 | Bones | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -141,7 +142,7 @@ Artists with at least one link: **39**
 | Bruce Hornsby | website, facebook, instagram, appleMusic, youtube |  |  |
 | Bruce Springsteen | website, facebook, instagram, appleMusic, youtube |  |  |
 | Brujeria | website, facebook, instagram, appleMusic, youtube |  |  |
-| Bryan Adams | website, facebook, instagram, appleMusic, youtube |  |  |
+| Bryan Adams | website, facebook, instagram, youtube |  |  |
 | Burning Rain | website, facebook, instagram, appleMusic, youtube |  |  |
 | Burt Bacharach | website, facebook, instagram, appleMusic, youtube |  |  |
 | Bury Tomorrow | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -150,7 +151,7 @@ Artists with at least one link: **39**
 | Cancer | website, facebook, instagram, youtube |  |  |
 | Candlemass | website, facebook, instagram, appleMusic, youtube |  |  |
 | Cannibal Corpse | website, facebook, instagram, youtube |  |  |
-| Carcass | website, facebook, instagram, appleMusic, youtube |  |  |
+| Carcass | website, facebook, instagram, youtube |  |  |
 | Carissa Johnson | website, facebook, instagram, appleMusic, youtube |  |  |
 | Carly Harvey | website, facebook, instagram, appleMusic, youtube |  |  |
 | Carnifex | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -195,7 +196,7 @@ Artists with at least one link: **39**
 | Cuckoolander | website, facebook, instagram, appleMusic, youtube |  |  |
 | Cymande | website, facebook, instagram, appleMusic, youtube |  |  |
 | Cyndi Lauper | website, facebook, instagram, appleMusic, youtube |  |  |
-| D-A-D | website, facebook, instagram, appleMusic, youtube |  |  |
+| D-A-D | website, facebook, instagram, youtube |  |  |
 | D.K. Harrell | website, facebook, instagram, appleMusic, youtube |  |  |
 | Danko Jones | website, facebook, instagram, appleMusic, youtube |  |  |
 | Danny Elfman | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -213,7 +214,7 @@ Artists with at least one link: **39**
 | Dead Can Dance | website, facebook, instagram, appleMusic, youtube |  |  |
 | Deafheaven | website, facebook, instagram, appleMusic, youtube |  |  |
 | Decapitated | website, facebook, instagram, appleMusic, youtube |  |  |
-| Deep Purple | website, facebook, instagram, appleMusic, youtube |  |  |
+| Deep Purple | website, facebook, instagram, youtube |  |  |
 | DEGEYTER | website, facebook, instagram, appleMusic, youtube |  |  |
 | Deicide | website, facebook, instagram, appleMusic, youtube |  |  |
 | Del Amitri | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -225,7 +226,7 @@ Artists with at least one link: **39**
 | Despised Icon | website, facebook, instagram, appleMusic, youtube |  |  |
 | Devah | website, facebook, instagram, appleMusic, youtube |  |  |
 | Devangelic | website, facebook, instagram, appleMusic, youtube |  |  |
-| Devin Townsend | website, facebook, instagram, appleMusic, youtube |  |  |
+| Devin Townsend | website, facebook, instagram, youtube |  |  |
 | Dewolff | website, facebook, instagram, appleMusic, youtube |  |  |
 | Dhani Harrison | website, facebook, instagram, appleMusic, youtube |  |  |
 | Dido | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -246,7 +247,7 @@ Artists with at least one link: **39**
 | Dream Theater | website, facebook, instagram, appleMusic, youtube |  |  |
 | Drink The Sea | website, facebook, instagram, appleMusic, youtube |  |  |
 | Drive-By Truckers | website, facebook, instagram, appleMusic, youtube |  |  |
-| Duff McKagan | website, facebook, instagram, appleMusic, youtube |  |  |
+| Duff McKagan | website, facebook, instagram, youtube |  |  |
 | Duke Garwood | website, facebook, instagram, appleMusic, youtube |  |  |
 | Duran Duran | website, facebook, instagram, appleMusic, youtube |  |  |
 | Durand Jones | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -279,7 +280,7 @@ Artists with at least one link: **39**
 | Enhancer | website, facebook, instagram, appleMusic, youtube |  |  |
 | Ennio Morricone | website, facebook, instagram, appleMusic, youtube |  |  |
 | Epica | website, facebook, instagram, appleMusic, youtube |  |  |
-| Eric Clapton | website, facebook, instagram, appleMusic, youtube |  |  |
+| Eric Clapton | website, facebook, instagram, youtube |  |  |
 | Eric Johnson | website, facebook, instagram, appleMusic, youtube |  |  |
 | Erica Manzoli | website, facebook, instagram, appleMusic, youtube |  |  |
 | Ethel Cain | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -293,7 +294,7 @@ Artists with at least one link: **39**
 | Existance | website, facebook, instagram, appleMusic, youtube |  |  |
 | Exodus | website, facebook, instagram, appleMusic, youtube |  |  |
 | Eyehategod | website, facebook, instagram, appleMusic, youtube |  |  |
-| Fantastic Negrito | website, facebook, instagram, appleMusic, youtube |  |  |
+| Fantastic Negrito | website, facebook, instagram, youtube |  |  |
 | Ferals | website, facebook, instagram, youtube |  |  |
 | Field Music | website, facebook, instagram, appleMusic, youtube |  |  |
 | Finn Forster | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -328,7 +329,7 @@ Artists with at least one link: **39**
 | Galactic Empire | website, facebook, instagram, appleMusic, youtube |  |  |
 | Gang of Four | website, facebook, instagram, appleMusic, youtube |  |  |
 | Gans | website, facebook, instagram, appleMusic, youtube |  |  |
-| Garbage | website, facebook, instagram, appleMusic, youtube |  |  |
+| Garbage | website, facebook, instagram, youtube |  |  |
 | Gary Clark Jr. | website, facebook, instagram, appleMusic, youtube |  |  |
 | Gary Lucas | website, facebook, instagram, appleMusic, youtube |  |  |
 | Gauvain Sers | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -345,10 +346,10 @@ Artists with at least one link: **39**
 | Glenn Hughes | website, facebook, instagram, appleMusic, youtube |  |  |
 | Gnome | website, facebook, instagram, appleMusic, youtube |  |  |
 | Godsleep | website, facebook, instagram, appleMusic, youtube |  |  |
-| Gogol Bordello | website, facebook, instagram, appleMusic, youtube |  |  |
+| Gogol Bordello | website, facebook, instagram, youtube |  |  |
 | Gonzalo Rubalcaba | website, facebook, instagram, appleMusic, youtube |  |  |
 | Gorgoroth | website, facebook, instagram, appleMusic, youtube |  |  |
-| Gov't Mule | website, facebook, instagram, appleMusic, youtube |  |  |
+| Gov't Mule | website, facebook, instagram, youtube |  |  |
 | Green Lung | website, facebook, instagram, appleMusic, youtube |  |  |
 | Gregory Alan Isakov | website, facebook, instagram, appleMusic, youtube |  |  |
 | Grove | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -359,7 +360,7 @@ Artists with at least one link: **39**
 | H.E.A.T. | website, facebook, instagram, appleMusic, youtube |  |  |
 | Hafid Djemaï | website, facebook, instagram, appleMusic, youtube |  |  |
 | Haken | website, facebook, instagram, appleMusic, youtube |  |  |
-| Halestorm | website, facebook, instagram, appleMusic, youtube |  |  |
+| Halestorm | website, facebook, instagram, youtube |  |  |
 | Hana Lili | website, facebook, instagram, appleMusic, youtube |  |  |
 | Hannah Ashcroft | website, facebook, instagram, appleMusic, youtube |  |  |
 | Harry Merry | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -382,7 +383,7 @@ Artists with at least one link: **39**
 | Howling Giant | website, facebook, instagram, appleMusic, youtube |  |  |
 | Hozier | website, facebook, instagram, appleMusic, youtube |  |  |
 | Hugues Aufray | website, facebook, instagram, appleMusic, youtube |  |  |
-| Humanist | website, facebook, instagram, appleMusic, youtube |  |  |
+| Humanist | website, facebook, instagram, youtube |  |  |
 | Humanity's Last Breath | website, facebook, instagram, appleMusic, youtube |  |  |
 | Hypocrisy | website, facebook, instagram, appleMusic, youtube |  |  |
 | I Am Morbid | website, facebook, instagram, youtube |  |  |
@@ -393,7 +394,7 @@ Artists with at least one link: **39**
 | Immolation | website, facebook, instagram, appleMusic, youtube |  |  |
 | In Flames | website, facebook, instagram, appleMusic, youtube |  |  |
 | Infected Rain | website, facebook, instagram, appleMusic, youtube |  |  |
-| Iron Maiden | website, facebook, instagram, appleMusic, youtube |  |  |
+| Iron Maiden | website, facebook, instagram, youtube |  |  |
 | Israel Nash | website, facebook, instagram, appleMusic, youtube |  |  |
 | J. Robbins | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jack Art | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -403,13 +404,13 @@ Artists with at least one link: **39**
 | Jamie Saft "New Zion Trio" | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jamiroquai | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jane's Addiction | website, facebook, instagram, appleMusic, youtube |  |  |
-| Jared James Nichols | website, facebook, instagram, appleMusic, youtube |  |  |
+| Jared James Nichols | website, facebook, instagram, youtube |  |  |
 | Jason Isbell | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jason Isbell and the 400 Unit | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jawhar | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jay Bellerose | website, facebook, instagram, appleMusic, youtube |  |  |
 | JD McPherson | website, facebook, instagram, appleMusic, youtube |  |  |
-| Jeff Beck | website, facebook, instagram, appleMusic, youtube |  |  |
+| Jeff Beck | website, facebook, instagram, youtube |  |  |
 | Jeffrey Foucault | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jello Biafra | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jeremy Filsonne | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -418,7 +419,7 @@ Artists with at least one link: **39**
 | Jesse Malin | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jesse Sykes with Phil Wandscher & Bill Herzog | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jessica Hernandez & the Deltas | website, facebook, instagram, appleMusic, youtube |  |  |
-| Jethro Tull | website, facebook, instagram, appleMusic, youtube |  |  |
+| Jethro Tull | website, facebook, instagram, youtube |  |  |
 | Jimi Hendrix | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jimmie Vaughan | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jinjer | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -437,13 +438,13 @@ Artists with at least one link: **39**
 | John Mayall | website, facebook, instagram, appleMusic, youtube |  |  |
 | John Mayer | website, facebook, instagram, appleMusic, youtube |  |  |
 | John McGeoch | website, facebook, instagram, appleMusic, youtube |  |  |
-| John McLaughlin | website, facebook, instagram, appleMusic, youtube |  |  |
+| John McLaughlin | website, facebook, instagram, youtube |  |  |
 | John Parr | website, facebook, instagram, appleMusic, youtube |  |  |
 | John Scofield | website, facebook, instagram, appleMusic, youtube |  |  |
 | Johnny Depp | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jonas De Kesel | website, facebook, instagram, appleMusic, youtube |  |  |
 | Jonathan Frith | website, facebook, instagram, appleMusic, youtube |  |  |
-| Jonny Lang | website, facebook, instagram, appleMusic, youtube |  |  |
+| Jonny Lang | website, facebook, instagram, youtube |  |  |
 | Josie | website, facebook, instagram, appleMusic, youtube |  |  |
 | Joy Division | website, facebook, instagram, appleMusic, youtube |  |  |
 | Judas Priest | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -455,7 +456,7 @@ Artists with at least one link: **39**
 | Katatonia | website, facebook, instagram, appleMusic, youtube |  |  |
 | Kathrine Shepard | website, facebook, instagram, appleMusic, youtube |  |  |
 | Katie Henry | website, facebook, instagram, appleMusic, youtube |  |  |
-| Keb' Mo' | website, facebook, instagram, appleMusic, youtube |  |  |
+| Keb' Mo' | website, facebook, instagram, youtube |  |  |
 | Keefus Ciancia | website, facebook, instagram, appleMusic, youtube |  |  |
 | Keith Richards | website, facebook, instagram, youtube |  |  |
 | Kelly Hansen | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -467,7 +468,7 @@ Artists with at least one link: **39**
 | Kiefer Sutherland | website, facebook, instagram, appleMusic, youtube |  |  |
 | Killer Kin | website, facebook, instagram, appleMusic, youtube |  |  |
 | Kimberose | website, facebook, instagram, appleMusic, youtube |  |  |
-| King Crimson | website, facebook, instagram, appleMusic, youtube |  |  |
+| King Crimson | website, facebook, instagram, youtube |  |  |
 | King’s X | website, facebook, instagram, appleMusic, youtube |  |  |
 | Kingston Livingston | website, facebook, instagram, appleMusic, youtube |  |  |
 | KISS | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -476,7 +477,7 @@ Artists with at least one link: **39**
 | Knower | website, facebook, instagram, appleMusic, youtube |  |  |
 | Korn | website, facebook, instagram, appleMusic, youtube |  |  |
 | Kreator | website, facebook, instagram, appleMusic, youtube |  |  |
-| Kris Barras Band | website, facebook, instagram, appleMusic, youtube |  |  |
+| Kris Barras Band | website, facebook, instagram, youtube |  |  |
 | Kula Shaker | website, facebook, instagram, appleMusic, youtube |  |  |
 | Kurt Weill | website, facebook, instagram, appleMusic, youtube |  |  |
 | Kvelertak | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -495,15 +496,15 @@ Artists with at least one link: **39**
 | Lettuce | website, facebook, instagram, appleMusic, youtube |  |  |
 | Lev Radagan | website, facebook, instagram, appleMusic, youtube |  |  |
 | Lex Koritni | website, facebook, instagram, appleMusic, youtube |  |  |
-| Leyla McCalla | website, facebook, instagram, appleMusic, youtube |  |  |
+| Leyla McCalla | website, facebook, instagram, youtube |  |  |
 | Lil2Hood AKA Fla$h | website, facebook, instagram, appleMusic, youtube |  |  |
 | Lilya | website, facebook, instagram, youtube |  |  |
-| Limp Bizkit | website, facebook, instagram, appleMusic, youtube |  |  |
+| Limp Bizkit | website, facebook, instagram, youtube |  |  |
 | Lisette Garcia | website, facebook, instagram, appleMusic, youtube |  |  |
 | Little Caesar | website, facebook, instagram, appleMusic, youtube |  |  |
 | "Little" Steven Van Zandt | website, facebook, instagram, appleMusic, youtube |  |  |
 | Liv Kristine | website, facebook, instagram, appleMusic, youtube |  |  |
-| Lloyd Cole | website, facebook, instagram, appleMusic, youtube |  |  |
+| Lloyd Cole | website, facebook, instagram, youtube |  |  |
 | Loading Data | website, facebook, instagram, appleMusic, youtube |  |  |
 | Lorna Shore | website, facebook, instagram, appleMusic, youtube |  |  |
 | Louis Cole | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -523,11 +524,11 @@ Artists with at least one link: **39**
 | Malted Milk | website, facebook, instagram, appleMusic, youtube |  |  |
 | Mammoth (WVH) | website, facebook, instagram, appleMusic, youtube |  |  |
 | Manowar | website, facebook, instagram, appleMusic, youtube |  |  |
-| Marcus King | website, facebook, instagram, appleMusic, youtube |  |  |
+| Marcus King | website, facebook, instagram, youtube |  |  |
 | Marcus Miller | website, facebook, instagram, appleMusic, youtube |  |  |
-| Marduk | website, facebook, instagram, appleMusic, youtube |  |  |
+| Marduk | website, facebook, instagram, youtube |  |  |
 | Maren Morris | website, facebook, instagram, appleMusic, youtube |  |  |
-| Marillion | website, facebook, instagram, appleMusic, youtube |  |  |
+| Marillion | website, facebook, instagram, youtube |  |  |
 | Marilyn Manson | website, facebook, instagram, appleMusic, youtube |  |  |
 | Marvin Gaye | website, facebook, instagram, appleMusic, youtube |  |  |
 | Massacre | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -540,15 +541,15 @@ Artists with at least one link: **39**
 | Mavis Staples | website, facebook, instagram, appleMusic, youtube |  |  |
 | Max Darmon | website, facebook, instagram, appleMusic, youtube |  |  |
 | Mayday Parade | website, facebook, instagram, appleMusic, youtube |  |  |
-| Mayhem | website, facebook, instagram, appleMusic, youtube |  |  |
+| Mayhem | website, facebook, instagram, youtube |  |  |
 | Médéric Collignon | website, facebook, instagram, youtube |  |  |
-| Megadeth | website, facebook, instagram, appleMusic, youtube |  |  |
+| Megadeth | website, facebook, instagram, youtube |  |  |
 | Megan Moroney | website, facebook, instagram, appleMusic, youtube |  |  |
 | Meghan Parnell | website, facebook, instagram, appleMusic, youtube |  |  |
 | Melanie C | website, facebook, instagram, appleMusic, youtube |  |  |
 | Melvin Taylor | website, facebook, instagram, appleMusic, youtube |  |  |
 | Mereki | website, facebook, instagram, appleMusic, youtube |  |  |
-| Metallica | website, facebook, instagram, appleMusic, youtube |  |  |
+| Metallica | website, facebook, instagram, youtube |  |  |
 | Method of Defiance | website, facebook, instagram, appleMusic, youtube |  |  |
 | Michael Marcagi | website, facebook, instagram, appleMusic, youtube |  |  |
 | Michael Schenker | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -563,12 +564,12 @@ Artists with at least one link: **39**
 | Ministry | website, facebook, instagram, appleMusic, youtube |  |  |
 | Mogwai | website, facebook, instagram, appleMusic, youtube |  |  |
 | Monolord | website, facebook, instagram, appleMusic, youtube |  |  |
-| MonoNeon | website, facebook, instagram, appleMusic, youtube |  |  |
+| MonoNeon | website, facebook, instagram, youtube |  |  |
 | Monster Truck | website, facebook, instagram, appleMusic, youtube |  |  |
 | Monty Alexander | website, facebook, instagram, appleMusic, youtube |  |  |
 | Morbid Angel | website, facebook, instagram, youtube |  |  |
 | Morcheeba | website, facebook, instagram, appleMusic, youtube |  |  |
-| Morrissey | website, facebook, instagram, appleMusic, youtube |  |  |
+| Morrissey | website, facebook, instagram, youtube |  |  |
 | Morten Harket | website, facebook, instagram, appleMusic, youtube |  |  |
 | Mothica | website, facebook, instagram, appleMusic, youtube |  |  |
 | Motionless in White | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -579,11 +580,11 @@ Artists with at least one link: **39**
 | Ms. Lauryn Hill | website, facebook, instagram, appleMusic, youtube |  |  |
 | Mudhoney | website, facebook, instagram, appleMusic, youtube |  |  |
 | Múr | website, facebook, instagram, appleMusic, youtube |  |  |
-| Murray Head | website, facebook, instagram, appleMusic, youtube |  |  |
+| Murray Head | website, facebook, instagram, youtube |  |  |
 | Myrkur | website, facebook, instagram, appleMusic, youtube |  |  |
 | Nails | website, facebook, instagram, appleMusic, youtube |  |  |
-| Namakis | website, facebook, instagram, appleMusic, youtube |  |  |
-| Napalm Death | website, facebook, instagram, appleMusic, youtube |  |  |
+| Namakis | website, facebook, instagram, youtube |  |  |
+| Napalm Death | website, facebook, instagram, youtube |  |  |
 | Nas | website, facebook, instagram, appleMusic, youtube |  |  |
 | Nate Sib | website, facebook, instagram, appleMusic, youtube |  |  |
 | Nathan Bowles | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -599,13 +600,13 @@ Artists with at least one link: **39**
 | Nightwish | website, facebook, instagram, appleMusic, youtube |  |  |
 | Nile Rodgers & Chic | website, facebook, instagram, appleMusic, youtube |  |  |
 | North Mississippi Allstars | website, facebook, instagram, appleMusic, youtube |  |  |
-| O.R.K. | website, facebook, instagram, appleMusic, youtube |  |  |
+| O.R.K. | website, facebook, instagram, youtube |  |  |
 | Oasis | website, facebook, instagram, appleMusic, youtube |  |  |
 | Obituary | website, facebook, instagram, appleMusic, youtube |  |  |
 | Ocean Grove | website, facebook, instagram, appleMusic, youtube |  |  |
 | Old Man's Child | website, facebook, instagram, appleMusic, youtube |  |  |
 | Ollie Halsall | website, facebook, instagram, appleMusic, youtube |  |  |
-| Opeth | website, facebook, instagram, appleMusic, youtube |  |  |
+| Opeth | website, facebook, instagram, youtube |  |  |
 | Oranssi Pazuzu | website, facebook, instagram, appleMusic, youtube |  |  |
 | Orianthi | website, facebook, instagram, appleMusic, youtube |  |  |
 | OsamaSon | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -626,7 +627,7 @@ Artists with at least one link: **39**
 | Patterson Hood | website, facebook, instagram, appleMusic, youtube |  |  |
 | Patti Smith | website, facebook, instagram, appleMusic, youtube |  |  |
 | Patty Griffin | website, facebook, instagram, appleMusic, youtube |  |  |
-| Paul McCartney | website, facebook, instagram, appleMusic, youtube |  |  |
+| Paul McCartney | website, facebook, instagram, youtube |  |  |
 | Paul Personne | website, facebook, instagram, appleMusic, youtube |  |  |
 | Pere Ubu | website, facebook, instagram, appleMusic, youtube |  |  |
 | Peter Buck | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -638,7 +639,7 @@ Artists with at least one link: **39**
 | Pinky Pinky | website, facebook, instagram, appleMusic, youtube |  |  |
 | Plini | website, facebook, instagram, appleMusic, youtube |  |  |
 | Point Mort | website, facebook, instagram, appleMusic, youtube |  |  |
-| Popa Chubby | website, facebook, instagram, appleMusic, youtube |  |  |
+| Popa Chubby | website, facebook, instagram, youtube |  |  |
 | Poppy | website, facebook, instagram, appleMusic, youtube |  |  |
 | Portugal. The Man | website, facebook, instagram, appleMusic, youtube |  |  |
 | Possessed | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -656,23 +657,23 @@ Artists with at least one link: **39**
 | Pulp | website, facebook, instagram, appleMusic, youtube |  |  |
 | Pure Reason Revolution | website, facebook, instagram, appleMusic, youtube |  |  |
 | Pynk Beard | website, facebook, instagram, appleMusic, youtube |  |  |
-| Pythies | website, facebook, instagram, appleMusic, youtube |  |  |
+| Pythies | website, facebook, instagram, youtube |  |  |
 | Q Lazzarus | website, facebook, instagram, appleMusic, youtube |  |  |
 | QUEEN BEE | website, facebook, instagram, appleMusic, youtube |  |  |
 | Queens of the Stone Age | website, facebook, instagram, appleMusic, youtube |  |  |
-| Queensrÿche | website, facebook, instagram, appleMusic, youtube |  |  |
+| Queensrÿche | website, facebook, instagram, youtube |  |  |
 | Rammstein | website, facebook, instagram, appleMusic, youtube |  |  |
 | Raphael Saadiq | website, facebook, instagram, appleMusic, youtube |  |  |
-| Renaud | website, facebook, instagram, appleMusic, youtube |  |  |
+| Renaud | website, facebook, instagram, youtube |  |  |
 | Renaud et ses invités | website, facebook, instagram, appleMusic, youtube |  |  |
-| Rhiannon Giddens | website, facebook, instagram, appleMusic, youtube |  |  |
+| Rhiannon Giddens | website, facebook, instagram, youtube |  |  |
 | Rhonda Smith | website, facebook, instagram, appleMusic, youtube |  |  |
 | Richard Bona | website, facebook, instagram, appleMusic, youtube |  |  |
 | Richard Marx | website, facebook, instagram, appleMusic, youtube |  |  |
 | Richie Kotzen | website, facebook, instagram, appleMusic, youtube |  |  |
-| Ride | website, facebook, instagram, appleMusic, youtube |  |  |
+| Ride | website, facebook, instagram, youtube |  |  |
 | Ringo Starr | website, facebook, instagram, appleMusic, youtube |  |  |
-| Rival Sons | website, facebook, instagram, appleMusic, youtube |  |  |
+| Rival Sons | website, facebook, instagram, youtube |  |  |
 | Rob Zombie | website, facebook, instagram, appleMusic, youtube |  |  |
 | Robert Fripp | website, facebook, instagram, appleMusic, youtube |  |  |
 | Robert Jon Burrison | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -696,7 +697,7 @@ Artists with at least one link: **39**
 | Royal Trux | website, facebook, instagram, appleMusic, youtube |  |  |
 | Rozedale | website, facebook, instagram, appleMusic, youtube |  |  |
 | Rufus Wainwright | website, facebook, instagram, appleMusic, youtube |  |  |
-| Run Ronie Run | website, facebook, instagram, appleMusic, youtube |  |  |
+| Run Ronie Run | website, facebook, instagram, youtube |  |  |
 | Runaway Club | website, facebook, instagram, appleMusic, youtube |  |  |
 | Russell Mael | website, facebook, instagram, appleMusic, youtube |  |  |
 | Ry Cooder | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -704,13 +705,13 @@ Artists with at least one link: **39**
 | Ryan Adams | website, facebook, instagram, appleMusic, youtube |  |  |
 | Sadus | website, facebook, instagram, appleMusic, youtube |  |  |
 | Saint Agnes | website, facebook, instagram, appleMusic, youtube |  |  |
-| Saint Vitus | website, facebook, instagram, appleMusic, youtube |  |  |
+| Saint Vitus | website, facebook, instagram, youtube |  |  |
 | Sam Quealey | website, facebook, instagram, appleMusic, youtube |  |  |
 | Sammy Hagar & the Circle | website, facebook, instagram, appleMusic, youtube |  |  |
 | Sandra Hamaïdi | website, facebook, instagram, appleMusic, youtube |  |  |
 | Sandra Nkaké | website, facebook, instagram, appleMusic, youtube |  |  |
 | Sanguisugabogg | website, facebook, instagram, appleMusic, youtube |  |  |
-| Saxon | website, facebook, instagram, appleMusic, youtube |  |  |
+| Saxon | website, facebook, instagram, youtube |  |  |
 | Scary Goldings | website, facebook, instagram, appleMusic, youtube |  |  |
 | Scary Pockets | website, facebook, instagram, appleMusic, youtube |  |  |
 | Schizophrenia | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -719,26 +720,26 @@ Artists with at least one link: **39**
 | Seasick Steve | website, facebook, instagram, appleMusic, youtube |  |  |
 | Selwyn Birchwood | website, facebook, instagram, appleMusic, youtube |  |  |
 | Semblant | website, facebook, instagram, appleMusic, youtube |  |  |
-| Sepultura | website, facebook, instagram, appleMusic, youtube |  |  |
+| Sepultura | website, facebook, instagram, youtube |  |  |
 | Sex Pistols | website, facebook, instagram, youtube |  |  |
-| Shadow of Intent | website, facebook, instagram, appleMusic, youtube |  |  |
+| Shadow of Intent | website, facebook, instagram, youtube |  |  |
 | Shakkalo | website, facebook, instagram, appleMusic, youtube |  |  |
 | Shonen Knife | website, facebook, instagram, appleMusic, youtube |  |  |
-| shoom | website, facebook, instagram, appleMusic, youtube |  |  |
+| shoom | website, facebook, instagram, youtube |  |  |
 | Shooter Jennings | website, facebook, instagram, appleMusic, youtube |  |  |
 | Sigur Rós | website, facebook, instagram, appleMusic, youtube |  |  |
 | Simon McBride | website, facebook, instagram, appleMusic, youtube |  |  |
-| Simple Minds | website, facebook, instagram, appleMusic, youtube |  |  |
-| Simple Plan | website, facebook, instagram, appleMusic, youtube |  |  |
+| Simple Minds | website, facebook, instagram, youtube |  |  |
+| Simple Plan | website, facebook, instagram, youtube |  |  |
 | Simply Red | website, facebook, instagram, appleMusic, youtube |  |  |
 | Six Feet Under | website, facebook, instagram, appleMusic, youtube |  |  |
 | Skunk Anansie | website, facebook, instagram, appleMusic, youtube |  |  |
-| Skynd | website, facebook, instagram, appleMusic, youtube |  |  |
+| Skynd | website, facebook, instagram, youtube |  |  |
 | Slash | website, facebook, instagram, appleMusic, youtube |  |  |
 | Slipknot | website, facebook, instagram, appleMusic, youtube |  |  |
 | Smith/Kotzen | website, facebook, instagram, appleMusic, youtube |  |  |
 | Snow Patrol | website, facebook, instagram, appleMusic, youtube |  |  |
-| Social Distortion | website, facebook, instagram, appleMusic, youtube |  |  |
+| Social Distortion | website, facebook, instagram, youtube |  |  |
 | Soilwork | website, facebook, instagram, appleMusic, youtube |  |  |
 | Solace | website, facebook, instagram, appleMusic, youtube |  |  |
 | Solence | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -757,7 +758,7 @@ Artists with at least one link: **39**
 | Spoink | website, facebook, instagram, appleMusic, youtube |  |  |
 | Spoon | website, facebook, instagram, appleMusic, youtube |  |  |
 | Squeeze | website, facebook, instagram, appleMusic, youtube |  |  |
-| Stanley Clarke | website, facebook, instagram, appleMusic, youtube |  |  |
+| Stanley Clarke | website, facebook, instagram, youtube |  |  |
 | Staples Jr. Singers | website, facebook, instagram, appleMusic, youtube |  |  |
 | Starsailor | website, facebook, instagram, appleMusic, youtube |  |  |
 | Steel Panther | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -774,7 +775,7 @@ Artists with at least one link: **39**
 | Stray Cats | website, facebook, instagram, appleMusic, youtube |  |  |
 | Stream of Passion | website, facebook, instagram, appleMusic, youtube |  |  |
 | Suede | website, facebook, instagram, appleMusic, youtube |  |  |
-| Suffocation | website, facebook, instagram, appleMusic, youtube |  |  |
+| Suffocation | website, facebook, instagram, youtube |  |  |
 | Sugar | facebook, instagram |  |  |
 | Suicidal Angels | website, facebook, instagram, appleMusic, youtube |  |  |
 | Sunflower Bean | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -783,13 +784,13 @@ Artists with at least one link: **39**
 | Supergrass | website, facebook, instagram, appleMusic, youtube |  |  |
 | Surf Gang (DJ Set) | website, facebook, instagram, appleMusic, youtube |  |  |
 | Swim School | website, facebook, instagram, appleMusic, youtube |  |  |
-| Sylvaine | website, facebook, instagram, appleMusic, youtube |  |  |
+| Sylvaine | website, facebook, instagram, youtube |  |  |
 | Symphony X | website, facebook, instagram, appleMusic, youtube |  |  |
 | T Bone Burnett | website, facebook, instagram, appleMusic, youtube |  |  |
 | Taipei Houston | website, facebook, instagram, appleMusic, youtube |  |  |
 | Taj Mahal | website, facebook, instagram, appleMusic, youtube |  |  |
 | Tarja Turunen | website, facebook, instagram, appleMusic, youtube |  |  |
-| Teddy Swims | website, facebook, instagram, appleMusic, youtube |  |  |
+| Teddy Swims | website, facebook, instagram, youtube |  |  |
 | Teenage Fanclub | website, facebook, instagram, appleMusic, youtube |  |  |
 | Tenacious D | website, facebook, instagram, appleMusic, youtube |  |  |
 | Tentative | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -810,7 +811,7 @@ Artists with at least one link: **39**
 | The Crimson ProjeKct | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Cult | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Cure | website, facebook, instagram, appleMusic, youtube |  |  |
-| The Damned | website, facebook, instagram, appleMusic, youtube |  |  |
+| The Damned | website, facebook, instagram, youtube |  |  |
 | The Darkness | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Darts | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Datsuns | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -848,7 +849,7 @@ Artists with at least one link: **39**
 | The Musical Box | website, facebook, instagram, appleMusic, youtube |  |  |
 | The National | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Obsessed | website, facebook, instagram, appleMusic, youtube |  |  |
-| The Pineapple Thief | website, facebook, instagram, appleMusic, youtube |  |  |
+| The Pineapple Thief | website, facebook, instagram, youtube |  |  |
 | The Pixies | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Posies | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Pretenders | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -861,12 +862,12 @@ Artists with at least one link: **39**
 | The Residents | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Rolling Stones | website, facebook, instagram, youtube |  |  |
 | The SatchVai Band | website, facebook, instagram, appleMusic, youtube |  |  |
-| The Sheepdogs | website, facebook, instagram, appleMusic, youtube |  |  |
+| The Sheepdogs | website, facebook, instagram, youtube |  |  |
 | The Sirens | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Smashing Pumpkins | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Soledad Brothers | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Sophs | website, facebook, instagram, appleMusic, youtube |  |  |
-| The Subways | website, facebook, instagram, appleMusic, youtube |  |  |
+| The Subways | website, facebook, instagram, youtube |  |  |
 | The Tedeschi Trucks Band | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Temperance Movement | website, facebook, instagram, appleMusic, youtube |  |  |
 | The The | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -877,10 +878,10 @@ Artists with at least one link: **39**
 | The Wallflowers | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Waterboys | website, facebook, instagram, appleMusic, youtube |  |  |
 | The Weeknd | website, facebook, instagram, appleMusic, youtube |  |  |
-| The Who | website, facebook, instagram, appleMusic, youtube |  |  |
+| The Who | website, facebook, instagram, youtube |  |  |
 | The Wildhearts | website, facebook, instagram, youtube |  |  |
 | The Winery Dogs | website, facebook, instagram, appleMusic, youtube |  |  |
-| Therapy? | website, facebook, instagram, appleMusic, youtube |  |  |
+| Therapy? | website, facebook, instagram, youtube |  |  |
 | Therion | website, facebook, instagram, appleMusic, youtube |  |  |
 | These New Puritans | website, facebook, instagram, appleMusic, youtube |  |  |
 | Thirty Seconds To Mars | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -912,7 +913,7 @@ Artists with at least one link: **39**
 | Ugly Kid Joe | website, facebook, instagram, youtube |  |  |
 | Uncle Acid and the Deadbeats | website, facebook, instagram, youtube |  |  |
 | Unsane | website, facebook, instagram, appleMusic, youtube |  |  |
-| Uriah Heep | website, facebook, instagram, appleMusic, youtube |  |  |
+| Uriah Heep | website, facebook, instagram, youtube |  |  |
 | Varukers | website, facebook, instagram, youtube |  |  |
 | Veronica Swift | website, facebook, instagram, appleMusic, youtube |  |  |
 | Verset Zero | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -924,7 +925,7 @@ Artists with at least one link: **39**
 | Vreid | website, facebook, instagram, appleMusic, youtube |  |  |
 | W.A.F.P. | website, facebook, instagram, appleMusic, youtube |  |  |
 | W.A.S.P. | website, facebook, instagram, youtube |  |  |
-| Walter Trout | website, facebook, instagram, appleMusic, youtube |  |  |
+| Walter Trout | website, facebook, instagram, youtube |  |  |
 | Warbringer | website, facebook, instagram, appleMusic, youtube |  |  |
 | Wargasm | website, facebook, instagram, appleMusic, youtube |  |  |
 | Warren Haynes | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -935,7 +936,7 @@ Artists with at least one link: **39**
 | Whiplash | website, facebook, instagram, appleMusic, youtube |  |  |
 | Whitechapel | website, facebook, instagram, appleMusic, youtube |  |  |
 | Whitesnake | website, facebook, instagram, appleMusic, youtube |  |  |
-| Wilco | website, facebook, instagram, appleMusic, youtube |  |  |
+| Wilco | website, facebook, instagram, youtube |  |  |
 | Wino | website, facebook, instagram, appleMusic, youtube |  |  |
 | Winter | website, facebook, instagram, appleMusic, youtube |  |  |
 | Wisdom In Chains | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -945,7 +946,7 @@ Artists with at least one link: **39**
 | Witchorious | website, facebook, instagram, appleMusic, youtube |  |  |
 | Wolfgang Van Halen | website, facebook, instagram, appleMusic, youtube |  |  |
 | Written By Wolves | website, facebook, instagram, appleMusic, youtube |  |  |
-| Wu-Tang Clan | website, facebook, instagram, appleMusic, youtube |  |  |
+| Wu-Tang Clan | website, facebook, instagram, youtube |  |  |
 | Wynchester | website, facebook, instagram, appleMusic, youtube |  |  |
 | Yes | website, facebook, instagram, appleMusic, youtube |  |  |
 | Yngwie Malmsteen | website, facebook, instagram, appleMusic, youtube |  |  |
