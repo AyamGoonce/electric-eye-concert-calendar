@@ -2,6 +2,10 @@ name: Expand Verified Artist Profile Anchors
 
 on:
   workflow_dispatch:
+  push:
+    branches: [supersonic-scraper]
+    paths:
+      - ".github/workflows/expand-verified-artist-profile-anchors.yml"
 
 permissions:
   contents: read
