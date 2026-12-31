@@ -16,7 +16,7 @@ class Element {
 function all(node,predicate){return [node,...node.children.flatMap(n=>all(n,predicate))].filter(predicate);}
 function fixture(options={}){
   const mount=new Element("main");
-  const groups=Array.from({length:8},(_,i)=>({date:"2026-12-"+String(i+1).padStart(2,"0"),posts:[
+  const groups=Array.from({length:10},(_,i)=>({date:"2026-12-"+String(i+1).padStart(2,"0"),posts:[
     {platform:"facebook",url:"https://www.facebook.com/example/posts/"+i,date:"2026-12-"+String(i+1).padStart(2,"0"),excerpt:"Test <script> post"},
     {platform:"instagram",url:"https://www.instagram.com/p/ABC"+i+"/",date:"2026-12-"+String(i+1).padStart(2,"0"),excerpt:"Instagram caption"}
   ]}));
@@ -24,7 +24,7 @@ function fixture(options={}){
   const blob=Buffer.from(JSON.stringify({schema_version:1,artist_slug:options.wrongSlug?"other":"example",groups}));
   const hash=createHash("sha256").update(blob).digest("hex");
   const asset="example."+hash.slice(0,16)+".json";
-  const manifest={schema_version:1,mode:"public",artists:options.noArtist?{}:{example:{sha256:hash,asset,count:8}}};
+  const manifest={schema_version:1,mode:"public",artists:options.noArtist?{}:{example:{sha256:hash,asset,count:10}}};
   let calls=[];
   let handlers={};
   const document={createElement:tag=>new Element(tag),getElementById:id=>id==="ee-artist-results"?mount:all(mount,n=>n.id===id)[0]||null,addEventListener:(name,fn)=>{handlers[name]=fn;}};
@@ -44,9 +44,9 @@ function fixture(options={}){
 async function wait(f){for(let i=0;i<100;i++){if(f())return;await new Promise(r=>setTimeout(r,5));}}
 test("paired links, descending dates, safe text and pagination",async()=>{
   const f=fixture();await wait(f.section);const s=f.section();assert.ok(s);const ul=s.children[1],button=s.children[2];
-  assert.equal(ul.children.length,6);assert.equal(all(ul,n=>n.tagName==="time")[0].dateTime,"2026-12-08");
-  assert.equal(all(ul,n=>n.tagName==="a").length,12);assert.equal(all(ul,n=>n.tagName==="p")[0].textContent,"Test <script> post");
-  button.events.click();assert.equal(ul.children.length,8);assert.equal(button.hidden,true);
+  assert.equal(ul.children.length,8);assert.equal(all(ul,n=>n.tagName==="time")[0].dateTime,"2026-12-10");
+  assert.equal(all(ul,n=>n.tagName==="a").length,16);assert.equal(all(ul,n=>n.tagName==="p")[0].textContent,"Test <script> post");
+  button.events.click();assert.equal(ul.children.length,10);assert.equal(button.hidden,true);
   f.handlers["ee:content-index-ready"]();assert.equal(f.calls.filter(u=>u.includes("electric-eye-social-public")).length,2);
 });
 for(const option of ["failed","badChecksum","wrongSlug","noArtist"]){
@@ -57,5 +57,5 @@ for(const option of ["failed","badChecksum","wrongSlug","noArtist"]){
 }
 test("reject unsafe platform URLs",async()=>{
   const f=fixture({badUrl:true});await wait(f.section);const s=f.section();
-  s.children[2].events.click();assert.equal(s.children[1].children.length,7);
+  s.children[2].events.click();assert.equal(s.children[1].children.length,9);
 });
