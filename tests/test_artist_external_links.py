@@ -89,10 +89,10 @@ class ArtistExternalLinksTest(unittest.TestCase):
                         "recommendationProvenance": "EDITORIAL_APPLE_RELEASE"}]}]}
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "apple-payload-1234.js"
-            path.write_text("window.__EE_APPLE_STATIC_PAYLOAD__=" + json.dumps(payload) + ";")
+            path.write_text("window.__EE_APPLE_STATIC_PAYLOAD__=" + json.dumps(payload) + ";if(window.__eeAppleStaticReceive)window.__eeAppleStaticReceive(window.__EE_APPLE_STATIC_PAYLOAD__);")
             self.assertEqual(links.verified_apple_payloads([a], Path(d)), {"sugar": ("530175867", ["1234"])})
             payload["categories"][0]["items"][0]["recommendationProvenance"] = "GENRE_FALLBACK"
-            path.write_text("window.__EE_APPLE_STATIC_PAYLOAD__=" + json.dumps(payload) + ";")
+            path.write_text("window.__EE_APPLE_STATIC_PAYLOAD__=" + json.dumps(payload) + ";if(window.__eeAppleStaticReceive)window.__eeAppleStaticReceive(window.__EE_APPLE_STATIC_PAYLOAD__);")
             self.assertEqual(links.verified_apple_payloads([a], Path(d)), {})
 
     def test_provider_error_does_not_mutate_previous(self):
@@ -110,3 +110,46 @@ class ArtistExternalLinksTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class MusicBrainzCoreTest(unittest.TestCase):
+    def test_core_rows_and_homonym_protection(self):
+        import io
+        import sqlite3
+        import tarfile
+        from scripts import artist_musicbrainz_core as mb
+        gid = "12345678-1234-1234-1234-123456789012"
+        other = "12345678-1234-1234-1234-123456789013"
+        def row(n, fields):
+            x = [r"\N"] * n
+            for k, v in fields.items():
+                x[k] = str(v)
+            return "\t".join(x) + "\n"
+        apple_type = "64785d6c-2eeb-4f86-9418-b6c2d6c53c13"
+        site_type = "fe33d22f-c3b0-4d68-bd53-a856badf2b15"
+        tables = {
+            "artist": row(19,{0:1,1:gid,2:"Sugar"}) + row(19,{0:2,1:other,2:"Sugar"}),
+            "l_artist_url": "".join(row(9,{0:n,1:n,2:a,3:n}) for n,a in [(1,1),(2,1),(3,2),(4,2)]),
+            "link": "".join(row(11,{0:n,1:t,10:"f"}) for n,t in [(1,1),(2,2),(3,1),(4,2)]),
+            "link_type": row(16,{0:1,3:apple_type,4:"artist",5:"url",6:"apple music",12:"f"})+
+                         row(16,{0:2,3:site_type,4:"artist",5:"url",6:"official homepage",12:"f"}),
+            "url": "".join(row(5,{0:n,2:u}) for n,u in [(1,"https://music.apple.com/artist/530175867"),
+                (2,"https://sugarcopperblue.com/"),(3,"https://music.apple.com/artist/999"),(4,"https://wrong.test/")]),
+        }
+        with tempfile.TemporaryDirectory() as d:
+            archive = Path(d)/"mbdump.tar.bz2"
+            with tarfile.open(archive, "w:bz2") as f:
+                # Deliberately reverse ordering, proving filtering does not depend on table order.
+                for name, value in reversed(list(tables.items())):
+                    b = value.encode()
+                    info = tarfile.TarInfo("mbdump/"+name)
+                    info.size = len(b)
+                    f.addfile(info, io.BytesIO(b))
+            db = sqlite3.connect(":memory:")
+            candidates = mb.extract(archive, {"sugar"}, set(), db)
+            a = artist()
+            data = links.build({"artists":[a]}, {}, None, Path(d))
+            result = mb.enrich(data, {"artists":[a]}, candidates, "20261231-000000")
+            self.assertEqual(result["artists"]["sugar"]["musicbrainz"], gid)
+            self.assertEqual(result["artists"]["sugar"]["links"]["website"]["url"], "https://sugarcopperblue.com/")
+            unrelated = links.build({"artists":[artist(aid=None)]}, {}, None, Path(d))
+            self.assertNotIn("musicbrainz", mb.enrich(unrelated,{"artists":[artist(aid=None)]},candidates,"test")["artists"]["sugar"])

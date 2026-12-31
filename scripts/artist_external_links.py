@@ -199,7 +199,10 @@ def verified_apple_payloads(artists, proof):
                 prefix = "window.__EE_APPLE_STATIC_PAYLOAD__="
                 if not raw.startswith(prefix):
                     continue
-                payload = json.loads(raw[len(prefix):].strip().rstrip(";"))
+                body = raw[len(prefix):].lstrip()
+                payload, end = json.JSONDecoder().raw_decode(body)
+                if body[end:].strip() not in (";", ";if(window.__eeAppleStaticReceive)window.__eeAppleStaticReceive(window.__EE_APPLE_STATIC_PAYLOAD__);"):
+                    continue
                 identity = payload.get("identity", {})
                 subject = payload.get("subject", {})
                 if str(payload.get("postId")) != str(pid):
@@ -311,9 +314,10 @@ def build(index, overrides, old, proof, *, client=None, limit=0):
                 anchors["apple"] = aid
         previous_anchors = record.get("anchors", {})
         if previous_anchors and any(previous_anchors.get(k) != anchors.get(k) for k in previous_anchors):
-            record["links"] = {p: v for p, v in record["links"].items() if v["source"] != "Wikidata"}
+            record["links"] = {p: v for p, v in record["links"].items() if v["source"] not in {"Wikidata", "MusicBrainz CC0 core snapshot"}}
             record.pop("checkedOn", None)
             record.pop("wikidata", None)
+            record.pop("musicbrainz", None)
         record["anchors"] = anchors
         result[slug] = record
         if record.get("checkedOn", "") <= (TODAY - timedelta(days=120)).isoformat() or previous_anchors != anchors:
@@ -361,6 +365,7 @@ def report(data):
              "| Link | Verified/corroborated |", "|---|---:|"]
     lines += [f"| {p} | {counts[p]} |" for p in PLATFORMS]
     lines += ["", f"Artists with at least one link: **{sum(bool(r['links']) for r in rows.values())}**",
+              f"Corroborated MusicBrainz identities: **{sum(bool(r.get('musicbrainz')) for r in rows.values())}**",
               "", "## Identity resolution", "", "| State | Artists |", "|---|---:|"]
     lines += [f"| {k} | {v} |" for k, v in sorted(states.items())]
     lines += ["", "## Review queue", "", "| Artist | Missing | Candidates | Conflicts |", "|---|---|---|---|"]
@@ -368,9 +373,9 @@ def report(data):
         return str(s).replace("|", "\\|").replace("\n", " ").replace("<", "&lt;").replace(">", "&gt;")
     for slug, r in sorted(rows.items()):
         missing = [p for p in PLATFORMS if p not in r["links"]]
-        if missing or r.get("conflicts"):
+        if missing or r.get("conflicts") or r.get("musicbrainzConflicts"):
             candidates = ", ".join(f"[{q}](https://www.wikidata.org/wiki/{q})" for q in r.get("candidates", []) if QID.fullmatch(q))
-            lines.append(f"| {esc(r['name'])} | {', '.join(missing)} | {candidates} | {', '.join(r.get('conflicts', []))} |")
+            lines.append(f"| {esc(r['name'])} | {', '.join(missing)} | {candidates} | {', '.join(sorted(set(r.get('conflicts', []) + r.get('musicbrainzConflicts', []))))} |")
     return "\n".join(lines) + "\n"
 
 
