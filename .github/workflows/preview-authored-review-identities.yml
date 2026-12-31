@@ -1,0 +1,51 @@
+name: Preview Authored Album Review Identities
+on:
+  workflow_dispatch:
+  push:
+    branches: [supersonic-scraper]
+    paths:
+      - ".github/workflows/preview-authored-review-identities.yml"
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -p test_preview_authored_release_identity.py -v
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proof/electric-eye-content-current.js
+            /proof/electric-eye-content.*.js
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: artist-links-public
+          path: registry
+          persist-credentials: false
+      - name: Preview bounded public metadata search (no publication)
+        run: |
+          set -euo pipefail
+          mkdir -p review-preview
+          git -C registry rev-parse HEAD > review-preview/registry-sha
+          git -C published rev-parse HEAD > review-preview/editorial-sha
+          python scripts/preview_authored_release_identity.py --proof published/proof --registry registry/artist-links.json --output review-preview
+          cat review-preview/release-stats.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: authored-review-identity-preview
+          path: review-preview/
+          if-no-files-found: error
+          retention-days: 30
