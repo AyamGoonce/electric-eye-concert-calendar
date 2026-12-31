@@ -196,6 +196,25 @@
     "Cavalera"
   ],
   "artists": {
+    "The Ladyboys": {
+      "appleArtistId": "1849854224",
+      "appleIdentityConfidence": "HIGH",
+      "preferArtistPage": true,
+      "identityEvidence": [
+        "Official La Dame de Canton programme identifies the Lille glam rock group and Livin’ On a Daydream EP: https://www.damedecanton.com/en/event-details/the-ladyboys-x-ferals",
+        "Apple Music artist catalogue corroborates Livin’ On a Daydream: https://music.apple.com/us/artist/the-ladyboys/1849854224"
+      ]
+    },
+    "Ferals": {
+      "appleArtistId": "1891424682",
+      "appleIdentityConfidence": "HIGH",
+      "ambiguityClass": "ambiguous",
+      "preferArtistPage": true,
+      "identityEvidence": [
+        "Electric Eye review identifies the Paris heavy-rock duo and links directly to the debut EP: https://www.electriceyerock.com/2026/12/ferals-la-dame-de-canton-paris-devember.html",
+        "The linked FERALS EP (6816896062) credits Apple Music artist 1891424682: https://music.apple.com/us/artist/ferals/1891424682"
+      ]
+    },
     "Royal Blood": {
       "appleArtistId": "809772445",
       "appleIdentityConfidence": "HIGH",
@@ -260,6 +279,7 @@
       ]
     },
     "Dendana": {
+      "preferArtistPage": true,
       "appleArtistId": "1535861417",
       "appleIdentityConfidence": "HIGH",
       "genres": [
@@ -3363,6 +3383,14 @@
     }
   },
   "articleOverrides": {
+    "8467572246638059202": {
+      "primaryArtists": ["The Ladyboys"],
+      "identityEvidence": ["Reviewed concert subject, corroborated by the published Electric Eye index and official La Dame de Canton bill."]
+    },
+    "5560118024484060769": {
+      "primaryArtists": ["Ferals"],
+      "identityEvidence": ["Reviewed concert subject, corroborated by the published Electric Eye index and the article’s embedded Apple Music release."]
+    },
     "1341413658388034014": {
       "primaryArtists": ["Sugar"],
       "proseAutolinkArtists": ["Sugar"],

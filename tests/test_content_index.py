@@ -299,6 +299,42 @@ class ContentIndexTests(unittest.TestCase):
         self.assertEqual(["loading-data"], index["articles"][4]["a"])
         self.assertEqual(["the-hollywood-vampires"], index["articles"][5]["a"])
 
+    def test_reviewed_single_article_artists_link_to_artist_pages(self):
+        fixtures = []
+        reviewed = [
+            ("The Ladyboys", "the-ladyboys", "8467572246638059202",
+             "the-ladyboys-la-dame-de-canton-paris.html", "1849854224"),
+            ("Ferals", "ferals", "5560118024484060769",
+             "ferals-la-dame-de-canton-paris-devember.html", "1891424682"),
+            ("Dendana", "dendana", "8423756175365702035",
+             "dendana-babour-sauvage-paris-december.html", "1535861417"),
+        ]
+        for name, slug, post_id, path, apple_id in reviewed:
+            item = entry(name + " @ Paris, December 19th, 2026",
+                         ["Concert Review", name], "2026-12-19")
+            item["id"]["$t"] = "tag:blogger.com,1999:blog-1.post-" + post_id
+            item["link"][0]["href"] = "https://www.electriceyerock.com/2026/12/" + path
+            fixtures.append(item)
+        control = entry("Example Band @ Paris, December 19th, 2026",
+                        ["Concert Review", "Example Band"], "2026-12-19")
+        control["link"][0]["href"] = "https://www.electriceyerock.com/2026/12/example-band.html"
+        fixtures.append(control)
+        index = build_index(fixtures)
+        for i, (name, slug, post_id, path, apple_id) in enumerate(reviewed):
+            self.assertIn(slug, index["articles"][i]["a"])
+            self.assertEqual([i], index["artists"][slug]["da"])
+            self.assertEqual(apple_id, index["artists"][slug]["identity"]["appleArtistId"])
+        self.assertIn("hicham", index["articles"][2]["a"])
+        with tempfile.TemporaryDirectory() as directory:
+            write_assets(directory, index)
+            compact = Path(directory, "electric-eye-artist-lookup.js").read_text()
+            payload = json.loads(compact.split("Object.freeze(", 1)[1].split(");", 1)[0])
+            for name, slug, _, _, _ in reviewed:
+                self.assertEqual(slug, payload["terms"][name])
+                self.assertNotIn(slug, payload["directArticleUrls"])
+            self.assertEqual(control["link"][0]["href"],
+                             payload["directArticleUrls"]["example-band"])
+
     def test_sugar_identity_and_article_scoped_autolinking(self):
         review = entry("Sugar @ Élysée-Montmartre, Paris - June 13th, 2026",
                        ["Concert Review", "Sugar", "Bob Mould"], "2026-06-13")
