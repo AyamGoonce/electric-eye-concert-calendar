@@ -1,0 +1,116 @@
+name: Publish Audited MusicBrainz Artist Links
+
+on:
+  push:
+    branches: [supersonic-scraper]
+    paths:
+      - ".github/workflows/publish-audited-artist-links.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: electric-eye-artist-external-links
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -p 'test_artist_*links.py'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /proof/artist-index.json
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: artist-links-public
+          path: registry
+          persist-credentials: false
+      - name: Restore raw typed results from the verified cached snapshot audit
+        run: gh run download 53034524597 --name musicbrainz-identity-audit --dir audit
+      - name: Build candidate without changing production
+        run: |
+          set -euo pipefail
+          python scripts/artist_musicbrainz_core.py --audit audit/audit.json --registry registry/artist-links.json --index published/proof/artist-index.json --snapshot 20261230-002619 --output candidate
+          git -C registry rev-parse HEAD > candidate/base-sha
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from collections import Counter
+          from scripts.artist_external_links import validate_registry
+          old = validate_registry(json.load(open("registry/artist-links.json")))["artists"]
+          new = validate_registry(json.load(open("candidate/artist-links.json")))["artists"]
+          assert set(old) == set(new), "Artist inventory changed"
+          for slug, r in old.items():
+              assert r["name"] == new[slug]["name"]
+              assert r.get("anchors") == new[slug].get("anchors"), "Anchor changed"
+              assert all(new[slug]["links"].get(p) == v for p,v in r["links"].items()), "Existing link changed"
+              assert not r.get("musicbrainz") or r["musicbrainz"] == new[slug].get("musicbrainz")
+              for p,v in new[slug]["links"].items():
+                  if p not in r["links"]:
+                      assert v["source"] == "MusicBrainz CC0 core snapshot" and new[slug].get("musicbrainz")
+          b=Counter(p for r in old.values() for p in r["links"])
+          a=Counter(p for r in new.values() for p in r["links"])
+          print("## Validated before/after")
+          print("| Platform | Before | After |\n|---|---:|---:|")
+          for p in ("website","facebook","instagram","appleMusic","youtube"):
+              print(f"| {p} | {b[p]} | {a[p]} |")
+          print(f"Artists improved: {sum(len(new[k]['links'])>len(v['links']) for k,v in old.items())}")
+          print(f"Corroborated identities: {sum(bool(v.get('musicbrainz')) for v in new.values())}")
+          print("Existing links overwritten: 0")
+          print("Monitoring:")
+          for slug in ("ac-dc","black-sabbath","king-crimson","metallica","the-rolling-stones","alice-cooper","guns-n-roses"):
+              print(slug, ", ".join(sorted(new[slug]["links"])))
+          assert "at=1010lScn" in open("candidate/README.md").read()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-artist-links-candidate
+          path: candidate/
+          if-no-files-found: error
+  publish:
+    needs: preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: artist-links-public
+          path: registry
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-artist-links-candidate
+          path: candidate
+      - name: Publish only validated additive changes
+        run: |
+          set -euo pipefail
+          test "$(git -C registry rev-parse HEAD)" = "$(cat candidate/base-sha)"
+          cp candidate/artist-links.json candidate/README.md registry/
+          git -C registry config user.name "github-actions[bot]"
+          git -C registry config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C registry add artist-links.json README.md
+          if ! git -C registry diff --cached --quiet; then
+            git -C registry commit -m "Publish validated historical Apple crosswalk and artist profiles"
+            git -C registry push origin HEAD:refs/heads/artist-links-public
+          fi
+          head=$(git -C registry rev-parse HEAD)
+          test "$(git -C registry ls-remote origin refs/heads/artist-links-public | cut -f1)" = "$head"
+          echo "Published registry commit: $head" >> "$GITHUB_STEP_SUMMARY"
