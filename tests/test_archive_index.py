@@ -9,6 +9,25 @@ ARCHIVE_INDEX = Path(__file__).resolve().parents[1] / "concert_calendar" / "stat
 
 
 class ArchiveIndexSearchTests(unittest.TestCase):
+    def test_alphabetical_articles_do_not_strip_punctuated_names(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js is unavailable")
+        runner = r'''
+const fs = require("node:fs");
+const vm = require("node:vm");
+let source = fs.readFileSync(process.argv[1], "utf8");
+source = source.replace(/\}\(\)\);\s*$/, "globalThis.__sortTest=firstLetter;}());");
+const sandbox = {window:{},document:{readyState:"loading",addEventListener:function(){}}};
+vm.createContext(sandbox);
+vm.runInContext(source,sandbox);
+const names = ["A-Ha","A.C.","A–Ha","The Rolling Stones","La Femme","H.E.A.T.","An Pierlé","A Certain Ratio"];
+process.stdout.write(JSON.stringify(names.map(sandbox.__sortTest)));
+'''
+        completed = subprocess.run([node, "-e", runner, str(ARCHIVE_INDEX)],
+                                   check=True, capture_output=True, text=True)
+        self.assertEqual(["A","A","A","R","F","H","P","C"], json.loads(completed.stdout))
+
     def test_production_search_separates_structural_and_collaborator_fields(self):
         source = ARCHIVE_INDEX.read_text(encoding="utf-8")
         structural_block = source.split(
