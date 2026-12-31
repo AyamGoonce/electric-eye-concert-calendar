@@ -399,6 +399,16 @@
     return null;
   }
 
+  // Article index thumbnails often use Blogger's 72px cropped variant.
+  // Request the same photograph uncropped, without changing its host or identity.
+  function socialImageResolution(url) {
+    var upgraded = new URL(url.href);
+    upgraded.pathname = upgraded.pathname.replace(
+      /\/(?:s\d+|w\d+(?:-h\d+)?)(?:-[a-z0-9]+)*\/(?=[^/]+$)/i, "/s640/"
+    );
+    return upgraded.href;
+  }
+
   function socialThumbnail(item, group) {
     var t = group.thumbnail;
     if (!t || t.source !== "Electric Eye article photograph") return;
@@ -413,7 +423,19 @@
     link.className = "ee-social-thumb";
     link.title = "Electric Eye article photograph";
     link.setAttribute("aria-label", "View the related Electric Eye article");
-    thumbnail(link, image.href, false);
+    var photo = document.createElement("img");
+    photo.alt = "";
+    photo.loading = "lazy";
+    photo.decoding = "async";
+    photo.src = socialImageResolution(image);
+    photo.onerror = function () {
+      if (photo.src !== image.href) {
+        photo.src = image.href;
+      } else {
+        link.remove();
+      }
+    };
+    link.append(photo);
     item.append(link);
   }
 
