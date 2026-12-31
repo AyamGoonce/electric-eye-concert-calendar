@@ -37,5 +37,59 @@ class HistoricalRelationshipTest(unittest.TestCase):
         candidates[a]["links"]["appleMusic"].add("https://music.apple.com/artist/999")
         self.assertNotIn("musicbrainz",mb.enrich(copy.deepcopy(data),i,candidates,"test")["artists"]["same-name"])
 
+    def test_two_editorially_reviewed_members_are_required(self):
+        a="12345678-1234-1234-1234-123456789012"
+        b="12345678-1234-1234-1234-123456789013"
+        member1="12345678-1234-1234-1234-123456789014"
+        member2="12345678-1234-1234-1234-123456789015"
+        i={"artists":[{"slug":"same-name","canonicalName":"Same Name","members":["Jane Example","Joe Example"],"identityEvidence":["Reviewed Electric Eye artist relationship"]}]}
+        data={"schemaVersion":1,"artists":{"same-name":{"name":"Same Name","anchors":{},"links":{}}}}
+        c=dict([self.candidate(a,("fe33d22f-c3b0-4d68-bd53-a856badf2b15","https://official.example/"))])
+        c[a]["members"]={"jane example":{member1}}
+        self.assertNotIn("musicbrainz",mb.enrich(copy.deepcopy(data),i,c,"test")["artists"]["same-name"])
+        c[a]["members"]["joe example"]={member2}
+        out=mb.enrich(copy.deepcopy(data),i,c,"test")["artists"]["same-name"]
+        self.assertEqual(out["musicbrainz"],a)
+        self.assertEqual(out["links"]["website"]["url"],"https://official.example/")
+        self.assertEqual(out["musicbrainzMemberEvidence"],["jane example","joe example"])
+        c[b]=copy.deepcopy(c[a])
+        self.assertNotIn("musicbrainz",mb.enrich(copy.deepcopy(data),i,c,"test")["artists"]["same-name"])
+
+    def test_legacy_direct_catalogue_album(self):
+        from scripts.artist_external_links import owned_album_id
+        card={"creator":"Same Name","appleArtistId":"123","relevanceTier":"DIRECT","mediaType":"Album",
+              "canonicalAppleUrl":"https://music.apple.com/fr/album/title/456?uo=4",
+              "relevanceReason":"Album by the article's verified artist.",
+              "relationshipContext":"Album by the article's verified artist."}
+        self.assertEqual(owned_album_id(card,"same name","123"),"456")
+        self.assertIsNone(owned_album_id(dict(card,recommendationProvenance="GENRE_FALLBACK"),"same name","123"))
+        self.assertIsNone(owned_album_id(dict(card,canonicalAppleUrl="https://music.apple.com.evil.example/fr/album/title/456"),"same name","123"))
+        self.assertIsNone(owned_album_id(dict(card,appleArtistId="999"),"same name","123"))
+
+    def test_member_table_extracts_historical_members_only(self):
+        import io, sqlite3, tarfile, tempfile
+        from pathlib import Path
+        def row(n, fields):
+            x=[r"\N"]*n
+            for k,v in fields.items(): x[k]=str(v)
+            return "\t".join(x)+"\n"
+        gids=["12345678-1234-1234-1234-12345678901"+str(i) for i in range(3)]
+        tables={
+            "artist": "".join(row(19,{0:n+1,1:gids[n],2:name}) for n,name in enumerate(["Same Name","Jane Example","Joe Example"])),
+            "l_artist_artist": row(9,{0:1,1:11,2:2,3:1})+row(9,{0:2,1:12,2:3,3:1}),
+            "l_artist_url": row(9,{0:1,1:13,2:1,3:1}),
+            "link": row(11,{0:11,1:31,10:"f"})+row(11,{0:12,1:31,5:"2010",10:"t"})+row(11,{0:13,1:32,10:"f"}),
+            "link_type": row(16,{0:31,3:mb.MEMBER_GUID,4:"artist",5:"artist",12:"f"})+row(16,{0:32,3:"fe33d22f-c3b0-4d68-bd53-a856badf2b15",4:"artist",5:"url",12:"f"}),
+            "url": row(5,{0:1,2:"https://official.example/"})
+        }
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"core.tar.bz2"
+            with tarfile.open(path,"w:bz2") as f:
+                for name,value in reversed(list(tables.items())):
+                    b=value.encode(); info=tarfile.TarInfo("mbdump/"+name);info.size=len(b);f.addfile(info,io.BytesIO(b))
+            db=sqlite3.connect(":memory:")
+            candidates=mb.extract(path,{"same name"},set(),db,{"jane example","joe example"})
+            self.assertEqual(candidates[gids[0]]["members"],{"jane example":{gids[1]},"joe example":{gids[2]}})
+
 if __name__=="__main__":
     unittest.main()
