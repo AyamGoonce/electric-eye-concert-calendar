@@ -608,6 +608,47 @@ class CrossSourceBillingDeduplicationTests(unittest.TestCase):
         right = event("ARTIST", venue="Accor Arena", source="Aggregator")
         self.assertEqual(2, len(deduplicate_events([left, right])))
 
+    def test_tommy_lefroy_obsolete_etoiles_listing_does_not_contaminate_current_event(self):
+        for stale_first in (True, False):
+            with self.subTest(stale_first=stale_first):
+                stale = event("Tommy Lefroy", venue="Les Étoiles",
+                              source="Les Étoiles", date="2027-02-06")
+                stale.start_time = "19:00"
+                stale.ticket_url = "https://www.etoiles.paris/evenement/tommy-lefroy/"
+                stale.genre_public = "Folk / Country"
+                current = event("Tommy Lefroy", venue="Le Hasard Ludique",
+                                source="Live Nation", date="2027-02-06")
+                current.openers = ["Yaang"]
+                current.ticket_url = "https://www.ticketmaster.fr/fr/manifestation/tommy-lefroy-billet/idmanif/675759/idtier/4827637"
+                current.first_seen = "2026-10-19T18:29:04Z"
+                current.genre_public = "Rock / Indie / Punk"
+                diagnostics = {}
+                result = deduplicate_events(
+                    [stale, current] if stale_first else [current, stale],
+                    diagnostics,
+                )
+                self.assertEqual(1, len(result))
+                kept = result[0]
+                self.assertEqual("Le Hasard Ludique", kept.venue)
+                self.assertEqual(["Yaang"], kept.openers)
+                self.assertEqual(current.ticket_url, kept.ticket_url)
+                self.assertEqual(current.first_seen, kept.first_seen)
+                self.assertEqual("Rock / Indie / Punk", kept.genre_public)
+                self.assertIsNone(kept.start_time)
+                self.assertEqual(["Live Nation"], kept.source_names)
+                self.assertEqual(1, diagnostics["reviewed_obsolete_event_rows_excluded"])
+
+    def test_tommy_lefroy_obsolete_listing_is_exactly_scoped(self):
+        stale = event("Tommy Lefroy", venue="Les Étoiles", date="2027-02-06")
+        another_date = event("Tommy Lefroy", venue="Les Étoiles", date="2027-02-07")
+        another_artist = event("Another Artist", venue="Les Étoiles", date="2027-02-06")
+        result = deduplicate_events([stale, another_date, another_artist])
+        self.assertEqual(2, len(result))
+        self.assertEqual(
+            {("Tommy Lefroy", "2027-02-07"), ("Another Artist", "2027-02-06")},
+            {(item.headliner, item.date) for item in result},
+        )
+
     def test_reviewed_clawfinger_move_keeps_trabendo(self):
         stale = event(
             "Clawfinger", venue="Élysée Montmartre",

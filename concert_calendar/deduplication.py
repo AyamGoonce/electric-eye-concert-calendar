@@ -257,6 +257,17 @@ REVIEWED_EVENT_MOVES = (
 )
 
 
+# Verified obsolete listings whose current promoter advertises a different
+# venue. Unlike a venue migration, these rows must not donate their stale
+# clock, ticket link, genre or other venue-specific metadata.
+REVIEWED_OBSOLETE_EVENT_LISTINGS = (
+    # Live Nation event edp1703275 advertises Le Hasard Ludique and YAANG.
+    # Eventim 22296281 corroborates the new venue (reviewed 2026-12-31).
+    # Les Étoiles still advertises 19:00 and links back to Live Nation.
+    ("2027-02-06", "tommy lefroy", "Les Étoiles"),
+)
+
+
 # Individually reviewed same-event bills.  These are deliberately scoped by
 # date, canonical venue, and the complete set of source-card artist identities.
 REVIEWED_EVENT_BILLS = (
@@ -3221,6 +3232,28 @@ def _suppress_officially_postponed_dates(
     return [event for event in events if id(event) not in removed]
 
 
+def _suppress_reviewed_obsolete_listings(
+    events: list[ConcertEvent],
+    diagnostics: dict | None = None,
+) -> list[ConcertEvent]:
+    """Exclude verified stale venue cards without merging obsolete metadata."""
+    keys = {
+        (date, artist, normalize_venue_key(venue))
+        for date, artist, venue in REVIEWED_OBSOLETE_EVENT_LISTINGS
+    }
+    retained = [
+        event for event in events
+        if (
+            event.date,
+            normalize_artist_component(event.headliner),
+            normalize_venue_key(event.venue),
+        ) not in keys
+    ]
+    if diagnostics is not None:
+        diagnostics["reviewed_obsolete_event_rows_excluded"] = len(events) - len(retained)
+    return retained
+
+
 def deduplicate_events(
     events: list[ConcertEvent],
     diagnostics: dict | None = None,
@@ -3242,6 +3275,7 @@ def deduplicate_events(
     )
     _apply_reviewed_calendar_identity_fixes(events)
     events = _suppress_officially_postponed_dates(events, diagnostics)
+    events = _suppress_reviewed_obsolete_listings(events, diagnostics)
 
     initial_opener_state = defaultdict(list)
 
