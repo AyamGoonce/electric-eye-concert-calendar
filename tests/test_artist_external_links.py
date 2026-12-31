@@ -116,6 +116,27 @@ class ArtistExternalLinksTest(unittest.TestCase):
             self.assertEqual(data["artists"]["unknown"]["resolution"], "needs_anchor")
             self.assertEqual(data["artists"]["unknown"]["links"], {})
 
+    def test_resolved_report_is_clickable_sorted_and_preserves_review_queue(self):
+        manual = {"artists": {"sugar": {"name": "Sugar", "links": {
+            "website": {"url": "https://sugarcopperblue.com/", "evidence": ["official site"]},
+            "instagram": {"url": "https://www.instagram.com/sugarcopperblue", "evidence": ["official site"]}
+        }}}}
+        with tempfile.TemporaryDirectory() as d:
+            data = links.build({"artists": [artist(), artist("Alpha", "alpha", "111"), artist("Unknown", "unknown", None)]},
+                               manual, None, Path(d))
+            original = json.dumps(data)
+            report = links.report(data)
+            resolved, missing = report.split("## Resolved artists")[1].split("## Review queue")
+            self.assertIn("**2** artists with at least one verified link", resolved)
+            self.assertIn("[Sugar](https://archive.electriceyerock.com/artist/sugar/)", resolved)
+            self.assertIn("| 3/5 | [Website](https://sugarcopperblue.com/)", resolved)
+            self.assertLess(resolved.index("[Sugar]"), resolved.index("[Alpha]"))
+            self.assertIn("at=1010lScn&app=music&ct=ee-artist-index&ls=1", resolved)
+            self.assertNotIn("Unknown", resolved)
+            self.assertIn("Unknown", missing)
+            self.assertIn("Sugar", missing)
+            self.assertEqual(json.dumps(data), original)
+
     def test_provider_error_does_not_mutate_previous(self):
         class Failing:
             def candidates(self, name):

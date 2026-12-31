@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import time
 import unicodedata
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -440,9 +440,37 @@ def report(data):
               f"Corroborated MusicBrainz identities: **{sum(bool(r.get('musicbrainz')) for r in rows.values())}**",
               "", "## Identity resolution", "", "| State | Artists |", "|---|---:|"]
     lines += [f"| {k} | {v} |" for k, v in sorted(states.items())]
-    lines += ["", "## Review queue", "", "| Artist | Missing | Candidates | Conflicts |", "|---|---|---|---|"]
     def esc(s):
-        return str(s).replace("|", "\\|").replace("\n", " ").replace("<", "&lt;").replace(">", "&gt;")
+        return str(s).replace("\\", "\\\\").replace("|", "\\|").replace("[", "\\[").replace("]", "\\]").replace("\n", " ").replace("<", "&lt;").replace(">", "&gt;")
+
+    labels = {"website": "Website", "facebook": "Facebook", "instagram": "Instagram",
+              "appleMusic": "Apple Music", "youtube": "YouTube"}
+    resolved = [(slug, r) for slug, r in rows.items() if r["links"]]
+    resolved.sort(key=lambda pair: (-len(pair[1]["links"]), normalized(pair[1]["name"]), pair[0]))
+    complete = sum(len(r["links"]) == len(PLATFORMS) for _, r in resolved)
+    lines += ["", "## Resolved artists", "",
+              f"**{len(resolved)}** artists with at least one verified link; **{complete}** with all five.",
+              "Most complete profiles first; missing links are shown as —.", "",
+              "| Artist | Links | " + " | ".join(labels[p] for p in PLATFORMS) + " |",
+              "|---|---:|" + "---|" * len(PLATFORMS)]
+    for slug, r in resolved:
+        name = esc(r["name"])
+        if SLUG.fullmatch(slug):
+            name = f"[{name}](https://archive.electriceyerock.com/artist/{slug}/)"
+        cells = []
+        for platform in PLATFORMS:
+            url = safe_url(platform, r["links"].get(platform, {}).get("url"))
+            if not url:
+                cells.append("—")
+                continue
+            if platform == "appleMusic":
+                # Keep the canonical registry untouched; only display links carry tracking.
+                url += "?" + urlencode({"at": "1010lScn", "app": "music", "ct": "ee-artist-index", "ls": "1"})
+            destination = quote(url, safe=":/?&=+%~!$'*,;@._-")
+            cells.append(f"[{labels[platform]}]({destination})")
+        lines.append(f"| {name} | {len(r['links'])}/{len(PLATFORMS)} | " + " | ".join(cells) + " |")
+
+    lines += ["", "## Review queue", "", "| Artist | Missing | Candidates | Conflicts |", "|---|---|---|---|"]
     for slug, r in sorted(rows.items()):
         missing = [p for p in PLATFORMS if p not in r["links"]]
         if missing or r.get("conflicts") or r.get("musicbrainzConflicts"):
@@ -470,7 +498,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "artist-links.json").write_text(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
     (args.output / "README.md").write_text(report(data))
-    print(report(data).split("## Review queue")[0])
+    print(report(data).split("## Resolved artists")[0])
 
 
 if __name__ == "__main__":
