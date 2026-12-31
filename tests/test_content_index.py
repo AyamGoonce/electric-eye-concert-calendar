@@ -365,6 +365,31 @@ class ContentIndexTests(unittest.TestCase):
         self.assertIn("canonicalName,slug,aliases", csv_export)
         self.assertIn("beat,BEAT,123456", associations)
 
+    def test_prose_direct_links_only_for_sole_verified_main_domain_articles(self):
+        def row(name, day):
+            value = entry(f"{name} @ Bataclan, Paris - January {day}th, 2026",
+                          ["Concert Review", name], f"2026-01-{day:02d}")
+            value["link"][0]["href"] = f"https://www.electriceyerock.com/2026/01/{name.lower()}-{day}.html"
+            return value
+
+        index = build_index([
+            row("Korn", 11), row("Architects", 12), row("Architects", 13),
+            row("Maggie Lindemann", 14), row("Tori Amos", 15),
+        ])
+        # A reviewed guest might have just one associated article but is not
+        # its direct subject. An untrusted URL should also retain archive routing.
+        index["artists"]["maggie-lindemann"]["da"] = []
+        foreign = index["artists"]["tori-amos"]["ar"][0]
+        index["articles"][foreign]["u"] = "https://example.org/2026/01/tori.html"
+        with tempfile.TemporaryDirectory() as directory:
+            write_assets(directory, index)
+            compact = Path(directory, "electric-eye-artist-lookup.js").read_text()
+            payload = json.loads(compact.split("Object.freeze(", 1)[1].split(");", 1)[0])
+        self.assertEqual({"korn": "https://www.electriceyerock.com/2026/01/korn-11.html"},
+                         payload["directArticleUrls"])
+        self.assertEqual("architects", payload["terms"]["Architects"])
+        self.assertEqual("maggie-lindemann", payload["terms"]["Maggie Lindemann"])
+
     def test_write_assets_includes_relationship_nodes_in_full_payload(self):
         original = content_index.load_artist_identity_overrides
         content_index.load_artist_identity_overrides = lambda: {
@@ -1400,7 +1425,7 @@ var EE_ARCHIVE_REVIEWS=[];
         self.assertIn('<div class="post-body">', blogger_fixture)
         self.assertNotIn(".widget", script)
         self.assertIn('document.querySelectorAll(config.rootSelector)', script)
-        self.assertIn('link.href=data.artistPage+encodeURIComponent(slug)', script)
+        self.assertIn('link.href=direct || data.artistPage+encodeURIComponent(slug)', script)
 
     def test_autolinker_sidebar_and_protected_content_contract(self):
         script = Path("concert_calendar/static/artist-autolinker.js").read_text()
