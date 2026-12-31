@@ -299,6 +299,37 @@ class ContentIndexTests(unittest.TestCase):
         self.assertEqual(["loading-data"], index["articles"][4]["a"])
         self.assertEqual(["the-hollywood-vampires"], index["articles"][5]["a"])
 
+    def test_sugar_identity_and_article_scoped_autolinking(self):
+        review = entry("Sugar @ Élysée-Montmartre, Paris - June 13th, 2026",
+                       ["Concert Review", "Sugar", "Bob Mould"], "2026-06-13")
+        news = entry("Bob Mould and Sugar expand reunion tour: Paris date announced!",
+                     ["News", "Sugar", "Bob Mould"], "2026-01-22")
+        unrelated = entry("Another Band releases Sugar", ["News", "Another Band"])
+        paths = [
+            "/2026/06/sugar-elysee-montmartre-paris-june-13th.html",
+            "/2026/01/bob-mould-and-sugar-expand-reunion-tour.html",
+        ]
+        for item, post_id, path in zip((review, news),
+                                       ("1341413658388034014", "6465381608625299887"),
+                                       paths):
+            item["id"]["$t"] = "tag:blogger.com,1999:blog-1.post-" + post_id
+            item["link"][0]["href"] = "https://www.electriceyerock.com" + path
+        index = build_index([review, news, unrelated])
+        sugar = index["artists"]["sugar"]
+        self.assertEqual([0, 1], sugar["ar"])
+        self.assertEqual([0, 1], sugar["da"])
+        self.assertEqual("530175867", sugar["identity"]["appleArtistId"])
+        self.assertEqual("ambiguous", sugar["identity"]["ambiguityClass"])
+        self.assertEqual("https://sugarcopperblue.com/", sugar["os"])
+        self.assertNotIn("sugar", index["articles"][2]["a"])
+        with tempfile.TemporaryDirectory() as directory:
+            write_assets(directory, index)
+            compact = Path(directory, "electric-eye-artist-lookup.js").read_text()
+            payload = json.loads(compact.split("Object.freeze(", 1)[1].split(");", 1)[0])
+            self.assertIn("sugar", payload["proseAutolinkExclusions"])
+            self.assertEqual({path: ["sugar"] for path in paths},
+                             payload["proseAutolinkArticleAllowlist"])
+
     def test_dendana_review_guest_credits_are_searchable_not_primary(self):
         article = entry(
             "Dendana @ Babour Sauvage, Paris - December 27th, 2026",

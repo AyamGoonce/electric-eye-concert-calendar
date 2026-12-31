@@ -1331,14 +1331,18 @@ def write_assets(output_dir, index):
     (destination / "electric-eye-content-current.js").write_text(pointer, encoding="utf-8")
     excluded = {slugify(name) for name in PROSE_AUTOLINK_EXCLUSIONS
                 if slugify(name) in index["artists"]}
-    # A globally ambiguous name can be linked in a review where its performer
-    # identity was explicitly reviewed. Never infer permission from a label.
+    # A globally ambiguous name can be linked where its performer identity
+    # was explicitly reviewed, either as a guest or via a scoped opt-in.
+    # Never infer permission from a label.
     reviewed_articles = load_artist_identity_overrides().get("articleOverrides", {})
     scoped_autolinks = {}
     for article in index["articles"]:
         record = reviewed_articles.get(article.get("pi"), {})
-        reviewed_guests = {slugify(name) for name in record.get("secondaryArtists", [])}
-        permitted = sorted(excluded & reviewed_guests & set(article["a"]))
+        reviewed_names = {slugify(name) for name in (
+            *record.get("secondaryArtists", []),
+            *record.get("proseAutolinkArtists", []),
+        )}
+        permitted = sorted(excluded & reviewed_names & set(article["a"]))
         if permitted:
             scoped_autolinks[urlparse(article["u"]).path] = permitted
     # A sole direct editorial association can link straight to the publication.

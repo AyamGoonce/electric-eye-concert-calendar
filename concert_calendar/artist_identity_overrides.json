@@ -1440,11 +1440,17 @@
       ]
     },
     "Sugar": {
+      "appleArtistId": "530175867",
+      "appleIdentityConfidence": "HIGH",
+      "ambiguityClass": "ambiguous",
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
+        "Official band biography verifies the Sugar lineup and Copper Blue: https://sugarcopperblue.com/about/",
+        "Exact Apple Music artist catalog includes Copper Blue, Beaster and File Under: Easy Listening: https://music.apple.com/us/artist/sugar/530175867"
       ],
       "members": [
-        "Bob Mould"
+        "Bob Mould",
+        "David Barbe",
+        "Malcolm Travis"
       ]
     },
     "Bob Mould": {
@@ -3357,6 +3363,16 @@
     }
   },
   "articleOverrides": {
+    "1341413658388034014": {
+      "primaryArtists": ["Sugar"],
+      "proseAutolinkArtists": ["Sugar"],
+      "identityEvidence": ["Reviewed Sugar concert at Élysée Montmartre: https://www.electriceyerock.com/2026/06/sugar-elysee-montmartre-paris-june-13th.html"]
+    },
+    "6465381608625299887": {
+      "primaryArtists": ["Bob Mould", "Sugar"],
+      "proseAutolinkArtists": ["Sugar"],
+      "identityEvidence": ["Reviewed Sugar reunion announcement: https://www.electriceyerock.com/2026/01/bob-mould-and-sugar-expand-reunion-tour.html"]
+    },
     "1917154051994941750": {
       "primaryArtists": [
         "Royal Blood"
@@ -4289,5 +4305,7 @@
       "https://www.electriceyerock.com/2020/05/fridays-saturdays-playlist-ronnie-james.html"
     ]
   },
-  "officialSites": {}
+  "officialSites": {
+    "Sugar": "https://sugarcopperblue.com/"
+  }
 }
