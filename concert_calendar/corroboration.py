@@ -48,7 +48,9 @@ def _event_json_ld(soup):
             item = queue.pop(0)
             if not isinstance(item, dict):
                 continue
-            if item.get("@type") == "Event":
+            types = item.get("@type") or []
+            types = [types] if isinstance(types, str) else types
+            if isinstance(types, list) and any(t in ("Event", "MusicEvent") for t in types):
                 return item
             graph = item.get("@graph")
             if isinstance(graph, list):
@@ -96,28 +98,28 @@ def parse_public_event_metadata(html):
 
 
 def apply_corroboration(event, metadata, *, source):
-    required = (
-        normalize(metadata.get("artist")) == normalize(event.headliner)
-        and metadata.get("date") == event.date[:10]
+    same_location = (
+        metadata.get("date") == event.date[:10]
         and normalize(metadata.get("venue")) == normalize(event.venue)
+        and bool(normalize(event.venue))
     )
     city = metadata.get("city")
     if city and normalize(city) != normalize(event.city):
-        required = False
-    if not required:
-        return {
-            "source": source,
-            "status": "not_applied",
-            "reason": "canonical_identity_mismatch",
-        }
-    applied = []
-    # Record external roster evidence for inspection only. No role inference,
-    # publication mutation or new network requests are authorized by this field.
+        same_location = False
+    required = (
+        same_location
+        and normalize(metadata.get("artist")) == normalize(event.headliner)
+    )
+
+    # Evaluate explicit roster data independently of promotional event titles.
+    # This is shadow evidence only; it cannot authorize changes to clock,
+    # ticket, or artist fields when the existing canonical gate fails.
     from concert_calendar.artist_billings import _billing_matches_roster, _valid_parts
     roster = metadata.get("performers") or []
     roster_evidence = None
     if (
-        isinstance(roster, list) and all(isinstance(name, str) for name in roster)
+        same_location
+        and isinstance(roster, list) and all(isinstance(name, str) for name in roster)
         and _valid_parts(roster)
         and len({normalize(name) for name in roster}) == len(roster)
         and _billing_matches_roster(event.headliner, roster)
@@ -129,6 +131,16 @@ def apply_corroboration(event, metadata, *, source):
             "date": event.date[:10], "venue": event.venue,
             "status": "observed_not_promoted",
         }
+    evidence_fields = {"roster_evidence": roster_evidence} if roster_evidence else {}
+    if not required:
+        return {
+            "source": source,
+            "status": "not_applied",
+            "reason": "canonical_identity_mismatch",
+            **evidence_fields,
+        }
+
+    applied = []
     if not event.start_time and metadata.get("start_time"):
         event.start_time = metadata["start_time"]
         applied.append("start_time")
@@ -139,9 +151,8 @@ def apply_corroboration(event, metadata, *, source):
         "source": source,
         "status": "applied" if applied else "corroborated",
         "fields": applied,
-        **({"roster_evidence": roster_evidence} if roster_evidence else {}),
+        **evidence_fields,
     }
-
 
 def corroborate_facebook_event(event, *, session=None, enabled=None):
     if not is_direct_facebook_event_url(event.facebook_event_url):
@@ -198,6 +209,7 @@ def corroborate_bandsintown_event(event, *, session=None, app_id=None):
                 continue
             metadata = {
                 "artist": event.headliner,
+                "performers": item.get("lineup") or [],
                 "date": parsed_start.date().isoformat(),
                 "start_time": parsed_start.strftime("%H:%M"),
                 "venue": venue.get("name") if isinstance(venue, dict) else None,
@@ -225,6 +237,8 @@ def corroborate_events(events):
         for event in candidates[:MAX_FACEBOOK_EVENTS_PER_RUN]:
             diagnostics.append(corroborate_facebook_event(event, enabled=True))
     if bandsintown_enabled:
+        # Keep existing bounded request budget. A compound title is not a
+        # reliable artist endpoint, so do not add requests for flat bills.
         candidates = [event for event in events if not event.start_time or not event.ticket_url]
         for event in candidates[:MAX_BANDSINTOWN_EVENTS_PER_RUN]:
             diagnostics.append(corroborate_bandsintown_event(event))
