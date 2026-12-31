@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2026-12-31T16:02:18Z",
+  "generatedAt": "2026-12-31T17:12:21Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -18051,9 +18051,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse ‘Ed’ Davis",
+        "Jesse Ed Davis",
         "Jesse \"Ed\" Davis",
-        "Jesse Ed Davis"
+        "Jesse ‘Ed’ Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21406,8 +21406,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -21849,8 +21849,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -24351,10 +24351,10 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee and Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -26019,8 +26019,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason's Saucerful of Secrets",
         "Nick Mason’s Saucerful of Secrets",
+        "Nick Mason's Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
       "alternateSpellings": [],
@@ -26404,7 +26404,9 @@
         "255474317135654546",
         "752717331627828553"
       ],
-      "reviewedArticleIds": [],
+      "reviewedArticleIds": [
+        "255474317135654546"
+      ],
       "concertReviewArchiveArticleIds": [
         "752717331627828553"
       ],
@@ -27583,6 +27585,53 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Pestilence",
+      "slug": "pestilence",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [
+        "Death Metal"
+      ],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": "89643611",
+      "appleIdentityConfidence": "HIGH",
+      "ambiguityClass": "ambiguous",
+      "identityEvidence": [
+        "Electric Eye Shred Fest announcement identifies the Dutch death metal band: https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html",
+        "Agonia Records biography confirms the Dutch progressive death metal act: https://agoniarecords.com/en/pestilence",
+        "Apple Music catalogue corroborates Consuming Impulse, Testimony of the Ancients and Exitivm: https://music.apple.com/us/artist/pestilence/89643611"
+      ],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "255474317135654546"
+      ],
+      "reviewedArticleIds": [
+        "255474317135654546"
+      ],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Peter Buck",
       "slug": "peter-buck",
       "aliases": [],
@@ -28534,16 +28583,16 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L",
         "P.I.L.",
+        "P.I.L",
         "PiL",
         "PIL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
-        "Public Image, Ltd.",
+        "Public Image Limited.",
         "Public Image, Ltd",
-        "Public Image Ltd"
+        "Public Image Ltd",
+        "Public Image, Ltd."
       ],
       "alternateSpellings": [],
       "members": [
@@ -36066,8 +36115,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E Street Band",
         "E-Street Band",
+        "E Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -38310,8 +38359,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi/Trucks Band",
-        "Tedeschi Trucks Band"
+        "Tedeschi Trucks Band",
+        "Tedeschi/Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
@@ -40216,8 +40265,8 @@
       "canonicalName": "Uncle Acid and the Deadbeats",
       "slug": "uncle-acid-and-the-deadbeats",
       "aliases": [
-        "Uncle Acid & The Deadbeats",
-        "Uncle Acid & the Deadbeats"
+        "Uncle Acid & the Deadbeats",
+        "Uncle Acid & The Deadbeats"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -42314,6 +42363,18 @@
     }
   ],
   "articleOverrides": {
+    "255474317135654546": {
+      "primaryArtists": [
+        "Obscura",
+        "Pestilence"
+      ],
+      "proseAutolinkArtists": [
+        "Pestilence"
+      ],
+      "identityEvidence": [
+        "Electric Eye headline and body explicitly name Obscura and Pestilence for the Shred Fest concert announcement. Obscura remains the headliner; Pestilence is a named co-subject, not a second headliner. https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html"
+      ]
+    },
     "8467572246638059202": {
       "primaryArtists": [
         "The Ladyboys"
