@@ -49,8 +49,8 @@
           // Preserve reviewed article-scoped exceptions and multiword names.
           if (/^\p{L}+$/u.test(match[2]) && !/\p{Lu}/u.test(match[2]) && !permitted.has(slug)) continue;
           var direct = directArticle(data, slug);
-          // A sole article is not a useful navigation destination from itself.
-          if (direct && sameArticle(direct)) continue;
+          // Never link a post to itself; use the indexed artist page instead.
+          if (direct && sameArticle(direct)) direct = "";
           var start = match.index + match[1].length;
           fragment.append(document.createTextNode(source.slice(last,start)));
           var link = document.createElement("a"); link.className="ee-artist-autolink"; link.href=direct || data.artistPage+encodeURIComponent(slug)+"/"; link.textContent=match[2]; fragment.append(link);

@@ -409,7 +409,7 @@
     return upgraded.href;
   }
 
-  function socialThumbnail(item, group) {
+  function articleSocialThumbnail(item, group) {
     var t = group.thumbnail;
     if (!t || t.source !== "Electric Eye article photograph") return;
     var image = safeImage(t.url);
@@ -435,6 +435,55 @@
         link.remove();
       }
     };
+    link.append(photo);
+    item.append(link);
+  }
+
+  function safeSocialPreview(value) {
+    if (typeof value !== "string" || value.length > 2048 || /\s/.test(value)) return null;
+    var u = safeImage(value);
+    if (!u || u.port || u.hash || !/^(?:[a-z0-9-]+\.)*(?:fbcdn\.net|cdninstagram\.com)$/.test(u.hostname)) return null;
+    for (var key of u.searchParams.keys()) {
+      if (/token|secret|auth|password|credential/i.test(key)) return null;
+    }
+    try {
+      if (/access_token\s*[=:]|github_pat_|\bEAA[A-Za-z0-9]{60,}/i.test(decodeURIComponent(value))) return null;
+    } catch (_) { return null; }
+    return u;
+  }
+
+  function socialThumbnail(item, group) {
+    var t = group.social_thumbnail;
+    var preview = t && safeSocialPreview(t.url);
+    var post = t && socialLink(t.post_url, t.platform);
+    if (!preview || !post || !group.posts.some(function (p) {
+      return p.platform === t.platform && p.url === t.post_url;
+    })) {
+      articleSocialThumbnail(item, group);
+      return;
+    }
+    var link = document.createElement("a");
+    link.href = post.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "ee-social-thumb";
+    link.title = "View the original social post";
+    link.setAttribute("aria-label", "View the original social post");
+    var photo = document.createElement("img");
+    photo.alt = "";
+    photo.loading = "lazy";
+    photo.decoding = "async";
+    photo.referrerPolicy = "no-referrer";
+    photo.onerror = function () {
+      // Expired CDN signature or unavailable image: use the stable article
+      // fallback, if one exists, instead of displaying a broken thumbnail.
+      link.remove();
+      var copy = item.querySelector(".ee-social-copy");
+      articleSocialThumbnail(item, group);
+      var fallback = item.querySelector(".ee-social-thumb");
+      if (copy && fallback) item.insertBefore(fallback, copy);
+    };
+    photo.src = preview.href;
     link.append(photo);
     item.append(link);
   }
