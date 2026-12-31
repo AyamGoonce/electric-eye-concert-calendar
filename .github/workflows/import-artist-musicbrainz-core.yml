@@ -13,15 +13,77 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: electric-eye-artist-external-links
-  cancel-in-progress: false
-
 jobs:
+  download-core:
+    if: github.ref == 'refs/heads/supersonic-scraper'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    concurrency:
+      group: electric-eye-musicbrainz-download
+      cancel-in-progress: false
+    outputs:
+      snapshot: ${{ steps.snapshot.outputs.snapshot }}
+    env:
+      DUMP_BASE: https://data.metabrainz.org/pub/musicbrainz/data/fullexport
+    steps:
+      - name: Resolve official snapshot and checksum
+        id: snapshot
+        run: |
+          set -euo pipefail
+          latest=$(curl --fail --silent --show-error --location --proto-redir "=https" --max-time 30 "$DUMP_BASE/LATEST" | tr -d '\r\n')
+          [[ "$latest" =~ ^[0-9]{8}-[0-9]{6}$ ]] || { echo "Official LATEST response was not a snapshot date"; exit 1; }
+          echo "Official core snapshot: $latest"
+          mkdir -p "$RUNNER_TEMP/mb-core/$latest"
+          cd "$RUNNER_TEMP/mb-core/$latest"
+          curl --fail --silent --show-error --location --proto-redir "=https" --max-time 60 "$DUMP_BASE/$latest/SHA256SUMS" -o core-checksums
+          awk '{name=$2; sub(/^\*/, "", name); sub(/^\.\//, "", name); if (name=="mbdump.tar.bz2" && length($1)==64 && $1 ~ /^[a-fA-F0-9]+$/) print $1 "  mbdump.tar.bz2"}' core-checksums > core-checksum
+          test "$(wc -l < core-checksum)" -eq 1 || { echo "Official checksum file did not contain exactly one core checksum"; exit 1; }
+          echo "snapshot=$latest" >> "$GITHUB_OUTPUT"
+      - name: Restore snapshot download
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/mb-core/${{ steps.snapshot.outputs.snapshot }}/mbdump.tar.bz2
+          key: mb-core-v1-${{ steps.snapshot.outputs.snapshot }}-complete
+          restore-keys: |
+            mb-core-v1-${{ steps.snapshot.outputs.snapshot }}-partial-
+      - name: Download or resume core snapshot
+        id: transfer
+        env:
+          SNAPSHOT: ${{ steps.snapshot.outputs.snapshot }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mb-core/$SNAPSHOT"
+          available=$(df -B1 --output=avail . | tail -1 | tr -d ' ')
+          existing=$(stat -c%s mbdump.tar.bz2 2>/dev/null || echo 0)
+          max=$(( available + existing - 3221225472 ))
+          if [ "$max" -gt 11000000000 ]; then max=11000000000; fi
+          test "$max" -gt 0
+          if ! sha256sum --check core-checksum; then
+            # Resume only within the same immutable dated snapshot.
+            curl --fail --show-error --location --proto-redir "=https" --max-time 10800 --max-filesize "$max" \
+              --continue-at - "$DUMP_BASE/$SNAPSHOT/mbdump.tar.bz2" -o mbdump.tar.bz2
+            sha256sum --check core-checksum || { rm -f mbdump.tar.bz2; exit 1; }
+          fi
+      - name: Cache completed verified snapshot
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/mb-core/${{ steps.snapshot.outputs.snapshot }}/mbdump.tar.bz2
+          key: mb-core-v1-${{ steps.snapshot.outputs.snapshot }}-complete
+      - name: Preserve partial download for retry
+        if: failure() && steps.transfer.outcome == 'failure'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/mb-core/${{ steps.snapshot.outputs.snapshot }}/mbdump.tar.bz2
+          key: mb-core-v1-${{ steps.snapshot.outputs.snapshot }}-partial-${{ github.run_id }}-${{ github.run_attempt }}
   import-core:
     if: github.ref == 'refs/heads/supersonic-scraper'
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
+    needs: download-core
+    timeout-minutes: 240
+    concurrency:
+      group: electric-eye-artist-external-links
+      cancel-in-progress: false
     env:
       GH_TOKEN: ${{ github.token }}
       LINK_BRANCH: artist-links-public
@@ -62,35 +124,30 @@ jobs:
             exit "$status"
           fi
           python scripts/artist_external_links.py --proof published/proof --previous link-publication/artist-links.json --output base --limit 0
-      - name: Download only the official CC0 core dump, with size and checksum guard
-        id: dump
+      - name: Restore verified core snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/mb-core/${{ needs.download-core.outputs.snapshot }}/mbdump.tar.bz2
+          key: mb-core-v1-${{ needs.download-core.outputs.snapshot }}-complete
+          fail-on-cache-miss: true
+      - name: Revalidate official checksum
+        env:
+          SNAPSHOT: ${{ needs.download-core.outputs.snapshot }}
         run: |
           set -euo pipefail
-          latest=$(curl --fail --silent --show-error --location --proto-redir "=https" --max-time 30 "$DUMP_BASE/LATEST" | tr -d '\r\n')
-          [[ "$latest" =~ ^[0-9]{8}-[0-9]{6}$ ]] || { echo "Official LATEST response was not a snapshot date"; exit 1; }
-          echo "Official core snapshot: $latest"
-          # Reserve two GiB for filtered SQLite rows and one GiB for safety.
-          available=$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1 | tr -d ' ')
-          max=$(( available - 3221225472 ))
-          test "$max" -gt 0 || { echo "Insufficient free disk for core import"; exit 1; }
-          if [ "$max" -gt 11000000000 ]; then max=11000000000; fi
-          cd "$RUNNER_TEMP"
-          curl --fail --silent --show-error --location --proto-redir "=https" --max-time 60 "$DUMP_BASE/$latest/SHA256SUMS" -o core-checksums
+          cd "$RUNNER_TEMP/mb-core/$SNAPSHOT"
+          curl --fail --silent --show-error --location --proto-redir "=https" --max-time 60 "$DUMP_BASE/$SNAPSHOT/SHA256SUMS" -o core-checksums
           awk '{name=$2; sub(/^\*/, "", name); sub(/^\.\//, "", name); if (name=="mbdump.tar.bz2" && length($1)==64 && $1 ~ /^[a-fA-F0-9]+$/) print $1 "  mbdump.tar.bz2"}' core-checksums > core-checksum
-          test "$(wc -l < core-checksum)" -eq 1 || { echo "Official checksum file did not contain exactly one core checksum"; exit 1; }
-          echo "Core download cap: $max bytes"
-          curl --fail --silent --show-error --location --proto-redir "=https" --max-time 2400 --max-filesize "$max" \
-            "$DUMP_BASE/$latest/mbdump.tar.bz2" -o mbdump.tar.bz2
+          test "$(wc -l < core-checksum)" -eq 1
           sha256sum --check core-checksum
-          echo "snapshot=$latest" >> "$GITHUB_OUTPUT"
       - name: Extract verified profile relationships locally
         env:
-          MB_SNAPSHOT: ${{ steps.dump.outputs.snapshot }}
+          MB_SNAPSHOT: ${{ needs.download-core.outputs.snapshot }}
         run: |
-          python scripts/artist_musicbrainz_core.py --archive "$RUNNER_TEMP/mbdump.tar.bz2" \
+          python scripts/artist_musicbrainz_core.py --archive "$RUNNER_TEMP/mb-core/$MB_SNAPSHOT/mbdump.tar.bz2" \
             --registry base/artist-links.json --index published/proof/artist-index.json \
             --snapshot "$MB_SNAPSHOT" --output candidate
-          rm "$RUNNER_TEMP/mbdump.tar.bz2"
+          rm "$RUNNER_TEMP/mb-core/$MB_SNAPSHOT/mbdump.tar.bz2"
           sed '/^## Review queue/,$d' candidate/README.md >> "$GITHUB_STEP_SUMMARY"
       - name: Publish only independently owned registry and report
         run: |
