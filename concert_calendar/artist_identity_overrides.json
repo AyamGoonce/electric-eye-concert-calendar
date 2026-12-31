@@ -196,6 +196,19 @@
     "Cavalera"
   ],
   "artists": {
+    "Pestilence": {
+      "appleArtistId": "89643611",
+      "appleIdentityConfidence": "HIGH",
+      "ambiguityClass": "ambiguous",
+      "genres": [
+        "Death Metal"
+      ],
+      "identityEvidence": [
+        "Electric Eye Shred Fest announcement identifies the Dutch death metal band: https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html",
+        "Agonia Records biography confirms the Dutch progressive death metal act: https://agoniarecords.com/en/pestilence",
+        "Apple Music catalogue corroborates Consuming Impulse, Testimony of the Ancients and Exitivm: https://music.apple.com/us/artist/pestilence/89643611"
+      ]
+    },
     "The Ladyboys": {
       "appleArtistId": "1849854224",
       "appleIdentityConfidence": "HIGH",
@@ -3380,6 +3393,18 @@
     }
   },
   "articleOverrides": {
+    "255474317135654546": {
+      "primaryArtists": [
+        "Obscura",
+        "Pestilence"
+      ],
+      "proseAutolinkArtists": [
+        "Pestilence"
+      ],
+      "identityEvidence": [
+        "Electric Eye headline and body explicitly name Obscura and Pestilence for the Shred Fest concert announcement. Obscura remains the headliner; Pestilence is a named co-subject, not a second headliner. https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html"
+      ]
+    },
     "8467572246638059202": {
       "primaryArtists": ["The Ladyboys"],
       "identityEvidence": ["Reviewed concert subject, corroborated by the published Electric Eye index and official La Dame de Canton bill."]

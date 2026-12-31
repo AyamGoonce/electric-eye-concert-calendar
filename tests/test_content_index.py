@@ -336,6 +336,37 @@ class ContentIndexTests(unittest.TestCase):
             self.assertEqual(control["link"][0]["href"],
                              payload["directArticleUrls"]["example-band"])
 
+    def test_pestilence_news_co_subject_and_scoped_autolinking(self):
+        path = "/2026/08/shred-fest-with-obscura-and-pestilence.html"
+        news = entry("Shred Fest with Obscura and Pestilence - A Valentine's Day Massacre at Petit Bain",
+                     ["News", "Concert", "Obscura", "Pestilence", "Death Metal",
+                      "Cryptic Shift", "DVRK", "Thus", "Petit Bain", "Shred Fest"],
+                     "2026-08-01")
+        review = entry("Obscura @ Hellfest, Clisson - June 20th, 2026",
+                       ["Concert Review", "Obscura"], "2026-06-20")
+        unrelated = entry("Another Band talks about pestilence", ["News", "Another Band"])
+        news["id"]["$t"] = "tag:blogger.com,1999:blog-1.post-255474317135654546"
+        news["link"][0]["href"] = "https://www.electriceyerock.com" + path
+        review["id"]["$t"] = "tag:blogger.com,1999:blog-1.post-752717331627828553"
+        review["link"][0]["href"] = "https://www.electriceyerock.com/2026/06/obscura-hellfest-clisson-june-20th-2026.html"
+        index = build_index([news, review, unrelated])
+        self.assertIn("obscura", index["articles"][0]["a"])
+        self.assertIn("pestilence", index["articles"][0]["a"])
+        self.assertEqual([0, 1], index["artists"]["obscura"]["ar"])
+        self.assertEqual([0], index["artists"]["pestilence"]["da"])
+        identity = index["artists"]["pestilence"]["identity"]
+        self.assertEqual("89643611", identity["appleArtistId"])
+        self.assertIn("Death Metal", identity["genres"])
+        self.assertNotIn("pestilence", index["articles"][2]["a"])
+        with tempfile.TemporaryDirectory() as directory:
+            write_assets(directory, index)
+            compact = Path(directory, "electric-eye-artist-lookup.js").read_text()
+            payload = json.loads(compact.split("Object.freeze(", 1)[1].split(");", 1)[0])
+            self.assertEqual("pestilence", payload["terms"]["Pestilence"])
+            self.assertIn("pestilence", payload["proseAutolinkExclusions"])
+            self.assertEqual(["pestilence"], payload["proseAutolinkArticleAllowlist"][path])
+            self.assertEqual(news["link"][0]["href"], payload["directArticleUrls"]["pestilence"])
+
     def test_sugar_identity_and_article_scoped_autolinking(self):
         review = entry("Sugar @ Élysée-Montmartre, Paris - June 13th, 2026",
                        ["Concert Review", "Sugar", "Bob Mould"], "2026-06-13")
