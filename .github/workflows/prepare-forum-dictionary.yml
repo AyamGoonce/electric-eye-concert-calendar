@@ -1,0 +1,96 @@
+name: Prepare Electric Eye Forum Dictionary
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */2 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: electric-eye-forum-dictionary
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    # Feature-branch manual runs preview only. Scheduled publication is opt-in.
+    if: github.event_name == 'workflow_dispatch' || vars.EE_FORUM_DICTIONARY_PUBLISH == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proof/artist-index.json
+      - name: Test forum matcher and offline registry
+        run: |
+          set -euo pipefail
+          node --test forum-bridge/*.test.js tests/artist_autolinker.test.js
+          python3 forum-bridge/build-install.py /tmp/ee-install-preview.html
+          cmp forum-bridge/install-preview.html /tmp/ee-install-preview.html
+      - name: Build and verify dictionary from exact published index
+        run: |
+          set -euo pipefail
+          python3 forum-bridge/build-dictionary.py published/proof/artist-index.json candidate/dictionary.json
+          node forum-bridge/verify-dictionary.js published/proof/artist-index.json candidate/dictionary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: electric-eye-forum-dictionary
+          path: candidate/dictionary.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: preview
+    # No production changes from the isolated development branch.
+    if: github.ref == 'refs/heads/supersonic-scraper' && vars.EE_FORUM_DICTIONARY_PUBLISH == '1'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FORUM_BRANCH: forum-bridge-public
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: electric-eye-forum-dictionary
+          path: candidate
+      - name: Publish only the validated dictionary to its independent branch
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git init -b "$FORUM_BRANCH" publication
+          git -C publication remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          set +e
+          git -C publication ls-remote --exit-code origin "refs/heads/$FORUM_BRANCH"
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            git -C publication fetch --depth=1 origin "refs/heads/$FORUM_BRANCH"
+            git -C publication checkout -B "$FORUM_BRANCH" FETCH_HEAD
+            test "$(git -C publication ls-files)" = 'dictionary.json'
+          elif [ "$status" -ne 2 ]; then
+            exit "$status"
+          fi
+          cp candidate/dictionary.json publication/dictionary.json
+          git -C publication config user.name "github-actions[bot]"
+          git -C publication config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C publication add -- dictionary.json
+          if ! git -C publication diff --cached --quiet; then
+            git -C publication commit -m "Publish validated forum artist dictionary"
+            git -C publication push origin "HEAD:refs/heads/$FORUM_BRANCH"
+          fi
+          head=$(git -C publication rev-parse HEAD)
+          test "$(git -C publication ls-remote origin "refs/heads/$FORUM_BRANCH" | cut -f1)" = "$head"
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 30 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$head/dictionary.json" -o hosted-dictionary.json
+          cmp candidate/dictionary.json hosted-dictionary.json
