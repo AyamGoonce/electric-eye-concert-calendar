@@ -36,3 +36,11 @@ test('negative verification suppresses repeated nonmusic requests for one day wi
  assert.equal(plan(index,[item(1)],r.state,now+60000).queue.length,0);
  assert.equal(plan(index,[item(1)],r.state,now+86400001).queue.length,1);
 });
+test('dated concert title establishes exact performer context without including venue names',()=>{
+ const actual={artists:[{slug:'ga-20',canonicalName:'GA-20',ambiguityClass:'distinctive'},{slug:'new-morning',canonicalName:'New Morning',ambiguityClass:'distinctive'}]};
+ const title='GA-20 @ New Morning, Paris - October 30, 2026';
+ const p=plan(actual,[item(7,title)],empty,now);
+ assert.deepEqual(p.queue.map(x=>x.threadId),['7']);
+ const r=finalize(actual,p,[verified(7,4,now,title)],now);
+ assert.deepEqual(Object.keys(r.public.artists),['ga-20']);
+});
