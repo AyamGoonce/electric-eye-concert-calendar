@@ -32,6 +32,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual((None,'robots_disallowed'),site.read_website('https://alpha.example/',fetch))
         self.assertEqual(['https://alpha.example/robots.txt'],calls)
         self.assertEqual((None,'robots_unavailable'),site.read_website('https://alpha.example/',lambda *a,**k:(302,'','https://unknown.example/','')))
+        self.assertEqual((None,'robots_unreadable'),site.read_website('https://alpha.example/',lambda *a,**k:(200,'text/html',None,'<html></html>')))
         self.assertFalse(site.direct_root('https://alpha.bandcamp.com/'))
         self.assertFalse(site.direct_root('https://label.example/artists/alpha'))
 

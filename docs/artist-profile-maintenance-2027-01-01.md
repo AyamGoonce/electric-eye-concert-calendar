@@ -50,3 +50,19 @@ identity graph review; fresh link health/ownership checks.
   request budget, robots checked, persistent cache. No website text retained.
 - 38 local tests passed, including ownership/hold, robots and private-network
   guards. Second hosted preview must be inspected before unattended publication.
+
+## Recurring enablement
+- Second hosted preview 53144138566 passed: 0 automatic additions, 3 proposals
+  queued (Bones/TeamSESH hold and two Johnny Depp single-provider proposals).
+  No existing link changed. 12 official website attempts, 10 readable and
+  no qualifying structured profiles. This is intentionally conservative.
+- Recurring maintenance runs after each successful normal artist-link update
+  (nominally four daily). Pushes to maintenance code remain preview-only.
+  Manual dispatch can optionally publish. Publication verifies current source
+  index and registry commits, original digest, exact additions manifest and
+  additive ownership rules under the exclusive lock. Unreadable/HTML robots
+  responses now defer, rather than being interpreted as permission.
+- Remaining conflicts flagged in pre-existing metadata: AC/DC website and
+  Facebook (Wikidata disagreement), Obscura YouTube (typed audit disagreement).
+  No normalized shared-profile or shared-identity collision was reported.
+  Do not overwrite any existing verified URL without a new independent review.

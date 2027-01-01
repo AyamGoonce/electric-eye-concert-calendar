@@ -7,6 +7,10 @@ on:
         description: "Publish only strictly additive candidate; false = preview"
         type: boolean
         default: false
+  workflow_run:
+    workflows: ["Update Electric Eye Artist External Links"]
+    types: [completed]
+    branches: [supersonic-scraper]
   push:
     branches: [supersonic-scraper]
     paths:
@@ -27,7 +31,7 @@ concurrency:
 
 jobs:
   preview:
-    if: github.ref == 'refs/heads/supersonic-scraper'
+    if: github.ref == 'refs/heads/supersonic-scraper' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -97,7 +101,7 @@ jobs:
 
   publish:
     needs: preview
-    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    if: (github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -120,6 +124,7 @@ jobs:
           set -euo pipefail
           test "$(git -C registry rev-parse HEAD)" = "$(cat candidate/base-sha)"
           test "$(git -C registry ls-remote origin refs/heads/artist-links-public | cut -f1)" = "$(cat candidate/base-sha)"
+          test "$(git -C registry ls-remote origin refs/heads/gh-pages | cut -f1)" = "$(cat candidate/index-sha)"
           test "$(sha256sum registry/artist-links.json | cut -d' ' -f1)" = "$(cat candidate/registry.sha256)"
           python - <<'PY'
           import json
@@ -129,6 +134,9 @@ jobs:
           old = json.load(open("registry/artist-links.json"))
           new = json.load(open("candidate/artist-links.json"))
           preserve(old, new, AUTO_SOURCES)
+          expected = [(s,p,v["url"]) for s,r in new["artists"].items() for p,v in r["links"].items() if p not in old["artists"][s]["links"]]
+          declared = [(v["slug"],v["platform"],v["url"]) for v in json.load(open("candidate/additions.json"))]
+          assert sorted(expected) == sorted(declared)
           assert Path("candidate/README.md").read_text() == report(new)
           assert "at=1010lScn" in report(new)
           PY

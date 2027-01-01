@@ -102,8 +102,10 @@ def read_website(url, fetch=get):
         return None, 'not_independent_root'
     u = urlsplit(url)
     robots_url = 'https://' + u.hostname + '/robots.txt'
-    status, _, _, raw = fetch(robots_url, max_body=100_000)
+    status, robots_type, _, raw = fetch(robots_url, max_body=100_000)
     if status == 200:
+        if not robots_type.lower().startswith("text/plain"):
+            return None, "robots_unreadable"
         parser = RobotFileParser()
         parser.set_url(robots_url)
         parser.parse(raw.splitlines())
