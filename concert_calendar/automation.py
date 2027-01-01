@@ -944,6 +944,15 @@ def build(args) -> int:
                 events, pipeline_report.genre_report, candidate_state,
             ),
         )
+        # Examine fresh genre-less bills at the final pre-publication boundary.
+        # Source/manual/editorial/prior-event and exact reviewed evidence already won.
+        from concert_calendar.genre_automatic import enrich_automatic_genres
+        pipeline_report = replace(
+            pipeline_report,
+            genre_report=enrich_automatic_genres(
+                events, content_index, pipeline_report.genre_report, candidate_state,
+            ),
+        )
         change_report = build_change_report(events, previous_state, candidate_state, now=now)
         state_digest = write_state(output_dir / STATE_FILENAME, candidate_state)
         candidate_source_state = build_source_state(

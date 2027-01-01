@@ -55,11 +55,15 @@
 - Public genre is presentation-only and must be one of the 12 labels in
   `genres.PUBLIC_GENRES` or blank. Preserve source evidence, use reviewed exact
   mappings, report conflicts, and prefer a correct blank to an inference.
-- Genre research is a controlled, human-reviewed maintenance task, never a
-  six-hour build dependency. Prefer existing authoritative event evidence,
-  official artist biographies, MusicBrainz/Wikidata structured data, then
-  corroborated reputable editorial sources. Reject identity collisions,
-  multi-bucket evidence, and unsupported tag clouds.
+- Uncertain genre research remains a controlled, human-reviewed maintenance
+  task. After explicit source/manual/editorial/prior-event and exact reviewed
+  facts, the six-hour build may attempt bounded, optional additive discovery
+  on newly arriving and unresolved events. Use only authoritative explicit
+  programme fields, verified artist-scope owner-reviewed facts, or identity-
+  corroborated CC0 metadata from permitted sources. Never make external
+  research a publication dependency. Reject ambiguous identity, unsupported
+  or conflicting genre evidence, and incomplete multi-artist bills. Never
+  overwrite an existing trusted classification merely to raise coverage.
 - Keep reviewed artist genres in `genre_mappings.json` with evidence. Artist
   matching is canonical and exact, never fuzzy; festival days do not inherit a
   headliner's genre.

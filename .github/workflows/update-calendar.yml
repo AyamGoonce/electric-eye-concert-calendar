@@ -172,6 +172,24 @@ jobs:
           key: independent-genre-research-v2-${{ runner.os }}-${{ github.run_id }}
           restore-keys: independent-genre-research-v2-${{ runner.os }}-
 
+      # The bounded prepublication resolver uses only validated artist facts,
+      # Wikidata CC0 and exact permitted source programme labels. A cache miss
+      # or external outage is not a publication dependency.
+      - name: Restore independently prepared CC0 artist crosswalk
+        uses: actions/cache/restore@1bd1e32a3bdc45362d1e726936510720a7c30a57
+        continue-on-error: true
+        with:
+          path: output/concert-identity-core
+          key: concert-identity-core-v1-${{ github.run_id }}
+          restore-keys: concert-identity-core-v1-
+      - name: Restore and save automatic concert genre cache
+        uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57
+        continue-on-error: true
+        with:
+          path: output/automatic-concert-genre-cache.json
+          key: concert-auto-genre-v1-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: concert-auto-genre-v1-${{ runner.os }}-${{ github.ref_name }}-
+
       # Reuse a proven verdict only for an identical revision, or the
       # identical code in a verified single-file manual registry update.
       # Missing evidence or API failure falls back to the full suites.
@@ -231,6 +249,7 @@ jobs:
       - name: Build and validate live calendar
         id: build
         env:
+          EE_AUTO_GENRE_DISCOVERY: "1"
           ALLOW_LARGE_CHANGE: ${{ inputs.allow_large_count_change || 'false' }}
           FAILURE_TEST: ${{ inputs.validation_failure_test || 'false' }}
         run: |

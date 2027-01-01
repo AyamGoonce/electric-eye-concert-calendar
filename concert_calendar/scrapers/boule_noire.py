@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 
 from concert_calendar.event_images import discard_repeated_generic_images, element_image_url
 from concert_calendar.models import ConcertEvent
+from concert_calendar.genre_programme_tags import boule_noire_genre_tags
 
 
 SOURCE_NAME = "La Boule Noire"
@@ -79,7 +80,7 @@ def parse_card(card):
         card.select_one(".elementor-post__thumbnail img"), base_url=PROGRAMME_URL
     )
 
-    return ConcertEvent(
+    event = ConcertEvent(
         date=event_date.isoformat(),
         headliner=headliner,
         venue="La Boule Noire",
@@ -93,6 +94,8 @@ def parse_card(card):
         image_url=image_url,
         image_source=SOURCE_NAME if image_url else None,
     )
+    event.tags = boule_noire_genre_tags(card, event)
+    return event
 
 
 def event_key(event):
@@ -129,7 +132,7 @@ def parse_impression_card(card):
     if not headliner or not event_date or event_date < date.today():
         return None
 
-    return ConcertEvent(
+    event = ConcertEvent(
         date=event_date.isoformat(),
         headliner=headliner,
         venue="La Boule Noire",
@@ -143,6 +146,8 @@ def parse_impression_card(card):
         image_url=None,
         image_source=None,
     )
+    event.tags = boule_noire_genre_tags(card, event)
+    return event
 
 
 def load_impression_events(session):
@@ -243,6 +248,11 @@ def load_events():
         if key not in events_by_key:
             events_by_key[key] = event
             recovered_count += 1
+        elif (event.tags and not events_by_key[key].tags
+              and event.ticket_url == events_by_key[key].ticket_url):
+            # Both official routes were already fetched; preserve only the
+            # matching event-bound tag evidence, not the impression artwork.
+            events_by_key[key].tags = event.tags
 
     events = list(events_by_key.values())
 

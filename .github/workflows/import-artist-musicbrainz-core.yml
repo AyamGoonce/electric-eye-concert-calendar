@@ -144,7 +144,6 @@ jobs:
           python scripts/artist_musicbrainz_core.py --archive "$RUNNER_TEMP/mb-core/$MB_SNAPSHOT/mbdump.tar.bz2" \
             --registry base/artist-links.json --index published/proof/artist-index.json \
             --snapshot "$MB_SNAPSHOT" --output candidate
-          rm "$RUNNER_TEMP/mb-core/$MB_SNAPSHOT/mbdump.tar.bz2"
           sed '/^## Review queue/,$d' candidate/README.md >> "$GITHUB_STEP_SUMMARY"
       - name: Publish only independently owned registry and report
         run: |
@@ -163,3 +162,29 @@ jobs:
             "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$head/artist-links.json" -o hosted-links.json
           cmp candidate/artist-links.json hosted-links.json
           echo "[Artist links coverage](https://github.com/$GITHUB_REPOSITORY/tree/$LINK_BRANCH)" >> "$GITHUB_STEP_SUMMARY"
+      # Reuse the already verified monthly archive. This is not part of
+      # calendar publication and cannot prevent artist-registry publication.
+      - name: Prepare optional CC0 future concert identity crosswalk
+        id: concert_crosswalk
+        continue-on-error: true
+        timeout-minutes: 60
+        env:
+          MB_SNAPSHOT: ${{ needs.download-core.outputs.snapshot }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/mb-core/$MB_SNAPSHOT/mbdump.tar.bz2"
+          checksum=$(cut -d' ' -f1 "$RUNNER_TEMP/mb-core/$MB_SNAPSHOT/core-checksum")
+          python -m scripts.build_concert_artist_crosswalk --archive "$archive" --sha256 "$checksum" \
+            --snapshot "$MB_SNAPSHOT" --output output/concert-identity-core
+      - name: Save verified future concert identity crosswalk
+        if: steps.concert_crosswalk.outcome == 'success'
+        uses: actions/cache/save@1bd1e32a3bdc45362d1e726936510720a7c30a57
+        continue-on-error: true
+        with:
+          path: output/concert-identity-core
+          key: concert-identity-core-v1-${{ needs.download-core.outputs.snapshot }}
+      - name: Remove temporary core archive
+        if: always()
+        env:
+          MB_SNAPSHOT: ${{ needs.download-core.outputs.snapshot }}
+        run: rm -f "$RUNNER_TEMP/mb-core/$MB_SNAPSHOT/mbdump.tar.bz2"

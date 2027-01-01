@@ -150,3 +150,5 @@ The preview checks manifest digests, exact event IDs and persistent records,
 all available source-state evidence, current reviewed mappings, and current
 bill signatures. It never writes state or publishes. Normal production
 validation and release audit remain the publication authority.
+
+See [Automatic pre-publication concert genre discovery](automatic-concert-genres-2027-01-01.md) for the January 1 recurring, fail-open discovery pass and verified isolated replay.
