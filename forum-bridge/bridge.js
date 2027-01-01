@@ -10,7 +10,7 @@
   const word = /[\p{L}\p{N}\p{M}_]/u;
   const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-  const ambiguous = new Set(['the band','the who','fish','bread','yes','live','kiss','tool','europe','asia','boston','journey','genesis','go','conversation','the cult','the police','the cars','the doors','the cure','the clash','the fall','the dead','the national']);
+  const ambiguous = new Set(['the answer','the darkness','the gathering','the mission','the residents','the sirens','the subways','the horrors','the vaccines','the warning','the smile','the damned','the dip','the the','the divine comedy','the musical box','the last in line','the pretty reckless','white lion','black keys','the black keys','the band','the who','fish','bread','yes','live','kiss','tool','europe','asia','boston','journey','genesis','go','conversation','the cult','the police','the cars','the doors','the cure','the clash','the fall','the dead','the national']);
   const reviewedDistinctive = new Set(['metallica','megadeth','motorhead','motörhead','rammstein','sepultura','opeth','aerosmith','soundgarden','radiohead']);
   // Single words default to explicit context; only reviewed distinctive names bypass it.
   function needsContext(name, artist) {
@@ -19,10 +19,17 @@
       (!/\s/u.test(n) && !reviewedDistinctive.has(n) && !/[/!]/u.test(n));
   }
   function makeMatcher(index) {
+    // v1 compact dictionary is a lossless projection of matching fields, including hidden owners.
+    if (index && index.format === 'ee-forum-dictionary' && index.schemaVersion === 1 && Array.isArray(index.records)) {
+      index = {artists:index.records.map(row=>{
+        if (!Array.isArray(row) || row.length !== 6 || (row[3] !== 0 && row[3] !== 1) || !Array.isArray(row[4]) || !Array.isArray(row[5])) throw new Error('Invalid compact artist record');
+        return {slug:row[0],canonicalName:row[1],ambiguityClass:row[2],hideFromArtistIndex:row[3]===1,aliases:row[4],alternateSpellings:row[5]};
+      })};
+    }
     if (!index || !Array.isArray(index.artists)) throw new Error('Invalid published artist index');
     const owners = new Map(), slugs = new Set(), allSlugs = new Set();
     for (const artist of index.artists) {
-      if (!artist || !slugPattern.test(artist.slug || '') || !artist.canonicalName) continue;
+      if (!artist || !slugPattern.test(artist.slug || '') || typeof artist.canonicalName !== 'string' || !artist.canonicalName.trim() || !['distinctive','ambiguous','common_word'].includes(artist.ambiguityClass) || (artist.hideFromArtistIndex !== undefined && typeof artist.hideFromArtistIndex !== 'boolean') || [artist.aliases,artist.alternateSpellings].some(v=>v!==undefined && (!Array.isArray(v)||v.some(n=>typeof n!=='string')))) throw new Error('Invalid artist record');
       if (allSlugs.has(artist.slug)) throw new Error('Duplicate artist slug');
       allSlugs.add(artist.slug);
       if (!artist.hideFromArtistIndex) slugs.add(artist.slug);
@@ -33,12 +40,12 @@
         const bySlug = owners.get(key);
         const old = bySlug.get(artist.slug);
         const required = needsContext(name, artist) || name !== artist.canonicalName;
-        bySlug.set(artist.slug, {name, slug: artist.slug, canonicalName: artist.canonicalName, contextual: old ? old.contextual && required : required});
+        bySlug.set(artist.slug, {name, slug: artist.slug, canonicalName: artist.canonicalName, ambiguityClass: artist.ambiguityClass, contextual: old ? old.contextual && required : required});
       }
     }
     // Include the hidden/ambiguous-name blocker in the matcher so shorter substrings never win.
     const names = [...owners.keys()].sort((a,b) => b.length-a.length || a.localeCompare(b));
-    const pattern = names.length ? new RegExp(names.map(escape).join('|'), 'giu') : null;
+    const pattern = names.length ? new RegExp('(?<![\\p{L}\\p{N}\\p{M}_])(?:'+names.map(escape).join('|')+')(?![\\p{L}\\p{N}\\p{M}_])', 'giu') : null;
     function match(text) {
       if (!pattern || typeof text !== 'string' || text.length > 100000) return [];
       // Do not match raw URLs or e-mail addresses even when plain text.
@@ -51,7 +58,7 @@
         const candidates = owners.get(fold(hit[0]));
         if (!candidates || candidates.size !== 1) continue;
         const record = candidates.values().next().value;
-        if (!slugs.has(record.slug)) continue;
+        if (!slugs.has(record.slug) || record.ambiguityClass === 'ambiguous') continue;
         if (record.contextual) {
           // Context must be local and explicit, not just a generic music board.
           const before = text.slice(Math.max(0,start-48), start);
@@ -67,32 +74,42 @@
     }
     return {match, slugs: Object.freeze([...slugs])};
   }
-  function linkMessages(doc, matcher, artistUrl) {
+  function isMusicThread(doc) {
+    if (!doc.location || !/^\/thread\/\d+(?:\/|$)/.test(doc.location.pathname)) return false;
+    return [...doc.querySelectorAll('#navigation-tree a, .nav-tree a')].some(a=>{
+      try {const u=new URL(a.href,doc.location.href);return u.hostname==='electriceye.freeforums.net' && /^\/board\/(?:11|4)(?:\/|$)/.test(u.pathname);} catch (_) {return false;}
+    });
+  }
+  function linkMessages(doc, matcher, artistUrl, options = {}) {
     let count = 0;
     // Restrict to actual thread pages on the two verified music boards, fail closed.
     if (!/^\/thread\/\d+(?:\/|$)/.test(doc.location.pathname)) return count;
-    const board = [...doc.querySelectorAll('#navigation-tree a, .nav-tree a')].some(a=>/^\/board\/(?:11|4)(?:\/|$)/.test(new URL(a.href,doc.location.href).pathname));
+    const board = isMusicThread(doc);
     if (!board) return count;
-    const excluded = 'a, .quote, .signature, .quote_header, script, style, textarea, input, button, pre, code, iframe, [contenteditable], [data-ee-artist-link]';
+    const excluded = 'a, .quote, .signature, .quote_header, blockquote, script, style, textarea, input, button, pre, code, iframe, ins, .adsbygoogle, [contenteditable], [data-ee-artist-link]';
+    const limit = Math.min(20, Math.max(0, Number.isInteger(options.maxPerMessage) ? options.maxPerMessage : 8));
     for (const msg of doc.querySelectorAll('.message')) {
-      if (msg.closest(excluded)) continue;
+      if (msg.closest(excluded) || msg.dataset.eeArtistProcessed === '1') continue;
+      msg.dataset.eeArtistProcessed = '1';
       const walker = doc.createTreeWalker(msg, 4), nodes=[];
       while (walker.nextNode()) nodes.push(walker.currentNode);
       const seen = new Set();
       for (const node of nodes) {
+        if (seen.size >= limit) break;
         if (!node.parentElement || node.parentElement.closest(excluded)) continue;
         const matches = matcher.match(node.nodeValue || '').filter(m=>!seen.has(m.slug));
         if (!matches.length) continue;
         let last=0;
         const frag=doc.createDocumentFragment();
         for (const m of matches) {
+          if (seen.size >= limit) break;
           if (seen.has(m.slug)) continue;
           let url;
           try {url=new URL(artistUrl(m.slug));} catch (_) {continue;}
           if (url.protocol !== 'https:' || url.hostname !== 'www.electriceyerock.com' || url.username || url.password || url.port) continue;
           frag.append(doc.createTextNode(node.nodeValue.slice(last,m.start)));
           const a=doc.createElement('a'); a.href=url.href; a.textContent=m.text;
-          a.dataset.eeArtistLink=m.slug; a.title='Electric Eye artist index: '+m.canonicalName;
+          a.dataset.eeArtistLink=m.slug; a.className='ee-forum-artist-link'; a.title='Electric Eye artist index: '+m.canonicalName;
           frag.append(a); last=m.end; seen.add(m.slug); count++;
         }
         if (last) {frag.append(doc.createTextNode(node.nodeValue.slice(last))); node.replaceWith(frag);}
@@ -115,5 +132,5 @@
     }
     return [...records.values()];
   }
-  return {makeMatcher, linkMessages, previewThreads};
+  return {makeMatcher, isMusicThread, linkMessages, previewThreads};
 });
