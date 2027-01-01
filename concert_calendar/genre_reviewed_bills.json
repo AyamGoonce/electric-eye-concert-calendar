@@ -2254,6 +2254,393 @@
     },
     {
       "bill": {
+        "i": "3891eeb10f561ea2",
+        "d": "2027-02-13",
+        "h": "BINA.",
+        "v": "Badaboum",
+        "c": "Paris",
+        "st": "20:00",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.aegpresents.fr/event/bina/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "BINA.",
+          "identity": "Artist/performance BINA. on official 2027-02-13 Badaboum bill",
+          "confidence": "high",
+          "genres": [
+            "R&B / Soul / Funk",
+            "Pop",
+            "Rock / Indie / Punk"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.aegpresents.fr/event/bina/",
+              "type": "official_venue_billing",
+              "fact": "Official event 2027-02-13 exact billing BINA.; described genre: alternative R&B, neo-soul, pop, indie and post-punk."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "c63d53fd6eb049ed",
+        "d": "2027-02-27",
+        "h": "Loveshy",
+        "v": "Supersonic Records",
+        "c": "Paris",
+        "st": "20:30",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.aegpresents.fr/event/loveshy/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Loveshy",
+          "identity": "Artist/performance Loveshy on official 2027-02-27 Supersonic Records bill",
+          "confidence": "high",
+          "genres": [
+            "Pop",
+            "Rock / Indie / Punk"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.aegpresents.fr/event/loveshy/",
+              "type": "official_venue_billing",
+              "fact": "Official event 2027-02-27 exact billing Loveshy; described genre: alternative pop, rock and grunge, electronic influences."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "c457ffb05be63e5e",
+        "d": "2027-03-12",
+        "h": "Steinza",
+        "v": "Supersonic Records",
+        "c": "Paris",
+        "st": "20:30",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.aegpresents.fr/event/steinza/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Steinza",
+          "identity": "Artist/performance Steinza on official 2027-03-12 Supersonic Records bill",
+          "confidence": "high",
+          "genres": [
+            "Folk / Country",
+            "Rock / Indie / Punk",
+            "Pop"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.aegpresents.fr/event/steinza/",
+              "type": "official_venue_billing",
+              "fact": "Official event 2027-03-12 exact billing Steinza; described genre: folk, indie and alternative pop."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "9a90f60a6c82a74e",
+        "d": "2027-03-13",
+        "h": "Finn Forster",
+        "v": "Supersonic Records",
+        "c": "Paris",
+        "st": "20:30",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.aegpresents.fr/event/finn-forster/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Finn Forster",
+          "identity": "Artist/performance Finn Forster on official 2027-03-13 Supersonic Records bill",
+          "confidence": "high",
+          "genres": [
+            "Pop",
+            "Folk / Country",
+            "Rock / Indie / Punk"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.aegpresents.fr/event/finn-forster/",
+              "type": "official_venue_billing",
+              "fact": "Official event 2027-03-13 exact billing Finn Forster; described genre: indie-pop, singer-songwriter; folk, country and rock as self-described."
+            },
+            {
+              "url": "https://esns.nl/en/festival/artists/finn-forster/",
+              "type": "corroborating_source",
+              "fact": "Additional corroborating event/identity evidence"
+            },
+            {
+              "url": "https://northernexposuremagazine.co.uk/finn-forster-talks-new-single-strangers-ahead-of-his-biggest-headline-tour-yet/",
+              "type": "corroborating_source",
+              "fact": "Additional corroborating event/identity evidence"
+            },
+            {
+              "url": "https://www.finnforster.co.uk/",
+              "type": "official_event_or_promoter",
+              "fact": "Official artist tour confirms 13 March 2027, Supersonic Records, Paris."
+            },
+            {
+              "url": "https://esns.nl/en/festival/artists/finn-forster/",
+              "type": "independent_artist_or_label",
+              "fact": "Official Eurosonic profile independently identifies Middlesbrough artist, Strangers and Stereophonics tour, calls indie-pop singer-songwriter."
+            },
+            {
+              "url": "https://prsfoundation.com/grantees/finn-forster-ppl-momentum-music-fund/",
+              "type": "independent_artist_or_label",
+              "fact": "Official PRS Foundation grant profile identifies same musician as folk/indie singer-songwriter."
+            },
+            {
+              "url": "https://music.apple.com/us/album/embers-ep/1805608561",
+              "type": "independent_artist_or_label",
+              "fact": "Exact Embers EP, Interval/EMI North, Apple identifies singer-songwriter indie pop."
+            },
+            {
+              "url": "https://www.electriceyerock.com/2025/04/finn-forster-le-zenith-paris-april-29th.html",
+              "type": "independent_artist_or_label",
+              "fact": "Tonight verified Electric Eye artist profile anchored to direct authored review and official tour site."
+            },
+            {
+              "url": "https://www.finnforster.co.uk/",
+              "type": "electric_eye_verified_profile_identity",
+              "fact": "Tonight direct Electric Eye review, Middlesbrough songwriter, exact official artist website and March 13 date. Verified Electric Eye artist profile anchor; identity only."
+            }
+          ],
+          "profile_key": "finn-forster"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "b6e200f31fc07460",
+        "d": "2027-04-11",
+        "h": "Dara",
+        "v": "Central Chapelle",
+        "c": "Paris",
+        "st": "20:00",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.aegpresents.fr/event/dara/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Dara",
+          "identity": "Artist/performance Dara on official 2027-04-11 Central Chapelle bill",
+          "confidence": "high",
+          "genres": [
+            "Pop",
+            "Electronic"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.aegpresents.fr/event/dara/",
+              "type": "official_venue_billing",
+              "fact": "Official event 2027-04-11 exact billing Dara; described genre: contemporary pop and electronic sounds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "e49329e7363d3d32",
+        "d": "2027-05-06",
+        "h": "Quicksand",
+        "v": "Backstage By The Mill",
+        "c": "Paris",
+        "st": null,
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.ticketmaster.fr/fr/manifestation/quicksand-billet/idmanif/679284/idtier/10331237",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Quicksand",
+          "identity": "Artist/performance Quicksand on official 2027-05-06 Backstage By The Mill bill",
+          "confidence": "high",
+          "genres": [
+            "Rock / Indie / Punk",
+            "Metal / Hard Rock"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.ticketmaster.fr/fr/manifestation/quicksand-billet/idmanif/679284/idtier/10331237",
+              "type": "official_venue_billing",
+              "fact": "Official event 2027-05-06 exact billing Quicksand; described genre: post-hardcore."
+            },
+            {
+              "url": "https://www.ticketmaster.fr/fr/manifestation/quicksand-billet/idmanif/679284/idtier/10331237",
+              "type": "official_event_or_promoter",
+              "fact": "Official ticket event dated 6 May Backstage By The Mill identifies Schreifels and exact recordings Slip/Manic Compression."
+            },
+            {
+              "url": "https://www.discogs.com/artist/264936",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: New York post-hardcore Quicksand, Walter Schreifels, Slip and Manic Compression"
+            },
+            {
+              "url": "https://www.discogs.com/master/128848",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Slip; Rock, Alternative Rock, Emo, Hardcore."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "8d47e570d5f03253",
+        "d": "2027-10-05",
+        "h": "KPop Demon Hunters",
+        "v": "Plénitude Arena",
+        "c": "Nanterre",
+        "st": null,
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.aegpresents.fr/event/kpop-demon-hunters/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "KPop Demon Hunters",
+          "identity": "Artist/performance KPop Demon Hunters on official 2027-10-05 Plénitude Arena bill",
+          "confidence": "high",
+          "genres": [
+            "Pop",
+            "Soundtracks / Film & Gaming"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.aegpresents.fr/event/kpop-demon-hunters/",
+              "type": "official_venue_billing",
+              "fact": "Official event 2027-10-05 exact billing KPop Demon Hunters; described genre: K-pop film soundtrack concert."
+            }
+          ],
+          "scope": "event_programme"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "2ffa8869476ac074",
+        "d": "2027-10-26",
+        "h": "William Shakespeare’s Romeo + Juliet : le Ciné-Concert",
+        "v": "L'Olympia Bruno Coquatrix",
+        "c": "Paris",
+        "st": null,
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.aegpresents.fr/event/romeo-juliet-in-concert/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "William Shakespeare’s Romeo + Juliet : le Ciné-Concert",
+          "identity": "Artist/performance William Shakespeare’s Romeo + Juliet : le Ciné-Concert on official 2027-10-26 L'Olympia Bruno Coquatrix bill",
+          "confidence": "high",
+          "genres": [
+            "Soundtracks / Film & Gaming"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.aegpresents.fr/event/romeo-juliet-in-concert/",
+              "type": "official_venue_billing",
+              "fact": "Official event 2027-10-26 exact billing William Shakespeare’s Romeo + Juliet : le Ciné-Concert; described genre: live performance of film soundtrack."
+            }
+          ],
+          "scope": "event_programme"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "f67cb442d732cbe0",
+        "d": "2027-12-05",
+        "h": "Sheila",
+        "v": "Salle Pleyel",
+        "c": "Paris",
+        "st": null,
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.sallepleyel.com/evenement/sheila/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Sheila",
+          "identity": "Artist/performance Sheila on official 2027-12-05 Salle Pleyel bill",
+          "confidence": "high",
+          "genres": [
+            "Chanson Française / Variétés",
+            "Pop",
+            "Rock / Indie / Punk"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.sallepleyel.com/evenement/sheila/",
+              "type": "official_venue_billing",
+              "fact": "Official event 2027-12-05 exact billing Sheila; described genre: anniversary concert with French yéyé, disco, pop and rock catalogue."
+            },
+            {
+              "url": "https://www.ticketmaster.fr/en/manifestation/sheila-ticket/idmanif/681842",
+              "type": "corroborating_source",
+              "fact": "Additional corroborating event/identity evidence"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "7cfe06e9b2e84259",
+        "d": "2028-07-28",
+        "h": "Clair Obscur : Expedition 33",
+        "v": "Stade de France",
+        "c": "Saint-Denis",
+        "st": null,
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.stadefrance.com/fr/billetterie/clair-obscur-expedition-33",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Clair Obscur : Expedition 33",
+          "identity": "Artist/performance Clair Obscur : Expedition 33 on official 2028-07-28 Stade de France bill",
+          "confidence": "high",
+          "genres": [
+            "Soundtracks / Film & Gaming",
+            "Classical / Orchestral"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.stadefrance.com/fr/billetterie/clair-obscur-expedition-33",
+              "type": "official_venue_billing",
+              "fact": "Official event 2028-07-28 exact billing Clair Obscur : Expedition 33; described genre: original videogame score performed live by symphonic orchestra."
+            }
+          ],
+          "scope": "event_programme"
+        }
+      ]
+    },
+    {
+      "bill": {
         "i": "7c634aacf2502d01",
         "d": "2027-01-28",
         "h": "Gildaa",
@@ -2290,6 +2677,26 @@
               "url": "https://alias-production.fr/artistes/gildaa/?color=mauve",
               "type": "corroborating_source",
               "fact": "Additional corroborating event/identity evidence"
+            },
+            {
+              "url": "https://alias-production.fr/artistes/gildaa/",
+              "type": "official_event_or_promoter",
+              "fact": "Agency lists 2027-01-28 exact venue and debut album GILDAA; company identifies chanson, Latin jazz and R&B, venue Brazilian/electro."
+            },
+            {
+              "url": "https://espace-1789.com/spectacle/gildaa",
+              "type": "independent_artist_or_label",
+              "fact": "Official venue confirms legal name, eponymous album and Latin jazz, Yoruba, baile funk and electro-acoustic genres."
+            },
+            {
+              "url": "https://www.discogs.com/artist/15321963",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Camille Constantin Da Silva, Franco-Brazilian musician Gildaa"
+            },
+            {
+              "url": "https://www.discogs.com/master/4245345",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Gildaa; Electronic, Latin, Folk World & Country; House, Hip Hop, Samba."
             }
           ]
         }
@@ -2355,6 +2762,21 @@
               "url": "https://theatre-senart.com/agenda/ina-forsman",
               "type": "official_venue_billing",
               "fact": "Official event 2027-02-25 exact billing Ina Forsman; described genre: blues, soul and jazz."
+            },
+            {
+              "url": "https://theatre-senart.com/agenda/ina-forsman",
+              "type": "official_event_or_promoter",
+              "fact": "Official 25 Feb Théâtre-Sénart event names Finnish singer-songwriter and blues/soul/jazz performance."
+            },
+            {
+              "url": "https://www.discogs.com/artist/3961628",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Finnish singer-songwriter Ina Forsman blues, soul and jazz"
+            },
+            {
+              "url": "https://www.discogs.com/master/1489531",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Been Meaning To Tell You; Jazz, Funk/Soul, Blues; Soul-Jazz."
             }
           ]
         }
@@ -2458,6 +2880,26 @@
               "url": "https://alias-production.fr/artistes/gildaa/?color=mauve",
               "type": "corroborating_source",
               "fact": "Additional corroborating event/identity evidence"
+            },
+            {
+              "url": "https://alias-production.fr/artistes/gildaa/",
+              "type": "official_event_or_promoter",
+              "fact": "Agency lists 2027-02-27 exact venue and debut album GILDAA; company identifies chanson, Latin jazz and R&B, venue Brazilian/electro."
+            },
+            {
+              "url": "https://espace-1789.com/spectacle/gildaa",
+              "type": "independent_artist_or_label",
+              "fact": "Official venue confirms legal name, eponymous album and Latin jazz, Yoruba, baile funk and electro-acoustic genres."
+            },
+            {
+              "url": "https://www.discogs.com/artist/15321963",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Camille Constantin Da Silva, Franco-Brazilian musician Gildaa"
+            },
+            {
+              "url": "https://www.discogs.com/master/4245345",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Gildaa; Electronic, Latin, Folk World & Country; House, Hip Hop, Samba."
             }
           ]
         }
@@ -2586,6 +3028,26 @@
               "url": "https://www.espace-1789.com/spectacle/gildaa",
               "type": "official_venue_billing",
               "fact": "Official event 2027-04-29 exact billing Gildaa; described genre: chanson, Latin jazz, Yoruba song, baile funk and electro-acoustic."
+            },
+            {
+              "url": "https://espace-1789.com/spectacle/gildaa",
+              "type": "official_event_or_promoter",
+              "fact": "Agency lists 2027-04-29 exact venue and debut album GILDAA; company identifies chanson, Latin jazz and R&B, venue Brazilian/electro."
+            },
+            {
+              "url": "https://espace-1789.com/spectacle/gildaa",
+              "type": "independent_artist_or_label",
+              "fact": "Official venue confirms legal name, eponymous album and Latin jazz, Yoruba, baile funk and electro-acoustic genres."
+            },
+            {
+              "url": "https://www.discogs.com/artist/15321963",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Camille Constantin Da Silva, Franco-Brazilian musician Gildaa"
+            },
+            {
+              "url": "https://www.discogs.com/master/4245345",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Gildaa; Electronic, Latin, Folk World & Country; House, Hip Hop, Samba."
             }
           ]
         }
@@ -2723,8 +3185,29 @@
               "url": "https://www.3oh3.com/",
               "type": "corroborating_source",
               "fact": "Additional corroborating event/identity evidence"
+            },
+            {
+              "url": "https://www.aegpresents.fr/event/3oh3/",
+              "type": "official_event_or_promoter",
+              "fact": "Promoter identifies duo and exact date/venue; electro, hip-hop and pop."
+            },
+            {
+              "url": "https://www.discogs.com/artist/1167089",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: 3OH!3 Nathaniel Motte and Sean Foreman"
+            },
+            {
+              "url": "https://www.discogs.com/master/233013",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Want; Electronic, Hip Hop, Crunk, Electro."
+            },
+            {
+              "url": "https://music.apple.com/artist/260388828",
+              "type": "electric_eye_verified_profile_identity",
+              "fact": "Exact Want catalogue and Central Chapelle authored review match Sean Foreman/Nathaniel Motte. Verified Electric Eye artist profile anchor; identity only."
             }
-          ]
+          ],
+          "profile_key": "3oh-3"
         }
       ]
     },
@@ -2754,6 +3237,21 @@
               "url": "https://www.lamachinedumoulinrouge.com/evenement/static-x/",
               "type": "official_venue_billing",
               "fact": "Official event 2027-06-19 exact billing Static-X; described genre: industrial metal."
+            },
+            {
+              "url": "https://www.lamachinedumoulinrouge.com/evenement/static-x/",
+              "type": "official_event_or_promoter",
+              "fact": "Exact 19 Jun official venue identifies industrial metal and Wisconsin Death Trip."
+            },
+            {
+              "url": "https://www.discogs.com/artist/213304",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Los Angeles Static-X, Wayne Static, Tony Campos, Koichi Fukuda, Ken Jay; current Xer0"
+            },
+            {
+              "url": "https://www.discogs.com/master/80217",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Wisconsin Death Trip; Rock, Industrial, Nu Metal."
             }
           ]
         }
@@ -9434,6 +9932,26 @@
               "url": "https://www.naxatras.com/about",
               "type": "artist_label",
               "fact": "Naxatras Greek psychedelic rock"
+            },
+            {
+              "url": "https://r.shotgun.live/en/venues/live-at-badaboum",
+              "type": "official_event_or_promoter",
+              "fact": "Venue official in-house event list confirms Apr 21 date, psychedelic rock."
+            },
+            {
+              "url": "https://www.naxatras.com/about",
+              "type": "independent_artist_or_label",
+              "fact": "Band official bio confirms III and V, psychedelic/progressive rock and stoner."
+            },
+            {
+              "url": "https://www.discogs.com/artist/4516932",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Naxatras psychedelic progressive rock band, Naxatras/II/III/V"
+            },
+            {
+              "url": "https://www.discogs.com/master/883157",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Naxatras; Rock, Stoner Rock, Psychedelic Rock."
             }
           ],
           "confidence": "high"
@@ -10943,6 +11461,26 @@
               "url": "https://shotgun.live/fr/events/iseo-dodosound-bal-chavaux-paris",
               "type": "official_event",
               "fact": "Exact event billing Iseo & Dodosound, Bal Chavaux, 2027-11-05. Organizer ticket page identifies reggae duo and exact date and place; genre tag dub in official venue ticket inventory."
+            },
+            {
+              "url": "https://shotgun.live/fr/events/iseo-dodosound-bal-chavaux-paris",
+              "type": "official_event_or_promoter",
+              "fact": "Official venue booking confirms 5 Nov, reggae/dub and Cat Platoon."
+            },
+            {
+              "url": "https://www.iseododosound.com/",
+              "type": "independent_artist_or_label",
+              "fact": "Official artist tour lists Bal Chavaux and current discography."
+            },
+            {
+              "url": "https://www.discogs.com/artist/7629634",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Navarra duo Iseo & Dodosound (Leire Villanueva and Dodosound), Cat Platoon"
+            },
+            {
+              "url": "https://www.discogs.com/master/1103235",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Cat Platoon; Reggae, Dub."
             }
           ],
           "confidence": "high"
@@ -11972,6 +12510,26 @@
               "url": "https://petitbain.org/evenement/deefait/",
               "type": "official_event",
               "fact": "Exact event billing Dééfait, Petit Bain, 2027-01-07. Venue names noise rock, krautrock and proto-punk explicitly."
+            },
+            {
+              "url": "https://petitbain.org/evenement/deefait/",
+              "type": "official_event_or_promoter",
+              "fact": "Official 7 Jan release party names artists and krautrock/noise-rock/proto-punk."
+            },
+            {
+              "url": "https://deefait.bandcamp.com/",
+              "type": "independent_artist_or_label",
+              "fact": "Artist catalogue is Discogs-linked Dééfait profile."
+            },
+            {
+              "url": "https://www.discogs.com/artist/17034706",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Paris 2023 group with Riki Lara and Valero brothers"
+            },
+            {
+              "url": "https://www.discogs.com/master/4067965",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Dééfait; Rock / Experimental / Noise Rock / Psychedelic Rock."
             }
           ],
           "confidence": "high"
@@ -12279,9 +12837,35 @@
               "url": "https://billetterie.seetickets.fr/pythies-release-party-guest-concert-petit-bain-paris-17-fevrier-2027-css5-diskretemusic-pg101-ri12106119.html",
               "type": "official_event",
               "fact": "Exact event billing Pythies, Petit Bain, 2027-02-17. Promoter official ticket page expressly names grunge and punk intensity and exact date."
+            },
+            {
+              "url": "https://billetterie.seetickets.fr/pythies-release-party-guest-concert-petit-bain-paris-17-fevrier-2027-css5-diskretemusic-pg101-ri12106119.html",
+              "type": "official_event_or_promoter",
+              "fact": "Official Diskrete booking for 17 Feb Petit Bain identifies grunge project and punk style."
+            },
+            {
+              "url": "https://pythiesband.bandcamp.com/music",
+              "type": "independent_artist_or_label",
+              "fact": "Artist identifies Lise.L and 90s grunge, lists Disillusion."
+            },
+            {
+              "url": "https://www.discogs.com/artist/15604083",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Pythies Lise.L grunge solo project, Disillusion"
+            },
+            {
+              "url": "https://www.discogs.com/master/3721608",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Disillusion; Rock, Grunge."
+            },
+            {
+              "url": "https://music.apple.com/artist/1687939414",
+              "type": "electric_eye_verified_profile_identity",
+              "fact": "Artist Lise.L exact Disillusion catalogue and grunge project match label and date. Verified Electric Eye artist profile anchor; identity only."
             }
           ],
-          "confidence": "high"
+          "confidence": "high",
+          "profile_key": "pythies"
         }
       ]
     },
@@ -12509,9 +13093,35 @@
               "url": "https://petitbain.org/evenement/knives-2/",
               "type": "official_event",
               "fact": "Exact event billing Knives, Petit Bain, 2027-04-07. Venue explicitly associates post-punk, hardcore fusion and noise with electronic touches."
+            },
+            {
+              "url": "https://petitbain.org/evenement/knives-2/",
+              "type": "official_event_or_promoter",
+              "fact": "Official 7 Apr Petit Bain confirms Bristol post-punk/hardcore, second album Nothing New Under The Sun."
+            },
+            {
+              "url": "https://www.marshall.com/us/en/marshall-records/artists/knives",
+              "type": "independent_artist_or_label",
+              "fact": "Label verifies Bristol lineup, debut Glitter and exact second album, post-punk and alt-rock."
+            },
+            {
+              "url": "https://www.discogs.com/artist/14554318",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Bristol sextet Knives (Discogs Knives (14)), Marshall Records"
+            },
+            {
+              "url": "https://www.discogs.com/master/3842094",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Glitter; Rock, Alternative Rock, Post-Punk and Noise Rock."
+            },
+            {
+              "url": "https://music.apple.com/artist/1652580282",
+              "type": "electric_eye_verified_profile_identity",
+              "fact": "Bristol band and Glitter exact Marshall Records catalogue crosswalk. Verified Electric Eye artist profile anchor; identity only."
             }
           ],
-          "confidence": "high"
+          "confidence": "high",
+          "profile_key": "knives"
         }
       ]
     },
@@ -13887,6 +14497,855 @@
     },
     {
       "bill": {
+        "i": "7881e78d368b32ef",
+        "d": "2027-03-19",
+        "h": "La Jungle + Comfort",
+        "v": "Bal Chavaux",
+        "c": "Montreuil",
+        "st": "19:30",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://thelinkprod.fr/artists/la-jungle/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "La Jungle + Comfort",
+          "identity": "La Jungle Belgian trio and Comfort Glasgow sibling duo, exact joint bill",
+          "genres": [
+            "Rock / Indie / Punk",
+            "Electronic"
+          ],
+          "evidence": [
+            {
+              "url": "https://thelinkprod.fr/artists/la-jungle/",
+              "type": "official_event",
+              "fact": "Exact event billing La Jungle + Comfort, Bal Chavaux, 2027-03-19. La Jungle booking agency confirms March 19 Bal Chavaux; release label confirms co-touring with Comfort UK."
+            },
+            {
+              "url": "https://www.rockerillrecords.com/la-jungle",
+              "type": "artist_label",
+              "fact": "Label listing identifies La Jungle and Comfort UK co-billing."
+            },
+            {
+              "url": "https://www.fatcat.online/artists/comfort",
+              "type": "artist_label",
+              "fact": "Label identifies Glasgow sibling duo and synth-driven production."
+            },
+            {
+              "url": "https://www.tremor-pdl.com/en/events/comfort/",
+              "type": "artist_label",
+              "fact": "Festival confirms same duo and punk/noise/industrial mix."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "c4e1c1eec9241b6e",
+        "d": "2027-02-12",
+        "h": "Pales + Prairie Meuh Meuh + Grenade",
+        "v": "Le Chinois",
+        "c": "Paris",
+        "st": "19:30",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://oazis.app/evenements/pales-prairie-meuh-meuh-grenade",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Pales + Prairie Meuh Meuh + Grenade",
+          "identity": "PALES Strasbourg CRUSH EP, Prairie Meuh Meuh Strasbourg trio, GRENADE Paris White Lies band, exact joint bill",
+          "genres": [
+            "Rock / Indie / Punk",
+            "Electronic"
+          ],
+          "evidence": [
+            {
+              "url": "https://oazis.app/evenements/pales-prairie-meuh-meuh-grenade",
+              "type": "official_event",
+              "fact": "Exact event billing Pales + Prairie Meuh Meuh + Grenade, Le Chinois, 2027-02-12. Event listing exact Feb 12 and names artists and identity details."
+            },
+            {
+              "url": "https://pales-band.bandcamp.com/album/crush",
+              "type": "artist_label",
+              "fact": "Artist album tags punk, garage rock, indie rock, no wave, post-punk."
+            },
+            {
+              "url": "https://octobertone.com/en/gigs-strasbourg/c3389c-fete-de-la-musique-karmen-camine-scene-exterieure",
+              "type": "artist_label",
+              "fact": "Promoter identifies Prairie Meuh Meuh trio and live techno/UK punk."
+            },
+            {
+              "url": "https://www.grenadetheband.com/press",
+              "type": "artist_label",
+              "fact": "Artist press page identifies Paris group White Lies and indie rock/post-punk."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "90866e7423d68059",
+        "d": "2027-02-18",
+        "h": "Oaks + Blvl + Maudits",
+        "v": "Le Chinois",
+        "c": "Paris",
+        "st": "19:30",
+        "et": "Release party",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://concerts.paris/events/serie-oaks-release-party-blvl-maudits",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Oaks + Blvl + Maudits",
+          "identity": "Oaks Paris trio, BLVL Paris quartet, Maudits Paris instrumental project, exact joint bill",
+          "genres": [
+            "Metal / Hard Rock",
+            "Rock / Indie / Punk",
+            "Electronic"
+          ],
+          "evidence": [
+            {
+              "url": "https://concerts.paris/events/serie-oaks-release-party-blvl-maudits",
+              "type": "event_listing",
+              "fact": "Exact event billing Oaks + Blvl + Maudits, Le Chinois, 2027-02-18. Event date and roster corroborated, artist identities in descriptions and linked Bandcamps."
+            },
+            {
+              "url": "https://oaksbandfr.bandcamp.com/",
+              "type": "artist_label",
+              "fact": "Artist describes conceptual metal Paris trio."
+            },
+            {
+              "url": "https://www.bandsintown.com/a/5178938-belvil",
+              "type": "artist_label",
+              "fact": "Artist profile bio identifies BLVL as dense atmospheric rock with electro textures; Paris."
+            },
+            {
+              "url": "https://mauditsofficiel.bandcamp.com/music",
+              "type": "artist_label",
+              "fact": "Artist explicitly describes doom, post-rock, progressive and ambient."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "3efc2bf18fdc110f",
+        "d": "2027-02-28",
+        "h": "Baphy + Midsummer Blaze + In Der Welt",
+        "v": "Le Chinois",
+        "c": "Paris",
+        "st": "19:00",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://shtgn.live/en/events/baphy-midsummer-blaze-in-der-welt",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Baphy + Midsummer Blaze + In Der Welt",
+          "identity": "Baphy Thea Ossum Norway, Midsummer Blaze Paris/La Réunion Saline, and In Der Welt Clermont-Ferrand exact joint bill",
+          "genres": [
+            "Metal / Hard Rock",
+            "Rock / Indie / Punk",
+            "Pop"
+          ],
+          "evidence": [
+            {
+              "url": "https://shtgn.live/en/events/baphy-midsummer-blaze-in-der-welt",
+              "type": "official_event",
+              "fact": "Exact event billing Baphy + Midsummer Blaze + In Der Welt, Le Chinois, 2027-02-28. Organizer Sanit Mils ticket lists exact date and identifies Baphy black metal, Midsummer Blaze blackgaze/post-metal/dream pop, In Der Welt post-hardcore/post-metal/grunge."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "0bc25bc3e91d3cca",
+        "d": "2027-01-16",
+        "h": "Micro Solidaire",
+        "v": "Bal Chavaux",
+        "c": "Montreuil",
+        "st": "19:30",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://balchavaux.fr/agenda",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Micro Solidaire",
+          "identity": "Micro Solidaire Owaza & LY charity open mic and showcases event programme",
+          "genres": [
+            "Hip-hop / Rap"
+          ],
+          "evidence": [
+            {
+              "url": "https://balchavaux.fr/agenda",
+              "type": "official_event",
+              "fact": "Exact event billing Micro Solidaire, Bal Chavaux, 2027-01-16. Official venue agenda expressly labels exact Jan 16 event Hip-Hop. No individual identity classification."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "f15e4f3588aad620",
+        "d": "2027-01-30",
+        "h": "Dummy (Us) + Magasin (Nl) + Freshberry",
+        "v": "Le Chinois",
+        "c": "Paris",
+        "st": "19:30",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://360exp.net/events/cd58c837-814a-4267-8830-410048db9fe0",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Dummy (Us) + Magasin (Nl) + Freshberry",
+          "identity": "Dummy Los Angeles quartet; Magasin Netherlands quartet; Freshberry Paris duo; exact joint bill",
+          "genres": [
+            "Rock / Indie / Punk",
+            "Pop",
+            "Electronic"
+          ],
+          "evidence": [
+            {
+              "url": "https://360exp.net/events/cd58c837-814a-4267-8830-410048db9fe0",
+              "type": "official_event",
+              "fact": "Exact event billing Dummy (Us) + Magasin (Nl) + Freshberry, Le Chinois, 2027-01-30. Exact Jan 30 event listing links all three artist Bandcamps and identifies Dummy album and Magasin musical profile."
+            },
+            {
+              "url": "https://notdummy.bandcamp.com/album/do-you-love-the-color-of-the-sky?from=com-lr",
+              "type": "artist_label",
+              "fact": "Artist album tags punk, ambient, post-punk, shoegaze, trip hop."
+            },
+            {
+              "url": "https://magasinband.bandcamp.com/album/magasin",
+              "type": "artist_label",
+              "fact": "Artist album description/tag identifies no wave, post-punk, art pop."
+            },
+            {
+              "url": "https://freshberry.bandcamp.com/album/remixes",
+              "type": "artist_label",
+              "fact": "Artist album tags dream pop, pop, shoegaze and house."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "7db8f7221eda8a3c",
+        "d": "2027-02-02",
+        "h": "Gonzai Night : Body Horror (Uk) + Zohastre",
+        "v": "Le Chinois",
+        "c": "Paris",
+        "st": "19:30",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://agenda-informe.com/agenda/?page=5&sortby=timeline&sortdir=asc",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Gonzai Night : Body Horror (Uk) + Zohastre",
+          "identity": "Gonzaï Night, Body Horror London group and Zohastre Franco-Italian duo, exact joint programme",
+          "genres": [
+            "Rock / Indie / Punk",
+            "Electronic",
+            "Experimental / Avant-Garde"
+          ],
+          "evidence": [
+            {
+              "url": "https://agenda-informe.com/agenda/?page=5&sortby=timeline&sortdir=asc",
+              "type": "official_event",
+              "fact": "Exact event billing Gonzai Night : Body Horror (Uk) + Zohastre, Le Chinois, 2027-02-02. Exact joint event on Le Chinois agenda listing; artist identities match group/sound details."
+            },
+            {
+              "url": "https://bodyhorror1.bandcamp.com/music",
+              "type": "artist_label",
+              "fact": "Artist identifies London group, Gethyn Thomas and post-punk with rave influences."
+            },
+            {
+              "url": "https://www.zamzamrec.org/ZOHASTRE",
+              "type": "artist_label",
+              "fact": "Label/artist page identifies French-Italian duo and noise/rock/electronic, improvisational ritualistic music."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "05aba48b57093eaf",
+        "d": "2027-06-15",
+        "h": "Netherwilds",
+        "v": "Petit Bain",
+        "c": "Paris",
+        "st": "19:30",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://shotgun.live/fr/events/netherwilds-petitbain",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Netherwilds",
+          "identity": "Netherwilds, Worm Chewer project, Peasant Rising album",
+          "genres": [
+            "Metal / Hard Rock"
+          ],
+          "evidence": [
+            {
+              "url": "https://shotgun.live/fr/events/netherwilds-petitbain",
+              "type": "official_event",
+              "fact": "Exact event billing Netherwilds, Petit Bain, 2027-06-15. Official Petit Bain organizer ticket confirms Jun 15 calendar date, metal, thrash and metalcore. Venue homepage says Jun 14 instead; exact date confirmed on organizer ticket and Fnac, no date changes proposed."
+            },
+            {
+              "url": "https://www.fnacspectacles.com/event/netherwilds-petit-bain-paris-13-22529830/",
+              "type": "official_event",
+              "fact": "Ticket confirms Tue Jun 15 2027, Petit Bain, presented by Petit Bain."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "5e26051bf2f518ec",
+        "d": "2027-01-27",
+        "h": "Jaubi",
+        "v": "La Dynamo",
+        "c": "Pantin",
+        "st": "20:00",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.banlieuesbleues.org/dynamo/evenement/5778/2027-01-27-2000-dynamo-jaubi/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Jaubi",
+          "identity": "Lahore Jaubi ensemble with Zohaib Hassan Khan and Kashif Ali Dhani",
+          "confidence": "high",
+          "genres": [
+            "Jazz / Blues",
+            "World / Latin"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.banlieuesbleues.org/dynamo/evenement/5778/2027-01-27-2000-dynamo-jaubi/",
+              "type": "official_event_or_promoter",
+              "fact": "Official La Dynamo event identifies Lahore and fusion of Hindustani and spiritual jazz, Meditations."
+            },
+            {
+              "url": "https://www.banlieuesbleues.org/dynamo/evenement/5778/2027-01-27-2000-dynamo-tenderlonious-x-jaubi/",
+              "type": "independent_artist_or_label",
+              "fact": "Official alternative event URL lists Zohaib Hassan Khan and Kashif Ali Dhani, matching Discogs members."
+            },
+            {
+              "url": "https://www.discogs.com/artist/5399692",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Lahore Jaubi ensemble with Zohaib Hassan Khan and Kashif Ali Dhani"
+            },
+            {
+              "url": "https://www.discogs.com/master/2147062",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Nafs At Peace; Hip Hop, Jazz, Folk World & Country; Contemporary Jazz, Fusion, Hindustani."
+            },
+            {
+              "url": "https://www.banlieuesbleues.org/dynamo/evenement/5778/2027-01-27-2000-dynamo-jaubi/",
+              "type": "official_event",
+              "fact": "Exact event billing Jaubi, La Dynamo, 2027-01-27. Venue identifies experimental Lahore ensemble integrating Hindustani classical tradition and spiritual jazz."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "2b7fec8bcf9fc5b9",
+        "d": "2027-04-29",
+        "h": "Chance The Rapper",
+        "v": "Élysée Montmartre",
+        "c": "Paris",
+        "st": "20:00",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.aegpresents.fr/event/chance-the-rapper/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Chance The Rapper",
+          "identity": "Chance the Rapper, Chicago Chancelor Bennett, Acid Rap and Coloring Book",
+          "confidence": "high",
+          "genres": [
+            "Hip-hop / Rap"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.aegpresents.fr/event/chance-the-rapper/",
+              "type": "official_event_or_promoter",
+              "fact": "Official promoter 29 Apr Élysée Montmartre, Coloring Book anniversary, rap/hip-hop."
+            },
+            {
+              "url": "https://www.discogs.com/artist/3268583",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Chance the Rapper, Chicago Chancelor Bennett, Acid Rap and Coloring Book"
+            },
+            {
+              "url": "https://www.discogs.com/master/1041739",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Coloring Book; Hip Hop."
+            },
+            {
+              "url": "https://www.elyseemontmartre.com/en/event/chance-the-rapper/",
+              "type": "official_event",
+              "fact": "Exact event billing Chance The Rapper, Élysée Montmartre, 2027-04-29. Venue describes Chance the Rapper music as hip-hop, gospel and soul; exact Paris date."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "18c434367b84cce2",
+        "d": "2027-10-16",
+        "h": "Peter Cincotti",
+        "v": "Casino de Paris",
+        "c": "Paris",
+        "st": "20:00",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.casinodeparis.fr/fr/Peter-Cincotti-En-Concert-16-Octobre-2027-Billetterie-Paris",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Peter Cincotti",
+          "identity": "Peter Cincotti singer/pianist, In Color",
+          "confidence": "high",
+          "genres": [
+            "Jazz / Blues",
+            "Pop"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.casinodeparis.fr/fr/Peter-Cincotti-En-Concert-16-Octobre-2027-Billetterie-Paris",
+              "type": "official_event_or_promoter",
+              "fact": "Official venue 16 Oct concert, new In Color album; musician and repertoire match Discogs."
+            },
+            {
+              "url": "https://www.discogs.com/artist/666485",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Peter Cincotti singer/pianist, In Color"
+            },
+            {
+              "url": "https://www.discogs.com/master/339146",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master East Of Angel Town; Jazz, Pop, Vocal, Swing, Cool Jazz."
+            },
+            {
+              "url": "https://www.casinodeparis.fr/fr/Peter-Cincotti-En-Concert-16-Octobre-2027-Billetterie-Paris",
+              "type": "official_event",
+              "fact": "Official source confirms Peter Cincotti at Casino de Paris 2027-10-16. Casino exact concert In Color programme; individual official artist site confirms exact three-part album and explicit pop, jazz and soul sound."
+            },
+            {
+              "url": "https://www.petercincotti.com/",
+              "type": "official_artist",
+              "fact": "Artist official biography explicitly identifies pop, jazz, soul and latest In Color project."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "4098c546b33e61c1",
+        "d": "2027-04-16",
+        "h": "Skinshape",
+        "v": "Élysée Montmartre",
+        "c": "Paris",
+        "st": "19:00",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.elyseemontmartre.com/fr/programmation/skinshape/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Skinshape",
+          "identity": "Skinshape project by William Dorey, Horus Records",
+          "confidence": "high",
+          "genres": [
+            "R&B / Soul / Funk",
+            "Rock / Indie / Punk",
+            "Reggae / Dub / Ska"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.elyseemontmartre.com/fr/programmation/skinshape/",
+              "type": "official_event_or_promoter",
+              "fact": "Exact venue states date, legal name matches Discogs artist, describes funk reggae and psychedelic rock."
+            },
+            {
+              "url": "https://www.discogs.com/artist/3395378",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Skinshape project by William Dorey, Horus Records"
+            },
+            {
+              "url": "https://www.discogs.com/master/1412719",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Life & Love; Hip Hop, Reggae, Funk/Soul, Folk World & Country, Trip Hop, Funk, Psychedelic."
+            },
+            {
+              "url": "https://www.elyseemontmartre.com/fr/programmation/skinshape/",
+              "type": "official_event",
+              "fact": "Exact event billing Skinshape, Élysée Montmartre, 2027-04-16. Venue states Skinshape is William Dorey, music roots in funk, reggae, psychedelic rock, African music and folk. Exact tour date."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "0a08501c79f84530",
+        "d": "2027-03-31",
+        "h": "Fujiya & Miyagi",
+        "v": "Point Éphémère",
+        "c": "Paris",
+        "st": "20:00",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.pointephemere.org/event/fujiya--miyagi-savent-reconnaitre-les-choses-qui-m",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Fujiya & Miyagi",
+          "identity": "Brighton Fujiya & Miyagi, David Best, Transparent Things",
+          "confidence": "high",
+          "genres": [
+            "Electronic",
+            "Rock / Indie / Punk",
+            "Pop"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.pointephemere.org/event/fujiya--miyagi-savent-reconnaitre-les-choses-qui-m",
+              "type": "official_event_or_promoter",
+              "fact": "Official venue describes kraut/electronic rock and art-pop; Apple concert listing corroborates date."
+            },
+            {
+              "url": "https://music.apple.com/us/concerts/ce.6fc8bd98-997d-4140-b460-4556b2731401",
+              "type": "independent_artist_or_label",
+              "fact": "Apple exact March 31 Point Éphémère date."
+            },
+            {
+              "url": "https://www.discogs.com/artist/50661",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: Brighton Fujiya & Miyagi, David Best, Transparent Things"
+            },
+            {
+              "url": "https://www.discogs.com/master/74819",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Transparent Things; Electronic, Rock, Indie Rock, Krautrock, Disco, Post Rock."
+            },
+            {
+              "url": "https://www.pointephemere.org/agenda",
+              "type": "official_event",
+              "fact": "Exact event billing Fujiya & Miyagi, Point Éphémère, 2027-03-31. Venue agenda exact March 31 Fujiya & Miyagi event labels Rock Kraut-Electronique."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "0f79a468ca6d301c",
+        "d": "2027-10-29",
+        "h": "Skáld",
+        "v": "Élysée Montmartre",
+        "c": "Paris",
+        "st": null,
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.elyseemontmartre.com/fr/programmation/skald/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Skáld",
+          "identity": "French nordic folk ensemble SKÁLD with old Norse vocals, Ørlǫg",
+          "confidence": "high",
+          "genres": [
+            "Folk / Country",
+            "World / Latin"
+          ],
+          "evidence": [
+            {
+              "url": "https://www.elyseemontmartre.com/fr/programmation/skald/",
+              "type": "official_event_or_promoter",
+              "fact": "Venue 29 Oct identifies French group, Nordic folk/world music and exact album Ørlǫg."
+            },
+            {
+              "url": "https://www.discogs.com/artist/6954786",
+              "type": "discogs_cc0_artist_20261201",
+              "fact": "Independently verified artist identity: French nordic folk ensemble SKÁLD with old Norse vocals, Ørlǫg"
+            },
+            {
+              "url": "https://www.discogs.com/master/4369338",
+              "type": "discogs_cc0_master_20261201",
+              "fact": "Verified official CC0 2026-12-01 dump linked master Ørlǫg; Rock, Folk Metal; exact album corroborates identity; venue specific folk/world labels used."
+            },
+            {
+              "url": "https://www.elyseemontmartre.com/en/event/skald/",
+              "type": "official_event",
+              "fact": "Exact event billing Skáld, Élysée Montmartre, 2027-10-29. Venue describes French Nordic folk group at intersection of folk and world music, exact Oct 29 show."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "i": "1d2f35799ca1194b",
+        "d": "2027-04-16",
+        "h": "Foreigner",
+        "v": "L'Olympia Bruno Coquatrix",
+        "c": "Paris",
+        "st": null,
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.olympiahall.com/en/upcoming-events/foreigner/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Foreigner",
+          "identity": "Foreigner founded 1976 by Mick Jones and Ian McDonald",
+          "genres": [
+            "Metal / Hard Rock",
+            "Rock / Indie / Punk"
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "url": "https://www.olympiahall.com/en/upcoming-events/foreigner/",
+              "type": "official_event_crossgenre",
+              "fact": "Foreigner founded 1976 by Mick Jones and Ian McDonald; exact 16 April 2027 unplugged retrospective. Venue describes repertoire crossing rock/pop/hard rock and classifies hard rock; promoter classifies rock. Both retained raw source categories supported."
+            },
+            {
+              "url": "https://www.gdp.fr/fr/artistes/foreigner",
+              "type": "independent_promoter_event",
+              "fact": "Independent booking/promoter evidence corroborates exact artist and event, including source labels."
+            },
+            {
+              "url": "https://music.apple.com/artist/564219",
+              "type": "electric_eye_verified_profile_identity",
+              "fact": "Same original New York band and official repertoire confirmed by Olympia. Verified Electric Eye artist profile anchor; identity only."
+            }
+          ],
+          "profile_key": "foreigner"
+        }
+      ],
+      "reconcile_raw": {
+        "genre": "Rock",
+        "evidence": [
+          {
+            "raw": "Rock",
+            "source": "Gérard Drouot Productions"
+          },
+          {
+            "raw": "Metal / Hard Rock",
+            "source": "L’Olympia Bruno Coquatrix"
+          }
+        ],
+        "reason": "Foreigner founded 1976 by Mick Jones and Ian McDonald; exact 16 April 2027 unplugged retrospective. Venue describes repertoire crossing rock/pop/hard rock and classifies hard rock; promoter classifies rock. Both retained raw source categories supported."
+      }
+    },
+    {
+      "bill": {
+        "i": "e1779123349be276",
+        "d": "2027-11-06",
+        "h": "Fantastic Negrito",
+        "v": "La Cigale",
+        "c": "Paris",
+        "st": "19:30",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://lacigale.fr/evenements/fantastic-negrito-2/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Fantastic Negrito",
+          "identity": "Fantastic Negrito, Son of a Broken Man artist",
+          "genres": [
+            "Jazz / Blues",
+            "R&B / Soul / Funk"
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "url": "https://lacigale.fr/evenements/fantastic-negrito-2/",
+              "type": "official_event_crossgenre",
+              "fact": "Fantastic Negrito, Son of a Broken Man artist; exact 6 November 2027 date and venue. Venue explicitly describes blues, rock and soul; promoter confirms contemporary blues and funk/soul. Published raw blues and soul labels jointly support exact retained buckets."
+            },
+            {
+              "url": "https://www.gdp.fr/fr/catalogue/fantastic-negrito-paris-2027-11-06",
+              "type": "independent_promoter_event",
+              "fact": "Independent booking/promoter evidence corroborates exact artist and event, including source labels."
+            },
+            {
+              "url": "https://music.apple.com/artist/720222195",
+              "type": "electric_eye_verified_profile_identity",
+              "fact": "Same Son of a Broken Man catalogue and band official tour confirms La Cigale. Verified Electric Eye artist profile anchor; identity only."
+            }
+          ],
+          "profile_key": "fantastic-negrito"
+        }
+      ],
+      "reconcile_raw": {
+        "genre": "Blues",
+        "evidence": [
+          {
+            "raw": "Blues",
+            "source": "Gérard Drouot Productions"
+          },
+          {
+            "raw": "soul",
+            "source": "La Cigale"
+          }
+        ],
+        "reason": "Fantastic Negrito, Son of a Broken Man artist; exact 6 November 2027 date and venue. Venue explicitly describes blues, rock and soul; promoter confirms contemporary blues and funk/soul. Published raw blues and soul labels jointly support exact retained buckets."
+      }
+    },
+    {
+      "bill": {
+        "i": "21f42b590ab6c052",
+        "d": "2027-02-12",
+        "h": "Dominic Fike",
+        "v": "L'Olympia Bruno Coquatrix",
+        "c": "Paris",
+        "st": null,
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.olympiahall.com/en/upcoming-events/dominic-fike/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Dominic Fike",
+          "identity": "Dominic Fike, Sunburn and 14 Minutes artist",
+          "genres": [
+            "Rock / Indie / Punk",
+            "Pop"
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "url": "https://www.olympiahall.com/en/upcoming-events/dominic-fike/",
+              "type": "official_event_crossgenre",
+              "fact": "Dominic Fike, Sunburn and 14 Minutes artist; exact 12 February 2027 event. Venue classifies as pop and describes genre-crossing rock/hip-hop music and Alternative Songs success; promoter classifies Alternative and Indie. Both retained raw labels supported."
+            },
+            {
+              "url": "https://www.ticketmaster.fr/fr/manifestation/comedy-tragedy-parody-dominic-fike-billet/idmanif/675749",
+              "type": "independent_promoter_event",
+              "fact": "Independent booking/promoter evidence corroborates exact artist and event, including source labels."
+            }
+          ]
+        }
+      ],
+      "reconcile_raw": {
+        "genre": "Alternative and Indie",
+        "evidence": [
+          {
+            "raw": "Alternative and Indie",
+            "source": "Live Nation"
+          },
+          {
+            "raw": "Pop",
+            "source": "L’Olympia Bruno Coquatrix"
+          }
+        ],
+        "reason": "Dominic Fike, Sunburn and 14 Minutes artist; exact 12 February 2027 event. Venue classifies as pop and describes genre-crossing rock/hip-hop music and Alternative Songs success; promoter classifies Alternative and Indie. Both retained raw labels supported."
+      }
+    },
+    {
+      "bill": {
+        "i": "7298922fe6821ae7",
+        "d": "2027-02-25",
+        "h": "Marshall Gilmour Webbs",
+        "v": "Café de la Danse",
+        "c": "Paris",
+        "st": "20:00",
+        "o": [],
+        "f": false
+      },
+      "event_source": "https://www.cafedeladanse.com/event/marshall-gilmour-webbs/",
+      "review_date": "2027-01-01",
+      "artists": [
+        {
+          "artist": "Marshall Gilmour Webbs",
+          "identity": "Marshall Gilmour Webbs actual collective of Louise Marshall, Romany Gilmour and Hattie & Charley Webb",
+          "genres": [
+            "Folk / Country",
+            "Pop",
+            "Rock / Indie / Punk"
+          ],
+          "confidence": "high",
+          "evidence": [
+            {
+              "url": "https://www.cafedeladanse.com/event/marshall-gilmour-webbs/",
+              "type": "official_event_crossgenre",
+              "fact": "Marshall Gilmour Webbs actual collective of Louise Marshall, Romany Gilmour and Hattie & Charley Webb; venue 25 February 2027 explicitly labels folk and pop, promoter rock, ensemble repertoire and lineup identical. All three raw buckets apply to same verified ensemble, not conflated individual artists."
+            },
+            {
+              "url": "https://www.gdp.fr/fr/artistes/marshall-gilmour-webbs",
+              "type": "independent_promoter_event",
+              "fact": "Independent booking/promoter evidence corroborates exact artist and event, including source labels."
+            }
+          ]
+        }
+      ],
+      "reconcile_raw": {
+        "genre": "Folk, Pop",
+        "evidence": [
+          {
+            "raw": "Folk, Pop",
+            "source": "Café de la Danse"
+          },
+          {
+            "raw": "Rock",
+            "source": "Gérard Drouot Productions"
+          }
+        ],
+        "reason": "Marshall Gilmour Webbs actual collective of Louise Marshall, Romany Gilmour and Hattie & Charley Webb; venue 25 February 2027 explicitly labels folk and pop, promoter rock, ensemble repertoire and lineup identical. All three raw buckets apply to same verified ensemble, not conflated individual artists."
+      }
+    },
+    {
+      "bill": {
         "i": "ee83ca676df435ef",
         "d": "2027-02-13",
         "h": "Ocarina Of Time",
@@ -14561,44 +16020,6 @@
             }
           ],
           "scope": "event_programme",
-          "confidence": "high"
-        }
-      ]
-    },
-    {
-      "bill": {
-        "i": "18c434367b84cce2",
-        "d": "2027-10-16",
-        "h": "Peter Cincotti",
-        "v": "Casino de Paris",
-        "c": "Paris",
-        "st": "20:00",
-        "o": [],
-        "f": false
-      },
-      "event_source": "https://www.casinodeparis.fr/fr/Peter-Cincotti-En-Concert-16-Octobre-2027-Billetterie-Paris",
-      "review_date": "2027-01-01",
-      "artists": [
-        {
-          "artist": "Peter Cincotti",
-          "identity": "Peter Cincotti, New York singer-songwriter/pianist In Color album presentation",
-          "genres": [
-            "Pop",
-            "Jazz / Blues",
-            "R&B / Soul / Funk"
-          ],
-          "evidence": [
-            {
-              "url": "https://www.casinodeparis.fr/fr/Peter-Cincotti-En-Concert-16-Octobre-2027-Billetterie-Paris",
-              "type": "official_event",
-              "fact": "Official source confirms Peter Cincotti at Casino de Paris 2027-10-16. Casino exact concert In Color programme; individual official artist site confirms exact three-part album and explicit pop, jazz and soul sound."
-            },
-            {
-              "url": "https://www.petercincotti.com/",
-              "type": "official_artist",
-              "fact": "Artist official biography explicitly identifies pop, jazz, soul and latest In Color project."
-            }
-          ],
           "confidence": "high"
         }
       ]
@@ -15452,39 +16873,6 @@
     },
     {
       "bill": {
-        "i": "5e26051bf2f518ec",
-        "d": "2027-01-27",
-        "h": "Jaubi",
-        "v": "La Dynamo",
-        "c": "Pantin",
-        "st": "20:00",
-        "o": [],
-        "f": false
-      },
-      "event_source": "https://dice.fm/event/6b1bc135ac715700019735e9",
-      "review_date": "2027-01-01",
-      "artists": [
-        {
-          "artist": "Jaubi",
-          "identity": "Jaubi",
-          "genres": [
-            "Jazz / Blues",
-            "Experimental / Avant-Garde",
-            "World / Latin"
-          ],
-          "evidence": [
-            {
-              "url": "https://www.banlieuesbleues.org/dynamo/evenement/5778/2027-01-27-2000-dynamo-jaubi/",
-              "type": "official_event",
-              "fact": "Exact event billing Jaubi, La Dynamo, 2027-01-27. Venue identifies experimental Lahore ensemble integrating Hindustani classical tradition and spiritual jazz."
-            }
-          ],
-          "confidence": "high"
-        }
-      ]
-    },
-    {
-      "bill": {
         "i": "0fb7e7c626ceaead",
         "d": "2027-02-11",
         "h": "Marsa invite Climène Zarkan + iYa Voy!",
@@ -15967,38 +17355,6 @@
     },
     {
       "bill": {
-        "i": "0a08501c79f84530",
-        "d": "2027-03-31",
-        "h": "Fujiya & Miyagi",
-        "v": "Point Éphémère",
-        "c": "Paris",
-        "st": "20:00",
-        "o": [],
-        "f": false
-      },
-      "event_source": "https://link.dice.fm/Ef3e7d267b54",
-      "review_date": "2027-01-01",
-      "artists": [
-        {
-          "artist": "Fujiya & Miyagi",
-          "identity": "Fujiya & Miyagi",
-          "genres": [
-            "Rock / Indie / Punk",
-            "Electronic"
-          ],
-          "evidence": [
-            {
-              "url": "https://www.pointephemere.org/agenda",
-              "type": "official_event",
-              "fact": "Exact event billing Fujiya & Miyagi, Point Éphémère, 2027-03-31. Venue agenda exact March 31 Fujiya & Miyagi event labels Rock Kraut-Electronique."
-            }
-          ],
-          "confidence": "high"
-        }
-      ]
-    },
-    {
-      "bill": {
         "i": "a04d00fb7ff5ee3c",
         "d": "2027-05-27",
         "h": "Hey Hey My My + Retriever",
@@ -16152,105 +17508,6 @@
           ],
           "confidence": "high",
           "scope": "event_programme"
-        }
-      ]
-    },
-    {
-      "bill": {
-        "i": "4098c546b33e61c1",
-        "d": "2027-04-16",
-        "h": "Skinshape",
-        "v": "Élysée Montmartre",
-        "c": "Paris",
-        "st": "19:00",
-        "o": [],
-        "f": false
-      },
-      "event_source": "https://www.elyseemontmartre.com/fr/programmation/skinshape/",
-      "review_date": "2027-01-01",
-      "artists": [
-        {
-          "artist": "Skinshape",
-          "identity": "Skinshape, William Dorey",
-          "genres": [
-            "R&B / Soul / Funk",
-            "Rock / Indie / Punk",
-            "World / Latin",
-            "Folk / Country",
-            "Reggae / Dub / Ska"
-          ],
-          "evidence": [
-            {
-              "url": "https://www.elyseemontmartre.com/fr/programmation/skinshape/",
-              "type": "official_event",
-              "fact": "Exact event billing Skinshape, Élysée Montmartre, 2027-04-16. Venue states Skinshape is William Dorey, music roots in funk, reggae, psychedelic rock, African music and folk. Exact tour date."
-            }
-          ],
-          "confidence": "high"
-        }
-      ]
-    },
-    {
-      "bill": {
-        "i": "2b7fec8bcf9fc5b9",
-        "d": "2027-04-29",
-        "h": "Chance The Rapper",
-        "v": "Élysée Montmartre",
-        "c": "Paris",
-        "st": "20:00",
-        "o": [],
-        "f": false
-      },
-      "event_source": "https://www.elyseemontmartre.com/fr/programmation/chance-the-rapper/",
-      "review_date": "2027-01-01",
-      "artists": [
-        {
-          "artist": "Chance The Rapper",
-          "identity": "Chance The Rapper",
-          "genres": [
-            "Hip-hop / Rap",
-            "R&B / Soul / Funk"
-          ],
-          "evidence": [
-            {
-              "url": "https://www.elyseemontmartre.com/en/event/chance-the-rapper/",
-              "type": "official_event",
-              "fact": "Exact event billing Chance The Rapper, Élysée Montmartre, 2027-04-29. Venue describes Chance the Rapper music as hip-hop, gospel and soul; exact Paris date."
-            }
-          ],
-          "confidence": "high"
-        }
-      ]
-    },
-    {
-      "bill": {
-        "i": "0f79a468ca6d301c",
-        "d": "2027-10-29",
-        "h": "Skáld",
-        "v": "Élysée Montmartre",
-        "c": "Paris",
-        "st": null,
-        "o": [],
-        "f": false
-      },
-      "event_source": "https://www.elyseemontmartre.com/fr/programmation/skald/",
-      "review_date": "2027-01-01",
-      "artists": [
-        {
-          "artist": "Skáld",
-          "identity": "Skáld",
-          "genres": [
-            "Folk / Country",
-            "World / Latin"
-          ],
-          "evidence": [
-            {
-              "url": "https://www.elyseemontmartre.com/en/event/skald/",
-              "type": "official_event",
-              "fact": "Exact event billing Skáld, Élysée Montmartre, 2027-10-29. Venue describes French Nordic folk group at intersection of folk and world music, exact Oct 29 show."
-            }
-          ],
-          "confidence": "high"
         }
       ]
     },
