@@ -24883,7 +24883,19 @@
     },
     "kelly-hansen": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://ultimateclassicrock.com/foreigner-kelly-hansen-diary/",
+            "https://www.electriceyerock.com/2026/10/the-dead-daisies-recruit-kelly-hansen.html",
+            "https://www.instagram.com/kellyhansenrocks/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/kellyhansenrocks/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Kelly Hansen"
     },
     "kelly-shaefer": {
@@ -47898,7 +47910,20 @@
     },
     "the-mentors": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.rockhard.de/news/mentors-eric-carlson-verstorben",
+            "https://www.facebook.com/thementorsband/posts/590595027040881",
+            "https://www.metalsucks.net/2024/12/31/founding-member-eric-sickie-wifebeater-carlson-of-the-mentors-dies-at-66/",
+            "https://www.electriceyerock.com/2023/12/the-mentors-le-klub-paris-december-12th.html"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/thementorsband",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "The Mentors"
     },
     "the-mission": {

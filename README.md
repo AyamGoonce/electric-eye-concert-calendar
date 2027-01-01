@@ -5,12 +5,12 @@ Indexed artists: **936**
 | Link | Verified/corroborated |
 |---|---:|
 | website | 651 |
-| facebook | 620 |
-| instagram | 572 |
+| facebook | 621 |
+| instagram | 573 |
 | appleMusic | 729 |
 | youtube | 527 |
 
-Artists with at least one link: **888**
+Artists with at least one link: **890**
 Corroborated MusicBrainz identities: **376**
 
 ## Identity resolution
@@ -24,7 +24,7 @@ Corroborated MusicBrainz identities: **376**
 
 ## Resolved artists
 
-**888** artists with at least one verified link; **371** with all five.
+**890** artists with at least one verified link; **371** with all five.
 Most complete profiles first; missing links are shown as —.
 
 | Artist | Links | Website | Facebook | Instagram | Apple Music | YouTube |
@@ -829,6 +829,7 @@ Most complete profiles first; missing links are shown as —.
 | [Josie](https://archive.electriceyerock.com/artist/josie/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1693398848?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Justin Robinson](https://archive.electriceyerock.com/artist/justin-robinson/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1457130373?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Justyna Kelley](https://archive.electriceyerock.com/artist/justyna-kelley/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/352097941?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Kelly Hansen](https://archive.electriceyerock.com/artist/kelly-hansen/) | 1/5 | — | — | [Instagram](https://www.instagram.com/kellyhansenrocks/) | — | — |
 | [Kelly Shaefer](https://archive.electriceyerock.com/artist/kelly-shaefer/) | 1/5 | — | — | [Instagram](https://www.instagram.com/kellyshaefer/) | — | — |
 | [Kiefer Sutherland](https://archive.electriceyerock.com/artist/kiefer-sutherland/) | 1/5 | — | — | — | — | [YouTube](https://www.youtube.com/channel/UCCJKGx_qdKOnEMAs5wgE_Ag) |
 | [Killer Kin](https://archive.electriceyerock.com/artist/killer-kin/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1496546441?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
@@ -902,6 +903,7 @@ Most complete profiles first; missing links are shown as —.
 | [The Honnet Brothers](https://archive.electriceyerock.com/artist/the-honnet-brothers/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1796380226?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [The Ladyboys](https://archive.electriceyerock.com/artist/the-ladyboys/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1849854224?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [The Lowland Brothers](https://archive.electriceyerock.com/artist/the-lowland-brothers/) | 1/5 | [Website](https://lowlandbrothersband.bandcamp.com/) | — | — | — | — |
+| [The Mentors](https://archive.electriceyerock.com/artist/the-mentors/) | 1/5 | — | [Facebook](https://www.facebook.com/thementorsband) | — | — | — |
 | [The SatchVai Band](https://archive.electriceyerock.com/artist/the-satchvai-band/) | 1/5 | [Website](https://satchvaiband.com/) | — | — | — | — |
 | [The Soledad Brothers](https://archive.electriceyerock.com/artist/the-soledad-brothers/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/13134963?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Tommy Henriksen](https://archive.electriceyerock.com/artist/tommy-henriksen/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/31795812?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
@@ -1190,7 +1192,7 @@ Most complete profiles first; missing links are shown as —.
 | Katie Henry | facebook, instagram, youtube |  |  |
 | Keefus Ciancia | facebook, instagram |  |  |
 | Keith Richards | instagram |  |  |
-| Kelly Hansen | website, facebook, instagram, appleMusic, youtube |  |  |
+| Kelly Hansen | website, facebook, appleMusic, youtube |  |  |
 | Kelly Shaefer | website, facebook, appleMusic, youtube |  |  |
 | Kenny Mason | facebook, instagram, appleMusic |  |  |
 | Khamari | website, facebook, instagram |  |  |
@@ -1423,7 +1425,7 @@ Most complete profiles first; missing links are shown as —.
 | The Lumineers | website, instagram |  |  |
 | The Mastersons | appleMusic, youtube |  |  |
 | The Melvins | website |  |  |
-| The Mentors | website, facebook, instagram, appleMusic, youtube |  |  |
+| The Mentors | website, instagram, appleMusic, youtube |  |  |
 | The Mission | website, instagram, youtube |  |  |
 | The Musical Box | instagram, appleMusic, youtube |  |  |
 | The National | youtube |  |  |
