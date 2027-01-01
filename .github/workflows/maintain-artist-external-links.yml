@@ -12,6 +12,8 @@ on:
     paths:
       - ".github/workflows/maintain-artist-external-links.yml"
       - "scripts/artist_enrichment_maintenance.py"
+      - "scripts/artist_official_site_profiles.py"
+      - "tests/test_artist_official_site_profiles.py"
       - "tests/test_artist_enrichment_maintenance.py"
 
 permissions:
@@ -41,6 +43,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_artist_wikidata_exact_ids.py'
           python -m unittest discover -s tests -p 'test_artist_wikidata_site_crossrefs.py'
           python -m unittest discover -s tests -p 'test_artist_enrichment_maintenance.py'
+          python -m unittest discover -s tests -p 'test_artist_official_site_profiles.py'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: gh-pages
@@ -75,12 +78,13 @@ jobs:
           python -m scripts.artist_enrichment_maintenance \
             --registry registry/artist-links.json --index published/proof/artist-index.json \
             --cache-dir maintenance-cache --typed-audit maintenance-cache/audit/audit.json \
-            --output candidate --max-ids 60 --max-sites 24
+            --output candidate --max-ids 60 --max-sites 24 --max-official 12
           git -C registry rev-parse HEAD > candidate/base-sha
           git -C published rev-parse HEAD > candidate/index-sha
           cat candidate/stats.json >> "$GITHUB_STEP_SUMMARY"
           test -s candidate/quality-audit.json
           test -s candidate/additions.json
+          test -s candidate/review-queue.json
       - uses: actions/cache/save@v4
         with:
           path: maintenance-cache
@@ -120,11 +124,11 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          from scripts.artist_enrichment_maintenance import preserve
+          from scripts.artist_enrichment_maintenance import preserve, AUTO_SOURCES
           from scripts.artist_external_links import report
           old = json.load(open("registry/artist-links.json"))
           new = json.load(open("candidate/artist-links.json"))
-          preserve(old, new, {"Wikidata", "MusicBrainz CC0 core snapshot"})
+          preserve(old, new, AUTO_SOURCES)
           assert Path("candidate/README.md").read_text() == report(new)
           assert "at=1010lScn" in report(new)
           PY

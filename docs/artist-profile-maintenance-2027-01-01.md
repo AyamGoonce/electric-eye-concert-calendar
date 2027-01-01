@@ -29,3 +29,24 @@ then enable recurring maintenance under the same lock only after validation.
 Remaining work: direct official-page outbound discovery with explicit identity
 proof and permitted access; Discogs exact release candidate integration; unresolved
 identity graph review; fresh link health/ownership checks.
+
+## First hosted verification and ownership hardening
+- Reviewed batch 53143264450 succeeded. Recounted immutable live registry:
+  873/936 linked, 349 complete, 3,051 URLs. All 16 proposals present, none
+  overwritten or lost. Current reviewed batch includes four exact Apple IDs.
+- Preview run 53143610802 succeeded (artifact 18401844849): 60 identifier lookups,
+  24 exact official URL lookups, 1 candidate (Bones / TeamSESH Facebook). The
+  candidate is **rejected** because the overnight audit had explicitly deferred
+  the collective account. No maintenance write happened.
+- Added durable per-slot review holds for documented mixed Apple catalogues,
+  collective accounts and insufficiently owned channels/sites. Single-provider
+  proposals are now audit/review candidates only; automatic publication requires
+  exact agreement between Wikidata and cached typed relationships, or direct
+  artist-specific structured sameAs on the independently verified unique root
+  artist website. Conflicts or globally shared URLs remain queued.
+- Official website metadata discovery reads only public, permitted typed
+  JSON-LD, no social platform requests/crawling, no redirects, no private
+  network destinations (DNS pinned with verified TLS), bounded response and
+  request budget, robots checked, persistent cache. No website text retained.
+- 38 local tests passed, including ownership/hold, robots and private-network
+  guards. Second hosted preview must be inspected before unattended publication.

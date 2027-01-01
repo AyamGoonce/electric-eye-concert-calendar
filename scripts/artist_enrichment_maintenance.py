@@ -16,11 +16,25 @@ from pathlib import Path
 
 from scripts import artist_wikidata_exact_ids as exact
 from scripts import artist_wikidata_site_crossrefs as site
-from scripts.artist_external_links import PLATFORMS, report, validate_registry
+from scripts import artist_official_site_profiles as official
+from scripts.artist_external_links import PLATFORMS, entry_link, report, validate_registry
 from scripts.artist_musicbrainz_core import audit_candidates, enrich
 from scripts.artist_wikidata_crossrefs import link_key
 
 SNAPSHOT = '20261230-002619'
+AUTO_SOURCES = {'Verified official website structured profiles', 'Wikidata and MusicBrainz CC0 agreement'}
+# Durable review holds, not blanket artist exclusions. An explicit editor-reviewed
+# override can resolve these only after new evidence. See 2027-01-01 backfill report.
+HOLDS = {
+    ('bones','facebook'): 'TeamSESH shared collective account',
+    ('bones','youtube'): 'TeamSESH shared collective account',
+    ('clint-eastwood','youtube'): 'No independently verified artist channel',
+    ('fish','appleMusic'): 'Contaminated Apple catalogue',
+    ('ennio-morricone','website'): 'Potentially non-official site',
+    ('peter-buck','appleMusic'): 'Mixed or conflicting catalogue',
+    ('nick-mason','appleMusic'): 'Mixed or conflicting catalogue',
+    ('the-mentors','appleMusic'): 'Mixed or conflicting catalogue',
+}
 
 
 def signature(record):
@@ -146,13 +160,59 @@ def typed_incremental(registry, index, state, candidates):
     return preserve(registry, result, {'MusicBrainz CC0 core snapshot'}), next_state, dict(stats)
 
 
-def run(base, index, cache_dir, output, *, max_ids=60, max_sites=24, cached_only=False, audit=None):
+def combine(base, wikidata, typed, website):
+    """Only direct structured ownership or two independent provider families
+    agreeing on a URL may auto-publish. Single-provider matches remain review
+    candidates. Distinct conflicting candidate URLs are always deferred.
+    """
+    proposals = defaultdict(list)
+    for family, candidate in [('wikidata', wikidata), ('typed', typed), ('official', website)]:
+        for slug, record in candidate['artists'].items():
+            for platform, item in record['links'].items():
+                if platform not in base['artists'][slug]['links']:
+                    proposals[slug, platform].append((family,item))
+    result = deepcopy(base)
+    owners = defaultdict(set)
+    for slug, r in base['artists'].items():
+        for p,v in r['links'].items():
+            owners[link_key(p,v['url'])].add(slug)
+        if aid := r.get('anchors',{}).get('apple'):
+            owners['appleMusic',aid].add(slug)
+    for (slug,p), items in proposals.items():
+        for _, item in items:
+            owners[link_key(p,item['url'])].add(slug)
+    review = []
+    for (slug,p), items in sorted(proposals.items()):
+        keys = {link_key(p,v['url']) for _,v in items}
+        families = {f for f,_ in items}
+        status = 'review_single_provider'
+        if hold := HOLDS.get((slug,p)):
+            status = 'review_hold: ' + hold
+        elif len(keys) != 1:
+            status = 'review_conflicting_candidates'
+        elif owners[next(iter(keys))] != {slug}:
+            status = 'review_shared_owner'
+        elif 'official' in families:
+            result['artists'][slug]['links'][p] = next(v for f,v in items if f=='official')
+            status = 'auto_verified_official'
+        elif {'wikidata','typed'} <= families:
+            evidence = list(dict.fromkeys(e for _,v in items for e in v['evidence']))
+            result['artists'][slug]['links'][p] = entry_link(
+                items[0][1]['url'],'Wikidata and MusicBrainz CC0 agreement',evidence)
+            status = 'auto_dual_source'
+        review.append({'slug':slug,'name':base['artists'][slug]['name'],'platform':p,'status':status,
+                       'proposals':[{'family':f,**v} for f,v in items]})
+    return preserve(base,result,AUTO_SOURCES),review
+
+
+def run(base, index, cache_dir, output, *, max_ids=60, max_sites=24, max_official=12, cached_only=False, audit=None):
     base = validate_registry(base)
     cache_dir.mkdir(parents=True, exist_ok=True)
     output.mkdir(parents=True, exist_ok=True)
     exact_path = cache_dir / 'exact.json'
     site_path = cache_dir / 'site.json'
     state_path = cache_dir / 'state.json'
+    official_path = cache_dir / 'official.json'
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
     ids_cache = exact.load_cache(exact_path)
     plans, selection = exact.plan(base, index)
@@ -175,9 +235,13 @@ def run(base, index, cache_dir, output, *, max_ids=60, max_sites=24, cached_only
     preserve(first, second, {'Wikidata'})
     exact.write_json(site_path, sites_cache)
     candidates = audit_candidates(audit) if audit and audit.is_file() else None
-    final, signatures, typed_stats = typed_incremental(second, index, state, candidates)
-    # A cached audit could only add links; check the whole merged result again.
-    preserve(base, final, {'Wikidata', 'MusicBrainz CC0 core snapshot'})
+    typed, signatures, typed_stats = typed_incremental(base, index, state, candidates)
+    official_cache = json.loads(official_path.read_text()) if official_path.exists() else {}
+    official_plans = official.select(base,index)
+    official_lookup = {} if cached_only else official.collect(official_plans,official_cache,official_path,max_sites=max_official)
+    official_result, official_stats = official.apply(base,official_plans,official_cache)
+    exact.write_json(official_path,official_cache)
+    final, review = combine(base,second,typed,official_result)
     exact.write_json(state_path, {'typed_signatures': signatures})
     added = []
     for slug, row in final['artists'].items():
@@ -190,10 +254,11 @@ def run(base, index, cache_dir, output, *, max_ids=60, max_sites=24, cached_only
              'added_links': len(added), 'existing_links_changed': 0,
              'exact': {**selection, **looked, **first_stats},
              'site': {'eligible': len(site_plans), **site_lookup, **site_stats},
-             'typed': typed_stats, 'shared_existing': len(before['shared']),
+             'typed': typed_stats, 'official': {'eligible':len(official_plans), **official_lookup, **official_stats},
+             'review_outcomes': dict(Counter(r['status'] for r in review)), 'shared_existing': len(before['shared']),
              'conflicts_existing': len(before['conflicts'])}
     for filename, value in [('artist-links.json', final), ('stats.json', stats), ('additions.json', added),
-                            ('quality-audit.json', after), ('exact-outcomes.json', first_outcomes),
+                            ('quality-audit.json', after), ('review-queue.json', review), ('exact-outcomes.json', first_outcomes),
                             ('site-outcomes.json', site_outcomes)]:
         exact.write_json(output / filename, value)
     (output / 'README.md').write_text(report(final))
@@ -208,12 +273,13 @@ def main():
     p.add_argument('--typed-audit', type=Path)
     p.add_argument('--max-ids', type=int, default=60)
     p.add_argument('--max-sites', type=int, default=24)
+    p.add_argument('--max-official', type=int, default=12)
     p.add_argument('--cached-only', action='store_true')
     a = p.parse_args()
-    if not 0 <= a.max_ids <= 120 or not 0 <= a.max_sites <= 48:
+    if not 0 <= a.max_ids <= 120 or not 0 <= a.max_sites <= 48 or not 0 <= a.max_official <= 24:
         p.error('Lookup budget out of range')
     run(json.loads(a.registry.read_text()), json.loads(a.index.read_text()), a.cache_dir, a.output,
-        max_ids=a.max_ids, max_sites=a.max_sites, cached_only=a.cached_only, audit=a.typed_audit)
+        max_ids=a.max_ids, max_sites=a.max_sites, max_official=a.max_official, cached_only=a.cached_only, audit=a.typed_audit)
     (a.output / 'registry.sha256').write_text(hashlib.sha256(a.registry.read_bytes()).hexdigest() + '\n')
 
 
