@@ -403,3 +403,22 @@ test('DOM linking applies the correct policy per section without changing stored
     if(board===12)assert.deepEqual(node.replacement.filter(x=>x.tag==='a').map(x=>x.href),[route('eyehategod')]);
   }
 });
+
+test('reverse title matching shares structured music rules without a blanket common-word exemption',()=>{
+  const m=makeMatcher({artists:[
+    rec('GA-20','ga-20'),rec('The Black Crowes','the-black-crowes'),
+    rec('The Tedeschi Trucks Band','the-tedeschi-trucks-band',{aliases:['Tedeschi Trucks Band']}),
+    rec('Iron Maiden','iron-maiden'),rec('Deicide','deicide'),rec('Fish','fish'),rec('Bread','bread'),
+    rec('Queensrÿche','queensryche'),rec('New Morning','new-morning')
+  ]});
+  const names=s=>m.matchThreadTitle(s).map(x=>x.slug);
+  assert.deepEqual(names('GA-20 @ New Morning, Paris - October 30, 2026'),['ga-20']);
+  assert.deepEqual(names('GA-20 @ New Morning, Paris 2026-10-30'),['ga-20']);
+  assert.deepEqual(names('The Black Crowes + Tedeschi Trucks Band + Whiskey Myers @ Hollywood Bowl 2026-08-17'),['the-black-crowes','the-tedeschi-trucks-band']);
+  assert.deepEqual(names('Iron Maiden / Deicide'),['iron-maiden','deicide']);
+  assert.deepEqual(names('Fish and Bread'),[]);
+  assert.deepEqual(names('Fish @ market'),[]);
+  assert.deepEqual(names('GA-20 @ New Morning - February 31, 2026'),[]);
+  assert.deepEqual(names('Queensrÿche'),['queensryche']);
+  assert.deepEqual(names('The French Hellfest in June'),[]);
+});
