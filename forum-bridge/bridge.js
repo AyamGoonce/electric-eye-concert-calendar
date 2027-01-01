@@ -3,7 +3,8 @@
   'use strict';
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
-  else root.ElectricEyeForumBridge = api;
+  if (typeof window !== 'undefined') window.ElectricEyeForumBridge = api;
+  else if (typeof module !== 'object' || !module.exports) root.ElectricEyeForumBridge = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const fold = s => String(s).normalize('NFC').toLocaleLowerCase('en-US');
@@ -63,7 +64,7 @@
           // Context must be local and explicit, not just a generic music board.
           const before = text.slice(Math.max(0,start-48), start);
           const after = text.slice(end,end+48);
-          if (!/\b(?:the band|the artist|the singer|the musician|album by|record by|concert by|song by|music by)\s+$/iu.test(before) &&
+          if (!/\b(?:the band|the artist|the singer|the musician|album by|record by|concert by|song by|music by|(?:metal|rock|punk|jazz|blues|pop|country|folk|funk|soul|reggae|hip hop)\s+(?:band|pioneers|group|act|singer|musician))\s+$/iu.test(before) &&
               !/^\s*(?:['’]s\s+)?(?:new\s+|latest\s+|debut\s+)?(?:album|discography|concert|tour|setlist|records)\b/iu.test(after)) continue;
           // Common words must also retain at least one uppercase letter.
           if (hit[0] === hit[0].toLocaleLowerCase('en-US')) continue;
@@ -77,7 +78,7 @@
   function isMusicThread(doc) {
     if (!doc.location || !/^\/thread\/\d+(?:\/|$)/.test(doc.location.pathname)) return false;
     return [...doc.querySelectorAll('#navigation-tree a, .nav-tree a')].some(a=>{
-      try {const u=new URL(a.href,doc.location.href);return u.hostname==='electriceye.freeforums.net' && /^\/board\/(?:11|4)(?:\/|$)/.test(u.pathname);} catch (_) {return false;}
+      try {if (a.closest('.nav-tree-menu')) return false; const u=new URL(a.href,doc.location.href);return u.hostname==='electriceye.freeforums.net' && /^\/board\/(?:11|4)(?:\/|$)/.test(u.pathname);} catch (_) {return false;}
     });
   }
   function linkMessages(doc, matcher, artistUrl, options = {}) {
