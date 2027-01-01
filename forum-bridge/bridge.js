@@ -13,7 +13,7 @@
   const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   const ambiguous = new Set(['the answer','the darkness','the gathering','the mission','the residents','the sirens','the subways','the horrors','the vaccines','the warning','the smile','the damned','the dip','the the','the divine comedy','the musical box','the last in line','the pretty reckless','white lion','black keys','the black keys','the band','the who','fish','bread','yes','live','kiss','tool','europe','asia','boston','journey','genesis','go','conversation','the cult','the police','the cars','the doors','the cure','the clash','the fall','the dead','the national']);
   const reviewedDistinctive = new Set(['metallica','megadeth','motorhead','motörhead','rammstein','sepultura','opeth','aerosmith','soundgarden','radiohead']);
-  // Explicitly reviewed forum-only distinctive spelling; RSS policy is unchanged.
+  // Explicitly reviewed distinctive spelling for forum posts and contextual titles.
   const reviewedPostDistinctive=new Set(['queensrÿche','eyehategod','helloween']);
   // Single words default to explicit context; only reviewed distinctive names bypass it.
   function needsContext(name, artist) {
@@ -46,7 +46,7 @@
         bySlug.set(artist.slug, {name, slug: artist.slug, canonicalName: artist.canonicalName, ambiguityClass: artist.ambiguityClass, contextual: old ? old.contextual && required : required});
       }
     }
-    // Post-only optional initial article. All registered names (including
+    // Contextual matching allows an optional initial article. All registered names (including
     // hidden aliases) participate in collision detection. A real registered
     // spelling takes precedence over an inferred shortened spelling.
     const shortOwners=new Map();
@@ -137,7 +137,7 @@
     }
     // Treat "and" and "&" as equivalent only in complete performer fields.
     // Keep all owners (including hidden ones) so normalization never chooses
-    // between different identities. Free-text and RSS matching stay unchanged.
+    // between different identities. The legacy matcher is unchanged.
     const normalizeBilling = name=>fold(name).replace(/\s+(?:and|&)\s+/gu,' & ');
     const billingOwners=new Map();
     for (const [name,bySlug] of postOwners) {
@@ -148,8 +148,8 @@
       for (const [slug,record] of bySlug) target.set(slug,{...record,contextual:true});
     }
     const performerOwners=name=>postOwners.get(fold(name)) || billingOwners.get(normalizeBilling(name));
-    // Exact performer fields, not free-text substring matching. This is post-only:
-    // RSS/title matching deliberately retains its original, stricter behavior.
+    // Exact performer fields, not free-text substring matching. Shared by
+    // structured posts and contextual thread titles.
     function exactPerformer(text, start, end) {
       while (start < end && /\s/u.test(text[start])) start++;
       while (end > start && /\s/u.test(text[end-1])) end--;
@@ -354,7 +354,37 @@
       // Unlisted performers, hidden records and homonyms are never invented.
       return hits;
     }
-    return {match, matchPostLine, matchPostLines, slugs: Object.freeze([...slugs])};
+    // A title is a useful context signal, not carte blanche. Accept the same
+    // precise musical forms as posts and a terminal concert date after @.
+    function titleHasConcertDate(venue) {
+      const numeric=/(?:\s+|,\s*)(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))\s*$/u.exec(venue);
+      if (numeric && venue.slice(0,numeric.index).trim() && isCalendarDate(numeric[1])) return true;
+      const named=/\s+([A-Za-z]+)\s+(\d{1,2})(?:,)?\s+(\d{4})\s*$/u.exec(venue);
+      if (!named || !venue.slice(0,named.index).trim()) return false;
+      const months=['january','february','march','april','may','june','july','august','september','october','november','december'];
+      const m=months.findIndex(month=>month===fold(named[1]) || month.slice(0,3)===fold(named[1]))+1;
+      return m>0 && isCalendarDate(named[3]+'-'+m+'-'+named[2]);
+    }
+    function matchThreadTitle(text) {
+      if (typeof text!=='string' || !text.trim() || text.length>500 || /[\x00-\x1f\x7f]/u.test(text)) return [];
+      const at=/\s+@\s+/u.exec(text);
+      if (at && titleHasConcertDate(text.slice(at.index+at[0].length))) {
+        // Preserve the artist field and never search venue/city text.
+        const left=text.slice(0,at.index);
+        const date=/^\s*(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))(?:\s*[-–—:]\s*|\s+)/u.exec(left);
+        return parseLineup(text,date?date[0].length:0,at.index).hits;
+      }
+      // A standalone bill of independently resolved artists, at least one
+      // genuinely distinctive, can establish context for its other members.
+      if (!at && /\+|\s+(?:\/|&|and)\s+/iu.test(text)) {
+        const {hits,known}=parseLineup(text,0,text.length,true);
+        const whole=known.length && known[0].start===0 && known[known.length-1].end===text.length &&
+          known.every((span,i)=>i===0 || /^\s*(?:\+|,|\/|&|and)\s*$/iu.test(text.slice(known[i-1].end,span.start)));
+        if (whole && countArtists(hits)>=2 && hits.some(h=>!h.contextual)) return hits;
+      }
+      return matchPostLine(text);
+    }
+    return {match, matchPostLine, matchPostLines, matchThreadTitle, slugs: Object.freeze([...slugs])};
   }
   function threadBoardId(doc) {
     if (!doc.location || !/^\/thread\/\d+(?:\/|$)/.test(doc.location.pathname)) return null;
@@ -466,7 +496,7 @@
       if (!['https:','http:'].includes(u.protocol) || u.hostname !== 'electriceye.freeforums.net' || u.username || u.password || u.port) continue;
       const m = /^\/thread\/(\d+)(?:\/[a-z0-9-]+)?\/?$/i.exec(u.pathname);
       if (!m) continue;
-      const artistSlugs = [...new Set(matcher.match(item.title).map(x=>x.slug))];
+      const artistSlugs = [...new Set(matcher.matchThreadTitle(item.title).map(x=>x.slug))];
       if (!artistSlugs.length) continue;
       records.set(m[1], {threadId:m[1], title:item.title, url:'https://electriceye.freeforums.net'+u.pathname, artistSlugs, status:'candidate-board-unverified'});
     }
