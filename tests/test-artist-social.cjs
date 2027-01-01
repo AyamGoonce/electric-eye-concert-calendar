@@ -238,3 +238,71 @@ test("non-news artwork comes before news even when older; news-only artists are 
   const onlyNews=fixture({articles:[news]});
   assert.equal(onlyNews.mount.querySelector(".ee-hero-photo").href,"/news");
 });
+
+test("related cards use exact relationship evidence and reserve genre peers; social stays above them",async()=>{
+  const artists={
+    example:{n:"Example",ar:[0],da:[0],identity:{members:["Pat Person"],formerMembers:["Adrian Person"],searchLinks:["False Match"]}},
+    adrian:{n:"Adrian Person",ar:[1],identity:{}},
+    side:{n:"Side Project",ar:[1],identity:{associatedActs:["Example"]}},
+    shared:{n:"Shared Band",ar:[1],identity:{members:["Pat Person"]}},
+    peer:{n:"Genre Peer",ar:[1]},
+    peer2:{n:"Other Peer",ar:[1]},
+    wrong:{n:"False Match",ar:[1]},
+    hidden:{n:"Hidden Artist",identity:{hideFromArtistIndex:true,associatedActs:["Example"]}}
+  };
+  const articles=[{t:"Example review",u:"/review",y:"concert_review",d:"2026-12-01"},
+    {t:"Peer review",u:"/other",y:"concert_review",d:"2025-01-01",im:"https://blogger.googleusercontent.com/img/b/a/s72/cover.jpg"}];
+  const f=fixture({artists,articles,genres:[{name:"Progressive Rock",parent:"Rock",directArtists:["Example","Genre Peer","Other Peer"]}]});
+  await wait(f.section);
+  const related=all(f.mount,n=>n.id==="ee-related-artists")[0];
+  assert.ok(related);
+  const links=all(related,n=>n.tagName==="a" && n.textContent);
+  assert.deepEqual(links.map(n=>n.href),["/artist/adrian/","/artist/side/","/artist/shared/","/artist/peer/","/artist/peer2/"]); 
+  assert.ok(all(related,n=>n.textContent==="Former member").length);
+  assert.ok(all(related,n=>n.textContent==="Shared member · Pat Person").length);
+  assert.equal(f.mount.children.at(-1),related);
+  assert.ok(!links.some(n=>n.href.includes("wrong")||n.href.includes("hidden")));
+});
+
+test("photo gallery samples direct reviews across shows, paginates and puts related artists last",async()=>{
+  const photos=Array.from({length:6},(_,i)=>"https://blogger.googleusercontent.com/img/a"+i+"/s900/photo.jpg");
+  const article=(name,idx)=>({t:name,u:"https://www.electriceyerock.com/2026/12/"+idx+".html",y:"concert_review",d:"2026-12-0"+idx,gp:photos.map((p,i)=>p.replace("/img/","/img/"+idx+"/"))});
+  const articles=[article("Show 1",1),article("Show 2",2),article("Show 3",3),article("Incidental four",4)];
+  articles[2].gp.push("https://unsafe.example/photo.jpg");
+  const artists={example:{n:"Example",ar:[0,1,2,3],da:[0,1,2],identity:{associatedActs:["Peer"]}},peer:{n:"Peer",ar:[3]}};
+  const f=fixture({artists,articles});
+  await wait(f.section);
+  const gallery=all(f.mount,n=>n.id==="ee-live-photography")[0];
+  assert.ok(gallery);
+  const ul=gallery.children[1], button=gallery.children[2];
+  assert.equal(ul.children.length,12);
+  assert.deepEqual(ul.children.slice(0,3).map(n=>n.children[0].href),[articles[2].u,articles[1].u,articles[0].u]);
+  button.events.click();assert.equal(ul.children.length,18);assert.ok(button.hidden);
+  assert.ok(!all(gallery,n=>n.tagName==="a").some(n=>n.href===articles[3].u));
+  assert.ok(all(gallery,n=>n.tagName==="img").every(n=>n.loading==="lazy"));
+  const sections=f.mount.children.filter(n=>n.tagName==="section");
+  assert.deepEqual(sections.slice(-3).map(n=>n.id),["ee-social-media","ee-live-photography","ee-related-artists"]);
+});
+
+test("no gallery for incidental, news-only, or unsafe images",()=>{
+  const f=fixture({artists:{example:{n:"Example",ar:[0,1],da:[1]}},articles:[
+    {t:"Other",u:"https://www.electriceyerock.com/2026/12/other.html",y:"concert_review",d:"2026-12-01",gp:["https://blogger.googleusercontent.com/img/a/s900/photo.jpg"]},
+    {t:"News",u:"https://www.electriceyerock.com/2026/12/news.html",y:"news",d:"2026-12-01",gp:["https://blogger.googleusercontent.com/img/a/s900/photo.jpg"]}
+  ]});
+  assert.equal(all(f.mount,n=>n.id==="ee-live-photography").length,0);
+  assert.equal(all(f.mount,n=>n.id==="ee-related-artists").length,0);
+});
+
+test("related cards show six initially and expose additional typed matches without duplication",()=>{
+  const artists={example:{n:"Example",ar:[0],identity:{members:["Member 1","Member 2","Member 3","Member 4","Member 5","Member 6","Member 7"]}}};
+  for(let i=1;i<=7;i++)artists["member-"+i]={n:"Member "+i,ar:[0]};
+  artists.peer={n:"Peer",ar:[0]};artists.peer2={n:"Peer 2",ar:[0]};
+  const f=fixture({artists,genres:[{name:"Progressive Rock",parent:"Rock",directArtists:["Example","Peer","Peer 2"]}]});
+  const section=all(f.mount,n=>n.id==="ee-related-artists")[0];
+  const ul=section.children[1],button=section.children[2];
+  assert.equal(ul.children.length,6);
+  assert.ok(all(ul,n=>n.href==="/artist/peer/").length);
+  button.events.click();assert.equal(ul.children.length,9);assert.ok(button.hidden);
+  const links=all(ul,n=>n.tagName==="a" && n.textContent).map(n=>n.href);
+  assert.equal(new Set(links).size,9);
+});

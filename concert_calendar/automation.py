@@ -836,11 +836,11 @@ def build(args) -> int:
         published_pointer
     )
     billing_identity_catalog = None
+    previous_content_index = None
     if published_pointer is not None and published_pointer.exists():
         try:
-            billing_identity_catalog = identity_catalog_from_content_index(
-                load_published_content_index(published_pointer)
-            )
+            previous_content_index = load_published_content_index(published_pointer)
+            billing_identity_catalog = identity_catalog_from_content_index(previous_content_index)
         except ProductionValidationError as error:
             print(
                 "Published content identity catalog unavailable; using "
@@ -875,6 +875,8 @@ def build(args) -> int:
     print("PHASE START | content_index_enrichment", flush=True)
     phase_started = time.perf_counter()
     enrich_events(events, content_index)
+    from concert_calendar.live_photos import enrich_live_photos
+    enrich_live_photos(content_index, blogger_entries, previous_content_index)
     content_result = write_assets(output_dir, content_index)
     print(f"PHASE COMPLETE | content_index_enrichment | elapsed={max(0.0, time.perf_counter() - phase_started):.2f}s", flush=True)
     print("PHASE START | state_export", flush=True)

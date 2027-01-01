@@ -119,6 +119,8 @@ def build(pages, output):
     entries = fetch_entries()
     content = build_index(entries, concert_review_associations=load_concert_review_associations())
     validate_content(old, content)
+    from concert_calendar.live_photos import enrich_live_photos
+    enrich_live_photos(content, entries, old)
     output.mkdir(parents=True, exist_ok=False)
     write_assets(output, content)
     static = Path(__file__).with_name("static")
