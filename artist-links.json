@@ -2116,10 +2116,34 @@
       "name": "Ambré",
       "resolution": "not_found"
     },
-    "ambrose-akinmusire-quintet": {
-      "anchors": {},
-      "links": {},
-      "name": "Ambrose Akinmusire Quintet"
+    "ambrose-akinmusire": {
+      "anchors": {
+        "apple": "279545359",
+        "website": "https://www.ambroseakinmusire.com/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "Official trumpet player biography: https://www.ambroseakinmusire.com/about",
+            "Electric Eye quintet review: https://www.electriceyerock.com/2015/02/ambrose-akinmusire-quintet-maison-des.html",
+            "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/fr/artist/ambrose-akinmusire/279545359"
+          ],
+          "source": "Electric Eye reviewed identity",
+          "url": "https://music.apple.com/artist/279545359",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.ambroseakinmusire.com/"
+          ],
+          "source": "Electric Eye reviewed website",
+          "url": "https://www.ambroseakinmusire.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
+      "name": "Ambrose Akinmusire"
     },
     "amy-macdonald": {
       "anchors": {
@@ -9024,6 +9048,24 @@
       },
       "name": "Chéri Chéri"
     },
+    "chic": {
+      "anchors": {
+        "apple": "555106"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "Apple Music credits Chic and Nile Rodgers on the band's recording: https://music.apple.com/us/song/272494748",
+            "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/us/artist/chic/555106"
+          ],
+          "source": "Electric Eye reviewed identity",
+          "url": "https://music.apple.com/artist/555106",
+          "verifiedOn": "2027-01-01"
+        }
+      },
+      "name": "Chic"
+    },
     "chicago-blues-festival": {
       "anchors": {},
       "links": {},
@@ -9293,11 +9335,6 @@
         }
       },
       "name": "Cinder Well"
-    },
-    "cindy-blackman": {
-      "anchors": {},
-      "links": {},
-      "name": "Cindy Blackman"
     },
     "cindy-blackman-santana": {
       "anchors": {
@@ -14409,10 +14446,33 @@
       "musicbrainz": "de11b037-d880-40e0-8901-0397c768c457",
       "name": "Eagles of Death Metal"
     },
-    "earl-sweatshirt-and-mike": {
-      "anchors": {},
-      "links": {},
-      "name": "Earl Sweatshirt and Mike"
+    "earl-sweatshirt": {
+      "anchors": {
+        "apple": "445693504",
+        "website": "https://earlsweatshirt.com/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "Official artist website: https://earlsweatshirt.com/",
+            "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/fr/artist/earl-sweatshirt/445693504"
+          ],
+          "source": "Electric Eye reviewed identity",
+          "url": "https://music.apple.com/artist/445693504",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://earlsweatshirt.com/"
+          ],
+          "source": "Electric Eye reviewed website",
+          "url": "https://earlsweatshirt.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
+      "name": "Earl Sweatshirt"
     },
     "earth": {
       "anchors": {
@@ -16967,10 +17027,22 @@
       ],
       "name": "Flamin’ Groovies"
     },
-    "flea-the-honora-band": {
-      "anchors": {},
-      "links": {},
-      "name": "Flea & the Honora Band"
+    "flea": {
+      "anchors": {
+        "website": "https://flea333.com/"
+      },
+      "links": {
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://flea333.com/"
+          ],
+          "source": "Electric Eye reviewed website",
+          "url": "https://flea333.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
+      "name": "Flea"
     },
     "fleshgod-apocalypse": {
       "anchors": {
@@ -22784,10 +22856,34 @@
       "name": "Jesse Malin",
       "wikidata": "Q3808122"
     },
-    "jesse-sykes-with-phil-wandscher-bill-herzog": {
-      "anchors": {},
-      "links": {},
-      "name": "Jesse Sykes with Phil Wandscher & Bill Herzog"
+    "jesse-sykes-the-sweet-hereafter": {
+      "anchors": {
+        "apple": "447937147",
+        "website": "https://jessesykes.com/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "Official biography documents Phil Wandscher and Bill Herzog: https://jessesykes.com/bio/",
+            "Official tour archive confirms Paris date: https://jessesykes.com/tour-dates/",
+            "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/fr/artist/jesse-sykes-the-sweet-hereafter/447937147"
+          ],
+          "source": "Electric Eye reviewed identity",
+          "url": "https://music.apple.com/artist/447937147",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://jessesykes.com/"
+          ],
+          "source": "Electric Eye reviewed website",
+          "url": "https://jessesykes.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
+      "name": "Jesse Sykes & The Sweet Hereafter"
     },
     "jessica-hernandez-the-deltas": {
       "anchors": {
@@ -24662,11 +24758,6 @@
       },
       "musicbrainz": "61ed9c9c-79eb-4e8f-8015-bd599ac0ab49",
       "name": "Katatonia"
-    },
-    "kathrine-shepard": {
-      "anchors": {},
-      "links": {},
-      "name": "Kathrine Shepard"
     },
     "katie-henry": {
       "anchors": {
@@ -30183,6 +30274,25 @@
       },
       "name": "Midnight Oil"
     },
+    "mike": {
+      "anchors": {
+        "apple": "1253023714"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "French booking agency identifies New York rapper and Burning Desire: https://iloveoctopus.com/artistes/mike/",
+            "Artist's 10k label release corroborates identity: https://mikelikesrap.bandcamp.com/track/burning-desire",
+            "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/us/artist/mike/1253023714"
+          ],
+          "source": "Electric Eye reviewed identity",
+          "url": "https://music.apple.com/artist/1253023714",
+          "verifiedOn": "2027-01-01"
+        }
+      },
+      "name": "MIKE"
+    },
     "mike-stern": {
       "anchors": {
         "apple": "157297",
@@ -32974,10 +33084,33 @@
       "musicbrainz": "00a9f935-ba93-4fc8-a33a-993abe9c936b",
       "name": "Nightwish"
     },
-    "nile-rodgers-chic": {
-      "anchors": {},
-      "links": {},
-      "name": "Nile Rodgers & Chic"
+    "nile-rodgers": {
+      "anchors": {
+        "apple": "722791",
+        "website": "https://nilerodgers.com/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "Artist official website: https://nilerodgers.com/",
+            "Apple Music artist catalogue: https://music.apple.com/us/artist/nile-rodgers/722791"
+          ],
+          "source": "Electric Eye reviewed identity",
+          "url": "https://music.apple.com/artist/722791",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://nilerodgers.com/"
+          ],
+          "source": "Electric Eye reviewed website",
+          "url": "https://nilerodgers.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
+      "name": "Nile Rodgers"
     },
     "north-mississippi-allstars": {
       "anchors": {
@@ -35643,10 +35776,34 @@
       },
       "name": "Psychic Graveyard"
     },
-    "public-enemy-radio": {
-      "anchors": {},
-      "links": {},
-      "name": "Public Enemy Radio"
+    "public-enemy": {
+      "anchors": {
+        "apple": "36954",
+        "website": "https://www.publicenemy.com/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "Official band website: https://www.publicenemy.com/",
+            "Band statement confirms Public Enemy Radio's 2019 tour as an offshoot; archive article retains actual performance billing: https://pitchfork.com/news/public-enemy-part-ways-with-flavor-flav/",
+            "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/fr/artist/public-enemy/36954"
+          ],
+          "source": "Electric Eye reviewed identity",
+          "url": "https://music.apple.com/artist/36954",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.publicenemy.com/"
+          ],
+          "source": "Electric Eye reviewed website",
+          "url": "https://www.publicenemy.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
+      "name": "Public Enemy"
     },
     "public-house": {
       "anchors": {
@@ -36572,11 +36729,6 @@
       },
       "musicbrainz": "de1edf40-2b3d-4ddd-873c-e4f59585ba92",
       "name": "Renaud"
-    },
-    "renaud-et-ses-invites": {
-      "anchors": {},
-      "links": {},
-      "name": "Renaud et ses invités"
     },
     "rhiannon-giddens": {
       "anchors": {
@@ -43621,10 +43773,56 @@
       "musicbrainz": "6386ddff-0d13-4685-9f0a-a82bf022fb1c",
       "name": "Supergrass"
     },
-    "surf-gang-dj-set": {
-      "anchors": {},
-      "links": {},
-      "name": "Surf Gang (DJ Set)"
+    "surf-gang": {
+      "anchors": {
+        "apple": "1501257392",
+        "website": "https://surfgang.nyc/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "Official website identifies New York producer collective: https://surfgang.nyc/about",
+            "Official Élysée Montmartre listing corroborates collective and DJ set billing: https://www.elyseemontmartre.com/fr/programmation/earl-sweatshirt-mike/",
+            "Exact New York hip-hop collective catalogue: https://music.apple.com/us/artist/surf-gang/1501257392"
+          ],
+          "source": "Electric Eye reviewed identity",
+          "url": "https://music.apple.com/artist/1501257392",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://surfgang.nyc/about",
+            "https://www.elyseemontmartre.com/fr/programmation/earl-sweatshirt-mike/",
+            "https://www.electriceyerock.com/2026/09/surf-gang-dj-set-elysee-montmartre.html"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/surfgang1/",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://surfgang.nyc/"
+          ],
+          "source": "Electric Eye reviewed website",
+          "url": "https://surfgang.nyc/",
+          "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://surfgang.nyc/about",
+            "https://www.elyseemontmartre.com/fr/programmation/earl-sweatshirt-mike/",
+            "https://www.electriceyerock.com/2026/09/surf-gang-dj-set-elysee-montmartre.html"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/@SURFGANG1",
+          "verifiedOn": "2027-01-01"
+        }
+      },
+      "name": "Surf Gang"
     },
     "swim-school": {
       "anchors": {
@@ -52187,10 +52385,34 @@
       },
       "name": "Trust"
     },
-    "ty-segall-freedom-band": {
-      "anchors": {},
-      "links": {},
-      "name": "Ty Segall & Freedom Band"
+    "ty-segall": {
+      "anchors": {
+        "apple": "435800519",
+        "website": "https://ty-segall.com/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "Artist official website: https://ty-segall.com/",
+            "Electric Eye Freedom Band review: https://www.electriceyerock.com/2019/03/album-review-ty-segall-freedom-band.html",
+            "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/fr/artist/ty-segall/435800519"
+          ],
+          "source": "Electric Eye reviewed identity",
+          "url": "https://music.apple.com/artist/435800519",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://ty-segall.com/"
+          ],
+          "source": "Electric Eye reviewed website",
+          "url": "https://ty-segall.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
+      "name": "Ty Segall"
     },
     "tyler-bryant-the-shakedown": {
       "anchors": {
