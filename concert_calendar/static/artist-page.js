@@ -644,6 +644,22 @@
   // certified CMP. The provider handles the actual TCF consent decision.
   function prepareArchiveAd(mount, slug) {
     var client=mount.dataset.eeAdClient, slot=mount.dataset.eeAdSlot;
+    // Explicit consent-only test: initialize Google's published message without
+    // creating ad units or pushing ad requests. Never on preview hosts.
+    var params=new URLSearchParams(location.search);
+    if(location.protocol==="https:" && location.hostname==="archive.electriceyerock.com" &&
+       location.pathname==="/artist/"+slug+"/" &&
+       params.get("fc")==="alwaysshow" && params.get("fctype")==="gdpr"){
+      if(!document.querySelector("script[data-ee-consent-test]")){
+        var cmp=document.createElement("script");
+        cmp.async=true;
+        cmp.crossOrigin="anonymous";
+        cmp.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1626857871792797";
+        cmp.setAttribute("data-ee-consent-test","1");
+        document.head.append(cmp);
+      }
+      return;
+    }
     if (!/^ca-pub-\d{16}$/.test(client || "") || !/^\d{6,16}$/.test(slot || "") ||
         location.protocol !== "https:" || location.hostname !== "archive.electriceyerock.com" ||
         location.pathname !== "/artist/"+slug+"/" || location.search ||
