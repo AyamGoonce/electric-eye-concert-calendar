@@ -44,7 +44,7 @@ function reconcile(index, incoming, prior={schemaVersion:1,records:[]}, options=
   for (const [id,row] of snapshot) records.set(id,row);
   if (records.size>MAX_RECORDS) throw Error('Registry size limit exceeded');
   const output=[...records.values()].sort((a,b)=>a.threadId.localeCompare(b.threadId,'en',{numeric:true})).map(row=>({
-    ...row, artistSlugs:[...new Set(matcher.match(row.title).map(x=>x.slug))].sort(),
+    ...row, artistSlugs:[...new Set(matcher.matchThreadTitle(row.title).map(x=>x.slug))].sort(),
     // RSS does not prove which board a thread belongs to or that it remains public.
     status:'candidate-board-unverified'
   }));
