@@ -254,3 +254,84 @@ test("single-article shortcuts fall back to artist pages only on the current art
     assert.equal(linkedText(lowerCase).length, 0, "lowercase single-word safeguard is preserved");
   }
 });
+
+function forumArtistPage(data, config={discussionsEnabled:true}, slug="floor-jansen") {
+  class PageElement extends Element {
+    constructor(tag) { super(tag); this.dataset={}; this.handlers={}; this.hidden=false; }
+    append(node) { super.append(node); node.parentNode=this; }
+    remove() { if(this.parentNode) this.parentNode.children=this.parentNode.children.filter(x=>x!==this); }
+    setAttribute(name,value) { this.attributes[name]=value; }
+    addEventListener(name,fn) { this.handlers[name]=fn; }
+    querySelector(selector) { return this.children.find(x=>x.tagName===selector); }
+  }
+  const mount=new PageElement("main");
+  const document={
+    getElementById(id) { return id==="ee-artist-results"?mount:mount.children.find(x=>x.id===id); },
+    createElement:tag=>new PageElement(tag),
+    addEventListener(){}
+  };
+  const window={
+    ElectricEyeContentIndex:{artists:{"floor-jansen":{n:"Floor Jansen",ar:["news"]}},articles:{news:{y:"news",d:"2026-12-31",t:"News article",u:"/news"}}},
+    ElectricEyeGenreData:{genres:[]},ElectricEyeConcertData:[],
+    ElectricEyeForumSearch:config,ElectricEyeForumDiscussions:data
+  };
+  vm.runInNewContext(fs.readFileSync("concert_calendar/static/artist-page.js","utf8"),{
+    window,document,URL,URLSearchParams,location:{search:"",pathname:"/artist/"+slug+"/"},
+    fetch:async()=>({ok:false})
+  });
+  return {mount,section:document.getElementById("ee-forum-discussions")};
+}
+const discussionRow=(id,daysAgo,extra={})=>({
+  threadId:String(id),title:"Thread "+id,url:"https://electriceye.freeforums.net/thread/"+id+"/topic",
+  boardId:11,status:"public-board-verified",verifiedAt:new Date(Date.now()-1000).toISOString(),
+  lastActivityAt:new Date(Date.now()-daysAgo*86400000).toISOString(),...extra
+});
+const forumData=rows=>({schemaVersion:1,enabled:true,artists:{"floor-jansen":rows}});
+
+test("forum heading matches existing h2, with five threads sorted by activity, deduplication and working expansion",()=>{
+  const rows=[discussionRow(99,8),discussionRow(2,1),discussionRow(5,5),discussionRow(3,3),
+    discussionRow(4,4),discussionRow(6,6),discussionRow(7,7),discussionRow(2,2),discussionRow(1,0.5)];
+  const {mount,section}=forumArtistPage(forumData(rows));
+  assert.equal(section.tagName,"section");
+  assert.equal(section.children[0].tagName,"h2");
+  assert.equal(section.children[0].className,mount.children.find(x=>x.tagName==="section").children[0].className);
+  assert.equal(section.children[0].textContent,"From the Electric Eye Forum");
+  const list=section.children[1], more=section.children[2];
+  const titles=()=>list.children.map(x=>x.children[0].textContent);
+  assert.deepEqual(titles(),["Thread 1","Thread 2","Thread 3","Thread 4","Thread 5"]);
+  assert.equal(list.children[0].children[0].href,"https://electriceye.freeforums.net/thread/1/topic");
+  assert.equal(more.textContent,"Show more discussions");
+  assert.equal(more.hidden,false);
+  more.handlers.click();
+  assert.deepEqual(titles(),["Thread 1","Thread 2","Thread 3","Thread 4","Thread 5","Thread 6","Thread 7","Thread 99"]);
+  assert.equal(more.hidden,true);
+});
+test("forum section is entirely absent for empty, disabled, stale, malformed or unrelated data, even with native search enabled",()=>{
+  const invalid=[discussionRow(1,1,{boardId:12}),discussionRow(2,1,{verifiedAt:new Date(Date.now()-8*86400000).toISOString()}),
+    discussionRow(3,1,{url:"https://example.test/thread/3/topic"}),discussionRow(4,1,{status:"candidate-board-unverified"}),
+    discussionRow(5,1,{threadId:"6"})];
+  for(const [data,config] of [[undefined,undefined],[forumData([]),undefined],[forumData(invalid),undefined],
+    [{...forumData([discussionRow(7,1)]),enabled:false},undefined],[forumData([discussionRow(7,1)]),{}],
+    [{schemaVersion:1,enabled:true,artists:{"other-artist":[discussionRow(7,1)]}},undefined],
+    [forumData([]),{enabled:true,queryParam:"search",discussionsEnabled:true}]]){
+    assert.equal(forumArtistPage(data,config).section,undefined);
+  }
+});
+test("five or fewer resolved forum threads have no expansion button and unknown dates sort last",()=>{
+  const {section}=forumArtistPage(forumData([discussionRow(100,1,{lastActivityAt:undefined}),discussionRow(200,2,{lastActivityAt:"invalid"}),discussionRow(3,3)]));
+  assert.deepEqual(section.children[1].children.map(x=>x.children[0].textContent),["Thread 3","Thread 200","Thread 100"]);
+  assert.equal(section.children.length,2);
+});
+test("conversation-only matches jump straight to the verified relevant post and deduplicate by thread",()=>{
+  const post=(id,postId,matchType="opening-post",extra={})=>discussionRow(id,2,{matchType,postId:String(postId),postThreadId:String(id),
+    postUrl:"https://electriceye.freeforums.net/post/"+postId+"/thread",...extra});
+  const rows=[post(1,88164),post(1,88165,"repeated-replies"),post(2,88166,"repeated-replies"),
+    post(3,88167,"opening-post",{postThreadId:"4"}),post(4,88168,"opening-post",{postUrl:"https://example.test/post/88168/thread"}),
+    post(5,88169,"repeated-replies",{postUrl:undefined})];
+  const {section}=forumArtistPage(forumData(rows));
+  const links=section.children[1].children.map(x=>x.children[0]);
+  assert.deepEqual(links.map(x=>x.href),["https://electriceye.freeforums.net/post/88166/thread","https://electriceye.freeforums.net/post/88164/thread"]);
+  assert.deepEqual(links.map(x=>x.textContent),["Thread 2","Thread 1"]);
+  const title=forumArtistPage(forumData([...rows,discussionRow(1,5)]));
+  assert.deepEqual(title.section.children[1].children.map(x=>x.children[0].href),["https://electriceye.freeforums.net/thread/1/topic"]);
+});
