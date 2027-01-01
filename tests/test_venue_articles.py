@@ -277,6 +277,53 @@ class VenueArticleAssociationTests(unittest.TestCase):
             ],
         )
 
+    def test_news_signing_resolves_venue_without_changing_news_classification(self):
+        from concert_calendar.content_index import classify_article
+        from concert_calendar.venue_index import build_venue_index
+
+        title = "Renaud (dédicaces) @ FNAC Bercy Village, Paris - 8 décembre, 2026"
+        url = "https://www.electriceyerock.com/2026/12/renaud-dedicaces-fnac-bercy-village.html"
+        labels = ["Dédicaces", "FNAC", "In-Store", "News", "Paris", "Renaud", "Signing"]
+        articles, diagnostics = build_venue_article_associations([
+            entry(title, url, date="2026-12-09", labels=labels),
+        ], include_diagnostics=True)
+        self.assertEqual("news", classify_article(title, labels))
+        self.assertEqual([url], [a["url"] for a in articles["FNAC Bercy Village"]])
+        self.assertEqual("2026-12-08", articles["FNAC Bercy Village"][0]["date"])
+        self.assertEqual("2026-12-09", articles["FNAC Bercy Village"][0]["publishedDate"])
+        self.assertEqual(0, diagnostics["concertReviews"])
+        self.assertEqual(1, diagnostics["associatedVenueEventReports"])
+        self.assertTrue(build_venue_index([], articles=articles)["FNAC Bercy Village"]["mapReady"])
+
+    def test_all_requested_event_labels_are_eligible_but_not_ordinary_news(self):
+        title = "Artist @ Salle Pleyel, Paris - May 20th, 2024"
+        labels = ["Exposition", "Exhibit", "Exhibition", "Dédicaces", "Signing", "Convention"]
+        for label in labels:
+            with self.subTest(label=label):
+                articles = build_venue_article_associations([
+                    entry(title, "https://www.electriceyerock.com/event.html", labels=["News", label]),
+                ], known_venues={"Salle Pleyel"})
+                self.assertEqual(1, len(articles["Salle Pleyel"]))
+        articles = build_venue_article_associations([
+            entry(title, "https://www.electriceyerock.com/news.html", labels=["News"]),
+            entry(title, "https://www.electriceyerock.com/related.html", labels=["News", "Signing announcement"]),
+        ], known_venues={"Salle Pleyel"})
+        self.assertEqual([], articles["Salle Pleyel"])
+
+    def test_event_requires_a_complete_house_title_and_real_date(self):
+        invalid_titles = [
+            "Artist announces signing at Salle Pleyel",
+            "Artist @ Salle Pleyel, Paris",
+            "Artist @ Salle Pleyel - May 20th, 2024",
+            "Artist @ Salle Pleyel, Paris - February 30th, 2024",
+            "Artist @ Salle Pleyel, Paris - May 20th, 2024 and May 21st, 2024",
+        ]
+        articles = build_venue_article_associations([
+            entry(title, "https://www.electriceyerock.com/event-" + str(i) + ".html", labels=["News", "Signing"])
+            for i, title in enumerate(invalid_titles)
+        ], known_venues={"Salle Pleyel"})
+        self.assertEqual([], articles["Salle Pleyel"])
+
     def test_explicit_hellfest_review_without_at_sign(self):
         entries = [
             entry(

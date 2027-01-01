@@ -10,6 +10,8 @@ on:
       - '.github/workflows/refresh-index.yml'
       - 'concert_calendar/artist_identity_overrides.json'
       - 'concert_calendar/content_index.py'
+      - 'concert_calendar/venue_articles.py'
+      - 'tests/test_venue_articles.py'
       - 'concert_calendar/static/artist-page.js'
       - 'concert_calendar/static/artist-page.css'
       - 'concert_calendar/index_refresh.py'

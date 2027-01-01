@@ -72,6 +72,30 @@ def _review_location(title: str) -> tuple[str, str] | None:
     return venue, city
 
 
+
+# Editorial event reports can have a venue without becoming concert reviews.
+# Only these exact labels, together with a complete house-style title, qualify.
+VENUE_EVENT_LABELS = {
+    "exposition", "exhibit", "exhibition", "dedicaces", "signing", "convention",
+}
+
+
+def _is_structured_venue_event(title: str, labels: list[str]) -> bool:
+    if not VENUE_EVENT_LABELS.intersection(normalize_venue_key(label) for label in labels):
+        return False
+    if " @ " not in title:
+        return False
+    subject, tail = title.split(" @ ", 1)
+    if not subject.strip():
+        return False
+    parts = re.split(r"\s+[–—-]\s+", tail, maxsplit=1)
+    if len(parts) != 2 or not concert_date_from_title(parts[1]):
+        return False
+    location = _review_location(title)
+    # Require the venue AND city in the title, not a city or date guessed
+    # from Blogger labels, publication time, or the article URL.
+    return bool(location and location[0] and location[1] and concert_date_from_title(title))
+
 def _article_record(entry: dict[str, Any]) -> dict[str, Any] | None:
     title = (entry.get("title") or {}).get("$t", "").strip()
     url = alternate_url(entry)
@@ -105,10 +129,11 @@ def build_venue_article_associations(
     include_diagnostics: bool = False,
 ):
     """
-    Associate Electric Eye concert reviews with canonical venue identities.
+    Associate Electric Eye concert reviews and structured non-concert event reports
+    with canonical venue identities, without changing editorial classification.
 
     Resolution is intentionally conservative:
-    - only articles classified as concert reviews are considered;
+    - concert reviews and strictly labeled, dated venue event reports are considered;
     - structured " @ " titles use the existing venue resolver;
     - explicitly reviewed manual exceptions are permitted;
     - unresolved titles are reported, never guessed.
@@ -128,6 +153,8 @@ def build_venue_article_associations(
     diagnostics = {
         "concertReviews": 0,
         "associatedReviews": 0,
+        "venueEventReports": 0,
+        "associatedVenueEventReports": 0,
         "unresolvedReviews": [],
         "resolvedOutsideRegistry": [],
         "unresolvedConcertDates": [],
@@ -142,10 +169,13 @@ def build_venue_article_associations(
             if item.get("term", "").strip()
         ]
 
-        if classify_article(title, labels) != "concert_review":
+        kind = classify_article(title, labels)
+        is_review = kind == "concert_review"
+        is_venue_event = kind in {"news", "other", "interview"} and _is_structured_venue_event(title, labels)
+        if not is_review and not is_venue_event:
             continue
 
-        diagnostics["concertReviews"] += 1
+        diagnostics["concertReviews" if is_review else "venueEventReports"] += 1
 
         canonical = MANUAL_REVIEW_URL_VENUES.get(alternate_url(entry)) or MANUAL_REVIEW_VENUES.get(title)
 
@@ -200,7 +230,7 @@ def build_venue_article_associations(
                 "publishedDate": article["publishedDate"],
             })
         associations[canonical].append(article)
-        diagnostics["associatedReviews"] += 1
+        diagnostics["associatedReviews" if is_review else "associatedVenueEventReports"] += 1
 
     for articles in associations.values():
         articles.sort(
