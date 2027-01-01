@@ -9,7 +9,6 @@
   const compactUrl = 'https://raw.githubusercontent.com/AyamGoonce/electric-eye-concert-calendar/forum-bridge-public/dictionary.json';
   const useCompact = false; // preview default; enable only after compact publisher is ready
   if (useCompact) sources.unshift(compactUrl);
-  const config = {maxPerMessage:8};
   const route = slug => 'https://archive.electriceyerock.com/artist/' + encodeURIComponent(slug) + '/';
   const status = value => document.documentElement.setAttribute('data-ee-forum-bridge',value);
   let started=false;
@@ -43,7 +42,7 @@
     }
     if (!matcher) {status('index-unavailable');return;}
     try {
-      const count=bridge.linkMessages(document,matcher,route,config);
+      const count=bridge.linkMessages(document,matcher,route);
       status('linked-'+count);
     } catch (error) {
       status('linking-error');
