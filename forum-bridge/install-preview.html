@@ -78,7 +78,53 @@
       }
       return result;
     }
-    return {match, slugs: Object.freeze([...slugs])};
+    // Exact performer fields, not free-text substring matching. This is post-only:
+    // RSS/title matching deliberately retains its original, stricter behavior.
+    function exactPerformer(text, start, end) {
+      while (start < end && /\s/u.test(text[start])) start++;
+      while (end > start && /\s/u.test(text[end-1])) end--;
+      const name=text.slice(start,end), candidates=owners.get(fold(name));
+      if (!candidates || candidates.size!==1) return null;
+      const record=candidates.values().next().value;
+      if (!slugs.has(record.slug) || record.ambiguityClass==='ambiguous') return null;
+      if (record.contextual && name===name.toLocaleLowerCase('en-US')) return null;
+      return {...record,start,end,text:name};
+    }
+    function matchPostLine(text) {
+      // A standalone artist/lineup followed by a spaced @ and nonempty venue.
+      // Dates can be US/European slash/dot/dash dates or ISO dates.
+      const at=/\s+@\s+/u.exec(text);
+      if (!at || !text.slice(at.index+at[0].length).trim()) return match(text);
+      const left=text.slice(0,at.index);
+      const date=/^\s*(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))(?:\s*[-–—:]\s*|\s+)/u.exec(left);
+      const dated=Boolean(date);
+      const start=date ? date[0].length : 0;
+      const hits=[];
+      // Prefer the longest complete indexed field, including names with '+'.
+      // Hidden or colliding full-name owners consume the field without linking.
+      const cuts=[start,...[...text.slice(start,left.length).matchAll(/\+/gu)].map(m=>start+m.index+1),left.length+1];
+      for (let i=0;i<cuts.length-1;) {
+        let best=0;
+        for (let j=i+1;j<cuts.length;j++) {
+          const field=text.slice(cuts[i],cuts[j]-1).trim();
+          if (field.length>120) break; // dictionary keys already have this maximum
+          if (owners.has(fold(field))) best=j;
+        }
+        if (best) {
+          const hit=exactPerformer(text,cuts[i],cuts[best]-1);
+          if (hit) hits.push(hit);
+          i=best;
+        } else i++;
+      }
+      // Undated lines need positive performer evidence; a lone ambiguous word
+      // followed by '@' is not enough (e.g. "Fish @ market").
+      const strong=hits.some(hit=>!hit.contextual || /\s/u.test(hit.text));
+      if (!dated && !strong) return hits.length ? [] : match(left);
+      // The right side is a venue, never a source of artist associations.
+      // Unlisted performers, hidden records and homonyms are never invented.
+      return hits;
+    }
+    return {match, matchPostLine, slugs: Object.freeze([...slugs])};
   }
   function isMusicThread(doc) {
     if (!doc.location || !/^\/thread\/\d+(?:\/|$)/.test(doc.location.pathname)) return false;
@@ -86,39 +132,80 @@
       try {if (a.closest('.nav-tree-menu')) return false; const u=new URL(a.href,doc.location.href);return u.hostname==='electriceye.freeforums.net' && /^\/board\/(?:11|4)(?:\/|$)/.test(u.pathname);} catch (_) {return false;}
     });
   }
-  function linkMessages(doc, matcher, artistUrl, options = {}) {
+  function linkMessages(doc, matcher, artistUrl) {
     let count = 0;
     // Restrict to actual thread pages on the two verified music boards, fail closed.
     if (!/^\/thread\/\d+(?:\/|$)/.test(doc.location.pathname)) return count;
     const board = isMusicThread(doc);
     if (!board) return count;
     const excluded = 'a, .quote, .signature, .quote_header, blockquote, script, style, textarea, input, button, pre, code, iframe, ins, .adsbygoogle, [contenteditable], [data-ee-artist-link]';
-    const limit = Math.min(20, Math.max(0, Number.isInteger(options.maxPerMessage) ? options.maxPerMessage : 8));
     for (const msg of doc.querySelectorAll('.message')) {
       if (msg.closest(excluded) || msg.dataset.eeArtistProcessed === '1') continue;
       msg.dataset.eeArtistProcessed = '1';
-      const walker = doc.createTreeWalker(msg, 4), nodes=[];
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      const seen = new Set();
-      for (const node of nodes) {
-        if (seen.size >= limit) break;
-        if (!node.parentElement || node.parentElement.closest(excluded)) continue;
-        const matches = matcher.match(node.nodeValue || '').filter(m=>!seen.has(m.slug));
-        if (!matches.length) continue;
-        let last=0;
-        const frag=doc.createDocumentFragment();
-        for (const m of matches) {
-          if (seen.size >= limit) break;
+      // Group real rendered lines across inline markup. BRs, blocks and excluded
+      // subtrees separate context; existing anchors contribute visible text only.
+      const lines=[];
+      let line={text:'',spans:[]};
+      function flush() {
+        if (line.text) lines.push(line);
+        line={text:'',spans:[]};
+      }
+      function append(node,text) {
+        let offset=0;
+        for (const part of text.split(/(\r\n|\r|\n)/u)) {
+          if (/^[\r\n]+$/u.test(part)) flush();
+          else if (part) {
+            const start=line.text.length;
+            line.text+=part;
+            if (node) line.spans.push({node,start,end:line.text.length,offset});
+          }
+          offset+=part.length;
+        }
+      }
+      const blocks=new Set(['ADDRESS','ARTICLE','ASIDE','BLOCKQUOTE','DIV','DL','DT','DD','FIGURE','H1','H2','H3','H4','H5','H6','HR','LI','OL','P','SECTION','TABLE','TR','TD','TH','UL']);
+      function visit(node) {
+        if (node.nodeType===3) {append(node,node.nodeValue||'');return;}
+        if (node.nodeType!==1) return;
+        const tag=node.tagName.toUpperCase();
+        if (tag==='BR') {flush();return;}
+        if (node!==msg && node.closest(excluded)) {
+          if (tag==='A' && !node.closest('.quote, .signature, .quote_header, blockquote, [contenteditable]')) append(null,node.textContent||'');
+          else flush();
+          return;
+        }
+        const block=node!==msg && blocks.has(tag);
+        if (block) flush();
+        for (const child of node.childNodes) visit(child);
+        if (block) flush();
+      }
+      visit(msg);flush();
+      const seen = new Set(), pending=new Map();
+      for (const entry of lines) {
+        for (const m of matcher.matchPostLine(entry.text)) {
           if (seen.has(m.slug)) continue;
+          // Do not change formatting or wrap text across existing DOM elements.
+          const span=entry.spans.find(s=>s.start<=m.start&&s.end>=m.end);
+          if (!span) continue;
           let url;
           try {url=new URL(artistUrl(m.slug));} catch (_) {continue;}
           if (url.protocol !== 'https:' || url.hostname !== 'archive.electriceyerock.com' || url.username || url.password || url.port || url.pathname !== '/artist/'+encodeURIComponent(m.slug)+'/' || url.search || url.hash) continue;
-          frag.append(doc.createTextNode(node.nodeValue.slice(last,m.start)));
-          const a=doc.createElement('a'); a.href=url.href; a.textContent=m.text;
-          a.dataset.eeArtistLink=m.slug; a.className='ee-forum-artist-link'; a.title='Electric Eye artist index: '+m.canonicalName;
-          frag.append(a); last=m.end; seen.add(m.slug); count++;
+          const node=span.node;
+          if (!pending.has(node)) pending.set(node,[]);
+          pending.get(node).push({...m,start:span.offset+m.start-span.start,end:span.offset+m.end-span.start,url:url.href});
+          seen.add(m.slug);
         }
-        if (last) {frag.append(doc.createTextNode(node.nodeValue.slice(last))); node.replaceWith(frag);}
+      }
+      for (const [node,matches] of pending) {
+        let last=0;
+        const frag=doc.createDocumentFragment();
+        for (const m of matches) {
+          frag.append(doc.createTextNode(node.nodeValue.slice(last,m.start)));
+          const a=doc.createElement('a'); a.href=m.url; a.textContent=m.text;
+          a.dataset.eeArtistLink=m.slug; a.className='ee-forum-artist-link'; a.title='Electric Eye artist index: '+m.canonicalName;
+          frag.append(a);last=m.end;count++;
+        }
+        frag.append(doc.createTextNode(node.nodeValue.slice(last)));
+        node.replaceWith(frag);
       }
     }
     return count;
@@ -152,7 +239,6 @@
   const compactUrl = 'https://raw.githubusercontent.com/AyamGoonce/electric-eye-concert-calendar/forum-bridge-public/dictionary.json';
   const useCompact = false; // preview default; enable only after compact publisher is ready
   if (useCompact) sources.unshift(compactUrl);
-  const config = {maxPerMessage:8};
   const route = slug => 'https://archive.electriceyerock.com/artist/' + encodeURIComponent(slug) + '/';
   const status = value => document.documentElement.setAttribute('data-ee-forum-bridge',value);
   let started=false;
@@ -186,7 +272,7 @@
     }
     if (!matcher) {status('index-unavailable');return;}
     try {
-      const count=bridge.linkMessages(document,matcher,route,config);
+      const count=bridge.linkMessages(document,matcher,route);
       status('linked-'+count);
     } catch (error) {
       status('linking-error');
