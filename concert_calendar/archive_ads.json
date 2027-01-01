@@ -1,9 +1,9 @@
 {
   "enabled": false,
-  "publisher_id": "",
-  "slot_id": "",
+  "publisher_id": "ca-pub-1626857871792797",
+  "slot_id": "9851413470",
   "hosting_confirmed": false,
   "consent_confirmed": false,
-  "manual_placements_confirmed": false,
+  "manual_placements_confirmed": true,
   "reviewed_artist_slugs": []
 }
