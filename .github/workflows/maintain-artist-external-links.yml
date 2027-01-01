@@ -1,0 +1,149 @@
+name: Maintain Electric Eye Artist Profiles
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish only strictly additive candidate; false = preview"
+        type: boolean
+        default: false
+  push:
+    branches: [supersonic-scraper]
+    paths:
+      - ".github/workflows/maintain-artist-external-links.yml"
+      - "scripts/artist_enrichment_maintenance.py"
+      - "tests/test_artist_enrichment_maintenance.py"
+
+permissions:
+  contents: read
+  actions: read
+
+# Independent artist registry only. Never acquire the calendar/Pages lock.
+concurrency:
+  group: electric-eye-artist-external-links
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/supersonic-scraper'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Run link, exact identity and additive regression tests
+        run: |
+          python -m unittest discover -s tests -p 'test_artist_external_links.py'
+          python -m unittest discover -s tests -p 'test_artist_wikidata_exact_ids.py'
+          python -m unittest discover -s tests -p 'test_artist_wikidata_site_crossrefs.py'
+          python -m unittest discover -s tests -p 'test_artist_enrichment_maintenance.py'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /proof/artist-index.json
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: artist-links-public
+          path: registry
+          persist-credentials: false
+      - name: Restore bounded identity caches
+        uses: actions/cache/restore@v4
+        with:
+          path: maintenance-cache
+          key: ${{ runner.os }}-artist-maintenance-v1-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-artist-maintenance-v1-
+      - name: Reuse typed audit artifact if still available
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p maintenance-cache
+          if [ ! -s maintenance-cache/audit/audit.json ]; then
+            if ! gh run download 53034524597 --name musicbrainz-identity-audit --dir maintenance-cache/audit; then
+              echo "Typed audit unavailable; no MusicBrainz download or API fallback" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+      - name: Build exact-identity candidate and structural quality audit
+        run: |
+          python -m scripts.artist_enrichment_maintenance \
+            --registry registry/artist-links.json --index published/proof/artist-index.json \
+            --cache-dir maintenance-cache --typed-audit maintenance-cache/audit/audit.json \
+            --output candidate --max-ids 60 --max-sites 24
+          git -C registry rev-parse HEAD > candidate/base-sha
+          git -C published rev-parse HEAD > candidate/index-sha
+          cat candidate/stats.json >> "$GITHUB_STEP_SUMMARY"
+          test -s candidate/quality-audit.json
+          test -s candidate/additions.json
+      - uses: actions/cache/save@v4
+        with:
+          path: maintenance-cache
+          key: ${{ runner.os }}-artist-maintenance-v1-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artist-maintenance-candidate
+          path: candidate/
+          if-no-files-found: error
+
+  publish:
+    needs: preview
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: artist-links-public
+          path: registry
+      - uses: actions/download-artifact@v4
+        with:
+          name: artist-maintenance-candidate
+          path: candidate
+      - name: Revalidate against live registry under exclusive lock
+        run: |
+          set -euo pipefail
+          test "$(git -C registry rev-parse HEAD)" = "$(cat candidate/base-sha)"
+          test "$(git -C registry ls-remote origin refs/heads/artist-links-public | cut -f1)" = "$(cat candidate/base-sha)"
+          test "$(sha256sum registry/artist-links.json | cut -d' ' -f1)" = "$(cat candidate/registry.sha256)"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.artist_enrichment_maintenance import preserve
+          from scripts.artist_external_links import report
+          old = json.load(open("registry/artist-links.json"))
+          new = json.load(open("candidate/artist-links.json"))
+          preserve(old, new, {"Wikidata", "MusicBrainz CC0 core snapshot"})
+          assert Path("candidate/README.md").read_text() == report(new)
+          assert "at=1010lScn" in report(new)
+          PY
+      - name: Publish only independently owned artist registry
+        run: |
+          set -euo pipefail
+          if [ "$(python -c 'import json; print(len(json.load(open("candidate/additions.json"))))')" = "0" ]; then
+            echo "No verified additions; registry unchanged." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cp candidate/artist-links.json candidate/README.md registry/
+          git -C registry config user.name "github-actions[bot]"
+          git -C registry config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C registry add artist-links.json README.md
+          git -C registry commit -m "Publish bounded exact artist profile enrichment"
+          git -C registry push origin HEAD:refs/heads/artist-links-public
+          head=$(git -C registry rev-parse HEAD)
+          test "$(git -C registry ls-remote origin refs/heads/artist-links-public | cut -f1)" = "$head"
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 30 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$head/artist-links.json" -o hosted-links.json
+          cmp candidate/artist-links.json hosted-links.json
+          echo "Published artist registry commit: $head" >> "$GITHUB_STEP_SUMMARY"
