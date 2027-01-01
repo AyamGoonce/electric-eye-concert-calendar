@@ -19,7 +19,7 @@ test('forum DOM adapter checks board, skips quotes/signatures/anchors and links 
   const tn=(nodeValue,parentElement)=>({nodeValue,parentElement,replacement:null,replaceWith(f){this.replacement=f.items;}});
   const first=tn('Black Sabbath and Metallica',msg), second=tn('Black Sabbath again',msg), quoted=tn('AC/DC',q), signed=tn('AC/DC',sig), linked=tn('AC/DC',anchor);
   const doc={location:{pathname:'/thread/1/test',href:'https://electriceye.freeforums.net/thread/1/test'},
-    querySelectorAll(s){return s==='.message'?[msg]:[{href:'https://electriceye.freeforums.net/board/11/general-music-discussion'}];},
+    querySelectorAll(s){return s==='.message'?[msg]:[{href:'https://electriceye.freeforums.net/board/11/general-music-discussion',closest:()=>null}];},
     createTreeWalker(){let i=0;const list=[first,second,quoted,signed,linked];return {nextNode(){this.currentNode=list[i++];return this.currentNode;}};},
     createDocumentFragment(){return {items:[],append(a){this.items.push(a);}};},
     createTextNode(t){return tn(t,null);},createElement(t){return mk(t);}
@@ -27,7 +27,7 @@ test('forum DOM adapter checks board, skips quotes/signatures/anchors and links 
   assert.equal(linkMessages(doc,matcher,slug=>'https://www.electriceyerock.com/artist/'+slug+'/'),2);
   assert.deepEqual(first.replacement.filter(x=>x.tag==='a').map(x=>x.href),['https://www.electriceyerock.com/artist/black-sabbath/','https://www.electriceyerock.com/artist/metallica/']);
   for(const n of [second,quoted,signed,linked])assert.equal(n.replacement,null);
-  doc.querySelectorAll=()=>[{href:'https://electriceye.freeforums.net/board/12/random-shiznit'}];
+  doc.querySelectorAll=()=>[{href:'https://electriceye.freeforums.net/board/12/random-shiznit',closest:()=>null}];
   assert.equal(linkMessages(doc,matcher,()=>{throw Error('must not link');}),0);
 });
 test('artist page native search is opt-in and uses canonical name only',()=>{
@@ -73,4 +73,32 @@ test('authorized remote registry renders only the indexed artist, without Blogge
   render(m,{n:'Pet Shop Boys'},'pet-shop-boys',data);assert.equal(m.children.length,0);
   render(m,{n:'Black Sabbath'},'black-sabbath',data);
   assert.equal(m.children[0].children[1].children[0].children[0].href,data.artists['black-sabbath'][0].url);
+});
+
+test('live breadcrumb only, not hidden navigation dropdown',()=>{
+  const {isMusicThread}=require('./bridge');
+  const doc={location:{pathname:'/thread/7891/new-electric-eye-interviews',href:'https://electriceye.freeforums.net/thread/7891/new-electric-eye-interviews'}};
+  const actual=(board)=>({href:'/board/'+board+'/example',closest:()=>null});
+  const hidden={href:'/board/11/general-music-discussion',closest:()=>({})};
+  doc.querySelectorAll=()=>[actual(12),hidden];
+  assert.equal(isMusicThread(doc),false);
+  doc.querySelectorAll=()=>[actual(11),hidden];
+  assert.equal(isMusicThread(doc),true);
+});
+test('realistic artist mentions with conservative musical context',()=>{
+  const m=makeMatcher({artists:[rec('Atheist','atheist'),rec('The Obsessed','the-obsessed'),rec('The Darts','the-darts'),rec('Fish','fish'),rec('Bread','bread')]});
+  assert.deepEqual(m.match('technical death metal pioneers Atheist, The Obsessed and The Darts').map(x=>x.slug),['atheist','the-obsessed','the-darts']);
+  assert.deepEqual(m.match('An atheist eats Fish and Bread.').map(x=>x.slug),[]);
+});
+test('bootstrap falls back to authoritative raw index and exposes only status',async()=>{
+  const fs=require('node:fs'),vm=require('node:vm');
+  const source=fs.readFileSync('forum-bridge/proboards-bootstrap.js','utf8');
+  const statuses=[],calls=[],warnings=[];
+  const document={readyState:'complete',documentElement:{setAttribute(k,v){assert.equal(k,'data-ee-forum-bridge');statuses.push(v);}},querySelector:()=>({})};
+  const window={ElectricEyeForumBridge:{isMusicThread:()=>true,makeMatcher:x=>x,linkMessages:()=>4}};
+  vm.runInNewContext(source,{window,document,AbortController,setTimeout,clearTimeout,console:{warn(...args){warnings.push(args);}},fetch:async(url,opts)=>{calls.push(url);assert.equal(opts.credentials,'omit');if(calls.length===1)throw new Error('test network failure');return {ok:true,json:async()=>({artists:[]})};}});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(statuses,['installed','loading-index-1','loading-index-2','linked-4']);
+  assert.equal(calls.length,2);
+  assert.equal(warnings.length,1);
 });
