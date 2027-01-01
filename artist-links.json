@@ -527,8 +527,43 @@
       "resolution": "not_found"
     },
     "abbey-blackwell": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "website": "https://abbeyraeblackwell.com/"
+      },
+      "links": {
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html",
+            "https://www.electriceyerock.com/2026/06/alt-rock-supergroup-drink-sea-announce.html",
+            "https://sonicabuse.com/drink-the-sea-speak-to-sonicabuse/",
+            "https://music.washington.edu/people/abbey-rae-blackwell",
+            "https://www.cornish.edu/staff/abigail-blackwell/",
+            "https://abbeyraeblackwell.com/",
+            "https://abbeyblackwell.bandcamp.com/album/dream-a-day",
+            "Exact interview participant Seattle bassist; same degree and bands confirmed official university and individual artist website, which explicitly links her music Instagram."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/abbeyraeblackwell/",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html",
+            "https://www.electriceyerock.com/2026/06/alt-rock-supergroup-drink-sea-announce.html",
+            "https://sonicabuse.com/drink-the-sea-speak-to-sonicabuse/",
+            "https://music.washington.edu/people/abbey-rae-blackwell",
+            "https://www.cornish.edu/staff/abigail-blackwell/",
+            "https://abbeyraeblackwell.com/",
+            "https://abbeyblackwell.bandcamp.com/album/dream-a-day",
+            "Exact interview participant Seattle bassist; same degree and bands confirmed official university and individual artist website, which explicitly links her music Instagram."
+          ],
+          "source": "Editorial review",
+          "url": "https://abbeyraeblackwell.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Abbey Blackwell"
     },
     "abel-selaocoe": {
@@ -1040,9 +1075,22 @@
     },
     "adrian-belew": {
       "anchors": {
+        "apple": "1296143",
         "website": "https://adrianbelew.net/"
       },
       "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/73c3f499-60e2-44e1-81dd-7fe2191461fa",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://adrianbelew.net/"
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/1296143",
+          "verifiedOn": "2027-01-01"
+        },
         "facebook": {
           "confidence": "verified",
           "evidence": [
@@ -4249,8 +4297,25 @@
       "wikidata": "Q201669"
     },
     "barrett-martin": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "website": "https://barrettmartin.bandcamp.com/"
+      },
+      "links": {
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html",
+            "https://www.electriceyerock.com/2026/06/alt-rock-supergroup-drink-sea-announce.html",
+            "https://sunyatarecords.com/store/drink-the-sea/",
+            "https://barrettmartin.com/biography/",
+            "https://barrettmartin.bandcamp.com/",
+            "Exact Screaming Trees/Mad Season drummer and Drink The Sea member; personal artist Bandcamp confirms both identity and solo repertoire. Official homepage direct endpoint returned 403; no bypass, chose accessible artist-owned Bandcamp as website."
+          ],
+          "source": "Editorial review",
+          "url": "https://barrettmartin.bandcamp.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Barrett Martin"
     },
     "barry-mills": {
@@ -5912,6 +5977,18 @@
           ],
           "source": "Editorial review",
           "url": "https://music.apple.com/artist/155784503",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/1801bd47-46ae-49ff-bfcd-6e01b562d880",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/155784503"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/blackstonecherry",
           "verifiedOn": "2027-01-01"
         },
         "instagram": {
@@ -10090,6 +10167,30 @@
           "source": "Editorial review",
           "url": "https://music.apple.com/us/artist/cuckoolander/916790107",
           "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/436014b8-0a99-46e0-99d4-ac88d1c9fe49",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/916790107"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/cuckoolandermusic",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/436014b8-0a99-46e0-99d4-ac88d1c9fe49",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/916790107"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/cuckoolander/",
+          "verifiedOn": "2027-01-01"
         }
       },
       "name": "Cuckoolander"
@@ -12941,9 +13042,22 @@
     },
     "dolly-parton": {
       "anchors": {
+        "apple": "535066",
         "website": "https://www.dollyparton.com/"
       },
       "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/1d543e07-d0d2-4834-a8db-d65c50c2a856",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.dollyparton.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/535066",
+          "verifiedOn": "2027-01-01"
+        },
         "facebook": {
           "confidence": "verified",
           "evidence": [
@@ -13497,8 +13611,53 @@
       "wikidata": "Q251865"
     },
     "duke-garwood": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "215782713"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html",
+            "https://www.electriceyerock.com/2026/06/alt-rock-supergroup-drink-sea-announce.html",
+            "https://sunyatarecords.com/store/drink-the-sea/",
+            "https://www.magnificent-artists.com/dukegarwood",
+            "https://heavenlyrecordings.com/artist/duke-garwood-2/",
+            "Exact British songwriter and Mark Lanegan collaborator; artist label direct outward personal Facebook and IG, Garden of Ashes and Heavy Love catalogue corroborated with label and management."
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/us/artist/duke-garwood/215782713",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html",
+            "https://www.electriceyerock.com/2026/06/alt-rock-supergroup-drink-sea-announce.html",
+            "https://sunyatarecords.com/store/drink-the-sea/",
+            "https://www.magnificent-artists.com/dukegarwood",
+            "https://heavenlyrecordings.com/artist/duke-garwood-2/",
+            "Exact British songwriter and Mark Lanegan collaborator; artist label direct outward personal Facebook and IG, Garden of Ashes and Heavy Love catalogue corroborated with label and management."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/dukejgarwood/",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html",
+            "https://www.electriceyerock.com/2026/06/alt-rock-supergroup-drink-sea-announce.html",
+            "https://sunyatarecords.com/store/drink-the-sea/",
+            "https://www.magnificent-artists.com/dukegarwood",
+            "https://heavenlyrecordings.com/artist/duke-garwood-2/",
+            "Exact British songwriter and Mark Lanegan collaborator; artist label direct outward personal Facebook and IG, Garden of Ashes and Heavy Love catalogue corroborated with label and management."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/dukegarwood/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Duke Garwood"
     },
     "duran-duran": {
@@ -13677,6 +13836,36 @@
           ],
           "source": "Editorial review",
           "url": "https://music.apple.com/artist/372799526",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q5318738",
+            "Exact independently verified official website P856: https://www.dylanleblanc.com/",
+            "https://www.electriceyerock.com/2022/06/dylan-leblanc-la-maroquinerie-paris.html",
+            "Official artist site and label confirm same Louisiana musician; booking agent confirms exact reviewed Paris date.",
+            "https://sedate-bookings.com/news/dylan-leblanc-add-new-european-dates",
+            "https://www.singlelock.com/dylanleblanc",
+            "https://www.dylanleblanc.com/contact"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/dylanleblancmusic",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q5318738",
+            "Exact independently verified official website P856: https://www.dylanleblanc.com/",
+            "https://www.electriceyerock.com/2022/06/dylan-leblanc-la-maroquinerie-paris.html",
+            "Official artist site and label confirm same Louisiana musician; booking agent confirms exact reviewed Paris date.",
+            "https://sedate-bookings.com/news/dylan-leblanc-add-new-european-dates",
+            "https://www.singlelock.com/dylanleblanc",
+            "https://www.dylanleblanc.com/contact"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/dylanleblanc_official",
           "verifiedOn": "2027-01-01"
         },
         "website": {
@@ -14041,6 +14230,30 @@
           ],
           "source": "Editorial review",
           "url": "https://music.apple.com/us/artist/eddie-van-halen/3249922",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/2a66baa5-9832-4fbc-8365-c9f607a89e47",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/3249922"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/eddievanhalen",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/2a66baa5-9832-4fbc-8365-c9f607a89e47",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/3249922"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/eddievanhalen/",
           "verifiedOn": "2027-01-01"
         }
       },
@@ -14487,8 +14700,23 @@
       "name": "Elegant Weapons"
     },
     "elliot-easton": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "68332068"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/06/fridays-playlist-elliot-easton-sessions.html",
+            "https://www.rhino.com/article/six-pack-elliot-easton",
+            "https://music.apple.com/us/album/change-no-change/74721060",
+            "Exact artist The Cars guitarist, label identifies only solo album Change No Change; Apple catalogue links same credited artist."
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/us/artist/elliot-easton/68332068",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Elliot Easton"
     },
     "elliott-murphy": {
@@ -16162,6 +16390,31 @@
         "website": "https://fishmusic.scot/"
       },
       "links": {
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/7c687bbb-ba1a-496d-919a-f322530739e4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://fishmusic.scot/",
+            "https://hit-channel.com/interview-fish-solo-ex-marillion/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/derek.dick",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/7c687bbb-ba1a-496d-919a-f322530739e4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://fishmusic.scot/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/fishderekdick/",
+          "verifiedOn": "2027-01-01"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -17177,9 +17430,47 @@
     },
     "fox-lake": {
       "anchors": {
+        "apple": "1213495158",
         "website": "https://www.foxlakeband.com/"
       },
       "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/d5a66bb2-c0ef-48cc-abfd-6debde3b0088",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.foxlakeband.com/",
+            "https://mnrkheavy.com/collections/fox-lake"
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/1213495158",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/d5a66bb2-c0ef-48cc-abfd-6debde3b0088",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.foxlakeband.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/FoxLakeCO",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/d5a66bb2-c0ef-48cc-abfd-6debde3b0088",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.foxlakeband.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/foxlakeco/",
+          "verifiedOn": "2027-01-01"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -19554,6 +19845,30 @@
           "url": "https://music.apple.com/artist/59865029",
           "verifiedOn": "2027-01-01"
         },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/dfbfe956-7719-4cd6-b4db-b9c22657c925",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/59865029"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/heathen.official",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/dfbfe956-7719-4cd6-b4db-b9c22657c925",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/59865029"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/Heathenthrash/",
+          "verifiedOn": "2027-01-01"
+        },
         "youtube": {
           "confidence": "verified",
           "evidence": [
@@ -19817,9 +20132,25 @@
     },
     "herbie-hancock": {
       "anchors": {
+        "apple": "51639",
         "website": "https://www.herbiehancock.com/"
       },
       "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q105875",
+            "Exact independently verified official website P856: https://www.herbiehancock.com/",
+            "https://www.electriceyerock.com/2026/10/fridays-playlist-big-score.html",
+            "https://www.herbiehancock.com/",
+            "https://www.herbiehancock.com/music/discography/album/blow-up/",
+            "https://www.bluenote.com/artist/herbie-hancock/",
+            "Authored film-score playlist explicitly attributes Blow-Up to Herbie Hancock; artist discography and Blue Note biography independently confirm exact film score. Typed homepage matches."
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/51639",
+          "verifiedOn": "2027-01-01"
+        },
         "facebook": {
           "confidence": "verified",
           "evidence": [
@@ -21955,8 +22286,25 @@
       "name": "Jerry Joseph"
     },
     "jesse-ed-davis": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "14472470"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/06/fridays-playlist-jess-ed-davis-sessions.html",
+            "https://www.okhistory.org/publications/enc/entry.php?entry=DA021",
+            "https://realgonemusic.com/products/jesse-ed-davis-tomorrow-may-not-be-your-day-the-unissued-atco-recordings-1970-1971-limited-2-lp-vinyl-edition",
+            "https://itunes.apple.com/lookup?id=281171592&country=us",
+            "https://itunes.apple.com/lookup?id=281147919&country=us",
+            "Historical society and reissue label identify exact guitarist, two independently verified credited solo albums match same catalogue artist ID."
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/us/artist/jesse-ed-davis/14472470",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Jesse “Ed” Davis"
     },
     "jesse-malin": {
@@ -22141,9 +22489,49 @@
     },
     "jimi-hendrix": {
       "anchors": {
+        "apple": "62852",
         "website": "https://www.jimihendrix.com/"
       },
       "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/06fb1c8b-566e-4cb2-985b-b467c90781d4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.jimihendrix.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/62852",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/06fb1c8b-566e-4cb2-985b-b467c90781d4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.jimihendrix.com/",
+            "https://ttabvue.uspto.gov/ttabvue/ttabvue-92071736-CAN-1.pdf#page=30",
+            "Public official estate legal filing identifies canonical named Facebook page, rather than older numeric alias."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/JimiHendrix/",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/06fb1c8b-566e-4cb2-985b-b467c90781d4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.jimihendrix.com/",
+            "https://ttabvue.uspto.gov/ttabvue/ttabvue-92071736-CAN-1.pdf#page=30"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/jimihendrix/",
+          "verifiedOn": "2027-01-01"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -22154,6 +22542,18 @@
           ],
           "source": "Editorial review",
           "url": "https://www.jimihendrix.com/",
+          "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.jimihendrix.com/",
+            "https://ttabvue.uspto.gov/ttabvue/ttabvue-92071736-CAN-1.pdf#page=30",
+            "https://www.youtube.com/channel/UCEqrtYLjy1o4hvaUI0J530w",
+            "Estate official legal filing identifies artist channel, stable current OAC explicitly matches artist estate reissues."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCEqrtYLjy1o4hvaUI0J530w",
           "verifiedOn": "2027-01-01"
         }
       },
@@ -22885,9 +23285,25 @@
     },
     "john-lydon": {
       "anchors": {
+        "apple": "61025308",
         "website": "https://johnlydon.com/"
       },
       "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q106662",
+            "Exact independently verified official website P856: https://johnlydon.com/",
+            "https://www.electriceyerock.com/2026/11/pil-embraces-ai-actual-intelligence-in.html",
+            "https://johnlydon.com/",
+            "https://johnlydon.com/about/",
+            "https://pilofficial.com/about/",
+            "Authored news explicitly identifies John Lydon founding Public Image Ltd in 1978 following Sex Pistols, with named early records. Both solo artist official biography and PiL band biography corroborate exact history. Individual domain matches legacy typed homepage."
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/61025308",
+          "verifiedOn": "2027-01-01"
+        },
         "facebook": {
           "confidence": "verified",
           "evidence": [
@@ -23026,8 +23442,24 @@
       "name": "John Mayer"
     },
     "john-mcgeoch": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "website": "https://www.johnmcgeoch.com/"
+      },
+      "links": {
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/04/fridays-playlist-john-mcgeoch-sessions.html",
+            "https://omnibuspress.com/products/the-light-pours-out-of-me-the-authorised-biography-of-john-mcgeoch-published-on-april-28th-2022",
+            "https://www.johnmcgeoch.com/about",
+            "https://www.johnmcgeoch.com/bio",
+            "Exact guitarist, authorised family biography and dedicated musician site corroborate the same Magazine, Siouxsie and PiL credits."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.johnmcgeoch.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "John McGeoch"
     },
     "john-mclaughlin": {
@@ -23167,8 +23599,25 @@
       "name": "John Scofield"
     },
     "johnny-depp": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "15506997"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/hollywood-vampires-doc-to-premiere-next.html",
+            "https://snapshot.apple.com/us/person/6621214213",
+            "https://media.rhino.com/release-info/18",
+            "https://www.jeffbeck.com/jeff-beck-and-johnny-depp-new-album-18-out-today-july-15%EF%BF%BC%EF%BF%BC/",
+            "https://music.apple.com/us/album/18/1628207368",
+            "Apple Snapshot actor and musician direct outbound artist URL and exact label collaboration with Jeff Beck, Hollywood Vampires co-founder."
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/us/artist/johnny-depp/15506997",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Johnny Depp"
     },
     "jonas-de-kesel": {
@@ -23352,7 +23801,8 @@
     },
     "joy-division": {
       "anchors": {
-        "apple": "722383"
+        "apple": "722383",
+        "website": "https://www.joydivisionofficial.com/"
       },
       "links": {
         "appleMusic": {
@@ -23368,6 +23818,18 @@
           "url": "https://music.apple.com/artist/722383",
           "verifiedOn": "2027-01-01"
         },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/722383"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/JoyDivisionOfficial",
+          "verifiedOn": "2027-01-01"
+        },
         "instagram": {
           "confidence": "verified",
           "evidence": [
@@ -23377,6 +23839,18 @@
           ],
           "source": "Editorial review",
           "url": "https://www.instagram.com/officialjoydivision",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/722383"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.joydivisionofficial.com/",
           "verifiedOn": "2027-01-01"
         },
         "youtube": {
@@ -24829,8 +25303,36 @@
       "name": "Kula Shaker"
     },
     "kurt-weill": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "366416",
+        "website": "https://www.kwf.org/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/fridays-playlist-rock-cabaret.html",
+            "https://www.kwf.org/about/",
+            "https://classical.music.apple.com/us/artist/366416",
+            "Foundation is responsible for preserving Weill legacy; exact composer dates and works match Apple Classical and Music. Foundation social pages not assigned to individual."
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/us/artist/kurt-weill/366416",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/fridays-playlist-rock-cabaret.html",
+            "https://www.kwf.org/about/",
+            "https://classical.music.apple.com/us/artist/366416",
+            "Foundation is responsible for preserving Weill legacy; exact composer dates and works match Apple Classical and Music. Foundation social pages not assigned to individual."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.kwf.org/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Kurt Weill"
     },
     "kvelertak": {
@@ -28415,6 +28917,18 @@
           "url": "https://www.facebook.com/maydayparade",
           "verifiedOn": "2027-01-01"
         },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/39076047-fce8-44cc-a388-4f6baba4acb4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/192466619"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/maydayparadeband/",
+          "verifiedOn": "2027-01-01"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -29923,6 +30437,30 @@
           "url": "https://music.apple.com/artist/466061729",
           "verifiedOn": "2027-01-01"
         },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/5fdbd21b-cdf7-4368-ad58-48b1fd49721a",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/466061729"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/ilovemonstertruck",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/5fdbd21b-cdf7-4368-ad58-48b1fd49721a",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/466061729"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/ilovemonstertruck/",
+          "verifiedOn": "2027-01-01"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -31405,6 +31943,18 @@
           ],
           "source": "Editorial review",
           "url": "https://www.facebook.com/NewOrder",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/f1106b17-dcbb-45f6-b938-199ccfab50cc",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/176722"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/neworderofficial/",
           "verifiedOn": "2027-01-01"
         },
         "website": {
@@ -34813,6 +35363,28 @@
           ],
           "source": "Editorial review",
           "url": "https://music.apple.com/artist/419045160",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q11446528",
+            "Exact independently corroborated apple ID: 419045160",
+            "https://music.apple.com/artist/419045160"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/ziyoouvachiofficial",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q11446528",
+            "Exact independently corroborated apple ID: 419045160",
+            "https://music.apple.com/artist/419045160"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/qb_announce",
           "verifiedOn": "2027-01-01"
         },
         "website": {
@@ -41175,6 +41747,28 @@
           "url": "https://music.apple.com/artist/14594844",
           "verifiedOn": "2027-01-01"
         },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1538935",
+            "Exact independently corroborated apple ID: 14594844",
+            "https://music.apple.com/artist/14594844"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/StiffLittleFingers",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1538935",
+            "Exact independently corroborated apple ID: 14594844",
+            "https://music.apple.com/artist/14594844"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/jakeburnsnufc",
+          "verifiedOn": "2027-01-01"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -41185,6 +41779,17 @@
           ],
           "source": "Editorial review",
           "url": "https://www.slf.rocks/",
+          "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1538935",
+            "Exact independently corroborated apple ID: 14594844",
+            "https://music.apple.com/artist/14594844"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCZZs3QA13BOWzUXQf-juW0Q",
           "verifiedOn": "2027-01-01"
         }
       },
@@ -44662,6 +45267,20 @@
           "url": "https://music.apple.com/artist/4421309",
           "verifiedOn": "2027-01-01"
         },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/49c4378b-3c36-4c5a-8999-8d936e74f39b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/4421309",
+            "https://thedivinecomedy.com/",
+            "https://thedivinecomedy.com/news/socials"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/divinecomedyhq/",
+          "verifiedOn": "2027-01-01"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -44673,6 +45292,20 @@
           ],
           "source": "Editorial review",
           "url": "https://thedivinecomedy.com/",
+          "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/49c4378b-3c36-4c5a-8999-8d936e74f39b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/4421309",
+            "https://thedivinecomedy.com/",
+            "https://thedivinecomedy.com/news/socials"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCLAD-DCYHq57mIArfHRPpZQ",
           "verifiedOn": "2027-01-01"
         }
       },
@@ -44979,9 +45612,46 @@
     },
     "the-funeral-portrait": {
       "anchors": {
+        "apple": "917467004",
         "website": "https://www.thefuneralportrait.com/"
       },
       "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/ff9df4b8-ab43-49aa-8a32-a1369aa50b31",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.thefuneralportrait.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/917467004",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/ff9df4b8-ab43-49aa-8a32-a1369aa50b31",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.thefuneralportrait.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/thefuneralportrait",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/ff9df4b8-ab43-49aa-8a32-a1369aa50b31",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.thefuneralportrait.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/tfp_insta/",
+          "verifiedOn": "2027-01-01"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -44992,6 +45662,18 @@
           ],
           "source": "Editorial review",
           "url": "https://www.thefuneralportrait.com/",
+          "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/ff9df4b8-ab43-49aa-8a32-a1369aa50b31",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.thefuneralportrait.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/@TheFuneralPortrait",
           "verifiedOn": "2027-01-01"
         }
       },
@@ -46505,6 +47187,18 @@
         "website": "https://www.themusicalbox.net/"
       },
       "links": {
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/86d4e0af-e422-4f17-9f92-733fb0685585",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.themusicalbox.net/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/OfficialTheMusicalBox",
+          "verifiedOn": "2027-01-01"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -49723,9 +50417,22 @@
     },
     "tony-levin": {
       "anchors": {
+        "apple": "2320830",
         "website": "https://tonylevin.com/"
       },
       "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/1fd8a385-ab08-418e-afc1-cb85f8e96b3f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://tonylevin.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/2320830",
+          "verifiedOn": "2027-01-01"
+        },
         "facebook": {
           "confidence": "verified",
           "evidence": [
@@ -49736,6 +50443,18 @@
           ],
           "source": "Editorial review",
           "url": "https://www.facebook.com/tonylevinofficial/",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/1fd8a385-ab08-418e-afc1-cb85f8e96b3f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://tonylevin.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/tonylevin/",
           "verifiedOn": "2027-01-01"
         },
         "website": {
@@ -49942,6 +50661,18 @@
           "url": "https://music.apple.com/artist/487841",
           "verifiedOn": "2027-01-01"
         },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://musicbrainz.org/artist/6c4d81f8-8a34-4cda-9a4b-538c539b50f4",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/487841"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/OfficialTowerOfPowerBand",
+          "verifiedOn": "2027-01-01"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -49953,6 +50684,17 @@
           ],
           "source": "Editorial review",
           "url": "https://www.towerofpower.com/",
+          "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1569899",
+            "Exact independently corroborated apple ID: 487841",
+            "https://music.apple.com/artist/487841"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCnZIdF-abrtma5QygyryEhg",
           "verifiedOn": "2027-01-01"
         }
       },
