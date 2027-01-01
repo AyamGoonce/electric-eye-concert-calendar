@@ -54,3 +54,6 @@ The locally installed footer now recognizes standalone dated concert-list rows (
 
 ### Concert billing conjunctions
 In structured post rows, exact indexed billings take precedence over separating performers on `+`, `&`, or `and`. Whole-name aliases differing only by a spaced `and`/ `&` are equivalent when the normalized owner is unique; hidden and colliding owners remain blockers, and an exact registered name has priority. Unknown supporting acts are skipped. This is a general rule, not a Springsteen exception; ordinary prose and RSS matching are unchanged.
+
+### Omitted leading article
+Post rendering recognizes the omitted initial `The` in indexed names. This is derived from existing records, including hidden owners for collision protection; it does not create artists or write aliases to the index. Exact registered spellings have priority. In prose, an inferred shortened form needs explicit musical context unless it is a distinctive multiword canonical name in its original capitalization; structured dated performer fields permit context-dependent forms, subject to all identity safeguards. Basic article/function-word results such as The from The The are not generated. RSS title matching is unchanged.
