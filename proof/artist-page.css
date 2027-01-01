@@ -61,3 +61,10 @@
 @media(max-width:850px){.ee-artist-results #ee-live-photography>ul,.ee-artist-results #ee-related-artists>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(max-width:380px){.ee-gallery-photo .ee-photo-caption{font-size:.68rem;padding:22px 7px 7px}}
 @media(prefers-reduced-motion:reduce){.ee-gallery-photo img{transition:none}}
+
+/* Accessible crawlable fallback: replaced only once the interactive content renders. */
+.ee-static-archive .ee-static-photo{display:block;width:min(100%,720px);height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin:18px 0}
+.ee-artist-results .ee-static-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0}
+.ee-static-links a{color:var(--ee-ink);text-underline-offset:3px}
+.ee-static-links a:hover{color:var(--ee-red)}
+.ee-archive-ad{margin:20px auto;max-width:970px;width:100%;text-align:center;overflow:hidden}

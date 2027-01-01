@@ -293,6 +293,8 @@
       concertSection.append(concertList);
       mount.append(concertSection);
     }
+    var staticArchive = document.getElementById("ee-static-archive");
+    if (staticArchive) staticArchive.remove();
   }
 
   document.addEventListener("DOMContentLoaded", render);
