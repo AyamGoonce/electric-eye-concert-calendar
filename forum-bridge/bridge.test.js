@@ -203,3 +203,33 @@ test('concert billing conjunction variants preserve whole identities and resolve
   assert.deepEqual(names('Fish and bread in Asia. Yes, okay.'),[]);
   assert.deepEqual(names('Bruce Springsteen & The E Street Band'),['bruce-springsteen']);
 });
+
+test('post-only omission of The is structural and safeguards common words and hidden collisions',()=>{
+  const m=makeMatcher({artists:[
+    rec('The Black Crowes','the-black-crowes'),rec('The Wildhearts','the-wildhearts'),
+    rec('The Rolling Stones','the-rolling-stones'),rec('The Pretty Reckless','the-pretty-reckless'),
+    rec('The Black Keys','the-black-keys'),rec('The The','the-the'),
+    rec('The Fish','the-fish'),rec('Fish','fish'),
+    rec('The Shared Act','the-shared-act'),rec('Hidden Act','hidden-act',{aliases:['The Shared Act'],hideFromArtistIndex:true}),
+    rec('The Nick Cave & The Bad Seeds','the-nick-cave-the-bad-seeds'),
+    rec('The Doors','the-doors'),rec('Black Sabbath','black-sabbath')
+  ]});
+  const names=s=>m.matchPostLine(s).map(x=>x.slug);
+  for(const name of ['Black Crowes','The Black Crowes','Rolling Stones','Wildhearts','Pretty Reckless','Black Keys']) {
+    const expected={'Black Crowes':'the-black-crowes','The Black Crowes':'the-black-crowes','Rolling Stones':'the-rolling-stones','Wildhearts':'the-wildhearts','Pretty Reckless':'the-pretty-reckless','Black Keys':'the-black-keys'}[name];
+    const line='7/1/26 '+name+' @ Black Sabbath';
+    assert.deepEqual(names(line),[expected]);
+    const hit=m.matchPostLine(line)[0];assert.equal(line.slice(hit.start,hit.end),name);
+  }
+  assert.deepEqual(names('I saw Black Crowes last night.'),['the-black-crowes']);
+  assert.deepEqual(names('The Black Crowes and Black Crowes'),['the-black-crowes','the-black-crowes']);
+  assert.deepEqual(names('the black crowes and the black keys'),['the-black-crowes']);
+  assert.deepEqual(names('black crowes flew overhead; I played the Black Keys.'),[]);
+  assert.deepEqual(names('The band Wildhearts performed.'),['the-wildhearts']);
+  assert.deepEqual(names('I need the Black Keys and the Doors painted.'),[]);
+  assert.deepEqual(names('7/1/26 Shared Act @ Black Sabbath'),[]);
+  assert.deepEqual(names('7/1/26 Fish @ Black Sabbath'),['fish']);
+  assert.deepEqual(names('7/1/26 The @ Black Sabbath'),[]);
+  assert.deepEqual(names('7/1/26 Nick Cave and The Bad Seeds @ Black Sabbath'),['the-nick-cave-the-bad-seeds']);
+  assert.deepEqual(m.match('Black Crowes tour').map(x=>x.slug),[]);
+});
