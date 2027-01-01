@@ -44,23 +44,48 @@
         bySlug.set(artist.slug, {name, slug: artist.slug, canonicalName: artist.canonicalName, ambiguityClass: artist.ambiguityClass, contextual: old ? old.contextual && required : required});
       }
     }
-    // Include the hidden/ambiguous-name blocker in the matcher so shorter substrings never win.
-    const names = [...owners.keys()].sort((a,b) => b.length-a.length || a.localeCompare(b));
-    const pattern = names.length ? new RegExp('(?<![\\p{L}\\p{N}\\p{M}_])(?:'+names.map(escape).join('|')+')(?![\\p{L}\\p{N}\\p{M}_])', 'giu') : null;
-    function match(text) {
-      if (!pattern || typeof text !== 'string' || text.length > 100000) return [];
+    // Post-only optional initial article. All registered names (including
+    // hidden aliases) participate in collision detection. A real registered
+    // spelling takes precedence over an inferred shortened spelling.
+    const shortOwners=new Map();
+    for (const [name,bySlug] of owners) {
+      if (!/^the\s+/u.test(name)) continue;
+      const key=name.replace(/^the\s+/u,'');
+      if (key.length<2 || /^(?:the|an|and|of|to)$/u.test(key)) continue;
+      if (!shortOwners.has(key)) shortOwners.set(key,new Map());
+      const target=shortOwners.get(key);
+      for (const [slug,record] of bySlug) {
+        const short=record.name.replace(/^the\s+/iu,'');
+        const titlecaseSafe=record.name===record.canonicalName &&
+          !needsContext(record.name,record) && !needsContext(short,record) && /\s/u.test(short);
+        const old=target.get(slug);
+        if (!old || titlecaseSafe) target.set(slug,{...record,name:short,contextual:true,articleless:true,titlecaseSafe});
+      }
+    }
+    const postOwners=new Map(shortOwners);
+    for (const [key,bySlug] of owners) postOwners.set(key,bySlug);
+    // Include hidden/ambiguous owners so shorter substrings never win.
+    function compile(map) {
+      const names=[...map.keys()].sort((a,b)=>b.length-a.length||a.localeCompare(b));
+      return names.length ? new RegExp('(?<![\\p{L}\\p{N}\\p{M}_])(?:'+names.map(escape).join('|')+')(?![\\p{L}\\p{N}\\p{M}_])','giu') : null;
+    }
+    const pattern=compile(owners),postPattern=compile(postOwners);
+    function match(text) {return matchText(text,false);}
+    function matchText(text,post) {
+      const regex=post?postPattern:pattern, lookup=post?postOwners:owners;
+      if (!regex || typeof text !== 'string' || text.length > 100000) return [];
       // Do not match raw URLs or e-mail addresses even when plain text.
       const blocked = [...text.matchAll(/(?:https?:\/\/|www\.)\S+|\b[^\s@]+@[^\s@]+\.[^\s@]+/giu)].map(m=>[m.index,m.index+m[0].length]);
       const result = [];
-      for (const hit of text.matchAll(pattern)) {
+      for (const hit of text.matchAll(regex)) {
         const start = hit.index, end = start + hit[0].length;
         if (word.test(text[start-1] || '') || word.test(text[end] || '')) continue;
         if (blocked.some(([a,b]) => a < end && b > start)) continue;
-        const candidates = owners.get(fold(hit[0]));
+        const candidates = lookup.get(fold(hit[0]));
         if (!candidates || candidates.size !== 1) continue;
         const record = candidates.values().next().value;
         if (!slugs.has(record.slug) || record.ambiguityClass === 'ambiguous') continue;
-        if (record.contextual) {
+        if (record.contextual && !(record.articleless && record.titlecaseSafe && hit[0]===record.name)) {
           // Context must be local and explicit, not just a generic music board.
           const before = text.slice(Math.max(0,start-48), start);
           const after = text.slice(end,end+48);
@@ -78,14 +103,14 @@
     // between different identities. Free-text and RSS matching stay unchanged.
     const normalizeBilling = name=>fold(name).replace(/\s+(?:and|&)\s+/gu,' & ');
     const billingOwners=new Map();
-    for (const [name,bySlug] of owners) {
+    for (const [name,bySlug] of postOwners) {
       const key=normalizeBilling(name);
       if (!/ & /u.test(key)) continue;
       if (!billingOwners.has(key)) billingOwners.set(key,new Map());
       const target=billingOwners.get(key);
       for (const [slug,record] of bySlug) target.set(slug,{...record,contextual:true});
     }
-    const performerOwners=name=>owners.get(fold(name)) || billingOwners.get(normalizeBilling(name));
+    const performerOwners=name=>postOwners.get(fold(name)) || billingOwners.get(normalizeBilling(name));
     // Exact performer fields, not free-text substring matching. This is post-only:
     // RSS/title matching deliberately retains its original, stricter behavior.
     function exactPerformer(text, start, end) {
@@ -102,7 +127,7 @@
       // A standalone artist/lineup followed by a spaced @ and nonempty venue.
       // Dates can be US/European slash/dot/dash dates or ISO dates.
       const at=/\s+@\s+/u.exec(text);
-      if (!at || !text.slice(at.index+at[0].length).trim()) return match(text);
+      if (!at || !text.slice(at.index+at[0].length).trim()) return matchText(text,true);
       const left=text.slice(0,at.index);
       const date=/^\s*(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))(?:\s*[-–—:]\s*|\s+)/u.exec(left);
       const dated=Boolean(date);
@@ -135,7 +160,7 @@
       // Undated lines need positive performer evidence; a lone ambiguous word
       // followed by '@' is not enough (e.g. "Fish @ market").
       const strong=hits.some(hit=>!hit.contextual || /\s/u.test(hit.text));
-      if (!dated && !strong) return hits.length ? [] : match(left);
+      if (!dated && !strong) return hits.length ? [] : matchText(left,true);
       // The right side is a venue, never a source of artist associations.
       // Unlisted performers, hidden records and homonyms are never invented.
       return hits;
