@@ -179,73 +179,105 @@
   }
 
   // Forum integration uses only an already indexed artist, with no background
-  // requests to ProBoards. Both native search and discussion links are opt-in.
-  function renderForumSearch(mount, artist, slug, remoteData) {
+  // requests to ProBoards. The native search shortcut is independently opt-in.
+  function renderForumSearch(mount, artist, slug) {
     var config = window.ElectricEyeForumSearch || {};
-    var remoteEnabled = remoteData && remoteData.schemaVersion === 1 && remoteData.enabled === true;
     if (!artist || !artist.n || artist.hideFromArtistIndex ||
-        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || (config.enabled !== true && !remoteEnabled)) return;
-    var searchPath = config.path || "/search";
-    var searchUrl = null;
-    if (config.enabled === true && (searchPath === "/search" || searchPath === "/search/results") &&
-        /^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(config.queryParam || "")) {
-      searchUrl = new URL("https://electriceye.freeforums.net" + searchPath);
-      Object.keys(config.fixedParams || {}).forEach(function (key) {
-        if (/^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(key) && typeof config.fixedParams[key] === "string")
-          searchUrl.searchParams.set(key, config.fixedParams[key]);
-      });
-      searchUrl.searchParams.set(config.queryParam, artist.n);
-    }
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || config.enabled !== true) return;
+    var path = config.path || "/search";
+    if ((path !== "/search" && path !== "/search/results") ||
+        !/^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(config.queryParam || "")) return;
+    var url = new URL("https://electriceye.freeforums.net" + path);
+    Object.keys(config.fixedParams || {}).forEach(function (key) {
+      if (/^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(key) && typeof config.fixedParams[key] === "string")
+        url.searchParams.set(key, config.fixedParams[key]);
+    });
+    url.searchParams.set(config.queryParam, artist.n);
+    var link = text(mount, "a", "Search Electric Eye Forum for " + artist.n);
+    link.href = url.href;
+  }
+
+  function renderForumDiscussions(mount, artist, slug, remoteData) {
+    if (!artist || !artist.n || artist.hideFromArtistIndex ||
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
+    var config = window.ElectricEyeForumSearch || {};
+    var data = remoteData || window.ElectricEyeForumDiscussions;
+    var enabled = remoteData ? remoteData.enabled === true : config.discussionsEnabled === true;
+    var rows = new Map(), now = Date.now();
     // A future approved registry must provide explicit, fresh public board
     // verification. Raw RSS candidates are never displayed here.
-    var data = remoteEnabled ? remoteData : window.ElectricEyeForumDiscussions;
-    var seen = new Set(), discussions = [];
-    if ((remoteEnabled || config.discussionsEnabled === true) && data && data.schemaVersion === 1 &&
+    if (enabled && data && data.enabled !== false && data.schemaVersion === 1 &&
         data.artists && Object.prototype.hasOwnProperty.call(data.artists, slug) &&
-        Array.isArray(data.artists[slug])) {
-      data.artists[slug].slice(0, 100).forEach(function (row) {
+        Array.isArray(data.artists[slug]) && data.artists[slug].length <= 50000) {
+      data.artists[slug].forEach(function (row) {
         if (!row || row.status !== "public-board-verified" || ![4,11].includes(row.boardId) ||
             typeof row.title !== "string" || !row.title.trim() || row.title.length > 500 ||
-            typeof row.url !== "string") return;
-        var age = Date.now() - Date.parse(row.verifiedAt);
+            /[\x00-\x1f\x7f]/.test(row.title) || typeof row.url !== "string") return;
+        var age = now - Date.parse(row.verifiedAt);
         if (!Number.isFinite(age) || age < 0 || age > 7 * 86400000) return;
         try {
           var u = new URL(row.url);
           var m = u.pathname.match(/^\/thread\/([1-9][0-9]{0,15})(?:\/[a-z0-9-]+)?\/?$/i);
           if (u.protocol !== "https:" || u.hostname !== "electriceye.freeforums.net" ||
               u.username || u.password || u.port || u.search || u.hash || !m ||
-              row.threadId !== m[1] || seen.has(m[1])) return;
-          seen.add(m[1]);
-          discussions.push({title:row.title,url:u.href});
+              row.threadId !== m[1]) return;
+          var destination = u.href;
+          var matchRank = 0;
+          if (row.matchType === "opening-post" || row.matchType === "repeated-replies") {
+            if (row.postThreadId !== row.threadId || typeof row.postId !== "string" ||
+                !/^[1-9][0-9]{0,15}$/.test(row.postId) ||
+                row.postUrl !== "https://electriceye.freeforums.net/post/" + row.postId + "/thread") return;
+            destination = row.postUrl;
+            matchRank = row.matchType === "opening-post" ? 1 : 2;
+          } else if (row.matchType !== undefined && row.matchType !== "title") return;
+          var activity = typeof row.lastActivityAt === "string" ? Date.parse(row.lastActivityAt) : NaN;
+          if (!Number.isFinite(activity) || activity > Date.parse(row.verifiedAt) || activity <= 0) activity = -1;
+          var old = rows.get(m[1]);
+          // Keep the most recent valid representation of a repeated thread.
+          if (!old || matchRank < old.matchRank || (matchRank === old.matchRank &&
+              (activity > old.activity || (activity === old.activity && age < old.age))))
+            rows.set(m[1], {id:m[1],title:row.title,url:destination,activity:activity,age:age,matchRank:matchRank});
         } catch (_) { /* Ignore malformed rows. */ }
       });
     }
-    if (!searchUrl && !discussions.length) return;
-    // Replace the initial native-search-only section after the optional data arrives.
     var previous = typeof document.getElementById === "function" && document.getElementById("ee-forum-discussions");
     if (previous && previous.parentNode === mount) previous.remove();
-    var section = document.createElement("details");
+    if (!rows.size) return; // No heading, space, button or placeholder.
+    var discussions = Array.from(rows.values());
+    if (discussions.some(function (row) { return row.matchRank === 0; }))
+      discussions = discussions.filter(function (row) { return row.matchRank === 0; });
+    discussions.sort(function (a,b) {
+      // Unknown activity must never be confused with the verification date.
+      // Prefer dated rows, then descending thread ID as a legacy fallback.
+      return b.activity - a.activity || b.id.length - a.id.length ||
+        b.id.localeCompare(a.id);
+    });
+    var section = document.createElement("section");
     section.id = "ee-forum-discussions";
-    var summary = document.createElement("summary");
-    summary.textContent = "Forum Discussions";
-    section.append(summary);
-    if (searchUrl) {
-      var link = document.createElement("a");
-      link.href = searchUrl.href;
-      link.textContent = "Search Electric Eye Forum for " + artist.n;
-      section.append(link);
-    }
-    if (discussions.length) {
-      var list = document.createElement("ul");
-      discussions.slice(0, 20).forEach(function (row) {
+    text(section, "h2", "From the Electric Eye Forum");
+    var list = document.createElement("ul");
+    section.append(list);
+    var shown = 0, pageSize = 5;
+    var more = document.createElement("button");
+    more.type = "button";
+    more.className = "ee-social-more";
+    more.setAttribute("aria-controls", "ee-forum-discussion-list");
+    list.id = "ee-forum-discussion-list";
+    function appendPage() {
+      discussions.slice(shown, shown + pageSize).forEach(function (row) {
         var item = document.createElement("li"), link = document.createElement("a");
         link.href = row.url;
         link.textContent = row.title;
         item.append(link);
         list.append(item);
       });
-      section.append(list);
+      shown = Math.min(shown + pageSize, discussions.length);
+      more.textContent = "Show more discussions";
+      more.hidden = shown === discussions.length;
     }
+    more.addEventListener("click", appendPage);
+    appendPage();
+    if (discussions.length > pageSize) section.append(more);
     mount.append(section);
   }
 
@@ -261,7 +293,7 @@
     window.fetch("https://raw.githubusercontent.com/AyamGoonce/electric-eye-concert-calendar/forum-discussions-public/discussions.json",
                  {credentials:"omit", cache:"no-cache", signal:controller.signal})
       .then(function (response) { if (!response.ok) return null; return response.json(); })
-      .then(function (data) { if (data && data.enabled === true) renderForumSearch(mount, artist, slug, data); })
+      .then(function (data) { if (data && data.enabled === true) renderForumDiscussions(mount, artist, slug, data); })
       .catch(function () {}).finally(function () { clearTimeout(timer); });
   }
 
@@ -328,7 +360,6 @@
     renderExternalLinks(title, artist, slug);
     if (Object.prototype.hasOwnProperty.call(index.artists, slug)) {
       renderForumSearch(mount, artist, slug);
-      loadForumDiscussions(mount, artist, slug);
     }
 
     var articleIds = artist ? (artist.ar || []) : [];
@@ -438,6 +469,10 @@
 
       concertSection.append(concertList);
       mount.append(concertSection);
+    }
+    if (Object.prototype.hasOwnProperty.call(index.artists, slug)) {
+      renderForumDiscussions(mount, artist, slug);
+      loadForumDiscussions(mount, artist, slug);
     }
   }
 
