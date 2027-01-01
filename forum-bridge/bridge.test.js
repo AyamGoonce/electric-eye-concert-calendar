@@ -233,3 +233,50 @@ test('post-only omission of The is structural and safeguards common words and hi
   assert.deepEqual(names('7/1/26 Nick Cave and The Bad Seeds @ Black Sabbath'),['the-nick-cave-the-bad-seeds']);
   assert.deepEqual(m.match('Black Crowes tour').map(x=>x.slug),[]);
 });
+
+test('trailing-date concert rows resolve slash-separated performers and exclude location fields',()=>{
+  const m=makeMatcher({artists:[
+    rec('Clutch','clutch'),rec('Corrosion of Conformity','corrosion-of-conformity'),
+    rec('The Pretty Reckless','the-pretty-reckless'),rec('The Black Crowes','the-black-crowes'),
+    rec('AC/DC','ac-dc'),rec('Earth, Wind & Fire','earth-wind-fire'),
+    rec('Aztec','aztec'),rec('San Antonio','san-antonio'),rec('Texas','texas'),
+    rec('Bruce Springsteen','bruce-springsteen',{aliases:['Bruce Springsteen and The E Street Band']}),
+    rec('Fish','fish'),rec('Bread','bread'),rec('Hidden Artist','hidden',{hideFromArtistIndex:true})
+  ]});
+  const names=s=>m.matchPostLine(s).map(x=>x.slug);
+  const line='Clutch / Corrosion Of Conformity / J.D. Pinkus, Aztec, San Antonio 4/29/26';
+  assert.deepEqual(names(line),['clutch','corrosion-of-conformity']);
+  for(const x of m.matchPostLine(line)) assert.equal(line.slice(x.start,x.end),x.text);
+  assert.deepEqual(names('The Pretty Reckless / Black Crowes, Aztec, San Antonio 4/29/26'),['the-pretty-reckless','the-black-crowes']);
+  assert.deepEqual(names('Bruce Springsteen & The E Street Band / AC/DC, Aztec, San Antonio, Texas 2026-04-29'),['bruce-springsteen','ac-dc']);
+  assert.deepEqual(names('Clutch / Earth, Wind & Fire, Aztec, San Antonio, 4/29/2026'),['clutch','earth-wind-fire']);
+  assert.deepEqual(names('Earth, Wind & Fire, Aztec, San Antonio 4/29/26'),['earth-wind-fire']);
+  assert.deepEqual(names('Unknown / Hidden Artist, Aztec, San Antonio 4/29/26'),[]);
+  assert.deepEqual(names('Clutch / Fish / bread, Aztec, San Antonio 4/29/26'),['clutch','fish']);
+  assert.deepEqual(names('4/29/26 Clutch / Corrosion of Conformity @ Aztec'),['clutch','corrosion-of-conformity']);
+  assert.deepEqual(names('Clutch / Corrosion of Conformity @ Aztec'),['clutch','corrosion-of-conformity']);
+  assert.deepEqual(names('the clutch in my car needs replacing; fish and bread'),[]);
+  assert.deepEqual(m.match(line).map(x=>x.slug),['corrosion-of-conformity','san-antonio']);
+});
+
+test('existing artist anchor contributes lineup context without itself being rewritten',()=>{
+  const make=(tag,classes=[],parent=null)=>({nodeType:1,tagName:tag.toUpperCase(),tag,parent,classes,dataset:{},childNodes:[],closest(sel){
+    for(let n=this;n;n=n.parent)if(sel.split(',').some(s=>{s=s.trim();return s[0]==='.'?n.classes.includes(s.slice(1)):s===n.tag;}))return n;return null;
+  }});
+  const tn=(nodeValue)=>({nodeType:3,nodeValue,replacement:null,replaceWith(f){this.replacement=f.items;}});
+  const msg=make('div',['message']), anchor=make('a',[],msg);
+  const first=tn('Clutch / '), last=tn(' / J.D. Pinkus, Aztec, San Antonio 4/29/26');
+  anchor.textContent='Corrosion Of Conformity';anchor.href='https://archive.electriceyerock.com/artist/corrosion-of-conformity/';anchor.childNodes=[tn(anchor.textContent)];
+  msg.childNodes=[first,anchor,last];
+  const m=makeMatcher({artists:[rec('Clutch','clutch'),rec('Corrosion of Conformity','corrosion-of-conformity'),rec('Aztec','aztec'),rec('San Antonio','san-antonio')]});
+  const doc={location:{pathname:'/thread/1/test',href:'https://electriceye.freeforums.net/thread/1/test'},
+    querySelectorAll(s){return s==='.message'?[msg]:[{href:'/board/4/concerts',closest:()=>null}];},
+    createDocumentFragment(){return {items:[],append(a){this.items.push(a);}};},
+    createTextNode:tn,createElement:make
+  };
+  assert.equal(linkMessages(doc,m,slug=>'https://archive.electriceyerock.com/artist/'+slug+'/'),1);
+  assert.equal(first.replacement.find(x=>x.tag==='a').href,'https://archive.electriceyerock.com/artist/clutch/');
+  assert.equal(anchor.childNodes[0].replacement,null);
+  assert.equal(last.replacement,null);
+  assert.deepEqual(m.matchPostLine('Clutch / Fish, Shop, Home 99/99/99'),[]);
+});
