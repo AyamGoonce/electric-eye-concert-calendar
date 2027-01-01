@@ -128,27 +128,19 @@
       if (record.contextual && name===name.toLocaleLowerCase('en-US')) return null;
       return {...record,start,end,text:name};
     }
-    function matchPostLine(text) {
-      // A standalone artist/lineup followed by a spaced @ and nonempty venue.
-      // Dates can be US/European slash/dot/dash dates or ISO dates.
-      const at=/\s+@\s+/u.exec(text);
-      if (!at || !text.slice(at.index+at[0].length).trim()) return matchText(text,true);
-      const left=text.slice(0,at.index);
-      const date=/^\s*(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))(?:\s*[-–—:]\s*|\s+)/u.exec(left);
-      const dated=Boolean(date);
-      const start=date ? date[0].length : 0;
-      const hits=[];
+    function parseLineup(text,start,end) {
+      const hits=[],known=[];
       // Prefer the longest complete indexed billing before treating joiners
       // as lineup separators. A hidden or colliding full-name owner consumes
       // that field without linking, even through conjunction normalization.
       const fields=[];
       let pos=start;
-      for (const sep of text.slice(start,left.length).matchAll(/\+|\s+(?:&|and)\s+/giu)) {
+      for (const sep of text.slice(start,end).matchAll(/\+|\s+(?:&|and|\/)\s+/giu)) {
         const end=start+sep.index;
         fields.push({start:pos,end});
         pos=end+sep[0].length;
       }
-      fields.push({start:pos,end:left.length});
+      fields.push({start:pos,end});
       for (let i=0;i<fields.length;) {
         let best=-1;
         for (let j=i;j<fields.length;j++) {
@@ -157,11 +149,62 @@
           if (performerOwners(field)) best=j;
         }
         if (best>=i) {
+          known.push({start:fields[i].start,end:fields[best].end});
           const hit=exactPerformer(text,fields[i].start,fields[best].end);
           if (hit) hits.push(hit);
           i=best+1;
         } else i++;
       }
+      return {hits,known};
+    }
+    function isCalendarDate(value) {
+      const fields=value.split(/[/.-]/u), nums=fields.map(Number);
+      const valid=(year,month,day)=>{
+        if (year<1000 || year>9999 || month<1 || month>12 || day<1) return false;
+        return day<=new Date(Date.UTC(year,month,0)).getUTCDate();
+      };
+      if (fields[0].length===4) return valid(nums[0],nums[1],nums[2]);
+      const year=fields[2].length===2 ? 2000+nums[2] : nums[2];
+      return valid(year,nums[0],nums[1]) || valid(year,nums[1],nums[0]);
+    }
+    function trailingDateLineup(text) {
+      // "Artist / Support, Venue, City 4/29/26". Require a terminal full
+      // numeric date and at least two comma-separated location fields.
+      const suffix=/(?:,\s*|\s+)(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))\s*$/u.exec(text);
+      if (!suffix || !isCalendarDate(suffix[1])) return null;
+      const prefix=text.slice(0,suffix.index);
+      const commas=[...prefix.matchAll(/,/gu)].map(m=>m.index);
+      const segments=prefix.split(',');
+      let lastEmpty=-1;
+      for (let i=1;i<segments.length;i++) if (!segments[i].trim()) lastEmpty=i;
+      const candidates=commas.slice(Math.max(0,lastEmpty),-1);
+      if (!candidates.length || !prefix.slice(0,candidates[0]).trim()) return null;
+      let boundary=candidates[0], parsed=parseLineup(text,0,boundary);
+      // A comma inside a complete indexed billing is part of the name, not
+      // a venue separator. Advance only on positive whole-name evidence,
+      // including hidden/colliding owners; never scan location names as acts.
+      for (const candidate of candidates.slice(1)) {
+        if (candidate-boundary>120) break;
+        const next=parseLineup(text,0,candidate);
+        if (next.known.some(s=>s.start<boundary && s.end>boundary)) {
+          boundary=candidate;parsed=next;
+        }
+      }
+      return parsed.hits;
+    }
+    function matchPostLine(text) {
+      if (typeof text!=='string' || text.length>100000) return [];
+      // A standalone artist/lineup followed by a spaced @ and nonempty venue.
+      // Dates can be US/European slash/dot/dash dates or ISO dates.
+      const at=/\s+@\s+/u.exec(text);
+      if (!at || !text.slice(at.index+at[0].length).trim()) {
+        const trailing=trailingDateLineup(text);
+        return trailing===null ? matchText(text,true) : trailing;
+      }
+      const left=text.slice(0,at.index);
+      const date=/^\s*(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2}))(?:\s*[-–—:]\s*|\s+)/u.exec(left);
+      const dated=Boolean(date);
+      const hits=parseLineup(text,date ? date[0].length : 0,left.length).hits;
       // Undated lines need positive performer evidence; a lone ambiguous word
       // followed by '@' is not enough (e.g. "Fish @ market").
       const strong=hits.some(hit=>!hit.contextual || /\s/u.test(hit.text));
