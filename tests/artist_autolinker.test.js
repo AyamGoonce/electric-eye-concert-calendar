@@ -10,6 +10,7 @@ class Element {
     this.attributes = options.attributes || {};
     this.parentElement = options.parent || null;
     this.children = [];
+    this.dataset = {};
     this.className = "";
     this.href = "";
     this.textContent = "";
@@ -24,7 +25,7 @@ class Element {
 
   matches(selector) {
     if (!selector) return false;
-    if (selector.startsWith(".")) return this.classes.has(selector.slice(1));
+    if (selector.startsWith(".")) return this.classes.has(selector.slice(1)) || this.className.split(/\s+/).includes(selector.slice(1));
     const attribute = selector.match(/^\[([^=\]]+)(?:=['"]?([^'"\]]+)['"]?)?\]$/);
     if (attribute) {
       if (!(attribute[1] in this.attributes)) return false;
@@ -34,7 +35,31 @@ class Element {
   }
 
   append(node) {
+    node.parentElement = this;
     this.children.push(node);
+  }
+
+  insertBefore(node, other) {
+    node.parentElement = this;
+    this.children.splice(this.children.indexOf(other), 0, node);
+  }
+
+  remove() {
+    if (this.parentElement) {
+      this.parentElement.children = this.parentElement.children.filter(node => node !== this);
+      this.parentElement = null;
+    }
+  }
+
+  setAttribute(name, value) { this.attributes[name] = value; }
+
+  querySelector(selector) {
+    for (const child of this.children) {
+      if (child.matches(selector)) return child;
+      const nested = child.querySelector(selector);
+      if (nested) return nested;
+    }
+    return null;
   }
 }
 
@@ -166,7 +191,6 @@ test("artist page waits for delayed concert feed and renders concert once", () =
   const handlers = {};
   const mount = new Element("main");
   mount.dataset = {};
-  mount.querySelector = selector => mount.children.find(node => node.tagName === selector);
   const document = {
     getElementById: () => mount,
     createElement: tag => new Element(tag),
@@ -186,15 +210,14 @@ test("artist page waits for delayed concert feed and renders concert once", () =
   handlers["ee:concert-data-ready"]();
   handlers["DOMContentLoaded"]();
   const sections = mount.children.filter(node => node.tagName === "section");
-  assert.deepEqual(sections.map(section => section.children[0].textContent), ["News", "Upcoming Concerts"]);
-  assert.match(sections[1].children[1].children[0].children[0].textContent, /Bataclan/);
+  assert.deepEqual(sections.map(section => section.children[0].textContent), ["Upcoming Concerts", "News"]);
+  assert.match(sections[0].children[1].children[0].children[0].textContent, /Bataclan/);
 });
 
 
 test("artist page displays available news and concert thumbnails without placeholders", () => {
   const mount = new Element("main");
   mount.dataset = {};
-  mount.querySelector = selector => mount.children.find(node => node.tagName === selector);
   const document = {getElementById: () => mount, createElement: tag => new Element(tag), addEventListener() {}};
   const window = {
     ElectricEyeContentIndex: {artists: {"floor-jansen": {n: "Floor Jansen", ar: ["news", "other"]}}, articles: {
@@ -209,12 +232,12 @@ test("artist page displays available news and concert thumbnails without placeho
     fetch: async () => ({ok: false})
   });
   const sections = mount.children.filter(node => node.tagName === "section");
-  const news = sections[0].children[1].children;
-  const concert = sections[1].children[1].children[0];
-  assert.equal(news[0].children[0].src, "https://example.test/news.jpg");
-  assert.equal(news[0].children[0].loading, "lazy");
+  const news = sections.find(section => section.children[0].textContent === "News").children[1].children;
+  const concert = sections.find(section => section.children[0].textContent === "Upcoming Concerts").children[1].children[0];
+  assert.equal(news[0].children[0].querySelector("img").src, "https://example.test/news.jpg");
+  assert.equal(news[0].children[0].querySelector("img").loading, "lazy");
   assert.equal(news[1].children[0].tagName, "div");
-  assert.equal(concert.children[0].src, "https://example.test/concert.jpg");
+  assert.equal(concert.children[0].querySelector("img").src, "https://example.test/concert.jpg");
   assert.match(concert.children[1].href, /#event-example$/);
 });
 
@@ -254,3 +277,4 @@ test("single-article shortcuts fall back to artist pages only on the current art
     assert.equal(linkedText(lowerCase).length, 0, "lowercase single-word safeguard is preserved");
   }
 });
+
