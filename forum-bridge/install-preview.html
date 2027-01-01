@@ -272,8 +272,41 @@
       return row.length<=120 && (row==='and' || row.split(/\s+/u).every(w=>
         /^(?:[\p{Lu}\p{N}][\p{L}\p{N}.'’!&+/-]*|[&+/]|and|of|the|in|to|with)$/u.test(w)));
     }
-    function matchPostLines(lines) {
-      const results=lines.map(line=>typeof line==='string'?matchPostLine(line):[]);
+    // Mixed-topic board: a subset of the standard post matches, never a
+    // broader matcher. Unreviewed names need clear local musical evidence.
+    function mixedSafe(text,hit) {
+      if (hit.ambiguityClass==='distinctive' && hit.name===hit.canonicalName &&
+          (reviewedDistinctive.has(fold(hit.text)) || reviewedPostDistinctive.has(fold(hit.text)))) return true;
+      if (hit.text===hit.text.toLocaleLowerCase('en-US')) return false;
+      const before=text.slice(Math.max(0,hit.start-70),hit.start);
+      const after=text.slice(hit.end,hit.end+70);
+      return hasLiveContext(text,hit.start,hit.end,hit,hit.text) ||
+        /\b(?:the band|the musician|the singer|album by|song by|concert by|(?:rock|metal|jazz|blues|punk|country|folk|pop|reggae|funk|soul)\s+(?:band|pioneers|group|act|singer|musician))\s+$/iu.test(before) ||
+        /^\s*(?:['’]s\s+)?(?:(?:new|latest|debut)\s+album|discography|setlist|concert)\b/iu.test(after);
+    }
+    function matchMixedLine(text) {
+      if (typeof text!=='string' || text.length>100000) return [];
+      // A schedule with an explicit stage marker, an explicitly musical list
+      // heading, or a festival scheduling predicate is stronger than a bare
+      // date/location row in a general-purpose board.
+      const timetable=timetableLineup(text);
+      if (timetable!==null) return /\b(?:main\s?stage|stage)\b/iu.test(text) ? timetable : timetable.filter(h=>mixedSafe(text,h));
+      const heading=listHeading(text);
+      if (heading) {
+        const start=heading.index+heading[0].length;
+        const hits=parseLineup(text,start,text.length,true).hits;
+        if (countArtists(hits)>=2) return [...matchText(text.slice(0,start),true).filter(h=>mixedSafe(text,h)),...hits];
+      }
+      const schedule=/\s+(?:are|were|will be)\s+playing\s+on\s+(?:\d+\s+different|different|separate|the same)\s+(?:days|stages)\b/iu.exec(text);
+      if (schedule) {
+        const hits=parseLineup(text,0,schedule.index,true).hits;
+        if (countArtists(hits)>=2) return hits;
+      }
+      return matchPostLine(text).filter(h=>mixedSafe(text,h));
+    }
+    function matchPostLines(lines,mode='music') {
+      const matchLine=mode==='mixed'?matchMixedLine:matchPostLine;
+      const results=lines.map(line=>typeof line==='string'?matchLine(line):[]);
       for (let i=0;i<lines.length;i++) {
         const line=lines[i];
         if (typeof line!=='string') continue;
@@ -328,18 +361,34 @@
     }
     return {match, matchPostLine, matchPostLines, slugs: Object.freeze([...slugs])};
   }
-  function isMusicThread(doc) {
-    if (!doc.location || !/^\/thread\/\d+(?:\/|$)/.test(doc.location.pathname)) return false;
-    return [...doc.querySelectorAll('#navigation-tree a, .nav-tree a')].some(a=>{
-      try {if (a.closest('.nav-tree-menu')) return false; const u=new URL(a.href,doc.location.href);return u.hostname==='electriceye.freeforums.net' && /^\/board\/(?:11|4)(?:\/|$)/.test(u.pathname);} catch (_) {return false;}
-    });
+  function threadBoardId(doc) {
+    if (!doc.location || !/^\/thread\/\d+(?:\/|$)/.test(doc.location.pathname)) return null;
+    let page;
+    try {page=new URL(doc.location.href);} catch (_) {return null;}
+    if (page.protocol!=='https:' || page.hostname!=='electriceye.freeforums.net' || page.username || page.password || page.port) return null;
+    const ids=new Set();
+    for(const a of doc.querySelectorAll('#navigation-tree a, .nav-tree a')) {
+      try {
+        if (a.closest('.nav-tree-menu')) continue;
+        const u=new URL(a.href,page.href);
+        if (u.hostname!=='electriceye.freeforums.net') continue;
+        const id=/^\/board\/(\d+)(?:\/|$)/.exec(u.pathname);
+        if (id) ids.add(Number(id[1]));
+      } catch (_) {continue;}
+    }
+    return ids.size===1 ? ids.values().next().value : null;
+  }
+  // Existing music-board scope is retained for code/tests referring to it.
+  function isMusicThread(doc) {return [4,11].includes(threadBoardId(doc));}
+  function postBoardMode(doc) {
+    const id=threadBoardId(doc);
+    return [4,6,11].includes(id)?'music':id===12?'mixed':null;
   }
   function linkMessages(doc, matcher, artistUrl) {
     let count = 0;
-    // Restrict to actual thread pages on the two verified music boards, fail closed.
-    if (!/^\/thread\/\d+(?:\/|$)/.test(doc.location.pathname)) return count;
-    const board = isMusicThread(doc);
-    if (!board) return count;
+    // The local post display policy is separate from the RSS board allowlist.
+    const mode=postBoardMode(doc);
+    if (!mode) return count;
     const excluded = 'a, .quote, .signature, .quote_header, blockquote, script, style, textarea, input, button, pre, code, iframe, ins, .adsbygoogle, [contenteditable], [data-ee-artist-link]';
     for (const msg of doc.querySelectorAll('.message')) {
       if (msg.closest(excluded) || msg.dataset.eeArtistProcessed === '1') continue;
@@ -382,7 +431,7 @@
       }
       visit(msg);flush();
       const seen = new Set(), pending=new Map();
-      const matchedLines=matcher.matchPostLines(lines.map(entry=>entry.barrier?null:entry.text));
+      const matchedLines=matcher.matchPostLines(lines.map(entry=>entry.barrier?null:entry.text),mode);
       for (const [lineIndex,entry] of lines.entries()) {
         for (const m of matchedLines[lineIndex]) {
           if (seen.has(m.slug)) continue;
@@ -428,7 +477,7 @@
     }
     return [...records.values()];
   }
-  return {makeMatcher, isMusicThread, linkMessages, previewThreads};
+  return {makeMatcher, isMusicThread, postBoardMode, linkMessages, previewThreads};
 });
 
 /* Paste AFTER bridge.js in the ProBoards board-specific Javascript footer.
@@ -451,7 +500,7 @@
     if (window.ElectricEyeForumLinksDisabled === true) {status('disabled');return;}
     const bridge=window.ElectricEyeForumBridge;
     if (!bridge) {status('bridge-missing');return;}
-    if (!bridge.isMusicThread(document)) {status('not-music-thread');return;}
+    if (!bridge.postBoardMode(document)) {status('not-eligible-thread');return;}
     if (!document.querySelector('.message')) {status('no-messages');return;}
     let matcher;
     for (let i=0;i<sources.length;i++) {
