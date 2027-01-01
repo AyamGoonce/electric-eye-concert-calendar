@@ -44,3 +44,18 @@ test('dated concert title establishes exact performer context without including 
  const r=finalize(actual,p,[verified(7,4,now,title)],now);
  assert.deepEqual(Object.keys(r.public.artists),['ga-20']);
 });
+test('verified latest-post date is preserved and sorts revived threads ahead of newer IDs',()=>{
+ const p=plan(index,[item(1),item(9),item(10)],empty,now);
+ const r=finalize(index,p,[
+   {...verified(1),lastActivityAt:'2027-01-01T09:00:00Z'},
+   {...verified(9),lastActivityAt:'2026-12-29T09:00:00Z'},
+   {...verified(10),lastActivityAt:'2027-01-02T09:00:00Z'}
+ ],now);
+ assert.deepEqual(r.public.artists['black-sabbath'].map(x=>x.threadId),['1','9','10']);
+ assert.equal(r.public.artists['black-sabbath'][0].lastActivityAt,'2027-01-01T09:00:00.000Z');
+ assert.equal(r.public.artists['black-sabbath'][2].lastActivityAt,undefined);
+ const later=now+5*86400000;
+ const next=plan(index,[],r.state,later);
+ const fresh=finalize(index,next,next.queue.map(x=>verified(Number(x.threadId),11,later)),later);
+ assert.equal(fresh.public.artists['black-sabbath'][0].lastActivityAt,'2027-01-01T09:00:00.000Z');
+});
