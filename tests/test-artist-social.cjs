@@ -189,7 +189,7 @@ test("video hero upgrades the same YouTube ID and accepts only a decoded high-re
 
 test("video hero rejects tiny HTTP-200 placeholders and falls through to the next ranked article",()=>{
   const f=fixture({artists:{example:{n:"Example",ar:[0,1,2]}},articles:[
-    {t:"Example (video)",u:"/video",y:"other",d:"2026-12-04",im:"https://img.youtube.com/vi/lUOTxfyd8Yk/default.jpg"},
+    {t:"Example (video)",u:"/video",y:"concert_review",d:"2026-12-04",im:"https://img.youtube.com/vi/lUOTxfyd8Yk/default.jpg"},
     {t:"Other artist",u:"/other",y:"news",d:"2026-12-03",im:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s72-c/other.jpg"},
     {t:"Example live",u:"/live",y:"concert_review",d:"2026-12-02",im:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s72-c/live.jpg"}
   ]});
@@ -214,4 +214,27 @@ test("video-only hero falls back to compact header when both high-res requests f
   assert.equal(f.mount.querySelector(".ee-hero-photo"),null);
   assert.match(f.mount.querySelector(".ee-hero").className,/ee-hero-no-image/);
   assert.ok(all(f.mount,n=>n.href==="/video").length);
+});
+
+test("latest concert review of the artist takes precedence over newer news and album reviews",()=>{
+  const base="https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s72-c/";
+  const f=fixture({artists:{example:{n:"Example",ar:[0,1,2,3]}},articles:[
+    {t:"Example announces a tour",u:"/news",y:"news",d:"2027-01-01",im:base+"news.jpg"},
+    {t:"Example album",u:"/album",y:"album_review",d:"2026-12-31",im:base+"album.jpg"},
+    {t:"Example live",u:"/live",y:"concert_review",d:"2026-12-30",im:base+"live.jpg"},
+    {t:"Example old concert",u:"/old",y:"concert_review",d:"2026-12-01",im:base+"old.jpg"}
+  ]});
+  assert.equal(f.mount.querySelector(".ee-hero-photo").href,"/live");
+});
+test("non-news artwork comes before news even when older; news-only artists are still supported",()=>{
+  const base="https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s72-c/";
+  const news={t:"Example news",u:"/news",y:"news",d:"2027-01-01",im:base+"news.jpg"};
+  const album={t:"Example album",u:"/album",y:"album_review",d:"2026-12-01",im:base+"album.jpg"};
+  const f=fixture({artists:{example:{n:"Example",ar:[0,1]}},articles:[news,album]});
+  assert.equal(f.mount.querySelector(".ee-hero-photo").href,"/album");
+  const img=f.mount.querySelector(".ee-hero-photo").querySelector("img");
+  img.onerror();img.onerror();
+  assert.equal(f.mount.querySelector(".ee-hero-photo").href,"/news");
+  const onlyNews=fixture({articles:[news]});
+  assert.equal(onlyNews.mount.querySelector(".ee-hero-photo").href,"/news");
 });
