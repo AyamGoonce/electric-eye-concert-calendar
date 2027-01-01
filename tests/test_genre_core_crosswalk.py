@@ -16,7 +16,7 @@ SNAPSHOT="20270101-003000"
 NOW=datetime(2027,1,1,12,tzinfo=timezone.utc)
 
 
-def fixture(path, *, fresh_mbid=MBID):
+def fixture(path, *, fresh_mbid=MBID, reverse=True):
     def row(n, fields):
         x=[r"\N"]*n
         for k,v in fields.items(): x[k]=str(v)
@@ -29,13 +29,13 @@ def fixture(path, *, fresh_mbid=MBID):
         "artist":"".join(row(19,{0:n+1,1:ids[n],2:name}) for n,name in enumerate(names)),
         "artist_alias":row(16,{0:1,1:7,2:"Alias Collision",6:3,15:"t"}),
         "l_artist_url":"".join(row(9,{0:n+1,1:n+1,2:artist,3:url}) for n,(artist,url) in enumerate(edges)),
-        "link":"".join(row(11,{0:n+1,1:31,10:"t" if artist==8 else "f"}) for n,(artist,url) in enumerate(edges)),
+        "link":"".join(row(11,{0:n+1,1:31,10:"t" if artist==8 else "f"}) for n,(artist,url) in enumerate(edges)) + row(11,{0:97,1:31,10:"f"}) + row(11,{0:98,1:99,10:"f"}),
         "link_type":row(16,{0:31,3:WIKIDATA_RELATION,4:"artist",5:"url",12:"f"}),
         "url":"".join(row(5,{0:n+1,2:f"https://www.wikidata.org/wiki/Q{123+n}"}) for n in range(8)),
     }
     # Reversed table order proves extraction does not rely on tar ordering.
     with tarfile.open(path,"w:bz2") as stream:
-        for name,value in reversed(list(tables.items())):
+        for name,value in (reversed(list(tables.items())) if reverse else tables.items()):
             b=value.encode()
             info=tarfile.TarInfo("mbdump/"+name)
             info.size=len(b)
@@ -64,6 +64,16 @@ class CoreCrosswalkTest(unittest.TestCase):
         self.assertEqual(core_plans(["Future Alpha"],self.path,now=NOW+timedelta(days=46)),({},None))
         (self.path/manifest["asset"]).write_bytes(b"corrupt")
         self.assertEqual(core_plans(["Future Alpha"],self.path,now=NOW),({},None))
+
+    def test_actual_core_order_prunes_unrelated_global_links(self):
+        import sqlite3
+        from scripts.build_concert_artist_crosswalk import extract_crosswalk
+        fixture(self.archive,reverse=False)
+        with sqlite3.connect(":memory:") as db:
+            rows=list(extract_crosswalk(self.archive,db))
+            self.assertNotIn(97,[r[0] for r in db.execute("SELECT id FROM link")])
+            self.assertNotIn(98,[r[0] for r in db.execute("SELECT id FROM link")])
+            self.assertIn(("future alpha","Future Alpha",MBID,"Q123"),rows)
 
     def test_wrong_archive_checksum_is_not_cached(self):
         with self.assertRaises(ValueError):

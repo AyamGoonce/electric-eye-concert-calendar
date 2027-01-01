@@ -66,6 +66,12 @@ def extract_crosswalk(archive, db):
         CREATE TABLE url(id INTEGER PRIMARY KEY, qid TEXT);
     """)
     seen=set()
+    # The official dump's observed artist -> l_artist_url -> link -> link_type
+    # order allows pruning the global relationship table without another
+    # decompression pass. The reverse-order fixture also works when the
+    # Wikidata relationship type is already known.
+    artist_url_links=set()
+    wikidata_types=set()
     with tarfile.open(archive, mode="r|bz2") as stream:
         for member in stream:
             name=member.name.removeprefix("./")
@@ -92,15 +98,20 @@ def extract_crosswalk(archive, db):
                     item=(int(row[1]),name_key(row[2]))
                 elif table=="l_artist_url":
                     item=(int(row[2]),int(row[1]),int(row[3]))
+                    artist_url_links.add(item[1])
                 elif table=="link":
                     if row[10]!="f" or any(v!=NULL for v in row[5:8]):
                         continue
                     item=(int(row[0]),int(row[1]))
+                    if (("l_artist_url" in seen and item[0] not in artist_url_links)
+                            or ("link_type" in seen and item[1] not in wikidata_types)):
+                        continue
                 elif table=="link_type":
                     if (row[3]!=WIKIDATA_RELATION or row[4:6]!=["artist","url"]
                             or row[12]!="f"):
                         continue
                     item=(int(row[0]),)
+                    wikidata_types.add(item[0])
                 else:
                     match=re.fullmatch(r"https://www\.wikidata\.org/wiki/(Q[1-9][0-9]*)/?",row[2])
                     if not match:

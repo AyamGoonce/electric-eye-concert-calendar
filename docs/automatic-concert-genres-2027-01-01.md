@@ -62,7 +62,10 @@ state synchronization is restricted to the matching genre field.
    workflow is reused after its normal independent artist registry
    publication; no second dump download, new token, or service. The
    crosswalk builder only reads CC0 artist/alias, active typed artist-to-
-   Wikidata relationships and exact URLs. It tests *all* canonical/alias name
+   Wikidata relationships and exact URLs. It prunes unrelated link rows
+   while streaming, using the existing artist-URL link IDs or known typed
+   relation IDs; the last successful actual import confirmed this table order
+   (run 53012898381). It tests *all* canonical/alias name
    and QID owners in the full snapshot, admits only globally unique distinctive
    canonical names with one-to-one active typed IDs, and retains only a small
    compressed factual name/MBID/QID index with archive and asset digests.
