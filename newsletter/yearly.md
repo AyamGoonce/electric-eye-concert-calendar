@@ -54,11 +54,15 @@ Uncategorized fallback and the usual eight-card initial limit. Category
 navigation remains visible during scrolling.
 
 The current Blogger page loader is maintained in
-`newsletter/blogger-loader.html`. Copy its viewer and script into the newsletter
+`newsletter/blogger-loader.html`. Copy its stylesheet, navigation, viewer and script into the newsletter
 Blogger page's HTML editor (replace the existing newsletter viewer/script,
 retaining any unrelated page content). It supports `?year=2026`, existing
 `?week=2026-W52` and `?month=2026-12`, and the default latest weekly/monthly
-manifest. Annual editions use a scrollable viewing area with a full-page link
+manifest. The Weekly, Monthly and Yearly navigation uses `?edition=weekly`,
+`?edition=monthly` and `?edition=yearly` to select the latest published issue
+of that frequency. Yearly navigation resolves the newest valid year from the
+archive index; it does not change the default weekly/monthly latest manifest.
+Annual editions use a scrollable viewing area with a full-page link
 so sticky navigation works inside an embedded document. Other editions keep
 their existing auto-height behavior. The annual URL becomes available once the
 corresponding year is published; the source commit does not edit Blogger itself.

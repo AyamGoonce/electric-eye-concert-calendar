@@ -57,26 +57,37 @@ select.value='';select.on.change();assert.equal(visible(),8);assert(!button.hidd
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const {source}=JSON.parse(fs.readFileSync(0,'utf8'));
 const mk=(props={})=>({...props,on:{},addEventListener(n,f){this.on[n]=f;}});
-function simulate(search) {
+async function simulate(search, years=[{path:'yearly/2025.html'},{path:'yearly/2026.html'},{path:'https://example.com/'}], manifestPath=null) {
  const el=mk({style:{},attrs:{},setAttribute(k,v){this.attrs[k]=v},contentWindow:{},parentNode:{insertBefore(link){el.link=link}}});
  const status={style:{},textContent:''};
- const win=mk({location:{search},setTimeout(){},ElectricEyeNewsletterLatest:{latest:{path:'weekly/2026-W52.html'}}});
- const doc={getElementById(id){return id==='ee-newsletter-frame'?el:status},createElement(){return {style:{}}},head:{appendChild(s){s.onload()}}};
- vm.runInNewContext(source,{window:win,document:doc,URLSearchParams,URL,Number,Date,encodeURIComponent});
- return {el,status,win};
+ const links=Object.fromEntries(['weekly','monthly','yearly'].map(f=>[f,{attrs:{},setAttribute(k,v){this.attrs[k]=v}}]));
+ const win=mk({location:{search},setTimeout(){},ElectricEyeNewsletterLatest:{latest:{path:'weekly/2026-W52.html'},editions:{weekly:{path:manifestPath||'weekly/2026-W52.html'},monthly:{path:'monthly/2026-12.html'}}}});
+ const doc={getElementById(id){return id==='ee-newsletter-frame'?el:id==='ee-newsletter-status'?status:links[id.replace('ee-newsletter-','')]},createElement(){return {style:{}}},head:{appendChild(s){s.onload()}}};
+ const fetch=async (url)=>{assert(url.startsWith('https://newsletter.electriceyerock.com/archives/index.json?'));return {ok:true,json:async()=>({editions:{yearly:years}})}};
+ vm.runInNewContext(source,{window:win,document:doc,URLSearchParams,URL,Number,Date,encodeURIComponent,fetch});
+ await new Promise(resolve=>setImmediate(resolve));
+ return {el,status,win,links};
 }
-for(const [query,path] of [['?year=2026','yearly/2026.html'],['?week=2026-W52','weekly/2026-W52.html'],['?month=2026-12','monthly/2026-12.html'],['','weekly/2026-W52.html']]){
- const {el,win}=simulate(query);
+(async()=>{
+for(const [query,path] of [['?year=2026','yearly/2026.html'],['?week=2026-W52','weekly/2026-W52.html'],['?month=2026-12','monthly/2026-12.html'],['','weekly/2026-W52.html'],['?edition=weekly','weekly/2026-W52.html'],['?edition=monthly','monthly/2026-12.html'],['?edition=yearly','yearly/2026.html']]){
+ const {el,win,links}=await simulate(query);
  assert.equal(el.src,'https://newsletter.electriceyerock.com/'+path);
+ const type=path.split('/')[0];
+ assert.equal(links[type].attrs['aria-current'],'page');
+ assert.equal(Object.values(links).filter(link=>link.attrs['aria-current']==='page').length,1);
  function message(data,origin='https://newsletter.electriceyerock.com',source=el.contentWindow){win.on.message({data,origin,source});}
  message({type:'electric-eye-newsletter-height',height:1500});
- assert.equal(el.style.height,query.startsWith('?year')?'85vh':'1500px');
+ assert.equal(el.style.height,type==='yearly'?'85vh':'1500px');
  message({type:'electric-eye-newsletter-ready'},'https://example.com');assert.notEqual(el.style.display,'block');
  message({type:'electric-eye-newsletter-ready'},'https://newsletter.electriceyerock.com',{});assert.notEqual(el.style.display,'block');
  message({type:'electric-eye-newsletter-ready'});assert.equal(el.style.display,'block');
- if(query.startsWith('?year'))assert.equal(el.link.style.display,'inline-block');
+ if(type==='yearly')assert.equal(el.link.style.display,'inline-block');
 }
-for(const query of ['?year=foo','?year=2026&month=2026-12','?year=9999','?year=','?week=2026-W99']){
- const {el,status}=simulate(query);assert.equal(el.src,undefined);assert(status.textContent.includes('Select a valid'))
+for(const query of ['?year=foo','?year=2026&month=2026-12','?year=9999','?year=','?week=2026-W99','?edition=yearly&year=2026','?edition=bogus']){
+ const {el,status}=await simulate(query);assert.equal(el.src,undefined);assert(status.textContent.includes('Select a valid'))
 }
+for(const [query,years,path] of [['?edition=yearly',[],null],['?edition=yearly',[{path:'yearly/9999.html'}],null],['?edition=weekly',[],'monthly/2026-12.html']]){
+ const {el,status}=await simulate(query,years,path);assert.equal(el.src,undefined);assert(status.textContent.includes('unavailable'))
+}
+})().catch(err=>{console.error(err);process.exitCode=1;});
 """, source)

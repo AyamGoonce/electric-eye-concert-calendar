@@ -1,3 +1,37 @@
+<style>
+#ee-newsletter-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 16px;
+}
+#ee-newsletter-nav a {
+  display: block;
+  padding: 11px 5px;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background: #19191d;
+  color: #eee;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+}
+#ee-newsletter-nav a:hover,
+#ee-newsletter-nav a:focus-visible {
+  border-color: #e33232;
+  color: #fff;
+}
+#ee-newsletter-nav a[aria-current="page"] {
+  background: #b51f29;
+  border-color: #e33232;
+  color: #fff;
+}
+</style>
+<nav id="ee-newsletter-nav" aria-label="Newsletter frequency">
+  <a id="ee-newsletter-weekly" href="?edition=weekly">Weekly</a>
+  <a id="ee-newsletter-monthly" href="?edition=monthly">Monthly</a>
+  <a id="ee-newsletter-yearly" href="?edition=yearly">Yearly</a>
+</nav>
 <div id="ee-newsletter-viewer">
 <p id="ee-newsletter-status">Loading Electric Eye newsletter…</p>
 <iframe id="ee-newsletter-frame" referrerpolicy="no-referrer" scrolling="no" style="border: 0; display: none; min-height: 600px; width: 100%;" title="Electric Eye Newsletter">
@@ -17,7 +51,8 @@
   var month = params.get("month");
   var week = params.get("week");
   var year = params.get("year");
-  var selected = ["week", "month", "year"].filter(function(key) {
+  var frequency = params.get("edition");
+  var selected = ["week", "month", "year", "edition"].filter(function(key) {
     return params.has(key);
   });
   var filename = null;
@@ -31,7 +66,8 @@
     filename = "yearly/" + year + ".html";
   }
 
-  var useLatest = selected.length === 0;
+  var useLatest = selected.length === 0 ||
+    (selected.length === 1 && /^(weekly|monthly|yearly)$/.test(frequency || ""));
 
   if (!filename && !useLatest) {
     status.textContent =
@@ -39,30 +75,17 @@
     return;
   }
 
-  var editionUrl = filename
-    ? NEWSLETTER_ORIGIN + "/" + filename
-    : null;
-
   var ready = false;
-  var yearly = filename && filename.indexOf("yearly/") === 0;
+  var yearly = false;
+  var fullPage = null;
 
-  // Keep the annual document scrollable inside the viewing area, so its
-  // sticky category navigation works even when thousands of cards are open.
-  // Weekly/monthly editions retain the original seamless auto-height behavior.
-  if (yearly) {
-    frame.setAttribute("scrolling", "auto");
-    frame.style.height = "85vh";
-    frame.style.minHeight = "400px";
-
-    var fullPage = document.createElement("a");
-    fullPage.href = editionUrl;
-    fullPage.textContent = "Open yearly edition in full page";
-    fullPage.target = "_blank";
-    fullPage.rel = "noopener noreferrer";
-    fullPage.style.display = "none";
-    fullPage.style.marginBottom = "12px";
-    frame.parentNode.insertBefore(fullPage, frame);
+  function selectFrequency(value) {
+    var link = document.getElementById("ee-newsletter-" + value);
+    if (link) link.setAttribute("aria-current", "page");
   }
+
+  if (filename) selectFrequency(filename.split("/")[0]);
+  else if (frequency) selectFrequency(frequency);
 
   function unavailable() {
     if (ready) return;
@@ -101,12 +124,61 @@
   // Display a fallback if no confirmation arrives within 15 seconds.
   window.setTimeout(unavailable, 15000);
 
-  function displayEdition(url) {
+  function validPath(path, type) {
+    if (typeof path !== "string") return false;
+    if (type === "weekly") return /^weekly\/\d{4}-W(0[1-9]|[1-4]\d|5[0-3])\.html$/.test(path);
+    if (type === "monthly") return /^monthly\/\d{4}-(0[1-9]|1[0-2])\.html$/.test(path);
+    if (type === "yearly") return /^yearly\/[1-9]\d{3}\.html$/.test(path) && path !== "yearly/9999.html";
+    return false;
+  }
+
+  function displayEdition(path) {
+    var type = typeof path === "string" ? path.split("/")[0] : "";
+    if (!validPath(path, type)) {
+      unavailable();
+      return;
+    }
+    selectFrequency(type);
+    yearly = type === "yearly";
+    var url = NEWSLETTER_ORIGIN + "/" + path;
+
+    // Annual editions retain an internal scrolling area and full-page link.
+    if (yearly) {
+      frame.setAttribute("scrolling", "auto");
+      frame.style.height = "85vh";
+      frame.style.minHeight = "400px";
+      fullPage = document.createElement("a");
+      fullPage.href = url;
+      fullPage.textContent = "Open yearly edition in full page";
+      fullPage.target = "_blank";
+      fullPage.rel = "noopener noreferrer";
+      fullPage.style.display = "none";
+      fullPage.style.marginBottom = "12px";
+      frame.parentNode.insertBefore(fullPage, frame);
+    }
     frame.src = url;
   }
 
-  if (editionUrl) {
-    displayEdition(editionUrl);
+  if (filename) {
+    displayEdition(filename);
+  } else if (frequency === "yearly") {
+    // The archive index lists published years, without altering the weekly/
+    // monthly latest manifest or guessing a year that has not been published.
+    fetch(NEWSLETTER_ORIGIN + "/archives/index.json?v=" + Date.now(), {cache: "no-cache"})
+      .then(function(response) {
+        if (!response.ok) throw new Error("Archive unavailable");
+        return response.json();
+      })
+      .then(function(archive) {
+        var years = archive && archive.editions && archive.editions.yearly;
+        if (!Array.isArray(years)) throw new Error("No yearly editions");
+        var paths = years.map(function(entry) { return entry && entry.path; })
+          .filter(function(path) { return validPath(path, "yearly"); })
+          .sort().reverse();
+        if (!paths.length) throw new Error("No yearly editions");
+        displayEdition(paths[0]);
+      })
+      .catch(unavailable);
   } else {
     // Fetch a fresh newsletter manifest on every page visit.
     // The timestamp prevents reuse of a stale cached latest.js.
@@ -120,17 +192,17 @@
 
     script.onload = function() {
       var manifest = window.ElectricEyeNewsletterLatest;
-      var path = manifest &&
-                 manifest.latest &&
-                 manifest.latest.path;
-
-      if (!path ||
-          !/^(weekly\/\d{4}-W\d{2}|monthly\/\d{4}-\d{2})\.html$/.test(path)) {
+      var item = manifest && (frequency
+        ? manifest.editions && manifest.editions[frequency]
+        : manifest.latest);
+      var path = item && item.path;
+      var type = frequency || (typeof path === "string" ? path.split("/")[0] : "");
+      if ((type !== "weekly" && type !== "monthly") || !validPath(path, type)) {
         unavailable();
         return;
       }
 
-      displayEdition(NEWSLETTER_ORIGIN + "/" + path);
+      displayEdition(path);
     };
 
     script.onerror = unavailable;
