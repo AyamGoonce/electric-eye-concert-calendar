@@ -10584,6 +10584,16 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.youtube.com/channel/UCFwIO2MQ2kSwePQduPRUrhg",
           "verifiedOn": "2026-12-31"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/cymandeofficial/",
+          "source": "Verified official website structured profiles",
+          "evidence": [
+            "https://cymandeofficial.com/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "verifiedOn": "2027-01-01",
+          "confidence": "corroborated"
         }
       },
       "musicbrainz": "21c5fb53-6fbc-4080-989a-b26d4540f4fd",
@@ -15571,6 +15581,36 @@
           "source": "Editorial review",
           "url": "https://enhancer.teamnowhere.org/",
           "verifiedOn": "2027-01-01"
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/fr/artist/enhancer/1535262497",
+          "source": "Verified official website structured profiles",
+          "evidence": [
+            "https://enhancer.teamnowhere.org/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "verifiedOn": "2027-01-01",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/enhancer_officiel/",
+          "source": "Verified official website structured profiles",
+          "evidence": [
+            "https://enhancer.teamnowhere.org/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "verifiedOn": "2027-01-01",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@enhancerofficiel",
+          "source": "Verified official website structured profiles",
+          "evidence": [
+            "https://enhancer.teamnowhere.org/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "verifiedOn": "2027-01-01",
+          "confidence": "corroborated"
         }
       },
       "name": "Enhancer"
