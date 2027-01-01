@@ -38,9 +38,25 @@ test('artist page native search is opt-in and uses canonical name only',()=>{
   const m=mk(),window={},document={createElement:mk};
   const render=vm.runInNewContext(fn+'\nrenderForumSearch',{window,document,URL,text(){}});
   render(m,{n:'Black Sabbath'},'black-sabbath');assert.equal(m.children.length,0);
-  window.ElectricEyeForumSearch={enabled:true,queryParam:'test_query',fixedParams:{test_type:'thread'}};
+  window.ElectricEyeForumSearch={enabled:true,path:'/search/results',queryParam:'test_query',fixedParams:{test_type:'thread'}};
   render(m,null,'pet-shop-boys');assert.equal(m.children.length,0);
   render(m,{n:'Hidden',hideFromArtistIndex:true},'hidden');assert.equal(m.children.length,0);
+  window.ElectricEyeForumSearch.discussionsEnabled=true;
+  const valid={status:'public-board-verified',boardId:11,title:'Black Sabbath discussion',url:'https://electriceye.freeforums.net/thread/1/black-sabbath',threadId:'1',verifiedAt:new Date().toISOString()};
+  window.ElectricEyeForumDiscussions={schemaVersion:1,artists:{'black-sabbath':[valid,{...valid,threadId:'2',url:'https://electriceye.freeforums.net/thread/2/other',status:'candidate-board-unverified'},{...valid,threadId:'3',url:'https://electriceye.freeforums.net/thread/3/stale',verifiedAt:'2000-01-01'},{...valid,threadId:'4',url:'https://electriceye.freeforums.net/thread/4/nonmusic',boardId:12}]}};
   render(m,{n:'Black Sabbath'},'black-sabbath');
-  assert.equal(m.children[0].children[0].href,'https://electriceye.freeforums.net/search?test_type=thread&test_query=Black+Sabbath');
+  assert.equal(m.children[0].children[2].children.length,1);
+  assert.equal(m.children[0].children[2].children[0].children[0].href,valid.url);
+  assert.equal(m.children[0].children[1].href,'https://electriceye.freeforums.net/search/results?test_type=thread&test_query=Black+Sabbath');
+});
+
+test('compact projections preserve hidden ambiguity and strict homonyms',()=>{
+  const compact={schemaVersion:1,format:'ee-forum-dictionary',records:[
+    ['a','Same Name','distinctive',0,[],[]],['b','Same Name','distinctive',1,[],[]],
+    ['hicham','Hicham','ambiguous',0,[],[]],['fish','Fish','distinctive',0,[],[]],
+    ['black-sabbath','Black Sabbath','distinctive',0,[],[]]]};
+  const m=makeMatcher(compact);
+  assert.deepEqual(m.match('Same Name, the singer Hicham').map(x=>x.slug),[]);
+  assert.deepEqual(m.match('Fish’s latest album and Black Sabbath').map(x=>x.slug),['fish','black-sabbath']);
+  assert.throws(()=>makeMatcher({schemaVersion:1,format:'ee-forum-dictionary',records:[['a']]}));
 });
