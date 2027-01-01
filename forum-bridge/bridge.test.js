@@ -38,7 +38,7 @@ test('forum DOM adapter checks board, skips quotes/signatures/anchors and links 
   assert.equal(linkMessages(doc,matcher,slug=>'https://archive.electriceyerock.com/artist/'+slug+'/'),2);
   assert.deepEqual(first.replacement.filter(x=>x.tag==='a').map(x=>x.href),['https://archive.electriceyerock.com/artist/black-sabbath/','https://archive.electriceyerock.com/artist/metallica/']);
   for(const n of [second,quoted,signed,linked])assert.equal(n.replacement,null);
-  doc.querySelectorAll=()=>[{href:'https://electriceye.freeforums.net/board/12/random-shiznit',closest:()=>null}];
+  doc.querySelectorAll=()=>[{href:'https://electriceye.freeforums.net/board/99/unrecognized',closest:()=>null}];
   assert.equal(linkMessages(doc,matcher,()=>{throw Error('must not link');}),0);
 });
 test('artist page native search is opt-in and uses canonical name only',()=>{
@@ -106,7 +106,7 @@ test('bootstrap falls back to authoritative raw index and exposes only status',a
   const source=fs.readFileSync('forum-bridge/proboards-bootstrap.js','utf8');
   const statuses=[],calls=[],warnings=[];
   const document={readyState:'complete',documentElement:{setAttribute(k,v){assert.equal(k,'data-ee-forum-bridge');statuses.push(v);}},querySelector:()=>({})};
-  const window={ElectricEyeForumBridge:{isMusicThread:()=>true,makeMatcher:x=>x,linkMessages:(doc,matcher,route)=>{assert.equal(route('the-obsessed'),'https://archive.electriceyerock.com/artist/the-obsessed/');return 4;}}};
+  const window={ElectricEyeForumBridge:{postBoardMode:()=>'music',makeMatcher:x=>x,linkMessages:(doc,matcher,route)=>{assert.equal(route('the-obsessed'),'https://archive.electriceyerock.com/artist/the-obsessed/');return 4;}}};
   vm.runInNewContext(source,{window,document,AbortController,setTimeout,clearTimeout,console:{warn(...args){warnings.push(args);}},fetch:async(url,opts)=>{calls.push(url);assert.equal(opts.credentials,'omit');if(calls.length===1)throw new Error('test network failure');return {ok:true,json:async()=>({artists:[]})};}});
   await new Promise(resolve=>setImmediate(resolve));
   assert.deepEqual(statuses,['installed','loading-index-1','loading-index-2','linked-4']);
@@ -343,4 +343,63 @@ test('reviewed distinctive spellings are safe in posts while animal, platform an
   assert.deepEqual(m.match('Eyehategod and Helloween').map(x=>x.slug),[]);
   const collision=makeMatcher({artists:[rec('Eyehategod','eyehategod'),rec('Eyehategod','other-owner',{hideFromArtistIndex:true})]});
   assert.deepEqual(collision.matchPostLine('Eyehategod'),[]);
+});
+
+test('four explicit board policies, with unknown, conflicting or foreign breadcrumbs failing closed',()=>{
+  const {postBoardMode,isMusicThread}=require('./bridge');
+  const doc=(ids,href='https://electriceye.freeforums.net/thread/42/example?page=2')=>({
+    location:{pathname:new URL(href).pathname,href},
+    querySelectorAll:()=>ids.map(id=>({href:'/board/'+id+'/example',closest:()=>null}))
+  });
+  for (const id of [4,6,11]) assert.equal(postBoardMode(doc([id])),'music');
+  assert.equal(postBoardMode(doc([12])),'mixed');
+  assert.equal(postBoardMode(doc([99])),null);
+  assert.equal(postBoardMode(doc([])),null);
+  assert.equal(postBoardMode(doc([4,12])),null);
+  assert.equal(postBoardMode(doc([4],'https://other.example/thread/42/example')),null);
+  assert.equal(postBoardMode(doc([4],'https://electriceye.freeforums.net/board/4/example')),null);
+  assert.equal(isMusicThread(doc([6])),false);
+  assert.equal(isMusicThread(doc([12])),false);
+  const hidden=doc([12]);
+  hidden.querySelectorAll=()=>[{href:'/board/12/example',closest:()=>null},{href:'/board/4/music',closest:()=>({})}];
+  assert.equal(postBoardMode(hidden),'mixed');
+});
+
+test('mixed-topic board requires positive musical context except reviewed distinctive canonical names',()=>{
+  const m=makeMatcher({artists:[
+    rec('Black Sabbath','black-sabbath'),rec('The Rolling Stones','the-rolling-stones'),
+    rec('Eyehategod','eyehategod'),rec('Metallica','metallica'),rec('Queensrÿche','queensryche'),
+    rec('Mastodon','mastodon'),rec('Fish','fish'),rec('Bread','bread'),rec('Accept','accept'),
+    rec('Hidden Band','hidden',{hideFromArtistIndex:true}),rec('Shared Name','shared-a'),rec('Shared Name','shared-b')
+  ]});
+  const names=(line,mode='mixed')=>m.matchPostLines([line],mode)[0].map(x=>x.slug);
+  assert.deepEqual(names('Black Sabbath and Rolling Stones','music'),['black-sabbath','the-rolling-stones']);
+  assert.deepEqual(names('Black Sabbath and Rolling Stones'),[]);
+  assert.deepEqual(names('Eyehategod, Metallica and Queensrÿche'),['eyehategod','metallica','queensryche']);
+  assert.deepEqual(names('I joined Mastodon. Fish and Bread. Accept our offer.'),[]);
+  assert.deepEqual(names('The band Black Sabbath and the band Fish'),['black-sabbath','fish']);
+  assert.deepEqual(names('Mastodon’s latest album'),['mastodon']);
+  assert.deepEqual(names('7/1/26 Fish @ market'),[]);
+  assert.deepEqual(names('Fish / Bread, Market, Home 7/1/26'),[]);
+  assert.deepEqual(names('16:00-17:00 - Fish - Market'),[]);
+  assert.deepEqual(names('16:00-17:00 - ACCEPT - Mainstage 1'),['accept']);
+  assert.deepEqual(names('Bands I want to see: Black Sabbath / Mastodon / Fish'),['black-sabbath','mastodon','fish']);
+  assert.deepEqual(m.matchPostLines(['Bands I want to see:','Fish','Black Sabbath',null,'Bread'],'mixed').flat().map(x=>x.slug),['fish','black-sabbath']);
+  assert.deepEqual(names('The band Hidden Band and the band Shared Name'),[]);
+});
+test('DOM linking applies the correct policy per section without changing stored content',()=>{
+  const m=makeMatcher({artists:[rec('Black Sabbath','black-sabbath'),rec('Eyehategod','eyehategod')]});
+  const route=slug=>'https://archive.electriceyerock.com/artist/'+slug+'/';
+  for(const [board,expected] of [[4,2],[6,2],[11,2],[12,1],[99,0]]) {
+    const node={nodeType:3,nodeValue:'Black Sabbath and Eyehategod',replacement:null,replaceWith(f){this.replacement=f.items;}};
+    const msg={nodeType:1,tagName:'DIV',childNodes:[node],dataset:{},closest:()=>null};
+    const doc={location:{pathname:'/thread/1/test',href:'https://electriceye.freeforums.net/thread/1/test?page=2'},
+      querySelectorAll(s){return s==='.message'?[msg]:[{href:'/board/'+board+'/example',closest:()=>null}];},
+      createDocumentFragment(){return {items:[],append(a){this.items.push(a);}};},
+      createTextNode(t){return {nodeValue:t};},createElement(tag){return {tag,dataset:{}};}
+    };
+    assert.equal(linkMessages(doc,m,route),expected);
+    assert.equal(node.nodeValue,'Black Sabbath and Eyehategod');
+    if(board===12)assert.deepEqual(node.replacement.filter(x=>x.tag==='a').map(x=>x.href),[route('eyehategod')]);
+  }
 });
