@@ -590,6 +590,60 @@
     else mount.append(section);
   }
 
+  // Manual, single responsive unit on an explicitly approved live artist route.
+  // Never run on previews, candidates, query overrides, or without a functioning
+  // certified CMP. The provider handles the actual TCF consent decision.
+  function prepareArchiveAd(mount, slug) {
+    var client=mount.dataset.eeAdClient, slot=mount.dataset.eeAdSlot;
+    if (!/^ca-pub-\d{16}$/.test(client || "") || !/^\d{6,16}$/.test(slot || "") ||
+        location.protocol !== "https:" || location.hostname !== "archive.electriceyerock.com" ||
+        location.pathname !== "/artist/"+slug+"/" || location.search ||
+        mount.dataset.archiveAdRequested || typeof window.__tcfapi !== "function") return;
+    mount.dataset.archiveAdRequested="1";
+    var placed=false;
+    try {
+      window.__tcfapi("addEventListener",2,function(data,success){
+        if(!success || !data || placed ||
+           !(data.gdprApplies===false || data.eventStatus==="tcloaded" || data.eventStatus==="useractioncomplete")) return;
+        placed=true;
+        if(data.listenerId) window.__tcfapi("removeEventListener",2,function(){},data.listenerId);
+        var editorial=artistSections(mount).filter(function(section){
+          var h=section.querySelector("h2");
+          return h && Object.keys(headings).some(function(k){return headings[k]===h.textContent;});
+        });
+        if(!editorial.length) return;
+        var block=document.createElement("div");
+        block.className="ee-archive-ad";
+        block.setAttribute("aria-label","Advertisement");
+        var unit=document.createElement("ins");
+        unit.className="adsbygoogle";
+        unit.style.display="block";
+        unit.setAttribute("data-ad-client",client);
+        unit.setAttribute("data-ad-slot",slot);
+        unit.setAttribute("data-ad-format","auto");
+        unit.setAttribute("data-full-width-responsive","true");
+        block.append(unit);
+        var next=editorial[0].nextElementSibling;
+        if(next) mount.insertBefore(block,next);
+        else mount.append(block);
+        try {
+          // Google handles consent and ad eligibility; no tracking values are
+          // synthesized or consent preferences overridden by our renderer.
+          if(!document.querySelector('script[data-ee-archive-ads]')){
+            var script=document.createElement("script");
+            script.async=true;
+            script.crossOrigin="anonymous";
+            script.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+client;
+            script.setAttribute("data-ee-archive-ads","1");
+            script.onerror=function(){block.remove();};
+            document.head.append(script);
+          }
+          (window.adsbygoogle=window.adsbygoogle||[]).push({});
+        } catch (_) {block.remove();}
+      });
+    } catch (_) { /* Missing or failing CMP is an ad opt-out, not a page error. */ }
+  }
+
   function render() {
     var mount = document.getElementById("ee-artist-results");
     var index = window.ElectricEyeContentIndex;
@@ -757,7 +811,10 @@
     }
     renderLivePhotography(mount,index,artist);
     renderRelatedArtists(mount,index,artist,slug,genreData);
+    var staticArchive = document.getElementById("ee-static-archive");
+    if (staticArchive) staticArchive.remove();
     renderSectionNavigation(mount);
+    prepareArchiveAd(mount,slug);
   }
 
   // Album data is an optional, independent public feed. Never block archive rendering.

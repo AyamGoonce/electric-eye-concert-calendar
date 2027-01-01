@@ -111,7 +111,7 @@ PUBLIC_STABLE_ASSETS = (
     "artist-page.js",
     "artist-page.css", "artist-autolinker.js", "artist.html",
     "coverage-page.js", "coverage.html",
-    "archive-index.js", "archive-index.css",
+    "archive-index.js", "archive-index.css", "archive-sitemap.xml",
     "electric-eye-artist-lookup.js", "electric-eye-content-current.js",
     "artist-index.json", "artist-index.csv", "artist-article-associations.csv",
 )
@@ -1066,11 +1066,12 @@ def build(args) -> int:
             allow_large_change=args.allow_large_count_change,
         )
 
+    from concert_calendar.archive_seo import verified_registry
     route_result = write_clean_routes(
         output_dir,
         content_index,
         events_data,
-        genre_index=genre_index,
+        genre_index=genre_index, profile_registry=verified_registry(),
     )
     print(
         f"Created {route_result['artists']} artist routes, "

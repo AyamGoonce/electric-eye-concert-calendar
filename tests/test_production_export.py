@@ -617,3 +617,28 @@ class IntegrationAssetTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class ArchiveMetadataRouteTests(unittest.TestCase):
+    def test_generated_route_is_crawlable_and_ads_are_inert(self):
+        from concert_calendar.production_export import write_clean_routes
+        from xml.etree import ElementTree as ET
+        url = "https://www.electriceyerock.com/2026/12/test.html"
+        content = {"artists":{"test-band":{"n":"Test Band","ar":[0],"da":[0],"identity":{"members":["Test Person"]}}},
+                   "articles":[{"t":"Test Band @ Venue","u":url,"y":"concert_review","d":"2026-12-01",
+                                "im":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/a/s72-c/test.JPG"}]}
+        genres = {"genres":[{"name":"Progressive Rock","artists":["Test Band"],"directArtists":["Test Band"]}]}
+        with tempfile.TemporaryDirectory() as output:
+            write_clean_routes(output,content,[],genre_index=genres,ad_config={"enabled":False})
+            root=Path(output)
+            soup=BeautifulSoup((root/"artist/test-band/index.html").read_text(),"html.parser")
+            self.assertEqual(soup.select_one("link[rel=canonical]")["href"],"https://archive.electriceyerock.com/artist/test-band/")
+            self.assertIn("concert reviews",soup.select_one('meta[name=description]')["content"])
+            self.assertEqual(soup.select_one("#ee-static-archive h1").text,"Test Band")
+            self.assertTrue(soup.select_one(f'#ee-static-archive a[href="{url}"]'))
+            self.assertFalse(soup.select_one("[data-ee-ad-client]"))
+            self.assertNotIn("pagead2.googlesyndication.com",str(soup))
+            graph=json.loads(soup.select_one('script[type="application/ld+json"]').text)["@graph"]
+            self.assertEqual(graph[2]["@type"],"MusicGroup")
+            urls=[n.text for n in ET.parse(root/"archive-sitemap.xml").getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+            self.assertIn("https://archive.electriceyerock.com/artist/test-band/",urls)
+            self.assertIn("https://archive.electriceyerock.com/genre/progressive-rock/",urls)

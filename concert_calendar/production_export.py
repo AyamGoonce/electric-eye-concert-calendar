@@ -12,6 +12,7 @@ import unicodedata
 from urllib.parse import urlparse
 
 from concert_calendar.models import ConcertEvent
+from concert_calendar import archive_seo as seo
 from concert_calendar.content_index import slugify, _genre_only_identity
 from concert_calendar.event_images import repeated_generic_image_urls
 from concert_calendar.genres import PUBLIC_GENRES, map_raw_genre, map_raw_genres, event_detail_genres
@@ -480,6 +481,9 @@ def _clean_route_page(
     mount_id: str,
     renderer: str,
     extra_scripts: tuple[str, ...] = (),
+    meta: str = "",
+    static: str = "",
+    ad_attributes: str = "",
 ) -> str:
     safe_title = html.escape(title)
     safe_canonical = html.escape(canonical, quote=True)
@@ -496,6 +500,7 @@ def _clean_route_page(
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{safe_title}</title>
   <link rel="canonical" href="{safe_canonical}">
+  {meta}
   <link rel="stylesheet" href="/proof/artist-page.css">
 </head>
 <body>
@@ -504,7 +509,7 @@ def _clean_route_page(
       ← Back
     </button>
   </nav>
-  <main id="{mount_id}" class="ee-artist-results" aria-live="polite"></main>
+  <main id="{mount_id}" class="ee-artist-results" aria-live="polite"{ad_attributes}>{static}</main>
   <script src="/proof/electric-eye-content-current.js"></script>
   <script src="/proof/calendar-current.js"></script>
 {extra_script_html}  <script src="/proof/{renderer}"></script>
@@ -522,6 +527,14 @@ def _archive_landing_page() -> str:
   <title>Electric Eye Index | Artists, Concerts, Articles, Venues & Genres</title>
   <meta name="description" content="Search and browse Electric Eye artists, concerts, articles, venues and genres.">
   <link rel="canonical" href="https://archive.electriceyerock.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Electric Eye">
+  <meta property="og:title" content="Electric Eye Index | Artists, Concerts, Articles, Venues &amp; Genres">
+  <meta property="og:description" content="Search and browse Electric Eye coverage, concerts, venues and genres.">
+  <meta property="og:url" content="https://archive.electriceyerock.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Electric Eye Index">
+  <meta name="twitter:description" content="Search and browse Electric Eye coverage, concerts, venues and genres.">
   <link rel="stylesheet" href="/proof/archive-index.css">
 </head>
 <body>
@@ -674,6 +687,8 @@ def write_clean_routes(
     content_index: dict,
     events: list[dict],
     genre_index: dict | None = None,
+    profile_registry: dict | None = None,
+    ad_config: dict | None = None,
 ) -> dict[str, int]:
     destination = Path(output_dir)
 
@@ -710,19 +725,59 @@ def write_clean_routes(
                 artist_routes.setdefault(slug, name)
 
     artist_count = 0
+    eligible_urls = [seo.ARCHIVE + "/"]
+    all_genres = (genre_index or {}).get("genres", [])
+    genre_links = {}
+    for g in all_genres:
+        genre_name = g.get("name", "")
+        genre_slug = slugify(genre_name)
+        if not genre_slug or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", genre_slug):
+            continue
+        for n in g.get("directArtists", []):
+            genre_links.setdefault(slugify(n), []).append((genre_name, seo.ARCHIVE + "/genre/" + genre_slug + "/"))
+    ads = seo.load_ads_config() if ad_config is None else ad_config
 
     for slug, name in sorted(artist_routes.items()):
         route = destination / "artist" / slug
         route.mkdir(parents=True, exist_ok=True)
         canonical = f"https://archive.electriceyerock.com/artist/{slug}/"
 
+        artist = content_index["artists"].get(slug, {})
+        records = seo.article_records(content_index, artist.get("ar", []))
+        direct = seo.article_records(content_index, artist.get("da", []))
+        kinds = [label.lower() for kind,label in seo.HEADINGS.items()
+                 if kind != "other" and any(a.get("y") == kind for a in records)]
+        title = seo.clip(f"{name} – {seo.list_phrase([k.title() for k in kinds[:2]])} | Electric Eye", 85) if kinds else f"{name} | Electric Eye Archive"
+        description = (f"Explore Electric Eye's {name} archive: {seo.list_phrase(kinds)}. Discover "
+                       f"{len(records)} original Electric Eye article{'s' if len(records) != 1 else ''} and related coverage.") if kinds else (
+                           f"Explore {name} in the Electric Eye archive, with associated coverage, artist connections and concert information.")
+        image = seo.social_photo(records,name,artist.get("al", []),slugify)
+        genre_items = list(dict.fromkeys(item for n in [name,*artist.get("al",[])]
+                                         for item in genre_links.get(slugify(n), [])))
+        identity = artist.get("identity") or {}
+        # MusicGroup is reliable when musicians are explicitly recorded as
+        # members; otherwise do not guess whether an artist is an individual.
+        kind = "MusicGroup" if identity.get("members") or identity.get("formerMembers") else (
+            "Person" if identity.get("entityType") == "Person" else "Thing")
+        subject = {"@type":kind, "name":name}
+        profiles = seo.same_as(artist, slug, profile_registry) if artist else []
+        if profiles:
+            subject["sameAs"] = profiles
+        if image:
+            subject["image"] = image
+        visible = records[:12]
+        if records and not identity.get("hideFromArtistIndex"):
+            eligible_urls.append(canonical)
         (route / "index.html").write_text(
             _clean_route_page(
-                title=f"{name} | Electric Eye",
+                title=title,
                 canonical=canonical,
                 mount_id="ee-artist-results",
                 renderer="artist-page.js",
                 extra_scripts=("genre-current.js",),
+                meta=seo.metadata(title,description,canonical,name,visible,image,subject),
+                static=seo.static_body(name,description,visible,genre_items,image),
+                ad_attributes=seo.ads_attributes(ads,slug,artist,direct),
             ),
             encoding="utf-8",
         )
@@ -742,16 +797,22 @@ def write_clean_routes(
 
         canonical = f"https://archive.electriceyerock.com/genre/{slug}/"
 
+        links = [(n, seo.ARCHIVE + "/artist/" + slugify(n) + "/")
+                 for n in genre.get("artists", []) if slugify(n) in artist_routes]
+        links = list(dict.fromkeys(links))
+        title = f"{name} – Artists & Electric Eye Coverage"
+        description = f"Explore {name} through Electric Eye’s archive of artists, concert reviews, interviews and music coverage. Browse {len(links)} linked artists."
+        if links:
+            eligible_urls.append(canonical)
         (route / "index.html").write_text(
             _clean_route_page(
-                title=f"{name} | Electric Eye",
+                title=title,
                 canonical=canonical,
                 mount_id="ee-genre-results",
                 renderer="genre-page.js",
-                extra_scripts=(
-                    "genre-current.js",
-                    "electric-eye-artist-lookup.js",
-                ),
+                extra_scripts=("genre-current.js", "electric-eye-artist-lookup.js"),
+                meta=seo.metadata(title, description, canonical, name, entries=links[:30]),
+                static=seo.static_body(name,description,links=links[:30]),
             ),
             encoding="utf-8",
         )
@@ -768,12 +829,23 @@ def write_clean_routes(
         route = destination / "concert" / event_id
         route.mkdir(parents=True, exist_ok=True)
         canonical = f"https://archive.electriceyerock.com/concert/{event_id}/"
+        title = f"{event['h']} – {event.get('v','Concert')} | Electric Eye"
+        description = f"Electric Eye coverage connected to {event['h']} at {event.get('v','the concert venue')}, {event.get('c','')} on {event.get('d','')}. Explore related artist articles and concert information."
+        associated = [item.get("slug") for item in event.get("ee", []) if item.get("slug") in artist_routes]
+        event_articles = seo.article_records(content_index, [i for key in associated
+                                     for i in content_index["artists"].get(key, {}).get("ar", [])])[:12]
+        links = [(artist_routes[key],seo.ARCHIVE+"/artist/"+key+"/") for key in dict.fromkeys(associated)]
+        links.append(("View in Concert Calendar","https://www.electriceyerock.com/p/paris-area-concert-calendar.html#event-"+event_id))
+        if event_articles:
+            eligible_urls.append(canonical)
         (route / "index.html").write_text(
             _clean_route_page(
-                title=f"{event['h']} | Electric Eye Concert Coverage",
+                title=title,
                 canonical=canonical,
                 mount_id="ee-coverage-results",
                 renderer="coverage-page.js",
+                meta=seo.metadata(title, description, canonical, event["h"], event_articles),
+                static=seo.static_body(event["h"],description,event_articles,links),
             ),
             encoding="utf-8",
         )
@@ -783,6 +855,12 @@ def write_clean_routes(
         _archive_landing_page(),
         encoding="utf-8",
     )
+
+    from xml.etree import ElementTree as ET
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for url in sorted(set(eligible_urls)):
+        ET.SubElement(ET.SubElement(sitemap,"url"),"loc").text = url
+    ET.ElementTree(sitemap).write(destination / "archive-sitemap.xml", encoding="utf-8", xml_declaration=True)
 
     return {
         "artists": artist_count,

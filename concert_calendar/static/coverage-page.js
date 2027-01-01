@@ -22,6 +22,7 @@
       var section=document.createElement("section");text(section,"h2",headings[kind]);var list=document.createElement("ul");
       records.forEach(function(record){var item=document.createElement("li");item.className="ee-article-card";if(record.article.im){var image=document.createElement("img");image.src=record.article.im;image.alt="";image.loading="lazy";image.decoding="async";image.width=96;image.height=72;item.append(image);}var copy=document.createElement("div");var link=document.createElement("a");link.href=record.article.u;link.textContent=record.article.t;copy.append(link);var meta=text(copy,"p",humanDate(record.article.d),"ee-article-meta");if(record.artists.length>1)meta.append(document.createTextNode(" · Related artists: "+record.artists.join(", ")));item.append(copy);list.append(item);});section.append(list);mount.append(section);
     });
+    var staticArchive=document.getElementById("ee-static-archive");if(staticArchive)staticArchive.remove();
   }
   document.addEventListener("ee:content-index-ready",render);document.addEventListener("ee:concert-data-ready",render);document.addEventListener("DOMContentLoaded",render);render();
 }());

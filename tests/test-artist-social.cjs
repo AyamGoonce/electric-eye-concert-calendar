@@ -306,3 +306,27 @@ test("related cards show six initially and expose additional typed matches witho
   const links=all(ul,n=>n.tagName==="a" && n.textContent).map(n=>n.href);
   assert.equal(new Set(links).size,9);
 });
+
+test("ad code is inert on candidates, unapproved pages and missing consent APIs",()=>{
+  const start=source.indexOf("  function prepareArchiveAd(");
+  const end=source.indexOf("  function render() {",start);
+  assert.ok(start>=0&&end>start);
+  const snippet=source.slice(start,end);
+  const live={protocol:"https:",hostname:"archive.electriceyerock.com",pathname:"/artist/example/",search:""};
+  let cmpCalls=0;
+  const cmp=()=>{cmpCalls++};
+  function trial(location, dataset, window) {
+    const mount={dataset:{...dataset}};
+    vm.runInNewContext(snippet+"\nprepareArchiveAd(mount,'example');",{mount,location,window});
+    return mount.dataset;
+  }
+  const enabled={eeAdClient:"ca-pub-1234567890123456",eeAdSlot:"1234567890"};
+  assert.equal(trial(live,{}, {__tcfapi:cmp}).archiveAdRequested,undefined);
+  assert.equal(trial({...live,pathname:"/proof/candidates/123/artist/example/"},enabled,{__tcfapi:cmp}).archiveAdRequested,undefined);
+  assert.equal(trial({...live,hostname:"other.example"},enabled,{__tcfapi:cmp}).archiveAdRequested,undefined);
+  assert.equal(trial({...live,search:"?artist=other"},enabled,{__tcfapi:cmp}).archiveAdRequested,undefined);
+  assert.equal(trial(live,enabled,{}).archiveAdRequested,undefined);
+  assert.equal(cmpCalls,0);
+  assert.equal(trial(live,enabled,{__tcfapi:cmp}).archiveAdRequested,"1");
+  assert.equal(cmpCalls,1);
+});

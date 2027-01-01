@@ -36,10 +36,12 @@ POINTERS = {
 # The two shared artist-page presentation assets are owned by this index as
 # well as the full calendar publisher. Include them in candidates, verification,
 # promotion, the exact-path allowlist, and rollback snapshots.
-ARTIST_PAGE_ASSETS = ("artist-page.js", "artist-page.css")
+ARTIST_PAGE_ASSETS = ("artist-page.js", "artist-page.css", "genre-page.js")
 EXPORTS = ("electric-eye-artist-lookup.js", "artist-index.json", "artist-index.csv",
            "artist-article-associations.csv", *ARTIST_PAGE_ASSETS)
 ROUTES = ("artist", "genre")
+# Legacy rollback snapshots may predate the sitemap. New builds always emit it.
+OPTIONAL_EXPORTS = ("archive-sitemap.xml",)
 
 
 def digest(path):
@@ -96,7 +98,7 @@ def validate_content(old, new):
 
 
 def publication_files(directory):
-    files = list(EXPORTS)
+    files = list(EXPORTS) + [n for n in OPTIONAL_EXPORTS if (directory / n).is_file()]
     for name in POINTERS:
         files += [name, manifest(directory, name)["data"]]
     for name in files:
@@ -142,7 +144,8 @@ def build(pages, output):
     venue_articles = build_venue_article_associations(entries)
     venues = build_venue_index(events, articles=venue_articles)
     write_venue_assets(output, venues)
-    write_clean_routes(output, content, events, genre_index=genres)
+    from concert_calendar.archive_seo import verified_registry
+    write_clean_routes(output, content, events, genre_index=genres, profile_registry=verified_registry())
     # Clean route generation also emits the calendar's concert routes and
     # archive landing page; those are not owned by an editorial refresh.
     shutil.rmtree(output / "concert", ignore_errors=True)
@@ -201,7 +204,7 @@ def assert_index_paths(paths, candidate):
             continue
         if path.startswith("proof/"):
             name = path.removeprefix("proof/")
-            if name in (*EXPORTS, *POINTERS) or any(
+            if name in (*EXPORTS, *OPTIONAL_EXPORTS, *POINTERS) or any(
                 re.fullmatch(re.escape(prefix) + r"[0-9a-f]{16}\.js", name)
                 for _, prefix in POINTERS.values()
             ):
@@ -224,7 +227,7 @@ def snapshot_index(pages, output):
     proof = pages / "proof"
     baseline, _ = calendar_snapshot(proof)
     output.mkdir(parents=True, exist_ok=False)
-    for name in EXPORTS:
+    for name in (*EXPORTS, *(n for n in OPTIONAL_EXPORTS if (proof / n).is_file())):
         shutil.copyfile(proof / name, output / name)
     for name in POINTERS:
         data = manifest(proof, name)["data"]
