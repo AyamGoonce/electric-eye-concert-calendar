@@ -280,3 +280,52 @@ test('existing artist anchor contributes lineup context without itself being rew
   assert.equal(last.replacement,null);
   assert.deepEqual(m.matchPostLine('Clutch / Fish, Shop, Home 99/99/99'),[]);
 });
+
+test('precise live context, explicit festival lineups and timetables unlock ambiguous artists only in relevant fields',()=>{
+  const m=makeMatcher({artists:[
+    rec('Overkill','overkill'),rec('Monolord','monolord'),rec('GA-20','ga-20'),rec('Queensrÿche','queensryche'),
+    rec('Accept','accept'),rec('Decapitated','decapitated'),rec('Mayhem','mayhem'),rec('Deicide','deicide'),
+    rec('Wargasm','wargasm'),rec('The Pretty Reckless','the-pretty-reckless'),
+    rec('The Tedeschi Trucks Band','the-tedeschi-trucks-band',{aliases:['Tedeschi Trucks Band']}),
+    rec('The Doors','the-doors'),rec('AC/DC','ac-dc'),rec('Lorna Shore','lorna-shore'),rec('Napalm Death','napalm-death'),
+    rec('Armored Saint','armored-saint'),rec('Fish','fish'),rec('Bread','bread'),rec('Mainstage','mainstage'),
+    rec('The Black Keys','the-black-keys',{aliases:['Black Keys']})
+  ]});
+  const names=line=>m.matchPostLine(line).map(x=>x.slug);
+  assert.deepEqual(names("I guess if I was to pick 5 bands I'd wanna see in one single day it'd be: Môtley / Priest / Armored Saint / Overkill / Lorna Shore"),['armored-saint','overkill','lorna-shore']);
+  const rows=["Wrong.","The top 5 bands you'd want to see are:","Antichrist Siege Machine","Vitriol","Napalm Death","Monolord","Me and That Man","Overkill","I have not seen","Fish"];
+  assert.deepEqual(m.matchPostLines(rows).map(h=>h.map(x=>x.slug)),[[],[],[],[],['napalm-death'],['monolord'],[],['overkill'],[],[]]);
+  assert.deepEqual(m.matchPostLines(["The bands I'd want to see are:",null,"Fish","Bread"]).flat().map(x=>x.slug),[]);
+  assert.deepEqual(m.matchPostLines(["The bands I'd want to see are:","Fish","I have a car","Bread"]).flat().map(x=>x.slug),[]);
+  assert.deepEqual(names('Great set by GA-20, a blues trio from Boston.'),['ga-20']);
+  assert.deepEqual(names('Tedeschi Trucks Band - great'),['the-tedeschi-trucks-band']);
+  assert.deepEqual(names('AC/DC played NotreDame stadium last night. The Pretty Reckless opened.'),['ac-dc','the-pretty-reckless']);
+  assert.deepEqual(names('AC/DC played NotreDame stadium last night. The doors opened.'),['ac-dc']);
+  assert.deepEqual(names('I saw her a few weeks later open for Wargasm, it was pretty wild.'),['wargasm']);
+  assert.deepEqual(names('Decapitated, Mayhem and Deicide are playing on 3 different days, unfortunately.'),['decapitated','mayhem','deicide']);
+  assert.deepEqual(names('At 23:50 on the Altar Stage, I will catch Deicide, then move quickly.'),['deicide']);
+  assert.deepEqual(names('At 15:05 on Mainstage 1, I will shoot Queensrÿche, then move quickly.'),['queensryche']);
+  assert.deepEqual(names('At 16:45 on Mainstage 1, I will cover Accept, then move quickly.'),['accept']);
+  assert.deepEqual(names('15:05-15:50 - QUEENSRŸCHE - Mainstage 1'),['queensryche']);
+  assert.deepEqual(names('16:45-17:35 ACCEPT Mainstage 1'),['accept']);
+  assert.deepEqual(names('16:45-17:35 - Unknown - Mainstage'),[]);
+  assert.deepEqual(names('Accept that this is overkill. Mayhem ensued.'),[]);
+  assert.deepEqual(names('Queensrÿche'),['queensryche']);
+  assert.deepEqual(names('QUEENSRŸCHE'),['queensryche']);
+  assert.deepEqual(names('queensrÿche'),['queensryche']);
+  assert.deepEqual(names('queensrÿche @ Mainstage'),['queensryche']);
+  assert.deepEqual(names('7/1/26 queensrÿche @ Mainstage'),['queensryche']);
+  assert.deepEqual(names('16:45-17:35 THE PRETTY RECKLESS Temple Stage'),['the-pretty-reckless']);
+  assert.deepEqual(names('The doors opened for business and I need Black Keys painted.'),[]);
+  assert.deepEqual(names('We are shopping for Fish and Bread.'),[]);
+  assert.deepEqual(m.match('15:05-15:50 - QUEENSRŸCHE - Mainstage 1').map(x=>x.slug),[]);
+});
+
+test('reviewed forum spelling never bypasses identity ambiguity; pagination does not affect board eligibility',()=>{
+  const {isMusicThread}=require('./bridge');
+  for(const page of [1,2,20])assert.equal(isMusicThread({location:{pathname:'/thread/6050/french-hellfest-june',href:'https://electriceye.freeforums.net/thread/6050/french-hellfest-june?page='+page},querySelectorAll:()=>[{href:'/board/4/concerts',closest:()=>null}]}),true);
+  const hidden=makeMatcher({artists:[rec('Queensrÿche','queensryche',{hideFromArtistIndex:true})]});
+  assert.deepEqual(hidden.matchPostLine('Queensrÿche'),[]);
+  const collision=makeMatcher({artists:[rec('Queensrÿche','queensryche'),rec('Queensrÿche','other-queensryche')]});
+  assert.deepEqual(collision.matchPostLine('Queensrÿche'),[]);
+});
