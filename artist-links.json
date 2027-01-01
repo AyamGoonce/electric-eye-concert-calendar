@@ -129,6 +129,9 @@
         "apple": "869425058",
         "website": "https://www.49winchester.com/"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -180,7 +183,8 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "49 Winchester"
+      "name": "49 Winchester",
+      "resolution": "not_found"
     },
     "a-ha": {
       "anchors": {
@@ -252,6 +256,11 @@
         "apple": "652503",
         "website": "https://www.aperfectcircle.com/"
       },
+      "candidates": [
+        "Q300519"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -314,7 +323,9 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "A Perfect Circle"
+      "name": "A Perfect Circle",
+      "resolution": "corroborated",
+      "wikidata": "Q300519"
     },
     "a-place-to-bury-strangers": {
       "anchors": {
@@ -530,6 +541,9 @@
       "anchors": {
         "website": "https://abbeyraeblackwell.com/"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "instagram": {
           "confidence": "verified",
@@ -564,7 +578,8 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Abbey Blackwell"
+      "name": "Abbey Blackwell",
+      "resolution": "not_found"
     },
     "abel-selaocoe": {
       "anchors": {
@@ -637,6 +652,11 @@
         "apple": "155833533",
         "website": "https://goremageddon.be/"
       },
+      "candidates": [
+        "Q323036"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -700,7 +720,9 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Aborted"
+      "name": "Aborted",
+      "resolution": "corroborated",
+      "wikidata": "Q323036"
     },
     "absu": {
       "anchors": {
@@ -955,6 +977,11 @@
       "anchors": {
         "apple": "128869"
       },
+      "candidates": [
+        "Q319610"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -1005,13 +1032,18 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Ace Frehley"
+      "name": "Ace Frehley",
+      "resolution": "corroborated",
+      "wikidata": "Q319610"
     },
     "acid-bath": {
       "anchors": {
         "apple": "125351413",
         "website": "https://acidbathofficial.com/"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -1050,12 +1082,20 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Acid Bath"
+      "name": "Acid Bath",
+      "resolution": "not_found"
     },
     "adam-bomb": {
       "anchors": {
         "website": "https://www.adambomb.com/"
       },
+      "candidates": [
+        "Q325658",
+        "Q994987",
+        "Q4678755"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "website": {
           "confidence": "verified",
@@ -1071,13 +1111,17 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Adam Bomb"
+      "name": "Adam Bomb",
+      "resolution": "ambiguous"
     },
     "adrian-belew": {
       "anchors": {
         "apple": "1296143",
         "website": "https://adrianbelew.net/"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -1129,13 +1173,17 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Adrian Belew"
+      "name": "Adrian Belew",
+      "resolution": "not_found"
     },
     "afghan-whigs": {
       "anchors": {
         "apple": "483354",
         "website": "https://theafghanwhigs.com/"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -1187,13 +1235,17 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Afghan Whigs"
+      "name": "Afghan Whigs",
+      "resolution": "not_found"
     },
     "afterdrive": {
       "anchors": {
         "apple": "1670597444",
         "website": "https://www.afterdriveband.com/"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -1220,7 +1272,8 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Afterdrive"
+      "name": "Afterdrive",
+      "resolution": "not_found"
     },
     "agnostic-front": {
       "anchors": {
@@ -1300,6 +1353,9 @@
       "anchors": {
         "website": "https://agsconnolly.com/"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "website": {
           "confidence": "verified",
@@ -1314,7 +1370,8 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Ags Connolly"
+      "name": "Ags Connolly",
+      "resolution": "not_found"
     },
     "alain-johannes": {
       "anchors": {
@@ -1378,6 +1435,11 @@
       "anchors": {
         "apple": "14146164"
       },
+      "candidates": [
+        "Q53453"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -1418,12 +1480,19 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Alain Souchon"
+      "name": "Alain Souchon",
+      "resolution": "corroborated",
+      "wikidata": "Q53453"
     },
     "alberta-cross": {
       "anchors": {
         "website": "https://albertacrossmusic.bandcamp.com/"
       },
+      "candidates": [
+        "Q2079543"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "website": {
           "confidence": "verified",
@@ -1439,12 +1508,19 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Alberta Cross"
+      "name": "Alberta Cross",
+      "resolution": "ambiguous"
     },
     "alfredo-rodriguez": {
       "anchors": {
         "website": "https://www.alfredomusic.com/"
       },
+      "candidates": [
+        "Q18016094",
+        "Q944061"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "website": {
           "confidence": "verified",
@@ -1460,7 +1536,8 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Alfredo Rodriguez"
+      "name": "Alfredo Rodriguez",
+      "resolution": "ambiguous"
     },
     "alice-cooper": {
       "anchors": {
@@ -1608,6 +1685,11 @@
         "apple": "1176978771",
         "website": "https://alienweaponry.com/"
       },
+      "candidates": [
+        "Q24914793"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -1669,12 +1751,17 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Alien Weaponry"
+      "name": "Alien Weaponry",
+      "resolution": "corroborated",
+      "wikidata": "Q24914793"
     },
     "allan-vede": {
       "anchors": {
         "apple": "1539632150"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -1741,13 +1828,19 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Allan Védé"
+      "name": "Allan Védé",
+      "resolution": "not_found"
     },
     "allen-toussaint": {
       "anchors": {
         "apple": "333601",
         "website": "https://allentoussaint.com/"
       },
+      "candidates": [
+        "Q963044"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -1787,7 +1880,9 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Allen Toussaint"
+      "name": "Allen Toussaint",
+      "resolution": "corroborated",
+      "wikidata": "Q963044"
     },
     "ally-venable": {
       "anchors": {
@@ -1968,6 +2063,9 @@
         "apple": "1448049937",
         "website": "https://ambremusic.com/"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -2015,7 +2113,8 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Ambré"
+      "name": "Ambré",
+      "resolution": "not_found"
     },
     "ambrose-akinmusire-quintet": {
       "anchors": {},
@@ -2026,6 +2125,15 @@
       "anchors": {
         "website": "https://www.amymacdonald.co.uk/"
       },
+      "candidates": [
+        "Q15902",
+        "Q4749295",
+        "Q112555027",
+        "Q4749298",
+        "Q124511538"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "facebook": {
           "confidence": "verified",
@@ -2084,12 +2192,17 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Amy MacDonald"
+      "name": "Amy MacDonald",
+      "resolution": "corroborated",
+      "wikidata": "Q15902"
     },
     "ancient": {
       "anchors": {
         "apple": "54261148"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -2129,13 +2242,17 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Ancient"
+      "name": "Ancient",
+      "resolution": "not_found"
     },
     "and-you-will-know-us-by-the-trail-of-dead": {
       "anchors": {
         "apple": "110799",
         "website": "https://www.trailofdeadband.com/"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -2200,7 +2317,8 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "... And You Will Know Us By The Trail Of Dead"
+      "name": "... And You Will Know Us By The Trail Of Dead",
+      "resolution": "not_found"
     },
     "andy-bell": {
       "anchors": {
@@ -2260,6 +2378,9 @@
       "anchors": {
         "website": "https://andyfairweatherlow.com/"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "website": {
           "confidence": "verified",
@@ -2274,7 +2395,8 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Andy Fairweather-Low and the Low Riders"
+      "name": "Andy Fairweather-Low and the Low Riders",
+      "resolution": "not_found"
     },
     "ange": {
       "anchors": {
@@ -2432,6 +2554,9 @@
         "apple": "987766441",
         "website": "https://www.angelmakerband.com/"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -2487,7 +2612,8 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Angelmaker"
+      "name": "Angelmaker",
+      "resolution": "not_found"
     },
     "angra": {
       "anchors": {
@@ -2590,6 +2716,11 @@
       "anchors": {
         "apple": "634927043"
       },
+      "candidates": [
+        "Q23816459"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -2640,7 +2771,9 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Anne Sila"
+      "name": "Anne Sila",
+      "resolution": "corroborated",
+      "wikidata": "Q23816459"
     },
     "anneke-van-giersbergen": {
       "anchors": {
@@ -2928,6 +3061,12 @@
       "anchors": {
         "website": "https://arabrot.bandcamp.com/"
       },
+      "candidates": [
+        "Q12011554",
+        "Q35361120"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "website": {
           "confidence": "verified",
@@ -2943,7 +3082,8 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Arabrot"
+      "name": "Arabrot",
+      "resolution": "ambiguous"
     },
     "arch-enemy": {
       "anchors": {
@@ -3226,6 +3366,11 @@
         "apple": "121487754",
         "website": "https://www.ariel-pink.com"
       },
+      "candidates": [
+        "Q659238"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -3275,13 +3420,20 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Ariel Pink"
+      "name": "Ariel Pink",
+      "resolution": "corroborated",
+      "wikidata": "Q659238"
     },
     "asgeir": {
       "anchors": {
         "apple": "670807813",
         "website": "https://www.asgeirmusic.com/"
       },
+      "candidates": [
+        "Q8077002"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -3359,7 +3511,9 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Asgeir"
+      "name": "Asgeir",
+      "resolution": "corroborated",
+      "wikidata": "Q8077002"
     },
     "ash": {
       "anchors": {
@@ -3807,6 +3961,11 @@
       "anchors": {
         "website": "https://audreyhobert.net/"
       },
+      "candidates": [
+        "Q134452289"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "instagram": {
           "confidence": "verified",
@@ -3844,12 +4003,18 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Audrey Hobert"
+      "name": "Audrey Hobert",
+      "resolution": "ambiguous"
     },
     "audrey-mcgraw": {
       "anchors": {
         "website": "https://audreymcgrawofficial.com/"
       },
+      "candidates": [
+        "Q123986464"
+      ],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "website": {
           "confidence": "verified",
@@ -3880,13 +4045,17 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Audrey McGraw"
+      "name": "Audrey McGraw",
+      "resolution": "ambiguous"
     },
     "aura-noir": {
       "anchors": {
         "apple": "76581389",
         "website": "https://auranoir.bandcamp.com/"
       },
+      "candidates": [],
+      "checkedOn": "2027-01-01",
+      "conflicts": [],
       "links": {
         "appleMusic": {
           "confidence": "verified",
@@ -3939,7 +4108,8 @@
           "verifiedOn": "2027-01-01"
         }
       },
-      "name": "Aura Noir"
+      "name": "Aura Noir",
+      "resolution": "not_found"
     },
     "avantasia": {
       "anchors": {

@@ -17,9 +17,10 @@ Corroborated MusicBrainz identities: **376**
 
 | State | Artists |
 |---|---:|
-| corroborated | 15 |
-| not_checked | 906 |
-| not_found | 15 |
+| ambiguous | 6 |
+| corroborated | 25 |
+| not_checked | 876 |
+| not_found | 29 |
 
 ## Resolved artists
 
@@ -906,39 +907,39 @@ Most complete profiles first; missing links are shown as —.
 | Abbath | website |  |  |
 | Abbey Blackwell | facebook, appleMusic, youtube |  |  |
 | AC/DC |  | [Q27593](https://www.wikidata.org/wiki/Q27593) | facebook, website |
-| Ace Frehley | website, youtube |  |  |
+| Ace Frehley | website, youtube | [Q319610](https://www.wikidata.org/wiki/Q319610) |  |
 | Acid Bath | instagram, youtube |  |  |
-| Adam Bomb | facebook, instagram, appleMusic, youtube |  |  |
+| Adam Bomb | facebook, instagram, appleMusic, youtube | [Q325658](https://www.wikidata.org/wiki/Q325658), [Q994987](https://www.wikidata.org/wiki/Q994987), [Q4678755](https://www.wikidata.org/wiki/Q4678755) |  |
 | Adrian Belew | youtube |  |  |
 | Afghan Whigs | instagram, youtube |  |  |
 | Afterdrive | facebook, instagram, youtube |  |  |
 | Ags Connolly | facebook, instagram, appleMusic, youtube |  |  |
 | Alain Johannes | instagram | [Q984115](https://www.wikidata.org/wiki/Q984115) |  |
-| Alain Souchon | website, instagram |  |  |
-| Alberta Cross | facebook, instagram, appleMusic, youtube |  |  |
-| Alfredo Rodriguez | facebook, instagram, appleMusic, youtube |  |  |
+| Alain Souchon | website, instagram | [Q53453](https://www.wikidata.org/wiki/Q53453) |  |
+| Alberta Cross | facebook, instagram, appleMusic, youtube | [Q2079543](https://www.wikidata.org/wiki/Q2079543) |  |
+| Alfredo Rodriguez | facebook, instagram, appleMusic, youtube | [Q18016094](https://www.wikidata.org/wiki/Q18016094), [Q944061](https://www.wikidata.org/wiki/Q944061) |  |
 | Allan Védé | website |  |  |
-| Allen Toussaint | instagram, youtube |  |  |
+| Allen Toussaint | instagram, youtube | [Q963044](https://www.wikidata.org/wiki/Q963044) |  |
 | Ally Venable | website, facebook, instagram, youtube |  |  |
 | Alt-J | website, facebook, instagram, youtube |  |  |
 | Ambré | facebook, instagram |  |  |
 | Ambrose Akinmusire Quintet | website, facebook, instagram, appleMusic, youtube |  |  |
-| Amy MacDonald | appleMusic |  |  |
+| Amy MacDonald | appleMusic | [Q15902](https://www.wikidata.org/wiki/Q15902), [Q4749295](https://www.wikidata.org/wiki/Q4749295), [Q112555027](https://www.wikidata.org/wiki/Q112555027), [Q4749298](https://www.wikidata.org/wiki/Q4749298), [Q124511538](https://www.wikidata.org/wiki/Q124511538) |  |
 | Ancient | website, instagram |  |  |
 | Andy Bell | website, facebook, instagram, youtube |  |  |
 | Andy Cairns | website, facebook, instagram, appleMusic, youtube |  |  |
 | Andy Fairweather-Low and the Low Riders | facebook, instagram, appleMusic, youtube |  |  |
 | Angelmaker | youtube |  |  |
-| Anne Sila | website |  |  |
-| Arabrot | facebook, instagram, appleMusic, youtube |  |  |
-| Ariel Pink | youtube |  |  |
+| Anne Sila | website | [Q23816459](https://www.wikidata.org/wiki/Q23816459) |  |
+| Arabrot | facebook, instagram, appleMusic, youtube | [Q12011554](https://www.wikidata.org/wiki/Q12011554), [Q35361120](https://www.wikidata.org/wiki/Q35361120) |  |
+| Ariel Pink | youtube | [Q659238](https://www.wikidata.org/wiki/Q659238) |  |
 | Ash | youtube |  |  |
 | Asia | instagram, youtube |  |  |
 | Atheist | website |  |  |
 | Attic | website, facebook, instagram, youtube |  |  |
 | Attila Csihar | website, facebook, appleMusic, youtube |  |  |
-| Audrey Hobert | facebook, appleMusic |  |  |
-| Audrey McGraw | facebook, instagram, appleMusic |  |  |
+| Audrey Hobert | facebook, appleMusic | [Q134452289](https://www.wikidata.org/wiki/Q134452289) |  |
+| Audrey McGraw | facebook, instagram, appleMusic | [Q123986464](https://www.wikidata.org/wiki/Q123986464) |  |
 | Aura Noir | youtube |  |  |
 | Axelle Red | website, facebook, instagram |  |  |
 | Backyard Babies | youtube | [Q798573](https://www.wikidata.org/wiki/Q798573) |  |
