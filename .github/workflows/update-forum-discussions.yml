@@ -1,0 +1,87 @@
+name: Update Electric Eye Forum Discussions (authorization-gated)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11,41 * * * *"
+permissions:
+  contents: read
+concurrency:
+  group: electric-eye-forum-discussions
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # Inert until the owner records ProBoards approval for BOTH official RSS
+    # consumption/storage and bounded guest public-thread metadata retrieval.
+    if: github.ref == 'refs/heads/supersonic-scraper' && vars.EE_FORUM_BRIDGE_MODE == 'live-rss-and-public-thread-metadata' && vars.EE_FORUM_AUTHORIZATION_REFERENCE != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EE_FORUM_BRIDGE_MODE: ${{ vars.EE_FORUM_BRIDGE_MODE }}
+      EE_FORUM_AUTHORIZATION_REFERENCE: ${{ vars.EE_FORUM_AUTHORIZATION_REFERENCE }}
+      FORUM_BRANCH: forum-discussions-public
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: gh-pages
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proof/artist-index.json
+      - name: Test offline safety gates
+        run: |
+          set -euo pipefail
+          node --test forum-bridge/*.test.js tests/artist_autolinker.test.js
+          python3 -m unittest discover -s forum-bridge -p 'test_*.py'
+      - name: Restore only the independent public registry
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git init -b "$FORUM_BRANCH" publication
+          git -C publication remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          set +e
+          git -C publication ls-remote --exit-code origin "refs/heads/$FORUM_BRANCH"
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            git -C publication fetch --depth=1 origin "refs/heads/$FORUM_BRANCH"
+            git -C publication checkout -B "$FORUM_BRANCH" FETCH_HEAD
+            test "$(git -C publication ls-files | paste -sd ' ' -)" = 'discussions.json state.json'
+          elif [ "$status" -eq 2 ]; then
+            printf '%s\n' '{"schemaVersion":1,"rows":[]}' > publication/state.json
+          else
+            exit "$status"
+          fi
+      - name: Retrieve authorized feed and verify at most four public thread URLs
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          python3 forum-bridge/approved-fetch.py feed work/feed.json
+          node forum-bridge/approved-live.js plan published/proof/artist-index.json work/feed.json publication/state.json work/plan.json
+          python3 forum-bridge/approved-fetch.py verify work/results.json --plan work/plan.json
+          node forum-bridge/approved-live.js finalize published/proof/artist-index.json work/plan.json work/results.json candidate
+          test -s candidate/discussions.json
+          test -s candidate/state.json
+      - name: Publish only independently verified public music discussions
+        run: |
+          set -euo pipefail
+          cp candidate/discussions.json candidate/state.json publication/
+          git -C publication config user.name "github-actions[bot]"
+          git -C publication config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C publication add -- discussions.json state.json
+          if ! git -C publication diff --cached --quiet; then
+            git -C publication commit -m "Publish validated public forum discussion links"
+            git -C publication push origin "HEAD:refs/heads/$FORUM_BRANCH"
+          fi
+          head=$(git -C publication rev-parse HEAD)
+          test "$(git -C publication ls-remote origin "refs/heads/$FORUM_BRANCH" | cut -f1)" = "$head"
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 30 \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$head/discussions.json" -o hosted-discussions.json
+          cmp candidate/discussions.json hosted-discussions.json
