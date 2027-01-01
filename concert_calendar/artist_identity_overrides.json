@@ -189,7 +189,11 @@
     "Renaud et ses invités": "Renaud",
     "Ty Segall & Freedom Band": "Ty Segall",
     "Jesse Sykes with Phil Wandscher & Bill Herzog": "Jesse Sykes & The Sweet Hereafter",
-    "Public Enemy Radio": "Public Enemy"
+    "Public Enemy Radio": "Public Enemy",
+    "Cindy Blackman": "Cindy Blackman Santana",
+    "Surf Gang (DJ Set)": "Surf Gang",
+    "Nick Mason & Saucerful of Secrets": "Nick Mason",
+    "Pink Balls Sisters": "Pink Balls Sister"
   },
   "nonArtistIdentities": [
     "Conversation",
@@ -707,8 +711,12 @@
         "Pink Floyd"
       ],
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
-      ]
+        "Reviewed Electric Eye artist relationship",
+        "Reviewed Electric Eye concert concerns Nick Mason's Saucerful of Secrets; official project catalogue is exact. Do not anchor the mixed personal catalogue 1182774: https://music.apple.com/us/artist/nick-masons-saucerful-of-secrets/1495413096",
+        "Official Pink Floyd site confirms project identity: https://archive.pinkfloyd.com/news/"
+      ],
+      "appleArtistId": "1495413096",
+      "appleIdentityConfidence": "HIGH"
     },
     "David Gilmour": {
       "associatedActs": [
@@ -3482,6 +3490,30 @@
       "identityEvidence": [
         "Reviewed Electric Eye archive artist identity and anniversary-show billing"
       ]
+    },
+    "Cindy Blackman Santana": {
+      "appleArtistId": "48685064",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Official drummer biography and current catalogue confirm Cindy Blackman Santana is the same drummer credited as Cindy Blackman: https://cindyblackmansantana.com/bio",
+        "Confirmed Electric Eye editorial alias; exact Apple artist catalogue: https://music.apple.com/us/artist/cindy-blackman-santana/48685064"
+      ]
+    },
+    "Surf Gang": {
+      "appleArtistId": "1501257392",
+      "appleIdentityConfidence": "HIGH",
+      "identityEvidence": [
+        "Official website identifies New York producer collective: https://surfgang.nyc/about",
+        "Official Élysée Montmartre listing corroborates collective and DJ set billing: https://www.elyseemontmartre.com/fr/programmation/earl-sweatshirt-mike/",
+        "Exact New York hip-hop collective catalogue: https://music.apple.com/us/artist/surf-gang/1501257392"
+      ]
+    },
+    "Pink Balls Sister": {
+      "identityEvidence": [
+        "Official venue billing and Electric Eye review confirm Beauvais band: https://www.damedecanton.com/event-details/adam-bomb-1",
+        "Band interview identifies group and links its own Facebook profile: https://thewhiteprod.com/articles-delires/les-interwiouves/pink-balls-sister-14-09-18/",
+        "Organizer listing corroborates band and plural spelling: https://www.francepunkscene.net/e/event/57aaa41d-65c2-4c7b-aa79-d98a0c2ac679/"
+      ]
     }
   },
   "articleOverrides": {
@@ -4516,6 +4548,9 @@
     "Jesse Sykes & The Sweet Hereafter": "https://jessesykes.com/",
     "Earl Sweatshirt": "https://earlsweatshirt.com/",
     "Nile Rodgers": "https://nilerodgers.com/",
-    "Public Enemy": "https://www.publicenemy.com/"
+    "Public Enemy": "https://www.publicenemy.com/",
+    "Cindy Blackman Santana": "https://cindyblackmansantana.com/",
+    "Nick Mason": "https://thesaucerfulofsecrets.com/",
+    "Surf Gang": "https://surfgang.nyc/"
   }
 }

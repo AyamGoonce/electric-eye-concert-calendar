@@ -1621,3 +1621,19 @@ class ReviewedProfileIdentityTests(unittest.TestCase):
             self.assertEqual(band, identity["externalProfileFallback"])
             if band:
                 self.assertIn(band, identity["searchLinks"] + identity["associatedActs"])
+
+    def test_four_more_reviewed_artist_identities(self):
+        cases = [
+            ("4734235421673273719", ["Cindy Blackman", "Cindy Blackman Santana"], "cindy-blackman-santana", "48685064"),
+            ("953699039614740564", ["Nick Mason & Saucerful of Secrets"], "nick-mason", "1495413096"),
+            ("6680970813435794446", ["Pink Balls Sisters"], "pink-balls-sister", None),
+            ("6518961862459027612", ["Surf Gang (DJ Set)"], "surf-gang", "1501257392"),
+        ]
+        for post_id, names, slug, apple_id in cases:
+            with self.subTest(names=names):
+                row = entry(names[0] + " @ Paris", ["Concert Review"] + names)
+                row["id"]["$t"] = "tag:blogger.com,1999:blog-1.post-" + post_id
+                index = build_index([row])
+                self.assertEqual({slug}, set(index["articles"][0]["a"]))
+                self.assertEqual({slug}, set(index["artists"]))
+                self.assertEqual(apple_id, index["artists"][slug]["identity"]["appleArtistId"])

@@ -17602,6 +17602,99 @@
           ]
         }
       }
+    },
+    "pink-balls-sister": {
+      "name": "Pink Balls Sister",
+      "links": {
+        "facebook": {
+          "url": "https://www.facebook.com/pinkballssister/",
+          "evidence": [
+            "https://thewhiteprod.com/articles-delires/les-interwiouves/pink-balls-sister-14-09-18/",
+            "Artist directly identifies band's Facebook in interview; linked destination is exact profile, but platform blocks public verification of current availability.",
+            "https://www.damedecanton.com/event-details/adam-bomb-1",
+            "https://www.electriceyerock.com/2026/07/pink-balls-sister-la-dame-de-canton.html"
+          ]
+        }
+      }
+    },
+    "nick-mason": {
+      "name": "Nick Mason",
+      "links": {
+        "website": {
+          "url": "https://thesaucerfulofsecrets.com/",
+          "evidence": [
+            "https://thesaucerfulofsecrets.com/",
+            "https://archive.pinkfloyd.com/news/",
+            "https://www.electriceyerock.com/2022/06/nick-masons-saucerful-of-secrets-le.html",
+            "Reviewed editorial billing is Nick Mason's Saucerful of Secrets; these are project accounts, not personal profiles."
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/1495413096",
+          "evidence": [
+            "https://music.apple.com/us/artist/nick-masons-saucerful-of-secrets/1495413096",
+            "https://music.apple.com/us/album/live-at-the-roundhouse/1495412702",
+            "https://thesaucerfulofsecrets.com/",
+            "https://archive.pinkfloyd.com/news/",
+            "https://www.electriceyerock.com/2022/06/nick-masons-saucerful-of-secrets-le.html",
+            "Reviewed editorial billing is Nick Mason's Saucerful of Secrets; these are project accounts, not personal profiles."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCXRj0gx6j-vO67O5eHoRf1g",
+          "evidence": [
+            "https://www.youtube.com/watch?v=-i1Qct3-CyU",
+            "https://www.youtube.com/channel/UCXRj0gx6j-vO67O5eHoRf1g",
+            "https://thesaucerfulofsecrets.com/",
+            "https://archive.pinkfloyd.com/news/",
+            "https://www.electriceyerock.com/2022/06/nick-masons-saucerful-of-secrets-le.html",
+            "Reviewed editorial billing is Nick Mason's Saucerful of Secrets; these are project accounts, not personal profiles."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/saucerfulofsecretsofficial",
+          "evidence": [
+            "https://www.youtube.com/watch?v=-i1Qct3-CyU",
+            "https://www.youtube.com/channel/UCXRj0gx6j-vO67O5eHoRf1g",
+            "https://thesaucerfulofsecrets.com/",
+            "https://archive.pinkfloyd.com/news/",
+            "https://www.electriceyerock.com/2022/06/nick-masons-saucerful-of-secrets-le.html",
+            "Reviewed editorial billing is Nick Mason's Saucerful of Secrets; these are project accounts, not personal profiles."
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/saucerfulofsecretsofficial",
+          "evidence": [
+            "https://www.youtube.com/watch?v=-i1Qct3-CyU",
+            "https://www.youtube.com/channel/UCXRj0gx6j-vO67O5eHoRf1g",
+            "https://thesaucerfulofsecrets.com/",
+            "https://archive.pinkfloyd.com/news/",
+            "https://www.electriceyerock.com/2022/06/nick-masons-saucerful-of-secrets-le.html",
+            "Reviewed editorial billing is Nick Mason's Saucerful of Secrets; these are project accounts, not personal profiles."
+          ]
+        }
+      }
+    },
+    "surf-gang": {
+      "name": "Surf Gang",
+      "links": {
+        "instagram": {
+          "url": "https://www.instagram.com/surfgang1/",
+          "evidence": [
+            "https://surfgang.nyc/about",
+            "https://www.elyseemontmartre.com/fr/programmation/earl-sweatshirt-mike/",
+            "https://www.electriceyerock.com/2026/09/surf-gang-dj-set-elysee-montmartre.html"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@SURFGANG1",
+          "evidence": [
+            "https://surfgang.nyc/about",
+            "https://www.elyseemontmartre.com/fr/programmation/earl-sweatshirt-mike/",
+            "https://www.electriceyerock.com/2026/09/surf-gang-dj-set-elysee-montmartre.html"
+          ]
+        }
+      }
     }
   }
 }
