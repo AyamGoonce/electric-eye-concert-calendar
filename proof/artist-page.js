@@ -254,7 +254,7 @@
       link.tabIndex = -1;
       link.setAttribute("aria-hidden", "true");
     }
-    var videoVariants = options.hero ? youtubeHeroVariants(url) : null;
+    var videoVariants = (options.hero || options.verifyVideo) ? youtubeHeroVariants(url) : null;
     var attempts = videoVariants === null ?
       Array.from(new Set([artistPhotoUrl(url, options.hero ? 1600 : 900), url.href])) :
       videoVariants;
@@ -362,6 +362,196 @@
     copy.append(tags);
   }
 
+  // Relationships are derived only from typed identity evidence and direct
+  // genre assignments. Search links and shared article mentions are not proof.
+  function relatedArtists(index, artist, slug, genreData) {
+    var visible = Object.entries(index.artists || {}).filter(function (entry) {
+      return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry[0]) &&
+        entry[1] && entry[1].n && !(entry[1].identity || {}).hideFromArtistIndex;
+    });
+    var aliases = new Map();
+    visible.forEach(function (entry) {
+      [entry[1].n].concat(entry[1].al || []).forEach(function (name) {
+        var key = slugify(name);
+        if (!key) return;
+        if (!aliases.has(key)) aliases.set(key, new Set());
+        aliases.get(key).add(entry[0]);
+      });
+    });
+    function resolve(name) {
+      var slugs = aliases.get(slugify(name));
+      return slugs && slugs.size === 1 ? Array.from(slugs)[0] : "";
+    }
+    function vals(a, field) {
+      var v = (a.identity || {})[field];
+      return Array.isArray(v) ? v.filter(function (name) { return typeof name === "string" && name.trim(); }) : [];
+    }
+    function contains(a, field, target) {
+      return vals(a, field).some(function (name) { return resolve(name) === target; });
+    }
+    function members(a) {
+      return vals(a, "members").concat(vals(a, "formerMembers"));
+    }
+    function sameMember(a,b) {
+      var x = resolve(a), y = resolve(b);
+      // An unindexed full name can establish a shared member; never infer a
+      // relationship from an ambiguous indexed alias or an isolated first name.
+      return x && y ? x === y : !aliases.has(slugify(a)) && !aliases.has(slugify(b)) &&
+        slugify(a) === slugify(b) && slugify(a).includes("-");
+    }
+    var allGenres = (genreData.genres || []).map(function (g) {
+      var ids = new Set((g.directArtists || []).map(resolve).filter(Boolean));
+      return {name:g.name, ids:ids, parent:g.parent};
+    }).filter(function(g) {
+      return g.name && g.ids.size > 0 && (g.parent || g.ids.size <= 30);
+    });
+    var genres=allGenres.filter(function(g){return g.ids.has(slug);});
+    var candidates = visible.filter(function (entry) { return entry[0] !== slug; }).map(function(entry) {
+      var id = entry[0], candidate = entry[1], score = 0, reason = "";
+      if (contains(artist,"members",id)) { score=100; reason="Band member"; }
+      else if (contains(artist,"formerMembers",id)) { score=98; reason="Former member"; }
+      else if (contains(candidate,"members",slug)) { score=100; reason="Band"; }
+      else if (contains(candidate,"formerMembers",slug)) { score=98; reason="Former band"; }
+      else if (contains(artist,"sideProjects",id) || contains(candidate,"sideProjects",slug)) { score=94; reason="Side project"; }
+      else if (contains(artist,"associatedActs",id) || contains(candidate,"associatedActs",slug)) { score=90; reason="Associated act"; }
+      else {
+        var shared = members(artist).filter(function(a) {
+          return members(candidate).some(function(b) { return sameMember(a,b); });
+        });
+        if (shared.length) {
+          score = 80 + Math.min(shared.length, 5);
+          reason = "Shared member" + (shared.length > 1 ? "s" : "") + " · " + shared.slice(0,2).join(", ");
+        } else if (contains(artist,"collaborators",id) || contains(candidate,"collaborators",slug)) {
+          score=75; reason="Collaborator";
+        }
+      }
+      var common = genres.filter(function(g){return g.ids.has(id);}).sort(function(a,b){
+        return a.ids.size-b.ids.size || a.name.localeCompare(b.name);
+      });
+      var ownGenreCount=allGenres.filter(function(g){return g.ids.has(id);}).length;
+      var similarity=common.length / Math.max(1,genres.length+ownGenreCount-common.length);
+      return {slug:id,artist:candidate,score:score,reason:reason,common:common,similarity:similarity,
+        coverage:(candidate.da || candidate.ar || []).length};
+    });
+    var direct = candidates.filter(function(c){return c.score;}).sort(function(a,b){
+      return b.score-a.score || b.coverage-a.coverage || a.slug.localeCompare(b.slug);
+    });
+    var peers = candidates.filter(function(c){return !c.score && c.common.length;}).sort(function(a,b){
+      return b.similarity-a.similarity || b.common.length-a.common.length || a.common[0].ids.size-b.common[0].ids.size ||
+        b.coverage-a.coverage || a.slug.localeCompare(b.slug);
+    }).map(function(c){c.reason=c.common[0].name;return c;});
+    // Reserve room for two genre peers when available, then fill up to six.
+    var first = direct.slice(0,6-Math.min(2,peers.length));
+    var firstPeers = peers.slice(0,6-first.length);
+    return first.concat(firstPeers, direct.slice(first.length), peers.slice(firstPeers.length)).slice(0,30);
+  }
+
+  function renderRelatedArtists(mount,index,artist,slug,genreData) {
+    if (!artist) return;
+    var related = relatedArtists(index,artist,slug,genreData);
+    if (!related.length) return;
+    var section = document.createElement("section");
+    section.id="ee-related-artists";
+    text(section,"h2","Related Artists");
+    var list=document.createElement("ul");
+    var shown=0, more=document.createElement("button");
+    more.type="button";more.className="ee-social-more";
+    function appendPage(){
+    related.slice(shown,shown+6).forEach(function(item) {
+      var card=document.createElement("li");
+      card.className="ee-article-card ee-related-card";
+      var href="/artist/"+item.slug+"/";
+      var candidates=heroArticles(index,item.artist,item.artist.n), next=0;
+      var copy=document.createElement("div");
+      function nextPhoto() {
+        while(next<candidates.length) {
+          var a=candidates[next++];
+          if(artistPhoto(card,a.im,href,{hero:false,verifyVideo:true,onRejected:nextPhoto})) {
+            // Keep the text underneath even when an asynchronous photo fails.
+            copy.remove();
+            card.append(copy);
+            return;
+          }
+        }
+        card.className+=" ee-text-card";
+      }
+      var link=text(copy,"a",displayArtistName(item.artist,item.artist.n));
+      link.href=href;
+      text(copy,"p",item.reason,"ee-related-reason");
+      card.append(copy);
+      nextPhoto();
+      list.append(card);
+    });
+    shown=Math.min(shown+6,related.length);
+    more.hidden=shown>=related.length;
+    more.textContent="Show more ("+(related.length-shown)+" remaining)";
+    }
+    more.addEventListener("click",appendPage);
+    section.append(list);
+    section.append(more);
+    mount.append(section);
+    appendPage();
+  }
+
+  function galleryPhotoUrl(value) {
+    var url=safeImage(value);
+    if(!url || !/^(?:blogger\.googleusercontent\.com|[1-4]\.bp\.blogspot\.com)$/.test(url.hostname) ||
+       url.port || url.search || url.hash || !/\.jpe?g$/i.test(url.pathname)) return "";
+    return artistPhotoUrl(url,900);
+  }
+
+  function renderLivePhotography(mount,index,artist) {
+    if(!artist) return;
+    var seen=new Set(), candidates=[];
+    // Only direct subject coverage; incidental mentions do not become a
+    // gallery of another artist. A photo links back to its original review.
+    var reviews=(artist.da || []).map(function(id){return index.articles[id];}).filter(function(a){
+      return a && (a.y==="concert_review" || a.reviewArchive===true) && Array.isArray(a.gp) &&
+        /^https:\/\/(?:www\.)?electriceyerock\.com\/\d{4}\/\d{2}\/[^/?#]+\.html$/.test(a.u);
+    }).sort(function(a,b){return b.d.localeCompare(a.d);});
+    // Round-robin across shows to avoid filling the grid with one performance.
+    for(var i=0;i<6 && candidates.length<48;i++){
+      reviews.forEach(function(a){
+        if(candidates.length>=48 || i>=a.gp.length) return;
+        var url=galleryPhotoUrl(a.gp[i]);
+        if(!url || seen.has(url)) return;
+        seen.add(url);candidates.push({url:url,article:a});
+      });
+    }
+    if(!candidates.length) return;
+    var section=document.createElement("section");
+    section.id="ee-live-photography";
+    text(section,"h2","Live Photography");
+    var list=document.createElement("ul");
+    section.append(list);
+    var more=document.createElement("button"), shown=0;
+    more.type="button";more.className="ee-social-more";
+    function appendPage(){
+      var batch=candidates.slice(shown,shown+12);
+      shown+=batch.length;
+      batch.forEach(function(p){
+        var card=document.createElement("li"), link=document.createElement("a");
+        link.href=p.article.u;link.className="ee-gallery-photo";
+        var image=document.createElement("img");
+        image.alt="";image.loading="lazy";image.decoding="async";
+        image.onerror=function(){
+          card.remove();
+          if(!list.children.length && shown<candidates.length) appendPage();
+          if(!list.children.length && shown>=candidates.length){
+            section.remove();renderSectionNavigation(mount);
+          }
+        };
+        link.append(image);
+        text(link,"span",p.article.t,"ee-photo-caption");
+        card.append(link);list.append(card);image.src=p.url;
+      });
+      more.hidden=shown>=candidates.length;
+      more.textContent="Show more ("+(candidates.length-shown)+" remaining)";
+    }
+    more.addEventListener("click",appendPage);
+    section.append(more);mount.append(section);appendPage();
+  }
+
   function artistSections(mount) {
     return Array.from(mount.children).filter(function (node) {
       return String(node.tagName).toLowerCase() === "section";
@@ -369,6 +559,12 @@
   }
 
   function renderSectionNavigation(mount) {
+    // Optional feeds can finish in any order; keep the two exploration
+    // sections after social media and any future forum section.
+    ["ee-live-photography", "ee-related-artists"].forEach(function(id) {
+      var section = artistSections(mount).find(function(node){return node.id === id;});
+      if(section){ section.remove(); mount.append(section); }
+    });
     var nav = mount.querySelector(".ee-section-nav");
     if (!nav) return;
     // Keep section labels and order in sync with independently loaded feeds.
@@ -559,6 +755,8 @@
       concertSection.append(concertList);
       insertUpcomingSection(mount, concertSection);
     }
+    renderLivePhotography(mount,index,artist);
+    renderRelatedArtists(mount,index,artist,slug,genreData);
     renderSectionNavigation(mount);
   }
 

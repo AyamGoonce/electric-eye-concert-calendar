@@ -47,3 +47,17 @@
 @media(max-width:520px){.ee-archive-nav,.ee-artist-results{padding-left:15px;padding-right:15px}.ee-hero-copy{padding:25px 20px}.ee-hero .ee-artist-title{font-size:clamp(2.6rem,10vw,3.8rem)}.ee-hero-photo{aspect-ratio:3/2}.ee-artist-results section>ul,.ee-artist-results [data-section^=upcoming-]>ul{grid-template-columns:1fr}.ee-article-card>div:not(.ee-social-copy){padding:12px 14px}.ee-artist-results #ee-social-media>ul{gap:9px}.ee-artist-results #ee-social-media .ee-social-copy{padding:10px}.ee-section-nav a{font-size:.74rem;padding:7px 9px}}
 
 .ee-section-nav[hidden]{display:none}.ee-hero-no-image .ee-hero-copy{max-width:100%}.ee-hero .ee-artist-external>a:not(.ee-external-icon){color:#fff;font-size:.83rem;white-space:normal;line-height:1.35}.ee-archive-nav .ee-back-link{color:#555}.ee-card-photo:focus-visible,.ee-hero-photo:focus-visible{outline:2px solid #d82525;outline-offset:-3px}
+
+/* Archive exploration: actual concert photos, then verified related artists. */
+.ee-artist-results #ee-live-photography>ul,.ee-artist-results #ee-related-artists>ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ee-gallery-photo{display:block;position:relative;overflow:hidden;border-radius:6px;aspect-ratio:3/2;background:#262728;color:#fff;text-decoration:none}
+.ee-gallery-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s ease}
+.ee-gallery-photo:hover img{transform:scale(1.035)}
+.ee-gallery-photo .ee-photo-caption{font-size:.77rem;padding:28px 10px 10px;overflow-wrap:anywhere;line-height:1.28}
+.ee-gallery-photo:focus-visible{outline:2px solid var(--ee-red);outline-offset:3px}
+.ee-related-card .ee-related-reason{font-size:.8rem;color:var(--ee-muted);line-height:1.35;margin:5px 0 0}
+.ee-related-card .ee-card-photo img[hidden]{visibility:hidden}
+@media(min-width:1000px){.ee-artist-results #ee-related-artists>ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.ee-artist-results #ee-live-photography>ul,.ee-artist-results #ee-related-artists>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:380px){.ee-gallery-photo .ee-photo-caption{font-size:.68rem;padding:22px 7px 7px}}
+@media(prefers-reduced-motion:reduce){.ee-gallery-photo img{transition:none}}
