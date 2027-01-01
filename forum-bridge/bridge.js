@@ -107,7 +107,7 @@
           if (seen.has(m.slug)) continue;
           let url;
           try {url=new URL(artistUrl(m.slug));} catch (_) {continue;}
-          if (url.protocol !== 'https:' || url.hostname !== 'www.electriceyerock.com' || url.username || url.password || url.port) continue;
+          if (url.protocol !== 'https:' || url.hostname !== 'archive.electriceyerock.com' || url.username || url.password || url.port || url.pathname !== '/artist/'+encodeURIComponent(m.slug)+'/' || url.search || url.hash) continue;
           frag.append(doc.createTextNode(node.nodeValue.slice(last,m.start)));
           const a=doc.createElement('a'); a.href=url.href; a.textContent=m.text;
           a.dataset.eeArtistLink=m.slug; a.className='ee-forum-artist-link'; a.title='Electric Eye artist index: '+m.canonicalName;
