@@ -5,19 +5,21 @@ Indexed artists: **936**
 | Link | Verified/corroborated |
 |---|---:|
 | website | 228 |
-| facebook | 362 |
+| facebook | 361 |
 | instagram | 332 |
 | appleMusic | 453 |
 | youtube | 294 |
 
 Artists with at least one link: **455**
-Corroborated MusicBrainz identities: **377**
+Corroborated MusicBrainz identities: **376**
 
 ## Identity resolution
 
 | State | Artists |
 |---|---:|
-| not_checked | 936 |
+| corroborated | 15 |
+| not_checked | 906 |
+| not_found | 15 |
 
 ## Resolved artists
 
@@ -392,7 +394,6 @@ Most complete profiles first; missing links are shown as —.
 | [Bootsy Collins](https://archive.electriceyerock.com/artist/bootsy-collins/) | 2/5 | — | [Facebook](https://www.facebook.com/BootsyCollins) | — | [Apple Music](https://music.apple.com/artist/712040?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Bruce Hornsby](https://archive.electriceyerock.com/artist/bruce-hornsby/) | 2/5 | — | [Facebook](https://www.facebook.com/brucehornsby) | — | [Apple Music](https://music.apple.com/artist/172100?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [D-A-D](https://archive.electriceyerock.com/artist/d-a-d/) | 2/5 | — | [Facebook](https://www.facebook.com/d.landafterdark) | — | [Apple Music](https://music.apple.com/artist/14746431?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
-| [Dewolff](https://archive.electriceyerock.com/artist/dewolff/) | 2/5 | — | [Facebook](https://www.facebook.com/dewolfficial) | — | [Apple Music](https://music.apple.com/artist/289362213?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Drink The Sea](https://archive.electriceyerock.com/artist/drink-the-sea/) | 2/5 | — | — | [Instagram](https://www.instagram.com/drinktheseaofficial/) | [Apple Music](https://music.apple.com/artist/1813895668?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Flamin’ Groovies](https://archive.electriceyerock.com/artist/flamin-groovies/) | 2/5 | — | [Facebook](https://www.facebook.com/Flamin-Groovies-85760453541) | — | [Apple Music](https://music.apple.com/artist/69837834?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Fred Wesley](https://archive.electriceyerock.com/artist/fred-wesley/) | 2/5 | — | — | — | [Apple Music](https://music.apple.com/artist/250514?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/FredWesleyTV) |
@@ -418,6 +419,7 @@ Most complete profiles first; missing links are shown as —.
 | [Christone "Kingfish" Ingram](https://archive.electriceyerock.com/artist/christone-kingfish-ingram/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1185874882?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Christophe Monniot](https://archive.electriceyerock.com/artist/christophe-monniot/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/275836340?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Delicate Steve](https://archive.electriceyerock.com/artist/delicate-steve/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/347043137?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Dewolff](https://archive.electriceyerock.com/artist/dewolff/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/289362213?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Dhani Harrison](https://archive.electriceyerock.com/artist/dhani-harrison/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/187032249?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Dog Eat Dog](https://archive.electriceyerock.com/artist/dog-eat-dog/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/160909098?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Durand Jones](https://archive.electriceyerock.com/artist/durand-jones/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/954969959?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
@@ -493,7 +495,8 @@ Most complete profiles first; missing links are shown as —.
 | Abbey Blackwell | website, facebook, instagram, appleMusic, youtube |  |  |
 | Abel Selaocoe | instagram, youtube |  |  |
 | Aborted | website, facebook, instagram, appleMusic, youtube |  |  |
-| Accept | website |  |  |
+| AC/DC |  | [Q27593](https://www.wikidata.org/wiki/Q27593) | facebook, website |
+| Accept | website | [Q25507](https://www.wikidata.org/wiki/Q25507) |  |
 | Ace Frehley | website, facebook, instagram, appleMusic, youtube |  |  |
 | Acid Bath | website, facebook, instagram, appleMusic, youtube |  |  |
 | Adam Bomb | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -501,29 +504,30 @@ Most complete profiles first; missing links are shown as —.
 | Afghan Whigs | website, facebook, instagram, appleMusic, youtube |  |  |
 | Afterdrive | website, facebook, instagram, appleMusic, youtube |  |  |
 | Ags Connolly | website, facebook, instagram, appleMusic, youtube |  |  |
-| Alain Johannes | instagram |  |  |
+| Alain Johannes | instagram | [Q984115](https://www.wikidata.org/wiki/Q984115) |  |
 | Alain Souchon | website, facebook, instagram, appleMusic, youtube |  |  |
 | Alberta Cross | website, facebook, instagram, appleMusic, youtube |  |  |
 | Alfredo Rodriguez | website, facebook, instagram, appleMusic, youtube |  |  |
-| Alice Cooper | website, instagram |  |  |
+| Alice Cooper | website, instagram | [Q332032](https://www.wikidata.org/wiki/Q332032) |  |
 | Alicia Witt | website |  |  |
 | Alien Weaponry | website, facebook, instagram, appleMusic, youtube |  |  |
 | Allan Védé | website, facebook, instagram, appleMusic, youtube |  |  |
 | Allen Toussaint | website, facebook, instagram, appleMusic, youtube |  |  |
 | Ally Venable | website, facebook, instagram, youtube |  |  |
 | Alt-J | website, facebook, instagram, youtube |  |  |
-| Alter Bridge | website |  |  |
+| Alter Bridge | website | [Q335036](https://www.wikidata.org/wiki/Q335036) |  |
 | Ambré | website, facebook, instagram, appleMusic, youtube |  |  |
 | Ambrose Akinmusire Quintet | website, facebook, instagram, appleMusic, youtube |  |  |
 | Amy MacDonald | website, facebook, instagram, appleMusic, youtube |  |  |
 | Ancient | website, facebook, instagram, appleMusic, youtube |  |  |
 | ... And You Will Know Us By The Trail Of Dead | website, facebook, instagram, appleMusic, youtube |  |  |
 | Andy Bell | website, facebook, instagram, youtube |  |  |
+| Andy Cairns | website, facebook, instagram, appleMusic, youtube |  |  |
 | Andy Fairweather-Low and the Low Riders | website, facebook, instagram, appleMusic, youtube |  |  |
 | Angelmaker | website, facebook, instagram, appleMusic, youtube |  |  |
 | Anne Sila | website, facebook, instagram, appleMusic, youtube |  |  |
-| Anneke Van Giersbergen | website |  |  |
-| Anthrax | website |  |  |
+| Anneke Van Giersbergen | website | [Q234019](https://www.wikidata.org/wiki/Q234019) |  |
+| Anthrax | website | [Q109871](https://www.wikidata.org/wiki/Q109871) |  |
 | Arabrot | website, facebook, instagram, appleMusic, youtube |  |  |
 | Ariel Pink | website, facebook, instagram, appleMusic, youtube |  |  |
 | Asgeir | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -536,7 +540,7 @@ Most complete profiles first; missing links are shown as —.
 | Audrey McGraw | website, facebook, instagram, appleMusic, youtube |  |  |
 | Aura Noir | website, facebook, instagram, appleMusic, youtube |  |  |
 | Axelle Red | website, facebook, instagram, appleMusic, youtube |  |  |
-| Backyard Babies | website, youtube |  |  |
+| Backyard Babies | website, youtube | [Q798573](https://www.wikidata.org/wiki/Q798573) |  |
 | Bad Religion | youtube |  |  |
 | Barrett Martin | website, facebook, instagram, appleMusic, youtube |  |  |
 | Barry Mills | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -621,7 +625,6 @@ Most complete profiles first; missing links are shown as —.
 | Colin Lynch | website, facebook, instagram, appleMusic, youtube |  |  |
 | Conner Youngblood | website, facebook, instagram, appleMusic, youtube |  |  |
 | Conquer Divide | website, facebook, instagram, appleMusic, youtube |  |  |
-| Conversation | website, facebook, instagram, appleMusic, youtube |  |  |
 | Coroner | youtube |  |  |
 | Corrosion of Conformity | website |  |  |
 | Cory Seznec | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -657,7 +660,7 @@ Most complete profiles first; missing links are shown as —.
 | Depeche Mode | website, facebook, instagram, appleMusic, youtube |  |  |
 | Devah | website, facebook, instagram, appleMusic, youtube |  |  |
 | Devangelic | website, facebook, instagram, appleMusic, youtube |  |  |
-| Dewolff | website, instagram, youtube |  |  |
+| Dewolff | website, facebook, instagram, youtube |  |  |
 | Dhani Harrison | website, facebook, instagram, youtube |  |  |
 | Dido | youtube |  |  |
 | Die Antwoord | website, facebook, instagram, appleMusic, youtube |  |  |
