@@ -13,6 +13,8 @@
   const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   const ambiguous = new Set(['the answer','the darkness','the gathering','the mission','the residents','the sirens','the subways','the horrors','the vaccines','the warning','the smile','the damned','the dip','the the','the divine comedy','the musical box','the last in line','the pretty reckless','white lion','black keys','the black keys','the band','the who','fish','bread','yes','live','kiss','tool','europe','asia','boston','journey','genesis','go','conversation','the cult','the police','the cars','the doors','the cure','the clash','the fall','the dead','the national']);
   const reviewedDistinctive = new Set(['metallica','megadeth','motorhead','motörhead','rammstein','sepultura','opeth','aerosmith','soundgarden','radiohead']);
+  // Explicitly reviewed forum-only distinctive spelling; RSS policy is unchanged.
+  const reviewedPostDistinctive=new Set(['queensrÿche']);
   // Single words default to explicit context; only reviewed distinctive names bypass it.
   function needsContext(name, artist) {
     const n = fold(name);
@@ -63,13 +65,46 @@
       }
     }
     const postOwners=new Map(shortOwners);
-    for (const [key,bySlug] of owners) postOwners.set(key,bySlug);
+    for (const [key,bySlug] of owners) {
+      // A registered article-less alias of the same unique artist should not
+      // lose the safe canonical-omission evidence merely because it is registered.
+      const derived=shortOwners.get(key);
+      if (bySlug.size===1 && derived?.size===1) {
+        const [slug,record]=bySlug.entries().next().value;
+        const prior=derived.get(slug);
+        if (prior?.titlecaseSafe && record.name===prior.name) {
+          postOwners.set(key,new Map([[slug,{...record,articleless:true,titlecaseSafe:true}]]));
+          continue;
+        }
+      }
+      postOwners.set(key,bySlug);
+    }
     // Include hidden/ambiguous owners so shorter substrings never win.
     function compile(map) {
       const names=[...map.keys()].sort((a,b)=>b.length-a.length||a.localeCompare(b));
       return names.length ? new RegExp('(?<![\\p{L}\\p{N}\\p{M}_])(?:'+names.map(escape).join('|')+')(?![\\p{L}\\p{N}\\p{M}_])','giu') : null;
     }
     const pattern=compile(owners),postPattern=compile(postOwners);
+    // Additional post-only evidence is local and musical, not a blanket
+    // exemption for single-word names. Require the exact indexed display
+    // casing for these extra cues.
+    function hasLiveContext(text,start,end,record,display) {
+      if (display!==record.name) return false;
+      const before=text.slice(Math.max(0,start-180),start);
+      const after=text.slice(end,end+100);
+      if (/\b(?:great|excellent|fantastic|brilliant|live|opening|headlining|acoustic)\s+set\s+by\s+$/iu.test(before)) return true;
+      if (/^\s*,\s+(?:(?:a|an|the)\s+)?(?:blues|rock|metal|jazz|punk|folk|country|soul|pop|reggae|funk)\s+(?:band|trio|duo|quartet|quintet|group|act|artist|singer)\b/iu.test(after)) return true;
+      if (/\b(?:open|opened|opening)\s+for\s+$/iu.test(before) &&
+          /\b(?:saw|seen|see|watch|watched|gig|concert|band|stage|show)\b/iu.test(before)) return true;
+      if (/^\s+(?:opened|headlined)\b/iu.test(after) &&
+          /\b(?:played|playing|performed|headlined)\b/iu.test(before) &&
+          /\b(?:stadium|stage|concert|gig|festival|arena|venue|set)\b/iu.test(before)) return true;
+      if (/\b(?:catch|watch|see|shoot|cover)\s+$/iu.test(before) &&
+          /\b\d{1,2}:\d{2}\b/u.test(before) && /\b(?:main\s?stage|stage)\b/iu.test(before)) return true;
+      if (/^\s+on\s+(?:the\s+)?[\p{Lu}\p{N}][\p{L}\p{N}' -]{0,35}\s+(?:Stage|Mainstage)\b/u.test(after)) return true;
+      return false;
+    }
+    const isReviewedPost=(record,display)=>record.ambiguityClass==='distinctive' && record.name===record.canonicalName && reviewedPostDistinctive.has(fold(display));
     function match(text) {return matchText(text,false);}
     function matchText(text,post) {
       const regex=post?postPattern:pattern, lookup=post?postOwners:owners;
@@ -85,11 +120,13 @@
         if (!candidates || candidates.size !== 1) continue;
         const record = candidates.values().next().value;
         if (!slugs.has(record.slug) || record.ambiguityClass === 'ambiguous') continue;
-        if (record.contextual && !(record.articleless && record.titlecaseSafe && hit[0]===record.name)) {
+        const reviewedPost=post && isReviewedPost(record,hit[0]);
+        if (record.contextual && !reviewedPost && !(record.articleless && record.titlecaseSafe && hit[0]===record.name)) {
           // Context must be local and explicit, not just a generic music board.
           const before = text.slice(Math.max(0,start-48), start);
           const after = text.slice(end,end+48);
-          if (!/\b(?:the band|the artist|the singer|the musician|album by|record by|concert by|song by|music by|(?:metal|rock|punk|jazz|blues|pop|country|folk|funk|soul|reggae|hip hop)\s+(?:band|pioneers|group|act|singer|musician))\s+$/iu.test(before) &&
+          if (!(post && hasLiveContext(text,start,end,record,hit[0])) &&
+              !/\b(?:the band|the artist|the singer|the musician|album by|record by|concert by|song by|music by|(?:metal|rock|punk|jazz|blues|pop|country|folk|funk|soul|reggae|hip hop)\s+(?:band|pioneers|group|act|singer|musician))\s+$/iu.test(before) &&
               !/^\s*(?:['’]s\s+)?(?:new\s+|latest\s+|debut\s+)?(?:album|discography|concert|tour|setlist|records)\b/iu.test(after)) continue;
           // Common words must also retain at least one uppercase letter.
           if (hit[0] === hit[0].toLocaleLowerCase('en-US')) continue;
@@ -120,17 +157,19 @@
       if (!candidates || candidates.size!==1) return null;
       const record=candidates.values().next().value;
       if (!slugs.has(record.slug) || record.ambiguityClass==='ambiguous') return null;
-      if (record.contextual && name===name.toLocaleLowerCase('en-US')) return null;
-      return {...record,start,end,text:name};
+      const contextual=record.contextual && !isReviewedPost(record,name);
+      if (contextual && name===name.toLocaleLowerCase('en-US')) return null;
+      return {...record,contextual,start,end,text:name};
     }
-    function parseLineup(text,start,end) {
+    function parseLineup(text,start,end,comma=false) {
       const hits=[],known=[];
       // Prefer the longest complete indexed billing before treating joiners
       // as lineup separators. A hidden or colliding full-name owner consumes
       // that field without linking, even through conjunction normalization.
       const fields=[];
       let pos=start;
-      for (const sep of text.slice(start,end).matchAll(/\+|\s+(?:&|and|\/)\s+/giu)) {
+      const joiners=comma ? /\+|,|\s+(?:&|and|\/)\s+/giu : /\+|\s+(?:&|and|\/)\s+/giu;
+      for (const sep of text.slice(start,end).matchAll(joiners)) {
         const end=start+sep.index;
         fields.push({start:pos,end});
         pos=end+sep[0].length;
@@ -187,8 +226,82 @@
       }
       return parsed.hits;
     }
+    function timetableLineup(text) {
+      // Stage itineraries: "15:05-15:50 - QUEENSRŸCHE - Mainstage 1".
+      // A time range and a distinct stage field provide explicit context.
+      const clock=/^\s*(?:[01]?\d|2[0-3]):[0-5]\d\s*[-–—]\s*(?:[01]?\d|2[0-3]):[0-5]\d\s+/u.exec(text);
+      if (!clock) return null;
+      const start=clock[0].length;
+      const initial=/^[-–—]\s+/u.exec(text.slice(start));
+      if (initial) {
+        const first=start+initial[0].length;
+        const sep=/\s+[-–—]\s+/u.exec(text.slice(first));
+        if (sep && text.slice(first+sep.index+sep[0].length).trim())
+          return parseLineup(text,first,first+sep.index).hits;
+        return null;
+      }
+      // Undelimited rows need an explicit stage marker, not an arbitrary
+      // unknown suffix; prefer an exact whole performer field.
+      const tail=text.slice(start);
+      const generic=/\s+(?:main\s?stage|stage)(?:\s+\d+)?\s*$/iu.exec(tail);
+      if (generic) {
+        const parsed=parseLineup(text,start,start+generic.index);
+        if (parsed.known.length) return parsed.hits;
+      }
+      const named=/\s+[\p{Lu}\p{N}][\p{L}\p{N}'-]*\s+Stage(?:\s+\d+)?\s*$/u.exec(tail);
+      return named ? parseLineup(text,start,start+named.index).hits : (generic ? [] : null);
+    }
+    const countArtists=hits=>new Set(hits.map(hit=>hit.slug)).size;
+    // Explicit heading and multiple independently identified artists supply
+    // positive evidence for exact, case-sensitive context-dependent names.
+    function listHeading(text) {
+      return /\b(?:bands|artists|acts|performers)\b[^:\n]{0,100}\b(?:see|watch|catch|play|perform|listen to)\b[^:\n]{0,60}:\s*/iu.exec(text) ||
+        /\b(?:festival lineup|concert lineup|bands to see|artists to see)\s*:\s*/iu.exec(text);
+    }
+    function isStandaloneListRow(text) {
+      const row=text.trim();
+      if (!row) return false;
+      if (performerOwners(row)) return true;
+      // Unknown entries may occur between real artists, but a normal sentence
+      // ends propagation of the heading's context. No post-wide relaxation.
+      return row.length<=120 && (row==='and' || row.split(/\s+/u).every(w=>
+        /^(?:[\p{Lu}\p{N}][\p{L}\p{N}.'’!&+/-]*|[&+/]|and|of|the|in|to|with)$/u.test(w)));
+    }
+    function matchPostLines(lines) {
+      const results=lines.map(line=>typeof line==='string'?matchPostLine(line):[]);
+      for (let i=0;i<lines.length;i++) {
+        const line=lines[i];
+        if (typeof line!=='string') continue;
+        const heading=listHeading(line);
+        if (!heading || line.slice(heading.index+heading[0].length).trim()) continue;
+        const group=[];
+        for (let j=i+1;j<lines.length;j++) {
+          const row=lines[j];
+          if (typeof row!=='string' || !isStandaloneListRow(row)) break;
+          group.push({j,hits:parseLineup(row,0,row.length,true).hits});
+        }
+        if (countArtists(group.flatMap(e=>e.hits))<2) continue;
+        for (const entry of group) results[entry.j]=entry.hits;
+        i+=group.length;
+      }
+      return results;
+    }
     function matchPostLine(text) {
       if (typeof text!=='string' || text.length>100000) return [];
+      const timetable=timetableLineup(text);
+      if (timetable!==null) return timetable;
+      const heading=listHeading(text);
+      if (heading) {
+        const start=heading.index+heading[0].length;
+        const hits=parseLineup(text,start,text.length,true).hits;
+        if (countArtists(hits)>=2) return [...matchText(text.slice(0,start),true),...hits];
+      }
+      // A list of artists followed by a concrete festival scheduling predicate.
+      const schedule=/\s+(?:are|were|will be)\s+playing\s+on\s+(?:\d+\s+different|different|separate|the same)\s+(?:days|stages)\b/iu.exec(text);
+      if (schedule) {
+        const hits=parseLineup(text,0,schedule.index,true).hits;
+        if (countArtists(hits)>=2) return hits;
+      }
       // A standalone artist/lineup followed by a spaced @ and nonempty venue.
       // Dates can be US/European slash/dot/dash dates or ISO dates.
       const at=/\s+@\s+/u.exec(text);
@@ -208,7 +321,7 @@
       // Unlisted performers, hidden records and homonyms are never invented.
       return hits;
     }
-    return {match, matchPostLine, slugs: Object.freeze([...slugs])};
+    return {match, matchPostLine, matchPostLines, slugs: Object.freeze([...slugs])};
   }
   function isMusicThread(doc) {
     if (!doc.location || !/^\/thread\/\d+(?:\/|$)/.test(doc.location.pathname)) return false;
@@ -254,7 +367,7 @@
         if (tag==='BR') {flush();return;}
         if (node!==msg && node.closest(excluded)) {
           if (tag==='A' && !node.closest('.quote, .signature, .quote_header, blockquote, [contenteditable]')) append(null,node.textContent||'');
-          else flush();
+          else {flush();lines.push({text:'',spans:[],barrier:true});}
           return;
         }
         const block=node!==msg && blocks.has(tag);
@@ -264,8 +377,9 @@
       }
       visit(msg);flush();
       const seen = new Set(), pending=new Map();
-      for (const entry of lines) {
-        for (const m of matcher.matchPostLine(entry.text)) {
+      const matchedLines=matcher.matchPostLines(lines.map(entry=>entry.barrier?null:entry.text));
+      for (const [lineIndex,entry] of lines.entries()) {
+        for (const m of matchedLines[lineIndex]) {
           if (seen.has(m.slug)) continue;
           // Do not change formatting or wrap text across existing DOM elements.
           const span=entry.spans.find(s=>s.start<=m.start&&s.end>=m.end);
