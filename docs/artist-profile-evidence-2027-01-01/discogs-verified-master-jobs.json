@@ -1,0 +1,2556 @@
+[
+  {
+    "slug": "afghan-whigs",
+    "name": "Afghan Whigs",
+    "aliases": [],
+    "discogsArtistId": "89572",
+    "evidence": [
+      {
+        "slug": "afghan-whigs",
+        "name": "Afghan Whigs",
+        "postId": "2574892090471103284",
+        "url": "https://www.electriceyerock.com/2026/09/afghan-whigs-trabendo-paris-september.html",
+        "articleTitle": "Afghan Whigs @ Trabendo, Paris - September 27th, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Soft Control",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "afghan whigs",
+        "masterId": "4321263",
+        "discogsArtistId": "89572",
+        "discogsName": "The Afghan Whigs",
+        "title": "Soft Control",
+        "year": 2026,
+        "strictNameMatch": false,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/09/afghan-whigs-trabendo-paris-september.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Soft Control as the artist's album/release; exact Discogs master title and sole creator ID 89572."
+      },
+      {
+        "slug": "afghan-whigs",
+        "name": "Afghan Whigs",
+        "postId": "6134462340113652757",
+        "url": "https://www.electriceyerock.com/2026/06/afghan-whigs-return-to-paris-with-ed.html",
+        "articleTitle": "Afghan Whigs return to Paris with Ed Harcourt in September",
+        "articleType": "news",
+        "evidence": {
+          "title": "Soft Control",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "afghan whigs",
+        "masterId": "4321263",
+        "discogsArtistId": "89572",
+        "discogsName": "The Afghan Whigs",
+        "title": "Soft Control",
+        "year": 2026,
+        "strictNameMatch": false,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/06/afghan-whigs-return-to-paris-with-ed.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Soft Control as the artist's album/release; exact Discogs master title and sole creator ID 89572."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "ancient",
+    "name": "Ancient",
+    "aliases": [],
+    "discogsArtistId": "256359",
+    "evidence": [
+      {
+        "slug": "ancient",
+        "name": "Ancient",
+        "postId": "1076562955191747802",
+        "url": "https://www.electriceyerock.com/2025/12/ancient-backstage-by-mill-paris.html",
+        "articleTitle": "Ancient @ Backstage By The Mill, Paris - December 1st, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Svartalvheim",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "ancient",
+        "masterId": "129441",
+        "discogsArtistId": "256359",
+        "discogsName": "Ancient (2)",
+        "title": "Svartalvheim",
+        "year": 1994,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/12/ancient-backstage-by-mill-paris.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Svartalvheim as the artist's album/release; exact Discogs master title and sole creator ID 256359."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "begonia",
+    "name": "Begonia",
+    "aliases": [],
+    "discogsArtistId": "7504661",
+    "evidence": [
+      {
+        "slug": "begonia",
+        "name": "Begonia",
+        "postId": "8559496570432014778",
+        "url": "https://www.electriceyerock.com/2026/02/begonia-la-maroquinerie-paris-february.html",
+        "articleTitle": "Begonia @ La Maroquinerie, Paris - February 13th, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Fantasy Life",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "begonia",
+        "masterId": "4097029",
+        "discogsArtistId": "7504661",
+        "discogsName": "Begonia (4)",
+        "title": "Fantasy Life",
+        "year": 2025,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/02/begonia-la-maroquinerie-paris-february.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Fantasy Life as the artist's album/release; exact Discogs master title and sole creator ID 7504661."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "between-the-buried-and-me",
+    "name": "Between The Buried And Me",
+    "aliases": [],
+    "discogsArtistId": "428600",
+    "evidence": [
+      {
+        "slug": "between-the-buried-and-me",
+        "name": "Between The Buried And Me",
+        "postId": "1096378904107978435",
+        "url": "https://www.electriceyerock.com/2023/03/between-buried-and-me-alhambra-paris.html",
+        "articleTitle": "Between The Buried And Me @ Alhambra, Paris - March 17th, 2023",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Colors II",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "between the buried and me",
+        "masterId": "2272861",
+        "discogsArtistId": "428600",
+        "discogsName": "Between the Buried and Me",
+        "title": "Colors II",
+        "year": 2021,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2023/03/between-buried-and-me-alhambra-paris.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Colors II as the artist's album/release; exact Discogs master title and sole creator ID 428600."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "black-veil-brides",
+    "name": "Black Veil Brides",
+    "aliases": [],
+    "discogsArtistId": "1988886",
+    "evidence": [
+      {
+        "slug": "black-veil-brides",
+        "name": "Black Veil Brides",
+        "postId": "8863765197304598711",
+        "url": "https://www.electriceyerock.com/2023/12/black-veil-brides-la-cigale-paris.html",
+        "articleTitle": "Black Veil Brides @ La Cigale, Paris - December 5th, 2023",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "The Phantom Tomorrow",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "black veil brides",
+        "masterId": "2361997",
+        "discogsArtistId": "1988886",
+        "discogsName": "Black Veil Brides",
+        "title": "The Phantom Tomorrow",
+        "year": 2021,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2023/12/black-veil-brides-la-cigale-paris.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies The Phantom Tomorrow as the artist's album/release; exact Discogs master title and sole creator ID 1988886."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "bloodywood",
+    "name": "Bloodywood",
+    "aliases": [],
+    "discogsArtistId": "7122628",
+    "evidence": [
+      {
+        "slug": "bloodywood",
+        "name": "Bloodywood",
+        "postId": "399488667101436891",
+        "url": "https://www.electriceyerock.com/2025/11/bloodywood-olympia-paris-november-17th.html",
+        "articleTitle": "BloodyWood @ Olympia, Paris - November 17th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Rakshak",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": true
+        },
+        "strict_name": "bloodywood",
+        "masterId": "2531233",
+        "discogsArtistId": "7122628",
+        "discogsName": "Bloodywood",
+        "title": "Rakshak",
+        "year": 2022,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/11/bloodywood-olympia-paris-november-17th.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Rakshak as the artist's album/release; exact Discogs master title and sole creator ID 7122628."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "brant-bjork-trio",
+    "name": "Brant Bjork Trio",
+    "aliases": [
+      "brant bjork"
+    ],
+    "discogsArtistId": "15099779",
+    "evidence": [
+      {
+        "slug": "brant-bjork-trio",
+        "name": "Brant Bjork Trio",
+        "postId": "1620274366805823043",
+        "url": "https://www.electriceyerock.com/2025/10/brant-bjork-trio-cafe-de-la-danse-paris.html",
+        "articleTitle": "Brant Bjork Trio @ Café de la Danse, Paris - October 30th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Once Upon A Time In The Desert",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "brant bjork trio",
+        "masterId": "3608024",
+        "discogsArtistId": "15099779",
+        "discogsName": "Brant Bjork Trio",
+        "title": "Once Upon A Time In The Desert",
+        "year": 2024,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/10/brant-bjork-trio-cafe-de-la-danse-paris.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Once Upon A Time In The Desert as the artist's album/release; exact Discogs master title and sole creator ID 15099779."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "children-of-bodom",
+    "name": "Children of Bodom",
+    "aliases": [],
+    "discogsArtistId": "262503",
+    "evidence": [
+      {
+        "slug": "children-of-bodom",
+        "name": "Children of Bodom",
+        "postId": "6915152876732115589",
+        "url": "https://www.electriceyerock.com/2019/03/album-review-children-of-bodom-hexed.html",
+        "articleTitle": "Album Review: Children of Bodom - Hexed",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "Hexed",
+          "albumHeadline": true
+        },
+        "strict_name": "children of bodom",
+        "masterId": "1512475",
+        "discogsArtistId": "262503",
+        "discogsName": "Children Of Bodom",
+        "title": "Hexed",
+        "year": 2019,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-children-of-bodom-hexed.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Hexed as the artist's album/release; exact Discogs master title and sole creator ID 262503."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "cinematic-orchestra",
+    "name": "Cinematic Orchestra",
+    "aliases": [],
+    "discogsArtistId": "3384",
+    "evidence": [
+      {
+        "slug": "cinematic-orchestra",
+        "name": "Cinematic Orchestra",
+        "postId": "504148165823643927",
+        "url": "https://www.electriceyerock.com/2019/03/album-review-cinematic-orchestra-to.html",
+        "articleTitle": "Album Review: Cinematic Orchestra - To Believe",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "Ma Fleur",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "cinematic orchestra",
+        "masterId": "17696",
+        "discogsArtistId": "3384",
+        "discogsName": "The Cinematic Orchestra",
+        "title": "Ma Fleur",
+        "year": 2007,
+        "strictNameMatch": false,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-cinematic-orchestra-to.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Ma Fleur as the artist's album/release; exact Discogs master title and sole creator ID 3384."
+      },
+      {
+        "slug": "cinematic-orchestra",
+        "name": "Cinematic Orchestra",
+        "postId": "504148165823643927",
+        "url": "https://www.electriceyerock.com/2019/03/album-review-cinematic-orchestra-to.html",
+        "articleTitle": "Album Review: Cinematic Orchestra - To Believe",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "To Believe",
+          "albumHeadline": true
+        },
+        "strict_name": "cinematic orchestra",
+        "masterId": "1516380",
+        "discogsArtistId": "3384",
+        "discogsName": "The Cinematic Orchestra",
+        "title": "To Believe",
+        "year": 2019,
+        "strictNameMatch": false,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-cinematic-orchestra-to.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies To Believe as the artist's album/release; exact Discogs master title and sole creator ID 3384."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "conquer-divide",
+    "name": "Conquer Divide",
+    "aliases": [],
+    "discogsArtistId": "4691499",
+    "evidence": [
+      {
+        "slug": "conquer-divide",
+        "name": "Conquer Divide",
+        "postId": "1229015648892391316",
+        "url": "https://www.electriceyerock.com/2025/01/conquer-divide-les-etoiles-paris.html",
+        "articleTitle": "Conquer Divide @ Les Étoiles, Paris - January 23rd, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Slow Burn",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "conquer divide",
+        "masterId": "3233026",
+        "discogsArtistId": "4691499",
+        "discogsName": "Conquer Divide",
+        "title": "Slow Burn",
+        "year": 2023,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/01/conquer-divide-les-etoiles-paris.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Slow Burn as the artist's album/release; exact Discogs master title and sole creator ID 4691499."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "d-k-harrell",
+    "name": "D.K. Harrell",
+    "aliases": [],
+    "discogsArtistId": "13814884",
+    "evidence": [
+      {
+        "slug": "d-k-harrell",
+        "name": "D.K. Harrell",
+        "postId": "4729484814017128885",
+        "url": "https://www.electriceyerock.com/2026/10/dk-harrell-cafe-de-la-danse-paris.html",
+        "articleTitle": "D.K. Harrell @ Café de la Danse, Paris - October 5th, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Talkin' Heavy",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "d.k. harrell",
+        "masterId": "3888556",
+        "discogsArtistId": "13814884",
+        "discogsName": "D.K. Harrell",
+        "title": "Talkin' Heavy",
+        "year": 2025,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/10/dk-harrell-cafe-de-la-danse-paris.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Talkin' Heavy as the artist's album/release; exact Discogs master title and sole creator ID 13814884."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "decapitated",
+    "name": "Decapitated",
+    "aliases": [],
+    "discogsArtistId": "276920",
+    "evidence": [
+      {
+        "slug": "decapitated",
+        "name": "Decapitated",
+        "postId": "5167386285647957729",
+        "url": "https://www.electriceyerock.com/2025/06/decapitated-la-machine-du-moulin-rouge.html",
+        "articleTitle": "Decapitated @ La Machine du Moulin-Rouge, Paris - June 1st, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Cancer Culture",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "decapitated",
+        "masterId": "2648699",
+        "discogsArtistId": "276920",
+        "discogsName": "Decapitated",
+        "title": "Cancer Culture",
+        "year": 2022,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/06/decapitated-la-machine-du-moulin-rouge.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Cancer Culture as the artist's album/release; exact Discogs master title and sole creator ID 276920."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "delain",
+    "name": "Delain",
+    "aliases": [],
+    "discogsArtistId": "714771",
+    "evidence": [
+      {
+        "slug": "delain",
+        "name": "Delain",
+        "postId": "5762690847680135502",
+        "url": "https://www.electriceyerock.com/2019/12/delain-cabaret-sauvage-paris-december.html",
+        "articleTitle": "Delain @ Cabaret Sauvage, Paris - December 6th, 2019",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Moonbathers",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "delain",
+        "masterId": "1047351",
+        "discogsArtistId": "714771",
+        "discogsName": "Delain",
+        "title": "Moonbathers",
+        "year": 2016,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/12/delain-cabaret-sauvage-paris-december.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Moonbathers as the artist's album/release; exact Discogs master title and sole creator ID 714771."
+      },
+      {
+        "slug": "delain",
+        "name": "Delain",
+        "postId": "5762690847680135502",
+        "url": "https://www.electriceyerock.com/2019/12/delain-cabaret-sauvage-paris-december.html",
+        "articleTitle": "Delain @ Cabaret Sauvage, Paris - December 6th, 2019",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Apocalypse & Chill",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "delain",
+        "masterId": "1680125",
+        "discogsArtistId": "714771",
+        "discogsName": "Delain",
+        "title": "Apocalypse & Chill",
+        "year": 2020,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/12/delain-cabaret-sauvage-paris-december.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Apocalypse & Chill as the artist's album/release; exact Discogs master title and sole creator ID 714771."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "depeche-mode",
+    "name": "Depeche Mode",
+    "aliases": [],
+    "discogsArtistId": "2725",
+    "evidence": [
+      {
+        "slug": "depeche-mode",
+        "name": "Depeche Mode",
+        "postId": "3165181858291854307",
+        "url": "https://www.electriceyerock.com/2023/06/depeche-mode-stade-de-france-saint.html",
+        "articleTitle": "Depeche Mode @ Stade de France, Saint Denis - June 24th, 2023",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Violator",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "depeche mode",
+        "masterId": "18080",
+        "discogsArtistId": "2725",
+        "discogsName": "Depeche Mode",
+        "title": "Violator",
+        "year": 1990,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2023/06/depeche-mode-stade-de-france-saint.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Violator as the artist's album/release; exact Discogs master title and sole creator ID 2725."
+      },
+      {
+        "slug": "depeche-mode",
+        "name": "Depeche Mode",
+        "postId": "3165181858291854307",
+        "url": "https://www.electriceyerock.com/2023/06/depeche-mode-stade-de-france-saint.html",
+        "articleTitle": "Depeche Mode @ Stade de France, Saint Denis - June 24th, 2023",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Memento Mori",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "depeche mode",
+        "masterId": "3028142",
+        "discogsArtistId": "2725",
+        "discogsName": "Depeche Mode",
+        "title": "Memento Mori",
+        "year": 2023,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2023/06/depeche-mode-stade-de-france-saint.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Memento Mori as the artist's album/release; exact Discogs master title and sole creator ID 2725."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "drive-by-truckers",
+    "name": "Drive-By Truckers",
+    "aliases": [],
+    "discogsArtistId": "493270",
+    "evidence": [
+      {
+        "slug": "drive-by-truckers",
+        "name": "Drive-By Truckers",
+        "postId": "1060055625102287633",
+        "url": "https://www.electriceyerock.com/2022/06/drive-by-truckers-la-maroquinerie-paris.html",
+        "articleTitle": "Drive-By Truckers @ la Maroquinerie, Paris - June 15th, 2022",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Welcome 2 Club XIII",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "drive-by truckers",
+        "masterId": "2657858",
+        "discogsArtistId": "493270",
+        "discogsName": "Drive-By Truckers",
+        "title": "Welcome 2 Club XIII",
+        "year": 2022,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2022/06/drive-by-truckers-la-maroquinerie-paris.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Welcome 2 Club XIII as the artist's album/release; exact Discogs master title and sole creator ID 493270."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "em-beihold",
+    "name": "Em Beihold",
+    "aliases": [],
+    "discogsArtistId": "11092475",
+    "evidence": [
+      {
+        "slug": "em-beihold",
+        "name": "Em Beihold",
+        "postId": "3174929647716353622",
+        "url": "https://www.electriceyerock.com/2026/05/em-beihold-la-machine-du-moulin-rouge.html",
+        "articleTitle": "Em Beihold @ La Machine du Moulin Rouge, Paris - May 18th, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Tales of a Failed Shapeshifter",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": true
+        },
+        "strict_name": "em beihold",
+        "masterId": "4147195",
+        "discogsArtistId": "11092475",
+        "discogsName": "Em Beihold",
+        "title": "Tales Of A Failed Shapeshifter",
+        "year": 2026,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/05/em-beihold-la-machine-du-moulin-rouge.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Tales Of A Failed Shapeshifter as the artist's album/release; exact Discogs master title and sole creator ID 11092475."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "high-llamas",
+    "name": "High Llamas",
+    "aliases": [],
+    "discogsArtistId": "2815",
+    "evidence": [
+      {
+        "slug": "high-llamas",
+        "name": "High Llamas",
+        "postId": "8373703717852838003",
+        "url": "https://www.electriceyerock.com/2025/04/high-llamas-petit-bain-paris-april-9th.html",
+        "articleTitle": "High Llamas @ Petit Bain, Paris - April 9th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Hey Panda",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "high llamas",
+        "masterId": "3441830",
+        "discogsArtistId": "2815",
+        "discogsName": "The High Llamas",
+        "title": "Hey Panda",
+        "year": 2024,
+        "strictNameMatch": false,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/04/high-llamas-petit-bain-paris-april-9th.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Hey Panda as the artist's album/release; exact Discogs master title and sole creator ID 2815."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "iggy-pop",
+    "name": "Iggy Pop",
+    "aliases": [],
+    "discogsArtistId": "11073",
+    "evidence": [
+      {
+        "slug": "iggy-pop",
+        "name": "Iggy Pop",
+        "postId": "5079821736142979867",
+        "url": "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+        "articleTitle": "Iggy Pop @ Grand Rex, Paris - May 15th, 2016",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Lust for Life",
+          "sourceType": "quoted",
+          "albumMention": false,
+          "songMention": true
+        },
+        "strict_name": "iggy pop",
+        "masterId": "38128",
+        "discogsArtistId": "11073",
+        "discogsName": "Iggy Pop",
+        "title": "Lust For Life",
+        "year": 1977,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Lust For Life as the artist's album/release; exact Discogs master title and sole creator ID 11073."
+      },
+      {
+        "slug": "iggy-pop",
+        "name": "Iggy Pop",
+        "postId": "5079821736142979867",
+        "url": "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+        "articleTitle": "Iggy Pop @ Grand Rex, Paris - May 15th, 2016",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "The Idiot",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "iggy pop",
+        "masterId": "38306",
+        "discogsArtistId": "11073",
+        "discogsName": "Iggy Pop",
+        "title": "The Idiot",
+        "year": 1977,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies The Idiot as the artist's album/release; exact Discogs master title and sole creator ID 11073."
+      },
+      {
+        "slug": "iggy-pop",
+        "name": "Iggy Pop",
+        "postId": "5079821736142979867",
+        "url": "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+        "articleTitle": "Iggy Pop @ Grand Rex, Paris - May 15th, 2016",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Lust for Life",
+          "sourceType": "quoted",
+          "albumMention": false,
+          "songMention": true
+        },
+        "strict_name": "iggy pop",
+        "masterId": "165759",
+        "discogsArtistId": "11073",
+        "discogsName": "Iggy Pop",
+        "title": "Lust For Life",
+        "year": 1977,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Lust For Life as the artist's album/release; exact Discogs master title and sole creator ID 11073."
+      },
+      {
+        "slug": "iggy-pop",
+        "name": "Iggy Pop",
+        "postId": "5079821736142979867",
+        "url": "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+        "articleTitle": "Iggy Pop @ Grand Rex, Paris - May 15th, 2016",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Lust for Life",
+          "sourceType": "quoted",
+          "albumMention": false,
+          "songMention": true
+        },
+        "strict_name": "iggy pop",
+        "masterId": "165760",
+        "discogsArtistId": "11073",
+        "discogsName": "Iggy Pop",
+        "title": "Lust For Life",
+        "year": 1996,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Lust For Life as the artist's album/release; exact Discogs master title and sole creator ID 11073."
+      },
+      {
+        "slug": "iggy-pop",
+        "name": "Iggy Pop",
+        "postId": "5079821736142979867",
+        "url": "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+        "articleTitle": "Iggy Pop @ Grand Rex, Paris - May 15th, 2016",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Lust for Life",
+          "sourceType": "quoted",
+          "albumMention": false,
+          "songMention": true
+        },
+        "strict_name": "iggy pop",
+        "masterId": "666185",
+        "discogsArtistId": "11073",
+        "discogsName": "Iggy Pop",
+        "title": "Lust For Life",
+        "year": 1991,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Lust For Life as the artist's album/release; exact Discogs master title and sole creator ID 11073."
+      },
+      {
+        "slug": "iggy-pop",
+        "name": "Iggy Pop",
+        "postId": "5079821736142979867",
+        "url": "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+        "articleTitle": "Iggy Pop @ Grand Rex, Paris - May 15th, 2016",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Lust for Life",
+          "sourceType": "quoted",
+          "albumMention": false,
+          "songMention": true
+        },
+        "strict_name": "iggy pop",
+        "masterId": "962302",
+        "discogsArtistId": "11073",
+        "discogsName": "Iggy Pop",
+        "title": "Lust For Life",
+        "year": 2008,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Lust For Life as the artist's album/release; exact Discogs master title and sole creator ID 11073."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "jimmie-vaughan",
+    "name": "Jimmie Vaughan",
+    "aliases": [],
+    "discogsArtistId": "330441",
+    "evidence": [
+      {
+        "slug": "jimmie-vaughan",
+        "name": "Jimmie Vaughan",
+        "postId": "324808581691033890",
+        "url": "https://www.electriceyerock.com/2019/05/album-review-jimmie-vaughan-baby-please.html",
+        "articleTitle": "Album Review: Jimmie Vaughan - Baby, Please Come Home",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "Baby, Please Come Home",
+          "albumHeadline": true
+        },
+        "strict_name": "jimmie vaughan",
+        "masterId": "1552155",
+        "discogsArtistId": "330441",
+        "discogsName": "Jimmie Vaughan",
+        "title": "Baby, Please Come Home",
+        "year": 2019,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/05/album-review-jimmie-vaughan-baby-please.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Baby, Please Come Home as the artist's album/release; exact Discogs master title and sole creator ID 330441."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "jj-wilde",
+    "name": "JJ Wilde",
+    "aliases": [],
+    "discogsArtistId": "7378793",
+    "evidence": [
+      {
+        "slug": "jj-wilde",
+        "name": "JJ Wilde",
+        "postId": "4558554812800457214",
+        "url": "https://www.electriceyerock.com/2021/12/jj-wilde-la-maroquinerie-paris-december.html",
+        "articleTitle": "JJ Wilde @ la Maroquinerie, Paris - December 6th, 2021",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Ruthless",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "jj wilde",
+        "masterId": "2600681",
+        "discogsArtistId": "7378793",
+        "discogsName": "JJ Wilde",
+        "title": "Ruthless",
+        "year": 2020,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2021/12/jj-wilde-la-maroquinerie-paris-december.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Ruthless as the artist's album/release; exact Discogs master title and sole creator ID 7378793."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "joey-valence-brae",
+    "name": "Joey Valence & Brae",
+    "aliases": [],
+    "discogsArtistId": "11653271",
+    "evidence": [
+      {
+        "slug": "joey-valence-brae",
+        "name": "Joey Valence & Brae",
+        "postId": "5085989194611451056",
+        "url": "https://www.electriceyerock.com/2026/05/joey-valence-brae-bataclan-paris-may.html",
+        "articleTitle": "Joey Valence & Brae @ Bataclan, Paris - May 13th, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "HYPERYOUTH",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": true
+        },
+        "strict_name": "joey valence & brae",
+        "masterId": "3942425",
+        "discogsArtistId": "11653271",
+        "discogsName": "Joey Valence & Brae",
+        "title": "Hyperyouth",
+        "year": 2025,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/05/joey-valence-brae-bataclan-paris-may.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Hyperyouth as the artist's album/release; exact Discogs master title and sole creator ID 11653271."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "katie-henry",
+    "name": "Katie Henry",
+    "aliases": [],
+    "discogsArtistId": "10816465",
+    "evidence": [
+      {
+        "slug": "katie-henry",
+        "name": "Katie Henry",
+        "postId": "495201582161754154",
+        "url": "https://www.electriceyerock.com/2024/02/katie-henry-new-morning-paris-february.html",
+        "articleTitle": "Katie Henry @ New Morning, Paris - February 7th, 2024",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "On My Way",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "katie henry",
+        "masterId": "2517970",
+        "discogsArtistId": "10816465",
+        "discogsName": "Katie Henry (2)",
+        "title": "On My Way",
+        "year": 2022,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2024/02/katie-henry-new-morning-paris-february.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies On My Way as the artist's album/release; exact Discogs master title and sole creator ID 10816465."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "knives",
+    "name": "Knives",
+    "aliases": [],
+    "discogsArtistId": "14554318",
+    "evidence": [
+      {
+        "slug": "knives",
+        "name": "Knives",
+        "postId": "4906677159378017070",
+        "url": "https://www.electriceyerock.com/2025/11/knives-elysee-montmartre-paris-november.html",
+        "articleTitle": "Knives @ Élysée-Montmartre, Paris - November 21st, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Glitter",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "knives",
+        "masterId": "3842094",
+        "discogsArtistId": "14554318",
+        "discogsName": "Knives (14)",
+        "title": "Glitter",
+        "year": 2025,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/11/knives-elysee-montmartre-paris-november.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Glitter as the artist's album/release; exact Discogs master title and sole creator ID 14554318."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "lucinda-williams",
+    "name": "Lucinda Williams",
+    "aliases": [],
+    "discogsArtistId": "275410",
+    "evidence": [
+      {
+        "slug": "lucinda-williams",
+        "name": "Lucinda Williams",
+        "postId": "4377795421729974864",
+        "url": "https://www.electriceyerock.com/2025/06/lucinda-williams-le-trianon-paris-june.html",
+        "articleTitle": "Lucinda Williams @ Le Trianon, Paris - June 24th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Car Wheels on a Gravel Road",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "lucinda williams",
+        "masterId": "87369",
+        "discogsArtistId": "275410",
+        "discogsName": "Lucinda Williams",
+        "title": "Car Wheels On A Gravel Road",
+        "year": 1998,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/06/lucinda-williams-le-trianon-paris-june.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Car Wheels On A Gravel Road as the artist's album/release; exact Discogs master title and sole creator ID 275410."
+      },
+      {
+        "slug": "lucinda-williams",
+        "name": "Lucinda Williams",
+        "postId": "4377795421729974864",
+        "url": "https://www.electriceyerock.com/2025/06/lucinda-williams-le-trianon-paris-june.html",
+        "articleTitle": "Lucinda Williams @ Le Trianon, Paris - June 24th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Stories from a Rock N Roll Heart",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "lucinda williams",
+        "masterId": "3152307",
+        "discogsArtistId": "275410",
+        "discogsName": "Lucinda Williams",
+        "title": "Stories From A Rock N Roll Heart",
+        "year": 2023,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/06/lucinda-williams-le-trianon-paris-june.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Stories From A Rock N Roll Heart as the artist's album/release; exact Discogs master title and sole creator ID 275410."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "manowar",
+    "name": "Manowar",
+    "aliases": [],
+    "discogsArtistId": "253699",
+    "evidence": [
+      {
+        "slug": "manowar",
+        "name": "Manowar",
+        "postId": "8874630881333853402",
+        "url": "https://www.electriceyerock.com/2019/03/album-review-manowar-final-battle-i.html",
+        "articleTitle": "Album Review: Manowar - The Final Battle I",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "The Final Battle I",
+          "albumHeadline": true
+        },
+        "strict_name": "manowar",
+        "masterId": "1541366",
+        "discogsArtistId": "253699",
+        "discogsName": "Manowar",
+        "title": "The Final Battle I",
+        "year": 2019,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-manowar-final-battle-i.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies The Final Battle I as the artist's album/release; exact Discogs master title and sole creator ID 253699."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "marcus-miller",
+    "name": "Marcus Miller",
+    "aliases": [],
+    "discogsArtistId": "79989",
+    "evidence": [
+      {
+        "slug": "marcus-miller",
+        "name": "Marcus Miller",
+        "postId": "4878872414487134882",
+        "url": "https://www.electriceyerock.com/2015/04/marcus-miller-olympia-paris-april-13.html",
+        "articleTitle": "Marcus Miller @ L'Olympia, Paris - April 13, 2015",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Afrodeezia",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "marcus miller",
+        "masterId": "814807",
+        "discogsArtistId": "79989",
+        "discogsName": "Marcus Miller",
+        "title": "Afrodeezia",
+        "year": 2015,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2015/04/marcus-miller-olympia-paris-april-13.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Afrodeezia as the artist's album/release; exact Discogs master title and sole creator ID 79989."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "marvin-gaye",
+    "name": "Marvin Gaye",
+    "aliases": [],
+    "discogsArtistId": "18984",
+    "evidence": [
+      {
+        "slug": "marvin-gaye",
+        "name": "Marvin Gaye",
+        "postId": "2242047459592231801",
+        "url": "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+        "articleTitle": "Album Review: Marvin Gaye - You're The Man",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "Let's Get It On",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "marvin gaye",
+        "masterId": "66602",
+        "discogsArtistId": "18984",
+        "discogsName": "Marvin Gaye",
+        "title": "Let's Get It On",
+        "year": 1973,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Let's Get It On as the artist's album/release; exact Discogs master title and sole creator ID 18984."
+      },
+      {
+        "slug": "marvin-gaye",
+        "name": "Marvin Gaye",
+        "postId": "2242047459592231801",
+        "url": "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+        "articleTitle": "Album Review: Marvin Gaye - You're The Man",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "What's Going On",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "marvin gaye",
+        "masterId": "66631",
+        "discogsArtistId": "18984",
+        "discogsName": "Marvin Gaye",
+        "title": "What's Going On",
+        "year": 1971,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies What's Going On as the artist's album/release; exact Discogs master title and sole creator ID 18984."
+      },
+      {
+        "slug": "marvin-gaye",
+        "name": "Marvin Gaye",
+        "postId": "2242047459592231801",
+        "url": "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+        "articleTitle": "Album Review: Marvin Gaye - You're The Man",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "What's Going On",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "marvin gaye",
+        "masterId": "170699",
+        "discogsArtistId": "18984",
+        "discogsName": "Marvin Gaye",
+        "title": "What's Going On",
+        "year": 1971,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies What's Going On as the artist's album/release; exact Discogs master title and sole creator ID 18984."
+      },
+      {
+        "slug": "marvin-gaye",
+        "name": "Marvin Gaye",
+        "postId": "2242047459592231801",
+        "url": "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+        "articleTitle": "Album Review: Marvin Gaye - You're The Man",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "Let's Get It On",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "marvin gaye",
+        "masterId": "170700",
+        "discogsArtistId": "18984",
+        "discogsName": "Marvin Gaye",
+        "title": "Let's Get It On",
+        "year": 1973,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Let's Get It On as the artist's album/release; exact Discogs master title and sole creator ID 18984."
+      },
+      {
+        "slug": "marvin-gaye",
+        "name": "Marvin Gaye",
+        "postId": "2242047459592231801",
+        "url": "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+        "articleTitle": "Album Review: Marvin Gaye - You're The Man",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "You're The Man",
+          "albumHeadline": true
+        },
+        "strict_name": "marvin gaye",
+        "masterId": "1524265",
+        "discogsArtistId": "18984",
+        "discogsName": "Marvin Gaye",
+        "title": "You're The Man",
+        "year": 2019,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies You're The Man as the artist's album/release; exact Discogs master title and sole creator ID 18984."
+      },
+      {
+        "slug": "marvin-gaye",
+        "name": "Marvin Gaye",
+        "postId": "2242047459592231801",
+        "url": "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+        "articleTitle": "Album Review: Marvin Gaye - You're The Man",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "Let's Get It On",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "marvin gaye",
+        "masterId": "2347132",
+        "discogsArtistId": "18984",
+        "discogsName": "Marvin Gaye",
+        "title": "Let's Get It On",
+        "year": 2007,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Let's Get It On as the artist's album/release; exact Discogs master title and sole creator ID 18984."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "massive-attack",
+    "name": "Massive Attack",
+    "aliases": [],
+    "discogsArtistId": "4480",
+    "evidence": [
+      {
+        "slug": "massive-attack",
+        "name": "Massive Attack",
+        "postId": "3013852372465464764",
+        "url": "https://www.electriceyerock.com/2025/06/massive-attack-le-zenith-paris-june-9th.html",
+        "articleTitle": "Massive Attack @ Le Zénith, Paris - June 9th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Mezzanine",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "massive attack",
+        "masterId": "23683",
+        "discogsArtistId": "4480",
+        "discogsName": "Massive Attack",
+        "title": "Mezzanine",
+        "year": 1998,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/06/massive-attack-le-zenith-paris-june-9th.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Mezzanine as the artist's album/release; exact Discogs master title and sole creator ID 4480."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "massive-wagons",
+    "name": "Massive Wagons",
+    "aliases": [],
+    "discogsArtistId": "4234259",
+    "evidence": [
+      {
+        "slug": "massive-wagons",
+        "name": "Massive Wagons",
+        "postId": "5997657117597637715",
+        "url": "https://www.electriceyerock.com/2025/12/massive-wagons-backstage-by-mill-paris.html",
+        "articleTitle": "Massive Wagons @ Backstage By The Mill, Paris - December 5th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Earth To Grace",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": true
+        },
+        "strict_name": "massive wagons",
+        "masterId": "3650421",
+        "discogsArtistId": "4234259",
+        "discogsName": "Massive Wagons",
+        "title": "Earth To Grace",
+        "year": 2024,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/12/massive-wagons-backstage-by-mill-paris.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Earth To Grace as the artist's album/release; exact Discogs master title and sole creator ID 4234259."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "morcheeba",
+    "name": "Morcheeba",
+    "aliases": [
+      "ross",
+      "skye",
+      "skye & ross"
+    ],
+    "discogsArtistId": "10398",
+    "evidence": [
+      {
+        "slug": "morcheeba",
+        "name": "Morcheeba",
+        "postId": "2517952515550074105",
+        "url": "https://www.electriceyerock.com/2025/03/morcheeba-returns-with-new-album-and.html",
+        "articleTitle": "Morcheeba Returns with New Album and Tour, including Paris date!",
+        "articleType": "news",
+        "evidence": {
+          "title": "Escape the Chaos",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "morcheeba",
+        "masterId": "3855547",
+        "discogsArtistId": "10398",
+        "discogsName": "Morcheeba",
+        "title": "Escape The Chaos",
+        "year": 2025,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/03/morcheeba-returns-with-new-album-and.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Escape The Chaos as the artist's album/release; exact Discogs master title and sole creator ID 10398."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "ms-lauryn-hill",
+    "name": "Ms. Lauryn Hill",
+    "aliases": [
+      "lauryn hill"
+    ],
+    "discogsArtistId": "42627",
+    "evidence": [
+      {
+        "slug": "ms-lauryn-hill",
+        "name": "Ms. Lauryn Hill",
+        "postId": "1284261799996561400",
+        "url": "https://www.electriceyerock.com/2014/09/ms-lauryn-hill-zenith-paris-september.html",
+        "articleTitle": "Ms. Lauryn Hill @ Le Zénith, Paris - September 13, 2014",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "The Miseducation of Lauryn Hill",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "lauryn hill",
+        "masterId": "57279",
+        "discogsArtistId": "42627",
+        "discogsName": "Lauryn Hill",
+        "title": "The Miseducation Of Lauryn Hill",
+        "year": 1998,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2014/09/ms-lauryn-hill-zenith-paris-september.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies The Miseducation Of Lauryn Hill as the artist's album/release; exact Discogs master title and sole creator ID 42627."
+      },
+      {
+        "slug": "ms-lauryn-hill",
+        "name": "Ms. Lauryn Hill",
+        "postId": "1284261799996561400",
+        "url": "https://www.electriceyerock.com/2014/09/ms-lauryn-hill-zenith-paris-september.html",
+        "articleTitle": "Ms. Lauryn Hill @ Le Zénith, Paris - September 13, 2014",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "The Miseducation of Lauryn Hill",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "lauryn hill",
+        "masterId": "3742227",
+        "discogsArtistId": "42627",
+        "discogsName": "Lauryn Hill",
+        "title": "The Miseducation Of Lauryn Hill",
+        "year": 1999,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2014/09/ms-lauryn-hill-zenith-paris-september.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies The Miseducation Of Lauryn Hill as the artist's album/release; exact Discogs master title and sole creator ID 42627."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "nathan-bowles",
+    "name": "Nathan Bowles",
+    "aliases": [],
+    "discogsArtistId": "1486360",
+    "evidence": [
+      {
+        "slug": "nathan-bowles",
+        "name": "Nathan Bowles",
+        "postId": "8681635831952031626",
+        "url": "https://www.electriceyerock.com/2026/10/nathan-bowles-le-trianon-paris-october.html",
+        "articleTitle": "Nathan Bowles @ Le Trianon, Paris - October 8th, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Seven Lefts",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "nathan bowles",
+        "masterId": "4412051",
+        "discogsArtistId": "1486360",
+        "discogsName": "Nathan Bowles",
+        "title": "Seven Lefts",
+        "year": 2026,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/10/nathan-bowles-le-trianon-paris-october.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Seven Lefts as the artist's album/release; exact Discogs master title and sole creator ID 1486360."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "new-years-day",
+    "name": "New Years Day",
+    "aliases": [],
+    "discogsArtistId": "401088",
+    "evidence": [
+      {
+        "slug": "new-years-day",
+        "name": "New Years Day",
+        "postId": "3204629285535489414",
+        "url": "https://www.electriceyerock.com/2025/01/new-years-day-les-etoiles-paris-january.html",
+        "articleTitle": "New Years Day @ Les Étoiles, Paris - January 23rd, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Half Black Heart",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": true
+        },
+        "strict_name": "new years day",
+        "masterId": "3420190",
+        "discogsArtistId": "401088",
+        "discogsName": "New Years Day",
+        "title": "Half Black Heart",
+        "year": 2024,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/01/new-years-day-les-etoiles-paris-january.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Half Black Heart as the artist's album/release; exact Discogs master title and sole creator ID 401088."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "nick-lowe",
+    "name": "Nick Lowe",
+    "aliases": [],
+    "discogsArtistId": "150897",
+    "evidence": [
+      {
+        "slug": "nick-lowe",
+        "name": "Nick Lowe",
+        "postId": "2948778618798242372",
+        "url": "https://www.electriceyerock.com/2019/05/album-review-nick-lowe-love.html",
+        "articleTitle": "Album Review: Nick Lowe - Love Starvation/Trombone",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "Love Starvation / Trombone",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "nick lowe",
+        "masterId": "1545852",
+        "discogsArtistId": "150897",
+        "discogsName": "Nick Lowe",
+        "title": "Love Starvation / Trombone",
+        "year": 2019,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/05/album-review-nick-lowe-love.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Love Starvation / Trombone as the artist's album/release; exact Discogs master title and sole creator ID 150897."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "north-mississippi-allstars",
+    "name": "North Mississippi Allstars",
+    "aliases": [],
+    "discogsArtistId": "167369",
+    "evidence": [
+      {
+        "slug": "north-mississippi-allstars",
+        "name": "North Mississippi Allstars",
+        "postId": "958396269745554809",
+        "url": "https://www.electriceyerock.com/2014/06/north-mississippi-allstars-bataclan.html",
+        "articleTitle": "North Mississippi Allstars @ Bataclan, Paris - June 23, 2014",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "World Boogie Is Coming",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "north mississippi allstars",
+        "masterId": "601921",
+        "discogsArtistId": "167369",
+        "discogsName": "North Mississippi Allstars",
+        "title": "World Boogie Is Coming",
+        "year": 2013,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2014/06/north-mississippi-allstars-bataclan.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies World Boogie Is Coming as the artist's album/release; exact Discogs master title and sole creator ID 167369."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "overkill",
+    "name": "Overkill",
+    "aliases": [],
+    "discogsArtistId": "273827",
+    "evidence": [
+      {
+        "slug": "overkill",
+        "name": "Overkill",
+        "postId": "5740307166289263160",
+        "url": "https://www.electriceyerock.com/2023/04/overkill-trabendo-paris-april-26th-2023.html",
+        "articleTitle": "Overkill @ Trabendo, Paris - April 26th, 2023",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Scorched",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "overkill",
+        "masterId": "3055238",
+        "discogsArtistId": "273827",
+        "discogsName": "Overkill",
+        "title": "Scorched",
+        "year": 2023,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2023/04/overkill-trabendo-paris-april-26th-2023.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Scorched as the artist's album/release; exact Discogs master title and sole creator ID 273827."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "possessed",
+    "name": "Possessed",
+    "aliases": [],
+    "discogsArtistId": "260860",
+    "evidence": [
+      {
+        "slug": "possessed",
+        "name": "Possessed",
+        "postId": "7284301784016382234",
+        "url": "https://www.electriceyerock.com/2026/06/possessed-hellfest-clisson-june-21st.html",
+        "articleTitle": "Possessed @ Hellfest, Clisson - June 21st, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Seven Churches",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "possessed",
+        "masterId": "114479",
+        "discogsArtistId": "260860",
+        "discogsName": "Possessed",
+        "title": "Seven Churches",
+        "year": 1985,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/06/possessed-hellfest-clisson-june-21st.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Seven Churches as the artist's album/release; exact Discogs master title and sole creator ID 260860."
+      },
+      {
+        "slug": "possessed",
+        "name": "Possessed",
+        "postId": "2693319550651092440",
+        "url": "https://www.electriceyerock.com/2025/12/possessed-la-machine-du-moulin-rouge.html",
+        "articleTitle": "Possessed @ La Machine du Moulin Rouge, Paris - December 19th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Seven Churches",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "possessed",
+        "masterId": "114479",
+        "discogsArtistId": "260860",
+        "discogsName": "Possessed",
+        "title": "Seven Churches",
+        "year": 1985,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/12/possessed-la-machine-du-moulin-rouge.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Seven Churches as the artist's album/release; exact Discogs master title and sole creator ID 260860."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "psychedelic-porn-crumpets",
+    "name": "Psychedelic Porn Crumpets",
+    "aliases": [],
+    "discogsArtistId": "5144201",
+    "evidence": [
+      {
+        "slug": "psychedelic-porn-crumpets",
+        "name": "Psychedelic Porn Crumpets",
+        "postId": "8292265656796098565",
+        "url": "https://www.electriceyerock.com/2026/03/psychedelic-porn-crumpets-bataclan.html",
+        "articleTitle": "Psychedelic Porn Crumpets @ Bataclan, Paris - March 20th, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Pogo Rodeo",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "psychedelic porn crumpets",
+        "masterId": "4021795",
+        "discogsArtistId": "5144201",
+        "discogsName": "Psychedelic Porn Crumpets",
+        "title": "Pogo Rodeo",
+        "year": 2025,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/03/psychedelic-porn-crumpets-bataclan.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Pogo Rodeo as the artist's album/release; exact Discogs master title and sole creator ID 5144201."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "public-service-broadcasting",
+    "name": "Public Service Broadcasting",
+    "aliases": [],
+    "discogsArtistId": "2916285",
+    "evidence": [
+      {
+        "slug": "public-service-broadcasting",
+        "name": "Public Service Broadcasting",
+        "postId": "2523760711754235364",
+        "url": "https://www.electriceyerock.com/2025/11/public-service-broadcasting-alhambra.html",
+        "articleTitle": "Public Service Broadcasting @ Alhambra, Paris - November 15th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "The Last Flight",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "public service broadcasting",
+        "masterId": "3615832",
+        "discogsArtistId": "2916285",
+        "discogsName": "Public Service Broadcasting",
+        "title": "The Last Flight",
+        "year": 2024,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/11/public-service-broadcasting-alhambra.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies The Last Flight as the artist's album/release; exact Discogs master title and sole creator ID 2916285."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "richard-marx",
+    "name": "Richard Marx",
+    "aliases": [],
+    "discogsArtistId": "268131",
+    "evidence": [
+      {
+        "slug": "richard-marx",
+        "name": "Richard Marx",
+        "postId": "4404941970199107069",
+        "url": "https://www.electriceyerock.com/2022/09/richard-marx-alhambra-paris-september.html",
+        "articleTitle": "Richard Marx @ L'Alhambra Paris - September 24th, 2022",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Songwriter",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "richard marx",
+        "masterId": "2954065",
+        "discogsArtistId": "268131",
+        "discogsName": "Richard Marx",
+        "title": "Songwriter",
+        "year": 2022,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2022/09/richard-marx-alhambra-paris-september.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Songwriter as the artist's album/release; exact Discogs master title and sole creator ID 268131."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "rufus-wainwright",
+    "name": "Rufus Wainwright",
+    "aliases": [],
+    "discogsArtistId": "268049",
+    "evidence": [
+      {
+        "slug": "rufus-wainwright",
+        "name": "Rufus Wainwright",
+        "postId": "2968351732647265138",
+        "url": "https://www.electriceyerock.com/2026/03/rufus-wainwright-le-trianon-paris-march.html",
+        "articleTitle": "Rufus Wainwright @ Le Trianon, Paris - March 31st, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Want One",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "rufus wainwright",
+        "masterId": "102411",
+        "discogsArtistId": "268049",
+        "discogsName": "Rufus Wainwright",
+        "title": "Want One",
+        "year": 2003,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/03/rufus-wainwright-le-trianon-paris-march.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Want One as the artist's album/release; exact Discogs master title and sole creator ID 268049."
+      },
+      {
+        "slug": "rufus-wainwright",
+        "name": "Rufus Wainwright",
+        "postId": "2968351732647265138",
+        "url": "https://www.electriceyerock.com/2026/03/rufus-wainwright-le-trianon-paris-march.html",
+        "articleTitle": "Rufus Wainwright @ Le Trianon, Paris - March 31st, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Want Two",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "rufus wainwright",
+        "masterId": "102413",
+        "discogsArtistId": "268049",
+        "discogsName": "Rufus Wainwright",
+        "title": "Want Two",
+        "year": 2004,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/03/rufus-wainwright-le-trianon-paris-march.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Want Two as the artist's album/release; exact Discogs master title and sole creator ID 268049."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "ryan-adams",
+    "name": "Ryan Adams",
+    "aliases": [],
+    "discogsArtistId": "83087",
+    "evidence": [
+      {
+        "slug": "ryan-adams",
+        "name": "Ryan Adams",
+        "postId": "3023619841990523918",
+        "url": "https://www.electriceyerock.com/2024/10/ryan-adams-bataclan-paris-october-3rd.html",
+        "articleTitle": "Ryan Adams @ Bataclan, Paris - October 3rd, 2024",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Heartbreaker",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "ryan adams",
+        "masterId": "20701",
+        "discogsArtistId": "83087",
+        "discogsName": "Ryan Adams",
+        "title": "Heartbreaker",
+        "year": 2000,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2024/10/ryan-adams-bataclan-paris-october-3rd.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Heartbreaker as the artist's album/release; exact Discogs master title and sole creator ID 83087."
+      },
+      {
+        "slug": "ryan-adams",
+        "name": "Ryan Adams",
+        "postId": "3023619841990523918",
+        "url": "https://www.electriceyerock.com/2024/10/ryan-adams-bataclan-paris-october-3rd.html",
+        "articleTitle": "Ryan Adams @ Bataclan, Paris - October 3rd, 2024",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Heartbreaker",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "ryan adams",
+        "masterId": "3967991",
+        "discogsArtistId": "83087",
+        "discogsName": "Ryan Adams",
+        "title": "Heartbreaker ",
+        "year": 2025,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2024/10/ryan-adams-bataclan-paris-october-3rd.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Heartbreaker  as the artist's album/release; exact Discogs master title and sole creator ID 83087."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "sammy-hagar-the-circle",
+    "name": "Sammy Hagar & the Circle",
+    "aliases": [],
+    "discogsArtistId": "4440375",
+    "evidence": [
+      {
+        "slug": "sammy-hagar-the-circle",
+        "name": "Sammy Hagar & the Circle",
+        "postId": "3145649186410457460",
+        "url": "https://www.electriceyerock.com/2019/05/album-review-sammy-hagar-circle-space.html",
+        "articleTitle": "Album Review: Sammy Hagar & the Circle - Space Between",
+        "articleType": "album_review",
+        "evidence": {
+          "title": "Space Between",
+          "albumHeadline": true
+        },
+        "strict_name": "sammy hagar & the circle",
+        "masterId": "1547065",
+        "discogsArtistId": "4440375",
+        "discogsName": "Sammy Hagar & The Circle",
+        "title": "Space Between",
+        "year": 2019,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2019/05/album-review-sammy-hagar-circle-space.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Space Between as the artist's album/release; exact Discogs master title and sole creator ID 4440375."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "semblant",
+    "name": "Semblant",
+    "aliases": [],
+    "discogsArtistId": "4776239",
+    "evidence": [
+      {
+        "slug": "semblant",
+        "name": "Semblant",
+        "postId": "1906926932432664792",
+        "url": "https://www.electriceyerock.com/2025/01/semblant-la-machine-du-moulin-rouge.html",
+        "articleTitle": "Semblant @ la Machine du Moulin Rouge, Paris - January 26th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Lunar Manifesto",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "semblant",
+        "masterId": "1141878",
+        "discogsArtistId": "4776239",
+        "discogsName": "Semblant",
+        "title": "Lunar Manifesto",
+        "year": 2014,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/01/semblant-la-machine-du-moulin-rouge.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Lunar Manifesto as the artist's album/release; exact Discogs master title and sole creator ID 4776239."
+      },
+      {
+        "slug": "semblant",
+        "name": "Semblant",
+        "postId": "1906926932432664792",
+        "url": "https://www.electriceyerock.com/2025/01/semblant-la-machine-du-moulin-rouge.html",
+        "articleTitle": "Semblant @ la Machine du Moulin Rouge, Paris - January 26th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Vermilion Eclipse",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "semblant",
+        "masterId": "2778680",
+        "discogsArtistId": "4776239",
+        "discogsName": "Semblant",
+        "title": "Vermilion Eclipse",
+        "year": 2022,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/01/semblant-la-machine-du-moulin-rouge.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Vermilion Eclipse as the artist's album/release; exact Discogs master title and sole creator ID 4776239."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "sortilege",
+    "name": "Sortilège",
+    "aliases": [],
+    "discogsArtistId": "1076023",
+    "evidence": [
+      {
+        "slug": "sortilege",
+        "name": "Sortilège",
+        "postId": "2720731037302268678",
+        "url": "https://www.electriceyerock.com/2026/05/sortilege-le-zenith-paris-may-17th-2026.html",
+        "articleTitle": "Sortilège @ Le Zénith, Paris - May 17th, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Métamorphose",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "sortilège",
+        "masterId": "328947",
+        "discogsArtistId": "1076023",
+        "discogsName": "Sortilège",
+        "title": "Métamorphose",
+        "year": 1984,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/05/sortilege-le-zenith-paris-may-17th-2026.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Métamorphose as the artist's album/release; exact Discogs master title and sole creator ID 1076023."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "spiritual-beggars",
+    "name": "Spiritual Beggars",
+    "aliases": [],
+    "discogsArtistId": "354895",
+    "evidence": [
+      {
+        "slug": "spiritual-beggars",
+        "name": "Spiritual Beggars",
+        "postId": "1411312733353485993",
+        "url": "https://www.electriceyerock.com/2016/04/spiritual-beggars-backstage-by-mill.html",
+        "articleTitle": "Spiritual Beggars @ Backstage By The Mill, Paris - April 10th, 2016",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Earth Blues",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "spiritual beggars",
+        "masterId": "547171",
+        "discogsArtistId": "354895",
+        "discogsName": "Spiritual Beggars",
+        "title": "Earth Blues",
+        "year": 2013,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2016/04/spiritual-beggars-backstage-by-mill.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Earth Blues as the artist's album/release; exact Discogs master title and sole creator ID 354895."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "steve-earle-the-dukes",
+    "name": "Steve Earle & the Dukes",
+    "aliases": [],
+    "discogsArtistId": "701610",
+    "evidence": [
+      {
+        "slug": "steve-earle-the-dukes",
+        "name": "Steve Earle & the Dukes",
+        "postId": "4990618957356963517",
+        "url": "https://www.electriceyerock.com/2018/07/steve-earle-dukes-trabendo-paris-july.html",
+        "articleTitle": "Steve Earle & the Dukes @ Trabendo, Paris July 2nd, 2018",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "So You Wannabe an Outlaw",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "steve earle & the dukes",
+        "masterId": "1196826",
+        "discogsArtistId": "701610",
+        "discogsName": "Steve Earle & The Dukes",
+        "title": "So You Wannabe An Outlaw",
+        "year": 2017,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2018/07/steve-earle-dukes-trabendo-paris-july.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies So You Wannabe An Outlaw as the artist's album/release; exact Discogs master title and sole creator ID 701610."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "stevie-wonder",
+    "name": "Stevie Wonder",
+    "aliases": [],
+    "discogsArtistId": "18956",
+    "evidence": [
+      {
+        "slug": "stevie-wonder",
+        "name": "Stevie Wonder",
+        "postId": "3770317650417472214",
+        "url": "https://www.electriceyerock.com/2026/09/steve-wonder-to-celebrate-half-century.html",
+        "articleTitle": "Stevie Wonder to celebrate half a century of Songs In The Key Of Life in Paris next month!",
+        "articleType": "news",
+        "evidence": {
+          "title": "Songs in the Key of Life",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": true
+        },
+        "strict_name": "stevie wonder",
+        "masterId": "87440",
+        "discogsArtistId": "18956",
+        "discogsName": "Stevie Wonder",
+        "title": "Songs In The Key Of Life",
+        "year": 1976,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/09/steve-wonder-to-celebrate-half-century.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Songs In The Key Of Life as the artist's album/release; exact Discogs master title and sole creator ID 18956."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "suicidal-angels",
+    "name": "Suicidal Angels",
+    "aliases": [],
+    "discogsArtistId": "1605462",
+    "evidence": [
+      {
+        "slug": "suicidal-angels",
+        "name": "Suicidal Angels",
+        "postId": "1906697199949705462",
+        "url": "https://www.electriceyerock.com/2025/12/suicidal-angels-la-machine-du-moulin.html",
+        "articleTitle": "Suicidal Angels @ La Machine du Moulin Rouge, Paris - December 19th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Profane Prayer",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "suicidal angels",
+        "masterId": "3412138",
+        "discogsArtistId": "1605462",
+        "discogsName": "Suicidal Angels",
+        "title": "Profane Prayer",
+        "year": 2024,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/12/suicidal-angels-la-machine-du-moulin.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Profane Prayer as the artist's album/release; exact Discogs master title and sole creator ID 1605462."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "tarja-turunen",
+    "name": "Tarja Turunen",
+    "aliases": [],
+    "discogsArtistId": "387661",
+    "evidence": [
+      {
+        "slug": "tarja-turunen",
+        "name": "Tarja Turunen",
+        "postId": "8614416253253173993",
+        "url": "https://www.electriceyerock.com/2023/02/tarja-turunen-la-cigale-paris-february.html",
+        "articleTitle": "Tarja Turunen @ la Cigale, Paris - February 6th, 2023",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "In The Raw",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "tarja turunen",
+        "masterId": "1600437",
+        "discogsArtistId": "387661",
+        "discogsName": "Tarja Turunen",
+        "title": "In The Raw",
+        "year": 2019,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2023/02/tarja-turunen-la-cigale-paris-february.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies In The Raw as the artist's album/release; exact Discogs master title and sole creator ID 387661."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "the-black-lips",
+    "name": "The Black Lips",
+    "aliases": [],
+    "discogsArtistId": "816256",
+    "evidence": [
+      {
+        "slug": "the-black-lips",
+        "name": "The Black Lips",
+        "postId": "3729523409213631132",
+        "url": "https://www.electriceyerock.com/2025/06/the-black-lips-will-release-their-new.html",
+        "articleTitle": "The Black Lips will release their new album on September 19th",
+        "articleType": "news",
+        "evidence": {
+          "title": "Season of the Peach",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": true
+        },
+        "strict_name": "the black lips",
+        "masterId": "3984817",
+        "discogsArtistId": "816256",
+        "discogsName": "The Black Lips",
+        "title": "Season Of The Peach",
+        "year": 2025,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/06/the-black-lips-will-release-their-new.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Season Of The Peach as the artist's album/release; exact Discogs master title and sole creator ID 816256."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "the-bros-landreth",
+    "name": "The Bros. Landreth",
+    "aliases": [],
+    "discogsArtistId": "3618515",
+    "evidence": [
+      {
+        "slug": "the-bros-landreth",
+        "name": "The Bros. Landreth",
+        "postId": "517748591183420375",
+        "url": "https://www.electriceyerock.com/2026/02/the-bros-landreth-la-maroquinerie-paris.html",
+        "articleTitle": "The Bros. Landreth @ La Maroquinerie, Paris - February 13th, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Dog Ear",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "the bros. landreth",
+        "masterId": "4113841",
+        "discogsArtistId": "3618515",
+        "discogsName": "The Bros. Landreth",
+        "title": "Dog Ear",
+        "year": 2025,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/02/the-bros-landreth-la-maroquinerie-paris.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Dog Ear as the artist's album/release; exact Discogs master title and sole creator ID 3618515."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "the-exploited",
+    "name": "The Exploited",
+    "aliases": [],
+    "discogsArtistId": "262795",
+    "evidence": [
+      {
+        "slug": "the-exploited",
+        "name": "The Exploited",
+        "postId": "7981969817769719044",
+        "url": "https://www.electriceyerock.com/2023/10/the-exploited-bataclan-paris-october.html",
+        "articleTitle": "The Exploited @ Bataclan, Paris - October 18th, 2023",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Punks Not Dead",
+          "sourceType": "quoted",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "the exploited",
+        "masterId": "53277",
+        "discogsArtistId": "262795",
+        "discogsName": "The Exploited",
+        "title": "Punks Not Dead",
+        "year": 1981,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2023/10/the-exploited-bataclan-paris-october.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Punks Not Dead as the artist's album/release; exact Discogs master title and sole creator ID 262795."
+      },
+      {
+        "slug": "the-exploited",
+        "name": "The Exploited",
+        "postId": "7981969817769719044",
+        "url": "https://www.electriceyerock.com/2023/10/the-exploited-bataclan-paris-october.html",
+        "articleTitle": "The Exploited @ Bataclan, Paris - October 18th, 2023",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Beat The Bastards",
+          "sourceType": "quoted",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "the exploited",
+        "masterId": "53295",
+        "discogsArtistId": "262795",
+        "discogsName": "The Exploited",
+        "title": "Beat The Bastards",
+        "year": 1996,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2023/10/the-exploited-bataclan-paris-october.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Beat The Bastards as the artist's album/release; exact Discogs master title and sole creator ID 262795."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "the-melvins",
+    "name": "The Melvins",
+    "aliases": [],
+    "discogsArtistId": "87652",
+    "evidence": [
+      {
+        "slug": "the-melvins",
+        "name": "The Melvins",
+        "postId": "1237771212742348520",
+        "url": "https://www.electriceyerock.com/2023/06/the-melvins-trabendo-paris-june-8th-2023.html",
+        "articleTitle": "The Melvins @ Trabendo, Paris - June 8th, 2023",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Stoner Witch",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "the melvins",
+        "masterId": "50782",
+        "discogsArtistId": "87652",
+        "discogsName": "Melvins",
+        "title": "Stoner Witch",
+        "year": 1994,
+        "strictNameMatch": false,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2023/06/the-melvins-trabendo-paris-june-8th-2023.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Stoner Witch as the artist's album/release; exact Discogs master title and sole creator ID 87652."
+      },
+      {
+        "slug": "the-melvins",
+        "name": "The Melvins",
+        "postId": "1237771212742348520",
+        "url": "https://www.electriceyerock.com/2023/06/the-melvins-trabendo-paris-june-8th-2023.html",
+        "articleTitle": "The Melvins @ Trabendo, Paris - June 8th, 2023",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Houdini",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "the melvins",
+        "masterId": "54922",
+        "discogsArtistId": "87652",
+        "discogsName": "Melvins",
+        "title": "Houdini",
+        "year": 1993,
+        "strictNameMatch": false,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2023/06/the-melvins-trabendo-paris-june-8th-2023.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Houdini as the artist's album/release; exact Discogs master title and sole creator ID 87652."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "the-prodigy",
+    "name": "The Prodigy",
+    "aliases": [],
+    "discogsArtistId": "66852",
+    "evidence": [
+      {
+        "slug": "the-prodigy",
+        "name": "The Prodigy",
+        "postId": "2170209734979276702",
+        "url": "https://www.electriceyerock.com/2023/12/the-prodigy-olympia-paris-december-10th.html",
+        "articleTitle": "The Prodigy @ L'Olympia, Paris - December 10th, 2023",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "No Tourists",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "the prodigy",
+        "masterId": "1446149",
+        "discogsArtistId": "66852",
+        "discogsName": "The Prodigy",
+        "title": "No Tourists",
+        "year": 2018,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2023/12/the-prodigy-olympia-paris-december-10th.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies No Tourists as the artist's album/release; exact Discogs master title and sole creator ID 66852."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "the-sophs",
+    "name": "The Sophs",
+    "aliases": [],
+    "discogsArtistId": "16290991",
+    "evidence": [
+      {
+        "slug": "the-sophs",
+        "name": "The Sophs",
+        "postId": "2524058292330178407",
+        "url": "https://www.electriceyerock.com/2026/05/the-sophs-la-maroquinerie-paris-may-4th.html",
+        "articleTitle": "The Sophs @ La Maroquinerie, Paris - May 4th, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Goldstar",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "the sophs",
+        "masterId": "4162474",
+        "discogsArtistId": "16290991",
+        "discogsName": "The Sophs",
+        "title": "Goldstar",
+        "year": 2026,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/05/the-sophs-la-maroquinerie-paris-may-4th.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Goldstar as the artist's album/release; exact Discogs master title and sole creator ID 16290991."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "the-vintage-caravan",
+    "name": "The Vintage Caravan",
+    "aliases": [],
+    "discogsArtistId": "2830902",
+    "evidence": [
+      {
+        "slug": "the-vintage-caravan",
+        "name": "The Vintage Caravan",
+        "postId": "5302052212998093553",
+        "url": "https://www.electriceyerock.com/2026/11/the-vintage-caravan-glazart-paris.html",
+        "articleTitle": "The Vintage Caravan @ Glazart, Paris - November 14th, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Portals",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "the vintage caravan",
+        "masterId": "3983956",
+        "discogsArtistId": "2830902",
+        "discogsName": "The Vintage Caravan",
+        "title": "Portals",
+        "year": 2025,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/11/the-vintage-caravan-glazart-paris.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Portals as the artist's album/release; exact Discogs master title and sole creator ID 2830902."
+      },
+      {
+        "slug": "the-vintage-caravan",
+        "name": "The Vintage Caravan",
+        "postId": "2163811188679366865",
+        "url": "https://www.electriceyerock.com/2025/09/the-vintage-caravan-petit-bain-paris.html",
+        "articleTitle": "The Vintage Caravan @ Petit Bain, Paris - September 26th, 2025",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "Portals",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "the vintage caravan",
+        "masterId": "3983956",
+        "discogsArtistId": "2830902",
+        "discogsName": "The Vintage Caravan",
+        "title": "Portals",
+        "year": 2025,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2025/09/the-vintage-caravan-petit-bain-paris.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies Portals as the artist's album/release; exact Discogs master title and sole creator ID 2830902."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "tori-amos",
+    "name": "Tori Amos",
+    "aliases": [],
+    "discogsArtistId": "9902",
+    "evidence": [
+      {
+        "slug": "tori-amos",
+        "name": "Tori Amos",
+        "postId": "3753362637579049533",
+        "url": "https://www.electriceyerock.com/2026/04/tori-amos-olympia-paris-april-28th-2026.html",
+        "articleTitle": "Tori Amos @ L'Olympia, Paris - April 28th, 2026",
+        "articleType": "concert_review",
+        "evidence": {
+          "title": "In Times Of Dragons",
+          "sourceType": "italic",
+          "albumMention": true,
+          "songMention": false
+        },
+        "strict_name": "tori amos",
+        "masterId": "4211100",
+        "discogsArtistId": "9902",
+        "discogsName": "Tori Amos",
+        "title": "In Times Of Dragons",
+        "year": 2026,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/04/tori-amos-olympia-paris-april-28th-2026.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies In Times Of Dragons as the artist's album/release; exact Discogs master title and sole creator ID 9902."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  },
+  {
+    "slug": "wargasm",
+    "name": "Wargasm",
+    "aliases": [],
+    "discogsArtistId": "8834533",
+    "evidence": [
+      {
+        "slug": "wargasm",
+        "name": "Wargasm",
+        "postId": "3212476356200160861",
+        "url": "https://www.electriceyerock.com/2026/09/first-they-told-us-to-spit-now-wargasm.html",
+        "articleTitle": "First They Told Us to Spit. Now WARGASM Want Us to Swallow.",
+        "articleType": "news",
+        "evidence": {
+          "title": "EXPLICIT: The Mixxxtape",
+          "sourceType": "italic",
+          "albumMention": false,
+          "songMention": false
+        },
+        "strict_name": "wargasm",
+        "masterId": "2842528",
+        "discogsArtistId": "8834533",
+        "discogsName": "Wargasm (7)",
+        "title": "EXPLICIT: The MiXXXtape",
+        "year": 2022,
+        "strictNameMatch": true,
+        "quality": "Correct",
+        "articleUrl": "https://www.electriceyerock.com/2026/09/first-they-told-us-to-spit-now-wargasm.html",
+        "reviewedContext": "Reviewed original Electric Eye primary-subject article identifies EXPLICIT: The MiXXXtape as the artist's album/release; exact Discogs master title and sole creator ID 8834533."
+      }
+    ],
+    "dataset_sha256": "4243b6d393133f3c0867c5cd74cbae950140d20c9c08bd9be5c465ab099e40fb",
+    "source_url": "https://data.discogs.com/?download=data/2026/discogs_20261201_masters.xml.gz"
+  }
+]

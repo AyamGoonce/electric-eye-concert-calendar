@@ -1,0 +1,517 @@
+{
+  "baseline": {
+    "artists": 936,
+    "linked": 455,
+    "links": 1668,
+    "complete": 165,
+    "platforms": {
+      "appleMusic": 453,
+      "facebook": 361,
+      "instagram": 332,
+      "website": 228,
+      "youtube": 294
+    }
+  },
+  "final": {
+    "artists": 936,
+    "linked": 869,
+    "links": 3035,
+    "complete": 347,
+    "platforms": {
+      "appleMusic": 717,
+      "facebook": 612,
+      "instagram": 563,
+      "website": 635,
+      "youtube": 508
+    }
+  },
+  "originallyLinkedArtistsEnriched": 92,
+  "newLinksBySource": {
+    "Bandcamp / artist / label": 229,
+    "Specialist / primary artist & label": 235,
+    "Cached typed CC0": 250,
+    "Official / editorial / other verified evidence": 160,
+    "Wikidata": 341,
+    "Discogs CC0": 152
+  },
+  "newArtistCountsBySourceNonAdditive": {
+    "Bandcamp / artist / label": 172,
+    "Specialist / primary artist & label": 147,
+    "Cached typed CC0": 124,
+    "Official / editorial / other verified evidence": 105,
+    "Wikidata": 134,
+    "Discogs CC0": 47
+  },
+  "preExistingURLsLostOrChanged": 0,
+  "unresolved": [
+    {
+      "slug": "ambrose-akinmusire-quintet",
+      "name": "Ambrose Akinmusire Quintet",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2015/02/ambrose-akinmusire-quintet-maison-des.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "andy-cairns",
+      "name": "Andy Cairns",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2019/02/andy-cairns-from-therapy-checks-in.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "barry-mills",
+      "name": "Barry Mills",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2025/12/massive-wagons-conversation-with-barry.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "celebrating-david-bowie",
+      "name": "Celebrating David Bowie",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2018/01/celebrating-david-bowie-salle-pleyel.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "chicago-blues-festival",
+      "name": "Chicago Blues Festival",
+      "directSubjectArticleCount": 4,
+      "articleUrl": "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "chuck-garric",
+      "name": "Chuck Garric",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2024/11/an-interview-with-beasto-blanco.html",
+      "deferral": "secondary-only article context; independent artist identity/profile not yet exact"
+    },
+    {
+      "slug": "cindy-blackman",
+      "name": "Cindy Blackman",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/12/album-review-power-of-3-orianthi-cindy.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "courte-grill-the-buffalo-pailles",
+      "name": "Courte Grill & the Buffalo Pailles",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2024/04/courte-grill-buffalo-pailles-sub-paris.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "creatures",
+      "name": "Creatures",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2019/06/creatures-point-ephemere-paris-june.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "dave-barnes",
+      "name": "Dave Barnes",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "dj-cry-baby",
+      "name": "DJ Cry Baby",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/10/dj-cry-baby-la-machine-du-moulin-rouge.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "dj-ewook",
+      "name": "DJ Ewook",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/05/dj-ewook-bataclan-paris-may-13th-2026.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "earl-sweatshirt-and-mike",
+      "name": "Earl Sweatshirt and Mike",
+      "directSubjectArticleCount": 2,
+      "articleUrl": "https://www.electriceyerock.com/2026/12/hip-hop-rap-album-of-2026-earl.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "flea-the-honora-band",
+      "name": "Flea & the Honora Band",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/05/flea-honora-band-alhambra-paris-may.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "folsom",
+      "name": "Folsom",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2019/06/well-thats-embarrassing.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "francis-rossi-hannah-rickard",
+      "name": "Francis Rossi & Hannah Rickard",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2019/03/francis-rossi-hannah-rickard-we-talk.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "frank-beard",
+      "name": "Frank Beard",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/08/rip-frank-beard.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "generation-sex",
+      "name": "Generation Sex",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2023/07/generation-sex-la-defense-arena.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "hafid-djemai",
+      "name": "Hafid Djemaï",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+      "deferral": "secondary-only article context; independent artist identity/profile not yet exact"
+    },
+    {
+      "slug": "jack-douglas",
+      "name": "Jack Douglas",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2026/05/fridays-playlist-mixing-desk-hero-jack.html",
+      "deferral": "secondary-only article context; independent artist identity/profile not yet exact"
+    },
+    {
+      "slug": "jason-isbell-and-the-400-unit",
+      "name": "Jason Isbell and the 400 Unit",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2023/12/december-22nd-2023-best-of-2023.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "jesse-sykes-with-phil-wandscher-bill-herzog",
+      "name": "Jesse Sykes with Phil Wandscher & Bill Herzog",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2024/04/jesse-sykes-with-phil-wandscher-bill.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "joe-black",
+      "name": "Joe Black",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/09/joe-black-elysee-montmartre-paris.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "julien-gasc-duo-avec-nina-savary",
+      "name": "Julien Gasc Duo / avec Nina Savary",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2025/04/julien-gasco-duo-avec-nina-savary-petit.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "karen-o-danger-mouse",
+      "name": "Karen O & Danger Mouse",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2019/03/karen-o-danger-mouse-lux-prima.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "kathrine-shepard",
+      "name": "Kathrine Shepard",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2025/10/sylvaine-conversation-with-kathrine.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "kelly-hansen",
+      "name": "Kelly Hansen",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/10/the-dead-daisies-recruit-kelly-hansen.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "kelly-shaefer",
+      "name": "Kelly Shaefer",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/12/atheist-conversation-with-kelly-shaefer.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "name": "Kid Congo and the Pink Monkey Birds",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "lex-koritni",
+      "name": "Lex Koritni",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2018/11/lex-koritni-elysee-montmartre-paris.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "lil2hood-aka-fla-h",
+      "name": "Lil2Hood AKA Fla$h",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2024/12/lil2hood-aka-flah-olympia-paris.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "lisette-garcia",
+      "name": "Lisette Garcia",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html",
+      "deferral": "secondary-only article context; independent artist identity/profile not yet exact"
+    },
+    {
+      "slug": "loading-data",
+      "name": "Loading Data",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "m-pire-of-evil",
+      "name": "M-Pire of Evil",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2015/01/m-pire-of-evil-divan-du-monde-paris.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "max-darmon",
+      "name": "Max Darmon",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2023/06/max-darmon-cafe-de-la-danse-paris-june.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "meghan-parnell",
+      "name": "Meghan Parnell",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "myrkur",
+      "name": "Myrkur",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2016/11/myrkur-le-trianon-paris-november-22nd.html",
+      "deferral": "inconsistent editorial event date/insufficient corroborated anchor; defer"
+    },
+    {
+      "slug": "neil-young-and-the-chrome-hearts",
+      "name": "Neil Young and the Chrome Hearts",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2025/06/album-review-neil-young-and-chrome.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "nick-mason",
+      "name": "Nick Mason",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2022/06/nick-masons-saucerful-of-secrets-le.html",
+      "deferral": "mixed or conflicting Apple catalogue, no independently verified distinct alternative"
+    },
+    {
+      "slug": "nicole-laurenne",
+      "name": "Nicole Laurenne",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/12/the-darts-enter-2027-kicking-and.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "nile-rodgers-chic",
+      "name": "Nile Rodgers & Chic",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "ollie-halsall",
+      "name": "Ollie Halsall",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2022/04/fridays-playlist-ollie-halsall-sessions.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "parfum-noir",
+      "name": "Parfum Noir",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/04/parfum-noir-la-machine-du-moulin-rouge.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "peter-buck",
+      "name": "Peter Buck",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/12/watch-michael-stipe-reunite-with-peter.html",
+      "deferral": "mixed or conflicting Apple catalogue, no independently verified distinct alternative"
+    },
+    {
+      "slug": "phil-spalding",
+      "name": "Phil Spalding",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2026/11/fridays-playlist-phil-spalding-sessions.html",
+      "deferral": "secondary-only article context; independent artist identity/profile not yet exact"
+    },
+    {
+      "slug": "pink-balls-sister",
+      "name": "Pink Balls Sister",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/07/pink-balls-sister-la-dame-de-canton.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "pink-monkey-birds",
+      "name": "Pink Monkey Birds",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "proscriptor-mcgovern",
+      "name": "Proscriptor McGovern",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2025/12/absu-30-years-of-sun-of-tiphareth.html",
+      "deferral": "secondary-only article context; independent artist identity/profile not yet exact"
+    },
+    {
+      "slug": "public-enemy-radio",
+      "name": "Public Enemy Radio",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2019/05/public-enemy-radio-accorhotels-arena.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "renaud-et-ses-invites",
+      "name": "Renaud et ses invités",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/05/renaud-et-ses-invites-le-zenith-paris.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "robert-jon-burrison",
+      "name": "Robert Jon Burrison",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2024/11/a-conversation-with-robert-jon-burrison.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "robert-mutt-lange",
+      "name": "Robert \"Mutt\" Lange",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2025/05/fridays-playlist-mixing-desk-hero.html",
+      "deferral": "secondary-only article context; independent artist identity/profile not yet exact"
+    },
+    {
+      "slug": "robert-quine",
+      "name": "Robert Quine",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2021/12/fridays-playlist-robert-quine-sessions.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "rock-n-roll-doctors",
+      "name": "Rock N' Roll Doctors",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2025/03/rock-n-roll-doctors-quartier-general.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "ron-mael",
+      "name": "Ron Mael",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2026/08/the-first-live-album-by-sparks-is-here.html",
+      "deferral": "secondary-only article context; independent artist identity/profile not yet exact"
+    },
+    {
+      "slug": "russell-mael",
+      "name": "Russell Mael",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2026/08/the-first-live-album-by-sparks-is-here.html",
+      "deferral": "secondary-only article context; independent artist identity/profile not yet exact"
+    },
+    {
+      "slug": "sandra-hamaidi",
+      "name": "Sandra Hamaïdi",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+      "deferral": "secondary-only article context; independent artist identity/profile not yet exact"
+    },
+    {
+      "slug": "sticks-n-stones",
+      "name": "Sticks N' Stones",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/11/sticks-n-stones-bal-chavaux-montreuil.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "surf-gang-dj-set",
+      "name": "Surf Gang (DJ Set)",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2026/09/surf-gang-dj-set-elysee-montmartre.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "the-mentors",
+      "name": "The Mentors",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2023/12/the-mentors-le-klub-paris-december-12th.html",
+      "deferral": "mixed or conflicting Apple catalogue, no independently verified distinct alternative"
+    },
+    {
+      "slug": "the-sirens",
+      "name": "The Sirens",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2014/12/next-up-sirens-divan-du-monde.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "thomas-guerlet",
+      "name": "Thomas Guerlet",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2022/03/thomas-guerlet-la-maroquinerie-paris.html",
+      "deferral": "unverified distinct artist profile; more exact matching evidence needed"
+    },
+    {
+      "slug": "tom-dowd",
+      "name": "Tom Dowd",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2021/10/fridays-playlist-mixing-desk-hero-tom.html",
+      "deferral": "secondary-only article context; independent artist identity/profile not yet exact"
+    },
+    {
+      "slug": "tommy-henriksen",
+      "name": "Tommy Henriksen",
+      "directSubjectArticleCount": 0,
+      "articleUrl": "https://www.electriceyerock.com/2026/09/crossbone-skully-are-condemned-to-rock.html",
+      "deferral": "secondary-only article context; independent artist identity/profile not yet exact"
+    },
+    {
+      "slug": "ty-segall-freedom-band",
+      "name": "Ty Segall & Freedom Band",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2019/03/album-review-ty-segall-freedom-band.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    },
+    {
+      "slug": "vintage-trouble",
+      "name": "Vintage Trouble",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2015/05/vintage-trouble-stade-de-france-st.html",
+      "deferral": "inconsistent editorial event date/insufficient corroborated anchor; defer"
+    },
+    {
+      "slug": "w-a-f-p",
+      "name": "W.A.F.P.",
+      "directSubjectArticleCount": 1,
+      "articleUrl": "https://www.electriceyerock.com/2025/03/wafp-quartier-general-oberkampf-paris.html",
+      "deferral": "alias, joint bill, project or tribute; separate profile ownership review required (not assumed duplicate)"
+    }
+  ]
+}

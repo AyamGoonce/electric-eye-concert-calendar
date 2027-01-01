@@ -1,0 +1,598 @@
+{
+  "schema_version": 1,
+  "entries": {
+    "begonia": {
+      "fingerprint": "d3982fa6ad858ab355866ac436f0d95ead4c78ce947177c98b55cbf9ee7e76c1",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "570585483",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 570585483,
+            "artistName": "Begonia",
+            "collectionId": 1826163927,
+            "collectionName": "Fantasy Life"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=570585483&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "brant-bjork-trio": {
+      "fingerprint": "e52d8e8362bab8c618719f6ac00c0198895a193fafcd7797996f30c678fbac42",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "1754032247",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 1754032247,
+            "artistName": "Brant Bjork Trio",
+            "collectionId": 1760226880,
+            "collectionName": "Once Upon A Time In The Desert"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/search?term=Brant+Bjork+Trio+Once+Upon+A+Time+In+The+Desert&entity=album&country=fr&limit=25",
+          "https://itunes.apple.com/lookup?id=1754032247&entity=musicArtist&country=fr"
+        ]
+      }
+    },
+    "d-k-harrell": {
+      "fingerprint": "273c431325101afa3c081b09deb658aab2195344ad00c7b19969b30066556820",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "1689310213",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 1689310213,
+            "artistName": "D.K. Harrell",
+            "collectionId": 1802930032,
+            "collectionName": "Talkin' Heavy"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/search?term=D.K.+Harrell+Talkin%27+Heavy&entity=album&country=fr&limit=25",
+          "https://itunes.apple.com/lookup?id=1689310213&entity=musicArtist&country=fr"
+        ]
+      }
+    },
+    "delain": {
+      "fingerprint": "de59a4f5b804a3d1910fb8ec4961087a7b33e0174b26e9dd1bba4b24405dc629",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "184414833",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 184414833,
+            "artistName": "Delain",
+            "collectionId": 1485653436,
+            "collectionName": "Apocalypse & Chill"
+          },
+          {
+            "artistId": 184414833,
+            "artistName": "Delain",
+            "collectionId": 1183562444,
+            "collectionName": "Moonbathers"
+          },
+          {
+            "artistId": 184414833,
+            "artistName": "Delain",
+            "collectionId": 1183565756,
+            "collectionName": "Moonbathers"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=184414833&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "iggy-pop": {
+      "fingerprint": "32328747819c72a43128ba51d3b2b51119814493b1f5a83660978d752191a7ef",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "13622",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 13622,
+            "artistName": "Iggy Pop",
+            "collectionId": 1440882892,
+            "collectionName": "Lust For Life"
+          },
+          {
+            "artistId": 13622,
+            "artistName": "Iggy Pop",
+            "collectionId": 1440888621,
+            "collectionName": "The Idiot"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/search?term=Iggy+Pop+Lust+For+Life&entity=album&country=fr&limit=25",
+          "https://itunes.apple.com/lookup?id=13622&entity=musicArtist&country=fr"
+        ]
+      }
+    },
+    "jimmie-vaughan": {
+      "fingerprint": "43842ac2456dc50fae9d3ed61155c195e5c209b0dbe16ed64097420cd3c5416c",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-01-31T00:00:00+00:00",
+      "result": {
+        "status": "exact_album_unverified"
+      }
+    },
+    "jj-wilde": {
+      "fingerprint": "85aa38e4567ec984620a64a4c8af7932ea082c912761489aa505d56ce8f5af0f",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "1104551860",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 1104551860,
+            "artistName": "JJ Wilde",
+            "collectionId": 1513447377,
+            "collectionName": "Ruthless"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=1104551860&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "joey-valence-brae": {
+      "fingerprint": "696eb5fb553f1a91b3801b1912874e0df43c2bd422f467339a82e2498cd74af5",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "1643989506",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 1643989506,
+            "artistName": "Joey Valence & Brae",
+            "collectionId": 1824543248,
+            "collectionName": "HYPERYOUTH"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=1643989506&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "katie-henry": {
+      "fingerprint": "95db5ae04e8f6599cc677714ff2b3fecb231b9e2b375ef1473949a326b793bfb",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "418427806",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 418427806,
+            "artistName": "Katie Henry",
+            "collectionId": 1741769661,
+            "collectionName": "On My Way"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/search?term=Katie+Henry+On+My+Way&entity=album&country=fr&limit=25",
+          "https://itunes.apple.com/lookup?id=418427806&entity=musicArtist&country=fr"
+        ]
+      }
+    },
+    "lucinda-williams": {
+      "fingerprint": "9a5cfd0ce818b7f4cc790e88aac6b62ff7be797cd099b4d847800c272aadb407",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "267658",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 267658,
+            "artistName": "Lucinda Williams",
+            "collectionId": 1440915686,
+            "collectionName": "Car Wheels On a Gravel Road"
+          },
+          {
+            "artistId": 267658,
+            "artistName": "Lucinda Williams",
+            "collectionId": 1677818645,
+            "collectionName": "Stories from a Rock N Roll Heart"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=267658&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "marcus-miller": {
+      "fingerprint": "7ba8f5a979d1e85347f30fbffe0b3fe4afe2df116871c723915523aa74622907",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-01-31T00:00:00+00:00",
+      "result": {
+        "status": "exact_album_unverified"
+      }
+    },
+    "marvin-gaye": {
+      "fingerprint": "b80d9e69840f64cdba439f63189dfa63e775e0f0a2429b7bc18d9e921fe6ebe1",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "127329",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 127329,
+            "artistName": "Marvin Gaye",
+            "collectionId": 1538081586,
+            "collectionName": "What's Going On"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=127329&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "massive-attack": {
+      "fingerprint": "571c4081fe1667ef41da70987f657ef7b14f7c523ede881b431dfdf2843abb7c",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "526404",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 526404,
+            "artistName": "Massive Attack",
+            "collectionId": 724466069,
+            "collectionName": "Mezzanine"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=526404&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "massive-wagons": {
+      "fingerprint": "05be09a233209a1f89c62e9d3b317276f8e8060da2e4e699508bbad6226be1d1",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-01-31T00:00:00+00:00",
+      "result": {
+        "status": "no_unique_exact_apple_album_id"
+      }
+    },
+    "ms-lauryn-hill": {
+      "fingerprint": "1dc9d4a408f70a32920ea5d02c8a567796844d59f79beded2fd2e5333c489e78",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "21434",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 21434,
+            "artistName": "Lauryn Hill",
+            "collectionId": 1276760743,
+            "collectionName": "The Miseducation of Lauryn Hill"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=21434&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "nathan-bowles": {
+      "fingerprint": "a5b8de9a54665e65e6f2cb1be76ec4fc45e8385f3d5a40878351785687eb3eca",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-01-31T00:00:00+00:00",
+      "result": {
+        "status": "exact_album_unverified"
+      }
+    },
+    "new-years-day": {
+      "fingerprint": "522ddc9ecc25163166783d89e191919eafa38315569ee217b5f4ce5721fe1c3c",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "205776793",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 205776793,
+            "artistName": "New Years Day",
+            "collectionId": 1715753210,
+            "collectionName": "Half Black Heart"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=205776793&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "nick-lowe": {
+      "fingerprint": "19a762b82f4415851f4295c1cdfd288af30dc22396398a257707b268d7b2e401",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-01-31T00:00:00+00:00",
+      "result": {
+        "status": "exact_album_unverified"
+      }
+    },
+    "north-mississippi-allstars": {
+      "fingerprint": "3c1f05be391955c213802a99e4ba4e3bedebe3c72d200f8d06e202c8e99c054b",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "5116593",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 5116593,
+            "artistName": "North Mississippi Allstars",
+            "collectionId": 1766364309,
+            "collectionName": "World Boogie Is Coming"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=5116593&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "overkill": {
+      "fingerprint": "b50b51eff839a7e5dac3fbaffeec2a6dc17acc218c53cc8c38782d060dbba1fa",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "263455457",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 263455457,
+            "artistName": "Overkill",
+            "collectionId": 1660928740,
+            "collectionName": "Scorched"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=263455457&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "psychedelic-porn-crumpets": {
+      "fingerprint": "139783c83454a8d4a4f69254f8e94af4295bccaedc97ce280dbacbeac9797db5",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "1087645677",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 1087645677,
+            "artistName": "Psychedelic Porn Crumpets",
+            "collectionId": 1843316047,
+            "collectionName": "Pogo Rodeo"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=1087645677&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "richard-marx": {
+      "fingerprint": "3bca06a683e6c0fb65d8922b37853e60d69307134edca1bd140fb8380e1a9fa2",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "16542",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 16542,
+            "artistName": "Richard Marx",
+            "collectionId": 1633537822,
+            "collectionName": "Songwriter"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=16542&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "rufus-wainwright": {
+      "fingerprint": "f93e689378395b4ed5fd4e8338a2151476b5e7224f64a1bd652c02ca811ee23d",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "2690433",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 2690433,
+            "artistName": "Rufus Wainwright",
+            "collectionId": 1442846753,
+            "collectionName": "Want One"
+          },
+          {
+            "artistId": 2690433,
+            "artistName": "Rufus Wainwright",
+            "collectionId": 1443368254,
+            "collectionName": "Want Two"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=2690433&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "ryan-adams": {
+      "fingerprint": "51366f7f5c21d023ec30889cf49a2ceca9f7efb8d4b8adf2af387909172723f6",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "1010602",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 1010602,
+            "artistName": "Ryan Adams",
+            "collectionId": 6818615462,
+            "collectionName": "Heartbreaker"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=1010602&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "sammy-hagar-the-circle": {
+      "fingerprint": "e4582fb870b3d68addd31cc266e369f5865d07ae579f2f4a66b12ba8b30d3a0f",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-01-31T00:00:00+00:00",
+      "result": {
+        "status": "artist_wrapper_unverified"
+      }
+    },
+    "semblant": {
+      "fingerprint": "581771a0be944d43488b90fd98b499c88c9e683b86a7919a1bc85c1b5b8d11f5",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "999440192",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 999440192,
+            "artistName": "Semblant",
+            "collectionId": 1605847954,
+            "collectionName": "Vermilion Eclipse"
+          },
+          {
+            "artistId": 999440192,
+            "artistName": "Semblant",
+            "collectionId": 1575472442,
+            "collectionName": "Lunar Manifesto"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=999440192&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "steve-earle-the-dukes": {
+      "fingerprint": "6a0469f9a8a60f1977dfc7f3c5484d90dedb7caedebeeaf85c1db7690664b09f",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "272405684",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 272405684,
+            "artistName": "Steve Earle & The Dukes",
+            "collectionId": 1229246803,
+            "collectionName": "So You Wannabe an Outlaw"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=272405684&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "the-bros-landreth": {
+      "fingerprint": "0ac898ad3d278c6b7dde5386fa8fc5ab6cfe7155951d9a8961042d0e6d40978a",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "687938268",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 687938268,
+            "artistName": "The Bros. Landreth",
+            "collectionId": 1831857369,
+            "collectionName": "Dog Ear"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=687938268&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "the-exploited": {
+      "fingerprint": "b8d517fce8ce030f9124d68eadcca0ec130e543ae702e27ff94c73d389207923",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "61030998",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 61030998,
+            "artistName": "The Exploited",
+            "collectionId": 1463551059,
+            "collectionName": "Beat the Bastards"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=61030998&entity=album&country=fr&limit=200"
+        ]
+      }
+    },
+    "the-prodigy": {
+      "fingerprint": "6a2465876ac7641bc92fdde2992ad5a3c80c65f53c1d1cebc9fafb0d4c7ef2a3",
+      "checked_at": "2027-01-01T00:00:00+00:00",
+      "expires_at": "2027-05-01T00:00:00+00:00",
+      "result": {
+        "status": "verified",
+        "artist_id": "1093102",
+        "artist_wrapper_verified": true,
+        "albums": [
+          {
+            "artistId": 1093102,
+            "artistName": "The Prodigy",
+            "collectionId": 1440989122,
+            "collectionName": "No Tourists"
+          }
+        ],
+        "queries": [
+          "https://itunes.apple.com/lookup?id=1093102&entity=album&country=fr&limit=200"
+        ]
+      }
+    }
+  },
+  "backoff_until": null
+}
