@@ -2,6 +2,15 @@ name: Refresh Electric Eye Index
 
 on:
   workflow_dispatch:
+  # Reviewed editorial identity changes should not wait for a calendar scrape.
+  # The existing publication lock and hosted verification still apply.
+  push:
+    branches: [supersonic-scraper]
+    paths:
+      - '.github/workflows/refresh-index.yml'
+      - 'concert_calendar/artist_identity_overrides.json'
+      - 'concert_calendar/content_index.py'
+      - 'concert_calendar/static/artist-page.js'
 
 permissions:
   contents: write
