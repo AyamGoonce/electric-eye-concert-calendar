@@ -301,11 +301,20 @@
       var title = "-" + slugify(article.t) + "-";
       return names.some(function (name) { return title.includes("-" + name + "-"); });
     }
-    // Same ordering rule as before: all title matches first, then other
-    // associated articles; newest first within each group.
-    return articles.filter(named).concat(articles.filter(function (article) {
-      return !named(article);
-    }));
+    // Prefer concert reviews, then every other editorial category, and
+    // reserve news for artists with no usable non-news artwork.
+    // Within each category keep the reviewed title-match rule and chronology.
+    // Image validation can advance to the next candidate without reordering.
+    var groups = [
+      articles.filter(function (article) { return article.y === "concert_review"; }),
+      articles.filter(function (article) { return article.y !== "concert_review" && article.y !== "news"; }),
+      articles.filter(function (article) { return article.y === "news"; })
+    ];
+    return groups.flatMap(function (group) {
+      return group.filter(named).concat(group.filter(function (article) {
+        return !named(article);
+      }));
+    });
   }
 
   function renderArtistHero(header, candidates) {
