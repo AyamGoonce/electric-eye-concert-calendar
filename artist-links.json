@@ -32803,8 +32803,80 @@
       "name": "Nick Lowe"
     },
     "nick-mason": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1495413096",
+        "website": "https://thesaucerfulofsecrets.com/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://music.apple.com/us/artist/nick-masons-saucerful-of-secrets/1495413096",
+            "https://music.apple.com/us/album/live-at-the-roundhouse/1495412702",
+            "https://thesaucerfulofsecrets.com/",
+            "https://archive.pinkfloyd.com/news/",
+            "https://www.electriceyerock.com/2022/06/nick-masons-saucerful-of-secrets-le.html",
+            "Reviewed editorial billing is Nick Mason's Saucerful of Secrets; these are project accounts, not personal profiles."
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/1495413096",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.youtube.com/watch?v=-i1Qct3-CyU",
+            "https://www.youtube.com/channel/UCXRj0gx6j-vO67O5eHoRf1g",
+            "https://thesaucerfulofsecrets.com/",
+            "https://archive.pinkfloyd.com/news/",
+            "https://www.electriceyerock.com/2022/06/nick-masons-saucerful-of-secrets-le.html",
+            "Reviewed editorial billing is Nick Mason's Saucerful of Secrets; these are project accounts, not personal profiles."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/saucerfulofsecretsofficial",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.youtube.com/watch?v=-i1Qct3-CyU",
+            "https://www.youtube.com/channel/UCXRj0gx6j-vO67O5eHoRf1g",
+            "https://thesaucerfulofsecrets.com/",
+            "https://archive.pinkfloyd.com/news/",
+            "https://www.electriceyerock.com/2022/06/nick-masons-saucerful-of-secrets-le.html",
+            "Reviewed editorial billing is Nick Mason's Saucerful of Secrets; these are project accounts, not personal profiles."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/saucerfulofsecretsofficial",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://thesaucerfulofsecrets.com/",
+            "https://archive.pinkfloyd.com/news/",
+            "https://www.electriceyerock.com/2022/06/nick-masons-saucerful-of-secrets-le.html",
+            "Reviewed editorial billing is Nick Mason's Saucerful of Secrets; these are project accounts, not personal profiles."
+          ],
+          "source": "Editorial review",
+          "url": "https://thesaucerfulofsecrets.com/",
+          "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.youtube.com/watch?v=-i1Qct3-CyU",
+            "https://www.youtube.com/channel/UCXRj0gx6j-vO67O5eHoRf1g",
+            "https://thesaucerfulofsecrets.com/",
+            "https://archive.pinkfloyd.com/news/",
+            "https://www.electriceyerock.com/2022/06/nick-masons-saucerful-of-secrets-le.html",
+            "Reviewed editorial billing is Nick Mason's Saucerful of Secrets; these are project accounts, not personal profiles."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCXRj0gx6j-vO67O5eHoRf1g",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Nick Mason"
     },
     "nicole-laurenne": {
@@ -34692,7 +34764,20 @@
     },
     "pink-balls-sister": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://thewhiteprod.com/articles-delires/les-interwiouves/pink-balls-sister-14-09-18/",
+            "Artist directly identifies band's Facebook in interview; linked destination is exact profile, but platform blocks public verification of current availability.",
+            "https://www.damedecanton.com/event-details/adam-bomb-1",
+            "https://www.electriceyerock.com/2026/07/pink-balls-sister-la-dame-de-canton.html"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/pinkballssister/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Pink Balls Sister"
     },
     "pink-monkey-birds": {

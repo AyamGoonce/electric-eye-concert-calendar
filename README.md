@@ -4,13 +4,13 @@ Indexed artists: **936**
 
 | Link | Verified/corroborated |
 |---|---:|
-| website | 651 |
-| facebook | 621 |
-| instagram | 573 |
-| appleMusic | 729 |
-| youtube | 527 |
+| website | 652 |
+| facebook | 623 |
+| instagram | 574 |
+| appleMusic | 730 |
+| youtube | 528 |
 
-Artists with at least one link: **890**
+Artists with at least one link: **892**
 Corroborated MusicBrainz identities: **376**
 
 ## Identity resolution
@@ -24,7 +24,7 @@ Corroborated MusicBrainz identities: **376**
 
 ## Resolved artists
 
-**890** artists with at least one verified link; **371** with all five.
+**892** artists with at least one verified link; **372** with all five.
 Most complete profiles first; missing links are shown as —.
 
 | Artist | Links | Website | Facebook | Instagram | Apple Music | YouTube |
@@ -251,6 +251,7 @@ Most complete profiles first; missing links are shown as —.
 | [Neal Morse](https://archive.electriceyerock.com/artist/neal-morse/) | 5/5 | [Website](https://nealmorse.com/) | [Facebook](https://www.facebook.com/nealmorse) | [Instagram](https://www.instagram.com/neal_morse_official/) | [Apple Music](https://music.apple.com/artist/80743841?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCwP2HsMPpZgVo0_t_YlW9mA) |
 | [New Order](https://archive.electriceyerock.com/artist/new-order/) | 5/5 | [Website](https://www.neworder.com/) | [Facebook](https://www.facebook.com/NewOrder) | [Instagram](https://www.instagram.com/neworderofficial/) | [Apple Music](https://music.apple.com/gb/artist/new-order/176722?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCeROFwqsf3ADf02l5JzVKJg) |
 | [New Years Day](https://archive.electriceyerock.com/artist/new-years-day/) | 5/5 | [Website](https://nydrock.com/) | [Facebook](https://www.facebook.com/nydrock) | [Instagram](https://www.instagram.com/nydrock) | [Apple Music](https://music.apple.com/artist/205776793?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC83JzpBMoHBTQYjcKPBWQkA) |
+| [Nick Mason](https://archive.electriceyerock.com/artist/nick-mason/) | 5/5 | [Website](https://thesaucerfulofsecrets.com/) | [Facebook](https://www.facebook.com/saucerfulofsecretsofficial) | [Instagram](https://www.instagram.com/saucerfulofsecretsofficial) | [Apple Music](https://music.apple.com/artist/1495413096?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCXRj0gx6j-vO67O5eHoRf1g) |
 | [Nightwish](https://archive.electriceyerock.com/artist/nightwish/) | 5/5 | [Website](https://www.nightwish.com/) | [Facebook](https://www.facebook.com/nightwish) | [Instagram](https://www.instagram.com/nightwish/) | [Apple Music](https://music.apple.com/artist/2898807?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCQplaZZ2mv8fo8Zd-1hQPzg) |
 | [North Mississippi Allstars](https://archive.electriceyerock.com/artist/north-mississippi-allstars/) | 5/5 | [Website](https://www.nmallstars.com/) | [Facebook](https://www.facebook.com/nmallstars) | [Instagram](https://www.instagram.com/northmississippiallstars) | [Apple Music](https://music.apple.com/artist/5116593?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCBbbP8gKV8P5drhoOWqpLHg) |
 | [Oasis](https://archive.electriceyerock.com/artist/oasis/) | 5/5 | [Website](https://oasisinet.com/) | [Facebook](https://www.facebook.com/OasisOfficial) | [Instagram](https://www.instagram.com/oasis/) | [Apple Music](https://music.apple.com/artist/512633?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCUDVBtnOQi4c7E8jebpjc9Q) |
@@ -864,6 +865,7 @@ Most complete profiles first; missing links are shown as —.
 | [Paul Personne](https://archive.electriceyerock.com/artist/paul-personne/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/14921066?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Peter Hook & The Light](https://archive.electriceyerock.com/artist/peter-hook-the-light/) | 1/5 | [Website](https://peterhookandthelight.live/) | — | — | — | — |
 | [Philippe Bussonnet](https://archive.electriceyerock.com/artist/philippe-bussonnet/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/315422514?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [Pink Balls Sister](https://archive.electriceyerock.com/artist/pink-balls-sister/) | 1/5 | — | [Facebook](https://www.facebook.com/pinkballssister/) | — | — | — |
 | [Point Mort](https://archive.electriceyerock.com/artist/point-mort/) | 1/5 | [Website](https://www.pointmortband.com/) | — | — | — | — |
 | [Popa Chubby](https://archive.electriceyerock.com/artist/popa-chubby/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/856512?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Primal Fear](https://archive.electriceyerock.com/artist/primal-fear/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1450453039?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
@@ -1275,7 +1277,6 @@ Most complete profiles first; missing links are shown as —.
 | Ned Evett | facebook, instagram, appleMusic, youtube |  |  |
 | Neil Young and the Chrome Hearts | website, facebook, instagram, youtube |  |  |
 | Nick Lowe | facebook, instagram, appleMusic, youtube |  |  |
-| Nick Mason | website, facebook, instagram, appleMusic, youtube |  |  |
 | Nicole Laurenne | website, facebook, instagram, appleMusic, youtube |  |  |
 | Nile Rodgers & Chic | website, facebook, instagram, appleMusic, youtube |  |  |
 | O.R.K. | website |  |  |
@@ -1303,7 +1304,7 @@ Most complete profiles first; missing links are shown as —.
 | Peter Hook & The Light | facebook, instagram, appleMusic, youtube |  |  |
 | Phil Spalding | website, facebook, instagram, appleMusic, youtube |  |  |
 | Philippe Bussonnet | website, facebook, instagram, youtube |  |  |
-| Pink Balls Sister | website, facebook, instagram, appleMusic, youtube |  |  |
+| Pink Balls Sister | website, instagram, appleMusic, youtube |  |  |
 | Pink Monkey Birds | website, facebook, instagram, appleMusic, youtube |  |  |
 | Pinky Pinky | youtube |  |  |
 | Point Mort | facebook, instagram, appleMusic, youtube |  |  |
