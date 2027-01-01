@@ -5,10 +5,19 @@ const fs=require('node:fs');
 const {makeMatcher}=require('./bridge');
 const {normalizedThread}=require('./registry');
 const DAY=86400000, MAX=4;
+// A verified latest-post timestamp can be supplied by an authorized source.
+// Never substitute the time of our metadata check for actual forum activity.
 function valid(row) {
   const n=normalizedThread(row);
-  return n && n.threadId===row.threadId && row.status==='public-board-verified' &&
-    [4,11].includes(row.boardId) && Number.isFinite(Date.parse(row.verifiedAt)) ? {...n,boardId:row.boardId,verifiedAt:row.verifiedAt,status:row.status}:null;
+  if(!n || n.threadId!==row.threadId || row.status!=='public-board-verified' ||
+     ![4,11].includes(row.boardId) || !Number.isFinite(Date.parse(row.verifiedAt)))return null;
+  const activity=typeof row.lastActivityAt==='string'?Date.parse(row.lastActivityAt):NaN;
+  return {...n,boardId:row.boardId,verifiedAt:row.verifiedAt,status:row.status,
+    ...(Number.isFinite(activity)&&activity>0&&activity<=Date.parse(row.verifiedAt)?{lastActivityAt:new Date(activity).toISOString()}:{})};
+}
+function byActivity(a,b){
+  return (Date.parse(b.lastActivityAt)||-1)-(Date.parse(a.lastActivityAt)||-1) ||
+    b.threadId.length-a.threadId.length || b.threadId.localeCompare(a.threadId);
 }
 function plan(index, feed, prev, now=Date.now()) {
   const matcher=makeMatcher(index);
@@ -47,11 +56,14 @@ function finalize(index, planned, results, now=Date.now()){
     const expected=requested.get(result.threadId);
     if(!expected||seen.has(result.threadId))throw Error('Unexpected verification');
     seen.add(result.threadId);
+    const prior=map.get(result.threadId);
     map.delete(result.threadId);
     if(result.status==='not-public-music'){negative.set(result.threadId,new Date(now).toISOString());continue;}
     negative.delete(result.threadId);
     const n=valid(result);
     if(!n||n.title!==expected.title||n.url!==expected.url)throw Error('Mismatched verification');
+    if(prior && prior.lastActivityAt && (!n.lastActivityAt || Date.parse(prior.lastActivityAt)>Date.parse(n.lastActivityAt)))
+      n.lastActivityAt=prior.lastActivityAt;
     map.set(n.threadId,n);
   }
   const artists=Object.create(null), rows=[];
@@ -63,7 +75,7 @@ function finalize(index, planned, results, now=Date.now()){
     rows.push(n);
     for(const slug of slugs)(artists[slug] ||= []).push(n);
   }
-  Object.values(artists).forEach(list=>list.sort((a,b)=>Number(b.threadId)-Number(a.threadId)));
+  Object.values(artists).forEach(list=>list.sort(byActivity));
   return {state:{schemaVersion:1,rows,negative:[...negative].filter(([,at])=>now-Date.parse(at)<DAY).map(([threadId,checkedAt])=>({threadId,checkedAt}))},public:{schemaVersion:1,enabled:true,artists}};
 }
 if(require.main===module){
