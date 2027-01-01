@@ -16650,6 +16650,26 @@
             "https://music.apple.com/us/album/18/1628207368",
             "Apple Snapshot actor and musician direct outbound artist URL and exact label collaboration with Jeff Beck, Hollywood Vampires co-founder."
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/JohnnyDepp",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/hollywood-vampires-doc-to-premiere-next.html",
+            "https://linktr.ee/johnnydepp",
+            "https://www.yahoo.com/entertainment/johnny-depp-urges-fans-remain-160120963.html",
+            "https://www.youtube.com/watch?v=maa1xTKu7aQ",
+            "https://rpp.pe/famosos/celebridades/johnny-depp-alerta-que-estafadores-utilizan-ia-para-suplantar-su-identidad-en-redes-noticia-1608443"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/johnnydepp",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/hollywood-vampires-doc-to-premiere-next.html",
+            "https://linktr.ee/johnnydepp",
+            "https://www.yahoo.com/entertainment/johnny-depp-urges-fans-remain-160120963.html",
+            "https://www.youtube.com/watch?v=maa1xTKu7aQ",
+            "https://rpp.pe/famosos/celebridades/johnny-depp-alerta-que-estafadores-utilizan-ia-para-suplantar-su-identidad-en-redes-noticia-1608443"
+          ]
         }
       }
     },
@@ -16994,6 +17014,131 @@
             "https://www.far-prod.com/artistes/thomas-guerlet",
             "Agency confirms Maroquinerie performances in March and exact debut album.",
             "Artist-specific booking agency outbound link; Instagram endpoint not independently accessible."
+          ]
+        }
+      }
+    },
+    "celebrating-david-bowie": {
+      "name": "Celebrating David Bowie",
+      "links": {
+        "website": {
+          "url": "https://celebratingdavidbowie.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2018/01/celebrating-david-bowie-salle-pleyel.html",
+            "https://celebratingdavidbowie.com/tours/",
+            "https://linktr.ee/celebratingdavidbowie"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/CelebratingDavidBowieOfficial",
+          "evidence": [
+            "https://www.electriceyerock.com/2018/01/celebrating-david-bowie-salle-pleyel.html",
+            "https://linktr.ee/celebratingdavidbowie",
+            "https://www.pollstar.com/artists/celebrating-david-bowie-730762",
+            "https://celebratingdavidbowie.com/tours/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/Celebrating_David_Bowie",
+          "evidence": [
+            "https://www.electriceyerock.com/2018/01/celebrating-david-bowie-salle-pleyel.html",
+            "https://linktr.ee/celebratingdavidbowie",
+            "https://www.pollstar.com/artists/celebrating-david-bowie-730762",
+            "https://celebratingdavidbowie.com/tours/"
+          ]
+        }
+      }
+    },
+    "tommy-henriksen": {
+      "name": "Tommy Henriksen",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/31795812",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/crossbone-skully-are-condemned-to-rock.html",
+            "https://music.apple.com/us/artist/tommy-henriksen/31795812",
+            "https://music.apple.com/us/album/tommy-tommy-tommy/966867075",
+            "https://bellyacherecords.bigcartel.com/product/tommy-henriksen-tommy-tommy-tommy-lp-download-code-poster",
+            "https://www.crossboneskully.com/about"
+          ]
+        }
+      }
+    },
+    "ollie-halsall": {
+      "name": "Ollie Halsall",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/187233067",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/04/fridays-playlist-ollie-halsall-sessions.html",
+            "https://music.apple.com/us/artist/ollie-halsall/187233067",
+            "https://thinklikeakey.bandcamp.com/album/lovers-leaping",
+            "https://www.olliehalsall.co.uk/loversleaping.htm"
+          ]
+        }
+      }
+    },
+    "jason-isbell-and-the-400-unit": {
+      "name": "Jason Isbell and the 400 Unit",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/301599804",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/12/december-22nd-2023-best-of-2023.html",
+            "https://music.apple.com/us/artist/jason-isbell-and-the-400-unit/301599804",
+            "https://music.apple.com/us/album/weathervanes/1668182705",
+            "https://vinaroblesamphitheatre.com/concerts/2023/jason-isbell-and-the-400-unit-1",
+            "https://pitchfork.com/reviews/albums/jason-isbell-and-the-400-unit-weathervanes/"
+          ]
+        }
+      }
+    },
+    "kelly-shaefer": {
+      "name": "Kelly Shaefer",
+      "links": {
+        "instagram": {
+          "url": "https://www.instagram.com/kellyshaefer/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/12/atheist-conversation-with-kelly-shaefer.html",
+            "https://absenceofthesacred.bandcamp.com/album/era-of-the-apostate",
+            "https://music.amazon.es/podcasts/3069fe40-1594-484f-8558-8736ccf81bbe/episodes/6babd5f7-1b37-41dc-8544-f8d77d276082/i-hate-music-episode-96---longevity-passion-and-guns-n%E2%80%99-roses-with-kelly-shaefer-atheist"
+          ]
+        }
+      }
+    },
+    "kid-congo-and-the-pink-monkey-birds": {
+      "name": "Kid Congo and the Pink Monkey Birds",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/79405215",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+            "https://music.apple.com/us/artist/kid-congo-the-pink-monkey-birds/79405215",
+            "https://intheredrecords.com/products/kid-congo-the-pink-monkey-birds-that-delicious-vice-lp-cd",
+            "https://quasimodo.club/en/events/kid-congo-the-pink-monkey-birds-6360"
+          ]
+        },
+        "website": {
+          "url": "https://kidcongothepinkmonkeybirds.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+            "https://kidcongothepinkmonkeybirds.bandcamp.com/album/that-delicious-vice",
+            "https://intheredrecords.com/products/kid-congo-the-pink-monkey-birds-that-delicious-vice-lp-cd",
+            "https://quasimodo.club/en/events/kid-congo-the-pink-monkey-birds-6360"
+          ]
+        }
+      }
+    },
+    "neil-young-and-the-chrome-hearts": {
+      "name": "Neil Young and the Chrome Hearts",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/1790393629",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/06/album-review-neil-young-and-chrome.html",
+            "https://music.apple.com/us/artist/neil-young-the-chrome-hearts/1790393629",
+            "https://neilyoung.warnerrecords.com/products/talkin-to-the-trees-lp",
+            "https://neilyoungarchives.com/album?id=A_164"
           ]
         }
       }
