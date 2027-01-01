@@ -14,10 +14,11 @@ test('unknown alias needs exact explicit evidence',()=>assert.deepEqual(names('D
 test('offline RSS normalizes URLs, deduplicates IDs, rejects other hosts and unmatched titles',()=>{const result=previewThreads([{title:'Black Sabbath tour',url:'http://electriceye.freeforums.net/thread/1/black-sabbath'},{title:'Black Sabbath album',url:'https://electriceye.freeforums.net/thread/1/black-sabbath'},{title:'Pet Shop Boys',url:'https://electriceye.freeforums.net/thread/2/pet-shop-boys'},{title:'Metallica',url:'https://evil.example/thread/3/metallica'}],matcher);assert.equal(result.length,1);assert.deepEqual(result[0].artistSlugs,['black-sabbath']);assert.equal(result[0].status,'candidate-board-unverified');assert.equal(result[0].url,'https://electriceye.freeforums.net/thread/1/black-sabbath');});
 test('not a thread, no DOM changes',()=>assert.equal(linkMessages({location:{pathname:'/board/11/general-music-discussion'}},matcher,()=>{throw Error('must not link');}),0));
 test('forum DOM adapter checks board, skips quotes/signatures/anchors and links once per message',()=>{
-  const mk=(tag,classes=[],parent=null)=>({tag,classes,parent,dataset:{},closest(sel){for(let el=this;el;el=el.parent)if(sel.split(',').some(s=>{s=s.trim();return s[0]==='.'?el.classes.includes(s.slice(1)):s===el.tag;}))return el;return null;}});
+  const mk=(tag,classes=[],parent=null)=>({tag,tagName:tag.toUpperCase(),nodeType:1,childNodes:[],classes,parent,dataset:{},closest(sel){for(let el=this;el;el=el.parent)if(sel.split(',').some(s=>{s=s.trim();return s[0]==='.'?el.classes.includes(s.slice(1)):s===el.tag;}))return el;return null;}});
   const msg=mk('div',['message']), q=mk('div',['quote'],msg), sig=mk('div',['signature'],msg), anchor=mk('a',[],msg);
-  const tn=(nodeValue,parentElement)=>({nodeValue,parentElement,replacement:null,replaceWith(f){this.replacement=f.items;}});
+  const tn=(nodeValue,parentElement)=>({nodeType:3,nodeValue,parentElement,replacement:null,replaceWith(f){this.replacement=f.items;}});
   const first=tn('Black Sabbath and Metallica',msg), second=tn('Black Sabbath again',msg), quoted=tn('AC/DC',q), signed=tn('AC/DC',sig), linked=tn('AC/DC',anchor);
+  msg.childNodes=[first,mk('br',[],msg),second,q,sig,anchor];q.childNodes=[quoted];sig.childNodes=[signed];anchor.childNodes=[linked];anchor.textContent='AC/DC';
   const doc={location:{pathname:'/thread/1/test',href:'https://electriceye.freeforums.net/thread/1/test'},
     querySelectorAll(s){return s==='.message'?[msg]:[{href:'https://electriceye.freeforums.net/board/11/general-music-discussion',closest:()=>null}];},
     createTreeWalker(){let i=0;const list=[first,second,quoted,signed,linked];return {nextNode(){this.currentNode=list[i++];return this.currentNode;}};},
@@ -111,4 +112,57 @@ test('bootstrap falls back to authoritative raw index and exposes only status',a
   assert.deepEqual(statuses,['installed','loading-index-1','loading-index-2','linked-4']);
   assert.equal(calls.length,2);
   assert.equal(warnings.length,1);
+});
+
+test('structured concert lines use exact performer fields, not venue names or substrings',()=>{
+  const m=makeMatcher({artists:[
+    rec('The Pretty Reckless','the-pretty-reckless'), rec('Fish','fish'),rec('Bread','bread'),rec('Yes','yes'),
+    rec('Black Sabbath','black-sabbath'),rec('Amoeba Music','amoeba-music'),rec('A+B','a-b'),
+    rec('Shared Name','shared-one'),rec('Shared Name','shared-two'),rec('Hidden Artist','hidden',{hideFromArtistIndex:true}),
+    rec('Ambiguous Artist','ambiguous',{ambiguityClass:'ambiguous'}),rec('Fish + Yes','hidden-pair',{hideFromArtistIndex:true})
+  ]});
+  const names=s=>m.matchPostLine(s).map(x=>x.slug);
+  assert.deepEqual(names('7/1/26 The Pretty Reckless @ Amoeba Music'),['the-pretty-reckless']);
+  assert.deepEqual(names('01/07/2026 – The Pretty Reckless + Fish + Unknown Support + Yes @ Black Sabbath'),['the-pretty-reckless','fish','yes']);
+  assert.deepEqual(names('2026-07-01 A+B + Black Sabbath @ Amoeba Music'),['a-b','black-sabbath']);
+  assert.deepEqual(names('The Pretty Reckless @ Amoeba Music'),['the-pretty-reckless']);
+  assert.deepEqual(names('7/1/26 Fish + Yes @ Amoeba Music'),[]);
+  assert.deepEqual(names('7/1/26 Shared Name + Hidden Artist + Ambiguous Artist + Pet Shop Boys @ Black Sabbath'),[]);
+  assert.deepEqual(names('7/1/26 Tribute to The Pretty Reckless + fish @ Black Sabbath'),[]);
+  assert.deepEqual(names('Fish @ market'),[]);
+  assert.deepEqual(names('Fish @ Black Sabbath'),[]);
+  assert.deepEqual(names('Unknown Artist @ Black Sabbath'),[]);
+  assert.deepEqual(names('I saw Black Sabbath @ Amoeba Music'),['black-sabbath']);
+  assert.deepEqual(names('the pretty reckless people are eating Fish and Bread'),[]);
+  assert.deepEqual(m.match('7/1/26 The Pretty Reckless @ Amoeba Music').map(x=>x.slug),['amoeba-music']);
+  const line='7/1/26 The Pretty Reckless + Yes @ Amoeba Music';
+  for(const x of m.matchPostLine(line)) assert.equal(line.slice(x.start,x.end),x.text);
+});
+
+test('both boards have no count ceiling; duplicates, inline formatting and venue links remain protected',()=>{
+  const make=(tag,classes=[],parent=null)=>({nodeType:1,tagName:tag.toUpperCase(),tag,parent,classes,dataset:{},childNodes:[],closest(sel){
+    for(let n=this;n;n=n.parent)if(sel.split(',').some(s=>{s=s.trim();return s[0]==='.'?n.classes.includes(s.slice(1)):s===n.tag;}))return n;return null;
+  }});
+  const tn=(nodeValue)=>({nodeType:3,nodeValue,replacement:null,replaceWith(f){this.replacement=f.items;}});
+  const artists=Array.from({length:300},(_,i)=>rec('Distinct Artist '+i,'artist-'+i));
+  const m=makeMatcher({artists:[...artists,rec('The Pretty Reckless','the-pretty-reckless'),rec('Fish','fish'),rec('Black Sabbath','black-sabbath')]});
+  assert.equal(m.matchPostLine('7/1/26 '+artists.map(a=>a.canonicalName).join(' + ')+' @ Black Sabbath').length,300);
+  for (const board of [4,11]) {
+    const msg=make('div',['message']), bold=make('b',[],msg), venue=make('a',[],msg);
+    const date=tn('7/1/26 '), headliner=tn('The Pretty Reckless'), tail=tn(' + Fish @ '), plain=tn(artists.map(a=>a.canonicalName).join(', ')+'\nDistinct Artist 0');
+    bold.childNodes=[headliner];venue.textContent='Black Sabbath';venue.childNodes=[tn('Black Sabbath')];
+    msg.childNodes=[date,bold,tail,venue,make('br',[],msg),plain];
+    const doc={location:{pathname:'/thread/1/test',href:'https://electriceye.freeforums.net/thread/1/test'},
+      querySelectorAll(s){return s==='.message'?[msg]:[{href:'/board/'+board+'/music',closest:()=>null}];},
+      createDocumentFragment(){return {items:[],append(a){this.items.push(a);}};},
+      createTextNode:tn,createElement:make
+    };
+    const route=slug=>'https://archive.electriceyerock.com/artist/'+slug+'/';
+    assert.equal(linkMessages(doc,m,route,{maxPerMessage:8}),302);
+    assert.equal(headliner.replacement.find(x=>x.tag==='a').href,route('the-pretty-reckless'));
+    assert.equal(tail.replacement.find(x=>x.tag==='a').href,route('fish'));
+    assert.equal(plain.replacement.filter(x=>x.tag==='a').length,300);
+    assert.equal(venue.childNodes[0].replacement,null);
+    assert.equal(linkMessages(doc,m,route),0);
+  }
 });
