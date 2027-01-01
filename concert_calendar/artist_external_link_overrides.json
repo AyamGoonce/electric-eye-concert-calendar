@@ -80,6 +80,26 @@
             "https://itunes.apple.com/lookup?id=1374833337&country=us&entity=musicArtist",
             "Exact release Cadence and artist Cinder Well; collection 1823364140 creator 1374833337 independently confirmed through Apple artist lookup."
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/cinderwell",
+          "evidence": [
+            "https://musicbrainz.org/artist/7f07d065-f0ba-4bac-8aed-9091eca8acea",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1374833337",
+            "https://cinderwellmusic.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCISL-96uMPJGc2TcrEXOarQ",
+          "evidence": [
+            "https://musicbrainz.org/artist/7f07d065-f0ba-4bac-8aed-9091eca8acea",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1374833337",
+            "https://cinderwellmusic.com/"
+          ]
         }
       }
     },
@@ -213,6 +233,22 @@
             "https://itunes.apple.com/lookup?id=3631576&country=us&entity=musicArtist",
             "Exact release To Believe and artist The Cinematic Orchestra; collection 1447538767 creator 3631576 independently confirmed through Apple artist lookup."
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/cinematicorchestra",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1087300",
+            "https://www.electriceyerock.com/2019/03/album-review-cinematic-orchestra-to.html",
+            "https://www.wikidata.org/wiki/Q60772064 (exact album/EP label or alias; sole P175 performer)"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/cinematic_orchestra",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1087300",
+            "https://www.electriceyerock.com/2019/03/album-review-cinematic-orchestra-to.html",
+            "https://www.wikidata.org/wiki/Q60772064 (exact album/EP label or alias; sole P175 performer)"
+          ]
         }
       }
     },
@@ -250,6 +286,26 @@
             "https://itunes.apple.com/lookup?id=1776992430&country=us&entity=album",
             "https://itunes.apple.com/lookup?id=810595978&country=us&entity=musicArtist",
             "Exact release Dead Channel Sky and artist clipping.; collection 1776992430 creator 810595978 independently confirmed through Apple artist lookup."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/clppng",
+          "evidence": [
+            "https://musicbrainz.org/artist/84ca8fa4-7cca-4948-a90a-cb44db29853d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/810595978",
+            "https://clppng.bandcamp.com/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/clppng/",
+          "evidence": [
+            "https://musicbrainz.org/artist/84ca8fa4-7cca-4948-a90a-cb44db29853d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/810595978",
+            "https://clppng.bandcamp.com/"
           ]
         }
       }
@@ -337,6 +393,16 @@
             "https://itunes.apple.com/lookup?id=1533487073&country=us&entity=album",
             "https://itunes.apple.com/lookup?id=41749963&country=us&entity=musicArtist",
             "Exact release Occupational Hazard and artist Unsane; collection 1533487073 creator 41749963 independently confirmed through Apple artist lookup."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/UNSANENYC",
+          "evidence": [
+            "https://musicbrainz.org/artist/db9cbc9e-65b6-4221-a847-75981feb1c6b",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/41749963",
+            "https://unsane.bandcamp.com/"
           ]
         }
       }
@@ -624,6 +690,16 @@
             "Corroborated with existing Electric Eye identity",
             "https://music.apple.com/artist/76581389"
           ]
+        },
+        "website": {
+          "url": "https://auranoir.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/06/aura-noir-hellfest-clisson-june-20th.html",
+            "https://peaceville.com/bands/aura-noir/",
+            "https://peaceville.bandcamp.com/album/black-thrash-attack",
+            "https://auranoir.bandcamp.com/album/out-to-die",
+            "Exact reviewed 1996 Black Thrash Attack corroborated by original label; dedicated artist Bandcamp verifies exact label catalogue and lineup via Out to Die."
+          ]
         }
       }
     },
@@ -877,6 +953,23 @@
             "Corroborated with existing Electric Eye identity",
             "https://music.apple.com/artist/157798"
           ]
+        },
+        "website": {
+          "url": "https://manowar.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/03/album-review-manowar-final-battle-i.html",
+            "https://manowar.com/music/the-final-battle-i/",
+            "https://manowar.com/",
+            "Exact artist primary-subject review names release/repertoire: The Final Battle I, March of the Heroes into Valhalla. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: 00eeed6b-5897-4359-8347-b8cd28375331."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCFcDpTbLxlmlkRdQc7w_mmw",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q156049",
+            "https://www.electriceyerock.com/2019/03/album-review-manowar-final-battle-i.html",
+            "https://www.wikidata.org/wiki/Q115814931 (exact album/EP label or alias; sole P175 performer)"
+          ]
         }
       }
     },
@@ -972,6 +1065,15 @@
             "Official core data snapshot 20261230-002619",
             "Corroborated with existing Electric Eye identity",
             "https://music.apple.com/artist/393703"
+          ]
+        },
+        "website": {
+          "url": "https://alicecooper.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q332032",
+            "Exact existing Wikidata P856 official website claim: http://www.alicecooper.com",
+            "https://alicecooper.com/",
+            "Public web verification on 2027-01-01: Alice Cooper homepage identified latest memoir, official merchandise and tour listings; crawled 3 days ago"
           ]
         }
       }
@@ -1111,6 +1213,42 @@
             "https://www.howlinggiant.com/",
             "Review names Nashville band supporting Godsleep May 27 2026; promoter exact bill and Bandcamp artist profile match location, band and genre, official site matches Bandcamp release catalogue."
           ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/1140633396",
+          "evidence": [
+            "https://musicbrainz.org/artist/a85ef641-ea2b-49f6-8e3b-2f0455797ecc",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.howlinggiant.com/"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/howlinggiant",
+          "evidence": [
+            "https://musicbrainz.org/artist/a85ef641-ea2b-49f6-8e3b-2f0455797ecc",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.howlinggiant.com/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/howlinggiant/",
+          "evidence": [
+            "https://musicbrainz.org/artist/a85ef641-ea2b-49f6-8e3b-2f0455797ecc",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.howlinggiant.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCGATOCtCAyH3vKZxjY72bQA",
+          "evidence": [
+            "https://musicbrainz.org/artist/a85ef641-ea2b-49f6-8e3b-2f0455797ecc",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.howlinggiant.com/"
+          ]
         }
       }
     },
@@ -1125,6 +1263,24 @@
             "https://musicfinland.fi/en/news/finnish-bands-and-artists-on-tour-1-25",
             "https://www.wearebof.com/",
             "Review Finnish band opening The Rasmus and Funeral Portrait; venue confirms exact bill, Music Finland confirms tour partnership, official site identifies Finnish band and the tour context."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/blockofflats",
+          "evidence": [
+            "https://musicbrainz.org/artist/4a2c8d5f-5830-4196-ba48-0603067014db",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.wearebof.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCuUktu4CuYJHwLAzsVvweXA",
+          "evidence": [
+            "https://musicbrainz.org/artist/4a2c8d5f-5830-4196-ba48-0603067014db",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.wearebof.com/"
           ]
         }
       }
@@ -1169,6 +1325,26 @@
             "https://itunes.apple.com/lookup?id=1779806793&country=us&entity=album",
             "https://itunes.apple.com/lookup?id=279810501&country=us&entity=musicArtist",
             "Exact reviewed soundtrack release confirmed by license holder Sacred Bones and matching Bandcamp artist page. Apple exact collection ID 1779806793 returns creator 279810501; independent artist-ID lookup confirms exact creator Q Lazzarus."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/QLazzarusFans",
+          "evidence": [
+            "https://musicbrainz.org/artist/4f4703c1-4b01-4bb6-af9d-32fcd1ea588e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/279810501",
+            "https://qlazzarus.bandcamp.com/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/realqlazzarus/",
+          "evidence": [
+            "https://musicbrainz.org/artist/4f4703c1-4b01-4bb6-af9d-32fcd1ea588e",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/279810501",
+            "https://qlazzarus.bandcamp.com/"
           ]
         }
       }
@@ -1224,6 +1400,36 @@
             "https://itunes.apple.com/lookup?id=1446498145&country=us&entity=album",
             "https://itunes.apple.com/lookup?id=53095&country=us&entity=musicArtist",
             "2019 reviewed eponymous album is independently supported by official biography identifying 2019 first eponymous LP; Apple exact collection 1446498145 confirms artist ID 53095 and artist lookup independently confirms Patty Griffin."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/PattyGriffin",
+          "evidence": [
+            "https://musicbrainz.org/artist/6fddcfc3-20b6-48d0-87ba-8211eca3420c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/53095",
+            "https://www.pattygriffin.com/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/pattygmusic/",
+          "evidence": [
+            "https://musicbrainz.org/artist/6fddcfc3-20b6-48d0-87ba-8211eca3420c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/53095",
+            "https://www.pattygriffin.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/user/pattygriffinmusic",
+          "evidence": [
+            "https://musicbrainz.org/artist/6fddcfc3-20b6-48d0-87ba-8211eca3420c",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/53095",
+            "https://www.pattygriffin.com/"
           ]
         }
       }
@@ -1302,6 +1508,16 @@
             "https://www.youtube.com/channel/UCitCoejtkfQAdvc1uozw-KA",
             "https://hopelessrecords.bandcamp.com/album/right-to-remain-violent",
             "Official Artist Channel explicitly links this Instagram handle; exact same handle present in the independent typed CC0 artist audit."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/thisiswargasmuk",
+          "evidence": [
+            "https://musicbrainz.org/artist/7a3fc4e1-bec5-49f4-888a-0c32fee5071f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1476730259",
+            "https://www.wargasm.online/"
           ]
         }
       }
@@ -1457,6 +1673,36 @@
             "https://www.devangelic.com/band/",
             "https://music.apple.com/us/artist/devangelic/982600359"
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/devangelic.official",
+          "evidence": [
+            "https://musicbrainz.org/artist/4ce45a50-03c8-4bec-9b91-531cc7bd5e95",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/982600359",
+            "https://www.devangelic.com/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/devangelic.official/",
+          "evidence": [
+            "https://musicbrainz.org/artist/4ce45a50-03c8-4bec-9b91-531cc7bd5e95",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/982600359",
+            "https://www.devangelic.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCBpcZaILzgnMcfAY7ZMkWig",
+          "evidence": [
+            "https://musicbrainz.org/artist/4ce45a50-03c8-4bec-9b91-531cc7bd5e95",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/982600359",
+            "https://www.devangelic.com/"
+          ]
         }
       }
     },
@@ -1472,6 +1718,24 @@
             "https://www.season-of-mist.com/bands/gorgoroth/",
             "https://music.apple.com/us/artist/gorgoroth/16339946"
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/gorgorothofficial",
+          "evidence": [
+            "https://musicbrainz.org/artist/a1d69fd9-0096-4a60-b277-de34e5a77fca",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/16339946"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/gorgoroth_official/",
+          "evidence": [
+            "https://musicbrainz.org/artist/a1d69fd9-0096-4a60-b277-de34e5a77fca",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/16339946"
+          ]
         }
       }
     },
@@ -1486,6 +1750,15 @@
             "https://petitbain.org/evenement/gorgoroth-2/",
             "https://dinintunerec.com/2026/04/15/patristic-interview/",
             "https://music.apple.com/us/artist/patristic/1616276530"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCohNzYoClnAesAICfiQgqdA",
+          "evidence": [
+            "https://musicbrainz.org/artist/f130f05f-3afa-4bf5-b22d-334fa7534378",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1616276530"
           ]
         }
       }
@@ -1561,6 +1834,36 @@
             "https://music.apple.com/us/album/witch-club-satan/1728505086",
             "https://music.apple.com/us/artist/witch-club-satan/1626477576"
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/witchclubsatan",
+          "evidence": [
+            "https://musicbrainz.org/artist/cfff9237-d957-41c2-9561-7c13b91c68b7",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1626477576",
+            "https://www.witchclubsatan.com/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/witchclubsatan/",
+          "evidence": [
+            "https://musicbrainz.org/artist/cfff9237-d957-41c2-9561-7c13b91c68b7",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1626477576",
+            "https://www.witchclubsatan.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@witchclubsatan",
+          "evidence": [
+            "https://musicbrainz.org/artist/cfff9237-d957-41c2-9561-7c13b91c68b7",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1626477576",
+            "https://www.witchclubsatan.com/"
+          ]
         }
       }
     },
@@ -1576,6 +1879,42 @@
             "https://www.metal-archives.com/bands/Sanguisugabogg/3540456407",
             "https://music.apple.com/us/artist/sanguisugabogg/1473049021"
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/sanguisugabogg",
+          "evidence": [
+            "https://musicbrainz.org/artist/fae4dcff-5687-4ed2-a3f3-df6bd0506432",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1473049021"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/sanguisugaboggband/",
+          "evidence": [
+            "https://musicbrainz.org/artist/fae4dcff-5687-4ed2-a3f3-df6bd0506432",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1473049021"
+          ]
+        },
+        "website": {
+          "url": "https://sanguisugabogg.com/",
+          "evidence": [
+            "https://musicbrainz.org/artist/fae4dcff-5687-4ed2-a3f3-df6bd0506432",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1473049021"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCueZm-grmoiLK0_tom_-5Xw",
+          "evidence": [
+            "https://musicbrainz.org/artist/fae4dcff-5687-4ed2-a3f3-df6bd0506432",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1473049021"
+          ]
         }
       }
     },
@@ -1589,6 +1928,24 @@
             "Electric Eye review names Matt Pike and the exact song Hung, Drawn and Quartered; official Apple album identifies Pike and song; artist page includes corresponding release.",
             "https://music.apple.com/us/album/surrounded-by-thieves/74421361",
             "https://music.apple.com/us/artist/high-on-fire/19111598"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/highonfire",
+          "evidence": [
+            "https://musicbrainz.org/artist/720249d5-62c5-4679-8ead-dcda3329d6e7",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/19111598"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/highonfireband/",
+          "evidence": [
+            "https://musicbrainz.org/artist/720249d5-62c5-4679-8ead-dcda3329d6e7",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/19111598"
           ]
         }
       }
@@ -1625,6 +1982,26 @@
             "https://polderrecords.be/gnome/",
             "https://www.youtube.com/channel/UC11Ap49OcDfrldNJDmLDBOQ"
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/officialgnomeband",
+          "evidence": [
+            "https://musicbrainz.org/artist/f1bf4869-ade1-411c-b072-165c01129edb",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1434427850",
+            "https://gnome.band/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/gnomeverse/",
+          "evidence": [
+            "https://musicbrainz.org/artist/f1bf4869-ade1-411c-b072-165c01129edb",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/1434427850",
+            "https://gnome.band/"
+          ]
         }
       }
     },
@@ -1638,6 +2015,42 @@
             "Exact authored January 8 2025 concert date and venue match official label tour announcement for Year Of The Four Emperors; Apple artist ID has this exact EP pinned. Separate near-name 315632499 not accepted.",
             "https://www.reigningphoenixmusic.com/news/ex-deo-to-release-new-ep-year-of-the-four-emperors-on-january-10-2025-via-reigning-phoenix-music-rpm",
             "https://music.apple.com/us/artist/ex-deo/315632493"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/exdeo",
+          "evidence": [
+            "https://musicbrainz.org/artist/af575064-0f47-42d3-abb5-6d07ae292e55",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/315632493"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/exdeoband/",
+          "evidence": [
+            "https://musicbrainz.org/artist/af575064-0f47-42d3-abb5-6d07ae292e55",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/315632493"
+          ]
+        },
+        "website": {
+          "url": "https://www.exdeoband.com/",
+          "evidence": [
+            "https://musicbrainz.org/artist/af575064-0f47-42d3-abb5-6d07ae292e55",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/315632493"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCUhGbqAZIbaxyhsLjJXK7AA",
+          "evidence": [
+            "https://musicbrainz.org/artist/af575064-0f47-42d3-abb5-6d07ae292e55",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/315632493"
           ]
         }
       }
@@ -1679,6 +2092,24 @@
             "https://www.nuclearblast.com/pages/possessed",
             "https://www.youtube.com/channel/UC7xHBEh3ECRPEYQyM0WtoYw"
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/possessedofficial",
+          "evidence": [
+            "https://musicbrainz.org/artist/709e937c-496d-4b7f-9219-d5eb9d8b2e2f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/213047691"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/possessed_official/",
+          "evidence": [
+            "https://musicbrainz.org/artist/709e937c-496d-4b7f-9219-d5eb9d8b2e2f",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/213047691"
+          ]
         }
       }
     },
@@ -1695,6 +2126,33 @@
             "https://www.season-of-mist.com/bands/rotten-sound/",
             "https://music.apple.com/us/artist/rotten-sound/71466405"
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/RottenSoundOfficial",
+          "evidence": [
+            "https://musicbrainz.org/artist/4d2949b4-eb5f-4296-b71a-04603c6a9802",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/71466405"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/rottensoundgrind/",
+          "evidence": [
+            "https://musicbrainz.org/artist/4d2949b4-eb5f-4296-b71a-04603c6a9802",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/71466405"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCvjuJxCQmS2DR0bZWwu_evg",
+          "evidence": [
+            "https://musicbrainz.org/artist/4d2949b4-eb5f-4296-b71a-04603c6a9802",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/71466405"
+          ]
         }
       }
     },
@@ -1710,6 +2168,15 @@
             "https://rockhal.lu/shows/kreator-2026/",
             "https://www.nuclearblast.com/blogs/news/nails-to-begin-recording-album-title-4114676",
             "https://music.apple.com/us/artist/nails/962953545"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/NAILSoxnard",
+          "evidence": [
+            "https://musicbrainz.org/artist/a7d9c5f6-751d-4ea5-bf6d-39f1751d44a1",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://music.apple.com/artist/962953545"
           ]
         }
       }
@@ -1759,6 +2226,33 @@
             "https://www.coheedandcambria.com/",
             "Exact artist primary-subject review names release/repertoire: The Father of Make Believe, Corner My Confidence. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: ae1b47d5-5128-431c-9d30-e08fd90e0767."
           ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/15031628",
+          "evidence": [
+            "https://musicbrainz.org/artist/ae1b47d5-5128-431c-9d30-e08fd90e0767",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.coheedandcambria.com/"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/coheedandcambria",
+          "evidence": [
+            "https://musicbrainz.org/artist/ae1b47d5-5128-431c-9d30-e08fd90e0767",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.coheedandcambria.com/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/coheedandcambria/",
+          "evidence": [
+            "https://musicbrainz.org/artist/ae1b47d5-5128-431c-9d30-e08fd90e0767",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.coheedandcambria.com/"
+          ]
         }
       }
     },
@@ -1772,6 +2266,33 @@
             "https://dkblues.com/music",
             "https://dkblues.com/",
             "Exact artist primary-subject review names release/repertoire: The Right Man, Talkin' Heavy. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: 2d538c3c-afd9-44bc-a996-2fe77feebc65."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/DHarrell98",
+          "evidence": [
+            "https://musicbrainz.org/artist/2d538c3c-afd9-44bc-a996-2fe77feebc65",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://dkblues.com/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/dkblues_/",
+          "evidence": [
+            "https://musicbrainz.org/artist/2d538c3c-afd9-44bc-a996-2fe77feebc65",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://dkblues.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@d.k.harrellblues",
+          "evidence": [
+            "https://musicbrainz.org/artist/2d538c3c-afd9-44bc-a996-2fe77feebc65",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://dkblues.com/"
           ]
         }
       }
@@ -1787,6 +2308,33 @@
             "https://www.embeihold.com/",
             "Exact artist primary-subject review names release/repertoire: Tales of a Failed Shapeshifter, Numb Little Bug, Hot Goblin. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: 7575e3b8-ba04-4acc-a895-9cc528f86525."
           ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/1505702878",
+          "evidence": [
+            "https://musicbrainz.org/artist/7575e3b8-ba04-4acc-a895-9cc528f86525",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.embeihold.com/"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/EmBeihold",
+          "evidence": [
+            "https://musicbrainz.org/artist/7575e3b8-ba04-4acc-a895-9cc528f86525",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.embeihold.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCcOIv_VJ7JXC35vg0fG5dUA",
+          "evidence": [
+            "https://musicbrainz.org/artist/7575e3b8-ba04-4acc-a895-9cc528f86525",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.embeihold.com/"
+          ]
         }
       }
     },
@@ -1801,6 +2349,33 @@
             "https://www.toriamos.com/",
             "Exact artist primary-subject review names release/repertoire: In Times Of Dragons. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: c0b2500e-0cef-4130-869d-732b23ed9df5."
           ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/163916",
+          "evidence": [
+            "https://musicbrainz.org/artist/c0b2500e-0cef-4130-869d-732b23ed9df5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.toriamos.com/"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/toriamos",
+          "evidence": [
+            "https://musicbrainz.org/artist/c0b2500e-0cef-4130-869d-732b23ed9df5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.toriamos.com/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/toriamos/",
+          "evidence": [
+            "https://musicbrainz.org/artist/c0b2500e-0cef-4130-869d-732b23ed9df5",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.toriamos.com/"
+          ]
         }
       }
     },
@@ -1814,6 +2389,42 @@
             "https://www.plini.co/products/an-unnamable-desire-cd",
             "https://www.plini.co/",
             "Exact artist primary-subject review names release/repertoire: An Unnamable Desire. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: 3f6c0aa1-a7a9-4ff2-9c50-e84d4b0de178."
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/623283379",
+          "evidence": [
+            "https://musicbrainz.org/artist/3f6c0aa1-a7a9-4ff2-9c50-e84d4b0de178",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.plini.co/"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/Plini",
+          "evidence": [
+            "https://musicbrainz.org/artist/3f6c0aa1-a7a9-4ff2-9c50-e84d4b0de178",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.plini.co/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/plini/",
+          "evidence": [
+            "https://musicbrainz.org/artist/3f6c0aa1-a7a9-4ff2-9c50-e84d4b0de178",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.plini.co/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UC-MEgsEcEkbSuPWpu4a-PzQ",
+          "evidence": [
+            "https://musicbrainz.org/artist/3f6c0aa1-a7a9-4ff2-9c50-e84d4b0de178",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.plini.co/"
           ]
         }
       }
@@ -1869,6 +2480,42 @@
             "https://publicservicebroadcasting.net/",
             "Exact artist primary-subject review names release/repertoire: The Last Flight. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: 93834e82-3a0b-4ec2-a2e4-6eca0a497e6d."
           ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/506317847",
+          "evidence": [
+            "https://musicbrainz.org/artist/93834e82-3a0b-4ec2-a2e4-6eca0a497e6d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://publicservicebroadcasting.net/"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/PUBLICSERVICEBROADCASTING",
+          "evidence": [
+            "https://musicbrainz.org/artist/93834e82-3a0b-4ec2-a2e4-6eca0a497e6d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://publicservicebroadcasting.net/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/psb_hq/",
+          "evidence": [
+            "https://musicbrainz.org/artist/93834e82-3a0b-4ec2-a2e4-6eca0a497e6d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://publicservicebroadcasting.net/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCUAQP4-X6BlNAAtbVHGiE1A",
+          "evidence": [
+            "https://musicbrainz.org/artist/93834e82-3a0b-4ec2-a2e4-6eca0a497e6d",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://publicservicebroadcasting.net/"
+          ]
         }
       }
     },
@@ -1882,6 +2529,42 @@
             "https://conquerdivideofficial.com/collections/merch/products/slow-burn-cd",
             "https://conquerdivideofficial.com/",
             "Exact artist primary-subject review names release/repertoire: Slow Burn. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: 6b6da5b9-5620-4127-b90e-465be8d9b82a."
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/706356959",
+          "evidence": [
+            "https://musicbrainz.org/artist/6b6da5b9-5620-4127-b90e-465be8d9b82a",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://conquerdivideofficial.com/"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/ConquerDivideUSA",
+          "evidence": [
+            "https://musicbrainz.org/artist/6b6da5b9-5620-4127-b90e-465be8d9b82a",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://conquerdivideofficial.com/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/conquerdivide/",
+          "evidence": [
+            "https://musicbrainz.org/artist/6b6da5b9-5620-4127-b90e-465be8d9b82a",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://conquerdivideofficial.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/user/conquerdividemusic",
+          "evidence": [
+            "https://musicbrainz.org/artist/6b6da5b9-5620-4127-b90e-465be8d9b82a",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://conquerdivideofficial.com/"
           ]
         }
       }
@@ -1943,6 +2626,15 @@
             "https://www.wikidata.org/wiki/Q1891518",
             "Exact independently corroborated apple ID: 527938",
             "https://music.apple.com/artist/527938"
+          ]
+        },
+        "website": {
+          "url": "https://www.shonenknife.net/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1891518",
+            "Exact existing Wikidata P856 official website claim: http://www.shonenknife.net/",
+            "https://www.shonenknife.net/",
+            "Public web verification on 2027-01-01: Japanese/English official Shonen Knife website includes Let’s Knife Re-Cut and discography; crawled last week"
           ]
         }
       }
@@ -2220,6 +2912,33 @@
             "https://www.violetgrohl.com/",
             "Exact artist primary-subject review names release/repertoire: Applefish, Cool Buzz, Bug in the Cake. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: c17f32b5-66fc-4d73-99c9-2085201ff9a6."
           ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/1538671509",
+          "evidence": [
+            "https://musicbrainz.org/artist/c17f32b5-66fc-4d73-99c9-2085201ff9a6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.violetgrohl.com/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/viioletgrohl/",
+          "evidence": [
+            "https://musicbrainz.org/artist/c17f32b5-66fc-4d73-99c9-2085201ff9a6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.violetgrohl.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@violet-grohl",
+          "evidence": [
+            "https://musicbrainz.org/artist/c17f32b5-66fc-4d73-99c9-2085201ff9a6",
+            "Official core data snapshot 20261230-002619",
+            "Corroborated with existing Electric Eye identity",
+            "https://www.violetgrohl.com/"
+          ]
         }
       }
     },
@@ -2261,6 +2980,2898 @@
             "https://shop.bikinikill.com/products/the-singles-album-cd",
             "https://bikinikill.com/",
             "Exact artist primary-subject review names release/repertoire: New Radio, Rebel Girl. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: 1397d045-1603-41fc-80b9-712c18360145."
+          ]
+        }
+      }
+    },
+    "afterdrive": {
+      "name": "Afterdrive",
+      "links": {
+        "website": {
+          "url": "https://www.afterdriveband.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/04/afterdrive-alhambra-paris-april-24th.html",
+            "https://www.afterdriveband.com/band-1",
+            "https://www.officialcharts.com/chart-news/afterdrive-dress-to-drive-interview-tour/",
+            "Exact Maggie Lindemann European tour and band lineup corroborated by artist biography and Official Charts interview."
+          ]
+        }
+      }
+    },
+    "runaway-club": {
+      "name": "Runaway Club",
+      "links": {
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCl0Dc3cbp_6TreGSCGZ7fzQ",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/04/runaway-club-alhambra-paris-april-24th.html",
+            "https://www.industryliveagency.com/runaway-club/",
+            "https://www.youtube.com/channel/UCl0Dc3cbp_6TreGSCGZ7fzQ",
+            "Agency confirms Maggie Lindemann tour and releases 6 Weeks and Exist; artist channel explicitly documents Paris-Amsterdam tour and original 6 Weeks."
+          ]
+        }
+      }
+    },
+    "the-lowland-brothers": {
+      "name": "The Lowland Brothers",
+      "links": {
+        "website": {
+          "url": "https://lowlandbrothersband.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/04/the-lowland-brothers-le-trianon-paris.html",
+            "https://www.letrianon.fr/fr/programmation/laura-cox/",
+            "https://lowlandbrothersband.bandcamp.com/album/over-the-fence",
+            "Exact Laura Cox bill at Le Trianon corroborates Electric Eye; artist release profile identifies matching French psychedelic soul band."
+          ]
+        }
+      }
+    },
+    "floral-image": {
+      "name": "Floral Image",
+      "links": {
+        "website": {
+          "url": "https://floralimageband.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/02/floral-image-cafe-de-la-danse-paris.html",
+            "https://fuzzclub.com/blogs/news/album-news-floral-image-meadowland-remixed",
+            "https://floralimageband.bandcamp.com/album/gone-down-meadowland",
+            "Original label confirms Kula Shaker tour and debut release, matching artist release profile and Electric Eye bill."
+          ]
+        }
+      }
+    },
+    "madeline-goldstein": {
+      "name": "Madeline Goldstein",
+      "links": {
+        "website": {
+          "url": "https://madelinegoldstein.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/04/madeline-goldstein-trabendo-paris-april.html",
+            "https://alacarterecords.com/collections/madeline-goldstein",
+            "https://www.doornroosje.nl/en/event/a-place-to-bury-strangers-3/",
+            "https://quai-m.fr/agenda/place-bury-strangers?show_session=2049",
+            "Label identifies LA project and releases; venue verifies A Place to Bury Strangers support tour and darkwave identity as in Electric Eye."
+          ]
+        }
+      }
+    },
+    "the-herons": {
+      "name": "The Herons",
+      "links": {
+        "instagram": {
+          "url": "https://www.instagram.com/theheronss/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/the-herons-hasard-ludique-paris-may.html",
+            "https://www.thedecibeldecoder.com/news-the-herons-release-debut-single-im-so-drunk-and-lonely/",
+            "https://shotgun.live/fr/events/witch-post",
+            "Promoter confirms Witch Post bill; independent press quotes Electric Eye review, identifies Franco-Anglo-Uzbek punk trio and links exact artist Instagram. Apple homonym rejected."
+          ]
+        }
+      }
+    },
+    "datcha-mandala": {
+      "name": "Dätcha Mandala",
+      "links": {
+        "website": {
+          "url": "https://datchamandala.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/11/datcha-mandala-backstage-by-mill-paris.html",
+            "https://datchamandala.bandcamp.com/track/janis",
+            "https://mrsredsound.com/index.php/artist/datcha-mandala-2/",
+            "https://discosmacarras.bandcamp.com/album/koda",
+            "Electric Eye names Janis and Koda; original labels and dedicated artist Bandcamp confirm both releases and French trio."
+          ]
+        }
+      }
+    },
+    "tiwayo": {
+      "name": "Tiwayo",
+      "links": {
+        "website": {
+          "url": "https://tiwayo.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/06/tiwayo-la-bellevilloise-paris-june-5th.html",
+            "https://tiwayo.com/",
+            "Artist-written biography confirms alias The Young Old, Paris-born soul blues singer and musical roots matching Electric Eye."
+          ]
+        }
+      }
+    },
+    "sam-quealey": {
+      "name": "Sam Quealey",
+      "links": {
+        "website": {
+          "url": "https://samquealy.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/11/sam-quealey-accor-arena-paris-november.html",
+            "https://samquealy.store/sam-quealy-jawbreaker-cd",
+            "https://lacigale.fr/artiste/sam-quealy/",
+            "https://samquealy.bandcamp.com/",
+            "Electric Eye names imminent Jawbreaker and La Femme opener; artist store and La Cigale confirm album, artist Bandcamp confirms creative partnership with La Femme member Marlon Magnée. Registry editorial name spelling retained."
+          ]
+        }
+      }
+    },
+    "hannah-ashcroft": {
+      "name": "Hannah Ashcroft",
+      "links": {
+        "website": {
+          "url": "https://www.hannahashcroft.co.uk/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/11/hannah-ashcroft-la-maroquinerie-paris.html",
+            "https://www.hannahashcroft.co.uk/",
+            "https://hannahashcroft.bandcamp.com/",
+            "Official bio and artist Bandcamp both confirm exact Husk EP in Electric Eye review."
+          ]
+        }
+      }
+    },
+    "chloe-foy": {
+      "name": "Chloe Foy",
+      "links": {
+        "website": {
+          "url": "https://www.chloefoy.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2021/12/chloe-foy-olympia-paris-december-8th.html",
+            "https://www.chloefoy.com/bio",
+            "https://chloefoymusic.bandcamp.com/album/where-shall-we-begin",
+            "Exact debut album Where Shall We Begin corroborated by official artist biography and dedicated artist Bandcamp."
+          ]
+        }
+      }
+    },
+    "eera": {
+      "name": "EERA",
+      "links": {
+        "website": {
+          "url": "https://eeramusic.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/11/eera-alhambra-paris-november-15th-2025.html",
+            "https://eeramusic.bandcamp.com/album/ill-stop-when-im-done",
+            "https://eeramusic.bandcamp.com/track/ill-stop-when-im-done-2",
+            "Exact reviewed album and title track corroborated by dedicated artist Bandcamp, identifying Norwegian singer Anna Lena."
+          ]
+        }
+      }
+    },
+    "finn-forster": {
+      "name": "Finn Forster",
+      "links": {
+        "website": {
+          "url": "https://www.finnforster.co.uk/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/04/finn-forster-le-zenith-paris-april-29th.html",
+            "https://boardmasters.com/artist/finn-forster/",
+            "https://onefiinix.com/artists/finn-forster/",
+            "https://www.finnforster.co.uk/",
+            "Festival and booking agency confirm Middlesbrough songwriter; festival confirms exact Embers EP and Stereophonics European tour."
+          ]
+        }
+      }
+    },
+    "mrcy": {
+      "name": "MRCY",
+      "links": {
+        "website": {
+          "url": "https://mrcydeadoceans.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/02/mrcy-le-trianon-paris-february-14th-2026.html",
+            "https://mrcydeadoceans.bandcamp.com/album/volume-1",
+            "https://secretlystore.com/pages/mrcy",
+            "https://www.youtube.com/channel/UCWM1Kt2Oi4ic4Uscl3BzxdQ",
+            "Electric Eye identifies Barney Lister and Kojo Degraft-Johnson; original Dead Oceans artist profile, label store and official artist channel confirm same duo."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCWM1Kt2Oi4ic4Uscl3BzxdQ",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/02/mrcy-le-trianon-paris-february-14th-2026.html",
+            "https://mrcydeadoceans.bandcamp.com/album/volume-1",
+            "https://secretlystore.com/pages/mrcy",
+            "https://www.youtube.com/channel/UCWM1Kt2Oi4ic4Uscl3BzxdQ",
+            "Electric Eye identifies Barney Lister and Kojo Degraft-Johnson; original Dead Oceans artist profile, label store and official artist channel confirm same duo."
+          ]
+        }
+      }
+    },
+    "knower": {
+      "name": "Knower",
+      "links": {
+        "website": {
+          "url": "https://knowermusic.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/09/knower-grande-halle-de-la-villette.html",
+            "https://knowermusic.bandcamp.com/music",
+            "https://www.youtube.com/channel/UCaEKhXcW7dY65JoQB6fGhxg",
+            "https://downloads.ninjatune.net/artist/louis-cole",
+            "Exact Louis Cole and Genevieve Artadi membership from article corroborated by duo artist page and official artist channel, independently supported by original label biography."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCaEKhXcW7dY65JoQB6fGhxg",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/09/knower-grande-halle-de-la-villette.html",
+            "https://knowermusic.bandcamp.com/music",
+            "https://www.youtube.com/channel/UCaEKhXcW7dY65JoQB6fGhxg",
+            "https://downloads.ninjatune.net/artist/louis-cole",
+            "Exact Louis Cole and Genevieve Artadi membership from article corroborated by duo artist page and official artist channel, independently supported by original label biography."
+          ]
+        }
+      }
+    },
+    "louis-cole": {
+      "name": "Louis Cole",
+      "links": {
+        "website": {
+          "url": "https://louiscole.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html",
+            "https://louiscole.bandcamp.com/album/let-it-happen",
+            "https://downloads.ninjatune.net/artist/louis-cole",
+            "https://www.youtube.com/channel/UCrgACV046xX2A9ljab3u43g",
+            "Article identifies KNOWER musician; original label, solo Bandcamp release and creator channel independently corroborate same individual. Solo profile distinct from KNOWER."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCrgACV046xX2A9ljab3u43g",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html",
+            "https://louiscole.bandcamp.com/album/let-it-happen",
+            "https://downloads.ninjatune.net/artist/louis-cole",
+            "https://www.youtube.com/channel/UCrgACV046xX2A9ljab3u43g",
+            "Article identifies KNOWER musician; original label, solo Bandcamp release and creator channel independently corroborate same individual. Solo profile distinct from KNOWER."
+          ]
+        }
+      }
+    },
+    "sungazer": {
+      "name": "Sungazer",
+      "links": {
+        "website": {
+          "url": "https://www.sungazermusic.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/sungazer-le-trianon-paris-may-19th-2026.html",
+            "https://www.sungazermusic.com/tour",
+            "https://www.youtube.com/channel/UCnkp4xDOwqqJD7sSM3xdUiQ",
+            "Band website corroborates quartet lineup; band cofounder Adam Neely personally confirms exact Plini May European tour with same lineup on his channel."
+          ]
+        }
+      }
+    },
+    "francesco-turrisi": {
+      "name": "Francesco Turrisi",
+      "links": {
+        "website": {
+          "url": "https://www.francescoturrisi.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/12/rhiannon-giddens-francesco-turrisi-cafe.html",
+            "https://www.francescoturrisi.com/",
+            "https://www.nonesuch.com/albums/there-no-other",
+            "https://www.rhiannongiddens.com/music",
+            "Original label and collaborator confirm exact 2019 There Is No Other album and Italian multi-instrumentalist; solo site shows continuing collaboration with Giddens."
+          ]
+        }
+      }
+    },
+    "gonzalo-rubalcaba": {
+      "name": "Gonzalo Rubalcaba",
+      "links": {
+        "website": {
+          "url": "https://www.gonzalorubalcaba.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/11/gonzalo-rubalcaba-salle-pleyel-paris.html",
+            "https://www.gonzalorubalcaba.com/",
+            "https://5passion.com/products/skyline",
+            "https://www.grammy.com/albums/skyline/",
+            "Exact Skyline album with Ron Carter and Jack DeJohnette, Live in Marciac with Aymée Nuviola and awards corroborated by artist biography, original label and Grammy organization."
+          ]
+        }
+      }
+    },
+    "alfredo-rodriguez": {
+      "name": "Alfredo Rodriguez",
+      "links": {
+        "website": {
+          "url": "https://www.alfredomusic.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/11/richard-bonaalfredo-rodriguez-trio.html",
+            "https://www.alfredomusic.com/band",
+            "https://www.akrajazz.com/en/program/akra-jazz-festival/akra-jazz-festival/richard-bona-alfredo-rodriguez-trio/",
+            "https://banskojazzfest.bg/en/dt_team/alfredo-rodriguez-trio-cuba/",
+            "Artist bio identifies Cuban pianist and two festival organizers independently confirm Richard Bona and Michael Olivera lineup matching Electric Eye."
+          ]
+        }
+      }
+    },
+    "nathan-bowles": {
+      "name": "Nathan Bowles",
+      "links": {
+        "website": {
+          "url": "https://nathanbowles.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/nathan-bowles-le-trianon-paris-october.html",
+            "https://nathanbowles.bandcamp.com/album/seven-lefts",
+            "https://daily.bandcamp.com/best-experimental/the-best-experimental-music-on-bandcamp-february-2026",
+            "Exact reviewed Seven Lefts independently identified as the artist’s self-release, dedicated artist profile and Bandcamp Daily identify same multi-instrumentalist."
+          ]
+        }
+      }
+    },
+    "maia-kalwill": {
+      "name": "Maia Kalwill",
+      "links": {
+        "instagram": {
+          "url": "https://www.instagram.com/maia_kalwill/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/05/maia-kalwill-le-trianon-paris-may-19th.html",
+            "https://www.letrianon.fr/fr/programmation/cocorosie/",
+            "https://aeronef.fr/agenda/cocorosie",
+            "https://kampnagel.de/produktionen/cocorosie-little-death-wishes-tour-2025",
+            "Le Trianon confirms exact Paris date and CocoRosie support; second venue confirms Argentinian artist; Kampnagel same tour page links exact artist Instagram URL. Social direct page blocked to search tool; venue outbound link verified."
+          ]
+        }
+      }
+    },
+    "arabrot": {
+      "name": "Arabrot",
+      "links": {
+        "website": {
+          "url": "https://arabrot.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/11/arabrot-petit-bain-paris-november-29th.html",
+            "https://arabrot.bandcamp.com/album/of-darkness-and-light",
+            "https://arabrot.bandcamp.com/album/heart-ep",
+            "https://www.youtube.com/watch?v=WOfU5DqzzzI",
+            "Exact reviewed duo Kjetil Nernes and Karin Park corroborated by artist catalogue and official artist-channel credits."
+          ]
+        }
+      }
+    },
+    "bokassa": {
+      "name": "Bokassa",
+      "links": {
+        "website": {
+          "url": "https://bokassaband.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/bokassa-elysee-montmartre-paris-may.html",
+            "https://bokassaband.bandcamp.com/track/doesnt-matter-if-you-love-it-here",
+            "https://label.napalmrecords.com/bokassa",
+            "Electric Eye identifies singer Jørn Kaarstad and Mastodon support; dedicated artist release and label bio corroborate same performer and career."
+          ]
+        }
+      }
+    },
+    "ags-connolly": {
+      "name": "Ags Connolly",
+      "links": {
+        "website": {
+          "url": "https://agsconnolly.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/09/ags-connolly-cafe-de-la-danse-paris.html",
+            "https://agsconnolly.com/bio/",
+            "https://agsconnolly.bandcamp.com/",
+            "Artist bio confirms Oxfordshire origin, traditional country genre and entire 2023 European tour with Charley Crockett."
+          ]
+        }
+      }
+    },
+    "alberta-cross": {
+      "name": "Alberta Cross",
+      "links": {
+        "website": {
+          "url": "https://albertacrossmusic.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/03/alberta-cross-alhambra-paris-march-30th.html",
+            "https://albertacrossmusic.bandcamp.com/music",
+            "https://dinealonerecords.com/artists/alberta-cross/",
+            "https://linktr.ee/albertacross",
+            "Artist and label identify Petter Ericson Stakee; artist link hub names exact Paris Alhambra date supporting The Temperance Movement."
+          ]
+        }
+      }
+    },
+    "carissa-johnson": {
+      "name": "Carissa Johnson",
+      "links": {
+        "website": {
+          "url": "https://www.carissajohnsonmusic.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/04/carissa-johnson-trabendo-paris-april.html",
+            "https://www.carissajohnsonmusic.com/",
+            "https://v13.net/2023/04/carissa-johnson-makes-full-band-debut-in-paris-supporting-the-last-internationale/",
+            "Official bio confirms support for The Last Internationale; independent coverage confirms full-band Paris debut at Trabendo."
+          ]
+        }
+      }
+    },
+    "che-arthur": {
+      "name": "Che Arthur",
+      "links": {
+        "website": {
+          "url": "https://chearthur.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/11/che-arthur-la-maroquinerie-paris.html",
+            "https://chearthur.bandcamp.com/",
+            "https://www.kerrang.com/bob-mould-announces-new-autumn-uk-and-european-tour-dates",
+            "https://bobmould.com/news/bob-mould-appearing-on-late-night-with-seth-meyers-for-final-8g-band-performance-and-more/",
+            "Artist page identifies Chicago indie songwriter and Bob Mould publicity confirms same performer for tour, Kerrang confirms 2025 European dates."
+          ]
+        }
+      }
+    },
+    "israel-nash": {
+      "name": "Israel Nash",
+      "links": {
+        "website": {
+          "url": "https://israelnash.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/06/israel-nash-la-maroquinerie-paris-june.html",
+            "https://israelnash.com/",
+            "https://israelnash.bandcamp.com/album/topaz-2",
+            "https://israelnash.bandcamp.com/album/rain-plans",
+            "Exact Topaz and Rain Plans releases named in review and corroborated by official artist website and dedicated artist Bandcamp."
+          ]
+        }
+      }
+    },
+    "patterson-hood": {
+      "name": "Patterson Hood",
+      "links": {
+        "website": {
+          "url": "https://pattersonhood.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/01/patterson-hood-exploding-trees-and.html",
+            "https://pattersonhood.com/records/",
+            "https://atorecords.com/releases/patterson-hood-exploding-trees-airplane-screams/",
+            "Exact reviewed Exploding Trees & Airplane Screams, collaborator Chris Funk, and Drive-By Truckers membership corroborated by official artist and label."
+          ]
+        }
+      }
+    },
+    "public-house": {
+      "name": "Public House",
+      "links": {
+        "website": {
+          "url": "https://publichousebanned.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/07/public-house-la-maroquinerie-paris-july.html",
+            "https://publichousebanned.bandcamp.com/album/future",
+            "Exact Australian punk debut FUTURE reviewed by Electric Eye matches artist release date and Australian origin, excluding unrelated Public House bands."
+          ]
+        }
+      }
+    },
+    "shakkalo": {
+      "name": "Shakkalo",
+      "links": {
+        "website": {
+          "url": "https://shakkalo.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/shakkalo-larchipel-paris-may-20th-2026.html",
+            "https://shakkalo.com/",
+            "Artist tour history explicitly confirms The Sophs support as noted by reviewer, and self-released EP and Paris performance context."
+          ]
+        }
+      }
+    },
+    "hi-stakes": {
+      "name": "Hi-Stakes",
+      "links": {
+        "website": {
+          "url": "https://www.samghezzi.com/the-hi-stakes/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/hi-stakes-elysee-montmartre-paris.html",
+            "https://www.elyseemontmartre.com/en/event/the-dresden-dolls/",
+            "https://stradamusic.com/artist/the-hi-stakes/",
+            "https://www.samghezzi.com/the-hi-stakes/",
+            "Exact Dresden Dolls Paris support listing, independent booking agency confirms Amsterdam R&B group, bandleader-owned project page specifically describes band."
+          ]
+        }
+      }
+    },
+    "jerry-joseph": {
+      "name": "Jerry Joseph",
+      "links": {
+        "website": {
+          "url": "https://www.jerryjoseph.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/06/jerry-joseph-la-maroquinerie-paris-june.html",
+            "https://www.jerryjoseph.com/news/glide-magazine-jerry-joseph-the-jackmormons-tackle-the-beautiful-madness-and-more-with-patterson-hood-in-portland-or",
+            "https://jerryjoseph2.bandcamp.com/album/the-beautiful-madness",
+            "https://drivebytruckers.com/records.html",
+            "Review identifies album produced by Patterson Hood; artist site, album credits and collaborator discography corroborate same artist and collaboration."
+          ]
+        }
+      }
+    },
+    "gary-lucas": {
+      "name": "Gary Lucas",
+      "links": {
+        "website": {
+          "url": "https://www.garylucas.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2021/11/gary-lucas-sunsetsunside-paris-november.html",
+            "https://www.garylucas.com/biog.shtml",
+            "https://www.beefheart.com/gary-lucas/",
+            "Article names both Captain Beefheart and Jeff Buckley collaborators; official site and independent collaborator discography corroborate both."
+          ]
+        }
+      }
+    },
+    "jeffrey-foucault": {
+      "name": "Jeffrey Foucault",
+      "links": {
+        "website": {
+          "url": "https://jeffreyfoucault.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/11/jeffrey-foucault-trabendo-paris.html",
+            "https://jeffreyfoucault.com/news/2022/10/18/october-2022",
+            "https://gregoryalanisakov.com/tour/past-shows",
+            "Artist personally names exact date, city, venue Le Trabendo and Gregory Alan Isakov support; headliner past shows independently confirm."
+          ]
+        }
+      }
+    },
+    "melvin-taylor": {
+      "name": "Melvin Taylor",
+      "links": {
+        "website": {
+          "url": "https://melvintaylor.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/05/melvin-taylor-pan-piper-paris-may-25th.html",
+            "https://melvintaylor.com/epk-1",
+            "https://www.alligator.com/artists/Melvin-Taylor/",
+            "Exact album Melvin Taylor & the Slack Band and Chicago guitarist from review independently confirmed by original artist bio and label catalogue; note artist site differs on release year but exact album and identity match."
+          ]
+        }
+      }
+    },
+    "mereki": {
+      "name": "Mereki",
+      "links": {
+        "website": {
+          "url": "https://www.merekimusic.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/10/mereki-la-maroquinerie-paris-october.html",
+            "https://www.youtube.com/watch?v=-H9OLzN5R3s",
+            "https://mereki.bandcamp.com/album/buttercup",
+            "https://www.merekimusic.com/lyrics-credits",
+            "Collaborator Dhani Harrison official artist channel identifies Mereki Beach guest vocals; own album credits link exact website and Instagram."
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/mereki/",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/10/mereki-la-maroquinerie-paris-october.html",
+            "https://www.youtube.com/watch?v=-H9OLzN5R3s",
+            "https://mereki.bandcamp.com/album/buttercup",
+            "https://www.merekimusic.com/lyrics-credits",
+            "Collaborator Dhani Harrison official artist channel identifies Mereki Beach guest vocals; own album credits link exact website and Instagram."
+          ]
+        }
+      }
+    },
+    "sandra-nkake": {
+      "name": "Sandra Nkaké",
+      "links": {
+        "website": {
+          "url": "https://sandrankake.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2017/06/sandra-nkake-la-maroquinerie-paris-june.html",
+            "https://www.parisbouge.com/events/180092",
+            "https://africultures.com/personnes/?no=5875",
+            "https://sandrankake.com/",
+            "Exact 2017 La Maroquinerie bill corroborated by event listing; Africultures artist profile confirms Cameroon-born Paris-based soul/jazz artist and exact official domain."
+          ]
+        }
+      }
+    },
+    "rozedale": {
+      "name": "Rozedale",
+      "links": {
+        "instagram": {
+          "url": "https://www.instagram.com/rozedale_/",
+          "evidence": [
+            "https://www.electriceyerock.com/2021/11/rozedale-new-morning-paris-november.html",
+            "https://rozedale.com/",
+            "https://musiquesactuelles.net/repertoire/rozedale/",
+            "https://www.youtube.com/watch?v=ZM6eVB9yy5Q",
+            "Exact founders Amandyn Roses and Charlie Fabert corroborated by regional music federation and official video credits. Official site currently being rebuilt and directly links Instagram and YouTube, so use those active profile targets rather than placeholder."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@Rozedale",
+          "evidence": [
+            "https://www.electriceyerock.com/2021/11/rozedale-new-morning-paris-november.html",
+            "https://rozedale.com/",
+            "https://musiquesactuelles.net/repertoire/rozedale/",
+            "https://www.youtube.com/watch?v=ZM6eVB9yy5Q",
+            "Exact founders Amandyn Roses and Charlie Fabert corroborated by regional music federation and official video credits. Official site currently being rebuilt and directly links Instagram and YouTube, so use those active profile targets rather than placeholder."
+          ]
+        }
+      }
+    },
+    "the-blackbyrds": {
+      "name": "The Blackbyrds",
+      "links": {
+        "website": {
+          "url": "https://www.blackbyrdsmusic.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/07/the-blackbyrds-new-morning-paris-july.html",
+            "https://www.blackbyrdsmusic.com/about",
+            "https://uaagency.com/news/the-blackbyrds-sign-exclusively-with-universal-attractions-agency/",
+            "https://www.laphil.com/people/keith-killgo-and-joe-hall-original-members-of-the-blackbyrds",
+            "Electric Eye names Donald Byrd, Keith Killgo, Joe Hall and Happy Music/Rock Creek Park; official artist site, agency and LA Philharmonic corroborate exact history and member identities."
+          ]
+        }
+      }
+    },
+    "the-mastersons": {
+      "name": "The Mastersons",
+      "links": {
+        "website": {
+          "url": "https://www.themastersonsmusic.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2018/07/the-mastersons-trabendo-paris-july-2nd.html",
+            "https://www.themastersonsmusic.com/about",
+            "https://www.redhouserecords.com/artists/mastersons/",
+            "Exact duo Chris Masterson and Eleanor Whitmore and shared Steve Earle Dukes membership corroborated by artist official site and label."
+          ]
+        }
+      }
+    },
+    "veronica-swift": {
+      "name": "Veronica Swift",
+      "links": {
+        "website": {
+          "url": "https://veronicaswift.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/07/veronica-swift-new-morning-paris-july.html",
+            "https://veronicaswift.bandcamp.com/album/veronica-swift?from=discover_page",
+            "Artist-specific album credits confirm Brian Viglione collaboration, named and described in Electric Eye review, consistent with varied jazz/blues repertoire and theatrical performance."
+          ]
+        }
+      }
+    },
+    "glenn-hughes": {
+      "name": "Glenn Hughes",
+      "links": {
+        "website": {
+          "url": "https://www.glennhughes.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2018/11/glenn-hughes-elysee-montmartre-paris.html",
+            "https://www.glennhughes.com/tourography/classicdeeppurplelive.html",
+            "https://www.glennhughes.com/",
+            "Exact artist primary-subject review names release/repertoire: Mistreated, Gettin’ Tighter, Highway Star. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: 78692212-af57-402a-a291-3938ca356500.",
+            "Official tour archive explicitly lists the same November 6, 2018 Elysee-Montmartre concert, including the overlapping repertoire; this is performer identity, not authorship of the Deep Purple songs."
+          ]
+        }
+      }
+    },
+    "tommy-emmanuel": {
+      "name": "Tommy Emmanuel",
+      "links": {
+        "website": {
+          "url": "https://tommyemmanuel.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/01/tommy-emmanuel-olympia-paris-january.html",
+            "https://shop.tommyemmanuel.com/products/autographed-endless-road-20th-anniversary-vinyl",
+            "https://tommyemmanuel.com/",
+            "Exact artist primary-subject review names release/repertoire: Today Is Mine, Over The Rainbow. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: 50c629c6-6f22-4bf9-a3c2-f2855e6704be."
+          ]
+        }
+      }
+    },
+    "simply-red": {
+      "name": "Simply Red",
+      "links": {
+        "website": {
+          "url": "https://www.simplyred.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/11/simply-red-le-zenith-paris-november-6th.html",
+            "https://store.simplyred.com/product/greatest-hits-25-track-double",
+            "https://www.simplyred.com/",
+            "Exact artist primary-subject review names release/repertoire: If You Don't Know Me By Now, Fairground. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: a9100753-f539-43cf-bcc9-579566fb512e."
+          ]
+        }
+      }
+    },
+    "massive-wagons": {
+      "name": "Massive Wagons",
+      "links": {
+        "website": {
+          "url": "https://www.massivewagons.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/massive-wagons-backstage-by-mill-paris.html",
+            "https://www.massivewagons.com/product-page/earth-to-grace-cd-the-new-album-2024",
+            "https://www.massivewagons.com/",
+            "Exact artist primary-subject review names release/repertoire: Earth To Grace. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: ea9bca7c-af82-4009-b438-2dbdae78466c."
+          ]
+        }
+      }
+    },
+    "audrey-hobert": {
+      "name": "Audrey Hobert",
+      "links": {
+        "website": {
+          "url": "https://audreyhobert.net/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/03/audrey-hobert-le-trianon-paris-march.html",
+            "https://shop.audreyhobert.net/products/audrey-hobert-who-s-the-clown-cd",
+            "https://audreyhobert.net/",
+            "https://www.youtube.com/channel/UCJ-22_ov_x3r-Q0OhWNUy_g",
+            "Exact release named in sole-primary-subject Electric Eye article: Who's the Clown. Artist-controlled official site and independent release/artist source corroborate same identity."
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/audreyhobert/",
+          "evidence": [
+            "https://audreyhobert.net/",
+            "https://shop.audreyhobert.net/products/audrey-hobert-who-s-the-clown-cd",
+            "Official Sony-hosted artist site explicitly links this Instagram handle."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCJ-22_ov_x3r-Q0OhWNUy_g",
+          "evidence": [
+            "https://audreyhobert.net/",
+            "https://shop.audreyhobert.net/products/audrey-hobert-who-s-the-clown-cd",
+            "Official Artist Channel itself identifies exact album Who’s the Clown, and official site directly links its @audreyhobert handle."
+          ]
+        }
+      }
+    },
+    "joey-valence-brae": {
+      "name": "Joey Valence & Brae",
+      "links": {
+        "website": {
+          "url": "https://www.jvbsucks.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/joey-valence-brae-bataclan-paris-may.html",
+            "https://www.sonymusic.ca/press_release/joey-valence-brae-release-new-album-hyperyouth",
+            "https://www.jvbsucks.com/",
+            "Exact artist primary-subject review names release/repertoire: HYPERYOUTH. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: 93a4d03b-4f0e-42da-ae0b-a62876e46071."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCby-lf41M60E1YjSFhZlYlQ",
+          "evidence": [
+            "https://www.sonymusic.ca/press_release/joey-valence-brae-release-new-album-hyperyouth",
+            "https://www.jvbsucks.com/",
+            "https://www.youtube.com/channel/UCby-lf41M60E1YjSFhZlYlQ",
+            "Official Artist Channel confirms exact album/tour HYPERYOUTH, with the same artist name and a link to their official site; exact channel ID also in independent typed CC0 audit."
+          ]
+        }
+      }
+    },
+    "new-years-day": {
+      "name": "New Years Day",
+      "links": {
+        "website": {
+          "url": "https://nydrock.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/01/new-years-day-les-etoiles-paris-january.html",
+            "https://nydrock.com/",
+            "Exact artist primary-subject review names release/repertoire: Half Black Heart. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: e5648c4a-f07c-48a8-9b58-32ac5ff092e5."
+          ]
+        }
+      }
+    },
+    "ned-evett": {
+      "name": "Ned Evett",
+      "links": {
+        "website": {
+          "url": "https://www.nedevett.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/06/ned-evett-palais-des-congres-paris-june.html",
+            "https://www.nedevett.com/bio/",
+            "https://www.nedevett.com/",
+            "Exact two album titles from sole-primary-subject review are independently confirmed on official bio, which also confirms fretless glass guitar style and Satch/Vai tour context."
+          ]
+        }
+      }
+    },
+    "foals": {
+      "name": "Foals",
+      "links": {
+        "website": {
+          "url": "https://www.foals.co.uk/",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/03/album-review-foals-part-1-everything.html",
+            "https://www.foals.co.uk/news/everything-not-saved-will-be-lost-part-1-26171",
+            "https://www.foals.co.uk/",
+            "Exact artist primary-subject review names release/repertoire: Everything Not Saved Will Be Lost. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: 6a65d878-fcd0-42cf-aff9-ca1d636a8bcc."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/Foals",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q728958",
+            "https://www.electriceyerock.com/2019/03/album-review-foals-part-1-everything.html",
+            "https://www.wikidata.org/wiki/Q60787967 (exact album/EP label or alias; sole P175 performer)"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/foals",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q728958",
+            "https://www.electriceyerock.com/2019/03/album-review-foals-part-1-everything.html",
+            "https://www.wikidata.org/wiki/Q60787967 (exact album/EP label or alias; sole P175 performer)"
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/192738057",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q728958",
+            "https://www.electriceyerock.com/2019/03/album-review-foals-part-1-everything.html",
+            "https://www.wikidata.org/wiki/Q60787967 (exact album/EP label or alias; sole P175 performer)"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCnnumwiwZd1JWZWpiyqF0gQ",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q728958",
+            "https://www.electriceyerock.com/2019/03/album-review-foals-part-1-everything.html",
+            "https://www.wikidata.org/wiki/Q60787967 (exact album/EP label or alias; sole P175 performer)"
+          ]
+        }
+      }
+    },
+    "rammstein": {
+      "name": "Rammstein",
+      "links": {
+        "website": {
+          "url": "https://www.rammstein.de/",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/05/album-review-rammstein-rammstein.html",
+            "https://www.rammstein.de/de/history/rammstein-albumnummer7/",
+            "https://www.rammstein.de/",
+            "Exact artist primary-subject review names release/repertoire: Ausländer, Deutschland, Zeig Dich. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: b2d122f9-eadb-4930-a196-8f221eeb0c66."
+          ]
+        }
+      }
+    },
+    "iggy-pop": {
+      "name": "Iggy Pop",
+      "links": {
+        "website": {
+          "url": "https://iggypop.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2016/05/iggy-pop-grand-rex-paris-may-15th-2016.html",
+            "https://www.nastylittleman.com/2016/01/27/iggy-pop-post-pop-depression-tour/",
+            "https://iggypop.com/",
+            "Exact artist primary-subject review names release/repertoire: The Idiot, Gardenia. Artist-controlled official site confirms this repertoire. CC0 typed official-homepage audit independently identifies same site and artist: f37b3f31-b1f8-4b88-8cb5-b34f709b17d7."
+          ]
+        }
+      }
+    },
+    "tarja-turunen": {
+      "name": "Tarja Turunen",
+      "links": {
+        "website": {
+          "url": "https://tarjaturunen.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/02/tarja-turunen-la-cigale-paris-february.html",
+            "https://tarjaturunen.com/",
+            "https://tarjaturunen.com/albums-in-the-raw/",
+            "Primary authored article and artist-controlled official website identify the same named artist by exact repertoire: In The Raw. No MBID asserted."
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/264641364",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/02/tarja-turunen-la-cigale-paris-february.html",
+            "Exact In The Raw album, solo identity of former Nightwish vocalist, corroborated by official artist discography and Apple catalogue.",
+            "https://tarjaturunen.com/albums-in-the-raw/",
+            "https://music.apple.com/us/artist/tarja/264641364"
+          ]
+        }
+      }
+    },
+    "accept": {
+      "name": "Accept",
+      "links": {
+        "website": {
+          "url": "https://www.acceptworldwide.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q25507",
+            "Exact existing Wikidata P856 official website claim: http://www.acceptworldwide.com/",
+            "https://www.acceptworldwide.com/",
+            "Public web verification on 2027-01-01: Accept homepage shows band members, tour dates and Teutonic Titans anniversary album; crawled today"
+          ]
+        }
+      }
+    },
+    "alter-bridge": {
+      "name": "Alter Bridge",
+      "links": {
+        "website": {
+          "url": "https://alterbridge.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q335036",
+            "Exact existing Wikidata P856 official website claim: http://www.alterbridge.com",
+            "https://alterbridge.com/",
+            "Public web verification on 2027-01-01: Official Alter Bridge page features self-titled 2026 album, releases and tour; crawled 3 days ago"
+          ]
+        }
+      }
+    },
+    "anneke-van-giersbergen": {
+      "name": "Anneke Van Giersbergen",
+      "links": {
+        "website": {
+          "url": "https://www.annekevangiersbergen.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q234019",
+            "Exact existing Wikidata P856 official website claim: http://www.annekevangiersbergen.com",
+            "https://www.annekevangiersbergen.com/",
+            "Public web verification on 2027-01-01: Official site biography and La Mort EP; crawled today"
+          ]
+        }
+      }
+    },
+    "anthrax": {
+      "name": "Anthrax",
+      "links": {
+        "website": {
+          "url": "https://www.anthrax.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q109871",
+            "Exact existing Wikidata P856 official website claim: http://www.anthrax.com",
+            "https://www.anthrax.com/",
+            "Public web verification on 2027-01-01: Anthrax homepage advertises Cursum Perficio and official newsletter; crawled today; both existing P856 claims use the same domain"
+          ]
+        }
+      }
+    },
+    "backyard-babies": {
+      "name": "Backyard Babies",
+      "links": {
+        "website": {
+          "url": "https://backyardbabies.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q798573",
+            "Exact existing Wikidata P856 official website claim: http://www.backyardbabies.com/",
+            "https://backyardbabies.com/",
+            "Public web verification on 2027-01-01: HTTPS homepage and recently crawled discography page identify the band and Total 13; see https://backyardbabies.com/records/"
+          ]
+        }
+      }
+    },
+    "billy-idol": {
+      "name": "Billy Idol",
+      "links": {
+        "website": {
+          "url": "https://billyidol.net/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q73437",
+            "Exact existing Wikidata P856 official website claim: http://billyidol.net",
+            "https://billyidol.net/",
+            "Public web verification on 2027-01-01: Billy Idol official news, Dream Into It, and 2027 tour; crawled today"
+          ]
+        }
+      }
+    },
+    "blackberry-smoke": {
+      "name": "Blackberry Smoke",
+      "links": {
+        "website": {
+          "url": "https://www.blackberrysmoke.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q4035173",
+            "Exact existing Wikidata P856 official website claim: http://blackberrysmoke.com",
+            "https://www.blackberrysmoke.com/",
+            "Public web verification on 2027-01-01: Official Blackberry Smoke website and Rattle Ramble and Roll; crawled yesterday"
+          ]
+        }
+      }
+    },
+    "blue-oyster-cult": {
+      "name": "Blue Öyster Cult",
+      "links": {
+        "website": {
+          "url": "https://www.blueoystercult.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q331016",
+            "Exact existing Wikidata P856 official website claim: http://www.blueoystercult.com",
+            "https://www.blueoystercult.com/",
+            "Public web verification on 2027-01-01: Official Blue Öyster Cult site with 2027 shows, recent news and 50th anniversary live album; crawled today"
+          ]
+        }
+      }
+    },
+    "cage-the-elephant": {
+      "name": "Cage The Elephant",
+      "links": {
+        "website": {
+          "url": "https://www.cagetheelephant.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q68061",
+            "Exact existing Wikidata P856 official website claim: http://www.cagetheelephant.com/",
+            "https://www.cagetheelephant.com/",
+            "Public web verification on 2027-01-01: Official site promotes Dying In Reverse and 2027 album release; crawled today"
+          ]
+        }
+      }
+    },
+    "cymande": {
+      "name": "Cymande",
+      "links": {
+        "website": {
+          "url": "https://cymandeofficial.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q3008703",
+            "Exact existing Wikidata P856 official website claim: http://cymandeofficial.com/",
+            "https://cymandeofficial.com/",
+            "Public web verification on 2027-01-01: Cymande website features Renascence and Getting It Back documentary; crawled yesterday"
+          ]
+        }
+      }
+    },
+    "exhorder": {
+      "name": "Exhorder",
+      "links": {
+        "website": {
+          "url": "https://www.exhorder.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1383759",
+            "Exact existing Wikidata P856 official website claim: http://www.exhorder.com/",
+            "https://www.exhorder.com/",
+            "Public web verification on 2027-01-01: Exhorder site with Kyle Thomas and Jason Viebrooks biographies and Slaughter in the Vatican demo; crawled 5 days ago"
+          ]
+        }
+      }
+    },
+    "liv-kristine": {
+      "name": "Liv Kristine",
+      "links": {
+        "website": {
+          "url": "https://livkristine.net/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q236103",
+            "Exact existing Wikidata P856 official website claim: http://www.livkristine.net/",
+            "https://livkristine.net/",
+            "Public web verification on 2027-01-01: Official Liv Kristine page has artist biography, personal recording news, Amor Vincit Omnia; crawled today"
+          ]
+        }
+      }
+    },
+    "lloyd-cole": {
+      "name": "Lloyd Cole",
+      "links": {
+        "website": {
+          "url": "https://www.lloydcole.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1370493",
+            "Exact existing Wikidata P856 official website claim: http://www.lloydcole.com",
+            "https://www.lloydcole.com/",
+            "Public web verification on 2027-01-01: Lloyd Cole site promotes On Pain and Guesswork and upcoming dates; crawled today"
+          ]
+        }
+      }
+    },
+    "lynyrd-skynyrd": {
+      "name": "Lynyrd Skynyrd",
+      "links": {
+        "website": {
+          "url": "https://lynyrdskynyrd.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q158462",
+            "Exact existing Wikidata P856 official website claim: http://www.lynyrdskynyrd.com/",
+            "https://lynyrdskynyrd.com/",
+            "Public web verification on 2027-01-01: Official Lynyrd Skynyrd site documents band members, discography and live dates; crawled today"
+          ]
+        }
+      }
+    },
+    "melanie-c": {
+      "name": "Melanie C",
+      "links": {
+        "website": {
+          "url": "https://melaniec.net/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q151830",
+            "Exact existing Wikidata P856 official website claim: http://www.melaniec.net",
+            "https://melaniec.net/",
+            "Public web verification on 2027-01-01: Melanie C site features world tour and Sweat album; crawled 5 days ago"
+          ]
+        }
+      }
+    },
+    "mr-big": {
+      "name": "Mr. Big",
+      "links": {
+        "website": {
+          "url": "https://www.mrbigsite.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q822802",
+            "Exact existing Wikidata P856 official website claim: http://www.mrbigsite.com/",
+            "https://www.mrbigsite.com/",
+            "Public web verification on 2027-01-01: Mr. Big official site advertises Hey Man anniversary and videos; crawled today"
+          ]
+        }
+      }
+    },
+    "patrick-rondat": {
+      "name": "Patrick Rondat",
+      "links": {
+        "website": {
+          "url": "https://www.rondat.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q635330",
+            "Exact existing Wikidata P856 official website claim: http://www.rondat.com/",
+            "https://www.rondat.com/",
+            "Public web verification on 2027-01-01: French/English official Patrick Rondat site promotes Escape from Shadows; crawled 5 days ago"
+          ]
+        }
+      }
+    },
+    "royal-blood": {
+      "name": "Royal Blood",
+      "links": {
+        "website": {
+          "url": "https://royalbloodband.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q16632343",
+            "Exact existing Wikidata P856 official website claim: http://www.royalbloodband.com/",
+            "https://royalbloodband.com/",
+            "Public web verification on 2027-01-01: Royal Blood site advertises Dead Company and 2027 European dates; crawled today"
+          ]
+        }
+      }
+    },
+    "suede": {
+      "name": "Suede",
+      "links": {
+        "website": {
+          "url": "https://www.suede.co.uk/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q826255",
+            "Exact existing Wikidata P856 official website claim: http://www.suede.co.uk/",
+            "https://www.suede.co.uk/",
+            "Public web verification on 2027-01-01: Suede official site features Night Thoughts anniversary editions; crawled today"
+          ]
+        }
+      }
+    },
+    "the-waterboys": {
+      "name": "The Waterboys",
+      "links": {
+        "website": {
+          "url": "https://www.mikescottwaterboys.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1422720",
+            "Exact existing Wikidata P856 official website claim: http://www.mikescottwaterboys.com",
+            "https://www.mikescottwaterboys.com/",
+            "Public web verification on 2027-01-01: Official Waterboys site includes band discography and December 2026 news; crawled today"
+          ]
+        }
+      }
+    },
+    "these-new-puritans": {
+      "name": "These New Puritans",
+      "links": {
+        "website": {
+          "url": "https://www.thesenewpuritans.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1286899",
+            "Exact existing Wikidata P856 official website claim: http://www.thesenewpuritans.com/",
+            "https://www.thesenewpuritans.com/",
+            "Public web verification on 2027-01-01: These New Puritans official site presents Crooked Wing; crawled 2 days ago"
+          ]
+        }
+      }
+    },
+    "tony-iommi": {
+      "name": "Tony Iommi",
+      "links": {
+        "website": {
+          "url": "https://www.iommi.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q202733",
+            "Exact existing Wikidata P856 official website claim: http://www.iommi.com/",
+            "https://www.iommi.com/",
+            "Public web verification on 2027-01-01: Tony Iommi official site features From the Dark and biography; crawled today"
+          ]
+        }
+      }
+    },
+    "whitesnake": {
+      "name": "Whitesnake",
+      "links": {
+        "website": {
+          "url": "https://whitesnake.com/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q189965",
+            "Exact existing Wikidata P856 official website claim: http://www.whitesnake.com",
+            "https://whitesnake.com/",
+            "Public web verification on 2027-01-01: Whitesnake official site features new archival releases and band news; crawled today"
+          ]
+        }
+      }
+    },
+    "marvin-gaye": {
+      "name": "Marvin Gaye",
+      "links": {
+        "website": {
+          "url": "https://www.marvingaye.net/",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q189758",
+            "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+            "https://www.wikidata.org/wiki/Q65120452 (exact album/EP label or alias; sole P175 performer)"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/MarvinGaye",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q189758",
+            "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+            "https://www.wikidata.org/wiki/Q65120452 (exact album/EP label or alias; sole P175 performer)"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/officialmarvingayemusic",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q189758",
+            "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+            "https://www.wikidata.org/wiki/Q65120452 (exact album/EP label or alias; sole P175 performer)"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCV0Arhg2bZuyL6CutipMduw",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q189758",
+            "https://www.electriceyerock.com/2019/03/album-review-marvin-gaye-youre-man.html",
+            "https://www.wikidata.org/wiki/Q65120452 (exact album/EP label or alias; sole P175 performer)"
+          ]
+        }
+      }
+    },
+    "a-place-to-bury-strangers": {
+      "name": "A Place To Bury Strangers",
+      "links": {
+        "website": {
+          "url": "https://www.aplacetoburystrangers.com",
+          "evidence": [
+            "https://www.discogs.com/artist/875613",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/99fe4613-84ec-4f48-bb4f-f036880ed2ac",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.aplacetoburystrangers.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "alicia-witt": {
+      "name": "Alicia Witt",
+      "links": {
+        "website": {
+          "url": "https://www.aliciawittmusic.com",
+          "evidence": [
+            "https://www.discogs.com/artist/959292",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/61cc8cd3-aa05-4c12-b46e-9b4cc51ed98d",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.aliciawittmusic.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "beach-fossils": {
+      "name": "Beach Fossils",
+      "links": {
+        "website": {
+          "url": "https://www.beachfossils.com",
+          "evidence": [
+            "https://www.discogs.com/artist/1720433",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/3df3818e-7984-4c62-bee3-81f95f8c6651",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.beachfossils.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "bernard-allison": {
+      "name": "Bernard Allison",
+      "links": {
+        "website": {
+          "url": "https://www.bernardallison.com",
+          "evidence": [
+            "https://www.discogs.com/artist/731724",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/15bbb97f-918f-4aac-bd78-cd9f007e1558",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.bernardallison.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "blues-pills": {
+      "name": "Blues Pills",
+      "links": {
+        "website": {
+          "url": "https://bluespills.com/",
+          "evidence": [
+            "https://www.discogs.com/artist/2784336",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/5f982ce1-ede9-4949-b0b4-e65dcfae787e",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://bluespills.com/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "breaking-benjamin": {
+      "name": "Breaking Benjamin",
+      "links": {
+        "website": {
+          "url": "https://www.breakingbenjamin.com",
+          "evidence": [
+            "https://www.discogs.com/artist/397701",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/854a1807-025b-42a8-ba8c-2a39717f1d25",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.breakingbenjamin.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCJhe07czqzg4UzpjvQWkmMQ",
+          "evidence": [
+            "https://www.discogs.com/artist/397701",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/854a1807-025b-42a8-ba8c-2a39717f1d25",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.breakingbenjamin.com",
+            "Official artist website directly links this exact platform profile; full Discogs dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "bywater-call": {
+      "name": "Bywater Call",
+      "links": {
+        "website": {
+          "url": "https://bywatercall.com/",
+          "evidence": [
+            "https://www.discogs.com/artist/7659876",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/89dbbb37-7991-487b-bcf3-ebe270a70d24",
+            "at least two distinct reviewed Electric Eye members in Discogs",
+            "Reviewed member: dave barnes",
+            "Reviewed member: meghan parnell",
+            "https://bywatercall.com/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/bywatercall",
+          "evidence": [
+            "https://www.discogs.com/artist/7659876",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/89dbbb37-7991-487b-bcf3-ebe270a70d24",
+            "at least two distinct reviewed Electric Eye members in Discogs",
+            "Reviewed member: dave barnes",
+            "Reviewed member: meghan parnell",
+            "https://bywatercall.com/",
+            "Official artist website directly links this exact platform profile; full Discogs dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "charley-crockett": {
+      "name": "Charley Crockett",
+      "links": {
+        "website": {
+          "url": "https://www.charleycrockett.com",
+          "evidence": [
+            "https://www.discogs.com/artist/5656013",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/cf391be8-a609-4fcf-8de1-0eff6b639ae5",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.charleycrockett.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "cocorosie": {
+      "name": "CocoRosie",
+      "links": {
+        "website": {
+          "url": "https://www.cocorosiemusic.com",
+          "evidence": [
+            "https://www.discogs.com/artist/204103",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/e162b2eb-6a42-4240-8c1b-c94d9a0acb73",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.cocorosiemusic.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "corrosion-of-conformity": {
+      "name": "Corrosion of Conformity",
+      "links": {
+        "website": {
+          "url": "https://coc.com/",
+          "evidence": [
+            "https://www.discogs.com/artist/46844",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/0f6e80ef-1972-4dee-8896-dc9955f1beeb",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "at least two distinct reviewed Electric Eye members in Discogs",
+            "Reviewed member: pepper keenan",
+            "Reviewed member: woody weatherman",
+            "https://coc.com/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "danko-jones": {
+      "name": "Danko Jones",
+      "links": {
+        "website": {
+          "url": "https://www.dankojones.com",
+          "evidence": [
+            "https://www.discogs.com/artist/291521",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/ab4721e4-bc37-4bd2-be8c-8f1550152ad6",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.dankojones.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "delta-goodrem": {
+      "name": "Delta Goodrem",
+      "links": {
+        "website": {
+          "url": "https://deltagoodrem.com/",
+          "evidence": [
+            "https://www.discogs.com/artist/307939",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/8c5755b4-2de6-4158-bca9-e354cbf07437",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://deltagoodrem.com/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "dewolff": {
+      "name": "Dewolff",
+      "links": {
+        "website": {
+          "url": "https://www.dewolff.nu",
+          "evidence": [
+            "https://www.discogs.com/artist/1391845",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/99b74d28-9a6f-4b9c-b60d-55a39caf186e",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.dewolff.nu",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/dewolfficial",
+          "evidence": [
+            "https://www.discogs.com/artist/1391845",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/99b74d28-9a6f-4b9c-b60d-55a39caf186e",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.dewolff.nu",
+            "Official artist website directly links this exact platform profile; full Discogs dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "dinosaur-jr": {
+      "name": "Dinosaur Jr.",
+      "links": {
+        "website": {
+          "url": "https://www.dinosaurjr.com",
+          "evidence": [
+            "https://www.discogs.com/artist/55965",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/77c167d2-4965-4421-830a-9815e4956475",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "at least two distinct reviewed Electric Eye members in Discogs",
+            "Reviewed member: j mascis",
+            "Reviewed member: lou barlow",
+            "https://www.dinosaurjr.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "down": {
+      "name": "Down",
+      "links": {
+        "website": {
+          "url": "https://down-nola.com/",
+          "evidence": [
+            "https://www.discogs.com/artist/351418",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/4c01333f-e8e8-43bd-9923-8de83ef6f63d",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://down-nola.com/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "edge-of-paradise": {
+      "name": "Edge of Paradise",
+      "links": {
+        "website": {
+          "url": "https://www.edgeofparadiseband.com",
+          "evidence": [
+            "https://www.discogs.com/artist/4585760",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/6b851503-f82c-44e2-9713-9cc3e4c520c1",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.edgeofparadiseband.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "fishbone": {
+      "name": "Fishbone",
+      "links": {
+        "website": {
+          "url": "https://fishbone.net",
+          "evidence": [
+            "https://www.discogs.com/artist/121386",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/9f3764c0-c9f4-4e20-b7a8-9993124fb1b2",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: angelo moore",
+            "https://fishbone.net",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "fleshgod-apocalypse": {
+      "name": "Fleshgod Apocalypse",
+      "links": {
+        "website": {
+          "url": "https://www.fleshgodapocalypse.com",
+          "evidence": [
+            "https://www.discogs.com/artist/1955063",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/48cb4248-889d-45ed-8462-acb29c002a8d",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.fleshgodapocalypse.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "floor-jansen": {
+      "name": "Floor Jansen",
+      "links": {
+        "facebook": {
+          "url": "https://www.facebook.com/floorjansen.singer",
+          "evidence": [
+            "https://www.discogs.com/artist/309347",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/1dc9f1ab-3748-46c5-ac64-4a1311680da5",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "exact verified artist website in Discogs",
+            "https://www.floorjansen.com/",
+            "Official artist website directly links this exact platform profile; full Discogs dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "forbidden": {
+      "name": "Forbidden",
+      "links": {
+        "website": {
+          "url": "https://www.forbiddenreborn.com",
+          "evidence": [
+            "https://www.discogs.com/artist/278336",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/e7df158d-1895-400d-919e-dc0a93e13c16",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.forbiddenreborn.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "gogol-bordello": {
+      "name": "Gogol Bordello",
+      "links": {
+        "website": {
+          "url": "https://www.gogolbordello.com",
+          "evidence": [
+            "https://www.discogs.com/artist/192610",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/f47fc54d-b334-4321-8218-00c5b11d4dd1",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: eugene hütz",
+            "https://www.gogolbordello.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "helloween": {
+      "name": "Helloween",
+      "links": {
+        "website": {
+          "url": "https://www.helloween.org",
+          "evidence": [
+            "https://www.discogs.com/artist/252425",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/765774a0-2060-469b-8b7d-612eea48579b",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: kai hansen",
+            "https://www.helloween.org",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "infected-rain": {
+      "name": "Infected Rain",
+      "links": {
+        "website": {
+          "url": "https://www.infectedrain.com",
+          "evidence": [
+            "https://www.discogs.com/artist/3371903",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/901c5926-43be-4f16-9fdf-87953ae8d1ac",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.infectedrain.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "jason-isbell": {
+      "name": "Jason Isbell",
+      "links": {
+        "website": {
+          "url": "https://www.jasonisbell.com",
+          "evidence": [
+            "https://www.discogs.com/artist/929782",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/4c501a41-5f23-41c9-a36a-5b86e894e08d",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.jasonisbell.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "jonny-lang": {
+      "name": "Jonny Lang",
+      "links": {
+        "website": {
+          "url": "https://jonnylang.com",
+          "evidence": [
+            "https://www.discogs.com/artist/343201",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/6a60adeb-c68a-4efd-b16f-04da75a866a5",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://jonnylang.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "keith-richards": {
+      "name": "Keith Richards",
+      "links": {
+        "website": {
+          "url": "https://www.keithrichards.com",
+          "evidence": [
+            "https://www.discogs.com/artist/166570",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/f0ed72a3-ae8f-4cf7-b51d-2696a2330230",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.keithrichards.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "larkin-poe": {
+      "name": "Larkin Poe",
+      "links": {
+        "instagram": {
+          "url": "https://www.instagram.com/larkinpoe",
+          "evidence": [
+            "https://www.discogs.com/artist/2487986",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/ec5436c4-c44a-47f5-a640-da8d376a3871",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "exact verified artist website in Discogs",
+            "https://www.larkinpoe.com/",
+            "Official artist website directly links this exact platform profile; full Discogs dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "marduk": {
+      "name": "Marduk",
+      "links": {
+        "website": {
+          "url": "https://marduk.nu",
+          "evidence": [
+            "https://www.discogs.com/artist/263791",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/b7dc7c76-53f1-49ac-8dc2-d469ed7f8e65",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://marduk.nu",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "mayhem": {
+      "name": "Mayhem",
+      "links": {
+        "website": {
+          "url": "https://www.thetruemayhem.com",
+          "evidence": [
+            "https://www.discogs.com/artist/14092",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/c5f9e699-7b0d-4030-86dd-7acc8250d147",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: attila csihar",
+            "https://www.thetruemayhem.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "monolord": {
+      "name": "Monolord",
+      "links": {
+        "website": {
+          "url": "https://monolord.com",
+          "evidence": [
+            "https://www.discogs.com/artist/3766706",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/043225b4-3c61-4aea-8644-9065306d3499",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://monolord.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "monty-alexander": {
+      "name": "Monty Alexander",
+      "links": {
+        "website": {
+          "url": "https://www.montyalexander.com",
+          "evidence": [
+            "https://www.discogs.com/artist/44130",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/7c1f9644-46dc-47fa-b4a7-a7a9cc8a2a8f",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.montyalexander.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "public-image-ltd": {
+      "name": "Public Image Ltd.",
+      "links": {
+        "website": {
+          "url": "https://pilofficial.com/",
+          "evidence": [
+            "https://www.discogs.com/artist/66302",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/68950696-ee9a-49b2-a8c2-d1d6c19355cc",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "at least two distinct reviewed Electric Eye members in Discogs",
+            "Reviewed member: john lydon",
+            "Reviewed member: john mcgeoch",
+            "https://pilofficial.com/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "rival-sons": {
+      "name": "Rival Sons",
+      "links": {
+        "website": {
+          "url": "https://www.rivalsons.com",
+          "evidence": [
+            "https://www.discogs.com/artist/2051286",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/2aff9c10-2145-4851-a656-898aeb434ad5",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.rivalsons.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "saint-agnes": {
+      "name": "Saint Agnes",
+      "links": {
+        "website": {
+          "url": "https://www.wearesaintagnes.com/",
+          "evidence": [
+            "https://www.discogs.com/artist/4917533",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/26d09032-2c33-4656-92bc-1e855f3e7d89",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.wearesaintagnes.com/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "saint-vitus": {
+      "name": "Saint Vitus",
+      "links": {
+        "website": {
+          "url": "https://www.saintvitusband.com",
+          "evidence": [
+            "https://www.discogs.com/artist/315014",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/707d26d5-51ee-42b2-9bc4-19884689d51c",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.saintvitusband.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "social-distortion": {
+      "name": "Social Distortion",
+      "links": {
+        "website": {
+          "url": "https://www.socialdistortion.com",
+          "evidence": [
+            "https://www.discogs.com/artist/255058",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/e1e05cce-3922-44e1-8f20-015abe5e309d",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: mike ness",
+            "https://www.socialdistortion.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "songhoy-blues": {
+      "name": "Songhoy Blues",
+      "links": {
+        "website": {
+          "url": "https://songhoyblues.com",
+          "evidence": [
+            "https://www.discogs.com/artist/3725118",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/acc25e07-3392-437a-b409-ed73b47f3d59",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://songhoyblues.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "sonny-landreth": {
+      "name": "Sonny Landreth",
+      "links": {
+        "website": {
+          "url": "https://www.sonnylandreth.com",
+          "evidence": [
+            "https://www.discogs.com/artist/255428",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/5ce64ed9-3015-4910-a2bb-1cd5c933de38",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.sonnylandreth.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "spiritualized": {
+      "name": "Spiritualized",
+      "links": {
+        "facebook": {
+          "url": "https://www.facebook.com/spiritualizedofficial",
+          "evidence": [
+            "https://www.discogs.com/artist/3551",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/65041e06-83d2-4987-ae52-c17a915fc82a",
+            "exact verified artist website in Discogs",
+            "Reviewed member: jason pierce",
+            "https://spiritualized.com/",
+            "Official artist website directly links this exact platform profile; full Discogs dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "stanley-clarke": {
+      "name": "Stanley Clarke",
+      "links": {
+        "website": {
+          "url": "https://stanleyclarke.com",
+          "evidence": [
+            "https://www.discogs.com/artist/87519",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/5ab6ca23-9e17-43f2-ad92-869d28bdbf11",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://stanleyclarke.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "stereophonics": {
+      "name": "Stereophonics",
+      "links": {
+        "website": {
+          "url": "https://www.stereophonics.com/",
+          "evidence": [
+            "https://www.discogs.com/artist/12640",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/0bfba3d3-6a04-4779-bb0a-df07df5b0558",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: kelly jones",
+            "https://www.stereophonics.com/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "tesla": {
+      "name": "Tesla",
+      "links": {
+        "website": {
+          "url": "https://teslatheband.com/",
+          "evidence": [
+            "https://www.discogs.com/artist/255359",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/eeacb319-8d4c-48e0-80a0-944e71c375bf",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://teslatheband.com/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-69-eyes": {
+      "name": "The 69 Eyes",
+      "links": {
+        "website": {
+          "url": "https://69eyes.com/",
+          "evidence": [
+            "https://www.discogs.com/artist/177625",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/ba1384a7-8b0e-4ea6-bf0c-f1ec17a06d14",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://69eyes.com/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-damned": {
+      "name": "The Damned",
+      "links": {
+        "website": {
+          "url": "https://www.officialdamned.com",
+          "evidence": [
+            "https://www.discogs.com/artist/152965",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/77d21c13-846f-4f48-9546-873949eff6ae",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: dave vanian",
+            "https://www.officialdamned.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-darkness": {
+      "name": "The Darkness",
+      "links": {
+        "website": {
+          "url": "https://www.thedarknesslive.com/",
+          "evidence": [
+            "https://www.discogs.com/artist/154624",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/81df2271-03a1-46a3-bb30-cce187235312",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: justin hawkins",
+            "https://www.thedarknesslive.com/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-datsuns": {
+      "name": "The Datsuns",
+      "links": {
+        "website": {
+          "url": "https://www.thedatsuns.com",
+          "evidence": [
+            "https://www.discogs.com/artist/64681",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/7a5bcae1-45e5-495b-9f5b-254987b364bf",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.thedatsuns.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-dead-daisies": {
+      "name": "The Dead Daisies",
+      "links": {
+        "website": {
+          "url": "https://thedeaddaisies.com",
+          "evidence": [
+            "https://www.discogs.com/artist/3543811",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/e935d070-004d-405a-8b9d-1d9e51590b55",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://thedeaddaisies.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-dresden-dolls": {
+      "name": "The Dresden Dolls",
+      "links": {
+        "website": {
+          "url": "https://dresdendolls.com",
+          "evidence": [
+            "https://www.discogs.com/artist/220652",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/107c7983-0728-46ea-8550-77e698adf690",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "at least two distinct reviewed Electric Eye members in Discogs",
+            "Reviewed member: amanda palmer",
+            "Reviewed member: brian viglione",
+            "https://dresdendolls.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-hollywood-vampires": {
+      "name": "The Hollywood Vampires",
+      "links": {
+        "website": {
+          "url": "https://www.hollywoodvampires.com",
+          "evidence": [
+            "https://www.discogs.com/artist/2564714",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/d30a1d2b-e88d-4470-89cb-69d8c335ce3d",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "at least two distinct reviewed Electric Eye members in Discogs",
+            "Reviewed member: joe perry",
+            "Reviewed member: johnny depp",
+            "Reviewed member: tommy henriksen",
+            "https://www.hollywoodvampires.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-horrors": {
+      "name": "The Horrors",
+      "links": {
+        "website": {
+          "url": "https://www.thehorrors.co.uk",
+          "evidence": [
+            "https://www.discogs.com/artist/517333",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/00467da8-2a92-498f-8b10-a80889bcded7",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: faris badwan",
+            "https://www.thehorrors.co.uk",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-lemonheads": {
+      "name": "The Lemonheads",
+      "links": {
+        "website": {
+          "url": "https://thelemonheads.net/",
+          "evidence": [
+            "https://www.discogs.com/artist/294469",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/58a53082-a629-4ff1-a44d-7492d6f6e8fb",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: evan dando",
+            "https://thelemonheads.net/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-smashing-pumpkins": {
+      "name": "The Smashing Pumpkins",
+      "links": {
+        "website": {
+          "url": "https://www.smashingpumpkins.com",
+          "evidence": [
+            "https://www.discogs.com/artist/28970",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/ba0d6274-db14-4ef5-b28d-657ebde1a396",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "at least two distinct reviewed Electric Eye members in Discogs",
+            "Reviewed member: billy corgan",
+            "Reviewed member: james iha",
+            "Reviewed member: jimmy chamberlin",
+            "https://www.smashingpumpkins.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-subways": {
+      "name": "The Subways",
+      "links": {
+        "website": {
+          "url": "https://www.thesubways.net",
+          "evidence": [
+            "https://www.discogs.com/artist/366150",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/20e264d7-b4d5-4e49-8931-a9c67ff07f04",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.thesubways.net",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-tedeschi-trucks-band": {
+      "name": "The Tedeschi Trucks Band",
+      "links": {
+        "website": {
+          "url": "https://tedeschitrucksband.com",
+          "evidence": [
+            "https://www.discogs.com/artist/2273397",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/e33e1ccf-a3b9-4449-a66a-0091e8f55a60",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "at least two distinct reviewed Electric Eye members in Discogs",
+            "Reviewed member: derek trucks",
+            "Reviewed member: susan tedeschi",
+            "https://tedeschitrucksband.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-temperance-movement": {
+      "name": "The Temperance Movement",
+      "links": {
+        "website": {
+          "url": "https://www.thetemperancemovement.com",
+          "evidence": [
+            "https://www.discogs.com/artist/3120789",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/e4d6cb66-e184-4616-83a9-90bf192b617b",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.thetemperancemovement.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "the-wildhearts": {
+      "name": "The Wildhearts",
+      "links": {
+        "website": {
+          "url": "https://www.thewildhearts.com",
+          "evidence": [
+            "https://www.discogs.com/artist/293211",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/d0d93f12-bb1a-4053-99f7-bcf5e63cf844",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.thewildhearts.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "therapy": {
+      "name": "Therapy?",
+      "links": {
+        "website": {
+          "url": "https://therapyquestionmark.co.uk/",
+          "evidence": [
+            "https://www.discogs.com/artist/32480",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/85226286-349a-4046-8dcf-f75b32baa6b1",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: andy cairns",
+            "https://therapyquestionmark.co.uk/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "toto": {
+      "name": "Toto",
+      "links": {
+        "website": {
+          "url": "https://totoofficial.com",
+          "evidence": [
+            "https://www.discogs.com/artist/68693",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/aab5c954-cabe-432e-899e-1c4f99757327",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: steve lukather",
+            "https://totoofficial.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/totoband",
+          "evidence": [
+            "https://www.discogs.com/artist/68693",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/aab5c954-cabe-432e-899e-1c4f99757327",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "Reviewed member: steve lukather",
+            "https://totoofficial.com",
+            "Official artist website directly links this exact platform profile; full Discogs dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "trixie-whitley": {
+      "name": "Trixie Whitley",
+      "links": {
+        "website": {
+          "url": "https://trixiewhitley.com",
+          "evidence": [
+            "https://www.discogs.com/artist/1513059",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/9207ea60-81f9-401d-af2c-940506d19452",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://trixiewhitley.com",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "ugly-kid-joe": {
+      "name": "Ugly Kid Joe",
+      "links": {
+        "website": {
+          "url": "https://uglykidjoe.net/",
+          "evidence": [
+            "https://www.discogs.com/artist/253958",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/91f32a6b-fc11-45b6-a243-4dd90eaee781",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://uglykidjoe.net/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "vomitory": {
+      "name": "Vomitory",
+      "links": {
+        "website": {
+          "url": "https://www.vomitory.net",
+          "evidence": [
+            "https://www.discogs.com/artist/256825",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/2c037568-e91d-47c7-86e1-495107d5252a",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.vomitory.net",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "vreid": {
+      "name": "Vreid",
+      "links": {
+        "website": {
+          "url": "https://www.vreid.no",
+          "evidence": [
+            "https://www.discogs.com/artist/615065",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/cc35096c-fce2-4c1e-aa07-a223f612de67",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://www.vreid.no",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "warren-haynes": {
+      "name": "Warren Haynes",
+      "links": {
+        "website": {
+          "url": "https://warrenhaynes.net/",
+          "evidence": [
+            "https://www.discogs.com/artist/167361",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/4b3b9c7e-c32e-4e62-bbdb-d2e8aaffe66e",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://warrenhaynes.net/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "whitechapel": {
+      "name": "Whitechapel",
+      "links": {
+        "website": {
+          "url": "https://whitechapelband.com/",
+          "evidence": [
+            "https://www.discogs.com/artist/1624715",
+            "https://data.discogs.com/?download=data/2026/discogs_20261201_artists.xml.gz",
+            "Discogs dump SHA-256 b03b1b463f8117ea124e760330c5db79be51531ce86a990f4b51e24e80e02acf",
+            "https://musicbrainz.org/artist/56ba013c-610e-4d9b-98ed-c2ccff977a9e",
+            "independent verified Electric Eye identifier + typed MusicBrainz–Discogs relation",
+            "https://whitechapelband.com/",
+            "Retrieved official HTTPS homepage; title/heading matches editorial artist identity. Full Discogs artist dump ownership collision check found exactly one artist ID."
+          ]
+        }
+      }
+    },
+    "axelle-red": {
+      "name": "Axelle Red",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/15024825",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/renaud-et-ses-invites-le-zenith-paris.html",
+            "https://www.francetvpro.fr/contenu-de-presse/78473047",
+            "https://music.apple.com/us/artist/axelle-red/15024825",
+            "https://music.apple.com/us/album/gentille-anarchiste/6838308906",
+            "https://store.naiverecords.com/fr-fr/cd/gentille-anarchiste-p-2941.htm?att_detailID=88",
+            "https://github.com/AyamGoonce/electric-eye-album-releases/blob/production/preview/public/releases-e24cd74d2e8bb754179a58326c2080d25501c6c7cbcc02d0b89a6029b8011f64.json",
+            "Official broadcaster confirms the exact Renaud concert guest; upcoming release is explicitly linked to this Electric Eye artist in the approved release snapshot. Apple artist page contains exact release and Renaud duet."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCcutfP5sQFaLAZMwpIMmOoQ",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/renaud-et-ses-invites-le-zenith-paris.html",
+            "https://www.francetvpro.fr/contenu-de-presse/78473047",
+            "https://music.apple.com/us/artist/axelle-red/15024825",
+            "https://music.apple.com/us/album/gentille-anarchiste/6838308906",
+            "https://store.naiverecords.com/fr-fr/cd/gentille-anarchiste-p-2941.htm?att_detailID=88",
+            "https://github.com/AyamGoonce/electric-eye-album-releases/blob/production/preview/public/releases-e24cd74d2e8bb754179a58326c2080d25501c6c7cbcc02d0b89a6029b8011f64.json",
+            "Official broadcaster confirms the exact Renaud concert guest; upcoming release is explicitly linked to this Electric Eye artist in the approved release snapshot. Apple artist page contains exact release and Renaud duet.",
+            "https://www.youtube.com/channel/UCcutfP5sQFaLAZMwpIMmOoQ",
+            "Official artist channel metadata explicitly names the same upcoming release and collaboration."
+          ]
+        }
+      }
+    },
+    "the-molotovs": {
+      "name": "The Molotovs",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/1796370853",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/the-molotovs-accor-arena-paris-october.html",
+            "https://www.marshall.com/bm/en/marshall-records/artists/the-molotovs",
+            "https://music.apple.com/us/album/welcome-to-urbia/6806352949",
+            "https://music.apple.com/us/artist/the-molotovs/1796370853",
+            "https://github.com/AyamGoonce/electric-eye-album-releases/blob/production/preview/public/releases-e24cd74d2e8bb754179a58326c2080d25501c6c7cbcc02d0b89a6029b8011f64.json",
+            "Reviewed artist member Mathew Cartlidge and performed Get A Life; official label names member and exact upcoming release, Apple album links exact artist ID."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UC6RxrgbqQIsrMe8qanAi3pw",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/the-molotovs-accor-arena-paris-october.html",
+            "https://www.marshall.com/bm/en/marshall-records/artists/the-molotovs",
+            "https://music.apple.com/us/album/welcome-to-urbia/6806352949",
+            "https://music.apple.com/us/artist/the-molotovs/1796370853",
+            "https://github.com/AyamGoonce/electric-eye-album-releases/blob/production/preview/public/releases-e24cd74d2e8bb754179a58326c2080d25501c6c7cbcc02d0b89a6029b8011f64.json",
+            "Reviewed artist member Mathew Cartlidge and performed Get A Life; official label names member and exact upcoming release, Apple album links exact artist ID.",
+            "https://www.youtube.com/channel/UC6RxrgbqQIsrMe8qanAi3pw",
+            "Official Artist Channel names Mathew and Issey and exact reviewed Get A Life."
+          ]
+        },
+        "website": {
+          "url": "https://themolotovs.os.fan/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/the-molotovs-accor-arena-paris-october.html",
+            "https://www.marshall.com/bm/en/marshall-records/artists/the-molotovs",
+            "https://music.apple.com/us/album/welcome-to-urbia/6806352949",
+            "https://music.apple.com/us/artist/the-molotovs/1796370853",
+            "https://github.com/AyamGoonce/electric-eye-album-releases/blob/production/preview/public/releases-e24cd74d2e8bb754179a58326c2080d25501c6c7cbcc02d0b89a6029b8011f64.json",
+            "Reviewed artist member Mathew Cartlidge and performed Get A Life; official label names member and exact upcoming release, Apple album links exact artist ID.",
+            "https://themolotovs.os.fan/",
+            "https://www.walesgazette.com/music-arts/the-molotovs-second-album-welcome-to-urbia/",
+            "Official site promotes exact album and independent release announcement identifies this URL as official."
+          ]
+        }
+      }
+    },
+    "alien-weaponry": {
+      "name": "Alien Weaponry",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/1176978771",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/03/alien-weaponry-le-zenith-paris-march.html",
+            "Māori-language thrash matching the authored review and exact official label releases; Apple Te Rā album links directly to the artist.",
+            "https://label.napalmrecords.com/alien-weaponry",
+            "https://music.apple.com/us/album/te-r%C4%81/1784765118",
+            "https://music.apple.com/us/artist/alien-weaponry/1176978771"
+          ]
+        },
+        "website": {
+          "url": "https://alienweaponry.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/03/alien-weaponry-le-zenith-paris-march.html",
+            "Official artist site includes the exact label-released Māori metal discography.",
+            "https://label.napalmrecords.com/alien-weaponry",
+            "https://alienweaponry.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UC0NV5iRVirkMhR9XJbZoePQ",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/03/alien-weaponry-le-zenith-paris-march.html",
+            "Official Artist Channel identifies Māori heritage and Te Rā, corroborated by the label.",
+            "https://label.napalmrecords.com/alien-weaponry",
+            "https://www.youtube.com/channel/UC0NV5iRVirkMhR9XJbZoePQ"
+          ]
+        }
+      }
+    },
+    "between-the-buried-and-me": {
+      "name": "Between The Buried And Me",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/107404782",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/03/between-buried-and-me-alhambra-paris.html",
+            "Exact Colors II and both guitarists Paul Waggoner and Dustie Waring identified by the Electric Eye review and official label.",
+            "https://sumerianrecords.com/collections/betweentheburiedandme",
+            "https://music.apple.com/us/album/colors-ii/1817689644",
+            "https://music.apple.com/us/artist/between-the-buried-and-me/107404782"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCUu7ChMTu0_qQsIZ4YSse-w",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/03/between-buried-and-me-alhambra-paris.html",
+            "Official Artist Channel identifies Paul Waggoner and Colors discography matching the official label and review.",
+            "https://sumerianrecords.com/collections/betweentheburiedandme",
+            "https://www.youtube.com/channel/UCUu7ChMTu0_qQsIZ4YSse-w"
+          ]
+        }
+      }
+    },
+    "black-bomb-a": {
+      "name": "Black Bomb A",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/98292533",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/05/black-bomb-la-bellevilloise-paris-may.html",
+            "French hardcore band with two vocalists and seven studio albums at time of review; official biography and label confirm eighth album Unbuild The World in 2024, matching Apple discography.",
+            "https://blackbomba.com/about/",
+            "https://verygroup.fr/verycords/artists/black-bomb-a/",
+            "https://music.apple.com/us/artist/black-bomb-a/98292533"
+          ]
+        },
+        "website": {
+          "url": "https://blackbomba.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/05/black-bomb-la-bellevilloise-paris-may.html",
+            "Band biography identifies same French hardcore group, two vocalists and 2024 eighth album; corroborated by label.",
+            "https://blackbomba.com/about/",
+            "https://verygroup.fr/verycords/artists/black-bomb-a/"
+          ]
+        }
+      }
+    },
+    "bloodywood": {
+      "name": "Bloodywood",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/1186009219",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/06/bloodywood-hellfest-clisson-june-19th.html",
+            "Exact June 19 Hellfest performance confirmed by official festival, matching Indian metal band and official Fearless Records album Nu Delhi.",
+            "https://hellfest.fr/en/artist/bloodywood-1",
+            "https://fearlessrecords.com/artists/bloodywood/",
+            "https://music.apple.com/us/album/nu-delhi/1785966921",
+            "https://music.apple.com/us/artist/bloodywood/1186009219"
+          ]
+        }
+      }
+    },
+    "brujeria": {
+      "name": "Brujeria",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/4163922",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/02/brujeria-tattoo-planetarium-paris.html",
+            "Exact named debut Matando Güeros and Juan Brujo from the authored review corroborated by label; exact title appears on this Apple artist profile.",
+            "https://www.nuclearblast.com/pages/brujeria",
+            "https://shop.nuclearblast.com/collections/brujeria",
+            "https://music.apple.com/us/artist/brujeria/4163922"
+          ]
+        },
+        "website": {
+          "url": "https://www.brujeria.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/02/brujeria-tattoo-planetarium-paris.html",
+            "Official group biography and discography match Juan Brujo era and official label.",
+            "https://www.brujeria.com/bio",
+            "https://www.brujeria.com/music",
+            "https://www.nuclearblast.com/pages/brujeria"
+          ]
+        }
+      }
+    },
+    "bury-tomorrow": {
+      "name": "Bury Tomorrow",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/288273840",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/01/bury-tomorrow-le-zenith-paris-january.html",
+            "Exact reviewed song Black Flame, matching the UK metalcore band and official Music For Nations label.",
+            "https://www.musicfornations.co.uk/artists/bury-tomorrow",
+            "https://music.apple.com/us/album/black-flame-deluxe/1467812128",
+            "https://music.apple.com/us/artist/bury-tomorrow/288273840"
+          ]
+        }
+      }
+    },
+    "soilwork": {
+      "name": "Soilwork",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/6767103",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/10/soilwork-zenith-paris-october-8th-2024.html",
+            "Both named songs Death Diviner and Stålfågel independently confirmed by album and official label announcements.",
+            "https://www.nuclearblast.com/blogs/news/soilwork-release-brand-new-song-stalfagel-5742207",
+            "https://music.apple.com/us/album/death-diviner-single/1512512974",
+            "https://music.apple.com/us/artist/soilwork/6767103"
+          ]
+        },
+        "website": {
+          "url": "https://www.soilwork.org/",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/10/soilwork-zenith-paris-october-8th-2024.html",
+            "Official artist site identifies Swedish melodic death metal group, matching reviewed and label-authenticated discography.",
+            "https://www.soilwork.org/",
+            "https://www.nuclearblast.com/pages/soilwork"
+          ]
+        }
+      }
+    },
+    "sortilege": {
+      "name": "Sortilège",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/80761111",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/sortilege-le-zenith-paris-may-17th-2026.html",
+            "Exact authored Métamorphose and French heavy metal reunion; official artist site and Season of Mist recognize same band.",
+            "https://sortilege.website/bio/",
+            "https://www.season-of-mist.com/bands/sortilege/",
+            "https://www.metal-archives.com/albums/Sortil%C3%A8ge/M%C3%A9tamorphose/4870",
+            "https://music.apple.com/us/artist/sortil%C3%A8ge/80761111"
+          ]
+        },
+        "website": {
+          "url": "https://sortilege.website/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/sortilege-le-zenith-paris-may-17th-2026.html",
+            "Band bio includes exact Métamorphose album and 2020 reunion, independently corroborated by label.",
+            "https://sortilege.website/bio/",
+            "https://www.season-of-mist.com/bands/sortilege/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCfT_d5GMd42e629c9EpKJAQ",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/sortilege-le-zenith-paris-may-17th-2026.html",
+            "Official channel identifies Christian Zouille Augustin and French heavy metal band, matching official label and artist biography.",
+            "https://www.season-of-mist.com/bands/sortilege/",
+            "https://sortilege.website/bio/",
+            "https://www.youtube.com/channel/UCfT_d5GMd42e629c9EpKJAQ"
+          ]
+        }
+      }
+    },
+    "spiritual-beggars": {
+      "name": "Spiritual Beggars",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/3200585",
+          "evidence": [
+            "https://www.electriceyerock.com/2016/04/spiritual-beggars-backstage-by-mill.html",
+            "Exact reviewed Earth Blues, Ad Astra and members Michael Amott and Apollo Papathanasio documented by InsideOut Music label and Apple catalogue.",
+            "https://insideoutmusic.bandcamp.com/album/earth-blues",
+            "https://music.apple.com/us/artist/spiritual-beggars/3200585"
+          ]
+        }
+      }
+    },
+    "stream-of-passion": {
+      "name": "Stream of Passion",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/82321622",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/04/stream-of-passion-divan-du-monde-paris.html",
+            "Named vocalist Marcela Bovio independently documents her Stream of Passion discography; Apple profile matches A War of Our Own and other albums.",
+            "https://www.marcelabovio.com/discography/",
+            "https://www.metaltalk.net/20106641.php",
+            "https://music.apple.com/us/artist/stream-of-passion/82321622"
+          ]
+        },
+        "website": {
+          "url": "https://streamofpassion.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/04/stream-of-passion-divan-du-monde-paris.html",
+            "Artist site identifies current symphonic/progressive EP, matching singer Marcela Bovio’s discography and interviewed band identity.",
+            "https://www.marcelabovio.com/discography/",
+            "https://www.metaltalk.net/20106641.php",
+            "https://streamofpassion.com/"
+          ]
+        }
+      }
+    },
+    "tesseract": {
+      "name": "Tesseract",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/279204661",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/06/tesseract-hellfest-clisson-june-19th.html",
+            "Exact June 19 Hellfest concert confirmed by official festival; official Kscope band and Apple catalogue share War of Being.",
+            "https://hellfest.fr/en/artist/tesseract-1",
+            "https://kscopemusic.com/artists/tesseract/",
+            "https://music.apple.com/us/artist/tesseract/279204661"
+          ]
+        }
+      }
+    },
+    "the-gentle-storm": {
+      "name": "The Gentle Storm",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/969328838",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/04/the-gentle-storl-divan-du-monde-paris.html",
+            "Named Anneke van Giersbergen folk-symphonic project corroborated by founder Arjen Lucassen and official InsideOut label, Apple matching The Diary double album.",
+            "https://www.arjenlucassen.com/content/arjens-projects/the-gentle-storm/",
+            "https://insideoutmusic.bandcamp.com/album/the-diary",
+            "https://music.apple.com/us/artist/the-gentle-storm/969328838"
+          ]
+        }
+      }
+    },
+    "the-vintage-caravan": {
+      "name": "The Vintage Caravan",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/500284446",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/11/the-vintage-caravan-glazart-paris.html",
+            "Exact 2025 Portals album and Icelandic power trio corroborated by official Napalm label, profile contains same release.",
+            "https://label.napalmrecords.com/the-vintage-caravan",
+            "https://music.apple.com/us/artist/the-vintage-caravan/500284446"
+          ]
+        }
+      }
+    },
+    "we-came-as-romans": {
+      "name": "We Came As Romans",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/314821088",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/06/we-came-as-romans-hellfest-clisson-june.html",
+            "Exact June 18 Hellfest performance confirmed by festival and independently matched American metalcore catalog.",
+            "https://hellfest.fr/artiste/we-came-as-romans",
+            "https://www.setlist.fm/setlist/we-came-as-romans/2026/val-de-moine-mainstage-01-clisson-france-134f3d69.html",
+            "https://music.apple.com/us/artist/we-came-as-romans/314821088"
+          ]
+        }
+      }
+    },
+    "wishbone-ash": {
+      "name": "Wishbone Ash",
+      "links": {
+        "website": {
+          "url": "https://www.wishboneashofficial.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2014/04/wishbone-ash-divan-du-monde-paris-april.html",
+            "Official band site names reviewed Blue Horizon album and Andy Powell. Multiple Apple profile IDs with overlapping catalogs deferred.",
+            "https://www.wishboneashofficial.com/band",
+            "https://www.wishboneashofficial.com/discography"
+          ]
+        }
+      }
+    },
+    "vltimas": {
+      "name": "Vltimas",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/1445457453",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/11/an-interview-with-david-vincent-of.html",
+            "Electric Eye interview identifies David Vincent of Morbid Angel as vocalist; official Season of Mist label confirms same person and EPIC album, Apple album credits link directly to artist profile.",
+            "https://season-of-mist.com/bands/vltimas/",
+            "https://music.apple.com/us/album/epic/1717675513",
+            "https://music.apple.com/us/artist/vltimas/1445457453"
+          ]
+        }
+      }
+    },
+    "solence": {
+      "name": "Solence",
+      "links": {
+        "website": {
+          "url": "https://solencemusic.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/solence-la-maroquinerie-paris-may-6th.html",
+            "Electric Eye names vocalist Markus Videsäter; label confirms personnel, album Angels Calling and same 2026 tour. Artist website promotes exact album.",
+            "https://betternoise.com/news/solence-releases-new-album-angels-calling/",
+            "https://betternoise.com/news/solence-announce-headline-eu-uk-tour-in-2026/",
+            "https://solencemusic.com/"
+          ]
+        }
+      }
+    },
+    "steel-panther": {
+      "name": "Steel Panther",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/302709189",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/02/steel-panther-bataclan-paris-february.html",
+            "Exact authored songs Fat Girl and Gloryhole corroborated by official band discography and Apple artist catalogue.",
+            "https://steelpanther.com/pages/music",
+            "https://music.apple.com/us/artist/steel-panther/302709189"
+          ]
+        },
+        "website": {
+          "url": "https://steelpanther.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/02/steel-panther-bataclan-paris-february.html",
+            "Official artist discography names the exact Glory Hole track from the review, matching verified Apple catalogue.",
+            "https://steelpanther.com/pages/music",
+            "https://music.apple.com/us/artist/steel-panther/302709189"
+          ]
+        }
+      }
+    },
+    "black-veil-brides": {
+      "name": "Black Veil Brides",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/276789923",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/12/black-veil-brides-la-cigale-paris.html",
+            "Review explicitly names singer Andy Biersack; his official publisher identifies him as band singer; Apple catalogue and Apple artist Snapshot agree on core releases.",
+            "https://www.simonandschuster.com/authors/Andy-Biersack/253396962",
+            "https://snapshot.apple.com/us/band/6670613726",
+            "https://music.apple.com/us/artist/black-veil-brides/276789923"
           ]
         }
       }
