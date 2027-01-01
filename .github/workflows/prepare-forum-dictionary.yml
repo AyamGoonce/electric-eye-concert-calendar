@@ -2,6 +2,12 @@ name: Prepare Electric Eye Forum Dictionary
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "forum-bridge/**"
+      - "concert_calendar/static/artist-page.js"
+      - ".github/workflows/prepare-forum-dictionary.yml"
+      - ".github/workflows/update-forum-discussions.yml"
   schedule:
     - cron: "17 */2 * * *"
 
@@ -15,7 +21,7 @@ concurrency:
 jobs:
   preview:
     # Feature-branch manual runs preview only. Scheduled publication is opt-in.
-    if: github.event_name == 'workflow_dispatch' || vars.EE_FORUM_DICTIONARY_PUBLISH == '1'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || vars.EE_FORUM_DICTIONARY_PUBLISH == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -34,6 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           node --test forum-bridge/*.test.js tests/artist_autolinker.test.js
+          python3 -m unittest discover -s forum-bridge -p 'test_*.py'
           python3 forum-bridge/build-install.py /tmp/ee-install-preview.html
           cmp forum-bridge/install-preview.html /tmp/ee-install-preview.html
       - name: Build and verify dictionary from exact published index
