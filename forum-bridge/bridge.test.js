@@ -329,3 +329,18 @@ test('reviewed forum spelling never bypasses identity ambiguity; pagination does
   const collision=makeMatcher({artists:[rec('Queensrÿche','queensryche'),rec('Queensrÿche','other-queensryche')]});
   assert.deepEqual(collision.matchPostLine('Queensrÿche'),[]);
 });
+
+test('reviewed distinctive spellings are safe in posts while animal, platform and common-word names retain context requirements',()=>{
+  const m=makeMatcher({artists:[rec('Eyehategod','eyehategod'),rec('Helloween','helloween'),rec('Mastodon','mastodon'),rec('Down','down',{ambiguityClass:'common_word'})]});
+  const names=line=>m.matchPostLine(line).map(x=>x.slug);
+  assert.deepEqual(names('Eyehategod and Helloween'),['eyehategod','helloween']);
+  assert.deepEqual(names('EYEHATEGOD helloween'),['eyehategod','helloween']);
+  assert.deepEqual(names('Eyehategodish and Helloweenish'),[]);
+  assert.deepEqual(names('I joined Mastodon. A mastodon fossil was found. Down the road.'),[]);
+  assert.deepEqual(names('The band Mastodon and the band Down'),['mastodon','down']);
+  assert.deepEqual(names('15:05-15:50 - MASTODON - Mainstage 1'),['mastodon']);
+  assert.deepEqual(names('16:45-17:35 - DOWN - Mainstage 1'),['down']);
+  assert.deepEqual(m.match('Eyehategod and Helloween').map(x=>x.slug),[]);
+  const collision=makeMatcher({artists:[rec('Eyehategod','eyehategod'),rec('Eyehategod','other-owner',{hideFromArtistIndex:true})]});
+  assert.deepEqual(collision.matchPostLine('Eyehategod'),[]);
+});
