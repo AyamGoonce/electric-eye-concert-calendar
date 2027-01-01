@@ -3395,8 +3395,11 @@
     "Ambrose Akinmusire": {
       "identityEvidence": [
         "Official trumpet player biography: https://www.ambroseakinmusire.com/about",
-        "Electric Eye quintet review: https://www.electriceyerock.com/2015/02/ambrose-akinmusire-quintet-maison-des.html"
-      ]
+        "Electric Eye quintet review: https://www.electriceyerock.com/2015/02/ambrose-akinmusire-quintet-maison-des.html",
+        "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/fr/artist/ambrose-akinmusire/279545359"
+      ],
+      "appleArtistId": "279545359",
+      "appleIdentityConfidence": "HIGH"
     },
     "Flea": {
       "ambiguityClass": "ambiguous",
@@ -3410,26 +3413,38 @@
     "Ty Segall": {
       "identityEvidence": [
         "Artist official website: https://ty-segall.com/",
-        "Electric Eye Freedom Band review: https://www.electriceyerock.com/2019/03/album-review-ty-segall-freedom-band.html"
-      ]
+        "Electric Eye Freedom Band review: https://www.electriceyerock.com/2019/03/album-review-ty-segall-freedom-band.html",
+        "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/fr/artist/ty-segall/435800519"
+      ],
+      "appleArtistId": "435800519",
+      "appleIdentityConfidence": "HIGH"
     },
     "Jesse Sykes & The Sweet Hereafter": {
       "identityEvidence": [
         "Official biography documents Phil Wandscher and Bill Herzog: https://jessesykes.com/bio/",
-        "Official tour archive confirms Paris date: https://jessesykes.com/tour-dates/"
-      ]
+        "Official tour archive confirms Paris date: https://jessesykes.com/tour-dates/",
+        "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/fr/artist/jesse-sykes-the-sweet-hereafter/447937147"
+      ],
+      "appleArtistId": "447937147",
+      "appleIdentityConfidence": "HIGH"
     },
     "Earl Sweatshirt": {
       "identityEvidence": [
-        "Official artist website: https://earlsweatshirt.com/"
-      ]
+        "Official artist website: https://earlsweatshirt.com/",
+        "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/fr/artist/earl-sweatshirt/445693504"
+      ],
+      "appleArtistId": "445693504",
+      "appleIdentityConfidence": "HIGH"
     },
     "MIKE": {
       "ambiguityClass": "ambiguous",
       "identityEvidence": [
         "French booking agency identifies New York rapper and Burning Desire: https://iloveoctopus.com/artistes/mike/",
-        "Artist's 10k label release corroborates identity: https://mikelikesrap.bandcamp.com/track/burning-desire"
-      ]
+        "Artist's 10k label release corroborates identity: https://mikelikesrap.bandcamp.com/track/burning-desire",
+        "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/us/artist/mike/1253023714"
+      ],
+      "appleArtistId": "1253023714",
+      "appleIdentityConfidence": "HIGH"
     },
     "Nile Rodgers": {
       "appleArtistId": "722791",
@@ -3448,14 +3463,20 @@
         "Nile Rodgers"
       ],
       "identityEvidence": [
-        "Apple Music credits Chic and Nile Rodgers on the band's recording: https://music.apple.com/us/song/272494748"
-      ]
+        "Apple Music credits Chic and Nile Rodgers on the band's recording: https://music.apple.com/us/song/272494748",
+        "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/us/artist/chic/555106"
+      ],
+      "appleArtistId": "555106",
+      "appleIdentityConfidence": "HIGH"
     },
     "Public Enemy": {
       "identityEvidence": [
         "Official band website: https://www.publicenemy.com/",
-        "Band statement confirms Public Enemy Radio's 2019 tour as an offshoot; archive article retains actual performance billing: https://pitchfork.com/news/public-enemy-part-ways-with-flavor-flav/"
-      ]
+        "Band statement confirms Public Enemy Radio's 2019 tour as an offshoot; archive article retains actual performance billing: https://pitchfork.com/news/public-enemy-part-ways-with-flavor-flav/",
+        "Exact Apple Music artist catalogue corroborated by the artist's releases: https://music.apple.com/fr/artist/public-enemy/36954"
+      ],
+      "appleArtistId": "36954",
+      "appleIdentityConfidence": "HIGH"
     },
     "Renaud": {
       "identityEvidence": [
