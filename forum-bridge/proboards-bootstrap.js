@@ -10,7 +10,7 @@
   const useCompact = false; // preview default; enable only after compact publisher is ready
   if (useCompact) sources.unshift(compactUrl);
   const config = {maxPerMessage:8};
-  const route = slug => 'https://www.electriceyerock.com/artist/' + encodeURIComponent(slug) + '/';
+  const route = slug => 'https://archive.electriceyerock.com/artist/' + encodeURIComponent(slug) + '/';
   const status = value => document.documentElement.setAttribute('data-ee-forum-bridge',value);
   let started=false;
   async function start() {
