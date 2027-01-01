@@ -976,7 +976,6 @@ var EE_ARCHIVE_REVIEWS=[
             "Arch Enemy": {"Alissa White-Gluz"},
             "Depeche Mode": {"Dave Gahan", "Martin Gore"},
             "The Waterboys": {"Mike Scott"},
-            "Flea & the Honora Band": {"Flea"},
             "Garbage": {"Shirley Manson"},
             "Slipknot": {"Jim Root", "Corey Taylor"},
             "Afghan Whigs": {"Greg Dulli"},
@@ -1017,12 +1016,12 @@ var EE_ARCHIVE_REVIEWS=[
 
         # Thom Yorke is a show-specific subject, not a permanent band member.
         self.assertEqual(
-            ["Flea & the Honora Band", "Thom Yorke"],
+            ["Flea", "Thom Yorke"],
             article_overrides["2464282514414023979"]["primaryArtists"],
         )
         self.assertNotIn(
             "Thom Yorke",
-            artists["Flea & the Honora Band"]["members"],
+            artists["Flea"].get("members", []),
         )
 
     def test_concert_review_archive_rejects_missing_artist_and_external_url(self):
@@ -1585,3 +1584,40 @@ var EE_ARCHIVE_REVIEWS=[];
 
 if __name__ == "__main__":
     unittest.main()
+
+class ReviewedProfileIdentityTests(unittest.TestCase):
+    def test_editor_confirmed_billing_resolves_to_canonical_artists(self):
+        cases = [
+            ("7229429368237563010", "Ambrose Akinmusire Quintet", {"ambrose-akinmusire"}),
+            ("240477900134663706", "Earl Sweatshirt and Mike", {"earl-sweatshirt", "mike"}),
+            ("1191275634545645537", "Earl Sweatshirt and Mike", {"earl-sweatshirt", "mike"}),
+            ("2464282514414023979", "Flea & the Honora Band", {"flea", "thom-yorke"}),
+            ("9050759823737976746", "Jesse Sykes with Phil Wandscher & Bill Herzog", {"jesse-sykes-the-sweet-hereafter"}),
+            ("6215417841055031184", "Kathrine Shepard", {"sylvaine"}),
+            ("3588529080695857933", "Nile Rodgers & Chic", {"nile-rodgers", "chic"}),
+            ("3150319714720866125", "Public Enemy Radio", {"public-enemy"}),
+            ("3193678338922733540", "Renaud et ses invités", {"renaud"}),
+            ("8665536615605938893", "Ty Segall & Freedom Band", {"ty-segall"}),
+        ]
+        for post_id, billing, expected in cases:
+            with self.subTest(billing=billing):
+                row = entry(billing + " @ Paris", ["Concert Review", billing])
+                row["id"]["$t"] = "tag:blogger.com,1999:blog-1.post-" + post_id
+                index = build_index([row])
+                self.assertEqual(expected, set(index["articles"][0]["a"]))
+                self.assertEqual(billing + " @ Paris", index["articles"][0]["t"])
+                self.assertEqual(expected, set(index["artists"]))
+                for artist in index["artists"].values():
+                    self.assertNotIn(artist["n"], artist["identity"]["members"])
+
+    def test_band_profile_fallbacks_are_explicit_relationships(self):
+        names = ["Ron Mael", "Russell Mael", "Robert Jon Burrison", "Andy Cairns"]
+        rows = [entry(name + " @ Paris", ["Concert Review", name]) for name in names]
+        index = build_index(rows)
+        expected = {"ron-mael": "Sparks", "russell-mael": "Sparks",
+                    "robert-jon-burrison": "Robert Jon & The Wreck", "andy-cairns": None}
+        for slug, band in expected.items():
+            identity = index["artists"][slug]["identity"]
+            self.assertEqual(band, identity["externalProfileFallback"])
+            if band:
+                self.assertIn(band, identity["searchLinks"] + identity["associatedActs"])

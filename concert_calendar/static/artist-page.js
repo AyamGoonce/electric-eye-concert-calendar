@@ -48,18 +48,37 @@
     return null;
   }
 
-  function renderExternalLinks(title, artist, slug) {
+  function renderExternalLinks(title, artist, slug, index) {
     if (!artist || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
     var links = {}, row;
     var identity = artist.identity || {};
+    // A reviewed band fallback is a display-only relation, never a personal
+    // external-link registry entry. Require an exact, visible index target.
+    var fallbackName = identity.externalProfileFallback;
+    var fallbackSlug = typeof fallbackName === "string" ? slugify(fallbackName) : "";
+    var fallbackArtist = fallbackSlug && fallbackSlug !== slug && index.artists[fallbackSlug];
+    if (!fallbackArtist || fallbackArtist.n !== fallbackName ||
+        (fallbackArtist.identity || {}).hideFromArtistIndex ||
+        ![].concat(identity.searchLinks || [], identity.associatedActs || []).includes(fallbackName)) fallbackArtist = null;
+    var fallbackLinks = {};
     var aid = identity.appleIdentityConfidence === "HIGH" && /^[1-9][0-9]{0,19}$/.test(String(identity.appleArtistId)) ? String(identity.appleArtistId) : "";
     if (artist.os) links.website = artist.os;
     if (aid) links.appleMusic = "https://music.apple.com/artist/" + aid;
     function draw() {
       var fresh = document.createElement("span");
       fresh.className = "ee-artist-external";
+      var showFallback = fallbackArtist && !Object.keys(externalPlatforms).some(function (platform) {
+        return safeProfile(platform, links[platform]);
+      });
+      var displayedLinks = showFallback ? fallbackLinks : links;
+      if (showFallback) {
+        var related = document.createElement("a");
+        related.href = "/artist/" + fallbackSlug + "/";
+        related.textContent = fallbackName + " — band profiles";
+        fresh.append(related);
+      }
       Object.keys(externalPlatforms).forEach(function (platform) {
-        var url = safeProfile(platform, links[platform]);
+        var url = safeProfile(platform, displayedLinks[platform]);
         if (!url) return;
         var link = document.createElement("a");
         link.className = "ee-external-icon ee-external-" + platform;
@@ -75,7 +94,7 @@
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.title = externalPlatforms[platform];
-        link.setAttribute("aria-label", externalPlatforms[platform] + " — " + artist.n);
+        link.setAttribute("aria-label", externalPlatforms[platform] + " — " + (showFallback ? fallbackName + " (band)" : artist.n));
         fresh.append(link);
       });
       if (row) row.remove();
@@ -90,9 +109,25 @@
       if (!response.ok) throw new Error("Artist links unavailable");
       return response.json();
     }).then(function (data) {
-      if (!data || data.schemaVersion !== 1 || !data.artists || !Object.prototype.hasOwnProperty.call(data.artists, slug)) return;
+      if (!data || data.schemaVersion !== 1 || !data.artists) return;
+      if (fallbackArtist && Object.prototype.hasOwnProperty.call(data.artists, fallbackSlug)) {
+        var band = data.artists[fallbackSlug];
+        var bandIdentity = fallbackArtist.identity || {};
+        var bandAid = bandIdentity.appleIdentityConfidence === "HIGH" ? String(bandIdentity.appleArtistId) : "";
+        if (band && band.name === fallbackName && band.links &&
+            !(bandAid && band.anchors && band.anchors.apple && band.anchors.apple !== bandAid)) {
+          Object.keys(externalPlatforms).forEach(function (platform) {
+            var item = band.links[platform];
+            if (!item || !/^(verified|corroborated)$/.test(item.confidence) ||
+                !Array.isArray(item.evidence) || !item.evidence.length || !safeProfile(platform, item.url)) return;
+            if (platform === "appleMusic" && bandAid && item.url.replace(/\/$/, "").split("/").pop() !== bandAid) return;
+            fallbackLinks[platform] = item.url;
+          });
+        }
+      }
+      if (!Object.prototype.hasOwnProperty.call(data.artists, slug)) { draw(); return; }
       var record = data.artists[slug];
-      if (!record || record.name !== artist.n || !record.links) return;
+      if (!record || record.name !== artist.n || !record.links) { draw(); return; }
       // Refuse the entire optional record if a newer reviewed Apple identity disagrees.
       if (aid && record.anchors && record.anchors.apple && record.anchors.apple !== aid) return;
       Object.keys(externalPlatforms).forEach(function (platform) {
@@ -238,7 +273,7 @@
 
     var home=document.createElement("a");home.href="https://www.electriceyerock.com/p/welcome-to-electric-eye.html";home.textContent="Electric Eye";home.className="ee-page-kicker ee-home-link";mount.append(home);
     var title = text(mount, "h1", artistName, "ee-artist-title");
-    renderExternalLinks(title, artist, slug);
+    renderExternalLinks(title, artist, slug, index);
 
     var articleIds = artist ? (artist.ar || []) : [];
 

@@ -187,7 +187,9 @@
     "Flea & the Honora Band": "Flea",
     "Kathrine Shepard": "Sylvaine",
     "Renaud et ses invités": "Renaud",
-    "Ty Segall & Freedom Band": "Ty Segall"
+    "Ty Segall & Freedom Band": "Ty Segall",
+    "Jesse Sykes with Phil Wandscher & Bill Herzog": "Jesse Sykes & The Sweet Hereafter",
+    "Public Enemy Radio": "Public Enemy"
   },
   "nonArtistIdentities": [
     "Conversation",
@@ -199,7 +201,9 @@
     "Mikkey Dee & Friends play Motörhead",
     "Jazz à la Villette",
     "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey",
-    "Cavalera"
+    "Cavalera",
+    "Earl Sweatshirt and Mike",
+    "Nile Rodgers & Chic"
   ],
   "artists": {
     "Pestilence": {
@@ -1173,7 +1177,8 @@
       ],
       "searchLinks": [
         "Robert Jon & The Wreck"
-      ]
+      ],
+      "externalProfileFallback": "Robert Jon & The Wreck"
     },
     "Agnostic Front": {
       "identityEvidence": [
@@ -2528,9 +2533,6 @@
       ]
     },
     "Sylvaine": {
-      "members": [
-        "Kathrine Shepard"
-      ],
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
       ]
@@ -2592,7 +2594,6 @@
     "Chrissie Hynde": {},
     "Barry Mills": {},
     "Brett Anderson": {},
-    "Kathrine Shepard": {},
     "Mike Ness": {},
     "Jim Kerr": {},
     "Charlie Burchill": {},
@@ -2828,7 +2829,8 @@
       ],
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
-      ]
+      ],
+      "externalProfileFallback": "Sparks"
     },
     "Ron Mael": {
       "searchLinks": [
@@ -2836,7 +2838,8 @@
       ],
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
-      ]
+      ],
+      "externalProfileFallback": "Sparks"
     },
     "Rock N' Roll Doctors": {
       "identityEvidence": [
@@ -2898,14 +2901,6 @@
       "members": [
         "Dave Gahan",
         "Martin Gore"
-      ]
-    },
-    "Flea & the Honora Band": {
-      "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
-      ],
-      "members": [
-        "Flea"
       ]
     },
     "Garbage": {
@@ -3396,6 +3391,76 @@
       "identityEvidence": [
         "Verified exact Apple Music artist catalogue: https://music.apple.com/us/artist/465118"
       ]
+    },
+    "Ambrose Akinmusire": {
+      "identityEvidence": [
+        "Official trumpet player biography: https://www.ambroseakinmusire.com/about",
+        "Electric Eye quintet review: https://www.electriceyerock.com/2015/02/ambrose-akinmusire-quintet-maison-des.html"
+      ]
+    },
+    "Flea": {
+      "ambiguityClass": "ambiguous",
+      "associatedActs": [
+        "Red Hot Chili Peppers"
+      ],
+      "identityEvidence": [
+        "Nonesuch confirms Honora solo album and Honora Band tour: https://www.nonesuch.com/journal/flea-debut-solo-album-honora-due-march-27-nonesuch-records-2026-01-14"
+      ]
+    },
+    "Ty Segall": {
+      "identityEvidence": [
+        "Artist official website: https://ty-segall.com/",
+        "Electric Eye Freedom Band review: https://www.electriceyerock.com/2019/03/album-review-ty-segall-freedom-band.html"
+      ]
+    },
+    "Jesse Sykes & The Sweet Hereafter": {
+      "identityEvidence": [
+        "Official biography documents Phil Wandscher and Bill Herzog: https://jessesykes.com/bio/",
+        "Official tour archive confirms Paris date: https://jessesykes.com/tour-dates/"
+      ]
+    },
+    "Earl Sweatshirt": {
+      "identityEvidence": [
+        "Official artist website: https://earlsweatshirt.com/"
+      ]
+    },
+    "MIKE": {
+      "ambiguityClass": "ambiguous",
+      "identityEvidence": [
+        "French booking agency identifies New York rapper and Burning Desire: https://iloveoctopus.com/artistes/mike/",
+        "Artist's 10k label release corroborates identity: https://mikelikesrap.bandcamp.com/track/burning-desire"
+      ]
+    },
+    "Nile Rodgers": {
+      "appleArtistId": "722791",
+      "appleIdentityConfidence": "HIGH",
+      "associatedActs": [
+        "Chic"
+      ],
+      "identityEvidence": [
+        "Artist official website: https://nilerodgers.com/",
+        "Apple Music artist catalogue: https://music.apple.com/us/artist/nile-rodgers/722791"
+      ]
+    },
+    "Chic": {
+      "ambiguityClass": "common_word",
+      "members": [
+        "Nile Rodgers"
+      ],
+      "identityEvidence": [
+        "Apple Music credits Chic and Nile Rodgers on the band's recording: https://music.apple.com/us/song/272494748"
+      ]
+    },
+    "Public Enemy": {
+      "identityEvidence": [
+        "Official band website: https://www.publicenemy.com/",
+        "Band statement confirms Public Enemy Radio's 2019 tour as an offshoot; archive article retains actual performance billing: https://pitchfork.com/news/public-enemy-part-ways-with-flavor-flav/"
+      ]
+    },
+    "Renaud": {
+      "identityEvidence": [
+        "Reviewed Electric Eye archive artist identity and anniversary-show billing"
+      ]
     }
   },
   "articleOverrides": {
@@ -3412,22 +3477,43 @@
       ]
     },
     "8467572246638059202": {
-      "primaryArtists": ["The Ladyboys"],
-      "identityEvidence": ["Reviewed concert subject, corroborated by the published Electric Eye index and official La Dame de Canton bill."]
+      "primaryArtists": [
+        "The Ladyboys"
+      ],
+      "identityEvidence": [
+        "Reviewed concert subject, corroborated by the published Electric Eye index and official La Dame de Canton bill."
+      ]
     },
     "5560118024484060769": {
-      "primaryArtists": ["Ferals"],
-      "identityEvidence": ["Reviewed concert subject, corroborated by the published Electric Eye index and the article’s embedded Apple Music release."]
+      "primaryArtists": [
+        "Ferals"
+      ],
+      "identityEvidence": [
+        "Reviewed concert subject, corroborated by the published Electric Eye index and the article’s embedded Apple Music release."
+      ]
     },
     "1341413658388034014": {
-      "primaryArtists": ["Sugar"],
-      "proseAutolinkArtists": ["Sugar"],
-      "identityEvidence": ["Reviewed Sugar concert at Élysée Montmartre: https://www.electriceyerock.com/2026/06/sugar-elysee-montmartre-paris-june-13th.html"]
+      "primaryArtists": [
+        "Sugar"
+      ],
+      "proseAutolinkArtists": [
+        "Sugar"
+      ],
+      "identityEvidence": [
+        "Reviewed Sugar concert at Élysée Montmartre: https://www.electriceyerock.com/2026/06/sugar-elysee-montmartre-paris-june-13th.html"
+      ]
     },
     "6465381608625299887": {
-      "primaryArtists": ["Bob Mould", "Sugar"],
-      "proseAutolinkArtists": ["Sugar"],
-      "identityEvidence": ["Reviewed Sugar reunion announcement: https://www.electriceyerock.com/2026/01/bob-mould-and-sugar-expand-reunion-tour.html"]
+      "primaryArtists": [
+        "Bob Mould",
+        "Sugar"
+      ],
+      "proseAutolinkArtists": [
+        "Sugar"
+      ],
+      "identityEvidence": [
+        "Reviewed Sugar reunion announcement: https://www.electriceyerock.com/2026/01/bob-mould-and-sugar-expand-reunion-tour.html"
+      ]
     },
     "1917154051994941750": {
       "primaryArtists": [
@@ -3963,11 +4049,15 @@
     },
     "2464282514414023979": {
       "primaryArtists": [
-        "Flea & the Honora Band",
+        "Flea",
         "Thom Yorke"
       ],
       "identityEvidence": [
-        "Reviewed show-specific guest association"
+        "Reviewed show-specific guest association",
+        "Reviewed Electric Eye article billing and editor-confirmed artist identities"
+      ],
+      "excludedArtists": [
+        "Flea & the Honora Band"
       ]
     },
     "4243991900755554": {
@@ -4275,6 +4365,42 @@
         ],
         "strictMusicOwnership": true
       }
+    },
+    "1191275634545645537": {
+      "primaryArtists": [
+        "Earl Sweatshirt",
+        "MIKE"
+      ],
+      "excludedArtists": [
+        "Earl Sweatshirt and Mike"
+      ],
+      "identityEvidence": [
+        "Reviewed Electric Eye article billing and editor-confirmed artist identities"
+      ]
+    },
+    "240477900134663706": {
+      "primaryArtists": [
+        "Earl Sweatshirt",
+        "MIKE"
+      ],
+      "excludedArtists": [
+        "Earl Sweatshirt and Mike"
+      ],
+      "identityEvidence": [
+        "Reviewed Electric Eye article billing and editor-confirmed artist identities"
+      ]
+    },
+    "3588529080695857933": {
+      "primaryArtists": [
+        "Nile Rodgers",
+        "Chic"
+      ],
+      "excludedArtists": [
+        "Nile Rodgers & Chic"
+      ],
+      "identityEvidence": [
+        "Reviewed Electric Eye article billing and editor-confirmed artist identities"
+      ]
     }
   },
   "manualArticleAssociations": {
@@ -4362,6 +4488,13 @@
     ]
   },
   "officialSites": {
-    "Sugar": "https://sugarcopperblue.com/"
+    "Sugar": "https://sugarcopperblue.com/",
+    "Ambrose Akinmusire": "https://www.ambroseakinmusire.com/",
+    "Flea": "https://flea333.com/",
+    "Ty Segall": "https://ty-segall.com/",
+    "Jesse Sykes & The Sweet Hereafter": "https://jessesykes.com/",
+    "Earl Sweatshirt": "https://earlsweatshirt.com/",
+    "Nile Rodgers": "https://nilerodgers.com/",
+    "Public Enemy": "https://www.publicenemy.com/"
   }
 }
