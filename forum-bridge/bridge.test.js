@@ -60,3 +60,17 @@ test('compact projections preserve hidden ambiguity and strict homonyms',()=>{
   assert.deepEqual(m.match('Fish’s latest album and Black Sabbath').map(x=>x.slug),['fish','black-sabbath']);
   assert.throws(()=>makeMatcher({schemaVersion:1,format:'ee-forum-dictionary',records:[['a']]}));
 });
+test('authorized remote registry renders only the indexed artist, without Blogger configuration',()=>{
+  const fs=require('node:fs'),vm=require('node:vm');
+  const source=fs.readFileSync('concert_calendar/static/artist-page.js','utf8');
+  const fn=source.slice(source.indexOf('  function renderForumSearch('),source.indexOf('  function render()'));
+  const mk=()=>({children:[],append(el){this.children.push(el);}});
+  const m=mk(),window={},document={createElement:mk};
+  const render=vm.runInNewContext(fn+'\nrenderForumSearch',{window,document,URL});
+  const data={schemaVersion:1,enabled:true,artists:{'black-sabbath':[{status:'public-board-verified',boardId:11,title:'Black Sabbath discussion',url:'https://electriceye.freeforums.net/thread/1/black-sabbath',threadId:'1',verifiedAt:new Date().toISOString()}]}};
+  render(m,{n:'Black Sabbath'},'black-sabbath',{...data,enabled:false});
+  assert.equal(m.children.length,0);
+  render(m,{n:'Pet Shop Boys'},'pet-shop-boys',data);assert.equal(m.children.length,0);
+  render(m,{n:'Black Sabbath'},'black-sabbath',data);
+  assert.equal(m.children[0].children[1].children[0].children[0].href,data.artists['black-sabbath'][0].url);
+});
