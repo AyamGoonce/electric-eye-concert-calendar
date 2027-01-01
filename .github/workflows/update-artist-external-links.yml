@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: "Maximum artist lookups (0 = local evidence only, max 400)"
+        description: "Optional legacy exact Wikidata lookup for manual runs (0 = local evidence only; recurring maintenance handles discovery)"
         required: false
-        default: "120"
+        default: "0"
         type: string
 
 permissions:
@@ -31,7 +31,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       LINK_BRANCH: artist-links-public
-      LOOKUP_LIMIT: ${{ github.event_name == 'push' && '0' || inputs.limit || '30' }}
+      LOOKUP_LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.limit || '0' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

@@ -27,6 +27,19 @@ API = "https://www.wikidata.org/w/api.php"
 UA = "ElectricEyeArtistLinks/1.0 (https://www.electriceyerock.com/p/contact-us.html)"
 TODAY = datetime.now(timezone.utc).date()
 
+# Durable review holds, not blanket artist exclusions. An explicit editor-reviewed
+# override can resolve these only after new evidence. See 2027-01-01 backfill report.
+PROFILE_REVIEW_HOLDS = {
+    ('bones','facebook'): 'TeamSESH shared collective account',
+    ('bones','youtube'): 'TeamSESH shared collective account',
+    ('clint-eastwood','youtube'): 'No independently verified artist channel',
+    ('fish','appleMusic'): 'Contaminated Apple catalogue',
+    ('ennio-morricone','website'): 'Potentially non-official site',
+    ('peter-buck','appleMusic'): 'Mixed or conflicting catalogue',
+    ('nick-mason','appleMusic'): 'Mixed or conflicting catalogue',
+    ('the-mentors','appleMusic'): 'Mixed or conflicting catalogue',
+}
+
 
 def normalized(value):
     return " ".join(unicodedata.normalize("NFKC", str(value or "")).casefold().split())
@@ -565,11 +578,34 @@ def build(index, overrides, old, proof, *, client=None, limit=0):
                 if not (platform == "appleMusic" and previous["url"].rsplit("/", 1)[-1] == url.rsplit("/", 1)[-1]):
                     record["conflicts"].append(platform)
                 continue
-            if not previous:
+            if not previous and (slug, platform) not in PROFILE_REVIEW_HOLDS:
                 record["links"][platform] = entry_link(url, "Wikidata", ["https://www.wikidata.org/wiki/" + entity["id"],
                                                                       "Corroborated by existing artist identity anchor"])
+    # The scheduled discoverer now runs as a separate strict maintenance job.
+    # An explicitly requested legacy manual lookup must still respect global
+    # ownership and review holds. Never discard an existing link to fix a
+    # prospective collision; only remove newly proposed provider-owned slots.
+    def ownership_key(platform, url):
+        u = urlsplit(url)
+        path = u.path.rstrip("/")
+        if platform == "appleMusic":
+            return platform, path.rsplit("/", 1)[-1]
+        if platform in {"facebook", "instagram"} or path.startswith("/@"):
+            path = path.casefold()
+        return platform, (u.hostname or "").removeprefix("www."), path
+    owners = defaultdict(set)
+    for slug, record in result.items():
+        for platform, item in record["links"].items():
+            owners[ownership_key(platform, item["url"])].add(slug)
+        if aid := record.get("anchors", {}).get("apple"):
+            owners["appleMusic", aid].add(slug)
     for slug, record in result.items():
         previous_links = prior.get(slug, {}).get("links", {})
+        for platform, item in list(record["links"].items()):
+            if (platform not in previous_links and item["source"] == "Wikidata"
+                    and len(owners[ownership_key(platform, item["url"])]) > 1):
+                del record["links"][platform]
+                record.setdefault("conflicts", []).append(platform)
         for platform, item in record["links"].items():
             before = previous_links.get(platform, {})
             if before and all(before.get(k) == item.get(k) for k in ("url", "source", "evidence", "confidence")):
@@ -651,5 +687,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 

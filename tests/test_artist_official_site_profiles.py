@@ -24,6 +24,17 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual({},site.extract(markup([node(),node()]),'https://alpha.example/',['Alpha']))
         self.assertEqual({},site.extract(markup(node(sameAs=['https://www.facebook.com/alpha','https://www.facebook.com/wrong','https://www.youtube.com/watch?v=abc'])),'https://alpha.example/',['Alpha']))
 
+
+    def test_explicit_rel_me_requires_exact_artist_title_and_no_conflict(self):
+        def html(title, link):
+            return '<title>'+title+'</title>'+link
+        me='<a rel="me noopener" href="https://www.instagram.com/alpha">IG</a>'
+        self.assertEqual({'instagram':'https://www.instagram.com/alpha'},site.extract(html('Alpha | Official Website',me),'https://alpha.example/',['Alpha']))
+        self.assertEqual({},site.extract(html('Alpha tribute band',me),'https://alpha.example/',['Alpha']))
+        self.assertEqual({},site.extract(html('Alpha',me.replace('rel="me noopener"','rel="noopener"')),'https://alpha.example/',['Alpha']))
+        conflict=markup(node(sameAs=['https://www.instagram.com/other']))
+        self.assertEqual({},site.extract(html('Alpha',me)+conflict,'https://alpha.example/',['Alpha']))
+
     def test_robots_and_redirect_refused(self):
         calls=[]
         def fetch(url,**kwargs):

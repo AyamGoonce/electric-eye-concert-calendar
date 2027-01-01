@@ -15,6 +15,8 @@ on:
     branches: [supersonic-scraper]
     paths:
       - ".github/workflows/maintain-artist-external-links.yml"
+      - "scripts/artist_external_links.py"
+      - "tests/test_artist_external_links.py"
       - "scripts/artist_enrichment_maintenance.py"
       - "scripts/artist_official_site_profiles.py"
       - "tests/test_artist_official_site_profiles.py"

@@ -17,24 +17,14 @@ from pathlib import Path
 from scripts import artist_wikidata_exact_ids as exact
 from scripts import artist_wikidata_site_crossrefs as site
 from scripts import artist_official_site_profiles as official
-from scripts.artist_external_links import PLATFORMS, entry_link, report, validate_registry
+from scripts.artist_external_links import PLATFORMS, PROFILE_REVIEW_HOLDS, entry_link, report, validate_registry
 from scripts.artist_musicbrainz_core import audit_candidates, enrich
 from scripts.artist_wikidata_crossrefs import link_key
 
 SNAPSHOT = '20261230-002619'
 AUTO_SOURCES = {'Verified official website structured profiles', 'Wikidata and MusicBrainz CC0 agreement'}
-# Durable review holds, not blanket artist exclusions. An explicit editor-reviewed
-# override can resolve these only after new evidence. See 2027-01-01 backfill report.
-HOLDS = {
-    ('bones','facebook'): 'TeamSESH shared collective account',
-    ('bones','youtube'): 'TeamSESH shared collective account',
-    ('clint-eastwood','youtube'): 'No independently verified artist channel',
-    ('fish','appleMusic'): 'Contaminated Apple catalogue',
-    ('ennio-morricone','website'): 'Potentially non-official site',
-    ('peter-buck','appleMusic'): 'Mixed or conflicting catalogue',
-    ('nick-mason','appleMusic'): 'Mixed or conflicting catalogue',
-    ('the-mentors','appleMusic'): 'Mixed or conflicting catalogue',
-}
+# Shared with the legacy manual resolver so it cannot bypass known review holds.
+HOLDS = PROFILE_REVIEW_HOLDS
 
 
 def signature(record):

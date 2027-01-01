@@ -1,8 +1,8 @@
 """Conservative artist-owned HTTPS website structured profile discovery.
 
-Read public JSON-LD sameAs only, never social-platform pages or scripts.
-A unique, independently reviewed root website and an exact typed artist
-entity with a matching website URL are required. Respect robots and refuse
+Read public JSON-LD sameAs or explicit rel=me identity links only, never
+social-platform pages or scripts. A unique, independently reviewed root
+website and an exact named artist entity or matching page title are required. Respect robots and refuse
 redirects to unverified hosts, private network addresses or oversized content.
 """
 from __future__ import annotations
@@ -14,6 +14,7 @@ import http.client
 from html.parser import HTMLParser
 import ipaddress
 import json
+import re
 import socket
 import ssl
 import time
@@ -127,21 +128,35 @@ def read_website(url, fetch=get):
 
 class JsonLD(HTMLParser):
     def __init__(self):
-        super().__init__(convert_charrefs=False)
+        super().__init__(convert_charrefs=True)
         self.values, self.buffer = [], None
+        self.titles, self.title_buffer, self.me_links = [], None, []
 
     def handle_starttag(self, tag, attrs):
-        if tag.lower() == 'script' and dict(attrs).get('type','').lower() == 'application/ld+json':
+        tag = tag.lower()
+        a = dict(attrs)
+        if tag == 'script' and (a.get('type') or '').lower() == 'application/ld+json':
             self.buffer = []
+        if tag == 'title':
+            self.title_buffer = []
+        if tag == 'meta' and a.get('property') == 'og:title' and a.get('content'):
+            self.titles.append(a['content'])
+        if tag in {'a','link'} and 'me' in (a.get('rel') or '').lower().split() and a.get('href'):
+            self.me_links.append(a['href'])
 
     def handle_data(self, data):
         if self.buffer is not None:
             self.buffer.append(data)
+        if self.title_buffer is not None:
+            self.title_buffer.append(data)
 
     def handle_endtag(self, tag):
         if tag.lower() == 'script' and self.buffer is not None:
             self.values.append(''.join(self.buffer))
             self.buffer = None
+        if tag.lower() == 'title' and self.title_buffer is not None:
+            self.titles.append(''.join(self.title_buffer))
+            self.title_buffer = None
 
 
 def nodes(value):
@@ -189,12 +204,27 @@ def extract(html, url, names):
                             profiles[platform].add(raw_url)
             if profiles:
                 matches.append(profiles)
-    if len(matches) != 1:
+    if len(matches) > 1:
         return {}
-    # Equal canonical destination variants are equivalent; genuinely different
-    # profiles are not resolved by rank or order.
-    return {p: sorted(v)[0] for p,v in matches[0].items()
-            if len({link_key(p,u) for u in v}) == 1}
+    # rel=me is an explicit identity relationship, not an ordinary outbound
+    # social link. Require an exact artist title on this independently reviewed
+    # artist root, rather than a handle or substring guess.
+    me = defaultdict(set)
+    title_names = {normalized(x) for t in p.titles
+                   for x in re.split(r'\s*[|–—]\s*|\s+-\s+', t)}
+    allowed_titles = wanted | {n + ' official website' for n in wanted} | {n + ' official site' for n in wanted}
+    if title_names & allowed_titles:
+        for raw_url in p.me_links:
+            for platform in ('facebook','instagram','youtube','appleMusic'):
+                if safe_url(platform, raw_url):
+                    me[platform].add(raw_url)
+    combined = defaultdict(set)
+    for profiles in matches + [me]:
+        for platform, urls in profiles.items():
+            combined[platform].update(urls)
+    # Any conflict between explicit source signals is deferred for that slot.
+    return {k: sorted(v)[0] for k,v in combined.items()
+            if len({link_key(k,u) for u in v}) == 1}
 
 
 def select(registry, index):
@@ -219,7 +249,7 @@ def select(registry, index):
 
 
 def fresh(entry, url, names):
-    if not entry or entry.get('site') != url or entry.get('names') != names:
+    if not entry or entry.get('site') != url or entry.get('names') != names or entry.get('extractorVersion') != 2:
         return False
     # Provider unavailability is retried later, not treated as a definitive absence.
     days = 30 if entry.get('profiles') else 7
@@ -236,7 +266,7 @@ def collect(plans, cache, path, *, max_sites=12, read=read_website):
         except (OSError, ValueError, http.client.HTTPException, RecursionError) as exc:
             status = 'deferred_' + type(exc).__name__
             profiles = {}
-        cache[slug] = {'site':url,'names':names,'checkedOn':TODAY.isoformat(),'status':status,'profiles':profiles}
+        cache[slug] = {'site':url,'names':names,'extractorVersion':2,'checkedOn':TODAY.isoformat(),'status':status,'profiles':profiles}
         write_json(path, cache)
         stats[status] += 1
         stats['checked'] += 1
@@ -273,6 +303,6 @@ def apply(registry, plans, cache):
                 continue
             out['artists'][slug]['links'][p] = entry_link(
                 u,'Verified official website structured profiles',
-                [site,'Exact artist-specific MusicGroup/Person JSON-LD sameAs on independently reviewed website'])
+                [site,'Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website'])
             stats['added_'+p]+=1
     return out,dict(stats)

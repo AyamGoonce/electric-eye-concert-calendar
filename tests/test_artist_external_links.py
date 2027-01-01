@@ -72,6 +72,19 @@ class ArtistExternalLinksTest(unittest.TestCase):
         self.assertIn("instagram", record["links"])
         self.assertIn("sugar", data["artists"])
 
+
+    def test_legacy_manual_resolver_honors_holds_and_global_ownership(self):
+        with tempfile.TemporaryDirectory() as d:
+            bones = artist("Bones", "bones", "123")
+            other = artist("Other", "other", "456")
+            entities = [entity("Q1","Bones","123",P2013=[claim("TeamSESH")],P2003=[claim("shared")]),
+                        entity("Q2","Other","456",P2003=[claim("shared")])]
+            data = links.build({"artists":[bones,other]}, {}, None, Path(d), client=Client(entities), limit=2)
+            self.assertNotIn("facebook", data["artists"]["bones"]["links"])
+            self.assertNotIn("instagram", data["artists"]["bones"]["links"])
+            self.assertNotIn("instagram", data["artists"]["other"]["links"])
+            self.assertIn("instagram", data["artists"]["bones"]["conflicts"])
+
     def test_name_only_queues_no_links(self):
         with tempfile.TemporaryDirectory() as d:
             data = links.build({"artists": [artist(aid=None)]}, {}, None, Path(d),
@@ -195,3 +208,4 @@ class MusicBrainzCoreTest(unittest.TestCase):
             self.assertEqual(result["artists"]["sugar"]["links"]["website"]["url"], "https://sugarcopperblue.com/")
             unrelated = links.build({"artists":[artist(aid=None)]}, {}, None, Path(d))
             self.assertNotIn("musicbrainz", mb.enrich(unrelated,{"artists":[artist(aid=None)]},candidates,"test")["artists"]["sugar"])
+

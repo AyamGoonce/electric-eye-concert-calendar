@@ -66,3 +66,41 @@ identity graph review; fresh link health/ownership checks.
   Facebook (Wikidata disagreement), Obscura YouTube (typed audit disagreement).
   No normalized shared-profile or shared-identity collision was reported.
   Do not overwrite any existing verified URL without a new independent review.
+
+## Follow-up hardening and reviewed batch
+- Source override commit 2375d8397946579583f25e6c84f65ca4c09646e5:
+  12 reviewed slots, zero rejected by additive preview, seven previously
+  unresolved artists and two missing Johnny Depp socials. Publication run
+  53144922907. Check live registry and following workflow_run separately.
+- Ordinary scheduled registry refreshes now use only local authoritative
+  index/editorial/override evidence; all automatic external discovery is
+  delegated to the guarded maintenance workflow. A positive manual legacy
+  Wikidata limit remains available, but shares durable review holds and
+  rejects newly proposed URLs owned by another artist. Default manual
+  refresh is local-only, followed by maintenance.
+- Artist-owned websites can now expose an explicit rel=me identity link
+  when their page title identifies the exact reviewed artist; generic
+  social footer links are not enough. JSON-LD sameAs / rel=me destination
+  conflicts defer the slot. Cache extractor version advances incrementally
+  under the same request cap, without fetching an artist dump.
+- 40 local tests passed. No calendar, Blogger, index or Pages changes.
+
+## Production verification
+- Regular publication run 53144922907 succeeded, and automatic chained
+  maintenance run 53145127890 (workflow_run) completed both preview and publish
+  validation jobs successfully. No extra automatic links qualified on that run.
+- Independently read the data-only branch at b3c55d1ed19891663aac41eb12cf508f5925c80f
+  (registry blob 408ae7490213ea5c6cfff16344efd595e38501a5):
+  880/936 linked (94.02%), 56 unresolved, 349 complete, 3,063 links.
+  Apple Music 726, official website 640, Facebook 617, Instagram 569,
+  YouTube 511. All 12 reviewed slots published, zero prior URLs changed,
+  zero deleted. Combined with first reviewed batch: 28 additional profiles,
+  11 newly resolved artists, two newly complete profiles.
+- Outstanding: 56 zero-link records; review queue and partial profiles are
+  durable. Some records are ensemble/event/alias taxonomy issues rather than
+  separate artists with their own catalogues. Examples: Pink Monkey Birds
+  versus the full Kid Congo project; Chicago Blues Festival; Cindy Blackman
+  versus Cindy Blackman Santana. Do not copy solo/member or collective accounts
+  into these records; separate, reviewed identity-index work is needed.
+  Full catalogue discovery for artists outside the cached typed relationship
+  audit and external URL liveness checks remain unfinished.
