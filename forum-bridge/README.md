@@ -68,3 +68,17 @@ The reviewed distinctive forum-only spellings now also include Eyehategod and He
 
 ### Local post-display rollout to four sections
 The same generated footer supports verified breadcrumbs for General Music Discussion (11), Concerts (4), Electric Eye (6) and Random Shiznit (12). The first three use the existing music policy. Random Shiznit uses a strict subset of the standard matching engine: context-free links are limited to reviewed distinctive canonical spellings, and other names need a precise local musical cue or explicitly musical list/schedule (a date plus arbitrary location alone is insufficient). Unknown boards, conflicting breadcrumb IDs, non-thread pages and other hosts fail closed. No global setting or forum post content is modified; install this same footer separately on each of the four boards. The server-side RSS/public-thread metadata verification allowlist remains boards 4/11 only, with its previous disabled authorization gate. This local-display change does not authorize or expand automated collection.
+
+### Reverse discovery priority (offline conversation preview)
+
+The gated title pipeline now shares the contextual concert-billing matcher: complete known performer fields in dated venue titles, exact co-bills and explicit musical context. Common words still need positive evidence; unknown/hidden/colliding artists cannot create index entries. The old generic matcher remains available. This supersedes historical notes above about unchanged RSS title matching, but does not expand the authorization gate or board allowlist.
+
+For each existing artist, the pure offline `discovery-preview.js` selector returns title-matched threads if any exist; otherwise it returns threads with a confident opening-post match, then threads with matches in at least two distinct normalized replies. This applies the existing contextual text rules, not substring matching. An isolated reply mention is insufficient. Only caller-supplied snapshots of verified public music-board threads (4/11), with verification no more than seven days old, are accepted. Optional `openingText` and `replyTexts` must be explicitly marked `textScope: "public-unquoted-post-text"`; caller is responsible for supplying appropriately scoped text. The selector makes no network requests and emits only titles, URLs, verification metadata and match type, never post bodies. Run locally with:
+
+```sh
+node forum-bridge/discovery-preview.js supplied-index.json supplied-verified-snapshots.json
+node --test forum-bridge/*.test.js
+python3 -m unittest discover -s forum-bridge -p 'test_*.py'
+```
+
+Conversation fallback is not wired to the live workflow or renderer. Do not fetch opening posts or replies automatically, or publish their derived associations, without express ProBoards authorization covering those uses. A reply allowing RSS and public thread metadata alone permits only the title pipeline under its existing gate. No change to the installed footer is needed for this reverse-side improvement.
