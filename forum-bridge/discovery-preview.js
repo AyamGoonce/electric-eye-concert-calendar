@@ -15,6 +15,14 @@ function selectDiscussions(index,snapshots,now=Date.now()) {
     const rank={'title':0,'opening-post':1,'repeated-replies':2};
     if(!old||rank[matchType]<rank[old.matchType])threads.set(row.threadId,{...row,matchType});
   }
+  // The thread association must come from the supplied, verified post
+  // snapshot. A native ProBoards permalink does not encode the thread ID.
+  function postLink(post,threadId) {
+    if(!post || post.threadId!==threadId || typeof post.postId!=='string' ||
+       !/^[1-9][0-9]{0,15}$/.test(post.postId) ||
+       post.postUrl!=='https://electriceye.freeforums.net/post/'+post.postId+'/thread')return null;
+    return {postId:post.postId,postUrl:post.postUrl,postThreadId:threadId};
+  }
   function matches(text) {
     if(typeof text!=='string'||text.length>100000)return new Set();
     return new Set(matcher.matchPostLines(text.split(/\r\n|\r|\n/u)).flat().map(hit=>hit.slug));
@@ -26,22 +34,37 @@ function selectDiscussions(index,snapshots,now=Date.now()) {
     if(!Number.isFinite(age)||age<0||age>7*DAY)continue;
     if(seen.has(n.threadId))throw Error('Duplicate verified thread');
     seen.add(n.threadId);
-    const row={...n,boardId:snapshot.boardId,verifiedAt:snapshot.verifiedAt,status:snapshot.status};
+    const activity=typeof snapshot.lastActivityAt==='string'?Date.parse(snapshot.lastActivityAt):NaN;
+    const row={...n,boardId:snapshot.boardId,verifiedAt:snapshot.verifiedAt,status:snapshot.status,
+      ...(Number.isFinite(activity)&&activity>0&&activity<=Date.parse(snapshot.verifiedAt)?{lastActivityAt:new Date(activity).toISOString()}:{})};
     for(const hit of matcher.matchThreadTitle(n.title))add(row,hit.slug,'title');
     // No implicit body ingestion. Only explicitly marked, caller-provided
     // unquoted text from public posts is eligible for this offline experiment.
     if(snapshot.textScope!=='public-unquoted-post-text')continue;
-    for(const slug of matches(snapshot.openingText))add(row,slug,'opening-post');
-    if(!Array.isArray(snapshot.replyTexts)||snapshot.replyTexts.length>500)continue;
-    const counts=new Map(), replySeen=new Set();
-    for(const text of snapshot.replyTexts) {
+    const opening=postLink(snapshot.openingPost,n.threadId);
+    if(opening)for(const slug of matches(snapshot.openingPost.text))add({...row,...opening},slug,'opening-post');
+    if(!Array.isArray(snapshot.replies)||snapshot.replies.length>500)continue;
+    const counts=new Map(), replySeen=new Set(), postIds=new Set(opening?[opening.postId]:[]);
+    for(const post of snapshot.replies) {
+      const link=postLink(post,n.threadId);
+      if(!link||postIds.has(link.postId))continue;
+      postIds.add(link.postId);
+      const text=post.text;
       if(typeof text!=='string'||text.length>100000)continue;
       const key=text.trim().replace(/\s+/gu,' ').toLocaleLowerCase('en-US');
       if(!key||replySeen.has(key))continue;
       replySeen.add(key);
-      for(const slug of matches(text))counts.set(slug,(counts.get(slug)||0)+1);
+      for(const slug of matches(text)) {
+        const hits=counts.get(slug)||[];
+        hits.push(link);
+        counts.set(slug,hits);
+      }
     }
-    for(const [slug,count] of counts)if(count>=2)add(row,slug,'repeated-replies');
+    for(const [slug,hits] of counts)if(hits.length>=2) {
+      // Choose the earliest independently matching post by its stable ID.
+      hits.sort((a,b)=>a.postId.length-b.postId.length||a.postId.localeCompare(b.postId));
+      add({...row,...hits[0]},slug,'repeated-replies');
+    }
   }
   const rank={'title':0,'opening-post':1,'repeated-replies':2};
   for(const [slug,threads] of candidates) {
