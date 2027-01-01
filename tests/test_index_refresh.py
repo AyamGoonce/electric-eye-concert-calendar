@@ -72,6 +72,8 @@ class IndexRefreshTests(unittest.TestCase):
         self.assertEqual((self.proof / "apple-payload-123.js").read_text(), "apple")
         self.assertEqual(concert_route.read_text(), "concert")
         self.assertEqual((self.pages / "artist/example/index.html").read_text(), "new route")
+        for name in refresh.ARTIST_PAGE_ASSETS:
+            self.assertEqual((self.proof / name).read_bytes(), (self.candidate / name).read_bytes())
         for name in refresh.POINTERS:
             self.assertEqual(refresh.manifest(self.proof, name), refresh.manifest(self.candidate, name))
 
@@ -98,9 +100,11 @@ class IndexRefreshTests(unittest.TestCase):
     def test_diff_allowlist(self):
         candidate = "proof/candidates/index-12-1"
         refresh.assert_index_paths([f"{candidate}/baseline.json", "proof/genre-current.js",
-                                    "artist/example/index.html"], candidate)
+                                    "artist/example/index.html", "proof/artist-page.js",
+                                    "proof/artist-page.css"], candidate)
         for path in ("proof/calendar-current.js", "proof/calendar-state.json",
-                     "proof/apple-progress.json", "concert/example/index.html", "index.html"):
+                     "proof/apple-progress.json", "proof/other-page.js",
+                     "concert/example/index.html", "index.html"):
             with self.subTest(path=path), self.assertRaises(ProductionValidationError):
                 refresh.assert_index_paths([path], candidate)
 
@@ -139,3 +143,4 @@ class IndexRefreshTests(unittest.TestCase):
         with patch.object(refresh, "fetch", side_effect=fake_fetch):
             with self.assertRaises(ProductionValidationError):
                 refresh.verify(self.candidate, "https://example.test", timeout=0)
+

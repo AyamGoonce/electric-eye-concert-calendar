@@ -33,8 +33,12 @@ POINTERS = {
     "genre-current.js": (r"var manifest = Object\.freeze\((\{.*?\})\);", "genre-data."),
     "venue-current.js": (r"var manifest = Object\.freeze\((\{.*?\})\);", "venue-data."),
 }
+# The two shared artist-page presentation assets are owned by this index as
+# well as the full calendar publisher. Include them in candidates, verification,
+# promotion, the exact-path allowlist, and rollback snapshots.
+ARTIST_PAGE_ASSETS = ("artist-page.js", "artist-page.css")
 EXPORTS = ("electric-eye-artist-lookup.js", "artist-index.json", "artist-index.csv",
-           "artist-article-associations.csv")
+           "artist-article-associations.csv", *ARTIST_PAGE_ASSETS)
 ROUTES = ("artist", "genre")
 
 
@@ -117,6 +121,9 @@ def build(pages, output):
     validate_content(old, content)
     output.mkdir(parents=True, exist_ok=False)
     write_assets(output, content)
+    static = Path(__file__).with_name("static")
+    for filename in ARTIST_PAGE_ASSETS:
+        shutil.copyfile(static / filename, output / filename)
     genre_file = proof / manifest(proof, "genre-current.js")["data"]
     match = re.search(
         r"window\.ElectricEyeGenreData\s*=\s*Object\.freeze\((\{.*\})\);",
@@ -290,3 +297,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

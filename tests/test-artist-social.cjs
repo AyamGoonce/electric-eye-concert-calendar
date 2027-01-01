@@ -12,7 +12,7 @@ class Element {
   remove(){if(this.parentNode){this.parentNode.children.splice(this.parentNode.children.indexOf(this),1);this.parentNode=null;}}
   setAttribute(name,value){this[name]=value;}
   addEventListener(name,fn){this.events[name]=fn;}
-  querySelector(tag){return this.children.find(n=>tag.startsWith(".")?(n.className||"").split(" ").includes(tag.slice(1)):n.tagName===tag)||null;}
+  querySelector(tag){return all(this,n=>n!==this && (tag.startsWith(".")?(n.className||"").split(" ").includes(tag.slice(1)):n.tagName===tag))[0]||null;}
 }
 function all(node,predicate){return [node,...node.children.flatMap(n=>all(n,predicate))].filter(predicate);}
 function fixture(options={}){
@@ -31,7 +31,7 @@ function fixture(options={}){
   let calls=[];
   let handlers={};
   const document={createElement:tag=>new Element(tag),getElementById:id=>id==="ee-artist-results"?mount:all(mount,n=>n.id===id)[0]||null,addEventListener:(name,fn)=>{handlers[name]=fn;}};
-  const window={ElectricEyeContentIndex:{artists:{example:{n:"Example",ar:[0]}},articles:[{t:"Existing review",u:"/review",y:"concert_review",d:"2026-12-01"}]},ElectricEyeConcertData:[],ElectricEyeGenreData:{genres:[]}};
+  const window={ElectricEyeContentIndex:{artists:options.artists||{example:{n:"Example",ar:[0]}},articles:options.articles||[{t:"Existing review",u:"/review",y:"concert_review",d:"2026-12-01"}]},ElectricEyeConcertData:options.events||[],ElectricEyeGenreData:{genres:options.genres||[]}};
   const fetch=async url=>{
     calls.push(url);
     if(url.includes("electric-eye-album-releases")) return {ok:false};
@@ -140,4 +140,37 @@ test("profile feed conflicts and unsafe URLs cannot replace the reviewed catalog
     const icons=all(mount,n=>(n.className||"").includes("ee-external-icon"));
     assert.deepEqual(icons.map(n=>n.href),["https://music.apple.com/artist/12345?at=1010lScn&app=music&ct=ee-artist-index&ls=1"],bad);
   }
+});
+
+
+test("visual header uses the latest named editorial subject instead of a newer incidental article",async()=>{
+  const base="https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s72-c/";
+  const f=fixture({artists:{example:{n:"Example",al:["Éxample"],ar:[0,1]}},articles:[
+    {t:"Other artist",u:"/other",y:"news",d:"2027-01-01",im:base+"other.jpg"},
+    {t:"Éxample at the venue",u:"/review",y:"concert_review",d:"2026-12-01",im:base+"example.jpg"}
+  ],genres:[{name:"Metal",directArtists:["Example"]},{name:"Heavy Metal",parent:"Metal",directArtists:["Example"]}]});
+  const header=f.mount.querySelector(".ee-hero");
+  assert.equal(header.querySelector("h1").textContent,"Éxample");
+  const photo=header.querySelector(".ee-hero-photo");
+  assert.equal(photo.href,"/review");
+  assert.equal(photo.querySelector("img").src,base.replace("s72-c","s1600")+"example.jpg");
+  photo.querySelector("img").onerror();
+  assert.equal(photo.querySelector("img").src,base+"example.jpg");
+  assert.equal(header.querySelector(".ee-genre-tags").children[0].href,"/genre/heavy-metal/");
+  const cards=all(f.mount,n=>(n.className||"")==="ee-card-photo");
+  assert.equal(cards.length,2);
+  assert.match(cards[0].querySelector("img").src,/\/s900\//);
+  await wait(f.section);
+  assert.ok(f.mount.querySelector(".ee-section-nav").children.some(n=>n.href==="#ee-social-media"));
+});
+test("album-only history uses an uncropped cover, and a calendar-only record has a compact header",()=>{
+  const f=fixture({artists:{example:{n:"Example",ar:[0]}},articles:[
+    {t:"Example album",u:"/album",y:"album_review",d:"2026-12-01",im:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s72-c/cover.jpg"}
+  ]});
+  assert.ok(f.mount.querySelector(".ee-cover-photo"));
+  const c=fixture({artists:{},events:[{h:"Example",d:"2027-01-01",i:"example-event",v:"Venue"}]});
+  assert.match(c.mount.querySelector(".ee-hero").className,/ee-hero-no-image/);
+  assert.equal(c.mount.querySelector(".ee-hero-photo"),null);
+  assert.equal(c.mount.querySelector(".ee-section-nav").children[0].textContent,"Upcoming Concerts");
+  assert.ok(all(c.mount,n=>n.href&&n.href.endsWith("#event-example-event")).length);
 });

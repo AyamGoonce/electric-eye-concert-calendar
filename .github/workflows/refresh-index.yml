@@ -11,6 +11,10 @@ on:
       - 'concert_calendar/artist_identity_overrides.json'
       - 'concert_calendar/content_index.py'
       - 'concert_calendar/static/artist-page.js'
+      - 'concert_calendar/static/artist-page.css'
+      - 'concert_calendar/index_refresh.py'
+      - 'tests/test-artist-social.cjs'
+      - 'tests/test_index_refresh.py'
 
 permissions:
   contents: write
@@ -47,6 +51,9 @@ jobs:
 
       - name: Validate index refresh and publication guards
         run: python -m unittest tests.test_index_refresh tests.test_content_index tests.test_calendar_pages_guard tests.test_genre_index tests.test_venue_articles tests.test_venue_index
+
+      - name: Validate artist page renderer
+        run: node --test tests/test-artist-social.cjs
 
       - name: Check out Pages publication workspace
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -133,3 +140,4 @@ jobs:
         run: |
           echo "Editorial content, genres, artists and venue index refreshed." >> "$GITHUB_STEP_SUMMARY"
           echo "Calendar snapshot, source state, event state and concert routes unchanged." >> "$GITHUB_STEP_SUMMARY"
+

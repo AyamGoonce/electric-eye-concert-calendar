@@ -213,6 +213,125 @@
     return found;
   }
 
+  // Presentation only: canonical slugs, identity evidence and link validators
+  // remain owned by the existing archive renderer.
+  function artistPhotoUrl(url, size) {
+    var upgraded = new URL(url.href);
+    if (/^(?:blogger\.googleusercontent\.com|[1-4]\.bp\.blogspot\.com)$/.test(upgraded.hostname)) {
+      upgraded.pathname = upgraded.pathname.replace(
+        /\/(?:s\d+|w\d+(?:-h\d+)?)(?:-[a-z0-9]+)*\/(?=[^/]+$)/i, "/s" + size + "/"
+      );
+    }
+    return upgraded.href;
+  }
+
+  function artistPhoto(parent, value, href, options) {
+    var url = safeImage(value);
+    if (!url) return false;
+    var link = document.createElement("a");
+    link.className = options.hero ? "ee-hero-photo" : "ee-card-photo";
+    if (options.cover && options.hero) link.className += " ee-cover-photo";
+    link.href = href;
+    var image = document.createElement("img");
+    image.alt = options.hero ? options.caption : "";
+    image.loading = options.hero ? "eager" : "lazy";
+    image.decoding = "async";
+    if (options.hero) image.fetchPriority = "high";
+    else {
+      link.tabIndex = -1;
+      link.setAttribute("aria-hidden", "true");
+    }
+    image.onerror = function () {
+      if (image.src !== url.href) image.src = url.href;
+      else {
+        link.remove();
+        if (options.hero) parent.className += " ee-hero-no-image";
+        else parent.className += " ee-text-card";
+      }
+    };
+    image.src = artistPhotoUrl(url, options.hero ? 1600 : 900);
+    link.append(image);
+    if (options.hero) text(link, "span", options.caption, "ee-photo-caption");
+    parent.append(link);
+    return true;
+  }
+
+  function heroArticle(index, artist, artistName) {
+    if (!artist) return null;
+    var names = [artistName].concat(artist.al || []).map(slugify).filter(Boolean);
+    var articles = (artist.ar || []).map(function (id) {
+      return index.articles[id];
+    }).filter(function (article) {
+      return article && safeImage(article.im);
+    }).sort(function (a,b) { return b.d.localeCompare(a.d); });
+    return articles.find(function (article) {
+      var title = "-" + slugify(article.t) + "-";
+      return names.some(function (name) { return title.includes("-" + name + "-"); });
+    }) || articles[0] || null;
+  }
+
+  function displayArtistName(artist, artistName) {
+    // A reviewed spelling with diacritics may be used for presentation only.
+    // Do not change the canonical name, slug or registry lookup.
+    return (artist && (artist.al || []).find(function (name) {
+      return slugify(name) === slugify(artistName) &&
+        /[\u0300-\u036f]/.test(String(name).normalize("NFD")) &&
+        !/[\u0300-\u036f]/.test(String(artistName).normalize("NFD"));
+    })) || artistName;
+  }
+
+  function renderArtistGenres(copy, artist, artistName, genreData) {
+    var names = [artistName].concat(artist ? artist.al || [] : []).map(slugify);
+    var genres = (genreData.genres || []).filter(function (genre) {
+      return (genre.directArtists || []).some(function (name) {
+        return names.includes(slugify(name));
+      });
+    });
+    genres = genres.filter(function (genre) {
+      return genre.parent || !genres.some(function (child) { return child.parent === genre.name; });
+    });
+    if (!genres.length) return;
+    var tags = document.createElement("div");
+    tags.className = "ee-genre-tags";
+    genres.forEach(function (genre) {
+      var link = text(tags, "a", genre.name);
+      link.href = "/genre/" + slugify(genre.name) + "/";
+    });
+    copy.append(tags);
+  }
+
+  function artistSections(mount) {
+    return Array.from(mount.children).filter(function (node) {
+      return String(node.tagName).toLowerCase() === "section";
+    });
+  }
+
+  function renderSectionNavigation(mount) {
+    var nav = mount.querySelector(".ee-section-nav");
+    if (!nav) return;
+    // Keep section labels and order in sync with independently loaded feeds.
+    Array.from(nav.children).forEach(function (node) { node.remove(); });
+    artistSections(mount).forEach(function (section) {
+      var heading = section.querySelector("h2");
+      if (!heading) return;
+      var key = slugify(heading.textContent);
+      section.id = section.id || "ee-" + key;
+      section.dataset.section = key;
+      var link = text(nav, "a", heading.textContent);
+      link.href = "#" + section.id;
+    });
+    nav.hidden = !nav.children.length;
+  }
+
+  function insertUpcomingSection(mount, section) {
+    var firstEditorial = artistSections(mount).find(function (entry) {
+      var heading = entry.querySelector("h2");
+      return heading && !/^Upcoming /.test(heading.textContent);
+    });
+    if (firstEditorial) mount.insertBefore(section, firstEditorial);
+    else mount.append(section);
+  }
+
   function render() {
     var mount = document.getElementById("ee-artist-results");
     var index = window.ElectricEyeContentIndex;
@@ -271,34 +390,32 @@
 
     mount.dataset.ready = "1";
 
-    var home=document.createElement("a");home.href="https://www.electriceyerock.com/p/welcome-to-electric-eye.html";home.textContent="Electric Eye";home.className="ee-page-kicker ee-home-link";mount.append(home);
-    var title = text(mount, "h1", artistName, "ee-artist-title");
-    renderExternalLinks(title, artist, slug, index);
-
     var articleIds = artist ? (artist.ar || []) : [];
-
+    var header = document.createElement("header");
+    header.className = "ee-hero";
+    var copy = document.createElement("div");
+    copy.className = "ee-hero-copy";
+    var home = text(copy, "a", "Electric Eye", "ee-page-kicker ee-home-link");
+    home.href = "https://www.electriceyerock.com/p/welcome-to-electric-eye.html";
+    var title = text(copy, "h1", displayArtistName(artist, artistName), "ee-artist-title");
+    renderExternalLinks(title, artist, slug, index);
+    renderArtistGenres(copy, artist, artistName, genreData);
     if (articleIds.length) {
-      text(
-        mount,
-        "p",
-        "Reviews, interviews, news and archive coverage.",
-        "ee-page-context"
-      );
-    } else if (matchedEvents.length) {
-      text(
-        mount,
-        "p",
-        "Concert dates and Electric Eye archive connections.",
-        "ee-page-context"
-      );
+      text(copy, "p", articleIds.length + " archive " + (articleIds.length === 1 ? "article" : "articles"), "ee-hero-count");
     } else {
-      text(
-        mount,
-        "p",
-        "Electric Eye artist archive.",
-        "ee-page-context"
-      );
+      text(copy, "p", matchedEvents.length ? "Concert dates and Electric Eye archive connections." : "Electric Eye artist archive.", "ee-hero-count");
     }
+    header.append(copy);
+    var featured = heroArticle(index, artist, artistName);
+    if (!featured || !artistPhoto(header, featured.im, featured.u, {
+      hero: true, cover: featured.y === "album_review", caption: featured.t
+    })) header.className += " ee-hero-no-image";
+    mount.append(header);
+
+    var sectionNav = document.createElement("nav");
+    sectionNav.className = "ee-section-nav";
+    sectionNav.setAttribute("aria-label", "Artist page sections");
+    mount.append(sectionNav);
 
     if (articleIds.length) {
       var groups = {};
@@ -328,7 +445,7 @@
             var item = document.createElement("li");
             item.className = "ee-article-card";
 
-            thumbnail(item, article.im, false);
+            if (!artistPhoto(item, article.im, article.u, {hero:false})) item.className += " ee-text-card";
 
             var copy = document.createElement("div");
 
@@ -367,8 +484,8 @@
           item.className = "ee-article-card";
 
           var link = document.createElement("a");
-          thumbnail(item, event.im, false);
           link.href = calendarUrl+"#event-"+event.i;
+          artistPhoto(item, event.im, link.href, {hero:false});
           link.textContent =
             humanDate(event.d) +
             " — " +
@@ -381,8 +498,9 @@
         });
 
       concertSection.append(concertList);
-      mount.append(concertSection);
+      insertUpcomingSection(mount, concertSection);
     }
+    renderSectionNavigation(mount);
   }
 
   // Album data is an optional, independent public feed. Never block archive rendering.
@@ -472,9 +590,8 @@
         list.append(item);
       });
       section.append(list);
-      var social = document.getElementById("ee-social-media");
-      if (social && social.parentNode === mount) mount.insertBefore(section, social);
-      else mount.append(section);
+      insertUpcomingSection(mount, section);
+      renderSectionNavigation(mount);
     }).catch(function () { /* Album feed failure must not affect existing coverage. */ });
   }
 
@@ -677,6 +794,7 @@
       appendPage();
       section.append(more);
       mount.append(section);
+      renderSectionNavigation(mount);
     }).catch(function () { /* Keep all original archive sections available on feed failure. */ });
   }
 
@@ -698,4 +816,5 @@
 
   renderWithAlbums();
 }());
+
 
