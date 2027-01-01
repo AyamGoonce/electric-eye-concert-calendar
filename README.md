@@ -4,13 +4,13 @@ Indexed artists: **936**
 
 | Link | Verified/corroborated |
 |---|---:|
-| website | 635 |
-| facebook | 612 |
-| instagram | 563 |
-| appleMusic | 717 |
-| youtube | 508 |
+| website | 638 |
+| facebook | 615 |
+| instagram | 566 |
+| appleMusic | 721 |
+| youtube | 511 |
 
-Artists with at least one link: **869**
+Artists with at least one link: **873**
 Corroborated MusicBrainz identities: **376**
 
 ## Identity resolution
@@ -24,7 +24,7 @@ Corroborated MusicBrainz identities: **376**
 
 ## Resolved artists
 
-**869** artists with at least one verified link; **347** with all five.
+**873** artists with at least one verified link; **349** with all five.
 Most complete profiles first; missing links are shown as —.
 
 | Artist | Links | Website | Facebook | Instagram | Apple Music | YouTube |
@@ -233,6 +233,7 @@ Most complete profiles first; missing links are shown as —.
 | [Mr. Big](https://archive.electriceyerock.com/artist/mr-big/) | 5/5 | [Website](https://www.mrbigsite.com/) | [Facebook](https://www.facebook.com/mrbigmusic) | [Instagram](https://www.instagram.com/mrbigmusic/) | [Apple Music](https://music.apple.com/artist/157174?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCMKoGNPOfhxwTc-7XcNuBMw) |
 | [Ms. Lauryn Hill](https://archive.electriceyerock.com/artist/ms-lauryn-hill/) | 5/5 | [Website](https://mslaurynhill.com/) | [Facebook](https://www.facebook.com/mslaurynhill) | [Instagram](https://www.instagram.com/mslaurynhill) | [Apple Music](https://music.apple.com/artist/21434?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCYcofFCRA6l398IofsT6R2A) |
 | [Mudhoney](https://archive.electriceyerock.com/artist/mudhoney/) | 5/5 | [Website](https://web.archive.org/web/19981207073708/http://www.repriserec.com/mudhoney/) | [Facebook](https://www.facebook.com/120610017957082) | [Instagram](https://www.instagram.com/mudhoney_/) | [Apple Music](https://music.apple.com/artist/191949?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCDTbr5CIsgVAwXxUIfukV6w) |
+| [Myrkur](https://archive.electriceyerock.com/artist/myrkur/) | 5/5 | [Website](https://www.myrkurmusic.band/) | [Facebook](https://www.facebook.com/myrkurmyrkur) | [Instagram](https://www.instagram.com/myrkurmyrkur) | [Apple Music](https://music.apple.com/artist/293296859?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCFFMBU8icNNiByGVm-QjJdw) |
 | [Neal Morse](https://archive.electriceyerock.com/artist/neal-morse/) | 5/5 | [Website](https://nealmorse.com/) | [Facebook](https://www.facebook.com/nealmorse) | [Instagram](https://www.instagram.com/neal_morse_official/) | [Apple Music](https://music.apple.com/artist/80743841?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCwP2HsMPpZgVo0_t_YlW9mA) |
 | [New Order](https://archive.electriceyerock.com/artist/new-order/) | 5/5 | [Website](https://www.neworder.com/) | [Facebook](https://www.facebook.com/NewOrder) | [Instagram](https://www.instagram.com/neworderofficial/) | [Apple Music](https://music.apple.com/gb/artist/new-order/176722?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCeROFwqsf3ADf02l5JzVKJg) |
 | [New Years Day](https://archive.electriceyerock.com/artist/new-years-day/) | 5/5 | [Website](https://nydrock.com/) | [Facebook](https://www.facebook.com/nydrock) | [Instagram](https://www.instagram.com/nydrock) | [Apple Music](https://music.apple.com/artist/205776793?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC83JzpBMoHBTQYjcKPBWQkA) |
@@ -362,6 +363,7 @@ Most complete profiles first; missing links are shown as —.
 | [Trivium](https://archive.electriceyerock.com/artist/trivium/) | 5/5 | [Website](https://www.trivium.org/) | [Facebook](https://www.facebook.com/Trivium) | [Instagram](https://www.instagram.com/triviumband/) | [Apple Music](https://music.apple.com/artist/47123955?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC4UQFLK99sYuG1b8oRd5BvQ) |
 | [Trixie Whitley](https://archive.electriceyerock.com/artist/trixie-whitley/) | 5/5 | [Website](https://trixiewhitley.com) | [Facebook](https://www.facebook.com/trixiewhitley) | [Instagram](https://www.instagram.com/trixie_whitley/) | [Apple Music](https://music.apple.com/artist/15806743?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCEaxRmA077OZGbBOPApMqgg) |
 | [U2](https://archive.electriceyerock.com/artist/u2/) | 5/5 | [Website](https://www.u2.com/) | [Facebook](https://www.facebook.com/u2) | [Instagram](https://www.instagram.com/u2/) | [Apple Music](https://music.apple.com/artist/78500?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC4gPNusMDwx2Xm-YI35AkCA) |
+| [Vintage Trouble](https://archive.electriceyerock.com/artist/vintage-trouble/) | 5/5 | [Website](https://vintagetrouble.com/) | [Facebook](https://www.facebook.com/vintagetrouble) | [Instagram](https://www.instagram.com/vintagetrouble/) | [Apple Music](https://music.apple.com/artist/385036602?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC3aMgEYMSEZaEMnWihHxm0g) |
 | [Vltimas](https://archive.electriceyerock.com/artist/vltimas/) | 5/5 | [Website](https://vltimas.com/) | [Facebook](https://www.facebook.com/VLTIMAS) | [Instagram](https://www.instagram.com/vltimas/) | [Apple Music](https://music.apple.com/artist/1445457453?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCqp0lagYnAfjoU1Rtyx1vyw) |
 | [Vomitory](https://archive.electriceyerock.com/artist/vomitory/) | 5/5 | [Website](https://www.vomitory.net) | [Facebook](https://www.facebook.com/vomitoryband) | [Instagram](https://www.instagram.com/vomitoryband/) | [Apple Music](https://music.apple.com/artist/57939788?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCVucP_dRN-8YMtCna1oYMFw) |
 | [Warbringer](https://archive.electriceyerock.com/artist/warbringer/) | 5/5 | [Website](https://warbringermusic.com/) | [Facebook](https://www.facebook.com/Warbringermusic) | [Instagram](https://www.instagram.com/warbringermusic) | [Apple Music](https://music.apple.com/artist/259143526?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCzY92lq2HQwpKRpHeROtGkg) |
@@ -598,6 +600,7 @@ Most complete profiles first; missing links are shown as —.
 | [Kid Congo](https://archive.electriceyerock.com/artist/kid-congo/) | 3/5 | [Website](https://www.officialkidcongopowers.com/) | — | [Instagram](https://www.instagram.com/kidcongopowers/) | — | [YouTube](https://www.youtube.com/user/elkidcongo) |
 | [L.A. Guns](https://archive.electriceyerock.com/artist/l-a-guns/) | 3/5 | — | [Facebook](https://www.facebook.com/officialLAGuns) | — | [Apple Music](https://music.apple.com/artist/85679?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UC6t49qmxsqyUAydwnXTA_iw) |
 | [Lev Radagan](https://archive.electriceyerock.com/artist/lev-radagan/) | 3/5 | [Website](https://www.levradagan.com/) | — | [Instagram](https://www.instagram.com/levradagan) | — | [YouTube](https://www.youtube.com/channel/UCKO4Cia9i2nAOSBz1GxnVvA) |
+| [Loading Data](https://archive.electriceyerock.com/artist/loading-data/) | 3/5 | [Website](https://loadingdata.bandcamp.com/) | [Facebook](https://www.facebook.com/officialdata) | — | [Apple Music](https://music.apple.com/artist/287981965?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Maceo Parker](https://archive.electriceyerock.com/artist/maceo-parker/) | 3/5 | [Website](https://www.maceo.com/) | [Facebook](https://www.facebook.com/realmaceoparker) | — | [Apple Music](https://music.apple.com/artist/84882?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Magne Furuholmen](https://archive.electriceyerock.com/artist/magne-furuholmen/) | 3/5 | [Website](https://magnefuruholmen.com/) | [Facebook](https://www.facebook.com/magnefuruholmen.official) | [Instagram](https://www.instagram.com/magne_furuholmen) | — | — |
 | [Mikkey Dee](https://archive.electriceyerock.com/artist/mikkey-dee/) | 3/5 | [Website](https://mikkeydee.com/) | [Facebook](https://www.facebook.com/mikkeydeeofficial) | — | — | [YouTube](https://www.youtube.com/channel/UCVY4TzmpZLC1c2wJ1sO4LSQ) |
@@ -627,6 +630,7 @@ Most complete profiles first; missing links are shown as —.
 | [The Mastersons](https://archive.electriceyerock.com/artist/the-mastersons/) | 3/5 | [Website](https://www.themastersonsmusic.com/) | [Facebook](https://www.facebook.com/themastersons) | [Instagram](https://www.instagram.com/themastersons) | — | — |
 | [The Quireboys](https://archive.electriceyerock.com/artist/the-quireboys/) | 3/5 | — | [Facebook](https://www.facebook.com/quireboys) | — | [Apple Music](https://music.apple.com/artist/14845708?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCe9qvL76F-E8bXxmcyZo32Q) |
 | [The Residents](https://archive.electriceyerock.com/artist/the-residents/) | 3/5 | — | [Facebook](https://www.facebook.com/TheOfficialResidents) | — | [Apple Music](https://music.apple.com/artist/26238269?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCFsTJlpVitUrSxkQfmLlt5A) |
+| [Thomas Guerlet](https://archive.electriceyerock.com/artist/thomas-guerlet/) | 3/5 | — | — | [Instagram](https://www.instagram.com/thomasguerlet/) | [Apple Music](https://music.apple.com/artist/1510906813?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCI0PYEYaBsQwT8F67QDn_ZA) |
 | [Tift Merritt](https://archive.electriceyerock.com/artist/tift-merritt/) | 3/5 | — | [Facebook](https://www.facebook.com/tiftmerritt) | — | [Apple Music](https://music.apple.com/artist/71353?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/user/tiftmerritt) |
 | [Todd Rundgren](https://archive.electriceyerock.com/artist/todd-rundgren/) | 3/5 | — | [Facebook](https://www.facebook.com/toddrundgren) | [Instagram](https://www.instagram.com/the_todd_rundgren/) | [Apple Music](https://music.apple.com/artist/482336?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Toto](https://archive.electriceyerock.com/artist/toto/) | 3/5 | [Website](https://totoofficial.com) | [Facebook](https://www.facebook.com/totoband) | — | [Apple Music](https://music.apple.com/artist/462614?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
@@ -1218,7 +1222,7 @@ Most complete profiles first; missing links are shown as —.
 | Little Caesar | website, facebook, instagram, youtube |  |  |
 | "Little" Steven Van Zandt | youtube |  |  |
 | Lloyd Cole | instagram |  |  |
-| Loading Data | website, facebook, instagram, appleMusic, youtube |  |  |
+| Loading Data | instagram, youtube |  |  |
 | Louis Cole | facebook, instagram, appleMusic |  |  |
 | Lucifer | website |  |  |
 | M-Pire of Evil | website, facebook, instagram, appleMusic, youtube |  |  |
@@ -1258,7 +1262,6 @@ Most complete profiles first; missing links are shown as —.
 | MRCY | facebook, instagram, appleMusic |  |  |
 | Múr | website |  |  |
 | Murray Head | facebook |  |  |
-| Myrkur | website, facebook, instagram, appleMusic, youtube |  |  |
 | Nails | website, instagram, youtube |  |  |
 | Namakis | website, facebook, instagram, youtube |  |  |
 | Napalm Death | youtube |  |  |
@@ -1445,7 +1448,7 @@ Most complete profiles first; missing links are shown as —.
 | The Winery Dogs | website |  |  |
 | These New Puritans | youtube |  |  |
 | Thom Yorke | website |  |  |
-| Thomas Guerlet | website, facebook, instagram, appleMusic, youtube |  |  |
+| Thomas Guerlet | website, facebook |  |  |
 | Tift Merritt | website, instagram |  |  |
 | Tiwayo | instagram, appleMusic, youtube |  |  |
 | Todd Rundgren | website, youtube |  |  |
@@ -1469,7 +1472,6 @@ Most complete profiles first; missing links are shown as —.
 | Veronica Swift | facebook, instagram, appleMusic, youtube |  |  |
 | Verset Zero | facebook, instagram, appleMusic, youtube |  |  |
 | Vinnie Stigma | website, facebook, appleMusic, youtube |  |  |
-| Vintage Trouble | website, facebook, instagram, appleMusic, youtube |  |  |
 | Violet Grohl | facebook |  |  |
 | Vreid | youtube |  |  |
 | W.A.F.P. | website, facebook, instagram, appleMusic, youtube |  |  |

@@ -26958,8 +26958,50 @@
       "wikidata": "Q1370493"
     },
     "loading-data": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "287981965",
+        "website": "https://loadingdata.bandcamp.com/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html",
+            "https://loadingdata.bandcamp.com/album/double-disco-animal-style",
+            "Article explicitly links the artist's Bandcamp and identifies Lo/Patròn and Alain Johannes.",
+            "https://music.apple.com/us/artist/loading-data/287981965",
+            "Exact album Double Disco Animal Style and track titles match authored Bandcamp catalogue."
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/287981965",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html",
+            "https://loadingdata.bandcamp.com/album/double-disco-animal-style",
+            "Article explicitly links the artist's Bandcamp and identifies Lo/Patròn and Alain Johannes.",
+            "https://loadingdata.bandcamp.com/",
+            "Direct outbound Facebook link from the authored band's Bandcamp page; endpoint not independently accessible."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/officialdata",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html",
+            "https://loadingdata.bandcamp.com/album/double-disco-animal-style",
+            "Article explicitly links the artist's Bandcamp and identifies Lo/Patròn and Alain Johannes.",
+            "https://loadingdata.bandcamp.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://loadingdata.bandcamp.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Loading Data"
     },
     "lorna-shore": {
@@ -31694,8 +31736,82 @@
       "name": "Murray Head"
     },
     "myrkur": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "293296859",
+        "website": "https://www.myrkurmusic.band/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2016/11/myrkur-le-trianon-paris-november-22nd.html",
+            "https://www.musicwaves.fr/frmArticle.aspx?ID=1523&REF=OPETH--MYRKUR--LE-TRIANON-PARIS--22-NOVEMBRE-1",
+            "https://www.myrkurmusic.band/",
+            "Independent review establishes Amalie Bruun/Myrkur at the second Trianon date, 22 November 2016.",
+            "https://music.apple.com/us/album/spine/1696872351",
+            "https://music.apple.com/us/artist/myrkur/293296859",
+            "Exact Relapse release Spine linked to this artist ID."
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/293296859",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2016/11/myrkur-le-trianon-paris-november-22nd.html",
+            "https://www.musicwaves.fr/frmArticle.aspx?ID=1523&REF=OPETH--MYRKUR--LE-TRIANON-PARIS--22-NOVEMBRE-1",
+            "https://www.myrkurmusic.band/",
+            "Independent review establishes Amalie Bruun/Myrkur at the second Trianon date, 22 November 2016.",
+            "https://www.youtube.com/watch?v=EG1Ql0MHkWI",
+            "Relapse Records official release description explicitly links Myrkur's Facebook handle."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/myrkurmyrkur",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2016/11/myrkur-le-trianon-paris-november-22nd.html",
+            "https://www.musicwaves.fr/frmArticle.aspx?ID=1523&REF=OPETH--MYRKUR--LE-TRIANON-PARIS--22-NOVEMBRE-1",
+            "https://www.myrkurmusic.band/",
+            "Independent review establishes Amalie Bruun/Myrkur at the second Trianon date, 22 November 2016.",
+            "https://www.youtube.com/watch?v=EG1Ql0MHkWI",
+            "Relapse Records official release description explicitly links Myrkur's Instagram handle."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/myrkurmyrkur",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2016/11/myrkur-le-trianon-paris-november-22nd.html",
+            "https://www.musicwaves.fr/frmArticle.aspx?ID=1523&REF=OPETH--MYRKUR--LE-TRIANON-PARIS--22-NOVEMBRE-1",
+            "https://www.myrkurmusic.band/",
+            "Independent review establishes Amalie Bruun/Myrkur at the second Trianon date, 22 November 2016.",
+            "https://www.myrkurmusic.band/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.myrkurmusic.band/",
+          "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2016/11/myrkur-le-trianon-paris-november-22nd.html",
+            "https://www.musicwaves.fr/frmArticle.aspx?ID=1523&REF=OPETH--MYRKUR--LE-TRIANON-PARIS--22-NOVEMBRE-1",
+            "https://www.myrkurmusic.band/",
+            "Independent review establishes Amalie Bruun/Myrkur at the second Trianon date, 22 November 2016.",
+            "https://www.youtube.com/channel/UCFFMBU8icNNiByGVm-QjJdw",
+            "Official artist channel identifying Danish Relapse Records project."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCFFMBU8icNNiByGVm-QjJdw",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Myrkur"
     },
     "nails": {
@@ -50185,8 +50301,49 @@
       "name": "Thom Yorke"
     },
     "thomas-guerlet": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1510906813"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/03/thomas-guerlet-la-maroquinerie-paris.html",
+            "https://www.far-prod.com/artistes/thomas-guerlet",
+            "Agency confirms Maroquinerie performances in March and exact debut album.",
+            "https://music.apple.com/us/artist/thomas-guerlet/1510906813",
+            "Exact debut album How Strange to Be Anyone? matches artist's agency."
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/1510906813",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/03/thomas-guerlet-la-maroquinerie-paris.html",
+            "https://www.far-prod.com/artistes/thomas-guerlet",
+            "Agency confirms Maroquinerie performances in March and exact debut album.",
+            "Artist-specific booking agency outbound link; Instagram endpoint not independently accessible."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/thomasguerlet/",
+          "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/03/thomas-guerlet-la-maroquinerie-paris.html",
+            "https://www.far-prod.com/artistes/thomas-guerlet",
+            "Agency confirms Maroquinerie performances in March and exact debut album.",
+            "https://www.youtube.com/channel/UCI0PYEYaBsQwT8F67QDn_ZA",
+            "Artist-specific booking agency outbound link."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCI0PYEYaBsQwT8F67QDn_ZA",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Thomas Guerlet"
     },
     "tift-merritt": {
@@ -51747,8 +51904,86 @@
       "name": "Vinnie Stigma"
     },
     "vintage-trouble": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "385036602",
+        "website": "https://vintagetrouble.com/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/05/vintage-trouble-stade-de-france-st.html",
+            "https://www.bluenote.com/artist/vintage-trouble/",
+            "https://www.pohodafestival.sk/index.php/en/artist/vintage-trouble",
+            "https://www.ac-dc.net/archive/acdc_tour_history_concerts.php?date_id=4271",
+            "Exact Blue Note quartet supported AC/DC in Paris, festival identifies all four members.",
+            "https://music.apple.com/us/artist/vintage-trouble/385036602",
+            "Direct artist-specific festival link."
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/385036602",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/05/vintage-trouble-stade-de-france-st.html",
+            "https://www.bluenote.com/artist/vintage-trouble/",
+            "https://www.pohodafestival.sk/index.php/en/artist/vintage-trouble",
+            "https://www.ac-dc.net/archive/acdc_tour_history_concerts.php?date_id=4271",
+            "Exact Blue Note quartet supported AC/DC in Paris, festival identifies all four members.",
+            "https://www.youtube.com/watch?v=5pDr7cQgTHk",
+            "Festival direct outbound and official artist-channel description corroborate same handle."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/vintagetrouble",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/05/vintage-trouble-stade-de-france-st.html",
+            "https://www.bluenote.com/artist/vintage-trouble/",
+            "https://www.pohodafestival.sk/index.php/en/artist/vintage-trouble",
+            "https://www.ac-dc.net/archive/acdc_tour_history_concerts.php?date_id=4271",
+            "Exact Blue Note quartet supported AC/DC in Paris, festival identifies all four members.",
+            "https://www.youtube.com/watch?v=5pDr7cQgTHk",
+            "Festival direct outbound and official artist-channel description corroborate same handle."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/vintagetrouble/",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/05/vintage-trouble-stade-de-france-st.html",
+            "https://www.bluenote.com/artist/vintage-trouble/",
+            "https://www.pohodafestival.sk/index.php/en/artist/vintage-trouble",
+            "https://www.ac-dc.net/archive/acdc_tour_history_concerts.php?date_id=4271",
+            "Exact Blue Note quartet supported AC/DC in Paris, festival identifies all four members.",
+            "https://vintagetrouble.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://vintagetrouble.com/",
+          "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/05/vintage-trouble-stade-de-france-st.html",
+            "https://www.bluenote.com/artist/vintage-trouble/",
+            "https://www.pohodafestival.sk/index.php/en/artist/vintage-trouble",
+            "https://www.ac-dc.net/archive/acdc_tour_history_concerts.php?date_id=4271",
+            "Exact Blue Note quartet supported AC/DC in Paris, festival identifies all four members.",
+            "https://www.youtube.com/channel/UC3aMgEYMSEZaEMnWihHxm0g",
+            "Direct artist-specific festival link."
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UC3aMgEYMSEZaEMnWihHxm0g",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Vintage Trouble"
     },
     "violet-grohl": {
