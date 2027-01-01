@@ -112,7 +112,7 @@
           if (seen.has(m.slug)) continue;
           let url;
           try {url=new URL(artistUrl(m.slug));} catch (_) {continue;}
-          if (url.protocol !== 'https:' || url.hostname !== 'www.electriceyerock.com' || url.username || url.password || url.port) continue;
+          if (url.protocol !== 'https:' || url.hostname !== 'archive.electriceyerock.com' || url.username || url.password || url.port || url.pathname !== '/artist/'+encodeURIComponent(m.slug)+'/' || url.search || url.hash) continue;
           frag.append(doc.createTextNode(node.nodeValue.slice(last,m.start)));
           const a=doc.createElement('a'); a.href=url.href; a.textContent=m.text;
           a.dataset.eeArtistLink=m.slug; a.className='ee-forum-artist-link'; a.title='Electric Eye artist index: '+m.canonicalName;
@@ -153,7 +153,7 @@
   const useCompact = false; // preview default; enable only after compact publisher is ready
   if (useCompact) sources.unshift(compactUrl);
   const config = {maxPerMessage:8};
-  const route = slug => 'https://www.electriceyerock.com/artist/' + encodeURIComponent(slug) + '/';
+  const route = slug => 'https://archive.electriceyerock.com/artist/' + encodeURIComponent(slug) + '/';
   const status = value => document.documentElement.setAttribute('data-ee-forum-bridge',value);
   let started=false;
   async function start() {
