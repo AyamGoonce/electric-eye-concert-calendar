@@ -7,9 +7,14 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from artist_external_links import (DIGITS, MBID, PLATFORMS, QID, Wikidata, claim_values,
-    eligible_entities, entry_link, report, validate_registry, wikidata_links)
-from artist_musicbrainz_core import audit_candidates
+try:
+    from .artist_external_links import (DIGITS, MBID, PLATFORMS, QID, Wikidata, claim_values,
+        eligible_entities, entry_link, report, validate_registry, wikidata_links)
+    from .artist_musicbrainz_core import audit_candidates
+except ImportError:
+    from artist_external_links import (DIGITS, MBID, PLATFORMS, QID, Wikidata, claim_values,
+        eligible_entities, entry_link, report, validate_registry, wikidata_links)
+    from artist_musicbrainz_core import audit_candidates
 
 
 def link_key(platform, url):
