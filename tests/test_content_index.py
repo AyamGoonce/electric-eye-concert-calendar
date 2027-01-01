@@ -693,7 +693,8 @@ class ContentIndexTests(unittest.TestCase):
             [article["y"] for article in index["articles"]],
             ["concert_review", "album_review", "news"],
         )
-        self.assertNotIn("im", index["articles"][1])
+        self.assertEqual(index["articles"][1]["im"], "https://blogger.googleusercontent.com/example/s320-c/cover.jpg")
+        self.assertNotIn("im", index["articles"][2])
 
 
     def test_concert_review_archive_supplies_structured_artist_identity(self):
