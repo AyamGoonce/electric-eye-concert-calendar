@@ -178,26 +178,70 @@
     return found;
   }
 
-  // Forum integration is opt-in until the native guest search form is verified.
-  // Never search programmatically or create identities from forum content.
+  // Forum integration uses only an already indexed artist, with no background
+  // requests to ProBoards. Both native search and discussion links are opt-in.
   function renderForumSearch(mount, artist, slug) {
     var config = window.ElectricEyeForumSearch;
     if (!artist || !artist.n || artist.hideFromArtistIndex ||
-        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
-        !config || config.enabled !== true ||
-        !/^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(config.queryParam || "")) return;
-    var url = new URL("https://electriceye.freeforums.net/search");
-    Object.keys(config.fixedParams || {}).forEach(function (key) {
-      if (/^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(key) && typeof config.fixedParams[key] === "string")
-        url.searchParams.set(key, config.fixedParams[key]);
-    });
-    url.searchParams.set(config.queryParam, artist.n);
-    var section = document.createElement("section");
-    text(section, "h2", "Forum Discussions");
-    var link = document.createElement("a");
-    link.href = url.href;
-    link.textContent = "Search Electric Eye Forum for " + artist.n;
-    section.append(link);
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !config || config.enabled !== true) return;
+    var searchPath = config.path || "/search";
+    var searchUrl = null;
+    if ((searchPath === "/search" || searchPath === "/search/results") &&
+        /^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(config.queryParam || "")) {
+      searchUrl = new URL("https://electriceye.freeforums.net" + searchPath);
+      Object.keys(config.fixedParams || {}).forEach(function (key) {
+        if (/^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(key) && typeof config.fixedParams[key] === "string")
+          searchUrl.searchParams.set(key, config.fixedParams[key]);
+      });
+      searchUrl.searchParams.set(config.queryParam, artist.n);
+    }
+    // A future approved registry must provide explicit, fresh public board
+    // verification. Raw RSS candidates are never displayed here.
+    var data = window.ElectricEyeForumDiscussions;
+    var seen = new Set(), discussions = [];
+    if (config.discussionsEnabled === true && data && data.schemaVersion === 1 &&
+        data.artists && Object.prototype.hasOwnProperty.call(data.artists, slug) &&
+        Array.isArray(data.artists[slug])) {
+      data.artists[slug].slice(0, 100).forEach(function (row) {
+        if (!row || row.status !== "public-board-verified" || ![4,11].includes(row.boardId) ||
+            typeof row.title !== "string" || !row.title.trim() || row.title.length > 500 ||
+            typeof row.url !== "string") return;
+        var age = Date.now() - Date.parse(row.verifiedAt);
+        if (!Number.isFinite(age) || age < 0 || age > 7 * 86400000) return;
+        try {
+          var u = new URL(row.url);
+          var m = u.pathname.match(/^\/thread\/([1-9][0-9]{0,15})(?:\/[a-z0-9-]+)?\/?$/i);
+          if (u.protocol !== "https:" || u.hostname !== "electriceye.freeforums.net" ||
+              u.username || u.password || u.port || u.search || u.hash || !m ||
+              row.threadId !== m[1] || seen.has(m[1])) return;
+          seen.add(m[1]);
+          discussions.push({title:row.title,url:u.href});
+        } catch (_) { /* Ignore malformed rows. */ }
+      });
+    }
+    if (!searchUrl && !discussions.length) return;
+    var section = document.createElement("details");
+    section.id = "ee-forum-discussions";
+    var summary = document.createElement("summary");
+    summary.textContent = "Forum Discussions";
+    section.append(summary);
+    if (searchUrl) {
+      var link = document.createElement("a");
+      link.href = searchUrl.href;
+      link.textContent = "Search Electric Eye Forum for " + artist.n;
+      section.append(link);
+    }
+    if (discussions.length) {
+      var list = document.createElement("ul");
+      discussions.slice(0, 20).forEach(function (row) {
+        var item = document.createElement("li"), link = document.createElement("a");
+        link.href = row.url;
+        link.textContent = row.title;
+        item.append(link);
+        list.append(item);
+      });
+      section.append(list);
+    }
     mount.append(section);
   }
 
