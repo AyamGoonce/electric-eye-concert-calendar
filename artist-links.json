@@ -5755,6 +5755,17 @@
           "source": "Editorial review",
           "url": "https://billyidol.net/",
           "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/06/billy-idol-zenith-paris-june-22-2015.html",
+            "https://www.youtube.com/channel/UCZAfHkJj43Lir2Id3GiGCjQ",
+            "https://billyidol.net/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCZAfHkJj43Lir2Id3GiGCjQ",
+          "verifiedOn": "2027-01-01"
         }
       },
       "musicbrainz": "47c8f88b-987a-4b64-9175-2b1b57809727",
@@ -6098,6 +6109,17 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.blacksabbath.com/",
           "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/ozzys-final-goodbye-comes-to-big-screen.html",
+            "https://www.youtube.com/channel/UCrx-X329UKv0Y06VhfpFVvw",
+            "https://www.blacksabbath.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCrx-X329UKv0Y06VhfpFVvw",
+          "verifiedOn": "2027-01-01"
         }
       },
       "musicbrainz": "5182c1d9-c7d2-4dad-afa0-ccfeada921a8",
@@ -6873,6 +6895,17 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://bobdylan.com/",
           "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/10/bob-dylan-la-seine-musicale-paris.html",
+            "https://www.youtube.com/channel/UCnRI0ay61tY-fKYzzB3fCnw",
+            "https://www.bobdylan.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCnRI0ay61tY-fKYzzB3fCnw",
+          "verifiedOn": "2027-01-01"
         }
       },
       "musicbrainz": "72c536dc-7137-4477-a521-567eeb840fa8",
@@ -7805,6 +7838,17 @@
           "source": "Wikidata",
           "url": "https://www.bryanadams.com",
           "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/02/bryan-adams-returns-to-paris-at-end-of.html",
+            "https://www.youtube.com/channel/UCxuYPUdTZHRZKVRZ1km1plw",
+            "https://www.bryanadams.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCxuYPUdTZHRZKVRZ1km1plw",
+          "verifiedOn": "2027-01-01"
         }
       },
       "musicbrainz": "4dbf5678-7a31-406a-abbe-232f8ac2cd63",
@@ -8267,7 +8311,8 @@
     },
     "candlemass": {
       "anchors": {
-        "apple": "64944077"
+        "apple": "64944077",
+        "website": "https://candlemass.se/"
       },
       "links": {
         "appleMusic": {
@@ -8300,6 +8345,17 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.instagram.com/candlemassdoom/",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/02/album-review-candlemass-door-to-doom.html",
+            "https://candlemass.se/",
+            "https://candlemass.se/doom/tour-gig-dates/"
+          ],
+          "source": "Editorial review",
+          "url": "https://candlemass.se/",
+          "verifiedOn": "2027-01-01"
         },
         "youtube": {
           "confidence": "corroborated",
@@ -9161,7 +9217,19 @@
     },
     "chuck-garric": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/11/an-interview-with-beasto-blanco.html",
+            "https://www.youtube.com/watch?v=gyViB1n4Ync",
+            "https://alicecooper.com/band/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/officialchuckgarric",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Chuck Garric"
     },
     "cinder-well": {
@@ -9617,7 +9685,8 @@
     },
     "clutch": {
       "anchors": {
-        "apple": "154628"
+        "apple": "154628",
+        "website": "https://clutchmerch.com/"
       },
       "links": {
         "appleMusic": {
@@ -9651,6 +9720,17 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.instagram.com/clutchofficial/",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/08/listen-to-new-clutch-single-here.html",
+            "https://clutchmerch.com/",
+            "https://fkpscorpio.de/fileadmin/press_downloads/fkp.de/Press/CLUTCH/PM_Clutch_19.11.2024.pdf#page=2"
+          ],
+          "source": "Editorial review",
+          "url": "https://clutchmerch.com/",
+          "verifiedOn": "2027-01-01"
         },
         "youtube": {
           "confidence": "corroborated",
@@ -10111,8 +10191,23 @@
       "name": "Cory Seznec"
     },
     "courte-grill-the-buffalo-pailles": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1543740090"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/04/courte-grill-buffalo-pailles-sub-paris.html",
+            "https://music.apple.com/us/artist/courte-grill-and-the-buffalo-pailles/1543740090",
+            "https://music.amazon.com/albums/B09VY635VX",
+            "https://www.electriceyerock.com/2024/09/an-interview-with-blackberry-smoke.html"
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/1543740090",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Courte Grill & the Buffalo Pailles"
     },
     "creatures": {
@@ -11766,7 +11861,8 @@
     },
     "deicide": {
       "anchors": {
-        "apple": "16644222"
+        "apple": "16644222",
+        "website": "https://deicideofficial.com/"
       },
       "editorialAppleEvidence": [
         {
@@ -11854,6 +11950,16 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.instagram.com/deicideofficial/",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/12/cannibal-corpse-and-deicide-at-lolympia.html",
+            "https://deicideofficial.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://deicideofficial.com/",
+          "verifiedOn": "2027-01-01"
         },
         "youtube": {
           "confidence": "corroborated",
@@ -15071,6 +15177,17 @@
           "source": "Editorial review",
           "url": "https://www.eltonjohn.com/",
           "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/04/album-review-elton-john-brandi-carlile.html",
+            "https://www.youtube.com/channel/UCcd0tBtip8YzdTCUw3OVv_Q",
+            "https://linktr.ee/eltonjohn"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCcd0tBtip8YzdTCUw3OVv_Q",
+          "verifiedOn": "2027-01-01"
         }
       },
       "name": "Elton John"
@@ -17950,6 +18067,16 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://franzferdinand.com/",
           "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/04/rock-en-seines-full-line-up-revealed.html",
+            "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCrvJwuMaOeKg1Rb062glUJQ",
+          "verifiedOn": "2027-01-01"
         }
       },
       "musicbrainz": "aa7a2827-f74b-473c-bd79-03d065835cf7",
@@ -19186,7 +19313,8 @@
     },
     "gov-t-mule": {
       "anchors": {
-        "apple": "4926499"
+        "apple": "4926499",
+        "website": "https://mule.net/"
       },
       "links": {
         "appleMusic": {
@@ -19222,6 +19350,17 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.instagram.com/govtmule/",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/05/warren-haynes-to-play-solo-show-in.html",
+            "https://mule.net/",
+            "https://mule.net/about/"
+          ],
+          "source": "Editorial review",
+          "url": "https://mule.net/",
+          "verifiedOn": "2027-01-01"
         },
         "youtube": {
           "confidence": "corroborated",
@@ -19475,6 +19614,17 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.gunsnroses.com/",
           "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/fridays-playlist-never-ending-sessions.html",
+            "https://www.youtube.com/channel/UCIak6JLVOjqhStxrL1Lcytw",
+            "https://gunsnroses.com/pages/videos"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCIak6JLVOjqhStxrL1Lcytw",
+          "verifiedOn": "2027-01-01"
         }
       },
       "musicbrainz": "eeb1195b-f213-4ce1-b28c-8565211f8e43",
@@ -19660,7 +19810,20 @@
     },
     "hafid-djemai": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+            "https://www.youtube.com/watch?v=B3rXUx6GKk4",
+            "https://www.youtube.com/watch?v=zP1dYhaEp3E",
+            "https://shotgun.live/fr/events/hafid-djemai-23-01-26"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/@hafiddjemai9943",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Hafid Djemaï"
     },
     "haken": {
@@ -23001,8 +23164,47 @@
       "name": "Joanne Shaw Taylor"
     },
     "joe-black": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "website": "https://www.misterjoeblack.com/"
+      },
+      "links": {
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/joe-black-elysee-montmartre-paris.html",
+            "https://www.misterjoeblack.com/liveshows",
+            "https://tickets.brightonspiegeltent.com/seasons/17b1b3f0-126a-49e3-b813-979c0bc12561",
+            "https://www.komedia.co.uk/shows/joe-blacks-kleines-kabarett/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/misterjoeblackmusic",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/joe-black-elysee-montmartre-paris.html",
+            "https://www.misterjoeblack.com/liveshows",
+            "https://tickets.brightonspiegeltent.com/seasons/17b1b3f0-126a-49e3-b813-979c0bc12561",
+            "https://www.komedia.co.uk/shows/joe-blacks-kleines-kabarett/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/misterjoeblack",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/joe-black-elysee-montmartre-paris.html",
+            "https://www.misterjoeblack.com/liveshows",
+            "https://tickets.brightonspiegeltent.com/seasons/17b1b3f0-126a-49e3-b813-979c0bc12561",
+            "https://www.komedia.co.uk/shows/joe-blacks-kleines-kabarett/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.misterjoeblack.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Joe Black"
     },
     "joe-bonamassa": {
@@ -25134,6 +25336,16 @@
           "source": "Wikidata",
           "url": "https://kissonline.com",
           "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/kiss-reach-end-of-road-with-new.html",
+            "https://www.youtube.com/channel/UCyOw2FDjfQOFQH7paKxNVvA"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCyOw2FDjfQOFQH7paKxNVvA",
+          "verifiedOn": "2027-01-01"
         }
       },
       "musicbrainz": "e1f1e33e-2e4c-4d43-b91b-7064068d3283",
@@ -26664,8 +26876,22 @@
       "wikidata": "Q19667964"
     },
     "lil2hood-aka-fla-h": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "website": "https://lil2hood.bandcamp.com/"
+      },
+      "links": {
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/12/lil2hood-aka-flah-olympia-paris.html",
+            "https://lil2hood.bandcamp.com/community",
+            "https://ra.co/dj/lil2hood"
+          ],
+          "source": "Editorial review",
+          "url": "https://lil2hood.bandcamp.com/",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Lil2Hood AKA Fla$h"
     },
     "lilya": {
@@ -27864,6 +28090,17 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.madonna.com/",
           "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/12/school-is-back-in-session-for-madonna.html",
+            "https://www.youtube.com/channel/UC81VD6eeuLLSfyY_D-N8sVw",
+            "https://www.warnerrecords.com/node/4336"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UC81VD6eeuLLSfyY_D-N8sVw",
+          "verifiedOn": "2027-01-01"
         }
       },
       "musicbrainz": "79239441-bfd5-4981-a70c-55c3f15c1287",
@@ -29209,8 +29446,24 @@
       "wikidata": "Q441742"
     },
     "max-darmon": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "666269014"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/06/max-darmon-cafe-de-la-danse-paris-june.html",
+            "https://music.apple.com/us/artist/max-darmon/666269014",
+            "https://music.apple.com/us/album/la-grande-aventure-ep/1676487886",
+            "https://www.bonsaimusic.fr/produit/la-grande-aventure/",
+            "https://www.paris-move.com/max-darmon-le-clip-de-litinerante/"
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/666269014",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Max Darmon"
     },
     "mayday-parade": {
@@ -29788,7 +30041,8 @@
     },
     "mick-jagger": {
       "anchors": {
-        "apple": "365667"
+        "apple": "365667",
+        "website": "https://www.mickjagger.com/"
       },
       "links": {
         "appleMusic": {
@@ -29821,6 +30075,17 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.instagram.com/mickjagger/",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/ronnie-wood-at-olympia-with-imelda-may.html",
+            "https://www.mickjagger.com/",
+            "https://www.mickjagger.com/collections/music"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.mickjagger.com/",
+          "verifiedOn": "2027-01-01"
         },
         "youtube": {
           "confidence": "corroborated",
@@ -33573,6 +33838,16 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.ozzy.com/",
           "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/ozzys-final-goodbye-comes-to-big-screen.html",
+            "https://www.youtube.com/channel/UCe3JCin4Gnv9azlWnAs5keg"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCe3JCin4Gnv9azlWnAs5keg",
+          "verifiedOn": "2027-01-01"
         }
       },
       "musicbrainz": "8aa5b65a-5b3c-4029-92bf-47a544356934",
@@ -36136,7 +36411,8 @@
     },
     "renaud": {
       "anchors": {
-        "apple": "2766105"
+        "apple": "2766105",
+        "website": "https://www.renaud-lesite.fr/"
       },
       "links": {
         "appleMusic": {
@@ -36173,6 +36449,17 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.instagram.com/renaud.officiel/",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/12/renaud-dedicaces-fnac-bercy-village.html",
+            "https://www.renaud-lesite.fr/",
+            "https://www.youtube.com/channel/UCgAzLzRqbhv6Ipcf5_VuoMQ"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.renaud-lesite.fr/",
+          "verifiedOn": "2027-01-01"
         },
         "youtube": {
           "confidence": "corroborated",
@@ -36781,7 +37068,8 @@
     },
     "rob-zombie": {
       "anchors": {
-        "apple": "110374"
+        "apple": "110374",
+        "website": "https://www.robzombie.com/"
       },
       "links": {
         "appleMusic": {
@@ -36815,6 +37103,17 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.instagram.com/robzombieofficial/",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/10/rob-zombie-announces-new-album-check.html",
+            "https://www.robzombie.com/",
+            "https://www.robzombie.com/tour"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.robzombie.com/",
+          "verifiedOn": "2027-01-01"
         },
         "youtube": {
           "confidence": "corroborated",
@@ -36884,7 +37183,8 @@
     },
     "robert-jon-the-wreck": {
       "anchors": {
-        "apple": "462794692"
+        "apple": "462794692",
+        "website": "https://robertjonandthewreck.com/"
       },
       "editorialAppleEvidence": [
         {
@@ -36999,6 +37299,17 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.instagram.com/robertjonandthewreck/",
           "verifiedOn": "2026-12-31"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/11/robert-jon-wreck-just-keep-rolling.html",
+            "https://robertjonandthewreck.com/",
+            "https://www.youtube.com/channel/UCLvYKXCgLuYHklyTZGj0V-A"
+          ],
+          "source": "Editorial review",
+          "url": "https://robertjonandthewreck.com/",
+          "verifiedOn": "2027-01-01"
         },
         "youtube": {
           "confidence": "corroborated",
@@ -38328,7 +38639,34 @@
     },
     "sandra-hamaidi": {
       "anchors": {},
-      "links": {},
+      "links": {
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+            "https://www.youtube.com/watch?v=2377QaZVPuw",
+            "https://www.youtube.com/watch?v=dyJNVg2lI1A",
+            "https://www.youtube.com/watch?v=hukt-4f57pk",
+            "https://linkaband.com/sandra-hamaidi"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/sandra-hamaidi-100063858334535",
+          "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+            "https://www.youtube.com/watch?v=2377QaZVPuw",
+            "https://www.youtube.com/watch?v=dyJNVg2lI1A",
+            "https://www.youtube.com/watch?v=hukt-4f57pk",
+            "https://linkaband.com/sandra-hamaidi"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.instagram.com/sandra_hamaidi",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Sandra Hamaïdi"
     },
     "sandra-nkake": {
@@ -42160,8 +42498,64 @@
       "name": "Stevie Wonder"
     },
     "sticks-n-stones": {
-      "anchors": {},
-      "links": {},
+      "anchors": {
+        "apple": "1580629882",
+        "website": "https://sticksnstonesofficial.com/"
+      },
+      "links": {
+        "appleMusic": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/11/sticks-n-stones-bal-chavaux-montreuil.html",
+            "https://linktr.ee/sticksnstonesband",
+            "https://sticksnstonesofficial.com/",
+            "https://www.bandsintown.com/a/15578652-sticks-n%27-stones-band",
+            "https://music.apple.com/us/artist/sticks-n-stones-band/1580629882"
+          ],
+          "source": "Editorial review",
+          "url": "https://music.apple.com/artist/1580629882",
+          "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/11/sticks-n-stones-bal-chavaux-montreuil.html",
+            "https://linktr.ee/sticksnstonesband",
+            "https://sticksnstonesofficial.com/",
+            "https://www.bandsintown.com/a/15578652-sticks-n%27-stones-band",
+            "https://music.apple.com/us/artist/sticks-n-stones-band/1580629882"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.facebook.com/sticksnstonesbandofficial",
+          "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/11/sticks-n-stones-bal-chavaux-montreuil.html",
+            "https://linktr.ee/sticksnstonesband",
+            "https://sticksnstonesofficial.com/",
+            "https://www.bandsintown.com/a/15578652-sticks-n%27-stones-band",
+            "https://music.apple.com/us/artist/sticks-n-stones-band/1580629882"
+          ],
+          "source": "Editorial review",
+          "url": "https://sticksnstonesofficial.com/",
+          "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/11/sticks-n-stones-bal-chavaux-montreuil.html",
+            "https://linktr.ee/sticksnstonesband",
+            "https://sticksnstonesofficial.com/",
+            "https://www.bandsintown.com/a/15578652-sticks-n%27-stones-band",
+            "https://music.apple.com/us/artist/sticks-n-stones-band/1580629882"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCAvtmKhGR9Fg4xGLDvcXcUQ",
+          "verifiedOn": "2027-01-01"
+        }
+      },
       "name": "Sticks N' Stones"
     },
     "stiff-little-fingers": {
@@ -49990,6 +50384,17 @@
           "source": "Editorial review",
           "url": "https://www.thewildhearts.com",
           "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/12/ginger-wildhearts-birthday-gift.html",
+            "https://www.youtube.com/channel/UC6KKHBx6V4Mi0XODJet-G6g",
+            "https://www.thewildhearts.co.uk/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UC6KKHBx6V4Mi0XODJet-G6g",
+          "verifiedOn": "2027-01-01"
         }
       },
       "musicbrainz": "d0d93f12-bb1a-4053-99f7-bcf5e63cf844",
@@ -50901,6 +51306,17 @@
           ],
           "source": "Editorial review",
           "url": "https://www.iommi.com/",
+          "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/album-review-tony-iommi-from-dark.html",
+            "https://www.youtube.com/channel/UCy_NHe8L1ANqucFG_0VZs0A",
+            "https://linktr.ee/tonyiommiofficial"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCy_NHe8L1ANqucFG_0VZs0A",
           "verifiedOn": "2027-01-01"
         }
       },
@@ -52509,6 +52925,17 @@
           "source": "Wikidata",
           "url": "https://www.waspnation.com/",
           "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/06/wasp-le-forum-vaureal-june-10th-2025.html",
+            "https://www.youtube.com/channel/UCDgsAjjCOfP788pAYA0dgDQ",
+            "https://fkpscorpio.de/fileadmin/press_downloads/fkp.de/Press/W.A.S.P/PM_W.A.S.P._11.12.2024.pdf"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCDgsAjjCOfP788pAYA0dgDQ",
+          "verifiedOn": "2027-01-01"
         }
       },
       "musicbrainz": "171cbc8f-8ab3-4aec-9916-f0bdbe26bb79",
@@ -54264,6 +54691,17 @@
           "source": "MusicBrainz CC0 core snapshot",
           "url": "https://www.zztop.com/",
           "verifiedOn": "2026-12-31"
+        },
+        "youtube": {
+          "confidence": "verified",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/08/rip-frank-beard.html",
+            "https://www.youtube.com/channel/UCXdqh7TtuMuqasECfTItzXA",
+            "https://www.zztop.com/"
+          ],
+          "source": "Editorial review",
+          "url": "https://www.youtube.com/channel/UCXdqh7TtuMuqasECfTItzXA",
+          "verifiedOn": "2027-01-01"
         }
       },
       "musicbrainz": "a81259a0-a2f5-464b-866e-71220f2739f1",
