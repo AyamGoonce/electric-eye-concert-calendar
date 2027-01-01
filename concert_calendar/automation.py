@@ -935,6 +935,15 @@ def build(args) -> int:
                 events, pipeline_report.genre_report, published_events, candidate_state,
             ),
         )
+        # Reviewed exact billing evidence comes last: explicit source, manual,
+        # editorial, research and verified prior-publication genres all win.
+        from concert_calendar.genre_reviewed_bills import enrich_from_reviewed_bills
+        pipeline_report = replace(
+            pipeline_report,
+            genre_report=enrich_from_reviewed_bills(
+                events, pipeline_report.genre_report, candidate_state,
+            ),
+        )
         change_report = build_change_report(events, previous_state, candidate_state, now=now)
         state_digest = write_state(output_dir / STATE_FILENAME, candidate_state)
         candidate_source_state = build_source_state(
