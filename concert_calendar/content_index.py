@@ -966,7 +966,7 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
         if post_id:
             article["pi"] = post_id
         picture = resized_blogger_image(entry)
-        if picture and article_type in {"concert_review", "news"}:
+        if picture:
             article["im"] = picture
         article_id = len(articles)
         # Apply the same exclusion to all association sources.
