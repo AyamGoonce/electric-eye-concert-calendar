@@ -18,7 +18,7 @@
     if (window.ElectricEyeForumLinksDisabled === true) {status('disabled');return;}
     const bridge=window.ElectricEyeForumBridge;
     if (!bridge) {status('bridge-missing');return;}
-    if (!bridge.isMusicThread(document)) {status('not-music-thread');return;}
+    if (!bridge.postBoardMode(document)) {status('not-eligible-thread');return;}
     if (!document.querySelector('.message')) {status('no-messages');return;}
     let matcher;
     for (let i=0;i<sources.length;i++) {
