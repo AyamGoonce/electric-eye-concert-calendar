@@ -24,8 +24,18 @@ test('forum DOM adapter checks board, skips quotes/signatures/anchors and links 
     createDocumentFragment(){return {items:[],append(a){this.items.push(a);}};},
     createTextNode(t){return tn(t,null);},createElement(t){return mk(t);}
   };
-  assert.equal(linkMessages(doc,matcher,slug=>'https://www.electriceyerock.com/artist/'+slug+'/'),2);
-  assert.deepEqual(first.replacement.filter(x=>x.tag==='a').map(x=>x.href),['https://www.electriceyerock.com/artist/black-sabbath/','https://www.electriceyerock.com/artist/metallica/']);
+  for (const invalid of [
+    slug=>'https://www.electriceyerock.com/artist/'+slug+'/',
+    slug=>'https://archive.electriceyerock.com/not-an-artist/'+slug+'/',
+    slug=>'https://archive.electriceyerock.com/artist/wrong-slug/',
+    slug=>'https://archive.electriceyerock.com/artist/'+slug+'/?unexpected=1'
+  ]) {
+    assert.equal(linkMessages(doc,matcher,invalid),0);
+    assert.equal(first.replacement,null);
+    delete msg.dataset.eeArtistProcessed;
+  }
+  assert.equal(linkMessages(doc,matcher,slug=>'https://archive.electriceyerock.com/artist/'+slug+'/'),2);
+  assert.deepEqual(first.replacement.filter(x=>x.tag==='a').map(x=>x.href),['https://archive.electriceyerock.com/artist/black-sabbath/','https://archive.electriceyerock.com/artist/metallica/']);
   for(const n of [second,quoted,signed,linked])assert.equal(n.replacement,null);
   doc.querySelectorAll=()=>[{href:'https://electriceye.freeforums.net/board/12/random-shiznit',closest:()=>null}];
   assert.equal(linkMessages(doc,matcher,()=>{throw Error('must not link');}),0);
@@ -95,7 +105,7 @@ test('bootstrap falls back to authoritative raw index and exposes only status',a
   const source=fs.readFileSync('forum-bridge/proboards-bootstrap.js','utf8');
   const statuses=[],calls=[],warnings=[];
   const document={readyState:'complete',documentElement:{setAttribute(k,v){assert.equal(k,'data-ee-forum-bridge');statuses.push(v);}},querySelector:()=>({})};
-  const window={ElectricEyeForumBridge:{isMusicThread:()=>true,makeMatcher:x=>x,linkMessages:()=>4}};
+  const window={ElectricEyeForumBridge:{isMusicThread:()=>true,makeMatcher:x=>x,linkMessages:(doc,matcher,route)=>{assert.equal(route('the-obsessed'),'https://archive.electriceyerock.com/artist/the-obsessed/');return 4;}}};
   vm.runInNewContext(source,{window,document,AbortController,setTimeout,clearTimeout,console:{warn(...args){warnings.push(args);}},fetch:async(url,opts)=>{calls.push(url);assert.equal(opts.credentials,'omit');if(calls.length===1)throw new Error('test network failure');return {ok:true,json:async()=>({artists:[]})};}});
   await new Promise(resolve=>setImmediate(resolve));
   assert.deepEqual(statuses,['installed','loading-index-1','loading-index-2','linked-4']);
