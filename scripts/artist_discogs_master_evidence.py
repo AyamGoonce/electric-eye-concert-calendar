@@ -204,7 +204,11 @@ def resolve_apple(job,client,typed_apple_ids=()):
     return {'status':'verified','artist_id':aid,'artist_wrapper_verified':True,'albums':albums,'queries':queries}
 
 def fingerprint(job,typed):
-    return sha256(json.dumps([job,sorted(map(str,typed))],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    # Ignore transient candidate-only fields and row ordering. The durable
+    # identity and actual reviewed article/master evidence are the cache key.
+    evidence=sorted({(str(x.get('postId','')),x.get('articleUrl',''),x.get('articleTitle',''),str(x.get('masterId','')),title_key(x.get('title')),str(x.get('year','')),x.get('reviewedContext','')) for x in job['evidence']})
+    stable=[job.get('slug'),job.get('name'),sorted(job.get('aliases',[])),str(job.get('discogsArtistId','')),job.get('dataset_sha256'),job.get('source_url'),evidence,sorted(map(str,typed))]
+    return sha256(json.dumps(stable,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 def run_apple_jobs(jobs,registry,typed_ids,cache,*,client,now=None):
     """Cache exact positive/negative outcomes and persistent provider backoff.
