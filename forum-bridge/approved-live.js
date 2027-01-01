@@ -20,7 +20,7 @@ function plan(index, feed, prev, now=Date.now()) {
   }
   for(const row of prev.rows){const n=valid(row);if(!n||old.has(n.threadId))throw Error('Invalid previous row');old.set(n.threadId,n);}
   for(const item of feed){const n=normalizedThread(item);if(!n)continue;const found=incoming.get(n.threadId);if(found&&(found.title!==n.title||found.url!==n.url))throw Error('Conflicting RSS thread');incoming.set(n.threadId,n);}
-  const matches=n=>[...new Set(matcher.match(n.title).map(x=>x.slug))];
+  const matches=n=>[...new Set(matcher.matchThreadTitle(n.title).map(x=>x.slug))];
   const keep=[],refresh=[],fresh=[];
   for(const [id,n] of old){
     const changed=incoming.get(id);
@@ -58,7 +58,7 @@ function finalize(index, planned, results, now=Date.now()){
   for(const n of [...map.values()].sort((a,b)=>a.threadId.localeCompare(b.threadId,'en',{numeric:true}))){
     const age=now-Date.parse(n.verifiedAt);
     if(age<0||age>7*DAY)continue;
-    const slugs=[...new Set(matcher.match(n.title).map(m=>m.slug))];
+    const slugs=[...new Set(matcher.matchThreadTitle(n.title).map(m=>m.slug))];
     if(!slugs.length)continue;
     rows.push(n);
     for(const slug of slugs)(artists[slug] ||= []).push(n);
