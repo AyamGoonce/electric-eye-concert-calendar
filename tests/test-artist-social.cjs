@@ -174,3 +174,44 @@ test("album-only history uses an uncropped cover, and a calendar-only record has
   assert.equal(c.mount.querySelector(".ee-section-nav").children[0].textContent,"Upcoming Concerts");
   assert.ok(all(c.mount,n=>n.href&&n.href.endsWith("#event-example-event")).length);
 });
+
+test("video hero upgrades the same YouTube ID and accepts only a decoded high-resolution image",()=>{
+  const f=fixture({articles:[{t:"Example (video)",u:"/video",y:"other",d:"2026-12-01",
+    im:"https://img.youtube.com/vi/lUOTxfyd8Yk/default.jpg"}]});
+  const hero=f.mount.querySelector(".ee-hero-photo");
+  const img=hero.querySelector("img");
+  assert.equal(img.src,"https://img.youtube.com/vi/lUOTxfyd8Yk/maxresdefault.jpg");
+  assert.equal(img.hidden,true);
+  img.naturalWidth=1280;img.naturalHeight=720;img.onload();
+  assert.equal(img.hidden,false);
+  assert.equal(hero.href,"/video");
+});
+
+test("video hero rejects tiny HTTP-200 placeholders and falls through to the next ranked article",()=>{
+  const f=fixture({artists:{example:{n:"Example",ar:[0,1,2]}},articles:[
+    {t:"Example (video)",u:"/video",y:"other",d:"2026-12-04",im:"https://img.youtube.com/vi/lUOTxfyd8Yk/default.jpg"},
+    {t:"Other artist",u:"/other",y:"news",d:"2026-12-03",im:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s72-c/other.jpg"},
+    {t:"Example live",u:"/live",y:"concert_review",d:"2026-12-02",im:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s72-c/live.jpg"}
+  ]});
+  let image=f.mount.querySelector(".ee-hero-photo").querySelector("img");
+  image.naturalWidth=120;image.naturalHeight=90;image.onload();
+  assert.equal(image.src,"https://img.youtube.com/vi/lUOTxfyd8Yk/hq720.jpg");
+  image.naturalWidth=480;image.naturalHeight=360;image.onload();
+  const next=f.mount.querySelector(".ee-hero-photo");
+  assert.equal(next.href,"/live");
+  assert.match(next.querySelector("img").src,/\/s1600\/live.jpg$/);
+  assert.equal(next.querySelector(".ee-photo-caption").textContent,"Example live");
+  assert.equal(all(f.mount,n=>n.className==="ee-hero-photo").length,1);
+});
+
+test("video-only hero falls back to compact header when both high-res requests fail",()=>{
+  const f=fixture({articles:[{t:"Example video",u:"/video",y:"other",d:"2026-12-01",
+    im:"https://i.ytimg.com/vi/lUOTxfyd8Yk/default.jpg"}]});
+  const image=f.mount.querySelector(".ee-hero-photo").querySelector("img");
+  image.onerror();
+  assert.match(image.src,/hq720.jpg$/);
+  image.onerror();
+  assert.equal(f.mount.querySelector(".ee-hero-photo"),null);
+  assert.match(f.mount.querySelector(".ee-hero").className,/ee-hero-no-image/);
+  assert.ok(all(f.mount,n=>n.href==="/video").length);
+});

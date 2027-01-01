@@ -225,6 +225,19 @@
     return upgraded.href;
   }
 
+  // Blogger's YouTube media$thumbnail is often the 120x90 default.
+  // Request the same video ID's larger variants, never a different video.
+  // YouTube can return a tiny placeholder with HTTP 200: check decoded size.
+  function youtubeHeroVariants(url) {
+    if (!/^(?:img\.youtube\.com|i[0-9]*\.ytimg\.com)$/.test(url.hostname)) return null;
+    var match = url.pathname.match(/^\/(vi|vi_webp)\/([A-Za-z0-9_-]{11})\/[^/]+$/);
+    if (!match) return [];
+    var ext = match[1] === "vi_webp" ? ".webp" : ".jpg";
+    return ["maxresdefault", "hq720"].map(function (name) {
+      return url.origin + "/" + match[1] + "/" + match[2] + "/" + name + ext;
+    });
+  }
+
   function artistPhoto(parent, value, href, options) {
     var url = safeImage(value);
     if (!url) return false;
@@ -241,33 +254,73 @@
       link.tabIndex = -1;
       link.setAttribute("aria-hidden", "true");
     }
-    image.onerror = function () {
-      if (image.src !== url.href) image.src = url.href;
-      else {
-        link.remove();
-        if (options.hero) parent.className += " ee-hero-no-image";
-        else parent.className += " ee-text-card";
-      }
-    };
-    image.src = artistPhotoUrl(url, options.hero ? 1600 : 900);
+    var videoVariants = options.hero ? youtubeHeroVariants(url) : null;
+    var attempts = videoVariants === null ?
+      Array.from(new Set([artistPhotoUrl(url, options.hero ? 1600 : 900), url.href])) :
+      videoVariants;
+    var attempt = 0;
+    function rejected() {
+      link.remove();
+      if (options.onRejected) options.onRejected();
+      else if (options.hero) parent.className += " ee-hero-no-image";
+      else parent.className += " ee-text-card";
+    }
+    function nextImage() {
+      attempt++;
+      if (attempt < attempts.length) image.src = attempts[attempt];
+      else rejected();
+    }
+    image.onerror = nextImage;
+    if (videoVariants !== null) {
+      image.hidden = true;
+      image.onload = function () {
+        // A 120x90 or 480x360 fallback is not a suitable full-width hero.
+        // 960x540 is a minimum, not a guarantee of visual sharpness.
+        if (image.naturalWidth >= 960 && image.naturalHeight >= 540) {
+          image.hidden = false;
+        } else nextImage();
+      };
+    }
+    if (!attempts.length) return false;
     link.append(image);
     if (options.hero) text(link, "span", options.caption, "ee-photo-caption");
     parent.append(link);
+    image.src = attempts[0];
     return true;
   }
 
-  function heroArticle(index, artist, artistName) {
-    if (!artist) return null;
+  function heroArticles(index, artist, artistName) {
+    if (!artist) return [];
     var names = [artistName].concat(artist.al || []).map(slugify).filter(Boolean);
     var articles = (artist.ar || []).map(function (id) {
       return index.articles[id];
     }).filter(function (article) {
       return article && safeImage(article.im);
     }).sort(function (a,b) { return b.d.localeCompare(a.d); });
-    return articles.find(function (article) {
+    function named(article) {
       var title = "-" + slugify(article.t) + "-";
       return names.some(function (name) { return title.includes("-" + name + "-"); });
-    }) || articles[0] || null;
+    }
+    // Same ordering rule as before: all title matches first, then other
+    // associated articles; newest first within each group.
+    return articles.filter(named).concat(articles.filter(function (article) {
+      return !named(article);
+    }));
+  }
+
+  function renderArtistHero(header, candidates) {
+    var position = 0;
+    function nextArticle() {
+      while (position < candidates.length) {
+        var article = candidates[position++];
+        if (artistPhoto(header, article.im, article.u, {
+          hero: true, cover: article.y === "album_review", caption: article.t,
+          onRejected: nextArticle
+        })) return;
+      }
+      header.className += " ee-hero-no-image";
+    }
+    nextArticle();
   }
 
   function displayArtistName(artist, artistName) {
@@ -406,10 +459,7 @@
       text(copy, "p", matchedEvents.length ? "Concert dates and Electric Eye archive connections." : "Electric Eye artist archive.", "ee-hero-count");
     }
     header.append(copy);
-    var featured = heroArticle(index, artist, artistName);
-    if (!featured || !artistPhoto(header, featured.im, featured.u, {
-      hero: true, cover: featured.y === "album_review", caption: featured.t
-    })) header.className += " ee-hero-no-image";
+    renderArtistHero(header, heroArticles(index, artist, artistName));
     mount.append(header);
 
     var sectionNav = document.createElement("nav");
