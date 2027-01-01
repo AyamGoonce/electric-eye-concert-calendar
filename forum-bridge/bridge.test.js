@@ -166,3 +166,40 @@ test('both boards have no count ceiling; duplicates, inline formatting and venue
     assert.equal(linkMessages(doc,m,route),0);
   }
 });
+
+test('concert billing conjunction variants preserve whole identities and resolve separate artists',()=>{
+  const m=makeMatcher({artists:[
+    rec('Bruce Springsteen','bruce-springsteen',{aliases:['Bruce Springsteen and The E Street Band']}),
+    rec('The E Street Band','the-e-street-band',{hideFromArtistIndex:true}),
+    rec('Florence + The Machine','florence-the-machine'),
+    rec('Nick Cave & The Bad Seeds','nick-cave-the-bad-seeds'),
+    rec('Nick Cave','nick-cave'),rec('The Bad Seeds','the-bad-seeds'),
+    rec('Earl Sweatshirt','earl-sweatshirt'),rec('Mike','mike'),
+    rec('Black Sabbath','black-sabbath'),rec('Fish','fish'),rec('Yes','yes'),
+    rec('Fish and Yes','hidden-pair',{hideFromArtistIndex:true}),
+    rec('Conflicting Band','conflict-one',{aliases:['Joint and Act']}),
+    rec('Conflicting Other Band','conflict-two',{aliases:['Joint & Act']}),
+    rec('Joint','joint'),rec('Act','act'),
+    rec('Other Pair','other-pair',{aliases:['Joint and Another Act']}),
+    rec('Hidden Other Pair','hidden-other-pair',{aliases:['Joint & Another Act'],hideFromArtistIndex:true}),
+    rec('Another Act','another-act')
+  ]});
+  const names=s=>m.matchPostLine(s).map(x=>x.slug);
+  for (const name of ['Bruce Springsteen','Bruce Springsteen & The E Street Band','Bruce Springsteen and The E Street Band','Bruce Springsteen & the E Street Band']) {
+    const line='7/1/26 '+name+' @ Black Sabbath';
+    assert.deepEqual(names(line),['bruce-springsteen']);
+    const hit=m.matchPostLine(line)[0];assert.equal(line.slice(hit.start,hit.end),name);
+  }
+  assert.deepEqual(names('7/1/26 Bruce Springsteen & Unknown Backing Band @ Black Sabbath'),['bruce-springsteen']);
+  assert.deepEqual(names('7/1/26 Bruce Springsteen & The E Street Band + Earl Sweatshirt & Mike @ Black Sabbath'),['bruce-springsteen','earl-sweatshirt','mike']);
+  assert.deepEqual(names('7/1/26 Earl Sweatshirt and Mike @ Black Sabbath'),['earl-sweatshirt','mike']);
+  assert.deepEqual(names('7/1/26 Nick Cave and The Bad Seeds @ Black Sabbath'),['nick-cave-the-bad-seeds']);
+  assert.deepEqual(names('7/1/26 Florence + The Machine @ Black Sabbath'),['florence-the-machine']);
+  assert.deepEqual(names('7/1/26 Fish & Yes @ Black Sabbath'),[]);
+  assert.deepEqual(names('7/1/26 Joint  and Act @ Black Sabbath'),[]);
+  assert.deepEqual(names('7/1/26 Joint  & Another Act @ Black Sabbath'),[]);
+  assert.deepEqual(names('7/1/26 Joint and Act @ Black Sabbath'),['conflict-one']);
+  assert.deepEqual(names('7/1/26 The E Street Band @ Black Sabbath'),[]);
+  assert.deepEqual(names('Fish and bread in Asia. Yes, okay.'),[]);
+  assert.deepEqual(names('Bruce Springsteen & The E Street Band'),['bruce-springsteen']);
+});
