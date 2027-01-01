@@ -276,7 +276,9 @@ test("photo gallery samples direct reviews across shows, paginates and puts rela
   assert.ok(gallery);
   const ul=gallery.children[1], button=gallery.children[2];
   assert.equal(ul.children.length,12);
-  assert.deepEqual(ul.children.slice(0,3).map(n=>n.children[0].href),[articles[2].u,articles[1].u,articles[0].u]);
+  assert.deepEqual(ul.children.slice(0,3).map(n=>n.children[0].href),[articles[2].u,articles[2].u,articles[2].u]);
+  assert.ok(ul.children.some(n=>n.children[0].href===articles[0].u));
+  assert.ok(ul.children.some(n=>n.children[0].href===articles[1].u));
   button.events.click();assert.equal(ul.children.length,18);assert.ok(button.hidden);
   assert.ok(!all(gallery,n=>n.tagName==="a").some(n=>n.href===articles[3].u));
   assert.ok(all(gallery,n=>n.tagName==="img").every(n=>n.loading==="lazy"));
@@ -329,4 +331,31 @@ test("ad code is inert on candidates, unapproved pages and missing consent APIs"
   assert.equal(cmpCalls,0);
   assert.equal(trial(live,enabled,{__tcfapi:cmp}).archiveAdRequested,"1");
   assert.equal(cmpCalls,1);
+});
+
+test("gallery rotates the daily sample, pins newest performance and publication, and admits future photos",()=>{
+  const start=source.indexOf("  function rotate(values,offset)");
+  const end=source.indexOf("  function renderLivePhotography(",start);
+  assert.ok(start>=0&&end>start);
+  const fn=vm.runInNewContext(source.slice(start,end)+"\ngalleryCandidates;",{galleryPhotoUrl:x=>x});
+  const mk=(i,d,pd)=>({u:"https://www.electriceyerock.com/2026/12/show"+i+".html",y:"concert_review",d,pd,gp:Array.from({length:12},(_,j)=>"photo-"+i+"-"+j)});
+  const articles=[mk(1,"2026-12-01","2026-12-01"),mk(2,"2025-01-01","2026-12-22"),mk(3,"2026-01-01","2026-01-01"),mk(4,"2024-01-01","2024-01-01")];
+  const artist={da:[0,1,2,3]};
+  const a=fn({articles},artist,20000),b=fn({articles},artist,20001);
+  assert.equal(a.length,48);assert.equal(new Set(a.map(x=>x.url)).size,48);
+  assert.ok(a.slice(0,3).every(x=>x.article===articles[0]));
+  assert.ok(a.slice(3,5).every(x=>x.article===articles[1]));
+  assert.notDeepEqual(a.slice(0,12).map(x=>x.url),b.slice(0,12).map(x=>x.url));
+  articles.push(mk(5,"2027-01-01","2027-01-02"));artist.da.push(4);
+  const future=fn({articles},artist,20002);
+  assert.ok(future.slice(0,3).every(x=>x.article===articles[4]));
+  assert.ok(future.some(x=>x.article===articles[0]));
+});
+test("legacy Blogger photos use equals-size URL without a filename",()=>{
+  const f=fixture({artists:{example:{n:"Example",ar:[0],da:[0]}},articles:[{
+    t:"Example live",u:"https://www.electriceyerock.com/2022/03/example.html",d:"2022-03-16",y:"concert_review",
+    gp:["https://blogger.googleusercontent.com/img/a/AVvXsExample_123=w640-h426"]
+  }]});
+  const gallery=all(f.mount,n=>n.id==="ee-live-photography")[0];
+  assert.ok(gallery);assert.equal(all(gallery,n=>n.tagName==="img")[0].src,"https://blogger.googleusercontent.com/img/a/AVvXsExample_123=s900");
 });

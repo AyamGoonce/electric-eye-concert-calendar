@@ -79,8 +79,11 @@ def social_photo(records, name, aliases, slugify):
     for a in ordered:
         p = safe_https(a.get("im"))
         # No unverified/tiny video preview or unrelated externally hosted image.
-        if p and BLOGGER.fullmatch(p.hostname) and SIZE.search(p.path):
-            return urlunsplit((p.scheme, p.netloc, SIZE.sub("/s1200/", p.path), "", ""))
+        if p and BLOGGER.fullmatch(p.hostname):
+            if p.hostname == "blogger.googleusercontent.com" and re.fullmatch(r"/img/a/[A-Za-z0-9_-]+(?:=(?:s\d+|w\d+(?:-h\d+)?)(?:-[a-z0-9]+)*)?", p.path, re.I):
+                return urlunsplit((p.scheme, p.netloc, p.path.split("=")[0] + "=s1200", "", ""))
+            if SIZE.search(p.path):
+                return urlunsplit((p.scheme, p.netloc, SIZE.sub("/s1200/", p.path), "", ""))
     return None
 
 

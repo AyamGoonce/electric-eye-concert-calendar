@@ -221,6 +221,12 @@
       upgraded.pathname = upgraded.pathname.replace(
         /\/(?:s\d+|w\d+(?:-h\d+)?)(?:-[a-z0-9]+)*\/(?=[^/]+$)/i, "/s" + size + "/"
       );
+      // Blogger's 2021–22 asset format uses an equals-size suffix rather
+      // than a size directory and filename.
+      if(upgraded.hostname==="blogger.googleusercontent.com" &&
+         /^\/img\/a\/[A-Za-z0-9_-]+(?:=(?:s\d+|w\d+(?:-h\d+)?)(?:-[a-z0-9]+)*)?$/i.test(upgraded.pathname)){
+        upgraded.pathname=upgraded.pathname.split("=")[0]+"=s"+size;
+      }
     }
     return upgraded.href;
   }
@@ -496,28 +502,71 @@
   function galleryPhotoUrl(value) {
     var url=safeImage(value);
     if(!url || !/^(?:blogger\.googleusercontent\.com|[1-4]\.bp\.blogspot\.com)$/.test(url.hostname) ||
-       url.port || url.search || url.hash || !/\.jpe?g$/i.test(url.pathname)) return "";
+       url.port || url.search || url.hash) return "";
+    var legacy=url.hostname==="blogger.googleusercontent.com" &&
+      /^\/img\/a\/[A-Za-z0-9_-]+(?:=(?:s\d+|w\d+(?:-h\d+)?)(?:-[a-z0-9]+)*)?$/i.test(url.pathname);
+    if(!legacy && (!/\.(?:jpe?g|png)$/i.test(url.pathname) ||
+       !/\/(?:s\d+|w\d+(?:-h\d+)?)(?:-[a-z0-9]+)*\/(?=[^/]+$)/i.test(url.pathname))) return "";
     return artistPhotoUrl(url,900);
+  }
+
+  function galleryDay() {
+    var parts={};
+    new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"})
+      .formatToParts(new Date()).forEach(function(p){parts[p.type]=p.value;});
+    return Math.floor(Date.UTC(+parts.year,+parts.month-1,+parts.day)/86400000);
+  }
+
+  function rotate(values,offset) {
+    if(!values.length) return [];
+    var n=((offset%values.length)+values.length)%values.length;
+    return values.slice(n).concat(values.slice(0,n));
+  }
+
+  function galleryCandidates(index,artist,day) {
+    var seen=new Set(), candidates=[];
+    // Only direct subject coverage; incidental mentions never become gallery
+    // photos. The newest performance and newest published concert review
+    // (if different) always occupy the first slots when valid photos exist.
+    var reviews=(artist.da || []).map(function(id){return index.articles[id];}).filter(function(a){
+      return a && (a.y==="concert_review" || a.reviewArchive===true) && Array.isArray(a.gp) &&
+        /^https:\/\/(?:www\.)?electriceyerock\.com\/\d{4}\/\d{2}\/[^/?#]+\.html$/.test(a.u);
+    }).map(function(a){
+      var urls=Array.from(new Set(a.gp.map(galleryPhotoUrl).filter(Boolean)));
+      // Offset rotation by article identity to avoid synchronized frames.
+      var salt=Array.from(a.u).reduce(function(n,c){return (n*31+c.charCodeAt(0))>>>0;},0);
+      return {article:a,photos:rotate(urls,day+salt)};
+    }).filter(function(row){return row.photos.length;}).sort(function(a,b){
+      return (b.article.d||"").localeCompare(a.article.d||"") || b.article.u.localeCompare(a.article.u);
+    });
+    function take(row,count){
+      while(row && row.photos.length && count>0 && candidates.length<48){
+        var url=row.photos.shift();
+        if(seen.has(url)) continue;
+        seen.add(url);candidates.push({url:url,article:row.article});count--;
+      }
+    }
+    if(!reviews.length) return candidates;
+    var latest=reviews[0];
+    var published=reviews.slice().sort(function(a,b){
+      return (b.article.pd||b.article.d||"").localeCompare(a.article.pd||a.article.d||"") ||
+        (b.article.d||"").localeCompare(a.article.d||"");
+    })[0];
+    take(latest,3);
+    if(published!==latest) take(published,2);
+    // Rotate older shows each Paris day. Round-robin through their remaining
+    // frames, retaining the latest-show guarantees and avoiding duplicates.
+    var others=rotate(reviews.filter(function(r){return r!==latest&&r!==published;}),day);
+    var order=others.concat(latest,published!==latest?[published]:[]);
+    while(candidates.length<48 && order.some(function(r){return r.photos.length;})){
+      order.forEach(function(r){take(r,1);});
+    }
+    return candidates;
   }
 
   function renderLivePhotography(mount,index,artist) {
     if(!artist) return;
-    var seen=new Set(), candidates=[];
-    // Only direct subject coverage; incidental mentions do not become a
-    // gallery of another artist. A photo links back to its original review.
-    var reviews=(artist.da || []).map(function(id){return index.articles[id];}).filter(function(a){
-      return a && (a.y==="concert_review" || a.reviewArchive===true) && Array.isArray(a.gp) &&
-        /^https:\/\/(?:www\.)?electriceyerock\.com\/\d{4}\/\d{2}\/[^/?#]+\.html$/.test(a.u);
-    }).sort(function(a,b){return b.d.localeCompare(a.d);});
-    // Round-robin across shows to avoid filling the grid with one performance.
-    for(var i=0;i<6 && candidates.length<48;i++){
-      reviews.forEach(function(a){
-        if(candidates.length>=48 || i>=a.gp.length) return;
-        var url=galleryPhotoUrl(a.gp[i]);
-        if(!url || seen.has(url)) return;
-        seen.add(url);candidates.push({url:url,article:a});
-      });
-    }
+    var candidates=galleryCandidates(index,artist,galleryDay());
     if(!candidates.length) return;
     var section=document.createElement("section");
     section.id="ee-live-photography";

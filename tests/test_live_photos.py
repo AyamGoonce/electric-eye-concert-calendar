@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import Mock
 import requests
 
-from concert_calendar.live_photos import enrich_live_photos, sample_photos, photo_url, FEED
+from concert_calendar.live_photos import enrich_live_photos, sample_photos, photo_url, FEED, EXTRACTOR_VERSION
 
 HOST = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/"
 ARTICLE = "https://www.electriceyerock.com/2026/12/example.html"
@@ -26,8 +26,8 @@ class TestLivePhotos(unittest.TestCase):
     def test_selects_landscape_samples_and_dedupes(self):
         html = "".join(image(i) for i in range(20)) + image(0) + image("portrait", 1000, 1500)
         samples = sample_photos(html)
-        self.assertEqual(len(samples), 6)
-        self.assertEqual(len(set(samples)), 6)
+        self.assertEqual(len(samples), 12)
+        self.assertEqual(len(set(samples)), 12)
         self.assertIn("/0/s900/", samples[0])
         self.assertIn("/19/s900/", samples[-1])
         self.assertNotIn("portrait", "".join(samples))
@@ -60,6 +60,38 @@ class TestLivePhotos(unittest.TestCase):
         enrich_live_photos(next_index, [source], index, get=unknown)
         self.assertEqual(next_index["articles"][0]["gp"], index["articles"][0]["gp"])
         unknown.assert_not_called()
+
+    def test_legacy_equals_suffix_and_png_photo(self):
+        base="https://blogger.googleusercontent.com/img/a/AVvXsExample_123"
+        html = f'<a href="{base}=s0"><img src="{base}=w640-h426" data-original-width="6000" data-original-height="4000"></a>'
+        html += image("actual", name="concert.png")
+        html += image("screenshot", name="Screenshot 2026.png")
+        self.assertEqual(sample_photos(html),[base+"=s900",HOST+"actual/s900/concert.png"])
+
+    def test_latest_review_priority_new_publication_and_recovery(self):
+        def url(i):
+            return f"https://www.electriceyerock.com/2026/12/show-{i}.html"
+        # Patch the bulk threshold out by using a single pending and a cached
+        # older review. It should fetch the latest and keep the older cache.
+        sources=[entry("1",url=url(1)),entry("2",url=url(2))]
+        articles=[dict(record("1",url(1)),d="2026-01-01",pd="2026-01-01"),
+                  dict(record("2",url(2)),d="2026-12-01",pd="2026-12-01")]
+        prior={"articles":[dict(articles[0],gp=[HOST+"old/s900/concert.JPG"],gpv=sources[0]["updated"]["$t"],gpa=EXTRACTOR_VERSION)]}
+        index={"artists":{"example":{"da":[0,1]}},"articles":articles}
+        get=Mock(return_value={"entry":entry("2",url=url(2),html=image("new"))})
+        enrich_live_photos(index,sources,prior,get=get)
+        get.assert_called_once_with(FEED+"/2",{"alt":"json"})
+        self.assertEqual(articles[1]["gp"],[HOST+"new/s900/concert.JPG"])
+        self.assertEqual(articles[0]["gp"],prior["articles"][0]["gp"])
+
+    def test_reprocess_old_empty_cache_and_keep_existing_on_failure(self):
+        source=entry()
+        prior={"articles":[dict(record(),gp=[],gpv=source["updated"]["$t"],gpa=1)]}
+        index={"articles":[record()]}
+        get=Mock(return_value={"entry":entry(html=image("legacy"))})
+        enrich_live_photos(index,[source],prior,get=get)
+        self.assertEqual(index["articles"][0]["gpa"],EXTRACTOR_VERSION)
+        self.assertTrue(index["articles"][0]["gp"])
 
     def test_bulk_backfill_fetches_one_page_for_multiple_reviews(self):
         def url(i):

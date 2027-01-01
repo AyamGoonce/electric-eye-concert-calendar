@@ -1,6 +1,6 @@
 # Electric Eye archive metadata & opt-in AdSense
-Prepared on an isolated source branch. This is not a request to publish either
-change before the editorial index upgrade has been verified.
+Prepared on an isolated source branch; the owner approved integration after
+the preceding index workflow succeeded. Advertising remains disabled.
 
 ## Metadata
 - All clean artist, genre and concert-coverage routes retain their current
@@ -80,3 +80,20 @@ Google references:
 - https://support.google.com/adsense/answer/13554020
 - https://support.google.com/publisherpolicies/answer/11112688
 - https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features
+
+## Live photography follow-up
+- The previous gallery had no explicit latest-review exclusion, but missing
+  cached body-photo samples left 210 reviews pending on the initial published
+  snapshot (including the newest direct review of 186 artists).
+- The bounded backfill prioritizes each artist's latest concert and most
+  recently published live review. Previously empty results are retried under
+  the improved extractor; existing samples expand gradually from six to
+  twelve, without downloading image bytes.
+- Legacy Blogger image URLs are supported. Same-post ID, URL and revision
+  checks remain required; obvious decorative assets remain excluded.
+- The gallery reserves up to three images for the newest performance and
+  two for a distinct most recently published review. Remaining slots rotate
+  daily (Europe/Paris), including older shows; the expanded gallery is capped
+  at 48 images. Newly published/edited eligible reviews enter the same
+  bounded extraction process automatically. A failed fetch preserves the
+  last good samples, and the next refresh retries pending work.

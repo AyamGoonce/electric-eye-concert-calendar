@@ -12,18 +12,24 @@ import requests
 
 FEED = "https://www.electriceyerock.com/feeds/posts/default"
 PHOTO_HOST = re.compile(r"(?:blogger\.googleusercontent\.com|[1-4]\.bp\.blogspot\.com)")
+LEGACY = re.compile(r"^/img/a/[A-Za-z0-9_-]+(?:=(?:s\d+|w\d+(?:-h\d+)?)(?:-[a-z0-9]+)*)?$", re.I)
 SIZE = re.compile(r"/(?:s\d+|w\d+(?:-h\d+)?)(?:-[a-z0-9]+)*/(?=[^/]+$)", re.I)
-DECORATION = re.compile(r"\b(?:album[ _-]?cover|artwork|logo|banner|poster|advert(?:isement)?|badge|flyer|apple[ _-]?music|spotify|youtube)\b", re.I)
-SAMPLE_SIZE = 6
-BACKFILL_LIMIT = 32
+DECORATION = re.compile(r"\b(?:album[ _-]?cover|artwork|logo|banner|poster|advert(?:isement)?|badge|flyer|screenshot|screen[ _-]?shot|apple[ _-]?music|spotify|youtube)\b", re.I)
+SAMPLE_SIZE = 12
+EXTRACTOR_VERSION = 2
+BACKFILL_LIMIT = 120
+EXPANSION_LIMIT = 24
 TIMEOUT = (4, 8)
 
 
 def photo_url(value):
     try:
         p = urlsplit(value or "")
-        if (p.scheme != "https" or not PHOTO_HOST.fullmatch(p.netloc) or p.query or p.fragment
-                or not re.search(r"\.jpe?g$", p.path, re.I) or not SIZE.search(p.path)):
+        if p.scheme != "https" or not PHOTO_HOST.fullmatch(p.netloc) or p.query or p.fragment:
+            return None
+        if p.netloc == "blogger.googleusercontent.com" and LEGACY.fullmatch(p.path):
+            return urlunsplit((p.scheme, p.netloc, p.path.split("=")[0] + "=s900", "", ""))
+        if not re.search(r"\.(?:jpe?g|png)$", p.path, re.I) or not SIZE.search(p.path):
             return None
         return urlunsplit((p.scheme, p.netloc, SIZE.sub("/s900/", p.path), "", ""))
     except (ValueError, TypeError):
@@ -55,8 +61,14 @@ class Photos(HTMLParser):
             # their /s1600/ JPEG originals. Require a substantial inline photo.
             try:
                 w, h = int(attrs.get("width", "0")), int(attrs.get("height", "0"))
-                m = re.search(r"/s(\d+)/", self.anchor or "")
-                if not m or int(m.group(1)) < 1000 or min(w, h) < 200:
+                m = re.search(r"(?:/s(\d+)/|=s(\d+)$)", self.anchor or "")
+                original_size = int(next((x for x in m.groups() if x is not None),"0")) if m else -1
+                # s0 is Blogger's original-size link; require substantial inline
+                # dimensions and a matching exact asset rather than an arbitrary
+                # hyperlink. Do not recover video screenshots or logos.
+                if (not self.anchor or original_size < 0 or
+                    (original_size != 0 and original_size < 1000) or
+                    min(w,h) < 200 or max(w,h) < 320):
                     return
             except (TypeError, ValueError):
                 return
@@ -77,7 +89,7 @@ def sample_photos(html):
     parser.feed(html)
     photos = list(parser.images)
     # Prefer landscape compositions for a 3:2 display. Distribute across the
-    # whole article, rather than choosing the first six near-identical frames.
+    # whole article, rather than choosing the first several near-identical frames.
     landscape = [p for p in photos if parser.images[p] >= 1.15]
     portrait = [p for p in photos if parser.images[p] < 1.15]
     def evenly(pool, n):
@@ -141,13 +153,31 @@ def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload):
         if same_article(article["u"], prior.get("u")) and isinstance(prior.get("gp"), list):
             article["gp"] = list(dict.fromkeys(u for u in (photo_url(p) for p in prior["gp"]) if u))[:SAMPLE_SIZE]
             article["gpv"] = prior.get("gpv", "")
+            article["gpa"] = prior.get("gpa", 1)
 
     def needs(pid):
-        return "gp" not in articles[pid] or articles[pid].get("gpv") != version(sources[pid])
+        article = articles[pid]
+        return ("gp" not in article or article.get("gpv") != version(sources[pid])
+                or (not article["gp"] and article.get("gpa") != EXTRACTOR_VERSION))
 
-    def accept(entry):
+    def expandable(pid):
+        article = articles[pid]
+        return not needs(pid) and article.get("gpa") != EXTRACTOR_VERSION and len(article.get("gp", [])) >= 6
+
+    # A newly published retrospective may have an older performance date.
+    # Prioritize both latest concert date and latest publication for every artist.
+    priority = set()
+    for artist in index.get("artists", {}).values():
+        reviews = [index["articles"][i] for i in artist.get("da", [])
+                   if isinstance(i,int) and 0 <= i < len(index["articles"])
+                   and index["articles"][i].get("pi") in articles]
+        if reviews:
+            priority.add(max(reviews,key=lambda a:(a.get("d",""),a.get("pd","")))["pi"])
+            priority.add(max(reviews,key=lambda a:(a.get("pd") or a.get("d",""),a.get("d","")))["pi"])
+
+    def accept(entry, expand=False):
         pid = post_id(entry)
-        if pid not in articles or not needs(pid):
+        if pid not in articles or not (needs(pid) or (expand and expandable(pid))):
             return
         if not same_article(articles[pid]["u"], alternate_url(entry)):
             return
@@ -155,8 +185,14 @@ def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload):
         html = (entry.get("content") or {}).get("$t")
         if not rev or version(entry) != rev or not isinstance(html, str):
             return
-        articles[pid]["gp"] = sample_photos(html)
+        samples = sample_photos(html)
+        # Re-extracting the same unchanged version may safely retain previous
+        # validated photos. Edits replace the old sample, not resurrect images.
+        if articles[pid].get("gpv") == rev:
+            samples = list(dict.fromkeys(samples + articles[pid].get("gp", [])))[:SAMPLE_SIZE]
+        articles[pid]["gp"] = samples
         articles[pid]["gpv"] = rev
+        articles[pid]["gpa"] = EXTRACTOR_VERSION
 
     # Summary and full feeds share the same ordered post collection. Use the
     # summary offsets to fetch only blocks containing multiple pending reviews.
@@ -188,14 +224,27 @@ def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload):
                     except (ValueError, TypeError, KeyError, AttributeError):
                         pass
 
-    # Prefer recent edits/new reviews, then older not-yet-indexed reviews.
-    pending = sorted((p for p in articles if needs(p)), key=lambda p: (version(sources[p]), p), reverse=True)
-    # On permanent bad/missing posts, don't starve the rest: rotate the
-    # pending queue by UTC day when the batch exceeds the request budget.
+    # New/edited reviews and each artist's latest concert/publication come
+    # first. Rotate a reserve of older pending work to avoid starvation if
+    # individual Blogger posts keep failing. Expansion never displaces fixes.
+    from datetime import date
+    pending = sorted((p for p in articles if needs(p)),
+                     key=lambda p: (p in priority,version(sources[p]),articles[p].get("d",""),p),
+                     reverse=True)
     if len(pending) > BACKFILL_LIMIT:
-        from datetime import date
-        shift = (date.today().toordinal() * BACKFILL_LIMIT) % (len(pending) - 8)
-        pending = pending[:8] + (pending[8+shift:] + pending[8:8+shift])[:BACKFILL_LIMIT-8]
+        keep = BACKFILL_LIMIT * 3 // 4
+        tail = pending[keep:]
+        shift = (date.today().toordinal() * (BACKFILL_LIMIT-keep)) % len(tail)
+        pending = pending[:keep] + (tail[shift:] + tail[:shift])[:BACKFILL_LIMIT-keep]
+    fixes = pending[:BACKFILL_LIMIT]
+    expansion = sorted((p for p in articles if expandable(p)),
+                       key=lambda p: (p in priority,version(sources[p]),p), reverse=True)
+    if expansion and len(fixes) < BACKFILL_LIMIT:
+        # Keep the latest reviews up front, and progress the older pool on
+        # subsequent runs. Never fetch unchanged expanded samples again.
+        expansion = expansion[:min(EXPANSION_LIMIT,BACKFILL_LIMIT-len(fixes))]
+    else:
+        expansion = []
     def fetch_one(pid):
         if not re.fullmatch(r"[0-9]+", pid):
             return None
@@ -203,12 +252,15 @@ def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload):
             return get(FEED + "/" + pid, {"alt": "json"}).get("entry")
         except (requests.RequestException, ValueError, TypeError, KeyError, AttributeError):
             return None
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for entry in pool.map(fetch_one, pending[:BACKFILL_LIMIT]):
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for pid,entry in zip(fixes+expansion,pool.map(fetch_one,fixes+expansion)):
             if isinstance(entry, dict):
                 try:
-                    accept(entry)
+                    # An exact-post response must match the requested ID.
+                    if post_id(entry) == pid:
+                        accept(entry, expand=pid in expansion)
                 except (ValueError, TypeError, KeyError, AttributeError):
                     pass
     print(f"Live photography: {sum(bool(a.get('gp')) for a in articles.values())} reviews sampled; "
-          f"{sum(needs(p) for p in articles)} pending", flush=True)
+          f"{sum(needs(p) for p in articles)} pending; "
+          f"{sum(bool(articles[p].get('gp')) for p in priority)}/{len(priority)} latest review records have photos", flush=True)
