@@ -4,18 +4,632 @@
     "obscura": {
       "name": "Obscura",
       "links": {
-        "website": {"url": "https://realmofobscura.com/", "evidence": ["https://realmofobscura.com/", "https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html"]},
-        "facebook": {"url": "https://www.facebook.com/RealmOfObscura/", "evidence": ["https://realmofobscura.com/obscura-visits-sheet-happens-toronto/"]},
-        "instagram": {"url": "https://www.instagram.com/realmofobscura/", "evidence": ["https://realmofobscura.com/obscura-visits-sheet-happens-toronto/"]},
-        "youtube": {"url": "https://www.youtube.com/user/RealmOfObscura", "evidence": ["https://realmofobscura.com/new-drum-playthrough/", "https://getonthestage.com/obscura-mortification-of-the-vulgar-sun-official-4k-music-video/"]},
-        "appleMusic": {"url": "https://music.apple.com/us/artist/obscura/42373693", "evidence": ["https://music.apple.com/us/artist/obscura/42373693", "https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html"]}
+        "website": {
+          "url": "https://realmofobscura.com/",
+          "evidence": [
+            "https://realmofobscura.com/",
+            "https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/RealmOfObscura/",
+          "evidence": [
+            "https://realmofobscura.com/obscura-visits-sheet-happens-toronto/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/realmofobscura/",
+          "evidence": [
+            "https://realmofobscura.com/obscura-visits-sheet-happens-toronto/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/user/RealmOfObscura",
+          "evidence": [
+            "https://realmofobscura.com/new-drum-playthrough/",
+            "https://getonthestage.com/obscura-mortification-of-the-vulgar-sun-official-4k-music-video/"
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/us/artist/obscura/42373693",
+          "evidence": [
+            "https://music.apple.com/us/artist/obscura/42373693",
+            "https://www.electriceyerock.com/2026/08/shred-fest-with-obscura-and-pestilence.html"
+          ]
+        }
       }
     },
     "sugar": {
       "name": "Sugar",
       "links": {
-        "website": {"url": "https://sugarcopperblue.com/", "evidence": ["https://sugarcopperblue.com/"]},
-        "youtube": {"url": "https://www.youtube.com/channel/UCfy-C9TYYPR7WWV4TQwszow", "evidence": ["https://sugarcopperblue.com/", "https://www.youtube.com/channel/UCfy-C9TYYPR7WWV4TQwszow"]}
+        "website": {
+          "url": "https://sugarcopperblue.com/",
+          "evidence": [
+            "https://sugarcopperblue.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCfy-C9TYYPR7WWV4TQwszow",
+          "evidence": [
+            "https://sugarcopperblue.com/",
+            "https://www.youtube.com/channel/UCfy-C9TYYPR7WWV4TQwszow"
+          ]
+        }
+      }
+    },
+    "cinder-well": {
+      "name": "Cinder Well",
+      "links": {
+        "website": {
+          "url": "https://cinderwellmusic.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/09/cinder-well-le-klub-paris-september-6th.html",
+            "https://cinderwellmusic.com/about",
+            "https://cinderwell.bandcamp.com/",
+            "Electric Eye identifies project leader Amelia Baker; official biography and Bandcamp profile both independently identify the same Amelia Baker project."
+          ]
+        }
+      }
+    },
+    "spite-house": {
+      "name": "Spite House",
+      "links": {
+        "website": {
+          "url": "https://spitehousemtl.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/02/spite-house-la-maroquinerie-paris.html",
+            "https://spitehousemtl.bandcamp.com/",
+            "https://spitehousemtl.bandcamp.com/album/3-song-promo",
+            "Concert review identifies Montreal trio and drummer Marc Tremblay; artist-authored Bandcamp identifies Montreal and credits exact drummer."
+          ]
+        }
+      }
+    },
+    "knives": {
+      "name": "Knives",
+      "links": {
+        "website": {
+          "url": "https://knivesnoise.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/11/knives-elysee-montmartre-paris-november.html",
+            "https://www.marshall.com/us/en/marshall-records/artists/knives",
+            "https://knivesnoise.bandcamp.com/album/glitter-2",
+            "Review names exact debut Glitter and DITZ; Marshall Records confirms Glitter, Bristol lineup, direct artist-owned outbound links and DITZ collaboration. Social links are label-exposed, not inferred or scraped."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/knivesnoise/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/11/knives-elysee-montmartre-paris-november.html",
+            "https://www.marshall.com/us/en/marshall-records/artists/knives",
+            "https://knivesnoise.bandcamp.com/album/glitter-2",
+            "Review names exact debut Glitter and DITZ; Marshall Records confirms Glitter, Bristol lineup, direct artist-owned outbound links and DITZ collaboration. Social links are label-exposed, not inferred or scraped."
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/knivesnoise/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/11/knives-elysee-montmartre-paris-november.html",
+            "https://www.marshall.com/us/en/marshall-records/artists/knives",
+            "https://knivesnoise.bandcamp.com/album/glitter-2",
+            "Review names exact debut Glitter and DITZ; Marshall Records confirms Glitter, Bristol lineup, direct artist-owned outbound links and DITZ collaboration. Social links are label-exposed, not inferred or scraped."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@knivesnoise",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/11/knives-elysee-montmartre-paris-november.html",
+            "https://www.marshall.com/us/en/marshall-records/artists/knives",
+            "https://knivesnoise.bandcamp.com/album/glitter-2",
+            "Review names exact debut Glitter and DITZ; Marshall Records confirms Glitter, Bristol lineup, direct artist-owned outbound links and DITZ collaboration. Social links are label-exposed, not inferred or scraped."
+          ]
+        }
+      }
+    },
+    "gans": {
+      "name": "Gans",
+      "links": {
+        "website": {
+          "url": "https://gansbham.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/04/gans-bataclan-paris-april-21st-2026.html",
+            "https://gansbham.bandcamp.com/album/gans-2",
+            "https://gansbham.bandcamp.com/album/gans",
+            "Review identifies UK Birmingham duo and newly performed Step-Psychosis; artist-published Bandcamp release confirms exact title, city, and duo."
+          ]
+        }
+      }
+    },
+    "cinematic-orchestra": {
+      "name": "Cinematic Orchestra",
+      "links": {
+        "website": {
+          "url": "https://cinematicorchestra.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/03/album-review-cinematic-orchestra-to.html",
+            "https://cinematicorchestramusic.bandcamp.com/album/to-believe",
+            "https://ninjatune.net/artist/the-cinematic-orchestra",
+            "https://cinematicorchestra.com/",
+            "https://www.youtube.com/channel/UC4IpV5hKYMP5dBqsKRrXjOA",
+            "Electric Eye authored album review To Believe; same exact release on artist website, Bandcamp, label and official artist channel."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UC4IpV5hKYMP5dBqsKRrXjOA",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/03/album-review-cinematic-orchestra-to.html",
+            "https://cinematicorchestramusic.bandcamp.com/album/to-believe",
+            "https://ninjatune.net/artist/the-cinematic-orchestra",
+            "https://cinematicorchestra.com/",
+            "https://www.youtube.com/channel/UC4IpV5hKYMP5dBqsKRrXjOA",
+            "Electric Eye authored album review To Believe; same exact release on artist website, Bandcamp, label and official artist channel."
+          ]
+        }
+      }
+    },
+    "clipping": {
+      "name": ".clipping",
+      "links": {
+        "website": {
+          "url": "https://clppng.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/01/album-review-clipping-dead-channel-sky.html",
+            "https://clppng.bandcamp.com/album/dead-channel-sky",
+            "https://megamart.subpop.com/collections/sub-pop-releases/products/clipping_dead-channel-sky",
+            "https://www.youtube.com/channel/UCGEkvEO_z3ncFPOeTIIf-TQ",
+            "Exact authored Dead Channel Sky album confirmed by Sub Pop, artist Bandcamp and official artist channel."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCGEkvEO_z3ncFPOeTIIf-TQ",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/01/album-review-clipping-dead-channel-sky.html",
+            "https://clppng.bandcamp.com/album/dead-channel-sky",
+            "https://megamart.subpop.com/collections/sub-pop-releases/products/clipping_dead-channel-sky",
+            "https://www.youtube.com/channel/UCGEkvEO_z3ncFPOeTIIf-TQ",
+            "Exact authored Dead Channel Sky album confirmed by Sub Pop, artist Bandcamp and official artist channel."
+          ]
+        }
+      }
+    },
+    "zeal-ardor": {
+      "name": "Zeal & Ardor",
+      "links": {
+        "website": {
+          "url": "https://zealandardor.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/03/album-review-zeal-ardor-live-in-london.html",
+            "https://zealandardor.bandcamp.com/album/live-in-london",
+            "https://www.youtube.com/watch?v=HT4S7lTmzVU",
+            "Exact Live In London album reviewed by Electric Eye matches the artist-authored release and the official artist channel upload metadata, with composer Manuel Gagneux."
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/1130919616",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/03/album-review-zeal-ardor-live-in-london.html",
+            "Electric Eye album review Live in London features project leader Manuel Gagneux. Artist catalogue includes that exact album and direct creator interview verifies the same founder.",
+            "https://music.apple.com/us/album/zeal-ardor/1566166376",
+            "https://music.apple.com/us/artist/zeal-ardor/1130919616"
+          ]
+        }
+      }
+    },
+    "the-sophs": {
+      "name": "The Sophs",
+      "links": {
+        "website": {
+          "url": "https://thesophs.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/the-sophs-la-maroquinerie-paris-may-4th.html",
+            "https://thesophs.bandcamp.com/album/goldstar",
+            "https://roughtraderecords.com/2026/01/13/the-sophs-announce-debut-album-goldstar-and-share-title-track/",
+            "https://www.youtube.com/channel/UCJT0unLn0hlZHnEoTwkkeVg",
+            "Concert review names exact debut Goldstar; Rough Trade and official artist channel confirm release."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCJT0unLn0hlZHnEoTwkkeVg",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/the-sophs-la-maroquinerie-paris-may-4th.html",
+            "https://thesophs.bandcamp.com/album/goldstar",
+            "https://roughtraderecords.com/2026/01/13/the-sophs-announce-debut-album-goldstar-and-share-title-track/",
+            "https://www.youtube.com/channel/UCJT0unLn0hlZHnEoTwkkeVg",
+            "Concert review names exact debut Goldstar; Rough Trade and official artist channel confirm release."
+          ]
+        }
+      }
+    },
+    "unsane": {
+      "name": "Unsane",
+      "links": {
+        "website": {
+          "url": "https://unsane.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/04/unsane-petit-bain-paris-april-4th-2026.html",
+            "https://unsane.bandcamp.com/album/occupational-hazard",
+            "https://relapsealumni.bandcamp.com/album/occupational-hazard",
+            "https://unsane.bandcamp.com/",
+            "Review names Occupational Hazard and debut; original Relapse release and artist-managed Lamb Unlimited catalogue corroborate precise band and album."
+          ]
+        }
+      }
+    },
+    "bleu-reine": {
+      "name": "Bleu Reine",
+      "links": {
+        "website": {
+          "url": "https://bleureine.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/09/bleu-reine-le-klub-paris-september-6th.html",
+            "https://pitchforkmusicfestival.fr/artists/bleu-reine/",
+            "https://bleureine.bandcamp.com/",
+            "https://www.longueurdondes.com/2023/09/18/bleu-reine/",
+            "Review names Lea Lotz opening for Cinder Well; festival biography independently confirms both the member and the opening slot, and artist profile matches album and label."
+          ]
+        }
+      }
+    },
+    "cryptodira": {
+      "name": "Cryptodira",
+      "links": {
+        "website": {
+          "url": "https://cryptodira.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/03/cryptodira-alhambra-paris-march-17th.html",
+            "https://cryptodira.bandcamp.com/track/tragic",
+            "https://www.youtube.com/watch?v=NBU2QqpW_ds",
+            "Review names Long Island band and March 2023 Tragic single; exact track date and creator confirmed by Bandcamp and official artist channel video metadata."
+          ]
+        }
+      }
+    },
+    "field-music": {
+      "name": "Field Music",
+      "links": {
+        "website": {
+          "url": "https://field-music.co.uk/",
+          "evidence": [
+            "https://www.electriceyerock.com/2018/04/field-music-flow-paris-april-7th-2018.html",
+            "https://field-music.co.uk/",
+            "https://fieldmusic.bandcamp.com/track/the-noisy-days-are-over",
+            "Review describes David and Peter Brewis and performed Noisy Days Are Over; official site and Bandcamp record confirm both."
+          ]
+        }
+      }
+    },
+    "high-llamas": {
+      "name": "High Llamas",
+      "links": {
+        "website": {
+          "url": "https://thehighllamas.bandcamp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/04/high-llamas-petit-bain-paris-april-9th.html",
+            "https://thehighllamas.bandcamp.com/album/hey-panda",
+            "https://www.dragcity.com/products/hey-panda",
+            "Review names Hey Panda and Sean O Hagan; artist release and label release match exact title and member."
+          ]
+        }
+      }
+    },
+    "the-hot-damn": {
+      "name": "The Hot Damn!",
+      "links": {
+        "website": {
+          "url": "https://www.thehotdamn.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/the-hot-damn-backstage-by-mill-paris.html",
+            "https://www.thehotdamn.com/about",
+            "https://www.thehotdamn.com/",
+            "Review identifies 2024 debut Dancing on the Milky Way; artist-controlled site confirms release and exact date."
+          ]
+        }
+      }
+    },
+    "aborted": {
+      "name": "Aborted",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/155833533",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/aborted-la-machine-du-moulin-rouge.html",
+            "Electric Eye review names Sven de Caluwe; independently corroborated band/album identity.",
+            "https://www.nuclearblast.com/pages/aborted",
+            "https://music.apple.com/us/album/maniacult/1571309114",
+            "https://music.apple.com/us/artist/aborted/155833533"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCEIeoYVgJT6sbwhKWoIzN8g",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/aborted-la-machine-du-moulin-rouge.html",
+            "Official artist channel lists Sven de Caluwe and Vault of Horrors, matching label and editorial review.",
+            "https://www.nuclearblast.com/pages/aborted",
+            "https://www.youtube.com/channel/UCEIeoYVgJT6sbwhKWoIzN8g"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/Abortedofficial",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/aborted-la-machine-du-moulin-rouge.html",
+            "Band vocalist Sven de Caluwe directly identifies this Facebook page in a published interview.",
+            "https://empireextreme.com/interview-with-sven-de-caluwe-of-aborted/",
+            "https://www.nuclearblast.com/pages/aborted"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/abortedmetal",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/aborted-la-machine-du-moulin-rouge.html",
+            "Band vocalist Sven de Caluwe directly identifies this Instagram handle in a published interview.",
+            "https://empireextreme.com/interview-with-sven-de-caluwe-of-aborted/",
+            "https://www.nuclearblast.com/pages/aborted"
+          ]
+        }
+      }
+    },
+    "acid-bath": {
+      "name": "Acid Bath",
+      "links": {
+        "website": {
+          "url": "https://acidbathofficial.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/06/acid-bath-hellfest-clisson-june-21st.html",
+            "Official site names all three musicians specifically identified in Electric Eye review: Dax Riggs, Sammy Duet and Mike Sanchez.",
+            "https://acidbathofficial.com/index.html"
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/125351413",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/06/acid-bath-hellfest-clisson-june-21st.html",
+            "Apple artist biography confirms same band and three musicians; reject homonymous artist ID 1659116280.",
+            "https://acidbathofficial.com/index.html",
+            "https://music.apple.com/us/artist/acid-bath/125351413"
+          ]
+        }
+      }
+    },
+    "ancient": {
+      "name": "Ancient",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/54261148",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/ancient-backstage-by-mill-paris.html",
+            "Electric Eye review identifies Aphazel and Svartalvheim; album credited to this exact artist on Apple; specialist release guide and label reissue corroborate.",
+            "https://www.metal-archives.com/albums/Ancient/Svartalvheim/7055",
+            "https://soulsellerrecords.bandcamp.com/album/svartalvheim",
+            "https://music.apple.com/us/artist/ancient/54261148"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UC2tTu7YWUvZtsES7u8KC_9g",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/ancient-backstage-by-mill-paris.html",
+            "Channel explicitly identifies itself as official, includes Aphazel/Zel and Svartalvheim, as independently corroborated by the editorial review and album.",
+            "https://www.metal-archives.com/albums/Ancient/Svartalvheim/7055",
+            "https://www.youtube.com/channel/UC2tTu7YWUvZtsES7u8KC_9g"
+          ]
+        }
+      }
+    },
+    "aura-noir": {
+      "name": "Aura Noir",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/76581389",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/06/aura-noir-hellfest-clisson-june-20th.html",
+            "Exact authored review release Black Thrash Attack, independently corroborated by official label; the Apple album directly links to the listed artist ID.",
+            "https://peaceville.com/bands/aura-noir/",
+            "https://music.apple.com/us/album/black-thrash-attack/673996436",
+            "https://music.apple.com/us/artist/aura-noir/76581389"
+          ]
+        }
+      }
+    },
+    "crowbar": {
+      "name": "Crowbar",
+      "links": {
+        "website": {
+          "url": "https://www.crowbarnola.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/05/crowbar-la-bellevilloise-paris-november.html",
+            "Electric Eye review names Kirk Windstein and New Orleans; band profile confirms both and links to this official website.",
+            "https://linktr.ee/crowbarmusicnola",
+            "https://www.crowbarnola.com/"
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/2778864",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/05/crowbar-la-bellevilloise-paris-november.html",
+            "Electric Eye review names Self Inflicted and High Rate Extinction plus Kirk Windstein; Apple album and Essentials identify corresponding New Orleans artist.",
+            "https://music.apple.com/us/song/395384823",
+            "https://music.apple.com/us/playlist/crowbar-essentials/pl.717e09b4d4dd4837946276f599006621",
+            "https://music.apple.com/us/artist/crowbar/2778864"
+          ]
+        }
+      }
+    },
+    "decapitated": {
+      "name": "Decapitated",
+      "links": {
+        "website": {
+          "url": "https://www.decapitatedband.net/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/06/decapitated-la-machine-du-moulin-rouge.html",
+            "Electric Eye review names Vogg and Cancer Culture; official website and label confirm both.",
+            "https://www.nuclearblast.com/pages/album/cancer-culture",
+            "https://www.decapitatedband.net/"
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/42258018",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/06/decapitated-la-machine-du-moulin-rouge.html",
+            "Exact Electric Eye-reviewed release Cancer Culture and independent official band label.",
+            "https://www.nuclearblast.com/pages/album/cancer-culture",
+            "https://music.apple.com/us/album/cancer-culture/1610309884",
+            "https://music.apple.com/us/artist/decapitated/42258018"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/decapitated",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/06/decapitated-la-machine-du-moulin-rouge.html",
+            "Direct outbound Facebook profile from verified artist website; no platform scraping.",
+            "https://www.decapitatedband.net/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/decapitatedband",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/06/decapitated-la-machine-du-moulin-rouge.html",
+            "Direct outbound Instagram profile from verified artist website; no platform scraping.",
+            "https://www.decapitatedband.net/"
+          ]
+        }
+      }
+    },
+    "suicidal-angels": {
+      "name": "Suicidal Angels",
+      "links": {
+        "website": {
+          "url": "https://suicidalangels.net/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/suicidal-angels-la-machine-du-moulin.html",
+            "Electric Eye review identifies Nick Melissourgos and Profane Prayer; official band site confirms the album and label.",
+            "https://suicidalangels.net/news",
+            "https://www.nuclearblast.com/pages/suicidal-angels"
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/261519607",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/suicidal-angels-la-machine-du-moulin.html",
+            "Exact reviewed release Profane Prayer and band member independently confirmed by official label.",
+            "https://www.nuclearblast.com/pages/suicidal-angels",
+            "https://music.apple.com/us/album/profane-prayer/1713747550",
+            "https://music.apple.com/us/artist/suicidal-angels/261519607"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCAB4n0mKzH2Uedw2ndzFk-A",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/suicidal-angels-la-machine-du-moulin.html",
+            "Official artist channel explicitly matches the reviewed release Profane Prayer and Greek thrash identity.",
+            "https://www.nuclearblast.com/pages/suicidal-angels",
+            "https://www.youtube.com/channel/UCAB4n0mKzH2Uedw2ndzFk-A"
+          ]
+        }
+      }
+    },
+    "whiplash": {
+      "name": "Whiplash",
+      "links": {
+        "website": {
+          "url": "https://www.officialwhiplash.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/01/whiplash-tattoo-planetarium-paris.html",
+            "Electric Eye review names Tony Portaro and songs Power Thrashing Death / The Burning of Atlanta. Band website confirms Portaro and corresponding Power and Pain album.",
+            "https://www.metal-archives.com/albums/Whiplash/Power_and_Pain/497131",
+            "https://timetokillrecords.com/en-us/pages/whiplash",
+            "https://www.officialwhiplash.com/"
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/63387553",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/01/whiplash-tattoo-planetarium-paris.html",
+            "Both songs from the editorial review occur on this artist page; specialist source and label corroborate Portaro and debut.",
+            "https://www.metal-archives.com/albums/Whiplash/Power_and_Pain/497131",
+            "https://music.apple.com/us/artist/whiplash/63387553"
+          ]
+        }
+      }
+    },
+    "children-of-bodom": {
+      "name": "Children of Bodom",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/13550318",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/03/album-review-children-of-bodom-hexed.html",
+            "Exact Electric Eye album review Hexed (2019), official Apple catalogue release and artist page.",
+            "https://music.apple.com/us/album/hexed/1445221024",
+            "https://music.apple.com/us/artist/children-of-bodom/13550318"
+          ]
+        }
+      }
+    },
+    "manowar": {
+      "name": "Manowar",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/157798",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/03/album-review-manowar-final-battle-i.html",
+            "Exact Electric Eye-authored EP title The Final Battle I and artist catalogue.",
+            "https://music.apple.com/us/album/the-final-battle-i-ep/1457073392",
+            "https://music.apple.com/us/artist/manowar/157798"
+          ]
+        }
+      }
+    },
+    "the-last-in-line": {
+      "name": "The Last In Line",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/41734469",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/03/album-review-last-in-line-ii.html",
+            "Electric Eye reviewed II and named Heavy Crown, Vivian Campbell and Vinny Appice; Apple artist biography confirms both releases and Dio-lineup origins.",
+            "https://music.apple.com/us/artist/last-in-line/41734469"
+          ]
+        }
+      }
+    },
+    "trivax": {
+      "name": "Trivax",
+      "links": {
+        "website": {
+          "url": "https://trivax.band/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/trivax-backstage-by-mill-paris-december.html",
+            "Electric Eye review describes Iranian metal act and distinctive phrase Eastern Death Magick; independently corroborated by BBC and festival programmer, official website uses identical phrase.",
+            "https://wspartners.bbc.com/episode/w3ct5tlj",
+            "https://bloodstock.uk.com/events/boa-2026/bands/trivax",
+            "https://trivax.band/"
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/577029418",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/trivax-backstage-by-mill-paris-december.html",
+            "Verified artist website directly links Apple artist page; matching discography.",
+            "https://trivax.band/",
+            "https://music.apple.com/us/artist/trivax/577029418"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/trivax_official",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/trivax-backstage-by-mill-paris-december.html",
+            "Verified artist website directly links Instagram profile; no platform scraping.",
+            "https://trivax.band/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCFQpNgDNa5UsuOQYX-tKN0A",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/trivax-backstage-by-mill-paris-december.html",
+            "Official Artist Channel describes Tehran origin and Eastern Death Magick, exact editorial evidence; verified artist site links official channel handle.",
+            "https://trivax.band/",
+            "https://www.youtube.com/channel/UCFQpNgDNa5UsuOQYX-tKN0A"
+          ]
+        }
       }
     }
   }
