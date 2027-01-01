@@ -180,13 +180,14 @@
 
   // Forum integration uses only an already indexed artist, with no background
   // requests to ProBoards. Both native search and discussion links are opt-in.
-  function renderForumSearch(mount, artist, slug) {
-    var config = window.ElectricEyeForumSearch;
+  function renderForumSearch(mount, artist, slug, remoteData) {
+    var config = window.ElectricEyeForumSearch || {};
+    var remoteEnabled = remoteData && remoteData.schemaVersion === 1 && remoteData.enabled === true;
     if (!artist || !artist.n || artist.hideFromArtistIndex ||
-        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !config || config.enabled !== true) return;
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || (config.enabled !== true && !remoteEnabled)) return;
     var searchPath = config.path || "/search";
     var searchUrl = null;
-    if ((searchPath === "/search" || searchPath === "/search/results") &&
+    if (config.enabled === true && (searchPath === "/search" || searchPath === "/search/results") &&
         /^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(config.queryParam || "")) {
       searchUrl = new URL("https://electriceye.freeforums.net" + searchPath);
       Object.keys(config.fixedParams || {}).forEach(function (key) {
@@ -197,9 +198,9 @@
     }
     // A future approved registry must provide explicit, fresh public board
     // verification. Raw RSS candidates are never displayed here.
-    var data = window.ElectricEyeForumDiscussions;
+    var data = remoteEnabled ? remoteData : window.ElectricEyeForumDiscussions;
     var seen = new Set(), discussions = [];
-    if (config.discussionsEnabled === true && data && data.schemaVersion === 1 &&
+    if ((remoteEnabled || config.discussionsEnabled === true) && data && data.schemaVersion === 1 &&
         data.artists && Object.prototype.hasOwnProperty.call(data.artists, slug) &&
         Array.isArray(data.artists[slug])) {
       data.artists[slug].slice(0, 100).forEach(function (row) {
@@ -220,6 +221,9 @@
       });
     }
     if (!searchUrl && !discussions.length) return;
+    // Replace the initial native-search-only section after the optional data arrives.
+    var previous = typeof document.getElementById === "function" && document.getElementById("ee-forum-discussions");
+    if (previous && previous.parentNode === mount) previous.remove();
     var section = document.createElement("details");
     section.id = "ee-forum-discussions";
     var summary = document.createElement("summary");
@@ -243,6 +247,22 @@
       section.append(list);
     }
     mount.append(section);
+  }
+
+  // Optional data from our own independent GitHub publication, never ProBoards.
+  // A missing/disabled/stale asset has no effect on existing artist page content.
+  function loadForumDiscussions(mount, artist, slug) {
+    if (!artist || !artist.n || artist.hideFromArtistIndex || typeof window.fetch !== "function" ||
+        typeof AbortController !== "function") return;
+    if (mount.dataset.forumRequested) return;
+    mount.dataset.forumRequested = "1";
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 6000);
+    window.fetch("https://raw.githubusercontent.com/AyamGoonce/electric-eye-concert-calendar/forum-discussions-public/discussions.json",
+                 {credentials:"omit", cache:"no-cache", signal:controller.signal})
+      .then(function (response) { if (!response.ok) return null; return response.json(); })
+      .then(function (data) { if (data && data.enabled === true) renderForumSearch(mount, artist, slug, data); })
+      .catch(function () {}).finally(function () { clearTimeout(timer); });
   }
 
   function render() {
@@ -306,7 +326,10 @@
     var home=document.createElement("a");home.href="https://www.electriceyerock.com/p/welcome-to-electric-eye.html";home.textContent="Electric Eye";home.className="ee-page-kicker ee-home-link";mount.append(home);
     var title = text(mount, "h1", artistName, "ee-artist-title");
     renderExternalLinks(title, artist, slug);
-    if (Object.prototype.hasOwnProperty.call(index.artists, slug)) renderForumSearch(mount, artist, slug);
+    if (Object.prototype.hasOwnProperty.call(index.artists, slug)) {
+      renderForumSearch(mount, artist, slug);
+      loadForumDiscussions(mount, artist, slug);
+    }
 
     var articleIds = artist ? (artist.ar || []) : [];
 
