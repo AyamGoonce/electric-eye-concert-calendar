@@ -178,6 +178,29 @@
     return found;
   }
 
+  // Forum integration is opt-in until the native guest search form is verified.
+  // Never search programmatically or create identities from forum content.
+  function renderForumSearch(mount, artist, slug) {
+    var config = window.ElectricEyeForumSearch;
+    if (!artist || !artist.n || artist.hideFromArtistIndex ||
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
+        !config || config.enabled !== true ||
+        !/^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(config.queryParam || "")) return;
+    var url = new URL("https://electriceye.freeforums.net/search");
+    Object.keys(config.fixedParams || {}).forEach(function (key) {
+      if (/^[a-zA-Z][a-zA-Z0-9_]{0,40}$/.test(key) && typeof config.fixedParams[key] === "string")
+        url.searchParams.set(key, config.fixedParams[key]);
+    });
+    url.searchParams.set(config.queryParam, artist.n);
+    var section = document.createElement("section");
+    text(section, "h2", "Forum Discussions");
+    var link = document.createElement("a");
+    link.href = url.href;
+    link.textContent = "Search Electric Eye Forum for " + artist.n;
+    section.append(link);
+    mount.append(section);
+  }
+
   function render() {
     var mount = document.getElementById("ee-artist-results");
     var index = window.ElectricEyeContentIndex;
@@ -239,6 +262,7 @@
     var home=document.createElement("a");home.href="https://www.electriceyerock.com/p/welcome-to-electric-eye.html";home.textContent="Electric Eye";home.className="ee-page-kicker ee-home-link";mount.append(home);
     var title = text(mount, "h1", artistName, "ee-artist-title");
     renderExternalLinks(title, artist, slug);
+    if (Object.prototype.hasOwnProperty.call(index.artists, slug)) renderForumSearch(mount, artist, slug);
 
     var articleIds = artist ? (artist.ar || []) : [];
 
