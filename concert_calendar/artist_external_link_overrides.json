@@ -14441,6 +14441,18 @@
             "https://www.ticketmaster.co.uk/the-divine-comedy-tickets/artist/844203",
             "Artist website confirms Neil Hannon and Paris Salle Pleyel tour matching editorial announcement."
           ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/4421309",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1543686",
+            "Exact independently verified official website P856: https://thedivinecomedy.com/",
+            "https://www.electriceyerock.com/2025/05/neil-hannon-is-bringing-divine-comedy.html",
+            "https://thedivinecomedy.com/news/european-tour-2026",
+            "https://thedivinecomedy.com/news/rainy-album",
+            "https://www.ticketmaster.co.uk/the-divine-comedy-tickets/artist/844203",
+            "Artist website confirms Neil Hannon and Paris Salle Pleyel tour matching editorial announcement."
+          ]
         }
       }
     },
@@ -14460,6 +14472,30 @@
         "website": {
           "url": "https://maydayparade.com/",
           "evidence": [
+            "https://www.electriceyerock.com/2024/01/mayday-parade-bataclan-paris-january.html",
+            "https://www.europe2.fr/europe-2/simple-plan-au-bataclan-les-18-19-et-20-janvier-avec-europe-2-112561.html",
+            "https://www.offi.fr/concerts/le-bataclan-1526/simple-plan-2331533.html",
+            "https://fearlessrecords.com/artists/mayday-parade/",
+            "Exact January Simple Plan Bataclan bill and original label identify band; artist channel explicitly crosslinks official website."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/maydayparade",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1514140",
+            "Exact independently verified official website P856: https://maydayparade.com/",
+            "https://www.electriceyerock.com/2024/01/mayday-parade-bataclan-paris-january.html",
+            "https://www.europe2.fr/europe-2/simple-plan-au-bataclan-les-18-19-et-20-janvier-avec-europe-2-112561.html",
+            "https://www.offi.fr/concerts/le-bataclan-1526/simple-plan-2331533.html",
+            "https://fearlessrecords.com/artists/mayday-parade/",
+            "Exact January Simple Plan Bataclan bill and original label identify band; artist channel explicitly crosslinks official website."
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/192466619",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q1514140",
+            "Exact independently verified official website P856: https://maydayparade.com/",
             "https://www.electriceyerock.com/2024/01/mayday-parade-bataclan-paris-january.html",
             "https://www.europe2.fr/europe-2/simple-plan-au-bataclan-les-18-19-et-20-janvier-avec-europe-2-112561.html",
             "https://www.offi.fr/concerts/le-bataclan-1526/simple-plan-2331533.html",
@@ -14506,6 +14542,30 @@
             "https://shop.gigwise.com/news/95953/ariel-pink-confirms-european-dates-in-march-2015---tickets/",
             "https://music.apple.com/us/album/pom-pom/916076704",
             "https://music.apple.com/us/artist/ariel-pink/121487754"
+          ]
+        },
+        "website": {
+          "url": "https://www.ariel-pink.com",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q659238",
+            "Exact independently corroborated apple ID: 121487754",
+            "https://music.apple.com/artist/121487754"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/arielxpink",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q659238",
+            "Exact independently corroborated apple ID: 121487754",
+            "https://music.apple.com/artist/121487754"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/arielxpink",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q659238",
+            "Exact independently corroborated apple ID: 121487754",
+            "https://music.apple.com/artist/121487754"
           ]
         }
       }
@@ -14559,6 +14619,22 @@
             "https://www.detroitjazzfest.org/artist/cindy-blackman-santana/",
             "https://www.youtube.com/channel/UCa0ztY4VxoVDerS6hmi_wGg"
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/CindyBlackmanDrummer",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q447642",
+            "Exact independently corroborated apple ID: 48685064",
+            "https://music.apple.com/artist/48685064"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/cindyblackmansantana",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q447642",
+            "Exact independently corroborated apple ID: 48685064",
+            "https://music.apple.com/artist/48685064"
+          ]
         }
       }
     },
@@ -14593,6 +14669,14 @@
             "https://gangstarr.global/pages/bio",
             "https://www.youtube.com/channel/UCVYS9ceIh4vpBxRGfFwAIfw"
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/DJPremierOfficial",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q380639",
+            "Exact independently corroborated apple ID: 1209631",
+            "https://music.apple.com/artist/1209631"
+          ]
         }
       }
     },
@@ -14617,6 +14701,22 @@
             "https://www.eltonjohn.com/stories/who-believes-in-angels-song-by-song",
             "https://music.apple.com/us/album/who-believes-in-angels/1789808579"
           ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/EltonJohn",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q2808",
+            "Exact independently corroborated apple ID: 54657",
+            "https://music.apple.com/artist/54657"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/eltonjohn",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q2808",
+            "Exact independently corroborated apple ID: 54657",
+            "https://music.apple.com/artist/54657"
+          ]
         }
       }
     },
@@ -14631,6 +14731,22 @@
             "https://www.bfi.org.uk/lists/ennio-morricone-10-scores",
             "https://music.apple.com/us/album/per-un-pugno-di-dollari-a-fistful-of/497511569",
             "https://music.apple.com/us/artist/ennio-morricone/281035"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/fondazionemorricone",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q23848",
+            "Exact independently corroborated apple ID: 281035",
+            "https://music.apple.com/artist/281035"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/maestro_ennio_morricone",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q23848",
+            "Exact independently corroborated apple ID: 281035",
+            "https://music.apple.com/artist/281035"
           ]
         }
       }
@@ -14647,6 +14763,30 @@
             "https://hardlystrictlybluegrass.com/artist/jello-biafra/",
             "https://music.apple.com/us/album/no-more-cocoons/275436417",
             "https://music.apple.com/us/artist/jello-biafra/4084391"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/jbiafra",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q334288",
+            "Exact independently corroborated apple ID: 4084391",
+            "https://music.apple.com/artist/4084391"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/jello_biafra_gsm",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q334288",
+            "Exact independently corroborated apple ID: 4084391",
+            "https://music.apple.com/artist/4084391"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCGUn4rXMmMSuqfNFi80Ty1Q",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q334288",
+            "Exact independently corroborated apple ID: 4084391",
+            "https://music.apple.com/artist/4084391"
           ]
         }
       }
@@ -14679,6 +14819,22 @@
             "https://www.rhino.com/aod/unknown-pleasures-joy-division",
             "https://music.apple.com/us/artist/joy-division/722383"
           ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/officialjoydivision",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q172763",
+            "Exact independently corroborated apple ID: 722383",
+            "https://music.apple.com/artist/722383"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCMnHk6_QgQT1KQkbUlxhTYw",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q172763",
+            "Exact independently corroborated apple ID: 722383",
+            "https://music.apple.com/artist/722383"
+          ]
         }
       }
     },
@@ -14694,6 +14850,30 @@
             "https://www.xlrecordings.com/artists/thom-yorke",
             "https://classical.music.apple.com/us/artist/thom-yorke-1968",
             "https://music.apple.com/us/artist/thom-yorke/39753073"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/Thom-Yorke-Frontman-of-Radiohead-126404692173",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q188668",
+            "Exact independently corroborated apple ID: 39753073",
+            "https://music.apple.com/artist/39753073"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/thomyorke",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q188668",
+            "Exact independently corroborated apple ID: 39753073",
+            "https://music.apple.com/artist/39753073"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UC9BJwi8Q2AiLtLHdGlWqsrQ",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q188668",
+            "Exact independently corroborated apple ID: 39753073",
+            "https://music.apple.com/artist/39753073"
           ]
         }
       }
@@ -14768,6 +14948,22 @@
             "https://www.mascotlabelgroup.com/pages/black-stone-cherry-biography",
             "https://www.blackstonecherry.com/"
           ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/blackstonecherryofficial",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q880581",
+            "Exact independently corroborated apple ID: 155784503",
+            "https://music.apple.com/artist/155784503"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCGpm_kAfcC-v3R46tPkW1xQ",
+          "evidence": [
+            "https://www.wikidata.org/wiki/Q880581",
+            "Exact independently corroborated apple ID: 155784503",
+            "https://music.apple.com/artist/155784503"
+          ]
         }
       }
     },
@@ -14783,6 +14979,1249 @@
             "https://music.apple.com/us/artist/clint-eastwood/272692053",
             "https://music.apple.com/us/album/gran-torino-feat-clint-eastwood-as-walt-kowalski-single/302635031",
             "Apple Snapshot explicitly identifies the actor/director of the Dollars Trilogy, and its More on Apple Music link resolves to artist 272692053, the Rawhide and film soundtrack catalogue. Reject reggae homonyms 860782624/1292424883."
+          ]
+        }
+      }
+    },
+    "roger-dean": {
+      "name": "Roger Dean",
+      "links": {
+        "website": {
+          "url": "https://www.rogerdean.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/05/roger-dean-artwork-of-yes-salle-pleyel.html",
+            "https://yesworld.com/media/",
+            "https://www.es.yesworld.com/we-are-yes/",
+            "https://www.rogerdean.com/",
+            "https://www.rogerdean.com/biography//1000",
+            "Yes album sleeve artist identified by own bio and band official site; artist homepage directly links all three social channels."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/rogerdeanofficial",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/05/roger-dean-artwork-of-yes-salle-pleyel.html",
+            "https://yesworld.com/media/",
+            "https://www.es.yesworld.com/we-are-yes/",
+            "https://www.rogerdean.com/",
+            "https://www.rogerdean.com/biography//1000",
+            "Yes album sleeve artist identified by own bio and band official site; artist homepage directly links all three social channels."
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/rogerdeanofficial/",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/05/roger-dean-artwork-of-yes-salle-pleyel.html",
+            "https://yesworld.com/media/",
+            "https://www.es.yesworld.com/we-are-yes/",
+            "https://www.rogerdean.com/",
+            "https://www.rogerdean.com/biography//1000",
+            "Yes album sleeve artist identified by own bio and band official site; artist homepage directly links all three social channels."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@RogerDeanart",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/05/roger-dean-artwork-of-yes-salle-pleyel.html",
+            "https://yesworld.com/media/",
+            "https://www.es.yesworld.com/we-are-yes/",
+            "https://www.rogerdean.com/",
+            "https://www.rogerdean.com/biography//1000",
+            "Yes album sleeve artist identified by own bio and band official site; artist homepage directly links all three social channels."
+          ]
+        }
+      }
+    },
+    "allan-vede": {
+      "name": "Allan Védé",
+      "links": {
+        "facebook": {
+          "url": "https://www.facebook.com/allanvede",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/12/allan-vede-elysee-montmartre-paris.html",
+            "https://www.livenation.fr/allan-v%C3%A9d%C3%A9-tickets-adp1620916",
+            "https://www.fnacspectacles.com/event/portugal-the-man-the-denali-tour-elysee-montmartre-paris-18-21372260/",
+            "https://www.baboomusic.fr/allan-v%C3%A9d%C3%A9-artiste-baboomusic",
+            "https://shotgun.live/fr/events/allan-vede-makeda-manne-at-la-java",
+            "https://music.apple.com/us/album/humano%C3%AFde/1644070165",
+            "https://www.youtube.com/channel/UCIH2i8-zIB4GhcuHkWHZniQ",
+            "Confirmed exact date and venue by promoter/ticket source. Label identifies releases and outbound FB/IG; current Official Artist Channel has label and matching repertoire."
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/allanvede/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/12/allan-vede-elysee-montmartre-paris.html",
+            "https://www.livenation.fr/allan-v%C3%A9d%C3%A9-tickets-adp1620916",
+            "https://www.fnacspectacles.com/event/portugal-the-man-the-denali-tour-elysee-montmartre-paris-18-21372260/",
+            "https://www.baboomusic.fr/allan-v%C3%A9d%C3%A9-artiste-baboomusic",
+            "https://shotgun.live/fr/events/allan-vede-makeda-manne-at-la-java",
+            "https://music.apple.com/us/album/humano%C3%AFde/1644070165",
+            "https://www.youtube.com/channel/UCIH2i8-zIB4GhcuHkWHZniQ",
+            "Confirmed exact date and venue by promoter/ticket source. Label identifies releases and outbound FB/IG; current Official Artist Channel has label and matching repertoire."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCIH2i8-zIB4GhcuHkWHZniQ",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/12/allan-vede-elysee-montmartre-paris.html",
+            "https://www.livenation.fr/allan-v%C3%A9d%C3%A9-tickets-adp1620916",
+            "https://www.fnacspectacles.com/event/portugal-the-man-the-denali-tour-elysee-montmartre-paris-18-21372260/",
+            "https://www.baboomusic.fr/allan-v%C3%A9d%C3%A9-artiste-baboomusic",
+            "https://shotgun.live/fr/events/allan-vede-makeda-manne-at-la-java",
+            "https://music.apple.com/us/album/humano%C3%AFde/1644070165",
+            "https://www.youtube.com/channel/UCIH2i8-zIB4GhcuHkWHZniQ",
+            "Confirmed exact date and venue by promoter/ticket source. Label identifies releases and outbound FB/IG; current Official Artist Channel has label and matching repertoire."
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/us/artist/allan-v%C3%A9d%C3%A9/1539632150",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/12/allan-vede-elysee-montmartre-paris.html",
+            "https://www.livenation.fr/allan-v%C3%A9d%C3%A9-tickets-adp1620916",
+            "https://www.fnacspectacles.com/event/portugal-the-man-the-denali-tour-elysee-montmartre-paris-18-21372260/",
+            "https://www.baboomusic.fr/allan-v%C3%A9d%C3%A9-artiste-baboomusic",
+            "https://shotgun.live/fr/events/allan-vede-makeda-manne-at-la-java",
+            "https://music.apple.com/us/album/humano%C3%AFde/1644070165",
+            "https://www.youtube.com/channel/UCIH2i8-zIB4GhcuHkWHZniQ",
+            "Confirmed exact date and venue by promoter/ticket source. Label identifies releases and outbound FB/IG; current Official Artist Channel has label and matching repertoire."
+          ]
+        }
+      }
+    },
+    "david-vincent": {
+      "name": "David Vincent",
+      "links": {
+        "facebook": {
+          "url": "https://www.facebook.com/officialdavidvincent",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/morbidfest-2026-line-up-announced.html",
+            "https://www.wikidata.org/wiki/Q569122",
+            "https://davidvincent.bigcartel.com/",
+            "https://www.darkside.ru/news/news-item.phtml?dlang=en&id=89794",
+            "Exact Morbid Angel/I Am Morbid vocalist identified by subject and interview; artist store offers signed I Am Morbid autobiographies and explicitly links the two profiles."
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/officialdavidvincent",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/morbidfest-2026-line-up-announced.html",
+            "https://www.wikidata.org/wiki/Q569122",
+            "https://davidvincent.bigcartel.com/",
+            "https://www.darkside.ru/news/news-item.phtml?dlang=en&id=89794",
+            "Exact Morbid Angel/I Am Morbid vocalist identified by subject and interview; artist store offers signed I Am Morbid autobiographies and explicitly links the two profiles."
+          ]
+        }
+      }
+    },
+    "roger-miret": {
+      "name": "Roger Miret",
+      "links": {
+        "instagram": {
+          "url": "https://www.instagram.com/rogermiret/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/02/agnostic-front-conversation-with-roger.html",
+            "https://www.noecho.net/record-collectors/record-collector-roger-miret-agnostic-front",
+            "https://podbay.fm/p/agitated-andys-podcast/e/1589392500",
+            "Two independent artist interviews explicitly identify Agnostic Front vocalist and personal public artist Instagram separately from band profile."
+          ]
+        }
+      }
+    },
+    "vinnie-stigma": {
+      "name": "Vinnie Stigma",
+      "links": {
+        "instagram": {
+          "url": "https://www.instagram.com/stigma_nyc/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/02/agnostic-front-conversation-with-roger.html",
+            "https://www.simonandschuster.com/authors/Vinnie-Stigma/223822941",
+            "https://www.youtube.com/watch?v=LLA-N5gs-o4",
+            "Publisher identifies founding guitarist; primary interview producer HardLore explicitly credits public Instagram stigma_nyc. No band substitution."
+          ]
+        }
+      }
+    },
+    "ambre": {
+      "name": "Ambré",
+      "links": {
+        "website": {
+          "url": "https://ambremusic.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/08/ambre-le-trianon-paris-august-31st-2026.html",
+            "https://www.letrianon.fr/fr/programmation/khamari/",
+            "https://soul-addict.com/news/no-title-19825",
+            "https://www.ticketmaster.com/ambre-tickets/artist/2293489",
+            "https://ambremusic.com/",
+            "https://music.apple.com/us/album/whos-loving-you-ep/1690871869",
+            "Venue exact date support of Khamari; R&B concert review confirms artist. Official website names Who’s Loving You, Apple album credited Roc Nation and same catalog artist, exact official homepage outbound YouTube channel."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCqTZS48mN3iZn-GjkxbNw-Q",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/08/ambre-le-trianon-paris-august-31st-2026.html",
+            "https://www.letrianon.fr/fr/programmation/khamari/",
+            "https://soul-addict.com/news/no-title-19825",
+            "https://www.ticketmaster.com/ambre-tickets/artist/2293489",
+            "https://ambremusic.com/",
+            "https://music.apple.com/us/album/whos-loving-you-ep/1690871869",
+            "Venue exact date support of Khamari; R&B concert review confirms artist. Official website names Who’s Loving You, Apple album credited Roc Nation and same catalog artist, exact official homepage outbound YouTube channel."
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/us/artist/ambr%C3%A9/1448049937",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/08/ambre-le-trianon-paris-august-31st-2026.html",
+            "https://www.letrianon.fr/fr/programmation/khamari/",
+            "https://soul-addict.com/news/no-title-19825",
+            "https://www.ticketmaster.com/ambre-tickets/artist/2293489",
+            "https://ambremusic.com/",
+            "https://music.apple.com/us/album/whos-loving-you-ep/1690871869",
+            "Venue exact date support of Khamari; R&B concert review confirms artist. Official website names Who’s Loving You, Apple album credited Roc Nation and same catalog artist, exact official homepage outbound YouTube channel."
+          ]
+        }
+      }
+    },
+    "bones": {
+      "name": "Bones",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/us/artist/bones/1300793014",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/04/bones-accor-arena-paris-april-2nd-2025.html",
+            "https://www.accorarena.com/fr/programmation/loserville-2025--4ff6c",
+            "https://www.setlist.fm/setlist/bones/2025/accor-arena-paris-france-73586e45.html",
+            "https://audibletreats.com/bones/",
+            "https://audibletreats.com/bones_pr14/",
+            "https://music.apple.com/us/album/americansweetheart/1633160071",
+            "Exact Loserville billed rapper confirmed by venue and tour. Artist PR names both exact TeamSESH/EMPIRE release and direct dedicated Instagram. Shared TeamSESH label website/Facebook/YouTube excluded."
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/teamseshbones/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/04/bones-accor-arena-paris-april-2nd-2025.html",
+            "https://www.accorarena.com/fr/programmation/loserville-2025--4ff6c",
+            "https://www.setlist.fm/setlist/bones/2025/accor-arena-paris-france-73586e45.html",
+            "https://audibletreats.com/bones/",
+            "https://audibletreats.com/bones_pr14/",
+            "https://music.apple.com/us/album/americansweetheart/1633160071",
+            "Exact Loserville billed rapper confirmed by venue and tour. Artist PR names both exact TeamSESH/EMPIRE release and direct dedicated Instagram. Shared TeamSESH label website/Facebook/YouTube excluded."
+          ]
+        }
+      }
+    },
+    "earthmotion": {
+      "name": "EarthMotion",
+      "links": {
+        "instagram": {
+          "url": "https://www.instagram.com/Earthmotion.band",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/04/earth-motion-alhambra-paris-april-22nd.html",
+            "https://guitarpart.fr/articles/robert-jon-the-wreck-earth-motion-lalhambra-paris22-04-26",
+            "https://fetedelamusique.culture.gouv.fr/w/364732/evenement/19770585/soiree-live-a-la-cartonnerie",
+            "https://www.bel7infos.eu/2025/11/10/natchez-news-concerts-new-cds/",
+            "https://linktr.ee/earthmotion",
+            "https://onlineradiobox.com/track/1225338170293682981/",
+            "https://itunes.apple.com/lookup?id=1847675546&country=fr",
+            "Independent concert review exact Alhambra date identifies Reims quartet with 3-track EP. Official local festival confirms band; local Radio Jeunes Reims lists exact EP. Artist link hub explicitly links all four slots; Apple exact EP metadata verifies ID 1845860885."
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@EarthMotionBand",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/04/earth-motion-alhambra-paris-april-22nd.html",
+            "https://guitarpart.fr/articles/robert-jon-the-wreck-earth-motion-lalhambra-paris22-04-26",
+            "https://fetedelamusique.culture.gouv.fr/w/364732/evenement/19770585/soiree-live-a-la-cartonnerie",
+            "https://www.bel7infos.eu/2025/11/10/natchez-news-concerts-new-cds/",
+            "https://linktr.ee/earthmotion",
+            "https://onlineradiobox.com/track/1225338170293682981/",
+            "https://itunes.apple.com/lookup?id=1847675546&country=fr",
+            "Independent concert review exact Alhambra date identifies Reims quartet with 3-track EP. Official local festival confirms band; local Radio Jeunes Reims lists exact EP. Artist link hub explicitly links all four slots; Apple exact EP metadata verifies ID 1845860885."
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/us/artist/1845860885",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/04/earth-motion-alhambra-paris-april-22nd.html",
+            "https://guitarpart.fr/articles/robert-jon-the-wreck-earth-motion-lalhambra-paris22-04-26",
+            "https://fetedelamusique.culture.gouv.fr/w/364732/evenement/19770585/soiree-live-a-la-cartonnerie",
+            "https://www.bel7infos.eu/2025/11/10/natchez-news-concerts-new-cds/",
+            "https://linktr.ee/earthmotion",
+            "https://onlineradiobox.com/track/1225338170293682981/",
+            "https://itunes.apple.com/lookup?id=1847675546&country=fr",
+            "Independent concert review exact Alhambra date identifies Reims quartet with 3-track EP. Official local festival confirms band; local Radio Jeunes Reims lists exact EP. Artist link hub explicitly links all four slots; Apple exact EP metadata verifies ID 1845860885."
+          ]
+        }
+      }
+    },
+    "dd-rey": {
+      "name": "DD Rey",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/fr/artist/dd-rey/6770865480",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/dd-rey-cafe-de-la-danse-paris-october.html",
+            "https://ontheroad-again.eu/event/dd-rey-paris/",
+            "https://ontheroad-again.eu/dd-rey-nouvel-album-ashes-forgotten-letters/",
+            "https://www.beast-records.com/produit/dd-rey-ashes-of-my-forgotten-letters-br393/",
+            "https://itunes.apple.com/lookup?id=6811070095&country=fr",
+            "Booking agency explicitly matches reviewed date and venue, artist Victor Sbrovazzo and exact solo record; Apple collection metadata matches exact title, artist and Junk Food Records label. Shared Dirty Deep profiles excluded."
+          ]
+        }
+      }
+    },
+    "wolfgang-van-halen": {
+      "name": "Wolfgang Van Halen",
+      "links": {
+        "instagram": {
+          "url": "https://www.instagram.com/wolfvanhalen/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/02/mammoth-finally-get-paris-to-themselves.html",
+            "https://www.guitarworld.com/news/wolfgang-van-halen-evh-guitars-album-2",
+            "https://www.guitarworld.com/news/wolfgang-van-halen-second-mammoth-wvh-album",
+            "Cached CC0 typed cross-reference matches public individual musician Instagram; two authored musician press stories embed/explicitly link this artist account and exact Mammoth role. Direct endpoint unavailable, no bypass; no band-channel substitution."
+          ]
+        }
+      }
+    },
+    "adrian-belew": {
+      "name": "Adrian Belew",
+      "links": {
+        "website": {
+          "url": "https://adrianbelew.net/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/08/a-different-beat-terry-bozzio-steps-in.html",
+            "https://adrianbelew.net/",
+            "https://adrianbelew.net/adrian-belew-bio/",
+            "https://beat-official.com/band",
+            "Authored BEAT article names Belew, Steve Vai, Tony Levin and Danny Carey, along with King Crimson/Zappa history. Official BEAT member biography and personal biography match the individual; typed official homepage confirms domain."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/AdrianBelew",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/08/a-different-beat-terry-bozzio-steps-in.html",
+            "https://adrianbelew.net/",
+            "https://www.facebook.com/AdrianBelew",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. Follow on Facebook"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/theadrianbelew/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/08/a-different-beat-terry-bozzio-steps-in.html",
+            "https://adrianbelew.net/",
+            "https://www.instagram.com/theadrianbelew/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        }
+      }
+    },
+    "allen-toussaint": {
+      "name": "Allen Toussaint",
+      "links": {
+        "website": {
+          "url": "https://allentoussaint.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/03/fridays-playlist-mixing-desk-hero-allen.html",
+            "https://allentoussaint.com/",
+            "https://freshairarchive.org/segments/roots-rb-new-orleans-songwriter-and-producer-allen-toussaint",
+            "https://musicrising.tulane.edu/discover/people/allen-toussaint/",
+            "Authored Mixing Desk Hero article identifies 1938-born New Orleans producer with Working in the Coal Mine and Lady Marmalade associations. Interview and Tulane biography corroborate exact role; family estate site is titled official Toussaint Productions and carries family biography."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/AllenToussaint",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/03/fridays-playlist-mixing-desk-hero-allen.html",
+            "https://allentoussaint.com/",
+            "https://www.facebook.com/AllenToussaint",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/us/artist/allen-toussaint/333601",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/03/fridays-playlist-mixing-desk-hero-allen.html",
+            "https://allentoussaint.com/",
+            "https://music.apple.com/us/artist/allen-toussaint/333601",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        }
+      }
+    },
+    "bill-haley": {
+      "name": "Bill Haley",
+      "links": {
+        "website": {
+          "url": "https://billhaley.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/04/fridays-playlist-founding-fathers.html",
+            "https://billhaley.com/",
+            "https://billhaley.com/",
+            "Authored playlist commemorates Rock Around the Clock recording by Bill Haley & the Comets. Individual Bill Haley estate site confirms exact recording and frontman role, estate copyright and Artist Legacy Group licensing representation; not a band-only profile."
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/billhaleyofficial",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/04/fridays-playlist-founding-fathers.html",
+            "https://billhaley.com/",
+            "https://www.instagram.com/billhaleyofficial",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/billhaleyofficial/",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/04/fridays-playlist-founding-fathers.html",
+            "https://billhaley.com/",
+            "https://www.facebook.com/billhaleyofficial/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        }
+      }
+    },
+    "bo-diddley": {
+      "name": "Bo Diddley",
+      "links": {
+        "website": {
+          "url": "https://knowdiddley.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2020/11/fridays-playlist-variations-on-bo.html",
+            "https://knowdiddley.com/",
+            "https://knowdiddley.com/",
+            "Authored playlist discusses origin and electric popular music context of the Bo Diddley beat. Estate site confirms distinctive rhythm, is copyrighted Bo Diddley LLC and has estate licensing contact at bodiddley.com, same legacy domain as typed official homepage."
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/us/artist/bo-diddley/95671",
+          "evidence": [
+            "https://www.electriceyerock.com/2020/11/fridays-playlist-variations-on-bo.html",
+            "https://knowdiddley.com/",
+            "https://music.apple.com/us/artist/bo-diddley/95671",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        }
+      }
+    },
+    "burt-bacharach": {
+      "name": "Burt Bacharach",
+      "links": {
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UC7NRMkbTtbdEc9lgWaXynfQ",
+          "evidence": [
+            "https://www.electriceyerock.com/2023/02/fridays-playlist-ripbb.html",
+            "https://www.youtube.com/channel/UC7NRMkbTtbdEc9lgWaXynfQ",
+            "https://www.bmg.com/news/BMG-pays-tribute-to-the-legendary-Burt-Bacharach",
+            "https://newsroom.loc.gov/news/library-of-congress-acquires-papers-of-gershwin-prize-winning-songwriter-burt-bacharach/s/e653420a-540e-45f7-b681-c6ffe62a1890",
+            "Authored memorial names death at 94 and partnership with Hal David. BMG publisher obituary and Library of Congress archive corroborate the composer; YouTube explicitly identifies canonical Official Artist Channel for the individual."
+          ]
+        }
+      }
+    },
+    "chrissie-hynde": {
+      "name": "Chrissie Hynde",
+      "links": {
+        "website": {
+          "url": "https://chrissiehynde.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/the-pretenders-story-comes-to-screen-in.html",
+            "https://chrissiehynde.com/",
+            "https://chrissiehynde.com/news/",
+            "https://www.ticketmaster.co.uk/artist/1473674",
+            "Authored documentary article names Akron origin, move to London and founding Pretenders; official artist solo website and news of Pretenders corroborate artist, with event biography explicitly confirming Akron and band affiliation. Typed homepage match."
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/chrissiehyndemusic/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/the-pretenders-story-comes-to-screen-in.html",
+            "https://chrissiehynde.com/",
+            "https://www.instagram.com/chrissiehyndemusic/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. Visit Chrissie's official Instagram page (external)"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/chrissiehynde/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/the-pretenders-story-comes-to-screen-in.html",
+            "https://chrissiehynde.com/",
+            "https://www.facebook.com/chrissiehynde/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. Visit Chrissie's official Facebook page (external)"
+          ]
+        }
+      }
+    },
+    "dolly-parton": {
+      "name": "Dolly Parton",
+      "links": {
+        "website": {
+          "url": "https://www.dollyparton.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/08/fridays-playlist-dolly-rocks.html",
+            "https://www.dollyparton.com/",
+            "https://www.dollyparton.com/news/official-announcement-dolly-parton-passes-away-at-80",
+            "https://www.bmi.com/news/bmi-remembers-country-music-legend-bmi-icon-dolly-parton",
+            "Authored memorial playlist identifies country-songwriter and philanthropic/acting work. Official individual estate announcement and BMI publisher tribute corroborate exact memorial and career; typed homepage matches."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/DollyParton",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/08/fridays-playlist-dolly-rocks.html",
+            "https://www.dollyparton.com/",
+            "https://www.facebook.com/DollyParton",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        },
+        "instagram": {
+          "url": "https://instagram.com/dollyparton/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/08/fridays-playlist-dolly-rocks.html",
+            "https://www.dollyparton.com/",
+            "https://instagram.com/dollyparton/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@DollyParton",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/08/fridays-playlist-dolly-rocks.html",
+            "https://www.dollyparton.com/",
+            "https://www.youtube.com/@DollyParton",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        }
+      }
+    },
+    "george-harrison": {
+      "name": "George Harrison",
+      "links": {
+        "website": {
+          "url": "https://www.georgeharrison.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2021/11/fridays-mondays-playlist-george.html",
+            "https://www.georgeharrison.com/",
+            "https://www.georgeharrison.com/releases/all-things-must-pass/",
+            "https://www.thebeatles.com/all-things-must-pass",
+            "Authored memorial identifies former Beatle, solo triple album All Things Must Pass, Clapton and Gary Wright. Estate discography and official Beatles record confirm exact album, contributors and individual; typed homepage matches."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/georgeharrison",
+          "evidence": [
+            "https://www.electriceyerock.com/2021/11/fridays-mondays-playlist-george.html",
+            "https://www.georgeharrison.com/",
+            "https://www.facebook.com/georgeharrison",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/georgeharrisonofficial/",
+          "evidence": [
+            "https://www.electriceyerock.com/2021/11/fridays-mondays-playlist-george.html",
+            "https://www.georgeharrison.com/",
+            "https://www.instagram.com/georgeharrisonofficial/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. Follow on Instagram"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/user/GeorgeHarrisonVideo/",
+          "evidence": [
+            "https://www.electriceyerock.com/2021/11/fridays-mondays-playlist-george.html",
+            "https://www.georgeharrison.com/",
+            "https://www.youtube.com/user/GeorgeHarrisonVideo/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/us/artist/george-harrison/255233",
+          "evidence": [
+            "https://www.electriceyerock.com/2021/11/fridays-mondays-playlist-george.html",
+            "https://www.georgeharrison.com/",
+            "https://music.apple.com/us/artist/george-harrison/255233",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        }
+      }
+    },
+    "ginger-baker": {
+      "name": "Ginger Baker",
+      "links": {
+        "website": {
+          "url": "https://www.gingerbaker.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/10/fridays-playlist-rip-ginger-baker.html",
+            "https://www.gingerbaker.com/",
+            "https://www.grammy.com/news/ginger-baker-iconic-drummer-cream-co-founder-dead-80/",
+            "https://www.npg.org.uk/collections/search/person/mp09680/peter-edward-ginger-baker",
+            "Authored memorial cites drummer dying aged 80 with diverse jazz, blues and Afro-beat career. Grammy obituary and National Portrait Gallery identify same individual. Current personal website identifies itself as official and matches typed official homepage."
+          ]
+        }
+      }
+    },
+    "herbie-hancock": {
+      "name": "Herbie Hancock",
+      "links": {
+        "website": {
+          "url": "https://www.herbiehancock.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/fridays-playlist-big-score.html",
+            "https://www.herbiehancock.com/",
+            "https://www.herbiehancock.com/music/discography/album/blow-up/",
+            "https://www.bluenote.com/artist/herbie-hancock/",
+            "Authored film-score playlist explicitly attributes Blow-Up to Herbie Hancock; artist discography and Blue Note biography independently confirm exact film score. Typed homepage matches."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/herbiehancock/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/fridays-playlist-big-score.html",
+            "https://www.herbiehancock.com/",
+            "https://www.facebook.com/herbiehancock/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/herbiehancock/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/fridays-playlist-big-score.html",
+            "https://www.herbiehancock.com/",
+            "https://www.instagram.com/herbiehancock/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        }
+      }
+    },
+    "jimi-hendrix": {
+      "name": "Jimi Hendrix",
+      "links": {
+        "website": {
+          "url": "https://www.jimihendrix.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2020/09/fridays-playlist-children-of-jimi.html",
+            "https://www.jimihendrix.com/",
+            "https://www.jimihendrix.com/biography/",
+            "Authored 2020 anniversary playlist explicitly names guitarist half-century after his death. Official biography verifies death date and guitar career; estate official site matches typed homepage."
+          ]
+        }
+      }
+    },
+    "joe-perry": {
+      "name": "Joe Perry",
+      "links": {
+        "website": {
+          "url": "https://joeperry.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/aerosmith-tease-aerosmith-friends-shows.html",
+            "https://joeperry.com/",
+            "https://joeperry.com/bio/",
+            "https://www.youtube.com/channel/UCJMZAxX3cQXwp3UdoeOedmA",
+            "Authored news identifies Joe Perry as Aerosmith member alongside Steven Tyler, pursuing separate projects. Personal official biography and personal Official Artist Channel confirm Aerosmith co-founder; CC0 typed homepage identifies domain."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/OfficialJoePerry/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/aerosmith-tease-aerosmith-friends-shows.html",
+            "https://joeperry.com/",
+            "https://www.facebook.com/OfficialJoePerry/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. Visit Joe Perry on Facebook"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/joeperryofficial",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/aerosmith-tease-aerosmith-friends-shows.html",
+            "https://joeperry.com/",
+            "https://www.instagram.com/joeperryofficial",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. Visit Joe Perry on Instagram"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCJMZAxX3cQXwp3UdoeOedmA",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/aerosmith-tease-aerosmith-friends-shows.html",
+            "https://joeperry.com/",
+            "https://www.youtube.com/channel/UCJMZAxX3cQXwp3UdoeOedmA",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. Visit Joe Perry on YouTube"
+          ]
+        }
+      }
+    },
+    "john-lydon": {
+      "name": "John Lydon",
+      "links": {
+        "website": {
+          "url": "https://johnlydon.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/11/pil-embraces-ai-actual-intelligence-in.html",
+            "https://johnlydon.com/",
+            "https://johnlydon.com/about/",
+            "https://pilofficial.com/about/",
+            "Authored news explicitly identifies John Lydon founding Public Image Ltd in 1978 following Sex Pistols, with named early records. Both solo artist official biography and PiL band biography corroborate exact history. Individual domain matches legacy typed homepage."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/johnlydonofficial",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/11/pil-embraces-ai-actual-intelligence-in.html",
+            "https://johnlydon.com/",
+            "https://www.facebook.com/johnlydonofficial",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. Facebook"
+          ]
+        }
+      }
+    },
+    "new-order": {
+      "name": "New Order",
+      "links": {
+        "website": {
+          "url": "https://www.neworder.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/peter-hook-light-peter-hook-light-bring.html",
+            "https://www.neworder.com/",
+            "https://www.neworder.com/2021-interview",
+            "https://www.umusicpub.com/uk/artists/new-order",
+            "Authored Peter Hook article explicitly identifies him as former Joy Division and New Order bassist. Band official interview confirms Hook membership and publisher establishes same band history. Typed official homepage matches."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/NewOrder",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/peter-hook-light-peter-hook-light-bring.html",
+            "https://www.neworder.com/",
+            "https://www.facebook.com/NewOrder",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. Facebook"
+          ]
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/gb/artist/new-order/176722",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/peter-hook-light-peter-hook-light-bring.html",
+            "https://www.neworder.com/",
+            "https://music.apple.com/gb/artist/new-order/176722",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. iTunes Store"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCeROFwqsf3ADf02l5JzVKJg",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/peter-hook-light-peter-hook-light-bring.html",
+            "https://www.neworder.com/",
+            "https://www.youtube.com/channel/UCeROFwqsf3ADf02l5JzVKJg",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. YouTube"
+          ]
+        }
+      }
+    },
+    "robert-fripp": {
+      "name": "Robert Fripp",
+      "links": {
+        "website": {
+          "url": "https://robertfripp.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/beat-coming-to-paris-to-play-1980s-king.html",
+            "https://robertfripp.com/",
+            "https://robertfripp.com/bio/",
+            "https://beat-official.com/band",
+            "https://www.dgmlive.com/robert-fripp",
+            "Authored BEAT news identifies Robert Fripp as King Crimson guitarist endorsing the project and naming band. Personal biography and official catalogue site DGM (founded by Fripp; dedicated typed homepage) confirm individual and band. Personal domain explicitly links DGM as home of his music."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/robertfrippofficial/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/beat-coming-to-paris-to-play-1980s-king.html",
+            "https://robertfripp.com/",
+            "https://www.facebook.com/robertfrippofficial/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/robertfrippofficial/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/12/beat-coming-to-paris-to-play-1980s-king.html",
+            "https://robertfripp.com/",
+            "https://www.instagram.com/robertfrippofficial/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        }
+      }
+    },
+    "ronnie-james-dio": {
+      "name": "Ronnie James Dio",
+      "links": {
+        "website": {
+          "url": "https://ronniejamesdio.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2021/10/fridays-playlist-great-vocal.html",
+            "https://ronniejamesdio.com/",
+            "https://ronniejamesdio.com/bio/",
+            "https://www.iommi.com/album/heaven-and-hell/",
+            "Authored vocal-performance playlist identifies Ronnie James Dio singing Neon Knights. Tony Iommi official album page confirms Dio on vocals of Heaven and Hell, including this track; Ronnie James Dio estate biography confirms Black Sabbath vocalist and personal domain matches typed homepage, not Dio band profile."
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/_ronniejamesdio/",
+          "evidence": [
+            "https://www.electriceyerock.com/2021/10/fridays-playlist-great-vocal.html",
+            "https://ronniejamesdio.com/",
+            "https://www.instagram.com/_ronniejamesdio/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        }
+      }
+    },
+    "tony-levin": {
+      "name": "Tony Levin",
+      "links": {
+        "website": {
+          "url": "https://tonylevin.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/stick-mens-new-album-comes-out-today.html",
+            "https://tonylevin.com/",
+            "https://tonylevin.com/about",
+            "https://stickmenband.com/about",
+            "https://beat-official.com/band",
+            "Authored Stick Men release news explicitly names Levin as King Crimson rhythm section with Pat Mastelotto, Peter Gabriel and John Lennon/Pink Floyd credits. Official personal biography, Stick Men and BEAT official biographies corroborate; current official personal site matches typed homepage."
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/tonylevinofficial/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/stick-mens-new-album-comes-out-today.html",
+            "https://tonylevin.com/",
+            "https://www.facebook.com/tonylevinofficial/",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCOtIKOUDMXG9-YB4r5XBAkA",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/09/stick-mens-new-album-comes-out-today.html",
+            "https://tonylevin.com/",
+            "https://www.youtube.com/channel/UCOtIKOUDMXG9-YB4r5XBAkA",
+            "Public official homepage contains an explicit outbound anchor to this individual artist/estate profile. Identity independently corroborated in website proposal; no platform scraping. "
+          ]
+        }
+      }
+    },
+    "eddie-van-halen": {
+      "name": "Eddie Van Halen",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/us/artist/eddie-van-halen/3249922",
+          "evidence": [
+            "https://www.electriceyerock.com/2020/10/eddie-van-halen-1955-2020.html",
+            "https://music.apple.com/us/artist/eddie-van-halen/3249922",
+            "https://snapshot.apple.com/us/person/6670614590",
+            "https://music.apple.com/us/song/331528818",
+            "Authored memorial names Eddie Van Halen (1955–2020) and guitar role in Van Halen. Apple public biography and individual snapshot confirm dates, band founder, and individually credited Respect the Wind with Alex Van Halen. CC0 typed artist relationship identifies artist ID 3249922; not a band profile."
+          ]
+        }
+      }
+    },
+    "dylan-leblanc": {
+      "name": "Dylan Leblanc",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/372799526",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/06/dylan-leblanc-la-maroquinerie-paris.html",
+            "Exact June 14 2022 La Maroquinerie concert independently confirmed by his booking agent’s tour announcement; Americana Louisiana songwriter and Cautionary Tale official label match Apple artist profile.",
+            "https://sedate-bookings.com/news/dylan-leblanc-add-new-european-dates",
+            "https://www.singlelock.com/dylanleblanc",
+            "https://music.apple.com/us/artist/dylan-leblanc/372799526"
+          ]
+        },
+        "website": {
+          "url": "https://www.dylanleblanc.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/06/dylan-leblanc-la-maroquinerie-paris.html",
+            "Official artist site and label confirm same Louisiana musician; booking agent confirms exact reviewed Paris date.",
+            "https://sedate-bookings.com/news/dylan-leblanc-add-new-european-dates",
+            "https://www.singlelock.com/dylanleblanc",
+            "https://www.dylanleblanc.com/contact"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCGqzYqGVtW6gVkZMLZOvGHg",
+          "evidence": [
+            "https://www.electriceyerock.com/2022/06/dylan-leblanc-la-maroquinerie-paris.html",
+            "Official Artist Channel describes same Louisiana songwriter catalog and ATO release Coyote, verified by booking agent and official label.",
+            "https://sedate-bookings.com/news/dylan-leblanc-add-new-european-dates",
+            "https://www.singlelock.com/dylanleblanc",
+            "https://www.youtube.com/channel/UCGqzYqGVtW6gVkZMLZOvGHg"
+          ]
+        }
+      }
+    },
+    "fish": {
+      "name": "Fish",
+      "links": {
+        "website": {
+          "url": "https://fishmusic.scot/",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/01/fish-divan-du-monde-paris-january-27th.html",
+            "Exact January 27 2015 Divan du Monde date independently confirmed by Marillion fan concert archive for former singer Fish’s Moveable Feast tour; official personal artist site and publicist confirm same artist and Feast of Consequences discography. Apple artist withheld due unrelated releases.",
+            "https://invisibleman.webnode.page/fish/tour/tour-historia/",
+            "https://wilfulandsullivan.com/news/fish-announces-30th-anniversary-tour-of-misplaced-childhood",
+            "https://fishmusic.scot/discography/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCVgQQDlSrnJYP8ofjf0OVPg",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/01/fish-divan-du-monde-paris-january-27th.html",
+            "Official artist channel identifies Scottish singer and Garden of Remembrance, matching official solo catalogue and 2015 concert archive. Not Marillion band.",
+            "https://invisibleman.webnode.page/fish/tour/tour-historia/",
+            "https://fishmusic.scot/discography/",
+            "https://www.youtube.com/channel/UCVgQQDlSrnJYP8ofjf0OVPg"
+          ]
+        }
+      }
+    },
+    "h-e-a-t": {
+      "name": "H.E.A.T.",
+      "links": {
+        "website": {
+          "url": "https://www.heatsweden.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2014/12/heat-la-fleche-dor-paris-december-9-2014.html",
+            "Exact 9 December 2014 Flèche d’Or confirmed by booking listing and contemporary singer interview identifying Swedish group and Tearing Down The Walls. Artist-owned link hub explicitly names this site; Apple catalog withheld due unrelated hip-hop tracks.",
+            "https://www.parisbouge.com/events/136355",
+            "https://rocknconcert.com/2014/interview-erik-gronwall-heat-2014/",
+            "https://www.earmusic.com/news/welcome-to-the-future/",
+            "https://linktr.ee/heatsweden"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/heatsweden",
+          "evidence": [
+            "https://www.electriceyerock.com/2014/12/heat-la-fleche-dor-paris-december-9-2014.html",
+            "Official artist link hub explicitly links band Facebook; exact reviewed event and contemporary singer interview identify the Swedish act. No access bypass.",
+            "https://linktr.ee/heatsweden",
+            "https://www.parisbouge.com/events/136355",
+            "https://rocknconcert.com/2014/interview-erik-gronwall-heat-2014/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@heatswedenofficial",
+          "evidence": [
+            "https://www.electriceyerock.com/2014/12/heat-la-fleche-dor-paris-december-9-2014.html",
+            "Official artist link hub explicitly lists this band YouTube handle; contemporary singer interview confirms exact concert and same Swedish artist. Channel cannot be rendered by search; no access bypass.",
+            "https://linktr.ee/heatsweden",
+            "https://rocknconcert.com/2014/interview-erik-gronwall-heat-2014/",
+            "https://www.earmusic.com/news/welcome-to-the-future/"
+          ]
+        }
+      }
+    },
+    "heathen": {
+      "name": "Heathen",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/59865029",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/triple-thrash-alliance-at-petit-bain.html",
+            "Exact article Lifetime in Hell and Escapegoat track plus Bay Area thrash identity verified by official Napalm label; direct exact Apple album-link identifies same 1991/2020/2027 catalogue.",
+            "https://label.napalmrecords.com/heathen",
+            "https://music.apple.com/us/album/lifetime-in-hell/6826295500",
+            "https://music.apple.com/us/artist/heathen/59865029"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UC9FGcZCwjeHrSpqOAWZ0dHg",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/triple-thrash-alliance-at-petit-bain.html",
+            "Official Artist Channel explicitly promotes Lifetime in Hell, same exact forthcoming album as original label and Electric Eye article.",
+            "https://label.napalmrecords.com/heathen",
+            "https://www.youtube.com/channel/UC9FGcZCwjeHrSpqOAWZ0dHg"
+          ]
+        }
+      }
+    },
+    "massacre": {
+      "name": "Massacre",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/318439528",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/02/massacre-maison-des-arts-creteil.html",
+            "Exact 13 February 2015 Maison des Arts Créteil festival program published by Val-de-Marne identifies experimental group Fred Frith, Bill Laswell and Charles Hayward, matching Apple artist biography and Killing Time. Distinct from death metal or other homonyms.",
+            "https://www.valdemarne.fr/sites/default/files/evenements/sdh_prog_2014.pdf",
+            "https://www.fredfrith.com/discography",
+            "https://music.apple.com/us/artist/massacre/318439528"
+          ]
+        }
+      }
+    },
+    "monster-truck": {
+      "name": "Monster Truck",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/466061729",
+          "evidence": [
+            "https://www.electriceyerock.com/2017/06/monster-truck-accorhotels-arena-paris.html",
+            "Exact reviewed June 3 2017 AccorHotels Arena show released as Live in Paris 2017 by original Gilded Tooth label, directly links verified Apple artist profile.",
+            "https://gildedtoothrecords.bandcamp.com/album/live-in-paris-2017",
+            "https://music.apple.com/us/album/live-in-paris-2017-ep/1779455353",
+            "https://music.apple.com/us/artist/monster-truck/466061729"
+          ]
+        },
+        "website": {
+          "url": "https://ilovemonstertruck.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2017/06/monster-truck-accorhotels-arena-paris.html",
+            "Artist verified link hub names official site and exact Live in Paris 2017 release; label confirms concert date.",
+            "https://gildedtoothrecords.bandcamp.com/album/live-in-paris-2017",
+            "https://linktr.ee/monstertruck.monstertruck",
+            "https://ilovemonstertruck.com/"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UCeglUQQbCVWrpJ6D6a7iZGw",
+          "evidence": [
+            "https://www.electriceyerock.com/2017/06/monster-truck-accorhotels-arena-paris.html",
+            "Channel identifies Canadian band and original line-up, matching artist site and exact Live in Paris 2017 label release.",
+            "https://gildedtoothrecords.bandcamp.com/album/live-in-paris-2017",
+            "https://linktr.ee/monstertruck.monstertruck",
+            "https://www.youtube.com/channel/UCeglUQQbCVWrpJ6D6a7iZGw"
+          ]
+        }
+      }
+    },
+    "solace": {
+      "name": "Solace",
+      "links": {
+        "facebook": {
+          "url": "https://www.facebook.com/SolaceBand",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/05/solace-la-maroquinerie-paris-may-7th.html",
+            "Exact authored Spiral Will release and singer Justin Goins confirmed by original label video and promotional interviews; artist-owned Bandcamp album and profile with that material links this Facebook directly. Apple identity withheld because exact album links into catalogue contaminated by unrelated singles. No access bypass.",
+            "https://diedrunk.bandcamp.com/album/fading-failing-ruin",
+            "https://diedrunk.bandcamp.com/",
+            "https://www.youtube.com/watch?v=fM4SSefJ2jA",
+            "https://doomed-nation.com/solace-drop-new-single-music-video-spiral-will-taken-from-forthcoming-album-fading-failing-ruin-kick-off-european-tour/"
+          ]
+        }
+      }
+    },
+    "stiff-little-fingers": {
+      "name": "Stiff Little Fingers",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/14594844",
+          "evidence": [
+            "https://www.electriceyerock.com/2014/11/stiff-little-fingers-batofar-paris.html",
+            "Exact 28 November 2014 Batofar Paris event confirmed independently by concert archive, which identifies Jake Burns; official band biography and Apple catalogue match Inflammable Material and Northern Irish punk act.",
+            "https://www.concertarchives.org/bands/stiff-little-fingers?date=past&page=25",
+            "https://www.slf.rocks/about-slf",
+            "https://music.apple.com/us/artist/stiff-little-fingers/14594844"
+          ]
+        },
+        "website": {
+          "url": "https://www.slf.rocks/",
+          "evidence": [
+            "https://www.electriceyerock.com/2014/11/stiff-little-fingers-batofar-paris.html",
+            "Exact reviewed Batofar event confirmed by concert archive; official site identifies Belfast band and Jake Burns with matching repertoire.",
+            "https://www.concertarchives.org/bands/stiff-little-fingers?date=past&page=25",
+            "https://www.slf.rocks/about-slf"
+          ]
+        }
+      }
+    },
+    "tower-of-power": {
+      "name": "Tower of Power",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/487841",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/05/tower-of-power-la-cigale-paris-may-21st.html",
+            "Exact reviewed May 21 2019 La Cigale concert verified by official venue archive identifying Oakland funk horn group; Apple artist catalogue matches same Oakland horn ensemble.",
+            "https://lacigale.fr/artiste/tower-of-power/",
+            "https://lacigale.fr/evenements/tower-of-power-4/",
+            "https://music.apple.com/us/album/the-very-best-of-tower-of-power-the-warner-years/51957824",
+            "https://music.apple.com/us/artist/tower-of-power/487841"
+          ]
+        },
+        "website": {
+          "url": "https://www.towerofpower.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2019/05/tower-of-power-la-cigale-paris-may-21st.html",
+            "Official website identifies Oakland group since 1968, matching venue archive containing exact authored concert.",
+            "https://lacigale.fr/artiste/tower-of-power/",
+            "https://lacigale.fr/evenements/tower-of-power-4/",
+            "https://www.towerofpower.com/"
+          ]
+        }
+      }
+    },
+    "the-fleshtones": {
+      "name": "The Fleshtones",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/4527387",
+          "evidence": [
+            "https://www.electriceyerock.com/2014/12/the-fleshtones-divan-du-monde-paris.html",
+            "Exact December 8 2014 Divan du Monde event independently confirmed in listing, which identifies the Fleshtones and peers; original Yep Roc label documents contemporary Wheel of Talent garage rock group and Apple profile matches discography.",
+            "https://www.parisbouge.com/events/133625",
+            "https://www.yeproc.com/artists/the-fleshtones/",
+            "https://www.yeproc.com/the-fleshtones-wheel-of-talent-out-now",
+            "https://music.apple.com/us/artist/the-fleshtones/4527387"
+          ]
+        }
+      }
+    },
+    "the-musical-box": {
+      "name": "The Musical Box",
+      "links": {
+        "website": {
+          "url": "https://www.themusicalbox.net/",
+          "evidence": [
+            "https://www.electriceyerock.com/2025/03/the-musical-box-bataclan-paris-march.html",
+            "Reviewed Genesis tribute group recreating exact 1973 Bataclan performance independently confirmed by promoter Gestev, Gérard Drouot and exact March 23 2025 concert listing. Official website identified by member interview and venue. Never point to Genesis original catalogue.",
+            "https://www.gdp.fr/en/artistes/the-musical-box",
+            "https://by-night.fr/paris/soiree/the-musical-box--2464852",
+            "https://www.setlist.fm/setlist/the-musical-box/2025/le-bataclan-paris-france-1b53e588.html",
+            "https://www.parkerplayhouse.com/events/detail/the-musical-box-2026",
+            "https://www.themusicalbox.net/"
+          ]
+        }
+      }
+    },
+    "queen-bee": {
+      "name": "QUEEN BEE",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/419045160",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/07/queen-bee-bataclan-paris-july-26th-2026.html",
+            "Exact July 26 2026 Bataclan Paris performance confirmed by official Sony Japan announcement, which identifies Japanese band 女王蜂, matching Sony-released Apple catalog and official channel. No other Queen Bee homonym or solo Avu-chan profile.",
+            "https://www.sonymusic.co.jp/artist/ziyoou-vachi/info/580614",
+            "https://www.ziyoou-vachi.com/announce/index_e.html",
+            "https://music.apple.com/us/artist/queen-bee/419045160"
+          ]
+        },
+        "website": {
+          "url": "https://www.ziyoou-vachi.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/07/queen-bee-bataclan-paris-july-26th-2026.html",
+            "Official site publishes exact London/Paris July 2026 tour; Sony Japan confirms same band and date.",
+            "https://www.ziyoou-vachi.com/announce/index_e.html",
+            "https://www.sonymusic.co.jp/artist/ziyoou-vachi/info/580614"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/c/ziyoou-vachiSMEJ",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/07/queen-bee-bataclan-paris-july-26th-2026.html",
+            "Official Japanese artist website directly links this named Queen Bee official YouTube channel, and Sony Japan confirms exact reviewed Paris show.",
+            "https://www.ziyoou-vachi.com/",
+            "https://www.sonymusic.co.jp/artist/ziyoou-vachi/info/580614",
+            "https://www.youtube.com/c/ziyoou-vachiSMEJ"
+          ]
+        }
+      }
+    },
+    "mur": {
+      "name": "Múr",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/1766165418",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/mur-la-machine-du-moulin-rouge-paris.html",
+            "Exact 26 October 2026 La Machine concert independently reviewed with Icelandic act; official Century Media label identifies Icelandic metal debut album, direct Apple album-link points to exact artist.",
+            "https://hornsup.fr/live-reports/oranssi-pazuzu-mur-at-la-machine-du-moulin-rouge",
+            "https://centurymedia.store/collections/mur/products/mur-mur-cd-1",
+            "https://music.apple.com/us/album/m%C3%BAr/1774011814",
+            "https://music.apple.com/us/artist/m%C3%BAr/1766165418"
+          ]
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/mur.official.band",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/mur-la-machine-du-moulin-rouge-paris.html",
+            "Artist-owned link hub identifies Icelandic progressive band and links this Facebook directly; official Century Media confirms same Icelandic act, concert independently reviewed. No direct social access bypass.",
+            "https://linktr.ee/mur.official.band",
+            "https://centurymedia.store/collections/mur/products/mur-mur-cd-1",
+            "https://hornsup.fr/live-reports/oranssi-pazuzu-mur-at-la-machine-du-moulin-rouge"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/mur.band",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/mur-la-machine-du-moulin-rouge-paris.html",
+            "Artist-owned link hub explicitly links Instagram mur.band; same Icelandic group identified by Century Media and exact Paris review. No access bypass.",
+            "https://linktr.ee/mur.official.band",
+            "https://centurymedia.store/collections/mur/products/mur-mur-cd-1",
+            "https://hornsup.fr/live-reports/oranssi-pazuzu-mur-at-la-machine-du-moulin-rouge"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/channel/UC051pwuvZWCdrqj2spkOskQ",
+          "evidence": [
+            "https://www.electriceyerock.com/2026/10/mur-la-machine-du-moulin-rouge-paris.html",
+            "Artist link hub directly resolves to this YouTube channel for Icelandic progressive group, confirmed by original Century Media label and exact reviewed concert.",
+            "https://linktr.ee/mur.official.band",
+            "https://centurymedia.store/collections/mur/products/mur-mur-cd-1",
+            "https://hornsup.fr/live-reports/oranssi-pazuzu-mur-at-la-machine-du-moulin-rouge"
+          ]
+        }
+      }
+    },
+    "jessica-hernandez-the-deltas": {
+      "name": "Jessica Hernandez & the Deltas",
+      "links": {
+        "appleMusic": {
+          "url": "https://music.apple.com/artist/848460638",
+          "evidence": [
+            "https://www.electriceyerock.com/2015/04/jessica-hernandez-deltas-bataclan-paris.html",
+            "Exact April 29 2015 Bataclan date confirmed by contemporary band tour announcement; Detroit Jessica Hernandez & The Deltas and Instant Records debut corroborated by their album announcement and Apple group profile, not separate solo artist.",
+            "https://www.digitaltourbus.com/news/jessica-hernandez-deltas-announce-u-s-european-tour/",
+            "https://www.metrotimes.com/music-2/jessica-hernandez-and-the-deltas-announce-debut-album-via-instant-records-2200664/",
+            "https://music.apple.com/us/artist/jessica-hernandez-the-deltas/848460638"
+          ]
+        }
+      }
+    },
+    "kid-congo": {
+      "name": "Kid Congo",
+      "links": {
+        "website": {
+          "url": "https://www.officialkidcongopowers.com/",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/09/kid-congo-pink-money-birds-trabendo.html",
+            "Reviewed Kid Congo Powers personal identity and Gun Club/Cramps affiliations confirmed by booking agency. His solo-only artist Bandcamp and personal link hub identify personal official site distinct from Pink Monkey Birds.",
+            "https://pressplaypresents.com/artists/kid-congo-the-pink-monkey-birds/",
+            "https://kidcongopowers.bandcamp.com/music",
+            "https://linktr.ee/Kidcongo",
+            "https://www.officialkidcongopowers.com/"
+          ]
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/kidcongopowers/",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/09/kid-congo-pink-money-birds-trabendo.html",
+            "Personal link hub explicitly gives Kid Congo Powers personal Instagram, confirmed same individual by agency and solo-only Bandcamp. Not band profile; no access bypass.",
+            "https://pressplaypresents.com/artists/kid-congo-the-pink-monkey-birds/",
+            "https://kidcongopowers.bandcamp.com/music",
+            "https://linktr.ee/Kidcongo"
+          ]
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/user/elkidcongo",
+          "evidence": [
+            "https://www.electriceyerock.com/2024/09/kid-congo-pink-money-birds-trabendo.html",
+            "Personal link hub identifies Kid Congo Powers YouTube and separately labels Pink Monkey Birds group Facebook. Agency confirms reviewed personal affiliations.",
+            "https://pressplaypresents.com/artists/kid-congo-the-pink-monkey-birds/",
+            "https://kidcongopowers.bandcamp.com/music",
+            "https://linktr.ee/Kidcongo",
+            "https://www.youtube.com/user/elkidcongo"
           ]
         }
       }
