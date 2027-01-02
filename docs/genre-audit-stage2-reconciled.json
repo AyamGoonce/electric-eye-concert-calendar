@@ -1,0 +1,6071 @@
+{
+  "baseline": "6e85f7a894927b9d9fe16c23a963a23c136f80cf",
+  "status": "review_only_not_for_ingestion",
+  "stats": {
+    "total": 441,
+    "overlap": 24,
+    "newCount": 80,
+    "artists": 236,
+    "actions": {
+      "add": 404,
+      "review_remove_or_demote": 37
+    },
+    "priorities": {
+      "repeated_editorial_review": 7,
+      "independent_verification_required": 337,
+      "single_editorial_review": 97
+    }
+  },
+  "candidates": [
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [
+        "https://www.electriceyerock.com/2012/07/bruce-springsteen-e-street-band.html",
+        "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-e-street-band-la.html"
+      ],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-e-street-band-la.html",
+          "title": "Bruce Springsteen and The E Street Band @ La Défense Arena, Nanterre - May 15th, 2023",
+          "associated": [
+            "bruce-springsteen",
+            "the-e-street-band"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2012/07/bruce-springsteen-e-street-band.html",
+          "title": "Bruce Springsteen and The E Street Band @ Palais Omnisports Paris Bercy - July 5th, 2012",
+          "associated": [
+            "bruce-springsteen",
+            "the-e-street-band"
+          ]
+        }
+      ],
+      "editorialCount": 2,
+      "actionConflict": false,
+      "priority": "repeated_editorial_review"
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Heartland Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [
+        "https://www.electriceyerock.com/2012/07/bruce-springsteen-e-street-band.html",
+        "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-e-street-band-la.html"
+      ],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-e-street-band-la.html",
+          "title": "Bruce Springsteen and The E Street Band @ La Défense Arena, Nanterre - May 15th, 2023",
+          "associated": [
+            "bruce-springsteen",
+            "the-e-street-band"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2012/07/bruce-springsteen-e-street-band.html",
+          "title": "Bruce Springsteen and The E Street Band @ Palais Omnisports Paris Bercy - July 5th, 2012",
+          "associated": [
+            "bruce-springsteen",
+            "the-e-street-band"
+          ]
+        }
+      ],
+      "editorialCount": 2,
+      "actionConflict": false,
+      "priority": "repeated_editorial_review"
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [
+        "https://www.electriceyerock.com/2012/07/bruce-springsteen-e-street-band.html",
+        "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-e-street-band-la.html"
+      ],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-e-street-band-la.html",
+          "title": "Bruce Springsteen and The E Street Band @ La Défense Arena, Nanterre - May 15th, 2023",
+          "associated": [
+            "bruce-springsteen",
+            "the-e-street-band"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2012/07/bruce-springsteen-e-street-band.html",
+          "title": "Bruce Springsteen and The E Street Band @ Palais Omnisports Paris Bercy - July 5th, 2012",
+          "associated": [
+            "bruce-springsteen",
+            "the-e-street-band"
+          ]
+        }
+      ],
+      "editorialCount": 2,
+      "actionConflict": false,
+      "priority": "repeated_editorial_review"
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "guns-n-roses",
+      "genre": "Classic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [
+        "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html",
+        "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+        "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+        "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html"
+      ],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html",
+          "title": "Guns N' Roses @ Accor Arena, Paris - July 3rd, 2026",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+          "title": "Guns N' Roses @ Accor Arena, Paris - July 1st, 2026",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+          "title": "Guns N' Roses @ La Défense Arena, Nanterre - July 13th, 2023",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+          "title": "Guns N' Roses @ Stade Atlantique, Bordeaux - June 26th, 2018",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+          "title": "Guns N' Roses @ Download Paris, Base Aérienne 217, Brétigny-sur-Orge - June 15th, 2018",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+          "title": "Guns N' Roses @ Stade de France, St Denis - July 7th, 2017",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+          "title": "Guns N' Roses @ Qualcomm Stadium, San Diego - August 22nd, 2016",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html",
+          "title": "Guns N' Roses @ Palais Omnisports Paris Bercy - June 5th, 2012",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        }
+      ],
+      "editorialCount": 8,
+      "actionConflict": false,
+      "priority": "repeated_editorial_review"
+    },
+    {
+      "slug": "guns-n-roses",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [
+        "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html",
+        "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+        "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+        "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html"
+      ],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html",
+          "title": "Guns N' Roses @ Accor Arena, Paris - July 3rd, 2026",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+          "title": "Guns N' Roses @ Accor Arena, Paris - July 1st, 2026",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+          "title": "Guns N' Roses @ La Défense Arena, Nanterre - July 13th, 2023",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+          "title": "Guns N' Roses @ Stade Atlantique, Bordeaux - June 26th, 2018",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+          "title": "Guns N' Roses @ Download Paris, Base Aérienne 217, Brétigny-sur-Orge - June 15th, 2018",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+          "title": "Guns N' Roses @ Stade de France, St Denis - July 7th, 2017",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+          "title": "Guns N' Roses @ Qualcomm Stadium, San Diego - August 22nd, 2016",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html",
+          "title": "Guns N' Roses @ Palais Omnisports Paris Bercy - June 5th, 2012",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        }
+      ],
+      "editorialCount": 8,
+      "actionConflict": false,
+      "priority": "repeated_editorial_review"
+    },
+    {
+      "slug": "guns-n-roses",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [
+        "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html",
+        "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+        "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+        "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html"
+      ],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html",
+          "title": "Guns N' Roses @ Accor Arena, Paris - July 3rd, 2026",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+          "title": "Guns N' Roses @ Accor Arena, Paris - July 1st, 2026",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+          "title": "Guns N' Roses @ La Défense Arena, Nanterre - July 13th, 2023",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+          "title": "Guns N' Roses @ Stade Atlantique, Bordeaux - June 26th, 2018",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+          "title": "Guns N' Roses @ Download Paris, Base Aérienne 217, Brétigny-sur-Orge - June 15th, 2018",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+          "title": "Guns N' Roses @ Stade de France, St Denis - July 7th, 2017",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+          "title": "Guns N' Roses @ Qualcomm Stadium, San Diego - August 22nd, 2016",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html",
+          "title": "Guns N' Roses @ Palais Omnisports Paris Bercy - June 5th, 2012",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        }
+      ],
+      "editorialCount": 8,
+      "actionConflict": false,
+      "priority": "repeated_editorial_review"
+    },
+    {
+      "slug": "angra",
+      "genre": "Power Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "angra",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "allen-toussaint",
+      "genre": "R&B",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "allen-toussaint",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "allen-toussaint",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Roots Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Country Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Grunge",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "jason-isbell-and-the-400-unit",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "jason-isbell-and-the-400-unit",
+      "genre": "Alt-Country",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "jason-isbell-and-the-400-unit",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "john-garcia",
+      "genre": "Stoner Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "john-garcia",
+      "genre": "Desert Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "madonna",
+      "genre": "Dance-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "madonna",
+      "genre": "Electropop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "bill-haley",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "bill-haley",
+      "genre": "Rockabilly",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "robin-trower",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "robin-trower",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-rolling-stones",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-rolling-stones",
+      "genre": "Classic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "bob-dylan",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "bob-dylan",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "judas-priest",
+      "genre": "Speed Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "king-crimson",
+      "genre": "Experimental Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-who",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-who",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-cure",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "depeche-mode",
+      "genre": "Electropop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "depeche-mode",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "steve-vai",
+      "genre": "Instrumental Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "steve-vai",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "katatonia",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "katatonia",
+      "genre": "Gothic Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "solace",
+      "genre": "Doom Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "solace",
+      "genre": "Stoner Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "hermano",
+      "genre": "Desert Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "toto",
+      "genre": "AOR",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "toto",
+      "genre": "Soft Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "49-winchester",
+      "genre": "Alt-Country",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "49-winchester",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "49-winchester",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "genesis",
+      "genre": "Art Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/04/steve-hackett-genesis-revisited-la.html",
+          "title": "Steve Hackett & Genesis Revisited @ La Seine Musicale, Boulogne-Billancourt - April 19th, 2023",
+          "associated": [
+            "genesis",
+            "steve-hackett"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2021/11/steve-hackett-genesis-revisited-salle.html",
+          "title": "Steve Hackett & Genesis Revisited @ Salle Pleyel, Paris - November 30th, 2021",
+          "associated": [
+            "genesis",
+            "steve-hackett"
+          ]
+        }
+      ],
+      "editorialCount": 2,
+      "actionConflict": false,
+      "priority": "repeated_editorial_review"
+    },
+    {
+      "slug": "ac-dc",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "source": "preliminary musical knowledge; not verified",
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "cindy-blackman-santana",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "crowded-house",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "crowded-house",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "cyndi-lauper",
+      "genre": "Dance-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "cyndi-lauper",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "cyndi-lauper",
+      "genre": "New Wave",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "earl-sweatshirt",
+      "genre": "Alternative Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ex-hex",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ex-hex",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ex-hex",
+      "genre": "Power Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "francis-cabrel",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "francis-cabrel",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "hugues-aufray",
+      "genre": "Folk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "hugues-aufray",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "imelda-may",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "imelda-may",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/09/ronnie-wood-and-his-band-featuring.html",
+          "title": "Ronnie Wood and his Band featuring Imelda May @ L'Olympia, Paris - September 5th, 2026",
+          "associated": [
+            "imelda-may",
+            "ronnie-wood"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "jeffrey-foucault",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "jeffrey-foucault",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "jesse-ed-davis",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Heartland Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "keith-richards",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "keith-richards",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "luke-combs",
+      "genre": "Contemporary Country",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "monty-alexander",
+      "genre": "Reggae",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "monty-alexander",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "paul-personne",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "pestilence",
+      "genre": "Technical Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "pestilence",
+      "genre": "Progressive Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "richard-marx",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "richard-marx",
+      "genre": "Soft Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "rosalie-cunningham",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "t-bone-burnett",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "t-bone-burnett",
+      "genre": "Roots Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "t-bone-burnett",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-waterboys",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-waterboys",
+      "genre": "Celtic Rock",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "todd-rundgren",
+      "genre": "Power Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "todd-rundgren",
+      "genre": "Art Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "todd-rundgren",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "vltimas",
+      "genre": "Blackened Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "wino",
+      "genre": "Stoner Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "wino",
+      "genre": "Stoner Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "zac-harmon",
+      "genre": "Electric Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "zac-harmon",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "alfredo-rodriguez",
+      "genre": "Jazz",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/11/richard-bonaalfredo-rodriguez-trio.html",
+          "title": "Richard Bona/Alfredo Rodriguez Trio @ Salle Pleyel, Paris - November 19th, 2022",
+          "associated": [
+            "alfredo-rodriguez",
+            "richard-bona"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "alfredo-rodriguez",
+      "genre": "Latin Jazz",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "axl-rose",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "axl-rose",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "barrett-martin",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "barrett-martin",
+      "genre": "Grunge",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "barrett-martin",
+      "genre": "Jazz",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "david-vincent",
+      "genre": "Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "eddie-van-halen",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "eddie-van-halen",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ewan-currie",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ewan-currie",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ewan-currie",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "john-mcgeoch",
+      "genre": "Post-Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "john-mcgeoch",
+      "genre": "New Wave",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "john-mcgeoch",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Psychedelic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "meghan-parnell",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+          "title": "Meghan Parnell & Dave Barnes from Bywater Call @ la Maroquinerie, Paris - February 5th, 2023",
+          "associated": [
+            "bywater-call",
+            "dave-barnes",
+            "meghan-parnell"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "meghan-parnell",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "mike",
+      "genre": "Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/09/earl-sweatshirt-and-mike-elysee.html",
+          "title": "Earl Sweatshirt and MIKE @ Élysée Montmartre, Paris - September 6th, 2026",
+          "associated": [
+            "earl-sweatshirt",
+            "mike"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "mike",
+      "genre": "Alternative Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "philippe-bussonnet",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "philippe-bussonnet",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "proscriptor-mcgovern",
+      "genre": "Black Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "proscriptor-mcgovern",
+      "genre": "Thrash Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "robert-jon-burrison",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "robert-jon-burrison",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-hamiltones",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-hamiltones",
+      "genre": "R&B",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-hamiltones",
+      "genre": "Gospel",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "tony-levin",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "tony-levin",
+      "genre": "Art Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "tony-levin",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "vinnie-stigma",
+      "genre": "Hardcore Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "vinnie-stigma",
+      "genre": "Punk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ags-connolly",
+      "genre": "Honky-Tonk",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ags-connolly",
+      "genre": "Outlaw Country",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "alain-souchon",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "alain-souchon",
+      "genre": "Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "anne-sila",
+      "genre": "Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "anne-sila",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ariel-pink",
+      "genre": "Indie Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ariel-pink",
+      "genre": "Lo-Fi",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ariel-pink",
+      "genre": "Psychedelic Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "axelle-red",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "axelle-red",
+      "genre": "Chanson Française",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "benabar",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "cancer",
+      "genre": "Thrash Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "dhani-harrison",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "dhani-harrison",
+      "genre": "Electronic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "duke-garwood",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "elliot-easton",
+      "genre": "Power Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "elliot-easton",
+      "genre": "New Wave",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "em-beihold",
+      "genre": "Indie Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "francesco-turrisi",
+      "genre": "World",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "gauvain-sers",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ginger-wildheart",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ginger-wildheart",
+      "genre": "Power Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "jawhar",
+      "genre": "Indie Folk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "lady-adrena",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "les-insus",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "mick-jagger",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "mick-jagger",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "mike-tramp",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "nicole-laurenne",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "patterson-hood",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "patterson-hood",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "peter-buck",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "renaud",
+      "genre": "Folk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "renaud",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "rhonda-smith",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "rhonda-smith",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ronnie-wood",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ronnie-wood",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/09/ronnie-wood-and-his-band-featuring.html",
+          "title": "Ronnie Wood and his Band featuring Imelda May @ L'Olympia, Paris - September 5th, 2026",
+          "associated": [
+            "imelda-may",
+            "ronnie-wood"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "rozedale",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "scary-goldings",
+      "genre": "Jazz-Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "scary-goldings",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html",
+          "title": "Scary Goldings feat. John Scofield, MonoNeon & Louis Cole @ Jazz à la Villette, Paris - September 4th, 2022",
+          "associated": [
+            "john-scofield",
+            "louis-cole",
+            "mononeon",
+            "scary-goldings"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-cleopatras",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "tommy-henriksen",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "wolfgang-van-halen",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "wynchester",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "zemial",
+      "genre": "Thrash Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "bring-me-the-horizon",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "bring-me-the-horizon",
+      "genre": "Deathcore",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "charley-crockett",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "charley-crockett",
+      "genre": "Honky-Tonk",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "charli-xcx",
+      "genre": "Hyperpop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "charli-xcx",
+      "genre": "Dance-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "chic",
+      "genre": "R&B",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "chic",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html",
+          "title": "Nile Rodgers & Chic @ la Seine Musicale, Boulogne-Billancourt - July 17th, 2024",
+          "associated": [
+            "chic",
+            "nile-rodgers"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "dark-tranquillity",
+      "genre": "Melodic Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "drive-by-truckers",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "drive-by-truckers",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "fontaines-d-c",
+      "genre": "Post-Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "fontaines-d-c",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "garbage",
+      "genre": "Electronic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "glenn-hughes",
+      "genre": "Funk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "glenn-hughes",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "kiss",
+      "genre": "Glam Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "kiss",
+      "genre": "Heavy Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "limp-bizkit",
+      "genre": "Rap Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "marilyn-manson",
+      "genre": "Industrial Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "marilyn-manson",
+      "genre": "Industrial Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ministry",
+      "genre": "Industrial Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "nile-rodgers",
+      "genre": "Disco",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html",
+          "title": "Nile Rodgers & Chic @ la Seine Musicale, Boulogne-Billancourt - July 17th, 2024",
+          "associated": [
+            "chic",
+            "nile-rodgers"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "nile-rodgers",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html",
+          "title": "Nile Rodgers & Chic @ la Seine Musicale, Boulogne-Billancourt - July 17th, 2024",
+          "associated": [
+            "chic",
+            "nile-rodgers"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "patty-griffin",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "patty-griffin",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "plini",
+      "genre": "Instrumental Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "plini",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "public-enemy",
+      "genre": "Conscious Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "public-enemy",
+      "genre": "East Coast Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ringo-starr",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ringo-starr",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html",
+          "title": "Ry Cooder (feat. the Hamiltones) @ L'Olympia, Paris - October 21st, 2018",
+          "associated": [
+            "ry-cooder",
+            "the-hamiltones"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Roots Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html",
+          "title": "Ry Cooder (feat. the Hamiltones) @ L'Olympia, Paris - October 21st, 2018",
+          "associated": [
+            "ry-cooder",
+            "the-hamiltones"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "slipknot",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "slipknot",
+      "genre": "Groove Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "snow-patrol",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "snow-patrol",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "social-distortion",
+      "genre": "Cowpunk",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "social-distortion",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "stevie-wonder",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "stevie-wonder",
+      "genre": "R&B",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "stevie-wonder",
+      "genre": "Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-darkness",
+      "genre": "Glam Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-darkness",
+      "genre": "Glam Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-mission",
+      "genre": "Post-Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "tori-amos",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "tori-amos",
+      "genre": "Art Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "tori-amos",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "whitesnake",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "whitesnake",
+      "genre": "Glam Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "wishbone-ash",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "wishbone-ash",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "wu-tang-clan",
+      "genre": "East Coast Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "wu-tang-clan",
+      "genre": "Hardcore Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "yngwie-malmsteen",
+      "genre": "Neoclassical Metal",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "yngwie-malmsteen",
+      "genre": "Heavy Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "yngwie-malmsteen",
+      "genre": "Power Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "alien-weaponry",
+      "genre": "Thrash Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ambrose-akinmusire",
+      "genre": "Avant-Garde Jazz",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ancient",
+      "genre": "Melodic Black Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "architects",
+      "genre": "Progressive Metalcore",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "billy-corgan",
+      "genre": "Alternative Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "bywater-call",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "bywater-call",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "clap-your-hands-say-yeah",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "clipping",
+      "genre": "Experimental Hip-Hop",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "crowbar",
+      "genre": "Doom Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "del-amitri",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "drive-by-truckers",
+      "genre": "Roots Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "dylan-leblanc",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "dylan-leblanc",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "eagle-eye-cherry",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "eyehategod",
+      "genre": "Doom Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "gang-of-four",
+      "genre": "Dance-Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "gonzalo-rubalcaba",
+      "genre": "Latin Jazz",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "gus-g",
+      "genre": "Power Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "jesse-sykes-the-sweet-hereafter",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "john-parr",
+      "genre": "AOR",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "kimberose",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "lee-fields-the-expressions",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "little-caesar",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "macklemore",
+      "genre": "Pop Rap",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "matt-berninger",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "melanie-c",
+      "genre": "Dance-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "nas",
+      "genre": "East Coast Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "nas",
+      "genre": "Boom Bap",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "papa-roach",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "q-lazzarus",
+      "genre": "Synth-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "robert-fripp",
+      "genre": "Experimental Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "selwyn-birchwood",
+      "genre": "Electric Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "skunk-anansie",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "staples-jr-singers",
+      "genre": "Gospel",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "taj-mahal",
+      "genre": "Electric Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-divine-comedy",
+      "genre": "Baroque Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-last-internationale",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-mastersons",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-the",
+      "genre": "New Wave",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-the",
+      "genre": "Post-Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "toots-the-maytals",
+      "genre": "Ska",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "toots-the-maytals",
+      "genre": "Rocksteady",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ugly-kid-joe",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "weezer",
+      "genre": "Power Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "weezer",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "jamie-saft-new-zion-trio",
+      "genre": "Drum and Bass",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Possible confusion between dub rhythm section and electronic genre",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-rasmus",
+      "genre": "Garage Rock",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Potentially misleading stylistic classification",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-rasmus",
+      "genre": "Punk",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Potentially misleading stylistic classification",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-rasmus",
+      "genre": "Punk Rock",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Potentially misleading stylistic classification",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "genre": "Black Metal",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Check against instrumental post-metal repertoire",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "genre": "Blackgaze",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Check against instrumental post-metal repertoire",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "las-robertas",
+      "genre": "Blues Rock",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Psychedelic garage rock may be more representative",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "nathan-bowles",
+      "genre": "Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Experimental old-time repertoire may be obscured",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ga-20",
+      "genre": "Americana",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Electric blues more defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ga-20",
+      "genre": "Roots Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Electric blues more defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "bootsy-collins",
+      "genre": "Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Funk identity more defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "karen-o-danger-mouse",
+      "genre": "Jazz",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Check project-specific evidence",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-national",
+      "genre": "Country",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Early alt-country associations may not justify broad country label",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-darts",
+      "genre": "Psychedelic Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Garage punk more defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "clutch",
+      "genre": "Heavy Metal",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Hard rock and stoner rock more defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "peter-hook-the-light",
+      "genre": "Punk",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Post-punk and synth-pop more defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-horrors",
+      "genre": "Punk",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check early garage punk period",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "rhiannon-giddens",
+      "genre": "Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Broad roots repertoire does not necessarily imply rock",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "sugar",
+      "genre": "Hardcore Punk",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Check Bob Mould band attribution versus solo project",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-black-lips",
+      "genre": "Country",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check album-specific scope",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-black-lips",
+      "genre": "Americana",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check album-specific scope",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "osees",
+      "genre": "Folk",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Early repertoire versus current identity",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "elton-john",
+      "genre": "Film Score",
+      "action": "review_remove_or_demote",
+      "severity": "minor",
+      "reason": "Role or project-specific rather than defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-tedeschi-trucks-band",
+      "genre": "Country",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check whether influence rather than defining genre",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-tedeschi-trucks-band",
+      "genre": "Jazz",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check whether influence rather than defining genre",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "public-image-ltd",
+      "genre": "Punk Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Distinguish Sex Pistols association",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "between-the-buried-and-me",
+      "genre": "Death Metal",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check historical versus defining scope",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "between-the-buried-and-me",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "las-robertas",
+      "genre": "Psychedelic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "las-robertas",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "genre": "Post-Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-rasmus",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "billie-eilish",
+      "genre": "Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "billie-eilish",
+      "genre": "Alternative Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "dream-theater",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "lady-gaga",
+      "genre": "Dance-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "lady-gaga",
+      "genre": "Electropop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "children-of-bodom",
+      "genre": "Melodic Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "rammstein",
+      "genre": "Industrial Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "rob-zombie",
+      "genre": "Industrial Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "dimmu-borgir",
+      "genre": "Symphonic Black Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "franz-ferdinand",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "franz-ferdinand",
+      "genre": "Post-Punk Revival",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-claypool-lennon-delirium",
+      "genre": "Psychedelic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "patrick-rondat",
+      "genre": "Instrumental Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "patrick-rondat",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-gathering",
+      "genre": "Gothic Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-gathering",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "corrosion-of-conformity",
+      "genre": "Stoner Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "jamiroquai",
+      "genre": "Disco",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "roger-waters",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "alter-bridge",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "black-stone-cherry",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "brandi-carlile",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "brandi-carlile",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "down",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ghost",
+      "genre": "Heavy Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "jethro-tull",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "lucinda-williams",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "prince",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-weeknd",
+      "genre": "Alternative R&B",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-weeknd",
+      "genre": "Synth-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "yes",
+      "genre": "Art Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "m-pire-of-evil",
+      "genre": "Black Metal",
+      "severity": "major",
+      "reason": "Check Venom association",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "osi-and-the-jupiter",
+      "genre": "Rock",
+      "severity": "moderate",
+      "reason": "Neofolk more representative",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "lady-gaga",
+      "genre": "Americana",
+      "severity": "moderate",
+      "reason": "Album scope",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "lady-gaga",
+      "genre": "Country",
+      "severity": "moderate",
+      "reason": "Album scope",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "george-harrison",
+      "genre": "Electronic",
+      "severity": "moderate",
+      "reason": "Experimental album scope",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "ronnie-james-dio",
+      "genre": "Blues Rock",
+      "severity": "moderate",
+      "reason": "Early career scope",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "heaven-shall-burn",
+      "genre": "Deathcore",
+      "severity": "moderate",
+      "reason": "Check defining repertoire",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "oranssi-pazuzu",
+      "genre": "Blackgaze",
+      "severity": "moderate",
+      "reason": "Check psychedelic black metal identity",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "roger-waters",
+      "genre": "Blues Rock",
+      "severity": "moderate",
+      "reason": "Progressive rock more defining",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "the-pretenders",
+      "genre": "Punk",
+      "severity": "moderate",
+      "reason": "Check early repertoire",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ],
+      "priority": "independent_verification_required"
+    },
+    {
+      "slug": "alfredo-rodriguez",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/11/richard-bonaalfredo-rodriguez-trio.html",
+          "title": "Richard Bona/Alfredo Rodriguez Trio @ Salle Pleyel, Paris - November 19th, 2022",
+          "associated": [
+            "alfredo-rodriguez",
+            "richard-bona"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "attila-csihar",
+      "genre": "Experimental",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/11/attila-csihar-iggor-cavalera-mains.html",
+          "title": "Attila Csihar & Iggor Cavalera @ Mains d'Oeuvres, Saint-Ouen - November 6th, 2025",
+          "associated": [
+            "attila-csihar",
+            "iggor-cavalera"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "attila-csihar",
+      "genre": "Heavy Metal",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/11/attila-csihar-iggor-cavalera-mains.html",
+          "title": "Attila Csihar & Iggor Cavalera @ Mains d'Oeuvres, Saint-Ouen - November 6th, 2025",
+          "associated": [
+            "attila-csihar",
+            "iggor-cavalera"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "attila-csihar",
+      "genre": "Thrash Metal",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/11/attila-csihar-iggor-cavalera-mains.html",
+          "title": "Attila Csihar & Iggor Cavalera @ Mains d'Oeuvres, Saint-Ouen - November 6th, 2025",
+          "associated": [
+            "attila-csihar",
+            "iggor-cavalera"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "bywater-call",
+      "genre": "Blues Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+          "title": "Meghan Parnell & Dave Barnes from Bywater Call @ la Maroquinerie, Paris - February 5th, 2023",
+          "associated": [
+            "bywater-call",
+            "dave-barnes",
+            "meghan-parnell"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "carly-harvey",
+      "genre": "Blues Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "carly-harvey",
+      "genre": "Chicago Blues",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "carly-harvey",
+      "genre": "Soul",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "chicago-blues-festival",
+      "genre": "Blues",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html",
+          "title": "Chicago Blues Festival Tour feat. Zac Harmon, Kingston Livingston & Lady Adrena @ New Morning, Paris - December 1st, 2026",
+          "associated": [
+            "chicago-blues-festival",
+            "kingston-livingston",
+            "lady-adrena",
+            "zac-harmon"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "chicago-blues-festival",
+      "genre": "Blues Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "chicago-blues-festival",
+      "genre": "Chicago Blues",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "chicago-blues-festival",
+      "genre": "Soul",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "dave-barnes",
+      "genre": "Blues",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+          "title": "Meghan Parnell & Dave Barnes from Bywater Call @ la Maroquinerie, Paris - February 5th, 2023",
+          "associated": [
+            "bywater-call",
+            "dave-barnes",
+            "meghan-parnell"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "dave-barnes",
+      "genre": "Blues Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+          "title": "Meghan Parnell & Dave Barnes from Bywater Call @ la Maroquinerie, Paris - February 5th, 2023",
+          "associated": [
+            "bywater-call",
+            "dave-barnes",
+            "meghan-parnell"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "durand-jones",
+      "genre": "Southern Soul",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2019/10/durand-jones-indications-le-trabendo.html",
+          "title": "Durand Jones & the Indications @ le Trabendo, Paris - October 15th, 2019",
+          "associated": [
+            "durand-jones",
+            "durand-jones-the-indications"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "earl-sweatshirt",
+      "genre": "Rap",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/09/earl-sweatshirt-and-mike-elysee.html",
+          "title": "Earl Sweatshirt and MIKE @ Élysée Montmartre, Paris - September 6th, 2026",
+          "associated": [
+            "earl-sweatshirt",
+            "mike"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "flea",
+      "genre": "Contemporary Jazz",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/05/flea-honora-band-alhambra-paris-may.html",
+          "title": "Flea & the Honora Band @ Alhambra, Paris - May 28th, 2026",
+          "associated": [
+            "flea",
+            "thom-yorke"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "francesco-turrisi",
+      "genre": "Americana",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2019/12/rhiannon-giddens-francesco-turrisi-cafe.html",
+          "title": "Rhiannon Giddens & Francesco Turrisi @ Café de la Danse, Paris - December 9th, 2019",
+          "associated": [
+            "francesco-turrisi",
+            "rhiannon-giddens"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "francesco-turrisi",
+      "genre": "Country",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2019/12/rhiannon-giddens-francesco-turrisi-cafe.html",
+          "title": "Rhiannon Giddens & Francesco Turrisi @ Café de la Danse, Paris - December 9th, 2019",
+          "associated": [
+            "francesco-turrisi",
+            "rhiannon-giddens"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "francesco-turrisi",
+      "genre": "Folk",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2019/12/rhiannon-giddens-francesco-turrisi-cafe.html",
+          "title": "Rhiannon Giddens & Francesco Turrisi @ Café de la Danse, Paris - December 9th, 2019",
+          "associated": [
+            "francesco-turrisi",
+            "rhiannon-giddens"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "francesco-turrisi",
+      "genre": "Old-Time Music",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2019/12/rhiannon-giddens-francesco-turrisi-cafe.html",
+          "title": "Rhiannon Giddens & Francesco Turrisi @ Café de la Danse, Paris - December 9th, 2019",
+          "associated": [
+            "francesco-turrisi",
+            "rhiannon-giddens"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "iggor-cavalera",
+      "genre": "Black Metal",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/11/attila-csihar-iggor-cavalera-mains.html",
+          "title": "Attila Csihar & Iggor Cavalera @ Mains d'Oeuvres, Saint-Ouen - November 6th, 2025",
+          "associated": [
+            "attila-csihar",
+            "iggor-cavalera"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "iggor-cavalera",
+      "genre": "Experimental",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/11/attila-csihar-iggor-cavalera-mains.html",
+          "title": "Attila Csihar & Iggor Cavalera @ Mains d'Oeuvres, Saint-Ouen - November 6th, 2025",
+          "associated": [
+            "attila-csihar",
+            "iggor-cavalera"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Country",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Folk",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "john-scofield",
+      "genre": "Funk",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html",
+          "title": "Scary Goldings feat. John Scofield, MonoNeon & Louis Cole @ Jazz à la Villette, Paris - September 4th, 2022",
+          "associated": [
+            "john-scofield",
+            "louis-cole",
+            "mononeon",
+            "scary-goldings"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "john-scofield",
+      "genre": "Soul",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html",
+          "title": "Scary Goldings feat. John Scofield, MonoNeon & Louis Cole @ Jazz à la Villette, Paris - September 4th, 2022",
+          "associated": [
+            "john-scofield",
+            "louis-cole",
+            "mononeon",
+            "scary-goldings"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "johnny-depp",
+      "genre": "Blues",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/07/jeff-beck-feat-johnny-depp-olympia.html",
+          "title": "Jeff Beck feat. Johnny Depp @ L'Olympia, Paris - July 25th, 2022",
+          "associated": [
+            "jeff-beck",
+            "johnny-depp"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "johnny-depp",
+      "genre": "Blues Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/07/jeff-beck-feat-johnny-depp-olympia.html",
+          "title": "Jeff Beck feat. Johnny Depp @ L'Olympia, Paris - July 25th, 2022",
+          "associated": [
+            "jeff-beck",
+            "johnny-depp"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "johnny-depp",
+      "genre": "Jazz",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/07/jeff-beck-feat-johnny-depp-olympia.html",
+          "title": "Jeff Beck feat. Johnny Depp @ L'Olympia, Paris - July 25th, 2022",
+          "associated": [
+            "jeff-beck",
+            "johnny-depp"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "johnny-depp",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/07/jeff-beck-feat-johnny-depp-olympia.html",
+          "title": "Jeff Beck feat. Johnny Depp @ L'Olympia, Paris - July 25th, 2022",
+          "associated": [
+            "jeff-beck",
+            "johnny-depp"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "kid-congo",
+      "genre": "Garage Punk",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "kid-congo",
+      "genre": "Garage Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Garage Punk",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Punk",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Punk Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "kingston-livingston",
+      "genre": "Blues",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html",
+          "title": "Chicago Blues Festival Tour feat. Zac Harmon, Kingston Livingston & Lady Adrena @ New Morning, Paris - December 1st, 2026",
+          "associated": [
+            "chicago-blues-festival",
+            "kingston-livingston",
+            "lady-adrena",
+            "zac-harmon"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "louis-cole",
+      "genre": "Soul",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html",
+          "title": "Scary Goldings feat. John Scofield, MonoNeon & Louis Cole @ Jazz à la Villette, Paris - September 4th, 2022",
+          "associated": [
+            "john-scofield",
+            "louis-cole",
+            "mononeon",
+            "scary-goldings"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "meghan-parnell",
+      "genre": "Blues",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+          "title": "Meghan Parnell & Dave Barnes from Bywater Call @ la Maroquinerie, Paris - February 5th, 2023",
+          "associated": [
+            "bywater-call",
+            "dave-barnes",
+            "meghan-parnell"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "meghan-parnell",
+      "genre": "Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+          "title": "Meghan Parnell & Dave Barnes from Bywater Call @ la Maroquinerie, Paris - February 5th, 2023",
+          "associated": [
+            "bywater-call",
+            "dave-barnes",
+            "meghan-parnell"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "mike",
+      "genre": "Rap",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/09/earl-sweatshirt-and-mike-elysee.html",
+          "title": "Earl Sweatshirt and MIKE @ Élysée Montmartre, Paris - September 6th, 2026",
+          "associated": [
+            "earl-sweatshirt",
+            "mike"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "mikkey-dee",
+      "genre": "Hard Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/06/mikkey-dee-friends-play-motorhead.html",
+          "title": "Mikkey Dee & Friends play Motörhead @ Hellfest, Clisson - June 18th, 2026",
+          "associated": [
+            "mikkey-dee",
+            "motorhead"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "mikkey-dee",
+      "genre": "Heavy Metal",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/06/mikkey-dee-friends-play-motorhead.html",
+          "title": "Mikkey Dee & Friends play Motörhead @ Hellfest, Clisson - June 18th, 2026",
+          "associated": [
+            "mikkey-dee",
+            "motorhead"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "nile-rodgers",
+      "genre": "Soul",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html",
+          "title": "Nile Rodgers & Chic @ la Seine Musicale, Boulogne-Billancourt - July 17th, 2024",
+          "associated": [
+            "chic",
+            "nile-rodgers"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "pink-monkey-birds",
+      "genre": "Garage Punk",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "pink-monkey-birds",
+      "genre": "Garage Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "pink-monkey-birds",
+      "genre": "Punk",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "pink-monkey-birds",
+      "genre": "Punk Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "pink-monkey-birds",
+      "genre": "Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "roger-dean",
+      "genre": "Classic Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/05/roger-dean-artwork-of-yes-salle-pleyel.html",
+          "title": "Exhibit: Roger Dean - The Artwork of Yes @ Salle Pleyel, Paris - May 20th, 2024",
+          "associated": [
+            "exhibit",
+            "roger-dean",
+            "yes"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "roger-dean",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/05/roger-dean-artwork-of-yes-salle-pleyel.html",
+          "title": "Exhibit: Roger Dean - The Artwork of Yes @ Salle Pleyel, Paris - May 20th, 2024",
+          "associated": [
+            "exhibit",
+            "roger-dean",
+            "yes"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "roger-dean",
+      "genre": "Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/05/roger-dean-artwork-of-yes-salle-pleyel.html",
+          "title": "Exhibit: Roger Dean - The Artwork of Yes @ Salle Pleyel, Paris - May 20th, 2024",
+          "associated": [
+            "exhibit",
+            "roger-dean",
+            "yes"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Country",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html",
+          "title": "Ry Cooder (feat. the Hamiltones) @ L'Olympia, Paris - October 21st, 2018",
+          "associated": [
+            "ry-cooder",
+            "the-hamiltones"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "scary-goldings",
+      "genre": "Jazz",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html",
+          "title": "Scary Goldings feat. John Scofield, MonoNeon & Louis Cole @ Jazz à la Villette, Paris - September 4th, 2022",
+          "associated": [
+            "john-scofield",
+            "louis-cole",
+            "mononeon",
+            "scary-goldings"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "selwyn-birchwood",
+      "genre": "Blues Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "selwyn-birchwood",
+      "genre": "Chicago Blues",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "selwyn-birchwood",
+      "genre": "Soul",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "sonny-landreth",
+      "genre": "Americana",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "sonny-landreth",
+      "genre": "Roots Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "sonny-landreth",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "southside-johnny",
+      "genre": "Blues",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "southside-johnny",
+      "genre": "Classic Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "southside-johnny",
+      "genre": "Heartland Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "genre": "Blues",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "genre": "Classic Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "genre": "R&B / Soul / Funk",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-hamiltones",
+      "genre": "Americana",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html",
+          "title": "Ry Cooder (feat. the Hamiltones) @ L'Olympia, Paris - October 21st, 2018",
+          "associated": [
+            "ry-cooder",
+            "the-hamiltones"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-hamiltones",
+      "genre": "Blues",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html",
+          "title": "Ry Cooder (feat. the Hamiltones) @ L'Olympia, Paris - October 21st, 2018",
+          "associated": [
+            "ry-cooder",
+            "the-hamiltones"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-hamiltones",
+      "genre": "Country",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html",
+          "title": "Ry Cooder (feat. the Hamiltones) @ L'Olympia, Paris - October 21st, 2018",
+          "associated": [
+            "ry-cooder",
+            "the-hamiltones"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Ambient",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Art Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Dream Pop",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Hard Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Heavy Metal",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Punk Rock",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Shoegaze",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Synth-Pop",
+      "action": "add",
+      "editorialEvidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ],
+      "editorialCount": 1,
+      "actionConflict": false,
+      "priority": "single_editorial_review"
+    }
+  ],
+  "withdrawals": [
+    {
+      "slug": "ac-dc",
+      "genre": "Blues Rock",
+      "reason": "owner considers overly pedantic"
+    }
+  ]
+}
