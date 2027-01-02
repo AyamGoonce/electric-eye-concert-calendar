@@ -1,6 +1,6 @@
 # Electric Eye artist external links
 
-Indexed artists: **935**
+Indexed artists: **936**
 
 | Link | Verified/corroborated |
 |---|---:|
@@ -19,7 +19,7 @@ Corroborated MusicBrainz identities: **376**
 |---|---:|
 | ambiguous | 6 |
 | corroborated | 25 |
-| not_checked | 875 |
+| not_checked | 876 |
 | not_found | 29 |
 
 ## Resolved artists
@@ -975,6 +975,7 @@ Most complete profiles first; missing links are shown as —.
 | Audrey McGraw | facebook, instagram, appleMusic | [Q123986464](https://www.wikidata.org/wiki/Q123986464) |  |
 | Aura Noir | youtube |  |  |
 | Axelle Red | website, facebook, instagram |  |  |
+| Axl Rose | website, facebook, instagram, appleMusic, youtube |  |  |
 | Backyard Babies | youtube | [Q798573](https://www.wikidata.org/wiki/Q798573) |  |
 | Bad Religion | youtube |  |  |
 | Barrett Martin | facebook, instagram, appleMusic, youtube |  |  |
