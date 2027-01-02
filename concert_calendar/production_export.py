@@ -842,6 +842,24 @@ def write_clean_routes(
 
         genre_count += 1
 
+    # Keep retired taxonomy URLs useful without duplicate indexed pages.
+    active_genre_slugs = {slugify(row["name"]) for row in (genre_index or {}).get("genres", [])}
+    for old, target in (genre_index or {}).get("retiredGenreSlugs", {}).items():
+        if old in active_genre_slugs or target not in active_genre_slugs:
+            continue
+        if not all(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", value) for value in (old, target)):
+            raise ValueError("Invalid retired genre route")
+        canonical = seo.ARCHIVE + "/genre/" + target + "/"
+        route = destination / "genre" / old
+        route.mkdir(parents=True, exist_ok=True)
+        (route / "index.html").write_text(
+            '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<title>Moved | Electric Eye</title><link rel="canonical" href="{canonical}">'
+            f'<meta http-equiv="refresh" content="0;url={canonical}">'
+            f'</head><body><a href="{canonical}">Go to the genre page</a></body></html>',
+            encoding="utf-8",
+        )
+
     concert_count = 0
     for event in events:
         if not event.get("ee"):

@@ -31,7 +31,7 @@ function fixture(options={}){
   let calls=[];
   let handlers={};
   const document={createElement:tag=>new Element(tag),getElementById:id=>id==="ee-artist-results"?mount:all(mount,n=>n.id===id)[0]||null,addEventListener:(name,fn)=>{handlers[name]=fn;}};
-  const window={ElectricEyeContentIndex:{artists:options.artists||{example:{n:"Example",ar:[0]}},articles:options.articles||[{t:"Existing review",u:"/review",y:"concert_review",d:"2026-12-01"}]},ElectricEyeConcertData:options.events||[],ElectricEyeGenreData:{genres:options.genres||[]}};
+  const window={ElectricEyeContentIndex:{artists:options.artists||{example:{n:"Example",ar:[0]}},articles:options.articles||[{t:"Existing review",u:"/review",y:"concert_review",d:"2026-12-01"}]},ElectricEyeConcertData:options.events||[],ElectricEyeGenreData:{genres:options.genres||[],reviewGenres:options.reviewGenres||{}}};
   const fetch=async url=>{
     calls.push(url);
     if(url.includes("electric-eye-album-releases")) return {ok:false};
@@ -148,7 +148,7 @@ test("visual header uses the latest named editorial subject instead of a newer i
   const f=fixture({artists:{example:{n:"Example",al:["Éxample"],ar:[0,1]}},articles:[
     {t:"Other artist",u:"/other",y:"news",d:"2027-01-01",im:base+"other.jpg"},
     {t:"Éxample at the venue",u:"/review",y:"concert_review",d:"2026-12-01",im:base+"example.jpg"}
-  ],genres:[{name:"Metal",directArtists:["Example"]},{name:"Heavy Metal",parent:"Metal",directArtists:["Example"]}]});
+  ],genres:[{name:"Metal",artists:["Example"]},{name:"Heavy Metal",parent:"Metal",directArtists:["Example"]}],reviewGenres:{example:{direct:["Heavy Metal"],filter:["Heavy Metal","Metal"]}}});
   const header=f.mount.querySelector(".ee-hero");
   assert.equal(header.querySelector("h1").textContent,"Éxample");
   const photo=header.querySelector(".ee-hero-photo");
@@ -156,12 +156,23 @@ test("visual header uses the latest named editorial subject instead of a newer i
   assert.equal(photo.querySelector("img").src,base.replace("s72-c","s1600")+"example.jpg");
   photo.querySelector("img").onerror();
   assert.equal(photo.querySelector("img").src,base+"example.jpg");
-  assert.equal(header.querySelector(".ee-genre-tags").children[0].href,"/genre/heavy-metal/");
+  assert.deepEqual(header.querySelector(".ee-genre-tags").children.map(n=>n.href),["/genre/metal/","/genre/heavy-metal/"]);
   const cards=all(f.mount,n=>(n.className||"")==="ee-card-photo");
   assert.equal(cards.length,2);
   assert.match(cards[0].querySelector("img").src,/\/s900\//);
   await wait(f.section);
   assert.ok(f.mount.querySelector(".ee-section-nav").children.some(n=>n.href==="#ee-social-media"));
+});
+test("canonical reviewed genre membership does not fall back to another identity's name or aliases",()=>{
+  const f=fixture({artists:{example:{n:"Example",al:["Homonym"],ar:[0]}},genres:[
+    {name:"Black Metal",artists:["Homonym"],directArtists:["Homonym"]},
+    {name:"Jazz",artists:["Example"],directArtists:["Example"]}
+  ],reviewGenres:{homonym:{direct:["Black Metal"],filter:["Black Metal"]}}});
+  assert.equal(f.mount.querySelector(".ee-genre-tags"),null);
+  const c=fixture({artists:{},events:[{h:"Example",d:"2027-01-01",i:"example-event",v:"Venue"}],genres:[
+    {name:"Jazz",artists:["Example"]},{name:"Black Metal",artists:["Homonym"]}
+  ]});
+  assert.deepEqual(c.mount.querySelector(".ee-genre-tags").children.map(n=>n.href),["/genre/jazz/"]);
 });
 test("album-only history uses an uncropped cover, and a calendar-only record has a compact header",()=>{
   const f=fixture({artists:{example:{n:"Example",ar:[0]}},articles:[

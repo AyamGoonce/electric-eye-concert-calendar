@@ -435,7 +435,7 @@ def map_raw_genre(value: str | None) -> str | None:
     roots = {
         "Rock": "Rock / Indie / Punk", "Punk": "Rock / Indie / Punk",
         "Metal": "Metal / Hard Rock", "Pop": "Pop", "Electronic": "Electronic",
-        "Hip-Hop": "Hip-hop / Rap", "R&B / Soul / Funk": "R&B / Soul / Funk",
+        "Hip-Hop": "Hip-hop / Rap", "Rap": "Hip-hop / Rap", "R&B / Soul / Funk": "R&B / Soul / Funk",
         "Jazz": "Jazz / Blues", "Blues": "Jazz / Blues",
         "Folk": "Folk / Country", "Country": "Folk / Country",
         "World": "World / Latin", "Chanson Française": "Chanson Française / Variétés",

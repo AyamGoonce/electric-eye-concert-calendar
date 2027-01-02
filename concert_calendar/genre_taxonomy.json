@@ -28,7 +28,8 @@
     "Americana",
     "New Wave",
     "Dark Cabaret",
-    "Disco"
+    "Disco",
+    "Rap"
   ],
   "browse_groups": {
     "Rock": [
@@ -59,7 +60,8 @@
       "Jazz"
     ],
     "Hip-Hop / Rap": [
-      "Hip-Hop"
+      "Hip-Hop",
+      "Rap"
     ],
     "R&B / Soul / Funk": [
       "R&B / Soul / Funk"
@@ -86,6 +88,10 @@
     "Musical Theatre / Spoken Word": [
       "Musical Theatre",
       "Comedy / Spoken Word"
+    ],
+    "Disco": [
+      "Disco",
+      "Italo Disco"
     ]
   },
   "browse_overlaps": {
@@ -137,7 +143,8 @@
       "Synth-Pop",
       "New Wave",
       "Dark Cabaret",
-      "Disco"
+      "Disco",
+      "Italo Disco"
     ],
     "Electronic": [
       "Industrial Metal",
@@ -159,7 +166,8 @@
       "Country Rock",
       "Roots Rock",
       "Southern Rock",
-      "Americana"
+      "Americana",
+      "Cowpunk"
     ],
     "Folk": [
       "Celtic",
@@ -167,7 +175,8 @@
       "Folk Punk",
       "Folk Rock",
       "Folk Pop",
-      "Singer-Songwriter"
+      "Singer-Songwriter",
+      "Celtic Rock"
     ],
     "Jazz": [
       "Jazz Rap",
@@ -185,7 +194,8 @@
       "Jazz-Funk",
       "Disco",
       "Disco-Funk",
-      "Electro-Soul"
+      "Electro-Soul",
+      "Italo Disco"
     ],
     "Reggae / Dub / Ska": [
       "Ska Punk"
@@ -194,7 +204,9 @@
       "Celtic Folk",
       "Gypsy Jazz",
       "Gypsy Punk",
-      "Latin Soul"
+      "Latin Soul",
+      "Latin Jazz",
+      "Celtic Rock"
     ],
     "Experimental / Avant-Garde": [
       "Avant-Garde Metal",
@@ -1047,7 +1059,8 @@
       "aliases": [
         "heavy metal music",
         "melodic heavy metal",
-        "melodic metal"
+        "melodic metal",
+        "Traditional Heavy Metal"
       ]
     },
     {
@@ -1303,7 +1316,7 @@
     },
     {
       "name": "Neo-Soul",
-      "parent": "R&B / Soul / Funk",
+      "parent": "Soul",
       "aliases": [
         "neo soul",
         "neosoul"
@@ -1467,10 +1480,10 @@
       "aliases": []
     },
     {
-      "name": "Power Violence",
+      "name": "Powerviolence",
       "parent": "Punk",
       "aliases": [
-        "powerviolence"
+        "Power Violence"
       ]
     },
     {
@@ -1575,7 +1588,7 @@
     },
     {
       "name": "Rap",
-      "parent": "Hip-Hop",
+      "parent": null,
       "aliases": []
     },
     {
@@ -2038,9 +2051,42 @@
       "aliases": []
     },
     {
-      "name": "Traditional Heavy Metal",
-      "parent": "Heavy Metal",
-      "aliases": []
+      "name": "Latin Jazz",
+      "parent": "Jazz",
+      "aliases": [
+        "latin-jazz"
+      ]
+    },
+    {
+      "name": "Celtic Rock",
+      "parent": "Rock",
+      "aliases": [
+        "celtic-rock"
+      ]
+    },
+    {
+      "name": "Honky-Tonk",
+      "parent": "Country",
+      "aliases": [
+        "Honky Tonk",
+        "honkytonk"
+      ]
+    },
+    {
+      "name": "Neoclassical Metal",
+      "parent": "Metal",
+      "aliases": [
+        "Neo-Classical Metal",
+        "Neoclassical metal"
+      ]
+    },
+    {
+      "name": "Cowpunk",
+      "parent": "Punk",
+      "aliases": [
+        "cow punk",
+        "country punk"
+      ]
     }
   ],
   "review_terms": [
@@ -2056,5 +2102,10 @@
     "prog",
     "goth",
     "gothic"
-  ]
+  ],
+  "retiredGenreSlugs": {
+    "traditional-heavy-metal": "heavy-metal",
+    "power-violence": "powerviolence",
+    "jazz-manouche": "gypsy-jazz"
+  }
 }

@@ -1252,5 +1252,2442 @@
     "w-a-f-p": "W.A.F.P.",
     "w-a-s-p": "W.A.S.P.",
     "zakk-wylde": "Zakk Wylde"
+  },
+  "stage2": {
+    "ownerRegistry": "docs/genre-audit-stage2-owner-decisions-2027-01-02.json",
+    "verifiedPublishedBaseline": "3bc8cd4bb0a56fe2812935ee238b7c7b0083b4aa",
+    "artists": {
+      "jamie-saft-new-zion-trio": {
+        "artist": "Jamie Saft \"New Zion Trio\"",
+        "keep": [],
+        "remove": [
+          "Drum and Bass"
+        ],
+        "cases": {
+          "Drum and Bass": "A01: remove"
+        }
+      },
+      "the-rasmus": {
+        "artist": "The Rasmus",
+        "keep": [],
+        "remove": [
+          "Garage Rock",
+          "Punk",
+          "Punk Rock"
+        ],
+        "cases": {
+          "Garage Rock": "A02: remove",
+          "Punk": "A03: remove",
+          "Punk Rock": "A04: remove"
+        }
+      },
+      "el-altar-del-holocausto": {
+        "artist": "El Altar Del Holocausto",
+        "keep": [],
+        "remove": [
+          "Black Metal",
+          "Blackgaze"
+        ],
+        "cases": {
+          "Black Metal": "A05: remove",
+          "Blackgaze": "A06: remove"
+        }
+      },
+      "las-robertas": {
+        "artist": "Las Robertas",
+        "keep": [],
+        "remove": [
+          "Blues Rock"
+        ],
+        "cases": {
+          "Blues Rock": "A07: remove"
+        }
+      },
+      "sugar": {
+        "artist": "Sugar",
+        "keep": [],
+        "remove": [
+          "Hardcore Punk"
+        ],
+        "cases": {
+          "Hardcore Punk": "A09: remove"
+        }
+      },
+      "m-pire-of-evil": {
+        "artist": "M-Pire of Evil",
+        "keep": [],
+        "remove": [
+          "Black Metal"
+        ],
+        "cases": {
+          "Black Metal": "A10: remove"
+        }
+      },
+      "nathan-bowles": {
+        "artist": "Nathan Bowles",
+        "keep": [],
+        "remove": [
+          "Rock"
+        ],
+        "cases": {
+          "Rock": "A11: remove"
+        }
+      },
+      "the-national": {
+        "artist": "The National",
+        "keep": [],
+        "remove": [
+          "Country"
+        ],
+        "cases": {
+          "Country": "A15: remove"
+        }
+      },
+      "clutch": {
+        "artist": "Clutch",
+        "keep": [],
+        "remove": [
+          "Heavy Metal"
+        ],
+        "cases": {
+          "Heavy Metal": "A17: remove"
+        }
+      },
+      "peter-hook-the-light": {
+        "artist": "Peter Hook & The Light",
+        "keep": [],
+        "remove": [
+          "Punk"
+        ],
+        "cases": {
+          "Punk": "A18: remove"
+        }
+      },
+      "rhiannon-giddens": {
+        "artist": "Rhiannon Giddens",
+        "keep": [],
+        "remove": [
+          "Rock"
+        ],
+        "cases": {
+          "Rock": "A20: remove"
+        }
+      },
+      "the-tedeschi-trucks-band": {
+        "artist": "The Tedeschi Trucks Band",
+        "keep": [
+          "Jazz"
+        ],
+        "remove": [
+          "Country"
+        ],
+        "cases": {
+          "Country": "A25: remove",
+          "Jazz": "A26: keep"
+        }
+      },
+      "osi-and-the-jupiter": {
+        "artist": "Osi and the Jupiter",
+        "keep": [],
+        "remove": [
+          "Rock"
+        ],
+        "cases": {
+          "Rock": "A29: remove"
+        }
+      },
+      "heaven-shall-burn": {
+        "artist": "Heaven Shall Burn",
+        "keep": [],
+        "remove": [
+          "Deathcore"
+        ],
+        "cases": {
+          "Deathcore": "A34: remove"
+        }
+      },
+      "oranssi-pazuzu": {
+        "artist": "Oranssi Pazuzu",
+        "keep": [],
+        "remove": [
+          "Blackgaze"
+        ],
+        "cases": {
+          "Blackgaze": "A35: remove"
+        }
+      },
+      "roger-waters": {
+        "artist": "Roger Waters",
+        "keep": [],
+        "remove": [
+          "Blues Rock"
+        ],
+        "cases": {
+          "Blues Rock": "A36: remove"
+        }
+      },
+      "karen-o-danger-mouse": {
+        "artist": "Karen O & Danger Mouse",
+        "keep": [],
+        "remove": [
+          "Jazz"
+        ],
+        "cases": {
+          "Jazz": "A08: article_only"
+        }
+      },
+      "lady-gaga": {
+        "artist": "Lady Gaga",
+        "keep": [],
+        "remove": [
+          "Americana",
+          "Country"
+        ],
+        "cases": {
+          "Americana": "A30: article_only",
+          "Country": "A31: article_only"
+        }
+      },
+      "ga-20": {
+        "artist": "GA-20",
+        "keep": [
+          "Americana",
+          "Roots Rock"
+        ],
+        "remove": [],
+        "cases": {
+          "Americana": "A12: keep",
+          "Roots Rock": "A13: keep"
+        }
+      },
+      "bootsy-collins": {
+        "artist": "Bootsy Collins",
+        "keep": [
+          "Rock"
+        ],
+        "remove": [],
+        "cases": {
+          "Rock": "A14: keep"
+        }
+      },
+      "the-darts": {
+        "artist": "The Darts",
+        "keep": [
+          "Psychedelic Rock"
+        ],
+        "remove": [],
+        "cases": {
+          "Psychedelic Rock": "A16: keep"
+        }
+      },
+      "the-horrors": {
+        "artist": "The Horrors",
+        "keep": [
+          "Punk"
+        ],
+        "remove": [],
+        "cases": {
+          "Punk": "A19: keep"
+        }
+      },
+      "the-black-lips": {
+        "artist": "The Black Lips",
+        "keep": [
+          "Country",
+          "Americana"
+        ],
+        "remove": [],
+        "cases": {
+          "Country": "A21: keep",
+          "Americana": "A22: keep"
+        }
+      },
+      "osees": {
+        "artist": "Osees",
+        "keep": [
+          "Folk"
+        ],
+        "remove": [],
+        "cases": {
+          "Folk": "A23: keep"
+        }
+      },
+      "elton-john": {
+        "artist": "Elton John",
+        "keep": [
+          "Film Score"
+        ],
+        "remove": [],
+        "cases": {
+          "Film Score": "A24: keep"
+        }
+      },
+      "public-image-ltd": {
+        "artist": "Public Image Ltd.",
+        "keep": [
+          "Punk Rock"
+        ],
+        "remove": [],
+        "cases": {
+          "Punk Rock": "A27: keep"
+        }
+      },
+      "between-the-buried-and-me": {
+        "artist": "Between The Buried And Me",
+        "keep": [
+          "Death Metal"
+        ],
+        "remove": [],
+        "cases": {
+          "Death Metal": "A28: keep"
+        }
+      },
+      "george-harrison": {
+        "artist": "George Harrison",
+        "keep": [
+          "Electronic"
+        ],
+        "remove": [],
+        "cases": {
+          "Electronic": "A32: keep"
+        }
+      },
+      "ronnie-james-dio": {
+        "artist": "Ronnie James Dio",
+        "keep": [
+          "Blues Rock"
+        ],
+        "remove": [],
+        "cases": {
+          "Blues Rock": "A33: keep"
+        }
+      },
+      "the-pretenders": {
+        "artist": "The Pretenders",
+        "keep": [
+          "Punk"
+        ],
+        "remove": [],
+        "cases": {
+          "Punk": "A37: keep"
+        }
+      },
+      "francesco-turrisi": {
+        "artist": "Francesco Turrisi",
+        "keep": [],
+        "remove": [
+          "Americana",
+          "Country",
+          "Folk",
+          "Old-Time Music"
+        ],
+        "cases": {
+          "Americana": "C04: article only",
+          "Country": "C04: article only",
+          "Folk": "C04: article only",
+          "Old-Time Music": "C04: article only"
+        }
+      }
+    },
+    "evidenceBackedCorrections": {
+      "alien-weaponry": {
+        "artist": "Alien Weaponry",
+        "genres": [
+          "Thrash Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/alien-weaponry-mn0003727199/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Thrash Metal": {
+            "url": "https://www.allmusic.com/artist/alien-weaponry-mn0003727199/biography",
+            "note": "B08: career-level blend of thrash and groove metal."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/03/alien-weaponry-le-zenith-paris-march.html"
+        ]
+      },
+      "down": {
+        "artist": "Down",
+        "genres": [
+          "Southern Rock"
+        ],
+        "evidence": [
+          "https://www.revolvermag.com/music/phil-anselmo-never-say-die/"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Southern Rock": {
+            "url": "https://www.revolvermag.com/music/phil-anselmo-never-say-die/",
+            "note": "B15: full-length Down III described as southern rock mixed with sludge; authorized crossover."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/10/down-unleash-new-single-myth.html",
+          "https://www.electriceyerock.com/2026/06/down-hellfest-clisson-june-21st-2026.html"
+        ]
+      },
+      "wolfgang-van-halen": {
+        "artist": "Wolfgang Van Halen",
+        "genres": [
+          "Alternative Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/album/release/mammoth-wvh-mr0006231945"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Alternative Rock": {
+            "url": "https://www.allmusic.com/album/release/mammoth-wvh-mr0006231945",
+            "note": "B06: full debut solo album combines alternative and hard rock; Mammoth is his own project."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/02/mammoth-finally-get-paris-to-themselves.html",
+          "https://www.electriceyerock.com/2023/03/listen-to-mammoth-wvhs-new-song-here.html"
+        ]
+      },
+      "genesis": {
+        "artist": "Genesis",
+        "genres": [
+          "Art Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000199995"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Art Rock": {
+            "url": "https://www.allmusic.com/artist/mn0000199995",
+            "note": "Artist biography explicitly lists Art Rock, not inferred from Steve Hackett."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/11/steve-hackett-sets-course-for-le-grand.html",
+          "https://www.electriceyerock.com/2026/08/watch-hackett-rotherys-red-dragon-and.html",
+          "https://www.electriceyerock.com/2023/04/steve-hackett-genesis-revisited-la.html",
+          "https://www.electriceyerock.com/2022/03/genesis-la-defense-arena-nanterre-march.html",
+          "https://www.electriceyerock.com/2021/11/steve-hackett-genesis-revisited-salle.html"
+        ]
+      },
+      "the-smashing-pumpkins": {
+        "artist": "The Smashing Pumpkins",
+        "genres": [
+          "Grunge",
+          "Indie Rock",
+          "Shoegaze",
+          "Art Rock",
+          "Hard Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/smashing-pumpkins-mn0000036521/biography",
+          "https://www.loudersound.com/music/smashing-pumpkins-gish",
+          "https://www.allmusic.com/album/r18284",
+          "https://www.worldradiohistory.com/Archive-All-Audio/Mix-Magazine/90s/93/Mix-1993-10.pdf#page=215",
+          "https://wvau.org/blogs/the-loud-psychedelia-of-siamese-dream/"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Grunge": {
+            "url": "https://www.allmusic.com/artist/smashing-pumpkins-mn0000036521/biography",
+            "note": "Career-level styles explicitly listed."
+          },
+          "Indie Rock": {
+            "url": "https://www.allmusic.com/artist/smashing-pumpkins-mn0000036521/biography",
+            "note": "Career-level styles explicitly listed."
+          },
+          "Shoegaze": {
+            "url": "https://www.loudersound.com/music/smashing-pumpkins-gish",
+            "note": "C08: Gish and Siamese Dream reviews identify shoegaze; substantial early career period."
+          },
+          "Art Rock": {
+            "url": "https://www.allmusic.com/album/r18284",
+            "note": "C08: review describes epic art-rock song structures on Gish; later concept and rock-opera albums corroborate a sustained approach."
+          },
+          "Hard Rock": {
+            "url": "https://www.worldradiohistory.com/Archive-All-Audio/Mix-Magazine/90s/93/Mix-1993-10.pdf#page=215",
+            "note": "C08: contemporary 1993 Mix album review identifies riff-heavy hard rock as a substantial sonic strand on Siamese Dream."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/11/despite-all-their-rage-smashing.html",
+          "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html"
+        ]
+      },
+      "alfredo-rodriguez": {
+        "artist": "Alfredo Rodriguez",
+        "genres": [
+          "Jazz",
+          "Latin Jazz"
+        ],
+        "evidence": [
+          "https://www.alfredomusic.com/band"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Jazz": {
+            "url": "https://www.alfredomusic.com/band",
+            "note": "Cuban pianist, identity confirmed by Richard Bona trio article; career-long Afro-Cuban jazz."
+          },
+          "Latin Jazz": {
+            "url": "https://www.alfredomusic.com/band",
+            "note": "Cuban pianist, identity confirmed by Richard Bona trio article; career-long Afro-Cuban jazz."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2022/11/richard-bonaalfredo-rodriguez-trio.html"
+        ]
+      },
+      "gonzalo-rubalcaba": {
+        "artist": "Gonzalo Rubalcaba",
+        "genres": [
+          "Latin Jazz"
+        ],
+        "evidence": [
+          "https://www.universalmusic.fr/artistes/20000268673"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Latin Jazz": {
+            "url": "https://www.universalmusic.fr/artistes/20000268673",
+            "note": "Cuban jazz pianist; sustained combination of Cuban and African-American musical traditions."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2022/11/gonzalo-rubalcaba-salle-pleyel-paris.html"
+        ]
+      },
+      "the-waterboys": {
+        "artist": "The Waterboys",
+        "genres": [
+          "Folk Rock",
+          "Celtic Rock"
+        ],
+        "evidence": [
+          "https://www.universalmusic.fr/artistes/20000160599"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Folk Rock": {
+            "url": "https://www.universalmusic.fr/artistes/20000160599",
+            "note": "Label biography identifies Scottish/Celtic rock and Celtic roots in multiple albums."
+          },
+          "Celtic Rock": {
+            "url": "https://www.universalmusic.fr/artistes/20000160599",
+            "note": "Label biography identifies Scottish/Celtic rock and Celtic roots in multiple albums."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/04/album-review-waterboys-life-death-and.html",
+          "https://www.electriceyerock.com/2019/05/album-review-waterboys-where-action-is.html"
+        ]
+      },
+      "charley-crockett": {
+        "artist": "Charley Crockett",
+        "genres": [
+          "Honky-Tonk",
+          "Blues"
+        ],
+        "evidence": [
+          "https://texashighways.com/culture/people/texas-honky-tonker-charley-crocketts-journey-from-the-street-corner-to-the-marquee-lights/"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Honky-Tonk": {
+            "url": "https://texashighways.com/culture/people/texas-honky-tonker-charley-crocketts-journey-from-the-street-corner-to-the-marquee-lights/",
+            "note": "Texas artist profile identifies honky-tonk and country/blues career sound."
+          },
+          "Blues": {
+            "url": "https://texashighways.com/culture/people/texas-honky-tonker-charley-crocketts-journey-from-the-street-corner-to-the-marquee-lights/",
+            "note": "Texas artist profile identifies honky-tonk and country/blues career sound."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/charley-crockett-deals-new-hand-with.html",
+          "https://www.electriceyerock.com/2023/09/charley-crockett-cafe-de-la-danse-paris.html"
+        ]
+      },
+      "yngwie-malmsteen": {
+        "artist": "Yngwie Malmsteen",
+        "genres": [
+          "Neoclassical Metal",
+          "Heavy Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000689367"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Neoclassical Metal": {
+            "url": "https://www.allmusic.com/artist/mn0000689367",
+            "note": "Career-defining neo-classical metal, explicitly listed."
+          },
+          "Heavy Metal": {
+            "url": "https://www.allmusic.com/artist/mn0000689367",
+            "note": "Career-defining neo-classical metal, explicitly listed."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2019/03/album-review-yngwie-malmsteen-blue.html"
+        ]
+      },
+      "social-distortion": {
+        "artist": "Social Distortion",
+        "genres": [
+          "Cowpunk",
+          "Rock and Roll"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/social-distortion-mn0000038302"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Cowpunk": {
+            "url": "https://www.allmusic.com/artist/social-distortion-mn0000038302",
+            "note": "Multiple landmark albums combine country, punk and early rock and roll; cowpunk established in this career period."
+          },
+          "Rock and Roll": {
+            "url": "https://www.allmusic.com/artist/social-distortion-mn0000038302",
+            "note": "Multiple landmark albums combine country, punk and early rock and roll; cowpunk established in this career period."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/social-distortion-born-to-kill-at.html",
+          "https://www.electriceyerock.com/2022/06/social-distortion-elysee-montmartre.html",
+          "https://www.electriceyerock.com/2015/04/social-distortion-bataclen-paris-april.html"
+        ]
+      },
+      "angra": {
+        "artist": "Angra",
+        "genres": [
+          "Power Metal",
+          "Progressive Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/angra-mn0000046519/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Power Metal": {
+            "url": "https://www.allmusic.com/artist/angra-mn0000046519/biography",
+            "note": "Career explicitly described as Brazilian progressive/power metal."
+          },
+          "Progressive Metal": {
+            "url": "https://www.allmusic.com/artist/angra-mn0000046519/biography",
+            "note": "Career explicitly described as Brazilian progressive/power metal."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/03/angra-to-celebrate-holy-land-30th.html"
+        ]
+      },
+      "allen-toussaint": {
+        "artist": "Allen Toussaint",
+        "genres": [
+          "R&B",
+          "Soul"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/toussaint-mn0000933172"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "R&B": {
+            "url": "https://www.allmusic.com/artist/toussaint-mn0000933172",
+            "note": "New Orleans R&B and soul styles explicitly listed."
+          },
+          "Soul": {
+            "url": "https://www.allmusic.com/artist/toussaint-mn0000933172",
+            "note": "New Orleans R&B and soul styles explicitly listed."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/03/fridays-playlist-mixing-desk-hero-allen.html"
+        ]
+      },
+      "john-hiatt": {
+        "artist": "John Hiatt",
+        "genres": [
+          "Americana",
+          "Roots Rock",
+          "Country Rock",
+          "Heartland Rock",
+          "Country",
+          "Rock",
+          "Singer-Songwriter"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/john-hiatt-mn0000812046"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Americana": {
+            "url": "https://www.allmusic.com/artist/john-hiatt-mn0000812046",
+            "note": "Career-level styles and songwriting; C05 Folk skip respected."
+          },
+          "Roots Rock": {
+            "url": "https://www.allmusic.com/artist/john-hiatt-mn0000812046",
+            "note": "Career-level styles and songwriting; C05 Folk skip respected."
+          },
+          "Country Rock": {
+            "url": "https://www.allmusic.com/artist/john-hiatt-mn0000812046",
+            "note": "Career-level styles and songwriting; C05 Folk skip respected."
+          },
+          "Heartland Rock": {
+            "url": "https://www.allmusic.com/artist/john-hiatt-mn0000812046",
+            "note": "Career-level styles and songwriting; C05 Folk skip respected."
+          },
+          "Country": {
+            "url": "https://www.allmusic.com/artist/john-hiatt-mn0000812046",
+            "note": "Career-level styles and songwriting; C05 Folk skip respected."
+          },
+          "Rock": {
+            "url": "https://www.allmusic.com/artist/john-hiatt-mn0000812046",
+            "note": "Career-level styles and songwriting; C05 Folk skip respected."
+          },
+          "Singer-Songwriter": {
+            "url": "https://www.allmusic.com/artist/john-hiatt-mn0000812046",
+            "note": "Career-level styles and songwriting; C05 Folk skip respected."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html"
+        ]
+      },
+      "bill-haley": {
+        "artist": "Bill Haley",
+        "genres": [
+          "Rock and Roll",
+          "Rockabilly"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/haley-mn0000077870"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Rock and Roll": {
+            "url": "https://www.allmusic.com/artist/haley-mn0000077870",
+            "note": "Explicit career styles."
+          },
+          "Rockabilly": {
+            "url": "https://www.allmusic.com/artist/haley-mn0000077870",
+            "note": "Explicit career styles."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2019/04/fridays-playlist-founding-fathers.html"
+        ]
+      },
+      "madonna": {
+        "artist": "Madonna",
+        "genres": [
+          "Dance-Pop"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000237205"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Dance-Pop": {
+            "url": "https://www.allmusic.com/artist/mn0000237205",
+            "note": "Explicit style across career."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/school-is-back-in-session-for-madonna.html",
+          "https://www.electriceyerock.com/2023/11/madonna-accor-arena-paris-november-12th.html"
+        ]
+      },
+      "robin-trower": {
+        "artist": "Robin Trower",
+        "genres": [
+          "Blues Rock",
+          "Hard Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/trower-mn0000831381"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Blues Rock": {
+            "url": "https://www.allmusic.com/artist/trower-mn0000831381",
+            "note": "Solo career styles explicitly listed."
+          },
+          "Hard Rock": {
+            "url": "https://www.allmusic.com/artist/trower-mn0000831381",
+            "note": "Solo career styles explicitly listed."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2019/03/album-review-robin-trower-coming-closer.html"
+        ]
+      },
+      "bob-dylan": {
+        "artist": "Bob Dylan",
+        "genres": [
+          "Folk Rock",
+          "Singer-Songwriter"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000066915/"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Folk Rock": {
+            "url": "https://www.allmusic.com/artist/mn0000066915/",
+            "note": "Folk-rock and songwriting explicitly listed."
+          },
+          "Singer-Songwriter": {
+            "url": "https://www.allmusic.com/artist/mn0000066915/",
+            "note": "Folk-rock and songwriting explicitly listed."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2024/10/bob-dylan-la-seine-musicale-paris.html",
+          "https://www.electriceyerock.com/2019/05/fridays-playlists-inspired-by-dylan.html",
+          "https://www.electriceyerock.com/2019/04/bob-dylan-grand-rex-paris-april-13th.html",
+          "https://www.electriceyerock.com/2017/04/bob-dylan-la-seine-musicale-boulogne.html",
+          "https://www.electriceyerock.com/2017/04/bob-dylan-le-zenith-paris-april-20th.html"
+        ]
+      },
+      "the-rolling-stones": {
+        "artist": "The Rolling Stones",
+        "genres": [
+          "Blues Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/stones-mn0000894465"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Blues Rock": {
+            "url": "https://www.allmusic.com/artist/stones-mn0000894465",
+            "note": "Blues-rock explicitly listed."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/rock-album-of-2026-rolling-stones.html",
+          "https://www.electriceyerock.com/2026/12/watch-keith-richards-holiday-message.html",
+          "https://www.electriceyerock.com/2026/12/the-rolling-stones-celebrate-keith-with.html",
+          "https://www.electriceyerock.com/2026/05/ronnie-wood-at-olympia-with-imelda-may.html",
+          "https://www.electriceyerock.com/2026/05/the-rolling-stones-officially-share-new.html",
+          "https://www.electriceyerock.com/2026/04/the-cockroaches-release-new-track-rough.html",
+          "https://www.electriceyerock.com/2023/10/listen-to-hackney-diamonds-new-album-by.html",
+          "https://www.electriceyerock.com/2022/07/the-rolling-stones-hippodrome-de.html",
+          "https://www.electriceyerock.com/2021/09/fridays-playlist-rhythm-in-peace.html",
+          "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html",
+          "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html",
+          "https://www.electriceyerock.com/2017/10/rolling-stones-u-arena-nanterre-october_25.html",
+          "https://www.electriceyerock.com/2017/10/rolling-stones-u-arena-nanterre-october_22.html",
+          "https://www.electriceyerock.com/2017/10/rolling-stones-u-arena-nanterre-october.html",
+          "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html",
+          "https://www.electriceyerock.com/2014/06/rolling-stones-stade-de-france-saint.html"
+        ]
+      },
+      "the-who": {
+        "artist": "The Who",
+        "genres": [
+          "Hard Rock",
+          "Rock and Roll"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/p5822"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Hard Rock": {
+            "url": "https://www.allmusic.com/artist/p5822",
+            "note": "Explicit major career styles."
+          },
+          "Rock and Roll": {
+            "url": "https://www.allmusic.com/artist/p5822",
+            "note": "Explicit major career styles."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/the-song-isnt-over-who-announce-new.html",
+          "https://www.electriceyerock.com/2026/05/the-who-share-you-better-you-bet-live.html",
+          "https://www.electriceyerock.com/2025/04/the-who-reportedly-sack-zak.html",
+          "https://www.electriceyerock.com/2023/06/the-who-la-defense-arena-nanterre-june.html",
+          "https://www.electriceyerock.com/2015/06/the-who-le-zenith-paris-june-30-2015.html"
+        ]
+      },
+      "the-cure": {
+        "artist": "The Cure",
+        "genres": [
+          "Alternative Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/cure-mn0000137390"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Alternative Rock": {
+            "url": "https://www.allmusic.com/artist/cure-mn0000137390",
+            "note": "Alternative/indie rock explicitly listed."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/08/watch-cures-rock-en-seine-headlining.html",
+          "https://www.electriceyerock.com/2026/04/rock-en-seines-full-line-up-revealed.html",
+          "https://www.electriceyerock.com/2022/12/fridays-playlist-concerts-of-2022.html",
+          "https://www.electriceyerock.com/2022/11/the-cure-accor-arena-paris-november.html"
+        ]
+      },
+      "depeche-mode": {
+        "artist": "Depeche Mode",
+        "genres": [
+          "Electropop",
+          "Alternative Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/depeche-mode-p4071"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Electropop": {
+            "url": "https://www.allmusic.com/artist/depeche-mode-p4071",
+            "note": "Early electro-pop and subsequent alternative rock identity documented."
+          },
+          "Alternative Rock": {
+            "url": "https://www.allmusic.com/artist/depeche-mode-p4071",
+            "note": "Early electro-pop and subsequent alternative rock identity documented."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2023/06/depeche-mode-stade-de-france-saint.html"
+        ]
+      },
+      "steve-vai": {
+        "artist": "Steve Vai",
+        "genres": [
+          "Instrumental Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/steve-vai-mn0000045475/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Instrumental Rock": {
+            "url": "https://www.allmusic.com/artist/steve-vai-mn0000045475/biography",
+            "note": "Solo instrumental guitar rock career."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/09/joe-satriani-and-steve-vai-announce.html",
+          "https://www.electriceyerock.com/2026/08/a-different-beat-terry-bozzio-steps-in.html",
+          "https://www.electriceyerock.com/2025/12/beat-coming-to-paris-to-play-1980s-king.html",
+          "https://www.electriceyerock.com/2025/01/satchvai-band-announce-band-line-up.html",
+          "https://www.electriceyerock.com/2022/06/steve-vai-trianon-paris-june-13th-2022.html"
+        ]
+      },
+      "katatonia": {
+        "artist": "Katatonia",
+        "genres": [
+          "Progressive Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/katatonia-p224843"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Progressive Metal": {
+            "url": "https://www.allmusic.com/artist/katatonia-p224843",
+            "note": "Progressive metal documented over multiple albums."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/09/katatonia-returns-to-paris-in-december.html"
+        ]
+      },
+      "hermano": {
+        "artist": "Hermano",
+        "genres": [
+          "Desert Rock"
+        ],
+        "evidence": [
+          "https://ripple-music.com/bands/hermano/"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Desert Rock": {
+            "url": "https://ripple-music.com/bands/hermano/",
+            "note": "Label identifies desert/stoner sound."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/05/hermano-la-maroquinerie-paris-may-7th.html",
+          "https://www.electriceyerock.com/2025/11/john-garcia-to-bring-hermano-back-to.html"
+        ]
+      },
+      "toto": {
+        "artist": "Toto",
+        "genres": [
+          "Soft Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/toto-mn0000006320/discography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Soft Rock": {
+            "url": "https://www.allmusic.com/artist/toto-mn0000006320/discography",
+            "note": "Soft-rock period explicitly described."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/10/toto-announces-return-to-accor-arena.html",
+          "https://www.electriceyerock.com/2015/05/toto-le-zenith-paris-may-27-2015.html"
+        ]
+      },
+      "49-winchester": {
+        "artist": "49 Winchester",
+        "genres": [
+          "Alt-Country",
+          "Americana"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0004195191"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Alt-Country": {
+            "url": "https://www.allmusic.com/artist/mn0004195191",
+            "note": "Americana and alternative country-rock explicitly listed."
+          },
+          "Americana": {
+            "url": "https://www.allmusic.com/artist/mn0004195191",
+            "note": "Americana and alternative country-rock explicitly listed."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2023/10/49-winchester-la-cigale-paris-october.html"
+        ]
+      },
+      "crowded-house": {
+        "artist": "Crowded House",
+        "genres": [
+          "Alternative Rock",
+          "Pop Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/p3998"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Alternative Rock": {
+            "url": "https://www.allmusic.com/artist/p3998",
+            "note": "Pop/rock and alternative rock explicitly listed."
+          },
+          "Pop Rock": {
+            "url": "https://www.allmusic.com/artist/p3998",
+            "note": "Preserve published Pop Rock; independently corroborated."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/crowded-house-return-to-paris-after.html"
+        ]
+      },
+      "cyndi-lauper": {
+        "artist": "Cyndi Lauper",
+        "genres": [
+          "New Wave",
+          "Pop Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/cyndi-lauper-mn0000122754/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "New Wave": {
+            "url": "https://www.allmusic.com/artist/cyndi-lauper-mn0000122754/biography",
+            "note": "New wave and contemporary pop/rock styles."
+          },
+          "Pop Rock": {
+            "url": "https://www.allmusic.com/artist/cyndi-lauper-mn0000122754/biography",
+            "note": "New wave and contemporary pop/rock styles."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/02/cyndi-lauper-accor-arena-paris-february.html"
+        ]
+      },
+      "earl-sweatshirt": {
+        "artist": "Earl Sweatshirt",
+        "genres": [
+          "Alternative Hip-Hop"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/earl-sweatshirt-mn0002583626"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Alternative Hip-Hop": {
+            "url": "https://www.allmusic.com/artist/earl-sweatshirt-mn0002583626",
+            "note": "Alternative rap career documented; no Rap label added per C03."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/hip-hop-rap-album-of-2026-earl.html",
+          "https://www.electriceyerock.com/2026/09/earl-sweatshirt-and-mike-elysee.html"
+        ]
+      },
+      "ex-hex": {
+        "artist": "Ex Hex",
+        "genres": [
+          "Indie Rock",
+          "Power Pop"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/ex-hex-mn0003214282/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Indie Rock": {
+            "url": "https://www.allmusic.com/artist/ex-hex-mn0003214282/biography",
+            "note": "Indie rock and power-pop defining sound."
+          },
+          "Power Pop": {
+            "url": "https://www.allmusic.com/artist/ex-hex-mn0003214282/biography",
+            "note": "Indie rock and power-pop defining sound."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2019/03/wait-what-year-is-this-ex-hex-are-three.html"
+        ]
+      },
+      "ry-cooder": {
+        "artist": "Ry Cooder",
+        "genres": [
+          "Blues",
+          "Roots Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/cooder-p3959"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Blues": {
+            "url": "https://www.allmusic.com/artist/cooder-p3959",
+            "note": "Blues and roots rock career, country-rock repertoire."
+          },
+          "Roots Rock": {
+            "url": "https://www.allmusic.com/artist/cooder-p3959",
+            "note": "Blues and roots rock career, country-rock repertoire."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2019/03/fridays-playlist-ry-cooder-sessions.html",
+          "https://www.electriceyerock.com/2019/02/6-questions-with-mark-fain.html",
+          "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html"
+        ]
+      },
+      "bring-me-the-horizon": {
+        "artist": "Bring Me The Horizon",
+        "genres": [
+          "Alternative Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/bring-me-to-the-horizon-mn0000537414"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Alternative Metal": {
+            "url": "https://www.allmusic.com/artist/bring-me-to-the-horizon-mn0000537414",
+            "note": "Documented alt-metal era from That’s the Spirit."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/bring-me-horizon-and-osamason-go-super.html",
+          "https://www.electriceyerock.com/2023/06/bring-me-horizon-accor-arena-paris-june.html"
+        ]
+      },
+      "public-enemy": {
+        "artist": "Public Enemy",
+        "genres": [
+          "Conscious Hip-Hop",
+          "East Coast Hip-Hop"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000856785/"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Conscious Hip-Hop": {
+            "url": "https://www.allmusic.com/artist/mn0000856785/",
+            "note": "East Coast and political rap styles."
+          },
+          "East Coast Hip-Hop": {
+            "url": "https://www.allmusic.com/artist/mn0000856785/",
+            "note": "East Coast and political rap styles."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2020/10/fridays-playlist-rap-and-hip-hop.html",
+          "https://www.electriceyerock.com/2019/05/public-enemy-radio-accorhotels-arena.html"
+        ]
+      },
+      "franz-ferdinand": {
+        "artist": "Franz Ferdinand",
+        "genres": [
+          "Indie Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/franz-ferdinand-mn0000172582/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Indie Rock": {
+            "url": "https://www.allmusic.com/artist/franz-ferdinand-mn0000172582/biography",
+            "note": "Indie rock explicit; no Post-Punk Revival."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/04/rock-en-seines-full-line-up-revealed.html",
+          "https://www.electriceyerock.com/2025/01/album-review-franz-ferdinand-human-fear.html"
+        ]
+      },
+      "the-weeknd": {
+        "artist": "The Weeknd",
+        "genres": [
+          "Alternative R&B"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/the-weeknd-mn0002674162"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Alternative R&B": {
+            "url": "https://www.allmusic.com/artist/the-weeknd-mn0002674162",
+            "note": "Career-defining alternative R&B."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/10/fridays-playlist-game-on-from-second.html",
+          "https://www.electriceyerock.com/2025/01/album-review-weeknd-hurry-up-tomorrow.html"
+        ]
+      },
+      "bruce-springsteen": {
+        "artist": "Bruce Springsteen",
+        "genres": [
+          "Contemporary Folk"
+        ],
+        "evidence": [
+          "https://musicbrainz.org/artist/70248960-cb53-4ea4-943a-edb18f7d336f",
+          "https://www.allmusic.com/artist/mn0000530745"
+        ],
+        "note": "Preserve current verified MusicBrainz tag; established folk phase and records; not new artist genre.",
+        "genreEvidence": {
+          "Contemporary Folk": {
+            "url": "https://musicbrainz.org/artist/70248960-cb53-4ea4-943a-edb18f7d336f",
+            "note": "Current publication evidence entityId and raw tag, weight 3."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2019/06/album-review-bruce-springsteen-western.html",
+          "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-the-e-street-band-la.html"
+        ]
+      },
+      "ags-connolly": {
+        "artist": "Ags Connolly",
+        "genres": [
+          "Honky-Tonk"
+        ],
+        "evidence": [
+          "https://agsconnolly.bandcamp.com/album/siempre"
+        ],
+        "note": "Artist describes honky-tonk as defining sound across multiple albums.",
+        "genreEvidence": {
+          "Honky-Tonk": {
+            "url": "https://agsconnolly.bandcamp.com/album/siempre",
+            "note": "Self-published album notes explicitly describe long-running honky-tonk sound."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2023/09/ags-connolly-cafe-de-la-danse-paris.html"
+        ]
+      },
+      "hugues-aufray": {
+        "artist": "Hugues Aufray",
+        "genres": [
+          "Folk"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000860202"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Folk": {
+            "url": "https://www.allmusic.com/artist/mn0000860202",
+            "note": "Independent artist/label biography supports Folk as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/09/renaud-son-concert-anniversaire-bientot.html",
+          "https://www.electriceyerock.com/2026/05/renaud-et-ses-invites-le-zenith-paris.html"
+        ]
+      },
+      "richard-marx": {
+        "artist": "Richard Marx",
+        "genres": [
+          "Pop Rock",
+          "Soft Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/richard-marx-mn0000351227/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Pop Rock": {
+            "url": "https://www.allmusic.com/artist/richard-marx-mn0000351227/biography",
+            "note": "Independent artist/label biography supports Pop Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          },
+          "Soft Rock": {
+            "url": "https://www.allmusic.com/artist/richard-marx-mn0000351227/biography",
+            "note": "Independent artist/label biography supports Soft Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2022/09/richard-marx-alhambra-paris-september.html"
+        ]
+      },
+      "francis-cabrel": {
+        "artist": "Francis Cabrel",
+        "genres": [
+          "Singer-Songwriter"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/francis-cabrel-mn0000153563"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Singer-Songwriter": {
+            "url": "https://www.allmusic.com/artist/francis-cabrel-mn0000153563",
+            "note": "Independent artist/label biography supports Singer-Songwriter as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/09/renaud-son-concert-anniversaire-bientot.html",
+          "https://www.electriceyerock.com/2026/05/renaud-et-ses-invites-le-zenith-paris.html"
+        ]
+      },
+      "jeffrey-foucault": {
+        "artist": "Jeffrey Foucault",
+        "genres": [
+          "Americana",
+          "Singer-Songwriter"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/jeffrey-foucault-mn0000104716"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Americana": {
+            "url": "https://www.allmusic.com/artist/jeffrey-foucault-mn0000104716",
+            "note": "Independent artist/label biography supports Americana as an established career style or substantial career period; not inferred from unrelated article labels."
+          },
+          "Singer-Songwriter": {
+            "url": "https://www.allmusic.com/artist/jeffrey-foucault-mn0000104716",
+            "note": "Independent artist/label biography supports Singer-Songwriter as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2022/11/jeffrey-foucault-trabendo-paris.html"
+        ]
+      },
+      "jesse-ed-davis": {
+        "artist": "Jesse “Ed” Davis",
+        "genres": [
+          "Blues Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/davis-mn0000334030"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Blues Rock": {
+            "url": "https://www.allmusic.com/artist/davis-mn0000334030",
+            "note": "Independent artist/label biography supports Blues Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/06/fridays-playlist-jess-ed-davis-sessions.html"
+        ]
+      },
+      "cindy-blackman-santana": {
+        "artist": "Cindy Blackman Santana",
+        "genres": [
+          "Jazz Fusion"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/cindy-blackman-santana-mn0003124415"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Jazz Fusion": {
+            "url": "https://www.allmusic.com/artist/cindy-blackman-santana-mn0003124415",
+            "note": "Independent artist/label biography supports Jazz Fusion as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/album-review-power-of-3-orianthi-cindy.html"
+        ]
+      },
+      "t-bone-burnett": {
+        "artist": "T Bone Burnett",
+        "genres": [
+          "Roots Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/t-bone-burnett-p60998"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Roots Rock": {
+            "url": "https://www.allmusic.com/artist/t-bone-burnett-p60998",
+            "note": "Independent artist/label biography supports Roots Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2019/04/album-review-t-bone-burnett-jay.html"
+        ]
+      },
+      "vltimas": {
+        "artist": "Vltimas",
+        "genres": [
+          "Blackened Death Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0003808962"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Blackened Death Metal": {
+            "url": "https://www.allmusic.com/artist/mn0003808962",
+            "note": "Independent artist/label biography supports Blackened Death Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/11/an-interview-with-david-vincent-of.html"
+        ]
+      },
+      "benabar": {
+        "artist": "Bénabar",
+        "genres": [
+          "Singer-Songwriter"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/b%C3%A9nabar-mn0000639754"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Singer-Songwriter": {
+            "url": "https://www.allmusic.com/artist/b%C3%A9nabar-mn0000639754",
+            "note": "Independent artist/label biography supports Singer-Songwriter as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/09/renaud-son-concert-anniversaire-bientot.html",
+          "https://www.electriceyerock.com/2026/05/renaud-et-ses-invites-le-zenith-paris.html"
+        ]
+      },
+      "the-hamiltones": {
+        "artist": "The Hamiltones",
+        "genres": [
+          "R&B",
+          "Gospel"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/the-hamiltones-mn0003496717"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "R&B": {
+            "url": "https://www.allmusic.com/artist/the-hamiltones-mn0003496717",
+            "note": "Independent artist/label biography supports R&B as an established career style or substantial career period; not inferred from unrelated article labels."
+          },
+          "Gospel": {
+            "url": "https://www.allmusic.com/artist/the-hamiltones-mn0003496717",
+            "note": "Independent artist/label biography supports Gospel as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html"
+        ]
+      },
+      "ariel-pink": {
+        "artist": "Ariel Pink",
+        "genres": [
+          "Lo-Fi"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0002476181"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Lo-Fi": {
+            "url": "https://www.allmusic.com/artist/mn0002476181",
+            "note": "Independent artist/label biography supports Lo-Fi as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2015/03/ariel-pink-trabendo-paris-march-2nd-2015.html"
+        ]
+      },
+      "duke-garwood": {
+        "artist": "Duke Garwood",
+        "genres": [
+          "Blues"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/duke-garwood-mn0001001035/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Blues": {
+            "url": "https://www.allmusic.com/artist/duke-garwood-mn0001001035/biography",
+            "note": "Independent artist/label biography supports Blues as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html"
+        ]
+      },
+      "rhonda-smith": {
+        "artist": "Rhonda Smith",
+        "genres": [
+          "Funk"
+        ],
+        "evidence": [
+          "https://rhondasmith.com/bio"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Funk": {
+            "url": "https://rhondasmith.com/bio",
+            "note": "Independent artist/label biography supports Funk as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/album-review-power-of-3-orianthi-cindy.html"
+        ]
+      },
+      "rozedale": {
+        "artist": "Rozedale",
+        "genres": [
+          "Blues Rock"
+        ],
+        "evidence": [
+          "https://www.dna.fr/culture-loisirs/2025/06/27/le-retour-du-groupe-blues-rock-rozedale-sur-la-scene-sundgauvienne"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Blues Rock": {
+            "url": "https://www.dna.fr/culture-loisirs/2025/06/27/le-retour-du-groupe-blues-rock-rozedale-sur-la-scene-sundgauvienne",
+            "note": "Independent artist/label biography supports Blues Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2021/11/rozedale-new-morning-paris-november.html"
+        ]
+      },
+      "zemial": {
+        "artist": "Zemial",
+        "genres": [
+          "Thrash Metal"
+        ],
+        "evidence": [
+          "https://www.metal-archives.com/bands/Zemial/934"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Thrash Metal": {
+            "url": "https://www.metal-archives.com/bands/Zemial/934",
+            "note": "Independent artist/label biography supports Thrash Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/12/absu-30-years-of-sun-of-tiphareth.html",
+          "https://www.electriceyerock.com/2025/09/absu-on-tour-to-celebrate-30-years-of.html"
+        ]
+      },
+      "garbage": {
+        "artist": "Garbage",
+        "genres": [
+          "Electronic Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/garbage-mn0000194246"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Electronic Rock": {
+            "url": "https://www.allmusic.com/artist/garbage-mn0000194246",
+            "note": "Independent artist/label biography supports Electronic Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/05/garbage-le-zenith-paris-may-25th-2026.html",
+          "https://www.electriceyerock.com/2026/01/garbage-and-skunk-anansie-in-paris-in.html",
+          "https://www.electriceyerock.com/2025/06/album-review-garbage-let-all-that-we.html",
+          "https://www.electriceyerock.com/2024/07/garbage-le-grand-rex-paris-july-6th-2024.html"
+        ]
+      },
+      "dark-tranquillity": {
+        "artist": "Dark Tranquillity",
+        "genres": [
+          "Melodic Death Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000576996/"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Melodic Death Metal": {
+            "url": "https://www.allmusic.com/artist/mn0000576996/",
+            "note": "Independent artist/label biography supports Melodic Death Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/05/dark-tranquillity-return-to-paris-in.html"
+        ]
+      },
+      "drive-by-truckers": {
+        "artist": "Drive-By Truckers",
+        "genres": [
+          "Southern Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/drive-by-truckers-mn0000201668"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Southern Rock": {
+            "url": "https://www.allmusic.com/artist/drive-by-truckers-mn0000201668",
+            "note": "Independent artist/label biography supports Southern Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/01/patterson-hood-exploding-trees-and.html",
+          "https://www.electriceyerock.com/2022/06/drive-by-truckers-la-maroquinerie-paris.html"
+        ]
+      },
+      "chic": {
+        "artist": "Chic",
+        "genres": [
+          "R&B"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000092942"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "R&B": {
+            "url": "https://www.allmusic.com/artist/mn0000092942",
+            "note": "Independent artist/label biography supports R&B as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html"
+        ]
+      },
+      "the-cleopatras": {
+        "artist": "The Cleopatras",
+        "genres": [
+          "Garage Rock"
+        ],
+        "evidence": [
+          "https://www.thecleopatras.com/pages/about-us/"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Garage Rock": {
+            "url": "https://www.thecleopatras.com/pages/about-us/",
+            "note": "Independent artist/label biography supports Garage Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/the-cleopatras-la-dame-de-canton-paris.html"
+        ]
+      },
+      "limp-bizkit": {
+        "artist": "Limp Bizkit",
+        "genres": [
+          "Rap Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/limp-bizkit-mn0000290502/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Rap Metal": {
+            "url": "https://www.allmusic.com/artist/limp-bizkit-mn0000290502/biography",
+            "note": "Independent artist/label biography supports Rap Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/06/limp-bizkit-hellfest-clisson-june-20th.html",
+          "https://www.electriceyerock.com/2025/04/limp-bizkit-accor-arena-paris-april-2nd.html"
+        ]
+      },
+      "the-darkness": {
+        "artist": "The Darkness",
+        "genres": [
+          "Glam Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/the-darkness-mn0000141683/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Glam Metal": {
+            "url": "https://www.allmusic.com/artist/the-darkness-mn0000141683/biography",
+            "note": "Independent artist/label biography supports Glam Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2020/01/the-darkness-la-cigale-paris-january.html"
+        ]
+      },
+      "stevie-wonder": {
+        "artist": "Stevie Wonder",
+        "genres": [
+          "Funk",
+          "R&B",
+          "Pop"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/wonder-mn0000622805"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Funk": {
+            "url": "https://www.allmusic.com/artist/wonder-mn0000622805",
+            "note": "Independent artist/label biography supports Funk as an established career style or substantial career period; not inferred from unrelated article labels."
+          },
+          "R&B": {
+            "url": "https://www.allmusic.com/artist/wonder-mn0000622805",
+            "note": "Independent artist/label biography supports R&B as an established career style or substantial career period; not inferred from unrelated article labels."
+          },
+          "Pop": {
+            "url": "https://www.allmusic.com/artist/wonder-mn0000622805",
+            "note": "Independent artist/label biography supports Pop as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/10/fridays-playlist-big-score.html",
+          "https://www.electriceyerock.com/2026/09/steve-wonder-to-celebrate-half-century.html"
+        ]
+      },
+      "slipknot": {
+        "artist": "Slipknot",
+        "genres": [
+          "Alternative Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/slipknot-p41591"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Alternative Metal": {
+            "url": "https://www.allmusic.com/artist/slipknot-p41591",
+            "note": "Independent artist/label biography supports Alternative Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2024/12/slipknot-accor-arena-paris-december.html"
+        ]
+      },
+      "nile-rodgers": {
+        "artist": "Nile Rodgers",
+        "genres": [
+          "Disco"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000411830"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Disco": {
+            "url": "https://www.allmusic.com/artist/mn0000411830",
+            "note": "Independent artist/label biography supports Disco as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html"
+        ]
+      },
+      "plini": {
+        "artist": "Plini",
+        "genres": [
+          "Instrumental Rock",
+          "Progressive Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0003449710"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Instrumental Rock": {
+            "url": "https://www.allmusic.com/artist/mn0003449710",
+            "note": "Independent artist/label biography supports Instrumental Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          },
+          "Progressive Metal": {
+            "url": "https://www.allmusic.com/artist/mn0003449710",
+            "note": "Independent artist/label biography supports Progressive Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/05/plini-le-trianon-paris-may-19th-2026.html"
+        ]
+      },
+      "snow-patrol": {
+        "artist": "Snow Patrol",
+        "genres": [
+          "Alternative Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/snow-patrol-mn0000038321/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Alternative Rock": {
+            "url": "https://www.allmusic.com/artist/snow-patrol-mn0000038321/biography",
+            "note": "Independent artist/label biography supports Alternative Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/01/snow-patrol-olympia-paris-january-30th.html"
+        ]
+      },
+      "kiss": {
+        "artist": "KISS",
+        "genres": [
+          "Heavy Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/p4692"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Heavy Metal": {
+            "url": "https://www.allmusic.com/artist/p4692",
+            "note": "Independent artist/label biography supports Heavy Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/10/kiss-reach-end-of-road-with-new.html",
+          "https://www.electriceyerock.com/2025/10/fridays-playlist-rip-space-ace.html",
+          "https://www.electriceyerock.com/2025/10/rip-ace-frehley.html",
+          "https://www.electriceyerock.com/2015/06/kiss-le-zenith-paris-june-16-2015.html"
+        ]
+      },
+      "ringo-starr": {
+        "artist": "Ringo Starr",
+        "genres": [
+          "Rock",
+          "Rock and Roll"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/p5522"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Rock": {
+            "url": "https://www.allmusic.com/artist/p5522",
+            "note": "Independent artist/label biography supports Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          },
+          "Rock and Roll": {
+            "url": "https://www.allmusic.com/artist/p5522",
+            "note": "Independent artist/label biography supports Rock and Roll as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/01/album-review-ringo-starr-look-up.html",
+          "https://www.electriceyerock.com/2020/11/fridays-playlist-awesome-beatles-cover.html",
+          "https://www.electriceyerock.com/2020/11/fridays-playlist-awesome-beatles-covers.html",
+          "https://www.electriceyerock.com/2020/10/fridays-playlist-awesome-beatles-covers.html"
+        ]
+      },
+      "patty-griffin": {
+        "artist": "Patty Griffin",
+        "genres": [
+          "Singer-Songwriter"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/patty-griffin-mn0000022348"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Singer-Songwriter": {
+            "url": "https://www.allmusic.com/artist/patty-griffin-mn0000022348",
+            "note": "Independent artist/label biography supports Singer-Songwriter as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2019/03/album-review-patty-griffin-patty-griffin.html"
+        ]
+      },
+      "dylan-leblanc": {
+        "artist": "Dylan Leblanc",
+        "genres": [
+          "Singer-Songwriter"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/dylan-leblanc-mn0002535147/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Singer-Songwriter": {
+            "url": "https://www.allmusic.com/artist/dylan-leblanc-mn0002535147/biography",
+            "note": "Independent artist/label biography supports Singer-Songwriter as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2022/06/dylan-leblanc-la-maroquinerie-paris.html"
+        ]
+      },
+      "tori-amos": {
+        "artist": "Tori Amos",
+        "genres": [
+          "Alternative Rock",
+          "Singer-Songwriter"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/p22040"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Alternative Rock": {
+            "url": "https://www.allmusic.com/artist/p22040",
+            "note": "Independent artist/label biography supports Alternative Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          },
+          "Singer-Songwriter": {
+            "url": "https://www.allmusic.com/artist/p22040",
+            "note": "Independent artist/label biography supports Singer-Songwriter as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/04/tori-amos-olympia-paris-april-28th-2026.html"
+        ]
+      },
+      "ambrose-akinmusire": {
+        "artist": "Ambrose Akinmusire",
+        "genres": [
+          "Avant-Garde Jazz"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/p988862"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Avant-Garde Jazz": {
+            "url": "https://www.allmusic.com/artist/p988862",
+            "note": "Independent artist/label biography supports Avant-Garde Jazz as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2015/02/ambrose-akinmusire-quintet-maison-des.html"
+        ]
+      },
+      "wu-tang-clan": {
+        "artist": "Wu-Tang Clan",
+        "genres": [
+          "East Coast Hip-Hop",
+          "Hardcore Hip-Hop"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000959876/"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "East Coast Hip-Hop": {
+            "url": "https://www.allmusic.com/artist/mn0000959876/",
+            "note": "Independent artist/label biography supports East Coast Hip-Hop as an established career style or substantial career period; not inferred from unrelated article labels."
+          },
+          "Hardcore Hip-Hop": {
+            "url": "https://www.allmusic.com/artist/mn0000959876/",
+            "note": "Independent artist/label biography supports Hardcore Hip-Hop as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/03/wu-tang-clan-accor-arena-paris-march.html",
+          "https://www.electriceyerock.com/2025/10/wu-tang-clan-to-play-paris-on-their.html",
+          "https://www.electriceyerock.com/2019/05/wu-tang-clan-accorhotels-arena-paris.html"
+        ]
+      },
+      "clap-your-hands-say-yeah": {
+        "artist": "Clap Your Hands Say Yeah",
+        "genres": [
+          "Indie Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000845918"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Indie Rock": {
+            "url": "https://www.allmusic.com/artist/mn0000845918",
+            "note": "Independent artist/label biography supports Indie Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/album-review-clap-your-hands-say-yeah.html"
+        ]
+      },
+      "jesse-sykes-the-sweet-hereafter": {
+        "artist": "Jesse Sykes & The Sweet Hereafter",
+        "genres": [
+          "Americana"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/jesse-sykes-mn0000847689"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Americana": {
+            "url": "https://www.allmusic.com/artist/jesse-sykes-mn0000847689",
+            "note": "Independent artist/label biography supports Americana as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2024/04/jesse-sykes-with-phil-wandscher-bill.html"
+        ]
+      },
+      "nas": {
+        "artist": "Nas",
+        "genres": [
+          "East Coast Hip-Hop"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/p44732/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "East Coast Hip-Hop": {
+            "url": "https://www.allmusic.com/artist/p44732/biography",
+            "note": "Independent artist/label biography supports East Coast Hip-Hop as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2024/11/nas-le-zenith-paris-november-7th-2024.html"
+        ]
+      },
+      "selwyn-birchwood": {
+        "artist": "Selwyn Birchwood",
+        "genres": [
+          "Electric Blues"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/selwyn-birchwood-mn0002794246"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Electric Blues": {
+            "url": "https://www.allmusic.com/artist/selwyn-birchwood-mn0002794246",
+            "note": "Independent artist/label biography supports Electric Blues as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "https://www.electriceyerock.com/2025/06/the-chicago-blues-festival-tour-2025.html"
+        ]
+      },
+      "taj-mahal": {
+        "artist": "Taj Mahal",
+        "genres": [
+          "Electric Blues"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/henry-st-clair-fredericks-mn0000790604"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Electric Blues": {
+            "url": "https://www.allmusic.com/artist/henry-st-clair-fredericks-mn0000790604",
+            "note": "Independent artist/label biography supports Electric Blues as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/05/album-review-taj-mahal-keb-mo-room-on.html"
+        ]
+      },
+      "staples-jr-singers": {
+        "artist": "Staples Jr. Singers",
+        "genres": [
+          "Gospel"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/staples-jr-singers-mn0003875260"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Gospel": {
+            "url": "https://www.allmusic.com/artist/staples-jr-singers-mn0003875260",
+            "note": "Independent artist/label biography supports Gospel as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2023/01/staples-jr-singers-la-maroquinerie.html"
+        ]
+      },
+      "dream-theater": {
+        "artist": "Dream Theater",
+        "genres": [
+          "Progressive Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/dream-theater-p17134"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Progressive Metal": {
+            "url": "https://www.allmusic.com/artist/dream-theater-p17134",
+            "note": "Independent artist/label biography supports Progressive Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/dream-theater-return-to-scene-of.html",
+          "https://www.electriceyerock.com/2025/02/album-review-dream-theater-parasomnia.html",
+          "https://www.electriceyerock.com/2019/03/album-review-dream-theater-distance.html"
+        ]
+      },
+      "lady-gaga": {
+        "artist": "Lady Gaga",
+        "genres": [
+          "Dance-Pop"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/lady-gaga-mn0000994823"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Dance-Pop": {
+            "url": "https://www.allmusic.com/artist/lady-gaga-mn0000994823",
+            "note": "Independent artist/label biography supports Dance-Pop as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/03/album-review-lady-gaga-mayhem.html"
+        ]
+      },
+      "rob-zombie": {
+        "artist": "Rob Zombie",
+        "genres": [
+          "Industrial Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000235169"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Industrial Metal": {
+            "url": "https://www.allmusic.com/artist/mn0000235169",
+            "note": "Independent artist/label biography supports Industrial Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/10/rob-zombie-announces-new-album-check.html",
+          "https://www.electriceyerock.com/2019/06/rob-zombie-bataclan-paris-june-19th-2019.html"
+        ]
+      },
+      "el-altar-del-holocausto": {
+        "artist": "El Altar Del Holocausto",
+        "genres": [
+          "Post-Rock"
+        ],
+        "evidence": [
+          "https://www.metal-archives.com/bands/El_Altar_del_Holocausto/3540590502"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Post-Rock": {
+            "url": "https://www.metal-archives.com/bands/El_Altar_del_Holocausto/3540590502",
+            "note": "Independent artist/label biography supports Post-Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/11/el-altar-del-holocausto-glazart-paris.html"
+        ]
+      },
+      "billie-eilish": {
+        "artist": "Billie Eilish",
+        "genres": [
+          "Pop",
+          "Alternative Pop"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/eilish-mn0003475903"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Pop": {
+            "url": "https://www.allmusic.com/artist/eilish-mn0003475903",
+            "note": "Independent artist/label biography supports Pop as an established career style or substantial career period; not inferred from unrelated article labels."
+          },
+          "Alternative Pop": {
+            "url": "https://www.allmusic.com/artist/eilish-mn0003475903",
+            "note": "Independent artist/label biography supports Alternative Pop as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2019/03/album-review-billie-eilish-when-we-fall.html"
+        ]
+      },
+      "rammstein": {
+        "artist": "Rammstein",
+        "genres": [
+          "Industrial Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/rammstein-mn0000333648"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Industrial Metal": {
+            "url": "https://www.allmusic.com/artist/rammstein-mn0000333648",
+            "note": "Independent artist/label biography supports Industrial Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2019/05/album-review-rammstein-rammstein.html"
+        ]
+      },
+      "between-the-buried-and-me": {
+        "artist": "Between The Buried And Me",
+        "genres": [
+          "Progressive Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/between-the-buried-and-me-p529701"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Progressive Metal": {
+            "url": "https://www.allmusic.com/artist/between-the-buried-and-me-p529701",
+            "note": "Independent artist/label biography supports Progressive Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2023/03/between-buried-and-me-alhambra-paris.html"
+        ]
+      },
+      "brandi-carlile": {
+        "artist": "Brandi Carlile",
+        "genres": [
+          "Singer-Songwriter"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/brandi-carlile-mn0000376793/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Singer-Songwriter": {
+            "url": "https://www.allmusic.com/artist/brandi-carlile-mn0000376793/biography",
+            "note": "Independent artist/label biography supports Singer-Songwriter as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/10/brandi-carlile-will-return-to-paris.html",
+          "https://www.electriceyerock.com/2025/07/brandi-carlile-le-trianon-paris-july.html",
+          "https://www.electriceyerock.com/2025/04/album-review-elton-john-brandi-carlile.html",
+          "https://www.electriceyerock.com/2025/02/brandi-carlile-announces-first-ever.html"
+        ]
+      },
+      "jethro-tull": {
+        "artist": "Jethro Tull",
+        "genres": [
+          "Folk Rock"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/jethro-tull-p4610/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Folk Rock": {
+            "url": "https://www.allmusic.com/artist/jethro-tull-p4610/biography",
+            "note": "Independent artist/label biography supports Folk Rock as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/04/jethro-tull-olympia-paris-april-26th.html",
+          "https://www.electriceyerock.com/2025/01/jethro-tull-unveils-24th-studio-album.html",
+          "https://www.electriceyerock.com/2022/11/jethro-tull-olympia-paris-november-17th.html"
+        ]
+      },
+      "jamiroquai": {
+        "artist": "Jamiroquai",
+        "genres": [
+          "Disco"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/jamiroquai-mn0000176358"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Disco": {
+            "url": "https://www.allmusic.com/artist/jamiroquai-mn0000176358",
+            "note": "Independent artist/label biography supports Disco as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/11/jamiroquai-return-to-paris-for-two.html"
+        ]
+      },
+      "dimmu-borgir": {
+        "artist": "Dimmu Borgir",
+        "genres": [
+          "Symphonic Black Metal"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/dimmu-borgir-p207278"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Symphonic Black Metal": {
+            "url": "https://www.allmusic.com/artist/dimmu-borgir-p207278",
+            "note": "Independent artist/label biography supports Symphonic Black Metal as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/11/dimmu-borgir-behemoth-and-dark-funeral.html"
+        ]
+      },
+      "carly-harvey": {
+        "artist": "Carly Harvey",
+        "genres": [
+          "Soul"
+        ],
+        "evidence": [
+          "https://www.levinemusic.org/about/people/faculty/carly-harvey/"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Soul": {
+            "url": "https://www.levinemusic.org/about/people/faculty/carly-harvey/",
+            "note": "Independent artist/label biography supports Soul as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "https://www.electriceyerock.com/2025/06/the-chicago-blues-festival-tour-2025.html"
+        ]
+      },
+      "lucinda-williams": {
+        "artist": "Lucinda Williams",
+        "genres": [
+          "Singer-Songwriter"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/lucinda-williams-mn0000837215/biography"
+        ],
+        "note": "Independent career-scope verification; stage 2.",
+        "genreEvidence": {
+          "Singer-Songwriter": {
+            "url": "https://www.allmusic.com/artist/lucinda-williams-mn0000837215/biography",
+            "note": "Independent artist/label biography supports Singer-Songwriter as an established career style or substantial career period; not inferred from unrelated article labels."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2025/06/lucinda-williams-le-trianon-paris-june.html"
+        ]
+      },
+      "mike": {
+        "artist": "MIKE",
+        "genres": [
+          "Hip-Hop",
+          "Alternative Hip-Hop"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mike-mn0003678202"
+        ],
+        "note": "Michael Bonema, confirmed by Earl Sweatshirt collaboration and Electric Eye bill; experimental/left-field hip-hop career. Explicit Rap skip respected.",
+        "genreEvidence": {
+          "Hip-Hop": {
+            "url": "https://www.allmusic.com/artist/mike-mn0003678202",
+            "note": "Michael Bonema, confirmed by Earl Sweatshirt collaboration and Electric Eye bill; experimental/left-field hip-hop career. Explicit Rap skip respected."
+          },
+          "Alternative Hip-Hop": {
+            "url": "https://www.allmusic.com/artist/mike-mn0003678202",
+            "note": "Michael Bonema, confirmed by Earl Sweatshirt collaboration and Electric Eye bill; experimental/left-field hip-hop career. Explicit Rap skip respected."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/12/hip-hop-rap-album-of-2026-earl.html",
+          "https://www.electriceyerock.com/2026/09/earl-sweatshirt-and-mike-elysee.html"
+        ]
+      },
+      "fontaines-d-c": {
+        "artist": "Fontaines D.C.",
+        "genres": [
+          "Post-Punk",
+          "Indie Rock"
+        ],
+        "evidence": [
+          "https://www.normanrecords.com/artist/46959-fontaines-d-c/about"
+        ],
+        "note": "Dublin indie/post-punk band; career-level classification; Post-Punk Revival not added.",
+        "genreEvidence": {
+          "Post-Punk": {
+            "url": "https://www.normanrecords.com/artist/46959-fontaines-d-c/about",
+            "note": "Dublin indie/post-punk band; career-level classification; Post-Punk Revival not added."
+          },
+          "Indie Rock": {
+            "url": "https://www.normanrecords.com/artist/46959-fontaines-d-c/about",
+            "note": "Dublin indie/post-punk band; career-level classification; Post-Punk Revival not added."
+          }
+        },
+        "articleUrls": [
+          "https://www.electriceyerock.com/2026/08/fontaines-dc-announce-new-album-listen.html"
+        ]
+      }
+    },
+    "nonMusicalArtists": {
+      "roger-dean": "Roger Dean"
+    },
+    "principalBills": {
+      "guns-n-roses": {
+        "artist": "Guns N' Roses",
+        "billings": [
+          "Guns N' Roses"
+        ],
+        "companions": [
+          "axl-rose",
+          "slash",
+          "duff-mckagan"
+        ],
+        "genres": [
+          "Classic Rock",
+          "Hard Rock",
+          "Rock"
+        ],
+        "evidence": [
+          "https://rockhall.com/inductees/guns-n-roses/",
+          "https://www.allmusic.com/artist/guns-n-roses-mn0000540883"
+        ]
+      },
+      "bruce-springsteen": {
+        "artist": "Bruce Springsteen",
+        "billings": [
+          "Bruce Springsteen and The E Street Band",
+          "Bruce Springsteen & The E Street Band"
+        ],
+        "companions": [
+          "the-e-street-band"
+        ],
+        "genres": [
+          "Rock",
+          "Heartland Rock",
+          "Rock and Roll"
+        ],
+        "evidence": [
+          "https://www.allmusic.com/artist/mn0000530745",
+          "https://brucespringsteen.net/band/bruce-springsteen/"
+        ]
+      }
+    },
+    "articleOnly": {}
   }
 }

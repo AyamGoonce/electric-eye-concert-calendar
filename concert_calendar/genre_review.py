@@ -30,7 +30,15 @@ def unique_content_identities(content_index):
 
 def reviewed_rules(content_index, taxonomy):
     known = {row["name"] for row in taxonomy["genres"]}
-    by_slug = load_review()["artists"]
+    data = load_review()
+    by_slug = {slug: {**row, "keep": list(row["keep"]), "remove": list(row["remove"])}
+               for slug, row in data["artists"].items()}
+    for slug, row in data.get("stage2", {}).get("artists", {}).items():
+        target = by_slug.setdefault(slug, {"artist": row["artist"], "keep": [], "remove": []})
+        if normalize_artist(target["artist"]) != normalize_artist(row["artist"]):
+            raise ValueError(f"Stage 2 identity conflicts with prior owner review: {slug}")
+        for action in ("keep", "remove"):
+            target[action] = sorted(set(target[action]) | set(row[action]))
     rules = {}
     for key, (slug, record) in unique_content_identities(content_index).items():
         if slug not in by_slug:
@@ -89,13 +97,48 @@ def approved_historical_label(continuity, slug, article_url, raw):
 
 def reviewed_corrections(content_index, taxonomy):
     known = {row["name"] for row in taxonomy["genres"]}
-    corrections = load_review().get("evidenceBackedCorrections", {})
+    data = load_review()
+    corrections = data.get("evidenceBackedCorrections", {})
+    stage2 = data.get("stage2", {}).get("evidenceBackedCorrections", {})
     by_key = {}
     for key, (slug, record) in unique_content_identities(content_index).items():
         row = corrections.get(slug)
+        additional = stage2.get(slug)
+        # Bind newly reviewed facts to surviving editorial subject evidence, not
+        # merely identical spelling or a recycled canonical slug.
+        if additional and set(additional.get("articleUrls", [])) & set((record.get("identity") or {}).get("articleUrls", [])):
+            if row:
+                if normalize_artist(row["artist"]) != normalize_artist(additional["artist"]):
+                    raise ValueError(f"Stage 2 evidence identity conflict: {slug}")
+                row = {**row, **additional,
+                       "genres": sorted(set(row["genres"]) | set(additional["genres"])),
+                       "evidence": list(dict.fromkeys(row["evidence"] + additional["evidence"])),
+                       "note": row.get("note", "") + " " + additional.get("note", "")}
+            else:
+                row = additional
         if not row:
             continue
         if normalize_artist(row["artist"]) != key or set(row["genres"]) - known or not row["evidence"]:
             raise ValueError(f"Invalid evidence-backed correction: {slug}")
         by_key[key] = row
     return by_key
+
+def principal_bill_matches(slug, record, article, associated_slugs, other_labels, registry):
+    """Match an explicitly reviewed principal billing, not a title substring.
+
+    Only concert reviews, the complete billing before @, the canonical identity,
+    and an approved set of other credited identities qualify. The caller must
+    additionally require independent repeated article evidence for each genre.
+    """
+    rule = registry.get(slug)
+    if not rule or normalize_artist(rule["artist"]) != normalize_artist(record.get("n") or ""):
+        return False
+    if article.get("y") != "concert_review" or " @ " not in (article.get("t") or ""):
+        return False
+    billing = normalize_artist(article["t"].split(" @ ", 1)[0])
+    if billing not in {normalize_artist(name) for name in rule["billings"]}:
+        return False
+    if slug not in associated_slugs or len(associated_slugs) < 2:
+        return False
+    approved = set(rule["companions"])
+    return (associated_slugs - {slug}) <= approved and other_labels <= approved

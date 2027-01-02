@@ -30,7 +30,7 @@ from concert_calendar.genres import (
 from concert_calendar.genre_review import (
     load_review, reviewed_rules, reviewed_corrections, unique_content_identities, verified_anchors,
     historical_genres, other_artist_labels, approved_historical_label,
-    CONTINUITY_PATH, EDITORIAL_CONTINUITY_PATH,
+    CONTINUITY_PATH, EDITORIAL_CONTINUITY_PATH, principal_bill_matches,
 )
 
 
@@ -206,7 +206,12 @@ def build_genre_index(
     taxonomy = load_genre_taxonomy()
     rules = reviewed_rules(content_index, taxonomy)
     corrections = reviewed_corrections(content_index, taxonomy)
-    historical_heavy = load_review().get("historicalHeavyMetal", {})
+    review_data = load_review()
+    historical_heavy = review_data.get("historicalHeavyMetal", {})
+    stage2 = review_data.get("stage2", {})
+    principal_bills = stage2.get("principalBills", {})
+    non_musical = {key for key, (slug, record) in unique_content_identities(content_index).items()
+                   if normalize_artist(stage2.get("nonMusicalArtists", {}).get(slug, "")) == key}
     continuity = load_review(CONTINUITY_PATH)
     editorial_continuity = load_review(EDITORIAL_CONTINUITY_PATH)
     canonical_entries = unique_content_identities(content_index)
@@ -227,6 +232,7 @@ def build_genre_index(
         genres[name] = {
             "name": name,
             "parent": record.get("parent"),
+            "aliases": record.get("aliases", []),
             "artists": set(),
             "directArtists": set(),
         }
@@ -259,6 +265,8 @@ def build_genre_index(
         key = normalize_artist(artist)
         # Exact slug-specific rules are only projected to name-keyed legacy
         # sources if that name resolves to one canonical content identity.
+        if key in non_musical:
+            return set()
         return direct_genres - excluded_genres_by_identity.get(key, set()) - rules.get(key, {}).get("remove", set())
 
     def record_sources(
@@ -381,11 +389,12 @@ def build_genre_index(
         # relying on article["a"], because historical articles may not carry
         # the reverse association.
         article_artist_counts: dict[int, int] = {}
+        reverse_subjects: dict[int, set[str]] = {}
 
-        for associated_artist in content_artists.values():
+        for associated_slug, associated_artist in content_artists.items():
             seen_article_ids = set()
-
             performance_only = set(associated_artist.get("ra") or [])
+
             for article_id in associated_artist.get("ar") or []:
                 if not isinstance(article_id, int) or article_id in performance_only:
                     continue
@@ -395,6 +404,7 @@ def build_genre_index(
                     continue
 
                 seen_article_ids.add(article_id)
+                reverse_subjects.setdefault(article_id, set()).add(associated_slug)
                 article_artist_counts[article_id] = (
                     article_artist_counts.get(article_id, 0) + 1
                 )
@@ -427,6 +437,7 @@ def build_genre_index(
             identity = artist_record.get("identity") or {}
             identity_genres = set()
             article_genres = set()
+            principal_evidence = {}
             for raw in identity.get("genres") or []:
                 canonical = canonicalize_genre_term(raw, taxonomy)
                 if canonical:
@@ -473,8 +484,12 @@ def build_genre_index(
                             for name in title_names if name)
                 )
 
-                if artist_specific:
-                    others = other_artist_labels(article, slug, label_to_slugs, genre_terms)
+                others = other_artist_labels(article, slug, label_to_slugs, genre_terms)
+                principal_specific = principal_bill_matches(
+                    slug, artist_record, article,
+                    reverse_subjects.get(article_id, set()) | set(article.get("a") or []),
+                    others, principal_bills)
+                if artist_specific or principal_specific:
                     url = _canonical_electric_eye_article_url(article.get("u")) or article.get("u")
                     for raw in article.get("l") or []:
                         # Preserve the canonical-name fragment safeguard.
@@ -493,6 +508,11 @@ def build_genre_index(
                                 review_queue.append({"slug": slug, "article": url, "raw": raw, "reason": "ambiguous_genre_label"})
                             continue
                         old_scoped = approved_historical_label(editorial_continuity, slug, url, raw)
+                        if principal_specific:
+                            if canonical in principal_bills[slug]["genres"] and url:
+                                principal_evidence.setdefault(canonical, {})[url] = {
+                                    "raw": raw, "article": url, "scope": "reviewed_principal_subject"}
+                            continue
                         if others and not old_scoped:
                             review_queue.append({"slug": slug, "article": url, "raw": raw,
                                                  "otherArtistSlugs": sorted(others), "reason": "flat_multi_artist_label"})
@@ -509,6 +529,11 @@ def build_genre_index(
                 # genres without identifying which genre belongs to which
                 # artist.
                 continue
+
+            for genre, evidence in principal_evidence.items():
+                if len(evidence) >= 2:
+                    article_genres.add(genre)
+                    raw_article_evidence.setdefault(slug, {}).setdefault(genre, []).extend(evidence.values())
 
             identity_genres = filter_reviewed_exclusions(artist, identity_genres)
             article_genres = filter_reviewed_exclusions(artist, article_genres)
@@ -581,14 +606,17 @@ def build_genre_index(
 
     for key, (slug, record) in sorted(canonical_entries.items()):
         artist = record["n"]
-        if _genre_only_identity(artist) or key in excluded_content_subjects:
+        if _genre_only_identity(artist) or key in excluded_content_subjects or key in non_musical:
             continue
         if key in artist_genres and not artist_genres[key]:
             artist_genres.pop(key, None)
         existing = artist_genres.get(key, set())
         if not existing or key in corrections:
             migrated = historical_genres(slug, record, continuity)
-            for genre, sources in migrated.items():
+            for raw_genre, sources in migrated.items():
+                genre = canonicalize_genre_term(raw_genre, taxonomy)
+                if not genre:
+                    continue
                 if apply_external(artist, key, slug, {genre}, "audited_historical_provider"):
                     external_evidence_by_slug.setdefault(slug, {})[genre] = {
                         "status": "historical_audit_continuity",
@@ -761,6 +789,7 @@ def build_genre_index(
         output_genres.append({
             "name": name,
             "parent": record["parent"],
+            "aliases": record["aliases"],
             "artistCount": len(public_artists),
             "directArtistCount": len(public_direct_artists),
             "artists": sorted(
@@ -887,6 +916,7 @@ def build_genre_index(
     return {
         "version": 1,
         "browseGenreGroups": build_browse_genre_groups(taxonomy),
+        "retiredGenreSlugs": taxonomy.get("retiredGenreSlugs", {}),
         "reviewGenres": review_genres,
         "reviewArticleGenres": build_review_article_genres(content_index or {}, taxonomy),
         "source": "concert_calendar/genre_mappings.json",
