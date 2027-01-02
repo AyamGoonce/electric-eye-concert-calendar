@@ -1,0 +1,9338 @@
+{
+  "baseline": "6e85f7a894927b9d9fe16c23a963a23c136f80cf",
+  "status": "review_only",
+  "publishedTaxonomy": [
+    {
+      "name": "Acid Jazz",
+      "parent": "Jazz",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "African Soul",
+      "parent": "Soul",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Afro Trap",
+      "parent": "Hip-Hop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Afrobeat",
+      "parent": "World",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Alt-Country",
+      "parent": "Country",
+      "artistCount": 17,
+      "directArtistCount": 17
+    },
+    {
+      "name": "Alternative Folk",
+      "parent": "Folk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Alternative Hip-Hop",
+      "parent": "Hip-Hop",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Alternative Metal",
+      "parent": "Metal",
+      "artistCount": 15,
+      "directArtistCount": 15
+    },
+    {
+      "name": "Alternative Pop",
+      "parent": "Pop",
+      "artistCount": 7,
+      "directArtistCount": 7
+    },
+    {
+      "name": "Alternative R&B",
+      "parent": "R&B",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Alternative Rock",
+      "parent": "Rock",
+      "artistCount": 155,
+      "directArtistCount": 155
+    },
+    {
+      "name": "Ambient",
+      "parent": "Electronic",
+      "artistCount": 14,
+      "directArtistCount": 14
+    },
+    {
+      "name": "Americana",
+      "parent": null,
+      "artistCount": 49,
+      "directArtistCount": 49
+    },
+    {
+      "name": "AOR",
+      "parent": "Rock",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Art Pop",
+      "parent": "Pop",
+      "artistCount": 8,
+      "directArtistCount": 8
+    },
+    {
+      "name": "Art Punk",
+      "parent": "Punk",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Art Rock",
+      "parent": "Rock",
+      "artistCount": 21,
+      "directArtistCount": 21
+    },
+    {
+      "name": "Atmospheric Black Metal",
+      "parent": "Black Metal",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Avant-Garage",
+      "parent": "Rock",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Avant-Garde",
+      "parent": null,
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Avant-Garde Metal",
+      "parent": "Metal",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Balearic",
+      "parent": "Electronic",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Baroque Pop",
+      "parent": "Pop",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Bass Music",
+      "parent": "Electronic",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Bebop",
+      "parent": "Jazz",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Bedroom Pop",
+      "parent": "Pop",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Big Beat",
+      "parent": "Electronic",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Black Metal",
+      "parent": "Metal",
+      "artistCount": 33,
+      "directArtistCount": 32
+    },
+    {
+      "name": "Blackened Death Metal",
+      "parent": "Death Metal",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Blackgaze",
+      "parent": "Black Metal",
+      "artistCount": 6,
+      "directArtistCount": 6
+    },
+    {
+      "name": "Bluegrass",
+      "parent": "Country",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Blues",
+      "parent": null,
+      "artistCount": 66,
+      "directArtistCount": 65
+    },
+    {
+      "name": "Blues Rock",
+      "parent": "Rock",
+      "artistCount": 71,
+      "directArtistCount": 71
+    },
+    {
+      "name": "Boom Bap",
+      "parent": "Hip-Hop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Bossa Nova",
+      "parent": "World",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Breakbeat",
+      "parent": "Electronic",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Britpop",
+      "parent": "Rock",
+      "artistCount": 9,
+      "directArtistCount": 9
+    },
+    {
+      "name": "Broken Beat",
+      "parent": "Electronic",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Brutal Death Metal",
+      "parent": "Death Metal",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Celtic",
+      "parent": "World",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Chamber Pop",
+      "parent": "Pop",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Chanson Alternative",
+      "parent": "Chanson Française",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Chanson Française",
+      "parent": null,
+      "artistCount": 103,
+      "directArtistCount": 103
+    },
+    {
+      "name": "Chillwave",
+      "parent": "Electronic",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Chinese Pop",
+      "parent": "Pop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Classic Rock",
+      "parent": "Rock",
+      "artistCount": 28,
+      "directArtistCount": 28
+    },
+    {
+      "name": "Classical",
+      "parent": null,
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Cloud Rap",
+      "parent": "Hip-Hop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Coldwave",
+      "parent": "Electronic",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Comedy / Spoken Word",
+      "parent": null,
+      "artistCount": 9,
+      "directArtistCount": 8
+    },
+    {
+      "name": "Comedy Rock",
+      "parent": "Rock",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Conscious Hip-Hop",
+      "parent": "Hip-Hop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Contemporary Folk",
+      "parent": "Folk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Contemporary Jazz",
+      "parent": "Jazz",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Contemporary R&B",
+      "parent": "R&B",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Cool Jazz",
+      "parent": "Jazz",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Country",
+      "parent": null,
+      "artistCount": 78,
+      "directArtistCount": 74
+    },
+    {
+      "name": "Crossover Thrash",
+      "parent": "Thrash Metal",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Crust Punk",
+      "parent": "Punk",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Cumbia",
+      "parent": "World",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Dance-Pop",
+      "parent": "Pop",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Dance-Punk",
+      "parent": "Punk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Dance-Rock",
+      "parent": "Rock",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Dancehall",
+      "parent": "Reggae / Dub / Ska",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Dark Cabaret",
+      "parent": null,
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Dark Folk",
+      "parent": "Folk",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Darkwave",
+      "parent": "Electronic",
+      "artistCount": 8,
+      "directArtistCount": 8
+    },
+    {
+      "name": "Death Metal",
+      "parent": "Metal",
+      "artistCount": 58,
+      "directArtistCount": 53
+    },
+    {
+      "name": "Death-Doom Metal",
+      "parent": "Metal",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Deathcore",
+      "parent": "Metal",
+      "artistCount": 11,
+      "directArtistCount": 11
+    },
+    {
+      "name": "Deathgrind",
+      "parent": "Grindcore",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Deep House",
+      "parent": "House",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Desert Blues",
+      "parent": "Blues",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Desert Rock",
+      "parent": "Rock",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Disco",
+      "parent": null,
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Djent",
+      "parent": "Metal",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Doom Metal",
+      "parent": "Metal",
+      "artistCount": 25,
+      "directArtistCount": 25
+    },
+    {
+      "name": "Downtempo",
+      "parent": "Electronic",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Dream Pop",
+      "parent": "Pop",
+      "artistCount": 10,
+      "directArtistCount": 10
+    },
+    {
+      "name": "Drone Metal",
+      "parent": "Metal",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Drum and Bass",
+      "parent": "Electronic",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Dub",
+      "parent": "Reggae / Dub / Ska",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Dubstep",
+      "parent": "Electronic",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "East Coast Hip-Hop",
+      "parent": "Hip-Hop",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "EBM",
+      "parent": "Electronic",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Egg Punk",
+      "parent": "Punk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Electric Blues",
+      "parent": "Blues",
+      "artistCount": 7,
+      "directArtistCount": 7
+    },
+    {
+      "name": "Electro",
+      "parent": "Electronic",
+      "artistCount": 9,
+      "directArtistCount": 9
+    },
+    {
+      "name": "Electro-Soul",
+      "parent": "Soul",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Electronic",
+      "parent": null,
+      "artistCount": 238,
+      "directArtistCount": 211
+    },
+    {
+      "name": "Electronic Rock",
+      "parent": "Rock",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Electropop",
+      "parent": "Pop",
+      "artistCount": 7,
+      "directArtistCount": 7
+    },
+    {
+      "name": "Emo",
+      "parent": "Punk",
+      "artistCount": 12,
+      "directArtistCount": 12
+    },
+    {
+      "name": "Emo Pop",
+      "parent": "Pop",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Emo Rap",
+      "parent": "Hip-Hop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Europop",
+      "parent": "Pop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Experimental",
+      "parent": null,
+      "artistCount": 17,
+      "directArtistCount": 17
+    },
+    {
+      "name": "Experimental Rock",
+      "parent": "Rock",
+      "artistCount": 11,
+      "directArtistCount": 11
+    },
+    {
+      "name": "Film Score",
+      "parent": "Soundtrack",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Folk",
+      "parent": null,
+      "artistCount": 81,
+      "directArtistCount": 68
+    },
+    {
+      "name": "Folk Metal",
+      "parent": "Metal",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Folk Pop",
+      "parent": "Pop",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Folk Punk",
+      "parent": "Punk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Folk Rock",
+      "parent": "Rock",
+      "artistCount": 7,
+      "directArtistCount": 7
+    },
+    {
+      "name": "Freak Folk",
+      "parent": "Folk",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Free Jazz",
+      "parent": "Jazz",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "French Hip-Hop",
+      "parent": "Hip-Hop",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Funk",
+      "parent": "R&B / Soul / Funk",
+      "artistCount": 40,
+      "directArtistCount": 40
+    },
+    {
+      "name": "Funk Rock",
+      "parent": "Rock",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Funktronica",
+      "parent": "Funk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Gangsta Rap",
+      "parent": "Hip-Hop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Garage Punk",
+      "parent": "Punk",
+      "artistCount": 7,
+      "directArtistCount": 7
+    },
+    {
+      "name": "Garage Rock",
+      "parent": "Rock",
+      "artistCount": 29,
+      "directArtistCount": 29
+    },
+    {
+      "name": "Glam Metal",
+      "parent": "Metal",
+      "artistCount": 13,
+      "directArtistCount": 13
+    },
+    {
+      "name": "Glam Rock",
+      "parent": "Rock",
+      "artistCount": 16,
+      "directArtistCount": 16
+    },
+    {
+      "name": "Glitch",
+      "parent": "Electronic",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Gospel",
+      "parent": "R&B / Soul / Funk",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Gothic Country",
+      "parent": "Country",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Gothic Metal",
+      "parent": "Metal",
+      "artistCount": 7,
+      "directArtistCount": 7
+    },
+    {
+      "name": "Gothic Rock",
+      "parent": "Rock",
+      "artistCount": 21,
+      "directArtistCount": 21
+    },
+    {
+      "name": "Grindcore",
+      "parent": "Metal",
+      "artistCount": 10,
+      "directArtistCount": 9
+    },
+    {
+      "name": "Groove Metal",
+      "parent": "Metal",
+      "artistCount": 11,
+      "directArtistCount": 11
+    },
+    {
+      "name": "Grunge",
+      "parent": "Rock",
+      "artistCount": 11,
+      "directArtistCount": 11
+    },
+    {
+      "name": "Gwoka",
+      "parent": "World",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Gypsy Jazz",
+      "parent": "Jazz",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Gypsy Punk",
+      "parent": "Punk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Hard Bop",
+      "parent": "Jazz",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Hard Rock",
+      "parent": "Rock",
+      "artistCount": 126,
+      "directArtistCount": 126
+    },
+    {
+      "name": "Hardcore Hip-Hop",
+      "parent": "Hip-Hop",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Hardcore Punk",
+      "parent": "Punk",
+      "artistCount": 28,
+      "directArtistCount": 28
+    },
+    {
+      "name": "Hardwave",
+      "parent": "Electronic",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Heartland Rock",
+      "parent": "Rock",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Heavy Metal",
+      "parent": "Metal",
+      "artistCount": 80,
+      "directArtistCount": 80
+    },
+    {
+      "name": "Hip-Hop",
+      "parent": null,
+      "artistCount": 169,
+      "directArtistCount": 162
+    },
+    {
+      "name": "House",
+      "parent": "Electronic",
+      "artistCount": 9,
+      "directArtistCount": 6
+    },
+    {
+      "name": "Hyperpop",
+      "parent": "Pop",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "IDM",
+      "parent": "Electronic",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Indie Folk",
+      "parent": "Folk",
+      "artistCount": 10,
+      "directArtistCount": 10
+    },
+    {
+      "name": "Indie Pop",
+      "parent": "Pop",
+      "artistCount": 18,
+      "directArtistCount": 18
+    },
+    {
+      "name": "Indie Rock",
+      "parent": "Rock",
+      "artistCount": 65,
+      "directArtistCount": 65
+    },
+    {
+      "name": "Indietronica",
+      "parent": "Electronic",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Industrial",
+      "parent": "Electronic",
+      "artistCount": 8,
+      "directArtistCount": 8
+    },
+    {
+      "name": "Industrial Metal",
+      "parent": "Metal",
+      "artistCount": 6,
+      "directArtistCount": 6
+    },
+    {
+      "name": "Industrial Rock",
+      "parent": "Rock",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Instrumental Hip-Hop",
+      "parent": "Hip-Hop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Instrumental Rock",
+      "parent": "Rock",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Italian Pop",
+      "parent": "Pop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Italo Disco",
+      "parent": "Electronic",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "J-Pop",
+      "parent": "Pop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Jam Band",
+      "parent": "Rock",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Japanese Rock",
+      "parent": "Rock",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Jazz",
+      "parent": null,
+      "artistCount": 79,
+      "directArtistCount": 67
+    },
+    {
+      "name": "Jazz Fusion",
+      "parent": "Jazz",
+      "artistCount": 31,
+      "directArtistCount": 31
+    },
+    {
+      "name": "Jazz Pop",
+      "parent": "Jazz",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Jazz Rap",
+      "parent": "Hip-Hop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Jazz-Funk",
+      "parent": "Jazz",
+      "artistCount": 6,
+      "directArtistCount": 6
+    },
+    {
+      "name": "K-Pop",
+      "parent": "Pop",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Krautrock",
+      "parent": "Rock",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Latin",
+      "parent": "World",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Latin Soul",
+      "parent": "Soul",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Lo-Fi",
+      "parent": null,
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Lo-Fi Folk",
+      "parent": "Folk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Mantra Rock",
+      "parent": "Rock",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Math Rock",
+      "parent": "Rock",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Mathcore",
+      "parent": "Metalcore",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Melodic Black Metal",
+      "parent": "Black Metal",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Melodic Death Metal",
+      "parent": "Death Metal",
+      "artistCount": 12,
+      "directArtistCount": 12
+    },
+    {
+      "name": "Melodic Metalcore",
+      "parent": "Metalcore",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Metal",
+      "parent": null,
+      "artistCount": 291,
+      "directArtistCount": 265
+    },
+    {
+      "name": "Metalcore",
+      "parent": "Metal",
+      "artistCount": 41,
+      "directArtistCount": 39
+    },
+    {
+      "name": "Modal Jazz",
+      "parent": "Jazz",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Música Popular Brasileira",
+      "parent": "World",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Neo-Prog",
+      "parent": "Rock",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Neo-Soul",
+      "parent": "R&B / Soul / Funk",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Neofolk",
+      "parent": "Folk",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "New Age",
+      "parent": null,
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "New Wave",
+      "parent": null,
+      "artistCount": 28,
+      "directArtistCount": 28
+    },
+    {
+      "name": "New York Hardcore",
+      "parent": "Hardcore Punk",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Noise Rock",
+      "parent": "Rock",
+      "artistCount": 10,
+      "directArtistCount": 10
+    },
+    {
+      "name": "Nu Metal",
+      "parent": "Metal",
+      "artistCount": 13,
+      "directArtistCount": 13
+    },
+    {
+      "name": "Nu-Jazz",
+      "parent": "Jazz",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Nu-Metalcore",
+      "parent": "Metalcore",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "NWOBHM",
+      "parent": "Heavy Metal",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Old-Time Music",
+      "parent": "Folk",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Outlaw Country",
+      "parent": "Country",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "P-Funk",
+      "parent": "Funk",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Pagan Folk",
+      "parent": "Folk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Pop",
+      "parent": null,
+      "artistCount": 417,
+      "directArtistCount": 369
+    },
+    {
+      "name": "Pop Punk",
+      "parent": "Punk",
+      "artistCount": 10,
+      "directArtistCount": 10
+    },
+    {
+      "name": "Pop Rap",
+      "parent": "Hip-Hop",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Pop Rock",
+      "parent": "Pop",
+      "artistCount": 38,
+      "directArtistCount": 38
+    },
+    {
+      "name": "Post-Bop",
+      "parent": "Jazz",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Post-Hardcore",
+      "parent": "Punk",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Post-Metal",
+      "parent": "Metal",
+      "artistCount": 11,
+      "directArtistCount": 11
+    },
+    {
+      "name": "Post-Metalcore",
+      "parent": "Metalcore",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Post-Punk",
+      "parent": "Punk",
+      "artistCount": 38,
+      "directArtistCount": 38
+    },
+    {
+      "name": "Post-Rock",
+      "parent": "Rock",
+      "artistCount": 12,
+      "directArtistCount": 12
+    },
+    {
+      "name": "Power Metal",
+      "parent": "Metal",
+      "artistCount": 8,
+      "directArtistCount": 8
+    },
+    {
+      "name": "Power Pop",
+      "parent": "Pop",
+      "artistCount": 9,
+      "directArtistCount": 9
+    },
+    {
+      "name": "Power Violence",
+      "parent": "Punk",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Progressive Death Metal",
+      "parent": "Death Metal",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Progressive House",
+      "parent": "House",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Progressive Metal",
+      "parent": "Metal",
+      "artistCount": 23,
+      "directArtistCount": 23
+    },
+    {
+      "name": "Progressive Metalcore",
+      "parent": "Metalcore",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Progressive Rock",
+      "parent": "Rock",
+      "artistCount": 49,
+      "directArtistCount": 49
+    },
+    {
+      "name": "Psychedelic Folk",
+      "parent": "Folk",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Psychedelic Pop",
+      "parent": "Pop",
+      "artistCount": 6,
+      "directArtistCount": 6
+    },
+    {
+      "name": "Psychedelic Rock",
+      "parent": "Rock",
+      "artistCount": 38,
+      "directArtistCount": 38
+    },
+    {
+      "name": "Psychedelic Soul",
+      "parent": "Soul",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Psytrance",
+      "parent": "Electronic",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Puirt à Beul",
+      "parent": "World",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Punk",
+      "parent": null,
+      "artistCount": 154,
+      "directArtistCount": 105
+    },
+    {
+      "name": "Punk Rock",
+      "parent": "Punk",
+      "artistCount": 81,
+      "directArtistCount": 81
+    },
+    {
+      "name": "Punkabilly",
+      "parent": "Punk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "R&B",
+      "parent": "R&B / Soul / Funk",
+      "artistCount": 15,
+      "directArtistCount": 11
+    },
+    {
+      "name": "R&B / Soul / Funk",
+      "parent": null,
+      "artistCount": 187,
+      "directArtistCount": 159
+    },
+    {
+      "name": "Rap",
+      "parent": "Hip-Hop",
+      "artistCount": 21,
+      "directArtistCount": 21
+    },
+    {
+      "name": "Rap Metal",
+      "parent": "Metal",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Reggae",
+      "parent": "Reggae / Dub / Ska",
+      "artistCount": 6,
+      "directArtistCount": 6
+    },
+    {
+      "name": "Reggae / Dub / Ska",
+      "parent": null,
+      "artistCount": 44,
+      "directArtistCount": 35
+    },
+    {
+      "name": "Reggaeton",
+      "parent": "World",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Riot Grrrl",
+      "parent": "Punk",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Rock",
+      "parent": null,
+      "artistCount": 623,
+      "directArtistCount": 509
+    },
+    {
+      "name": "Rock and Roll",
+      "parent": "Rock",
+      "artistCount": 19,
+      "directArtistCount": 19
+    },
+    {
+      "name": "Rockabilly",
+      "parent": "Rock",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Rocksteady",
+      "parent": "Reggae / Dub / Ska",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Roots Rock",
+      "parent": "Rock",
+      "artistCount": 8,
+      "directArtistCount": 8
+    },
+    {
+      "name": "Shoegaze",
+      "parent": "Rock",
+      "artistCount": 13,
+      "directArtistCount": 13
+    },
+    {
+      "name": "Singer-Songwriter",
+      "parent": null,
+      "artistCount": 21,
+      "directArtistCount": 21
+    },
+    {
+      "name": "Ska",
+      "parent": "Reggae / Dub / Ska",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Ska Punk",
+      "parent": "Punk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Skate Punk",
+      "parent": "Punk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Skramz",
+      "parent": "Punk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Sludge Metal",
+      "parent": "Metal",
+      "artistCount": 15,
+      "directArtistCount": 15
+    },
+    {
+      "name": "Soft Rock",
+      "parent": "Rock",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Sophisti-Pop",
+      "parent": "Pop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Soul",
+      "parent": "R&B / Soul / Funk",
+      "artistCount": 73,
+      "directArtistCount": 71
+    },
+    {
+      "name": "Soundtrack",
+      "parent": null,
+      "artistCount": 5,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Southern Hip-Hop",
+      "parent": "Hip-Hop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Southern Rock",
+      "parent": "Rock",
+      "artistCount": 18,
+      "directArtistCount": 18
+    },
+    {
+      "name": "Southern Soul",
+      "parent": "Soul",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Space Rock",
+      "parent": "Rock",
+      "artistCount": 5,
+      "directArtistCount": 5
+    },
+    {
+      "name": "Speed Metal",
+      "parent": "Metal",
+      "artistCount": 7,
+      "directArtistCount": 7
+    },
+    {
+      "name": "Spoken Word",
+      "parent": "Comedy / Spoken Word",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Stoner Metal",
+      "parent": "Metal",
+      "artistCount": 14,
+      "directArtistCount": 14
+    },
+    {
+      "name": "Stoner Rock",
+      "parent": "Rock",
+      "artistCount": 22,
+      "directArtistCount": 22
+    },
+    {
+      "name": "Street Punk",
+      "parent": "Punk Rock",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Surf Rock",
+      "parent": "Rock",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Swamp Rock",
+      "parent": "Roots Rock",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Symphonic Black Metal",
+      "parent": "Black Metal",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Symphonic Death Metal",
+      "parent": "Death Metal",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Symphonic Deathcore",
+      "parent": "Deathcore",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Symphonic Metal",
+      "parent": "Metal",
+      "artistCount": 12,
+      "directArtistCount": 12
+    },
+    {
+      "name": "Symphonic Pop",
+      "parent": "Pop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Symphonic Rock",
+      "parent": "Rock",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Synth Funk",
+      "parent": "Funk",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Synth Punk",
+      "parent": "Punk",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Synth-Pop",
+      "parent": "Pop",
+      "artistCount": 16,
+      "directArtistCount": 16
+    },
+    {
+      "name": "Technical Death Metal",
+      "parent": "Death Metal",
+      "artistCount": 7,
+      "directArtistCount": 7
+    },
+    {
+      "name": "Technical Thrash Metal",
+      "parent": "Thrash Metal",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Techno",
+      "parent": "Electronic",
+      "artistCount": 10,
+      "directArtistCount": 10
+    },
+    {
+      "name": "Thrash Metal",
+      "parent": "Metal",
+      "artistCount": 28,
+      "directArtistCount": 26
+    },
+    {
+      "name": "Traditional Folk",
+      "parent": "Folk",
+      "artistCount": 4,
+      "directArtistCount": 4
+    },
+    {
+      "name": "Traditional Heavy Metal",
+      "parent": "Heavy Metal",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Trance",
+      "parent": "Electronic",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Trap",
+      "parent": "Hip-Hop",
+      "artistCount": 3,
+      "directArtistCount": 3
+    },
+    {
+      "name": "Trip Hop",
+      "parent": "Electronic",
+      "artistCount": 7,
+      "directArtistCount": 7
+    },
+    {
+      "name": "UK Rap",
+      "parent": "Hip-Hop",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Underground Hip-Hop",
+      "parent": "Hip-Hop",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Vaporjazz",
+      "parent": "Jazz",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Vaporwave",
+      "parent": "Electronic",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "Vocal Jazz",
+      "parent": "Jazz",
+      "artistCount": 2,
+      "directArtistCount": 2
+    },
+    {
+      "name": "Wassoulou Music",
+      "parent": "World",
+      "artistCount": 1,
+      "directArtistCount": 1
+    },
+    {
+      "name": "World",
+      "parent": null,
+      "artistCount": 19,
+      "directArtistCount": 12
+    }
+  ],
+  "browseGroups": {
+    "Rock": [
+      "Alternative Rock",
+      "AOR",
+      "Art Rock",
+      "Avant-Garage",
+      "Blackgaze",
+      "Blues Rock",
+      "Britpop",
+      "Classic Rock",
+      "Comedy Rock",
+      "Country Rock",
+      "Dance-Rock",
+      "Desert Rock",
+      "Electronic Rock",
+      "Experimental Rock",
+      "Folk Punk",
+      "Folk Rock",
+      "Funk Rock",
+      "Garage Rock",
+      "Glam Rock",
+      "Gothic Rock",
+      "Grunge",
+      "Hard Rock",
+      "Heartland Rock",
+      "Indie Rock",
+      "Industrial Rock",
+      "Instrumental Rock",
+      "Jam Band",
+      "Japanese Rock",
+      "Krautrock",
+      "Mantra Rock",
+      "Math Rock",
+      "Neo-Prog",
+      "New Wave",
+      "Noise Rock",
+      "Pop Rock",
+      "Post-Rock",
+      "Progressive Rock",
+      "Psychedelic Rock",
+      "Punk Rock",
+      "Rap Rock",
+      "Rock",
+      "Rock and Roll",
+      "Rockabilly",
+      "Roots Rock",
+      "Shoegaze",
+      "Soft Rock",
+      "Southern Rock",
+      "Space Rock",
+      "Stoner Rock",
+      "Street Punk",
+      "Surf Rock",
+      "Swamp Rock",
+      "Symphonic Rock"
+    ],
+    "Metal": [
+      "Alternative Metal",
+      "Atmospheric Black Metal",
+      "Avant-Garde Metal",
+      "Black Metal",
+      "Blackened Death Metal",
+      "Blackgaze",
+      "Brutal Death Metal",
+      "Crossover Thrash",
+      "Death Metal",
+      "Death-Doom Metal",
+      "Deathcore",
+      "Deathgrind",
+      "Djent",
+      "Doom Metal",
+      "Drone Metal",
+      "Folk Metal",
+      "Glam Metal",
+      "Gothic Metal",
+      "Grindcore",
+      "Groove Metal",
+      "Hard Rock",
+      "Heavy Metal",
+      "Industrial Metal",
+      "Mathcore",
+      "Melodic Black Metal",
+      "Melodic Death Metal",
+      "Melodic Metalcore",
+      "Metal",
+      "Metalcore",
+      "Nu Metal",
+      "Nu-Metalcore",
+      "NWOBHM",
+      "Post-Metal",
+      "Post-Metalcore",
+      "Power Metal",
+      "Progressive Death Metal",
+      "Progressive Metal",
+      "Progressive Metalcore",
+      "Rap Metal",
+      "Sludge Metal",
+      "Speed Metal",
+      "Stoner Metal",
+      "Symphonic Black Metal",
+      "Symphonic Death Metal",
+      "Symphonic Deathcore",
+      "Symphonic Metal",
+      "Technical Death Metal",
+      "Technical Thrash Metal",
+      "Thrash Metal",
+      "Traditional Heavy Metal",
+      "Viking Metal"
+    ],
+    "Punk": [
+      "Anarcho-Punk",
+      "Art Punk",
+      "Crossover Thrash",
+      "Crust Punk",
+      "Dance-Punk",
+      "Deathgrind",
+      "Egg Punk",
+      "Emo",
+      "Folk Punk",
+      "Garage Punk",
+      "Grindcore",
+      "Gypsy Punk",
+      "Hardcore Punk",
+      "New York Hardcore",
+      "Oi!",
+      "Pop Punk",
+      "Post-Hardcore",
+      "Post-Punk",
+      "Power Violence",
+      "Punk",
+      "Punk Rock",
+      "Punkabilly",
+      "Riot Grrrl",
+      "Ska Punk",
+      "Skate Punk",
+      "Skramz",
+      "Street Punk",
+      "Synth Punk"
+    ],
+    "Pop": [
+      "Alternative Pop",
+      "Art Pop",
+      "Baroque Pop",
+      "Bedroom Pop",
+      "Britpop",
+      "Chamber Pop",
+      "Chinese Pop",
+      "Dance-Pop",
+      "Dark Cabaret",
+      "Disco",
+      "Dream Pop",
+      "Electropop",
+      "Emo Pop",
+      "Europop",
+      "Folk Pop",
+      "Hyperpop",
+      "Indie Pop",
+      "Italian Pop",
+      "J-Pop",
+      "Jazz Pop",
+      "K-Pop",
+      "New Wave",
+      "Pop",
+      "Pop Punk",
+      "Pop Rap",
+      "Pop Rock",
+      "Power Pop",
+      "Psychedelic Pop",
+      "Sophisti-Pop",
+      "Symphonic Pop",
+      "Synth-Pop"
+    ],
+    "Electronic": [
+      "Ambient",
+      "Balearic",
+      "Bass Music",
+      "Big Beat",
+      "Breakbeat",
+      "Broken Beat",
+      "Chillwave",
+      "Coldwave",
+      "Darkwave",
+      "Deep House",
+      "Disco",
+      "Downtempo",
+      "Drum and Bass",
+      "Dubstep",
+      "EBM",
+      "Electro",
+      "Electronic",
+      "Electronic Rock",
+      "Electropop",
+      "French House",
+      "Funktronica",
+      "Glitch",
+      "Hardwave",
+      "House",
+      "IDM",
+      "Indietronica",
+      "Industrial",
+      "Industrial Metal",
+      "Industrial Rock",
+      "Italo Disco",
+      "Jazz-Funk",
+      "Jungle",
+      "Progressive House",
+      "Psytrance",
+      "Synth Punk",
+      "Synth-Pop",
+      "Synthwave",
+      "Techno",
+      "Trance",
+      "Trip Hop",
+      "UK Garage",
+      "Vaporwave"
+    ],
+    "Blues": [
+      "Blues",
+      "Blues Rock",
+      "Chicago Blues",
+      "Delta Blues",
+      "Desert Blues",
+      "Electric Blues"
+    ],
+    "Country / Americana": [
+      "Alt-Country",
+      "Americana",
+      "Bluegrass",
+      "Country",
+      "Country Rock",
+      "Gothic Country",
+      "Outlaw Country",
+      "Roots Rock",
+      "Southern Rock",
+      "Swamp Rock"
+    ],
+    "Folk": [
+      "Alternative Folk",
+      "Celtic",
+      "Celtic Folk",
+      "Contemporary Folk",
+      "Dark Folk",
+      "Folk",
+      "Folk Metal",
+      "Folk Pop",
+      "Folk Punk",
+      "Folk Rock",
+      "Freak Folk",
+      "Indie Folk",
+      "Lo-Fi Folk",
+      "Neofolk",
+      "Old-Time Music",
+      "Pagan Folk",
+      "Psychedelic Folk",
+      "Singer-Songwriter",
+      "Traditional Folk"
+    ],
+    "Jazz": [
+      "Acid Jazz",
+      "Avant-Garde Jazz",
+      "Bebop",
+      "Contemporary Jazz",
+      "Cool Jazz",
+      "Free Jazz",
+      "Gypsy Jazz",
+      "Hard Bop",
+      "Jazz",
+      "Jazz Fusion",
+      "Jazz Pop",
+      "Jazz Rap",
+      "Jazz-Funk",
+      "Modal Jazz",
+      "Nu-Jazz",
+      "Post-Bop",
+      "Smooth Jazz",
+      "Vaporjazz",
+      "Vocal Jazz"
+    ],
+    "Hip-Hop / Rap": [
+      "Afro Trap",
+      "Alternative Hip-Hop",
+      "Boom Bap",
+      "Cloud Rap",
+      "Conscious Hip-Hop",
+      "Drill",
+      "East Coast Hip-Hop",
+      "Emo Rap",
+      "Experimental Hip-Hop",
+      "French Hip-Hop",
+      "G-Funk",
+      "Gangsta Rap",
+      "Grime",
+      "Hardcore Hip-Hop",
+      "Hip-Hop",
+      "Instrumental Hip-Hop",
+      "Jazz Rap",
+      "LGBT Hip-Hop",
+      "Pop Rap",
+      "Rap",
+      "Rap Metal",
+      "Rap Rock",
+      "Southern Hip-Hop",
+      "Trap",
+      "Trip Hop",
+      "UK Rap",
+      "Underground Hip-Hop"
+    ],
+    "R&B / Soul / Funk": [
+      "African Soul",
+      "Alternative R&B",
+      "Blue-Eyed Soul",
+      "Contemporary R&B",
+      "Disco",
+      "Disco-Funk",
+      "Electro-Soul",
+      "Funk",
+      "Funk Rock",
+      "Funktronica",
+      "Gospel",
+      "Jazz-Funk",
+      "Latin Soul",
+      "Neo-Soul",
+      "P-Funk",
+      "Psychedelic Soul",
+      "R&B",
+      "R&B / Soul / Funk",
+      "Soul",
+      "Southern Soul",
+      "Synth Funk"
+    ],
+    "Reggae / Dub / Ska": [
+      "Dancehall",
+      "Dub",
+      "Reggae",
+      "Reggae / Dub / Ska",
+      "Rocksteady",
+      "Ska",
+      "Ska Punk"
+    ],
+    "World": [
+      "Afrobeat",
+      "Afropop",
+      "Amapiano",
+      "Bossa Nova",
+      "Celtic",
+      "Celtic Folk",
+      "Cumbia",
+      "Fado",
+      "Flamenco",
+      "Gwoka",
+      "Gypsy Jazz",
+      "Gypsy Punk",
+      "Highlife",
+      "Latin",
+      "Latin Soul",
+      "Música Popular Brasileira",
+      "Puirt à Beul",
+      "Reggaeton",
+      "Salsa",
+      "Tango",
+      "Wassoulou Music",
+      "World"
+    ],
+    "Chanson Française": [
+      "Chanson Alternative",
+      "Chanson Française"
+    ],
+    "Experimental / Avant-Garde": [
+      "Avant-Garde",
+      "Avant-Garde Jazz",
+      "Avant-Garde Metal",
+      "Experimental",
+      "Experimental Hip-Hop",
+      "Experimental Rock",
+      "Lo-Fi"
+    ],
+    "Classical / Soundtracks": [
+      "Classical",
+      "Film Score",
+      "New Age",
+      "Soundtrack"
+    ],
+    "Musical Theatre / Spoken Word": [
+      "Comedy / Spoken Word",
+      "Dark Cabaret",
+      "Musical Theatre",
+      "Spoken Word"
+    ]
+  },
+  "configuredNotPublished": [
+    "Country Rock",
+    "Rap Rock",
+    "Viking Metal",
+    "Anarcho-Punk",
+    "Oi!",
+    "French House",
+    "Jungle",
+    "Synthwave",
+    "UK Garage",
+    "Chicago Blues",
+    "Delta Blues",
+    "Celtic Folk",
+    "Avant-Garde Jazz",
+    "Smooth Jazz",
+    "Drill",
+    "Experimental Hip-Hop",
+    "G-Funk",
+    "Grime",
+    "LGBT Hip-Hop",
+    "Blue-Eyed Soul",
+    "Disco-Funk",
+    "Afropop",
+    "Amapiano",
+    "Fado",
+    "Flamenco",
+    "Highlife",
+    "Salsa",
+    "Tango",
+    "Musical Theatre"
+  ],
+  "publishedNotGrouped": [],
+  "directParentChildPairs": [
+    {
+      "slug": "3oh-3",
+      "child": "Electro",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "3oh-3",
+      "child": "Electropop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "a-ha",
+      "child": "Electropop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "a-ha",
+      "child": "Synth-Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "a-perfect-circle",
+      "child": "Alternative Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "a-place-to-bury-strangers",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "a-place-to-bury-strangers",
+      "child": "Noise Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "a-place-to-bury-strangers",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "a-place-to-bury-strangers",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "a-place-to-bury-strangers",
+      "child": "Shoegaze",
+      "parent": "Rock"
+    },
+    {
+      "slug": "abbath",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "aborted",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "aborted",
+      "child": "Technical Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "absu",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "absu",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "ac-dc",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "accept",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "accept",
+      "child": "Speed Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "ace-frehley",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "acid-bath",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "acid-bath",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "acid-bath",
+      "child": "Sludge Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "adam-bomb",
+      "child": "Glam Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "adam-bomb",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "adam-bomb",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "adrian-belew",
+      "child": "Experimental Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "adrian-belew",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "afghan-whigs",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "afghan-whigs",
+      "child": "Grunge",
+      "parent": "Rock"
+    },
+    {
+      "slug": "afghan-whigs",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "agnostic-front",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "agnostic-front",
+      "child": "New York Hardcore",
+      "parent": "Hardcore Punk"
+    },
+    {
+      "slug": "agnostic-front",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "alain-johannes",
+      "child": "Desert Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "alain-johannes",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "alice-cooper",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "alice-cooper",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "alice-cooper",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "alice-cooper",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "alice-cooper",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "alien-weaponry",
+      "child": "Groove Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "allan-vede",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ally-venable",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "alt-j",
+      "child": "Dream Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "alt-j",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "alter-bridge",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ambre",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "ambrose-akinmusire",
+      "child": "Contemporary Jazz",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "amy-macdonald",
+      "child": "Folk Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "amy-macdonald",
+      "child": "Folk Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ancient",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "andy-bell",
+      "child": "Britpop",
+      "parent": "Rock"
+    },
+    {
+      "slug": "andy-bell",
+      "child": "Shoegaze",
+      "parent": "Rock"
+    },
+    {
+      "slug": "andy-fairweather-low-and-the-low-riders",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ange",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "angelmaker",
+      "child": "Deathcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "anneke-van-giersbergen",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "anneke-van-giersbergen",
+      "child": "Symphonic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "anthrax",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "anthrax",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "arch-enemy",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "arch-enemy",
+      "child": "Melodic Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "architects",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "asgeir",
+      "child": "Electro",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "ash",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ash",
+      "child": "Britpop",
+      "parent": "Rock"
+    },
+    {
+      "slug": "asia",
+      "child": "AOR",
+      "parent": "Rock"
+    },
+    {
+      "slug": "asia",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "atheist",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "atheist",
+      "child": "Progressive Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "atheist",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "atheist",
+      "child": "Technical Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "attic",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "attic",
+      "child": "Traditional Heavy Metal",
+      "parent": "Heavy Metal"
+    },
+    {
+      "slug": "attila-csihar",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "aura-noir",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "aura-noir",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "avantasia",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "avantasia",
+      "child": "Power Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "avantasia",
+      "child": "Speed Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "avatar",
+      "child": "Groove Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "ayron-jones",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ayron-jones",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ayron-jones",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "backyard-babies",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "backyard-babies",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "bad-religion",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "bad-religion",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "beabadoobee",
+      "child": "Indie Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "beabadoobee",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "beach-fossils",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "beach-fossils",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "beasto-blanco",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "beasto-blanco",
+      "child": "Industrial Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "beat",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "beat",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "beck",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "beck",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "begonia",
+      "child": "Indie Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "behemoth",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "behemoth",
+      "child": "Blackened Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "behemoth",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "bernard-allison",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "between-the-buried-and-me",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "between-the-buried-and-me",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "between-the-buried-and-me",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "biffy-clyro",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "biffy-clyro",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "biffy-clyro",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "bikini-kill",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "bikini-kill",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "bikini-kill",
+      "child": "Riot Grrrl",
+      "parent": "Punk"
+    },
+    {
+      "slug": "bill-callahan",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "billie-eilish",
+      "child": "Alternative R&B",
+      "parent": "R&B"
+    },
+    {
+      "slug": "billie-eilish",
+      "child": "Contemporary R&B",
+      "parent": "R&B"
+    },
+    {
+      "slug": "billie-eilish",
+      "child": "R&B",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "billy-cobham",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "billy-corgan",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "billy-idol",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "billy-idol",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "bireli-lagrene",
+      "child": "Gypsy Jazz",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "bireli-lagrene",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "bireli-lagrene",
+      "child": "Post-Bop",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "black-bomb-a",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "black-bomb-a",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "black-flag",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "black-flag",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "black-sabbath",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "black-sabbath",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "black-stone-cherry",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "black-stone-cherry",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "black-veil-brides",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "black-veil-brides",
+      "child": "Glam Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "black-veil-brides",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "black-veil-brides",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "blackberry-smoke",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "block-of-flats",
+      "child": "Emo",
+      "parent": "Punk"
+    },
+    {
+      "slug": "block-of-flats",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "blood-ceremony",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "blood-ceremony",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "blood-ceremony",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "blood-ceremony",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "bloodshot-bill",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "bloodshot-bill",
+      "child": "Rockabilly",
+      "parent": "Rock"
+    },
+    {
+      "slug": "bloodywood",
+      "child": "Folk Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "bloodywood",
+      "child": "Nu Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "blot",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "blot",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "blue-oyster-cult",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "blue-oyster-cult",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "blue-oyster-cult",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "blues-pills",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "blues-pills",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "blues-pills",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "bo-diddley",
+      "child": "Electric Blues",
+      "parent": "Blues"
+    },
+    {
+      "slug": "bob-dylan",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "bob-mould",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "bob-mould",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "bokassa",
+      "child": "Groove Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "bokassa",
+      "child": "Sludge Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "bokassa",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "bones",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "bones-owens",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "bootsy-collins",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "bootsy-collins",
+      "child": "P-Funk",
+      "parent": "Funk"
+    },
+    {
+      "slug": "bootsy-collins",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "bootsy-collins",
+      "child": "Synth Funk",
+      "parent": "Funk"
+    },
+    {
+      "slug": "bowling-for-soup",
+      "child": "Pop Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "bowling-for-soup",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "brandi-carlile",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "brant-bjork-trio",
+      "child": "Desert Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "brant-bjork-trio",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "bring-me-the-horizon",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "brooklyn-funk-essentials",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "bruce-dickinson",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "brujeria",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "brujeria",
+      "child": "Grindcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "bryan-adams",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "bryan-adams",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "burning-rain",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "burt-bacharach",
+      "child": "Baroque Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "bury-tomorrow",
+      "child": "Melodic Metalcore",
+      "parent": "Metalcore"
+    },
+    {
+      "slug": "bury-tomorrow",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "cage-the-elephant",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "cage-the-elephant",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "cage-the-elephant",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "cage-the-elephant",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "candlemass",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "candlemass",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "cannibal-corpse",
+      "child": "Brutal Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "cannibal-corpse",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "carcass",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "carcass",
+      "child": "Grindcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "carcass",
+      "child": "Melodic Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "carissa-johnson",
+      "child": "Electronic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "carissa-johnson",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "carnifex",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "carnifex",
+      "child": "Deathcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "cassadoah",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "celebrating-david-bowie",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "celebrating-david-bowie",
+      "child": "Art Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "celebrating-david-bowie",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "charli-xcx",
+      "child": "Electropop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "children-of-bodom",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "children-of-bodom",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "chloe-foy",
+      "child": "Folk Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "christone-kingfish-ingram",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "christone-kingfish-ingram",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "cinder-well",
+      "child": "Dark Folk",
+      "parent": "Folk"
+    },
+    {
+      "slug": "cinematic-orchestra",
+      "child": "Trip Hop",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "clap-your-hands-say-yeah",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "clipping",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "clutch",
+      "child": "Alternative Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "clutch",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "clutch",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "clutch",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "clutch",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "cocorosie",
+      "child": "Freak Folk",
+      "parent": "Folk"
+    },
+    {
+      "slug": "coheed-and-cambria",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "coheed-and-cambria",
+      "child": "Emo",
+      "parent": "Punk"
+    },
+    {
+      "slug": "coheed-and-cambria",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "conquer-divide",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "coroner",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "coroner",
+      "child": "Technical Thrash Metal",
+      "parent": "Thrash Metal"
+    },
+    {
+      "slug": "coroner",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "corrosion-of-conformity",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "corrosion-of-conformity",
+      "child": "Sludge Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "cory-seznec",
+      "child": "Folk Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "crowbar",
+      "child": "Sludge Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "cryptodira",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "cryptodira",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "cryptopsy",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "cryptopsy",
+      "child": "Technical Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "cuckoolander",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "cymande",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "cymande",
+      "child": "Psychedelic Soul",
+      "parent": "Soul"
+    },
+    {
+      "slug": "cymande",
+      "child": "Ska",
+      "parent": "Reggae / Dub / Ska"
+    },
+    {
+      "slug": "cymande",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "d-a-d",
+      "child": "Glam Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "d-a-d",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "d-a-d",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "danko-jones",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "danko-jones",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "danny-elfman",
+      "child": "Film Score",
+      "parent": "Soundtrack"
+    },
+    {
+      "slug": "dark-funeral",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "dark-star-orchestra",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "dark-tranquillity",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "datcha-mandala",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "david-coverdale",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "david-coverdale",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "david-coverdale",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "david-duchovny",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "david-gilmour",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "david-gilmour",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "de-la-soul",
+      "child": "Alternative Hip-Hop",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "de-la-soul",
+      "child": "Jazz Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "de-la-soul",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "dead-can-dance",
+      "child": "Ambient",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "dead-can-dance",
+      "child": "Darkwave",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "deafheaven",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "deafheaven",
+      "child": "Blackgaze",
+      "parent": "Black Metal"
+    },
+    {
+      "slug": "deafheaven",
+      "child": "Shoegaze",
+      "parent": "Rock"
+    },
+    {
+      "slug": "decapitated",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "decapitated",
+      "child": "Groove Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "decapitated",
+      "child": "Technical Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "deep-purple",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "deep-purple",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "deep-purple",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "deep-purple",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "degeyter",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "deicide",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "delain",
+      "child": "Symphonic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "depeche-mode",
+      "child": "Synth-Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "despised-icon",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "despised-icon",
+      "child": "Deathcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "despised-icon",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "devah",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "devah",
+      "child": "Grunge",
+      "parent": "Rock"
+    },
+    {
+      "slug": "devangelic",
+      "child": "Brutal Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "devangelic",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "devin-townsend",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "devin-townsend",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "devin-townsend",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "dewolff",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "dewolff",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "dewolff",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "dido",
+      "child": "Trip Hop",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "die-antwoord",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "dimmu-borgir",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "dimmu-borgir",
+      "child": "Melodic Black Metal",
+      "parent": "Black Metal"
+    },
+    {
+      "slug": "dinosaur-jr",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "dinosaur-jr",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "dinosaur-jr",
+      "child": "Noise Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "disembodied-tyrant",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "disembodied-tyrant",
+      "child": "Deathcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "disembodied-tyrant",
+      "child": "Symphonic Deathcore",
+      "parent": "Deathcore"
+    },
+    {
+      "slug": "ditz",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ditz",
+      "child": "Noise Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ditz",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "ditz",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "dj-ewook",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "dj-premier",
+      "child": "Boom Bap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "dj-premier",
+      "child": "East Coast Hip-Hop",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "dj-premier",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "dog-eat-dog",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "dog-eat-dog",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "dog-eat-dog",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "dopelord",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "dopelord",
+      "child": "Stoner Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "doro",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "down",
+      "child": "Sludge Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "down",
+      "child": "Stoner Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "dream-state",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "dream-theater",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "drink-the-sea",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "drive-by-truckers",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "duff-mckagan",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "duff-mckagan",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "duff-mckagan",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "duran-duran",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "duran-duran",
+      "child": "Synth-Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "durand-jones",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "durand-jones",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "durand-jones-the-indications",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "durand-jones-the-indications",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "durand-jones-the-indications",
+      "child": "Southern Soul",
+      "parent": "Soul"
+    },
+    {
+      "slug": "dylan-triplett",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "e-l-r",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "e-l-r",
+      "child": "Blackgaze",
+      "parent": "Black Metal"
+    },
+    {
+      "slug": "e-l-r",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "e-l-r",
+      "child": "Post-Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "e-l-r",
+      "child": "Shoegaze",
+      "parent": "Rock"
+    },
+    {
+      "slug": "eagle-eye-cherry",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "eagles-of-death-metal",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "eagles-of-death-metal",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "eagles-of-death-metal",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "earth",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "earth",
+      "child": "Drone Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "earthmotion",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "earthmotion",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "earthmotion",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ed-harcourt",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ed-harcourt",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "edge-of-paradise",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "edge-of-paradise",
+      "child": "Power Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "eera",
+      "child": "Dream Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "eiv-r",
+      "child": "Darkwave",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "child": "Blackgaze",
+      "parent": "Black Metal"
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "child": "Post-Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "electric-callboy",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "electric-callboy",
+      "child": "Techno",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "electric-jaguar-baby",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "electric-jaguar-baby",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "elegant-weapons",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "elliott-murphy",
+      "child": "Folk Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "elliott-murphy",
+      "child": "Heartland Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "elton-john",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "elton-john",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "elton-john",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "elton-john",
+      "child": "Soft Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "eluveitie",
+      "child": "Celtic",
+      "parent": "World"
+    },
+    {
+      "slug": "eluveitie",
+      "child": "Folk Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "elyose",
+      "child": "Gothic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "elyose",
+      "child": "Industrial Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "enhancer",
+      "child": "Nu Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "ennio-morricone",
+      "child": "Film Score",
+      "parent": "Soundtrack"
+    },
+    {
+      "slug": "epica",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "epica",
+      "child": "Symphonic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "eric-clapton",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "eric-clapton",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "eric-johnson",
+      "child": "Instrumental Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "eric-johnson",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "ethel-cain",
+      "child": "Industrial",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "europe",
+      "child": "AOR",
+      "parent": "Rock"
+    },
+    {
+      "slug": "europe",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "europe",
+      "child": "Glam Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "europe",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "europe",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "euros-childs",
+      "child": "Indie Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "euros-childs",
+      "child": "Psychedelic Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "ex-deo",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "ex-deo",
+      "child": "Symphonic Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "exhorder",
+      "child": "Groove Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "exhorder",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "exhorder",
+      "child": "Sludge Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "exhorder",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "existance",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "exodus",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "eyehategod",
+      "child": "Sludge Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "fantastic-negrito",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "fantastic-negrito",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "fantastic-negrito",
+      "child": "Funk Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "fantastic-negrito",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "field-music",
+      "child": "Art Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "field-music",
+      "child": "Chamber Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "field-music",
+      "child": "Indie Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "field-music",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "finneas",
+      "child": "Alternative Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "finneas",
+      "child": "Indie Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "fish",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "fishbone",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "fishbone",
+      "child": "Funk Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "fishbone",
+      "child": "Ska",
+      "parent": "Reggae / Dub / Ska"
+    },
+    {
+      "slug": "fishbone",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "fixation",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "flamin-groovies",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "flamin-groovies",
+      "child": "Power Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "flamin-groovies",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "fleshgod-apocalypse",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "fleshgod-apocalypse",
+      "child": "Symphonic Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "fleshgod-apocalypse",
+      "child": "Symphonic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "fleshgod-apocalypse",
+      "child": "Technical Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "floor-jansen",
+      "child": "Symphonic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "floral-image",
+      "child": "Psychedelic Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "floral-image",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "fm",
+      "child": "AOR",
+      "parent": "Rock"
+    },
+    {
+      "slug": "fm",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "foals",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "foals",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "foggy-bottom",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "folsom",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "folsom",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "fontaines-d-c",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "foo-fighters",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "foo-fighters",
+      "child": "Grunge",
+      "parent": "Rock"
+    },
+    {
+      "slug": "forbidden",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "forbidden",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "foreigner",
+      "child": "AOR",
+      "parent": "Rock"
+    },
+    {
+      "slug": "foreigner",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "fox-lake",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "fox-lake",
+      "child": "Nu Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "frankie-and-the-witch-fingers",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "frankie-and-the-witch-fingers",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "franz-ferdinand",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "fred-wesley",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "fred-wesley",
+      "child": "Jazz-Funk",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "fred-wesley",
+      "child": "P-Funk",
+      "parent": "Funk"
+    },
+    {
+      "slug": "fred-wesley",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "ga-20",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ga-20",
+      "child": "Electric Blues",
+      "parent": "Blues"
+    },
+    {
+      "slug": "ga-20",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ga-20",
+      "child": "Roots Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "gaelle-buswel",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "galactic-empire",
+      "child": "Djent",
+      "parent": "Metal"
+    },
+    {
+      "slug": "gang-of-four",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "gans",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "garbage",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "gary-clark-jr",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "gary-clark-jr",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "gary-clark-jr",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "generation-sex",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "genesis",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "genesis",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "george-clinton",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "george-clinton",
+      "child": "P-Funk",
+      "parent": "Funk"
+    },
+    {
+      "slug": "george-clinton",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "george-thorogood-the-destroyers",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "george-thorogood-the-destroyers",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ghost",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "girl-tones",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "girlschool",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "girlschool",
+      "child": "NWOBHM",
+      "parent": "Heavy Metal"
+    },
+    {
+      "slug": "glenn-hughes",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "gnome",
+      "child": "Stoner Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "godsleep",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "godsleep",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "godsleep",
+      "child": "Stoner Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "godsleep",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "gogol-bordello",
+      "child": "Folk Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "gogol-bordello",
+      "child": "Gypsy Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "gogol-bordello",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "gonzalo-rubalcaba",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "gorgoroth",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "gov-t-mule",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "gov-t-mule",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "gov-t-mule",
+      "child": "Jam Band",
+      "parent": "Rock"
+    },
+    {
+      "slug": "gov-t-mule",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "green-lung",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "green-lung",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "green-lung",
+      "child": "Stoner Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "gregory-alan-isakov",
+      "child": "Indie Folk",
+      "parent": "Folk"
+    },
+    {
+      "slug": "grove",
+      "child": "Breakbeat",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "grove",
+      "child": "Drum and Bass",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "gus-g",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "gyasi",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "gyasi",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "gypsy-mitchell",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "gypsy-mitchell",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "h-e-a-t",
+      "child": "Glam Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "h-e-a-t",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "haken",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "haken",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "haken",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "halestorm",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "halestorm",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "hana-lili",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "hatebreed",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "heartworms",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "heartworms",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "heathen",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "heathen",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "heather-nova",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "heaven-shall-burn",
+      "child": "Deathcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "heaven-shall-burn",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "heavy-pettin",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "heavy-pettin",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "heavy-pettin",
+      "child": "NWOBHM",
+      "parent": "Heavy Metal"
+    },
+    {
+      "slug": "helloween",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "helloween",
+      "child": "Power Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "helloween",
+      "child": "Speed Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "herbie-hancock",
+      "child": "Hard Bop",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "herbie-hancock",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "herbie-hancock",
+      "child": "Jazz-Funk",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "herbie-hancock",
+      "child": "Modal Jazz",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "herbie-hancock",
+      "child": "Post-Bop",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "hermano",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "hermano",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "high-llamas",
+      "child": "Chamber Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "high-llamas",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "high-llamas",
+      "child": "Psychedelic Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "high-on-fire",
+      "child": "Sludge Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "high-on-fire",
+      "child": "Stoner Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "howling-giant",
+      "child": "Desert Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "howling-giant",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "howling-giant",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "howling-giant",
+      "child": "Stoner Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "howling-giant",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "hozier",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "hozier",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "humanist",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "humanist",
+      "child": "Industrial Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "humanist",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "humanity-s-last-breath",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "humanity-s-last-breath",
+      "child": "Deathcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "humanity-s-last-breath",
+      "child": "Djent",
+      "parent": "Metal"
+    },
+    {
+      "slug": "humanity-s-last-breath",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "humanity-s-last-breath",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "hypocrisy",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "hypocrisy",
+      "child": "Melodic Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "ice-nine-kills",
+      "child": "Alternative Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "ice-nine-kills",
+      "child": "Melodic Metalcore",
+      "parent": "Metalcore"
+    },
+    {
+      "slug": "ice-nine-kills",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "iggor-cavalera",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "iggor-cavalera",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "iggy-pop",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "iggy-pop",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "iggy-pop",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "immolation",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "in-flames",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "in-flames",
+      "child": "Melodic Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "infected-rain",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "infected-rain",
+      "child": "Nu Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "iron-maiden",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "iron-maiden",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "iron-maiden",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "iron-maiden",
+      "child": "NWOBHM",
+      "parent": "Heavy Metal"
+    },
+    {
+      "slug": "j-robbins",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "j-robbins",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "j-robbins",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "j-robbins",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "james-and-the-cold-gun",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jamie-saft-new-zion-trio",
+      "child": "Dub",
+      "parent": "Reggae / Dub / Ska"
+    },
+    {
+      "slug": "jamie-saft-new-zion-trio",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "jane-s-addiction",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jane-s-addiction",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jared-james-nichols",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jared-james-nichols",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jared-james-nichols",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jason-isbell",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "jason-isbell",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jd-mcpherson",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jd-mcpherson",
+      "child": "Rockabilly",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jeff-beck",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jeff-beck",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jeff-beck",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jeff-beck",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "jello-biafra",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "jello-biafra",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "jerry-joseph",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jerry-joseph",
+      "child": "Roots Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jesse-malin",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jesse-malin",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "jesse-malin",
+      "child": "Roots Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jessica-hernandez-the-deltas",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "jethro-tull",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jethro-tull",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jimi-hendrix",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jimi-hendrix",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jimi-hendrix",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jimi-hendrix",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jimmie-vaughan",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jinjer",
+      "child": "Groove Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "jinjer",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "jinjer",
+      "child": "Nu Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "jinjer",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "jinjer",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jj-wilde",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "joanne-shaw-taylor",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "joe-bonamassa",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "joe-satriani",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "joey-valence-brae",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "john-fogerty",
+      "child": "Swamp Rock",
+      "parent": "Roots Rock"
+    },
+    {
+      "slug": "john-mayall",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "john-mayall",
+      "child": "Electric Blues",
+      "parent": "Blues"
+    },
+    {
+      "slug": "john-mayer",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "john-mclaughlin",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "john-scofield",
+      "child": "Contemporary Jazz",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "john-scofield",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "jonny-lang",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "jonny-lang",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "joy-division",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "joy-division",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "judas-priest",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "justin-robinson",
+      "child": "Old-Time Music",
+      "parent": "Folk"
+    },
+    {
+      "slug": "karen-o-danger-mouse",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "karen-o-danger-mouse",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "karen-o-danger-mouse",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "karen-o-danger-mouse",
+      "child": "Trip Hop",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "katatonia",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "katatonia",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "katie-henry",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "keb-mo",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "keb-mo",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "kenny-mason",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "khamari",
+      "child": "R&B",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "khamari",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "kid-congo",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "killer-kin",
+      "child": "Garage Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "killer-kin",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "killer-kin",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "killer-kin",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "killer-kin",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "kimberose",
+      "child": "R&B",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "king-crimson",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "king-crimson",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "king-s-x",
+      "child": "Alternative Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "king-s-x",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "king-s-x",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "king-s-x",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "king-s-x",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "kiss",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "klone",
+      "child": "Post-Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "klone",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "knives",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "knives",
+      "child": "Noise Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "knives",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "knives",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "knower",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "knower",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "knower",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "korn",
+      "child": "Alternative Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "korn",
+      "child": "Nu Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "kreator",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "kreator",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "kris-barras-band",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "kris-barras-band",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "kula-shaker",
+      "child": "Britpop",
+      "parent": "Rock"
+    },
+    {
+      "slug": "kula-shaker",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "kvelertak",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "kvelertak",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "l-a-guns",
+      "child": "Glam Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "l-a-guns",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "l7",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "l7",
+      "child": "Grunge",
+      "parent": "Rock"
+    },
+    {
+      "slug": "l7",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "l7",
+      "child": "Riot Grrrl",
+      "parent": "Punk"
+    },
+    {
+      "slug": "la-femme",
+      "child": "Coldwave",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "la-femme",
+      "child": "Psychedelic Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "lacuna-coil",
+      "child": "Gothic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "lacuna-coil",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "lady-gaga",
+      "child": "Art Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "lamb-of-god",
+      "child": "Groove Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "lamb-of-god",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "larkin-poe",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "larkin-poe",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "las-robertas",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "las-robertas",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "las-robertas",
+      "child": "Shoegaze",
+      "parent": "Rock"
+    },
+    {
+      "slug": "laura-cox",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "laura-cox",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "lee-fields-the-expressions",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "lettuce",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "lettuce",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "lev-radagan",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "lev-radagan",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "lex-koritni",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "leyla-mccalla",
+      "child": "Old-Time Music",
+      "parent": "Folk"
+    },
+    {
+      "slug": "leyla-mccalla",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "lil2hood-aka-fla-h",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "limp-bizkit",
+      "child": "Nu Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "little-caesar",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "little-steven-van-zandt",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "little-steven-van-zandt",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "little-steven-van-zandt",
+      "child": "Heartland Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "little-steven-van-zandt",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "little-steven-van-zandt",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "liv-kristine",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "lloyd-cole",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "loading-data",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "loading-data",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "loading-data",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "lorna-shore",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "lorna-shore",
+      "child": "Deathcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "lorna-shore",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "lorna-shore",
+      "child": "Symphonic Deathcore",
+      "parent": "Deathcore"
+    },
+    {
+      "slug": "lucifer",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "lucifer",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "lucinda-williams",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "lynyrd-skynyrd",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "lynyrd-skynyrd",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "lynyrd-skynyrd",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "m-pire-of-evil",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "m-pire-of-evil",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "m-pire-of-evil",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "maceo-parker",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "maceo-parker",
+      "child": "P-Funk",
+      "parent": "Funk"
+    },
+    {
+      "slug": "maceo-parker",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "macklemore",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "madeline-goldstein",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "madeline-goldstein",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "mai-mai-mai",
+      "child": "Industrial",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "malted-milk",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "malted-milk",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "mammoth-wvh",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "mammoth-wvh",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "manowar",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "marcus-king",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "marcus-king",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "marcus-king",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "marcus-miller",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "marcus-miller",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "marcus-miller",
+      "child": "Jazz-Funk",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "marduk",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "marillion",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "marillion",
+      "child": "Neo-Prog",
+      "parent": "Rock"
+    },
+    {
+      "slug": "marillion",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "marvin-gaye",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "marvin-gaye",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "massacre",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "massive-attack",
+      "child": "Trip Hop",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "massive-wagons",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "mastodon",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "mastodon",
+      "child": "Sludge Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "mathias-lattin",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "mathias-lattin",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "mavis-staples",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "mavis-staples",
+      "child": "Gospel",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "mavis-staples",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "mayday-parade",
+      "child": "Emo",
+      "parent": "Punk"
+    },
+    {
+      "slug": "mayday-parade",
+      "child": "Pop Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "mayday-parade",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "mayhem",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "megadeth",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "megadeth",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "melvin-taylor",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "melvin-taylor",
+      "child": "Electric Blues",
+      "parent": "Blues"
+    },
+    {
+      "slug": "mereki",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "metallica",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "metallica",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "metallica",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "method-of-defiance",
+      "child": "Acid Jazz",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "method-of-defiance",
+      "child": "Drum and Bass",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "method-of-defiance",
+      "child": "Dub",
+      "parent": "Reggae / Dub / Ska"
+    },
+    {
+      "slug": "michael-schenker",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "midnight-oil",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "mike-stern",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "miles-davis",
+      "child": "Bebop",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "miles-davis",
+      "child": "Cool Jazz",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "miles-davis",
+      "child": "Hard Bop",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "miles-davis",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "miles-davis",
+      "child": "Modal Jazz",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "miles-davis",
+      "child": "Post-Bop",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "militarie-gun",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "militarie-gun",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "militarie-gun",
+      "child": "Post-Hardcore",
+      "parent": "Punk"
+    },
+    {
+      "slug": "militarie-gun",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "mogwai",
+      "child": "Post-Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "monolord",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "monolord",
+      "child": "Stoner Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "mononeon",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "mononeon",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "mononeon",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "monster-truck",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "monster-truck",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "monster-truck",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "morbid-angel",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "morcheeba",
+      "child": "Downtempo",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "morcheeba",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "morcheeba",
+      "child": "Trip Hop",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "morrissey",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "morrissey",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "morten-harket",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "morten-harket",
+      "child": "Synth-Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "mothica",
+      "child": "Alternative Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "motionless-in-white",
+      "child": "Gothic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "motionless-in-white",
+      "child": "Industrial Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "motionless-in-white",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "motorhead",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "motorhead",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "motorhead",
+      "child": "Speed Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "mouth-culture",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "mouth-culture",
+      "child": "Emo",
+      "parent": "Punk"
+    },
+    {
+      "slug": "mouth-culture",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "mr-big",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "mr-big",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "mrcy",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "mrcy",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "ms-lauryn-hill",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "ms-lauryn-hill",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "mudhoney",
+      "child": "Grunge",
+      "parent": "Rock"
+    },
+    {
+      "slug": "mudhoney",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "mur",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "mur",
+      "child": "Post-Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "mur",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "myrkur",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "nails",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "nails",
+      "child": "Grindcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "napalm-death",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "napalm-death",
+      "child": "Grindcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "nas",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "nate-sib",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "neal-black-the-healers",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "neal-morse",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "new-order",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "new-years-day",
+      "child": "Alternative Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "new-years-day",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "new-years-day",
+      "child": "Gothic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "nick-lowe",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "nick-mason",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "nick-mason",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "nick-mason",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "nick-mason",
+      "child": "Space Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "nightwish",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "nightwish",
+      "child": "Symphonic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "north-mississippi-allstars",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "north-mississippi-allstars",
+      "child": "Electric Blues",
+      "parent": "Blues"
+    },
+    {
+      "slug": "north-mississippi-allstars",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "o-r-k",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "o-r-k",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "oasis",
+      "child": "Britpop",
+      "parent": "Rock"
+    },
+    {
+      "slug": "obituary",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "obscura",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "obscura",
+      "child": "Progressive Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "obscura",
+      "child": "Technical Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "ocean-grove",
+      "child": "Alternative Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "ocean-grove",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "ocean-grove",
+      "child": "Nu Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "old-man-s-child",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "old-man-s-child",
+      "child": "Melodic Black Metal",
+      "parent": "Black Metal"
+    },
+    {
+      "slug": "old-man-s-child",
+      "child": "Symphonic Black Metal",
+      "parent": "Black Metal"
+    },
+    {
+      "slug": "opeth",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "opeth",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "opeth",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "oranssi-pazuzu",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "oranssi-pazuzu",
+      "child": "Blackgaze",
+      "parent": "Black Metal"
+    },
+    {
+      "slug": "orianthi",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "orianthi",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "osamason",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "osees",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "osees",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "osi-and-the-jupiter",
+      "child": "Dark Folk",
+      "parent": "Folk"
+    },
+    {
+      "slug": "osi-and-the-jupiter",
+      "child": "Neofolk",
+      "parent": "Folk"
+    },
+    {
+      "slug": "our-native-daughters",
+      "child": "Old-Time Music",
+      "parent": "Folk"
+    },
+    {
+      "slug": "overkill",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "overkill",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "ozzy-osbourne",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ozzy-osbourne",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ozzy-osbourne",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "paerish",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "paerish",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "papa-roach",
+      "child": "Nu Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "papangu",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "papangu",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "parchman-prison-prayer",
+      "child": "Gospel",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "parfum-noir",
+      "child": "Darkwave",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "parfum-noir",
+      "child": "Electro",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "parfum-noir",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "parfum-noir",
+      "child": "Techno",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "patrick-rondat",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "patristic",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "patti-smith",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "patti-smith",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "paul-mccartney",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "pere-ubu",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "pere-ubu",
+      "child": "Avant-Garage",
+      "parent": "Rock"
+    },
+    {
+      "slug": "pere-ubu",
+      "child": "Experimental Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "peter-hook-the-light",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "peter-hook-the-light",
+      "child": "Synth-Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "pink-balls-sister",
+      "child": "Glam Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "pink-balls-sister",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "pink-balls-sister",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "pinky-pinky",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "plini",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "point-mort",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "point-mort",
+      "child": "Post-Hardcore",
+      "parent": "Punk"
+    },
+    {
+      "slug": "point-mort",
+      "child": "Post-Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "popa-chubby",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "popa-chubby",
+      "child": "Electric Blues",
+      "parent": "Blues"
+    },
+    {
+      "slug": "poppy",
+      "child": "Alternative Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "poppy",
+      "child": "Industrial Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "portugal-the-man",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "portugal-the-man",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "portugal-the-man",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "possessed",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "possessed",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "primal-fear",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "primal-fear",
+      "child": "Power Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "primal-fear",
+      "child": "Speed Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "primal-scream",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "primal-scream",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "prince",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "prince",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "psychedelic-furs",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "psychedelic-furs",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "psychedelic-porn-crumpets",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "psychic-graveyard",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "psychic-graveyard",
+      "child": "Industrial Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "psychic-graveyard",
+      "child": "Noise Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "psychic-graveyard",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "public-enemy",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "public-house",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "public-image-ltd",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "public-image-ltd",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "public-service-broadcasting",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "public-service-broadcasting",
+      "child": "Post-Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "pulp",
+      "child": "Britpop",
+      "parent": "Rock"
+    },
+    {
+      "slug": "pulp",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "pure-reason-revolution",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "pythies",
+      "child": "Grunge",
+      "parent": "Rock"
+    },
+    {
+      "slug": "pythies",
+      "child": "Riot Grrrl",
+      "parent": "Punk"
+    },
+    {
+      "slug": "queens-of-the-stone-age",
+      "child": "Desert Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "queens-of-the-stone-age",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "queens-of-the-stone-age",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "queensryche",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "queensryche",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "rammstein",
+      "child": "Industrial",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "raphael-saadiq",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "raphael-saadiq",
+      "child": "Neo-Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "raphael-saadiq",
+      "child": "R&B",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "raphael-saadiq",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "rhiannon-giddens",
+      "child": "Bluegrass",
+      "parent": "Country"
+    },
+    {
+      "slug": "rhiannon-giddens",
+      "child": "Old-Time Music",
+      "parent": "Folk"
+    },
+    {
+      "slug": "rhiannon-giddens",
+      "child": "Puirt à Beul",
+      "parent": "World"
+    },
+    {
+      "slug": "rhiannon-giddens",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "richard-bona",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "richie-kotzen",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "richie-kotzen",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ride",
+      "child": "Britpop",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ride",
+      "child": "Shoegaze",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ringo-starr",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "rival-sons",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "rival-sons",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "rival-sons",
+      "child": "Roots Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "rival-sons",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "rob-zombie",
+      "child": "Industrial",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "robert-jon-the-wreck",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "robert-jon-the-wreck",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "robert-jon-the-wreck",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "robert-jon-the-wreck",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "robert-plant",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "robert-plant",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "robert-plant",
+      "child": "Folk Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "robert-plant",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "rock-n-roll-doctors",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "roger-waters",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "roger-waters",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "rook-road",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "rotten-sound",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "rotten-sound",
+      "child": "Grindcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "royal-blood",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "royal-blood",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "royal-trux",
+      "child": "Avant-Garage",
+      "parent": "Rock"
+    },
+    {
+      "slug": "royal-trux",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "rufus-wainwright",
+      "child": "Art Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "rufus-wainwright",
+      "child": "Baroque Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "run-ronie-run",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ryan-adams",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "sadus",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "sadus",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "saint-agnes",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "saint-agnes",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "saint-agnes",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "saint-agnes",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "saint-vitus",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "saint-vitus",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "saint-vitus",
+      "child": "Sludge Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "saint-vitus",
+      "child": "Stoner Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "sam-quealey",
+      "child": "Dance-Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "sam-quealey",
+      "child": "Electropop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "sammy-hagar-the-circle",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sandra-nkake",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "sanguisugabogg",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "saxon",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "saxon",
+      "child": "NWOBHM",
+      "parent": "Heavy Metal"
+    },
+    {
+      "slug": "scary-pockets",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "scary-pockets",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "schizophrenia",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "schizophrenia",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "scour",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "scour",
+      "child": "Grindcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "seal",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "seal",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "seasick-steve",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "semblant",
+      "child": "Gothic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "sepultura",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "sepultura",
+      "child": "Groove Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "sepultura",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "sex-pistols",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "shadow-of-intent",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "shadow-of-intent",
+      "child": "Deathcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "shadow-of-intent",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "shadow-of-intent",
+      "child": "Symphonic Deathcore",
+      "parent": "Deathcore"
+    },
+    {
+      "slug": "shonen-knife",
+      "child": "Pop Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "shonen-knife",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "shooter-jennings",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "shooter-jennings",
+      "child": "Outlaw Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "sigur-ros",
+      "child": "Post-Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "simon-mcbride",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "simon-mcbride",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "simple-minds",
+      "child": "Synth-Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "simple-plan",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "simple-plan",
+      "child": "Pop Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "simple-plan",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "simply-red",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "six-feet-under",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "skunk-anansie",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "skynd",
+      "child": "Industrial",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "slash",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "slash",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "slipknot",
+      "child": "Nu Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "smith-kotzen",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "snow-patrol",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "social-distortion",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "soilwork",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "soilwork",
+      "child": "Melodic Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "solace",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "solace",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "solence",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "sonny-landreth",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sortilege",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "southside-johnny",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "southside-johnny",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "child": "Heartland Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sparks",
+      "child": "Art Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "sparks",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sparks",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "spiders",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "spiritual-beggars",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "spiritual-beggars",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "spiritual-beggars",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "spiritualized",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "spiritualized",
+      "child": "Dream Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "spiritualized",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "spiritualized",
+      "child": "Space Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "spite-house",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "spite-house",
+      "child": "Emo",
+      "parent": "Punk"
+    },
+    {
+      "slug": "spite-house",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "spite-house",
+      "child": "Post-Hardcore",
+      "parent": "Punk"
+    },
+    {
+      "slug": "split-dogs",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "spoon",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "spoon",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "squeeze",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "stanley-clarke",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "staples-jr-singers",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "starsailor",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "starsailor",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "starsailor",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "steel-panther",
+      "child": "Glam Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "steel-panther",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "stereophonics",
+      "child": "Britpop",
+      "parent": "Rock"
+    },
+    {
+      "slug": "stereophonics",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "steve-earle-the-dukes",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "steve-earle-the-dukes",
+      "child": "Outlaw Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "steve-hackett",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "steve-hackett",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "steve-hill",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "steve-hill",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "steve-vai",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "steve-vai",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "stevie-wonder",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "stiff-little-fingers",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "stoned-jesus",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "stoned-jesus",
+      "child": "Stoner Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "stoned-jesus",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "stratovarius",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "stratovarius",
+      "child": "Power Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "stratovarius",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "stratovarius",
+      "child": "Speed Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "stray-cats",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "stray-cats",
+      "child": "Rockabilly",
+      "parent": "Rock"
+    },
+    {
+      "slug": "stream-of-passion",
+      "child": "Gothic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "stream-of-passion",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "stream-of-passion",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "stream-of-passion",
+      "child": "Symphonic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "suede",
+      "child": "Britpop",
+      "parent": "Rock"
+    },
+    {
+      "slug": "suffocation",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "suffocation",
+      "child": "Technical Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "sugar",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sugar",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "sugar",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sugar",
+      "child": "Power Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "sugar",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "suicidal-angels",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "sunflower-bean",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sunflower-bean",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sunflower-bean",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sunflower-bean",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sungazer",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sungazer",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sunn-o",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "sunn-o",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "sunn-o",
+      "child": "Drone Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "supergrass",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "supergrass",
+      "child": "Britpop",
+      "parent": "Rock"
+    },
+    {
+      "slug": "supergrass",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "surf-gang",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "swim-school",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "swim-school",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "swim-school",
+      "child": "Shoegaze",
+      "parent": "Rock"
+    },
+    {
+      "slug": "sylvaine",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "sylvaine",
+      "child": "Blackgaze",
+      "parent": "Black Metal"
+    },
+    {
+      "slug": "sylvaine",
+      "child": "Post-Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "sylvaine",
+      "child": "Shoegaze",
+      "parent": "Rock"
+    },
+    {
+      "slug": "symphony-x",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "symphony-x",
+      "child": "Power Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "symphony-x",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "symphony-x",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "taipei-houston",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "taipei-houston",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "taipei-houston",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "tarja-turunen",
+      "child": "Symphonic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "teddy-swims",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "teenage-fanclub",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "teenage-fanclub",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "teenage-fanclub",
+      "child": "Power Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "terrorizer",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "terrorizer",
+      "child": "Grindcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "tesla",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "tesla",
+      "child": "Glam Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "tesseract",
+      "child": "Djent",
+      "parent": "Metal"
+    },
+    {
+      "slug": "tesseract",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "tesseract",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "the-69-eyes",
+      "child": "Glam Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "the-69-eyes",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-69-eyes",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-69-eyes",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-altons",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "the-answer",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-aristocrats",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-black-crowes",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-black-crowes",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-black-crowes",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-black-lips",
+      "child": "Garage Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-black-lips",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-black-lips",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-blackbyrds",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "the-blackbyrds",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "the-blackbyrds",
+      "child": "Jazz-Funk",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "the-claypool-lennon-delirium",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-commoners",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-commoners",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-crimson-projekct",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-crimson-projekct",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-cult",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-cult",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-cure",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-cure",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "the-cure",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-damned",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-damned",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-darkness",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-darts",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-darts",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-darts",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-datsuns",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-datsuns",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-dead-daisies",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-dip",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "the-dip",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "the-divine-comedy",
+      "child": "Chamber Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "the-dresden-dolls",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-dresden-dolls",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-dsm-iv",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-dsm-iv",
+      "child": "Electronic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-dsm-iv",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-exploited",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-exploited",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-exploited",
+      "child": "Street Punk",
+      "parent": "Punk Rock"
+    },
+    {
+      "slug": "the-fleshtones",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-fleshtones",
+      "child": "Garage Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-fleshtones",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-fleshtones",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-flower-kings",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-flower-kings",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-funeral-portrait",
+      "child": "Emo",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-funeral-portrait",
+      "child": "Post-Hardcore",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-funeral-portrait",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-gathering",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-gentle-storm",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "the-gentle-storm",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "the-gentle-storm",
+      "child": "Symphonic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "the-halo-effect",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "the-halo-effect",
+      "child": "Melodic Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "the-herons",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-herons",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-hollywood-vampires",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-honnet-brothers",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "the-honnet-brothers",
+      "child": "Jazz Fusion",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "the-honnet-brothers",
+      "child": "Jazz-Funk",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "the-horrors",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-horrors",
+      "child": "Post-Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-hot-damn",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-hot-damn",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-kid-laroi",
+      "child": "Emo Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "the-kid-laroi",
+      "child": "Pop Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "the-kid-laroi",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "the-last-in-line",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-last-in-line",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "the-last-internationale",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-lemonheads",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-lemonheads",
+      "child": "Grunge",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-lemonheads",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-lemonheads",
+      "child": "Pop Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-lemonheads",
+      "child": "Power Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "the-lemonheads",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-libertines",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-libertines",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-libertines",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-lowland-brothers",
+      "child": "Psychedelic Soul",
+      "parent": "Soul"
+    },
+    {
+      "slug": "the-lowland-brothers",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "the-mastersons",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "the-melvins",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-melvins",
+      "child": "Sludge Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "the-mentors",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-mission",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-molotovs",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-musical-box",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-musical-box",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-national",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "the-national",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-national",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-obsessed",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "the-obsessed",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "the-pineapple-thief",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-pixies",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-pixies",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-posies",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-posies",
+      "child": "Power Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "the-pretty-reckless",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-pretty-reckless",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "the-prodigy",
+      "child": "Big Beat",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "the-prodigy",
+      "child": "Breakbeat",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "the-prodigy",
+      "child": "Techno",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "the-puppini-sisters",
+      "child": "Vocal Jazz",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "the-quireboys",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-quireboys",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-rasmus",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-rasmus",
+      "child": "Emo",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-rasmus",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-rasmus",
+      "child": "Gothic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-rasmus",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-residents",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-rolling-stones",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-satchvai-band",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-sheepdogs",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-sheepdogs",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-soledad-brothers",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-soledad-brothers",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-soledad-brothers",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-soledad-brothers",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-soledad-brothers",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-subways",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-subways",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-subways",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-subways",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-tedeschi-trucks-band",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-tedeschi-trucks-band",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "the-tedeschi-trucks-band",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "the-tedeschi-trucks-band",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-temperance-movement",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-the",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "the-tubes",
+      "child": "Art Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-tubes",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-vaccines",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-vaccines",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-vintage-caravan",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-vintage-caravan",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-vintage-caravan",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-vintage-caravan",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-virginmarys",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-virginmarys",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-wallflowers",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-wallflowers",
+      "child": "Roots Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-weeknd",
+      "child": "R&B",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "the-who",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-wildhearts",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-wildhearts",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "the-winery-dogs",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "the-winery-dogs",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "therapy",
+      "child": "Alternative Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "therapy",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "therapy",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "therapy",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "therion",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "therion",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "therion",
+      "child": "Power Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "therion",
+      "child": "Symphonic Death Metal",
+      "parent": "Death Metal"
+    },
+    {
+      "slug": "therion",
+      "child": "Symphonic Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "these-new-puritans",
+      "child": "Chamber Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "thirty-seconds-to-mars",
+      "child": "Alternative Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "thirty-seconds-to-mars",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "thom-yorke",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "thom-yorke",
+      "child": "Ambient",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "thom-yorke",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "tift-merritt",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "tiwayo",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "tokyo-blade",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "tokyo-blade",
+      "child": "NWOBHM",
+      "parent": "Heavy Metal"
+    },
+    {
+      "slug": "tom-morello",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "tom-morello",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "tony-iommi",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "toots-the-maytals",
+      "child": "Reggae",
+      "parent": "Reggae / Dub / Ska"
+    },
+    {
+      "slug": "toto",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "toto",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "tower-of-power",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "tower-of-power",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "transatlantic",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "tremonti",
+      "child": "Alternative Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "tremonti",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "trivax",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "trivium",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "trivium",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "trivium",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "trixie-whitley",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "trust",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "trust",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "ty-segall",
+      "child": "Garage Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "ty-segall",
+      "child": "Garage Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ty-segall",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ty-segall",
+      "child": "Noise Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ty-segall",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "ty-segall",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "tyler-bryant-the-shakedown",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "tyler-bryant-the-shakedown",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "tyler-bryant-the-shakedown",
+      "child": "Rock and Roll",
+      "parent": "Rock"
+    },
+    {
+      "slug": "u2",
+      "child": "Alternative Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "u2",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "uncle-acid-and-the-deadbeats",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "uncle-acid-and-the-deadbeats",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "uncle-acid-and-the-deadbeats",
+      "child": "Psychedelic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "uncle-acid-and-the-deadbeats",
+      "child": "Stoner Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "uncle-acid-and-the-deadbeats",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "unsane",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "unsane",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "unsane",
+      "child": "Noise Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "unsane",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "uriah-heep",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "uriah-heep",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "uriah-heep",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "varukers",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "varukers",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "veronica-swift",
+      "child": "Vocal Jazz",
+      "parent": "Jazz"
+    },
+    {
+      "slug": "verset-zero",
+      "child": "Techno",
+      "parent": "Electronic"
+    },
+    {
+      "slug": "vintage-trouble",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "vintage-trouble",
+      "child": "Funk",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "vintage-trouble",
+      "child": "Soul",
+      "parent": "R&B / Soul / Funk"
+    },
+    {
+      "slug": "violet-grohl",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "violet-grohl",
+      "child": "Grunge",
+      "parent": "Rock"
+    },
+    {
+      "slug": "vomitory",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "vomitory",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "vreid",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "vreid",
+      "child": "Melodic Black Metal",
+      "parent": "Black Metal"
+    },
+    {
+      "slug": "w-a-f-p",
+      "child": "Glam Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "w-a-f-p",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "w-a-s-p",
+      "child": "Glam Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "w-a-s-p",
+      "child": "Glam Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "w-a-s-p",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "w-a-s-p",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "walter-trout",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "walter-trout",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "walter-trout",
+      "child": "Electric Blues",
+      "parent": "Blues"
+    },
+    {
+      "slug": "warbringer",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "wargasm",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "wargasm",
+      "child": "Nu Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "wargasm",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "warren-haynes",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "warren-haynes",
+      "child": "Jam Band",
+      "parent": "Rock"
+    },
+    {
+      "slug": "warren-haynes",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "we-came-as-romans",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "weezer",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "whatmore",
+      "child": "Alternative Hip-Hop",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "whatmore",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "whiplash",
+      "child": "Speed Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "whiplash",
+      "child": "Thrash Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "whitechapel",
+      "child": "Death Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "whitechapel",
+      "child": "Deathcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "whitechapel",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "whitechapel",
+      "child": "Progressive Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "whitesnake",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "wilco",
+      "child": "Alt-Country",
+      "parent": "Country"
+    },
+    {
+      "slug": "wilco",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "wilco",
+      "child": "Pop Rock",
+      "parent": "Pop"
+    },
+    {
+      "slug": "wisdom-in-chains",
+      "child": "Hardcore Punk",
+      "parent": "Punk"
+    },
+    {
+      "slug": "wisdom-in-chains",
+      "child": "New York Hardcore",
+      "parent": "Hardcore Punk"
+    },
+    {
+      "slug": "wisdom-in-chains",
+      "child": "Punk Rock",
+      "parent": "Punk"
+    },
+    {
+      "slug": "wishbone-ash",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "witch-club-satan",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "witch-post",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "witch-post",
+      "child": "Dark Folk",
+      "parent": "Folk"
+    },
+    {
+      "slug": "witch-post",
+      "child": "Dream Pop",
+      "parent": "Pop"
+    },
+    {
+      "slug": "witch-post",
+      "child": "Indie Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "witch-post",
+      "child": "Shoegaze",
+      "parent": "Rock"
+    },
+    {
+      "slug": "witchorious",
+      "child": "Doom Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "witchorious",
+      "child": "Stoner Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "written-by-wolves",
+      "child": "Alternative Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "written-by-wolves",
+      "child": "Electronic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "written-by-wolves",
+      "child": "Metalcore",
+      "parent": "Metal"
+    },
+    {
+      "slug": "wu-tang-clan",
+      "child": "Rap",
+      "parent": "Hip-Hop"
+    },
+    {
+      "slug": "yes",
+      "child": "Classic Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "yes",
+      "child": "Progressive Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "yu",
+      "child": "Grunge",
+      "parent": "Rock"
+    },
+    {
+      "slug": "yu",
+      "child": "Stoner Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "zakk-wylde",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "zakk-wylde",
+      "child": "Groove Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "zakk-wylde",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "zakk-wylde",
+      "child": "Heavy Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "zakk-wylde",
+      "child": "Southern Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "zeal-ardor",
+      "child": "Avant-Garde Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "zeal-ardor",
+      "child": "Black Metal",
+      "parent": "Metal"
+    },
+    {
+      "slug": "zz-top",
+      "child": "Blues Rock",
+      "parent": "Rock"
+    },
+    {
+      "slug": "zz-top",
+      "child": "Hard Rock",
+      "parent": "Rock"
+    }
+  ],
+  "findings": [
+    {
+      "genre": "Neo-Soul",
+      "action": "review_parent",
+      "proposed": "Soul"
+    },
+    {
+      "genre": "Italo Disco",
+      "action": "review_browse_overlap",
+      "proposed": "Disco / Pop / R&B browsing"
+    },
+    {
+      "genre": "Rap",
+      "action": "review_alias_or_display",
+      "proposed": "retain distinction if useful; avoid duplicate generic labels"
+    },
+    {
+      "genre": "Traditional Heavy Metal",
+      "action": "review_alias_or_display",
+      "proposed": "Heavy Metal; preserve distinction if editorially meaningful"
+    },
+    {
+      "genre": "Gypsy Jazz",
+      "action": "review_display_alias",
+      "proposed": "Jazz Manouche"
+    },
+    {
+      "genre": "Power Violence",
+      "action": "review_display_alias",
+      "proposed": "Powerviolence"
+    },
+    {
+      "genre": "Classic Rock",
+      "action": "review_facet",
+      "proposed": "historical / radio format"
+    },
+    {
+      "genre": "Singer-Songwriter",
+      "action": "review_facet",
+      "proposed": "artist format"
+    },
+    {
+      "genre": "Lo-Fi",
+      "action": "review_facet",
+      "proposed": "production aesthetic"
+    },
+    {
+      "genre": "Jam Band",
+      "action": "review_facet",
+      "proposed": "performance tradition"
+    },
+    {
+      "genre": "Comedy / Spoken Word",
+      "action": "review_facet",
+      "proposed": "content type"
+    }
+  ],
+  "proposed": [
+    {
+      "genre": "Latin Jazz",
+      "status": "check_source_taxonomy_before_adding"
+    },
+    {
+      "genre": "Celtic Rock",
+      "status": "check_source_taxonomy_before_adding"
+    },
+    {
+      "genre": "Contemporary Country",
+      "status": "check_source_taxonomy_before_adding"
+    },
+    {
+      "genre": "Honky-Tonk",
+      "status": "check_source_taxonomy_before_adding"
+    },
+    {
+      "genre": "Neoclassical Metal",
+      "status": "check_source_taxonomy_before_adding"
+    },
+    {
+      "genre": "Cowpunk",
+      "status": "check_source_taxonomy_before_adding"
+    },
+    {
+      "genre": "Post-Punk Revival",
+      "status": "check_source_taxonomy_before_adding"
+    },
+    {
+      "genre": "Avant-Garde Jazz",
+      "status": "already_configured_in_browse_groups"
+    },
+    {
+      "genre": "Experimental Hip-Hop",
+      "status": "already_configured_in_browse_groups"
+    }
+  ],
+  "notes": [
+    "Parent-child direct coexistence is not automatically an error; consider display suppression only.",
+    "Configured but unpublished does not mean missing from source taxonomy.",
+    "Preserve strict vs browse separation."
+  ]
+}
