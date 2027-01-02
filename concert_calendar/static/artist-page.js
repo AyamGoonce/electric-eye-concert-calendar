@@ -736,6 +736,7 @@
 
   // Fit only the name, not the independently sized profile links.
   function fitArtistTitle(copy, title, name) {
+    if (!name.style || typeof getComputedStyle !== "function" || typeof window.addEventListener !== "function" || typeof requestAnimationFrame !== "function") return;
     var frame = 0;
     function fit() {
       frame = 0;
@@ -835,8 +836,12 @@
     copy.className = "ee-hero-copy";
     var home = text(copy, "a", "Electric Eye", "ee-page-kicker ee-home-link");
     home.href = "https://www.electriceyerock.com/p/welcome-to-electric-eye.html";
-    var title = text(copy, "h1", "", "ee-artist-title");
-    var name = text(title, "span", displayArtistName(artist, artistName), "ee-artist-name");
+    var title = text(copy, "h1", displayArtistName(artist, artistName), "ee-artist-title");
+    var name = title;
+    if (typeof getComputedStyle === "function" && title.style) {
+      title.textContent = "";
+      name = text(title, "span", displayArtistName(artist, artistName), "ee-artist-name");
+    }
     renderExternalLinks(title, artist, slug, index);
     renderArtistGenres(copy, artist, artistName, genreData);
     if (articleIds.length) {
