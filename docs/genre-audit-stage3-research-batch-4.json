@@ -1,0 +1,66 @@
+{
+  "status": "partial_not_for_ingestion",
+  "recommendAdd": [
+    [
+      "Monty Alexander",
+      "Reggae",
+      "https://concord.com/artist/monty-alexander/"
+    ],
+    [
+      "Bywater Call",
+      "Soul",
+      "https://bywatercall.com/"
+    ],
+    [
+      "Bywater Call",
+      "Southern Rock",
+      "https://www.youtube.com/channel/UC9fXKP85DRjL6BHQBsSAGQw"
+    ],
+    [
+      "Glenn Hughes",
+      "Funk Rock",
+      "https://www.glennhughes.com/biography.html"
+    ],
+    [
+      "Kimberose",
+      "Soul",
+      "https://kimberose-official.com/en/"
+    ],
+    [
+      "Nile Rodgers",
+      "Funk",
+      "https://www.polarmusicprize.org/laureates/nile-rodgers/"
+    ],
+    [
+      "Chic",
+      "Soul",
+      "https://www.songhall.org/profiles/nile-rodgers"
+    ],
+    [
+      "Scary Goldings",
+      "Jazz-Funk",
+      "https://bigtakeover.com/recordings/ScaryGoldingsIVPocketInc"
+    ],
+    [
+      "Scary Goldings",
+      "Jazz",
+      "https://bigtakeover.com/recordings/ScaryGoldingsIVPocketInc"
+    ],
+    [
+      "Lee Fields & the Expressions",
+      "Funk",
+      "https://www.allmusic.com/artist/mn0000047872"
+    ],
+    [
+      "Selwyn Birchwood",
+      "Blues Rock",
+      "https://www.allmusic.com/artist/mn0002794246"
+    ],
+    [
+      "Toots & the Maytals",
+      "Ska",
+      "https://www.universalmusic.fr/artistes/20000041437"
+    ]
+  ],
+  "notes": "Sources retrieved and inspected. Pending canonical identity, owner conflicts and taxonomy checks. Other candidates remain unverified."
+}
