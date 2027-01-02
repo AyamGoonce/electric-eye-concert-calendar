@@ -1,0 +1,32 @@
+{
+  "status": "owner_reviewed_pending_implementation",
+  "add": [
+    [
+      "Pestilence",
+      "Progressive Death Metal"
+    ],
+    [
+      "KISS",
+      "Glam Rock"
+    ],
+    [
+      "Katatonia",
+      "Gothic Metal"
+    ],
+    [
+      "Architects",
+      "Progressive Metalcore"
+    ]
+  ],
+  "drop": [
+    [
+      "Slipknot",
+      "Groove Metal"
+    ],
+    [
+      "Gang of Four",
+      "Dance-Punk"
+    ]
+  ],
+  "notes": "Supersedes batch 3 recommendations; preserve existing classifications and earlier owner decisions; validate identity and canonical taxonomy before implementation."
+}
