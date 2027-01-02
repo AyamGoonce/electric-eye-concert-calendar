@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2027-01-02T02:03:48Z",
+  "generatedAt": "2027-01-02T02:57:39Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -3343,13 +3343,22 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
+        "Reviewed Electric Eye artist relationship",
+        "Owner-approved primary Guns N' Roses editorial coverage; AC/DC limited to the reviewed Marseille 2016 article"
       ],
-      "articleCount": 1,
+      "articleCount": 9,
       "directSubjectArticleCount": 1,
-      "hideFromArtistIndex": true,
+      "hideFromArtistIndex": false,
       "articleIds": [
-        "7246169822937525098"
+        "3094638451486709593",
+        "5367608758581641729",
+        "1353161037545135283",
+        "3977085606551960666",
+        "8472647389343679710",
+        "1428002177371234943",
+        "2309681460263700270",
+        "7246169822937525098",
+        "6486312901441181457"
       ],
       "reviewedArticleIds": [
         "7246169822937525098"
@@ -3358,7 +3367,15 @@
         "7246169822937525098"
       ],
       "articleUrls": [
-        "https://www.electriceyerock.com/2016/05/acdc-feat-axl-rose-stade-velodrome.html"
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+        "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+        "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+        "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+        "https://www.electriceyerock.com/2016/05/acdc-feat-axl-rose-stade-velodrome.html",
+        "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -4425,8 +4442,8 @@
       "canonicalName": "Bireli Lagrene",
       "slug": "bireli-lagrene",
       "aliases": [
-        "Biréli Lagrene",
-        "Biréli Lagrène"
+        "Biréli Lagrène",
+        "Biréli Lagrene"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -14857,8 +14874,8 @@
       "aliases": [
         "Funkadelic",
         "George Clinton and Parliament/Funkadelic",
-        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk All-Stars",
+        "George Clinton and The P-Funk All Stars",
         "George Clinton and The P-Funk AllStars",
         "George Clinton & Parliament/Funkadelic",
         "George Clinton & The P-Funk All Stars",
@@ -18474,9 +18491,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse Ed Davis",
+        "Jesse ‘Ed’ Davis",
         "Jesse \"Ed\" Davis",
-        "Jesse ‘Ed’ Davis"
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21872,8 +21889,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Téléphone",
-        "Telephone"
+        "Telephone",
+        "Téléphone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -22325,8 +22342,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -36960,8 +36977,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E Street Band",
         "E-Street Band",
+        "E Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -41208,8 +41225,8 @@
       "canonicalName": "Uncle Acid and the Deadbeats",
       "slug": "uncle-acid-and-the-deadbeats",
       "aliases": [
-        "Uncle Acid & The Deadbeats",
-        "Uncle Acid & the Deadbeats"
+        "Uncle Acid & the Deadbeats",
+        "Uncle Acid & The Deadbeats"
       ],
       "alternateSpellings": [],
       "members": [],

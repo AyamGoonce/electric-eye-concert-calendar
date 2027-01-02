@@ -297,6 +297,18 @@
 
   function heroArticles(index, artist, artistName) {
     if (!artist) return [];
+    // hc is authoritative, including an explicit empty list. Preserve the
+    // article's original thumbnail and use the separately reviewed image.
+    if (Array.isArray(artist.hc)) {
+      return artist.hc.filter(function (candidate) {
+        return candidate && Number.isInteger(candidate.id) &&
+          (artist.ar || []).includes(candidate.id) &&
+          index.articles[candidate.id] && safeImage(candidate.im);
+      }).map(function (candidate) {
+        return Object.assign({}, index.articles[candidate.id], {im:candidate.im});
+      });
+    }
+    // Transitional compatibility with a previously published index only.
     var names = [artistName].concat(artist.al || []).map(slugify).filter(Boolean);
     var articles = (artist.ar || []).map(function (id) {
       return index.articles[id];
