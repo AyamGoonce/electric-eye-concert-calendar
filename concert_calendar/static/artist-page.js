@@ -662,7 +662,8 @@
     }
     if (!/^ca-pub-\d{16}$/.test(client || "") || !/^\d{6,16}$/.test(slot || "") ||
         location.protocol !== "https:" || location.hostname !== "archive.electriceyerock.com" ||
-        location.pathname !== "/artist/"+slug+"/" || location.search ||
+        location.pathname !== "/artist/"+slug+"/" ||
+        (location.search && (!params || Array.from(params.keys()).some(function(key){return !/^utm_[a-z0-9_]+$/i.test(key) && !/^(fbclid|gclid|msclkid)$/i.test(key); }))) ||
         mount.dataset.archiveAdRequested) return;
     if(typeof document === "undefined" && typeof window.__tcfapi !== "function") return;
     var placed=false;
