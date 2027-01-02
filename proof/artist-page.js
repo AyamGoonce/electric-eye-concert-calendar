@@ -302,7 +302,7 @@
     if (Array.isArray(artist.hc)) {
       return artist.hc.filter(function (candidate) {
         return candidate && Number.isInteger(candidate.id) &&
-          (artist.ar || []).includes(candidate.id) &&
+          ((artist.ar || []).includes(candidate.id) || candidate.reviewedSource === true) &&
           index.articles[candidate.id] && safeImage(candidate.im);
       }).map(function (candidate) {
         return Object.assign({}, index.articles[candidate.id], {im:candidate.im});
