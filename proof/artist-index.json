@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2027-01-02T14:53:26Z",
+  "generatedAt": "2027-01-02T14:59:07Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -74,6 +74,7 @@
     "brutal death metal",
     "celtic",
     "celtic folk",
+    "celtic rock",
     "chamber pop",
     "chanson",
     "chanson alternative",
@@ -105,7 +106,10 @@
     "cool jazz",
     "country",
     "country music",
+    "country punk",
     "country rock",
+    "cow punk",
+    "cowpunk",
     "cpop",
     "crossover thrash",
     "crust",
@@ -233,6 +237,8 @@
     "hip hop",
     "hip hop rap",
     "hiphop",
+    "honky tonk",
+    "honkytonk",
     "house",
     "house music",
     "hybrid trap",
@@ -268,6 +274,7 @@
     "kpop",
     "krautrock",
     "latin",
+    "latin jazz",
     "latin soul",
     "lgbt hip hop",
     "live report",
@@ -305,8 +312,10 @@
     "musicals musical theatre",
     "musique classique",
     "natural trance",
+    "neo classical metal",
     "neo prog",
     "neo soul",
+    "neoclassical metal",
     "neofolk",
     "neosoul",
     "new age",
@@ -4567,8 +4576,8 @@
       "canonicalName": "Bireli Lagrene",
       "slug": "bireli-lagrene",
       "aliases": [
-        "Biréli Lagrene",
-        "Biréli Lagrène"
+        "Biréli Lagrène",
+        "Biréli Lagrene"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -7708,8 +7717,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "Clipping",
-        "clipping."
+        "clipping.",
+        "Clipping"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -18826,9 +18835,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
+        "Jesse \"Ed\" Davis",
         "Jesse ‘Ed’ Davis",
-        "Jesse Ed Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -22296,8 +22305,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -25441,10 +25450,10 @@
       "canonicalName": "Mikkey Dee",
       "slug": "mikkey-dee",
       "aliases": [
-        "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee and Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -27190,8 +27199,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason’s Saucerful of Secrets",
         "Nick Mason's Saucerful of Secrets",
+        "Nick Mason’s Saucerful of Secrets",
         "Nick Mason & Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
@@ -29856,15 +29865,15 @@
       "canonicalName": "Public Image Ltd.",
       "slug": "public-image-ltd",
       "aliases": [
-        "P.I.L.",
         "P.I.L",
-        "PiL",
+        "P.I.L.",
         "PIL",
+        "PiL",
         "Public Image",
         "Public Image Limited",
         "Public Image Limited.",
-        "Public Image, Ltd",
         "Public Image, Ltd.",
+        "Public Image, Ltd",
         "Public Image Ltd"
       ],
       "alternateSpellings": [],
@@ -33714,8 +33723,8 @@
       "canonicalName": "Slash",
       "slug": "slash",
       "aliases": [
-        "Slash feat. Myles Kennedy & The Conspirators",
-        "Slash feat. Myles Kennedy & the Conspirators"
+        "Slash feat. Myles Kennedy & the Conspirators",
+        "Slash feat. Myles Kennedy & The Conspirators"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -40090,8 +40099,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi/Trucks Band",
-        "Tedeschi Trucks Band"
+        "Tedeschi Trucks Band",
+        "Tedeschi/Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
@@ -42106,8 +42115,8 @@
       "canonicalName": "Uncle Acid and the Deadbeats",
       "slug": "uncle-acid-and-the-deadbeats",
       "aliases": [
-        "Uncle Acid & The Deadbeats",
-        "Uncle Acid & the Deadbeats"
+        "Uncle Acid & the Deadbeats",
+        "Uncle Acid & The Deadbeats"
       ],
       "alternateSpellings": [],
       "members": [],
