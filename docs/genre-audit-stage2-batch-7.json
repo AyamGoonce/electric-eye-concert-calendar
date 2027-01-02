@@ -1,0 +1,307 @@
+{
+  "baseline": "6e85f7a894927b9d9fe16c23a963a23c136f80cf",
+  "status": "unverified_candidates_only",
+  "candidates": [
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Heartland Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "billie-eilish",
+      "genre": "Pop",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "billie-eilish",
+      "genre": "Alternative Pop",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "dream-theater",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "lady-gaga",
+      "genre": "Dance-Pop",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "lady-gaga",
+      "genre": "Electropop",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "children-of-bodom",
+      "genre": "Melodic Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "rammstein",
+      "genre": "Industrial Metal",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "rob-zombie",
+      "genre": "Industrial Metal",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "dimmu-borgir",
+      "genre": "Symphonic Black Metal",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "franz-ferdinand",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "franz-ferdinand",
+      "genre": "Post-Punk Revival",
+      "action": "add",
+      "status": "taxonomy_candidate"
+    },
+    {
+      "slug": "steve-vai",
+      "genre": "Instrumental Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-claypool-lennon-delirium",
+      "genre": "Psychedelic Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "patrick-rondat",
+      "genre": "Instrumental Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "patrick-rondat",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-gathering",
+      "genre": "Gothic Metal",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-gathering",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "corrosion-of-conformity",
+      "genre": "Stoner Metal",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "jamiroquai",
+      "genre": "Disco",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "roger-waters",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "alter-bridge",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "black-stone-cherry",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "brandi-carlile",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "brandi-carlile",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "down",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "ghost",
+      "genre": "Heavy Metal",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "jethro-tull",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "lucinda-williams",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "prince",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-weeknd",
+      "genre": "Alternative R&B",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-weeknd",
+      "genre": "Synth-Pop",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "toto",
+      "genre": "AOR",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "yes",
+      "genre": "Art Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "m-pire-of-evil",
+      "genre": "Black Metal",
+      "severity": "major",
+      "reason": "Check Venom association",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "osi-and-the-jupiter",
+      "genre": "Rock",
+      "severity": "moderate",
+      "reason": "Neofolk more representative",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "lady-gaga",
+      "genre": "Americana",
+      "severity": "moderate",
+      "reason": "Album scope",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "lady-gaga",
+      "genre": "Country",
+      "severity": "moderate",
+      "reason": "Album scope",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "george-harrison",
+      "genre": "Electronic",
+      "severity": "moderate",
+      "reason": "Experimental album scope",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "ronnie-james-dio",
+      "genre": "Blues Rock",
+      "severity": "moderate",
+      "reason": "Early career scope",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "heaven-shall-burn",
+      "genre": "Deathcore",
+      "severity": "moderate",
+      "reason": "Check defining repertoire",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "oranssi-pazuzu",
+      "genre": "Blackgaze",
+      "severity": "moderate",
+      "reason": "Check psychedelic black metal identity",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "roger-waters",
+      "genre": "Blues Rock",
+      "severity": "moderate",
+      "reason": "Progressive rock more defining",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-pretenders",
+      "genre": "Punk",
+      "severity": "moderate",
+      "reason": "Check early repertoire",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification"
+    }
+  ],
+  "notes": [
+    "Screening not exhaustive; independent evidence pending.",
+    "Do not treat album-specific genres as erroneous merely because secondary.",
+    "Honor AC/DC principle and previous owner decisions."
+  ]
+}
