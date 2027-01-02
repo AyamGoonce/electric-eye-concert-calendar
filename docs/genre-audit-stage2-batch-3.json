@@ -1,0 +1,341 @@
+{
+  "baseline": "6e85f7a894927b9d9fe16c23a963a23c136f80cf",
+  "status": "unverified_candidates_only",
+  "candidates": [
+    {
+      "slug": "ags-connolly",
+      "genre": "Honky-Tonk",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ags-connolly",
+      "genre": "Outlaw Country",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "alain-souchon",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "alain-souchon",
+      "genre": "Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "anne-sila",
+      "genre": "Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "anne-sila",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ariel-pink",
+      "genre": "Indie Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ariel-pink",
+      "genre": "Lo-Fi",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ariel-pink",
+      "genre": "Psychedelic Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "axelle-red",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "axelle-red",
+      "genre": "Chanson Française",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "benabar",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "cancer",
+      "genre": "Thrash Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "dhani-harrison",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "dhani-harrison",
+      "genre": "Electronic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "duke-garwood",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "elliot-easton",
+      "genre": "Power Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "elliot-easton",
+      "genre": "New Wave",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "em-beihold",
+      "genre": "Indie Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "francesco-turrisi",
+      "genre": "World",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "gauvain-sers",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ginger-wildheart",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ginger-wildheart",
+      "genre": "Power Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "jawhar",
+      "genre": "Indie Folk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "lady-adrena",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "les-insus",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "mick-jagger",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "mick-jagger",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "mike-tramp",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "nicole-laurenne",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "patterson-hood",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "patterson-hood",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "peter-buck",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "renaud",
+      "genre": "Folk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "renaud",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "rhonda-smith",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "rhonda-smith",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ronnie-wood",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ronnie-wood",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "rozedale",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "scary-goldings",
+      "genre": "Jazz-Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "scary-goldings",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-cleopatras",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "tommy-henriksen",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "wolfgang-van-halen",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "wynchester",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "zemial",
+      "genre": "Thrash Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    }
+  ],
+  "notes": [
+    "Do not automatically transfer band genres to individual musicians.",
+    "Verify lesser-known identities and solo repertoire.",
+    "Cancer thrash classification is debatable; defer unless supported.",
+    "Honky-Tonk is a taxonomy candidate."
+  ]
+}
