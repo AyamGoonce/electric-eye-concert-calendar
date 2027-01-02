@@ -86,8 +86,11 @@
       artist &&
       artist.identity &&
       !artist.identity.hideFromArtistIndex &&
-      Array.isArray(artist.da) &&
-      artist.da.length
+      Array.isArray(artist.ar) &&
+      artist.ar.some(function(id) {
+        var article = content.articles && content.articles[id];
+        return article && /^https:\/\/www\.electriceyerock\.com\/\d{4}\/\d{2}\//.test(article.u || '');
+      })
     );
   }
 
