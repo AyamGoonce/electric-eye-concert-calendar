@@ -663,12 +663,11 @@
     if(location.protocol==="https:" && location.hostname==="archive.electriceyerock.com" &&
        location.pathname==="/artist/"+slug+"/" &&
        params && params.get("fc")==="alwaysshow" && params.get("fctype")==="gdpr"){
-      if(!document.querySelector("script[data-ee-consent-test]")){
+      if(!document.querySelector('script[src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1626857871792797"]')){
         var cmp=document.createElement("script");
         cmp.async=true;
         cmp.crossOrigin="anonymous";
         cmp.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1626857871792797";
-        cmp.setAttribute("data-ee-consent-test","1");
         document.head.append(cmp);
       }
       return;
@@ -712,12 +711,11 @@
     }
     try {
       if(typeof document==="undefined"){subscribe();return;}
-      if(!document.querySelector("script[data-ee-archive-ads]")){
+      if(!document.querySelector('script[src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+client+'"]')){
         var script=document.createElement("script");
         script.async=true;
         script.crossOrigin="anonymous";
         script.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+client;
-        script.setAttribute("data-ee-archive-ads","1");
         document.head.append(script);
       }
       var privacy=document.createElement("button");
