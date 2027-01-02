@@ -537,10 +537,11 @@
 
   function galleryCandidates(index,artist,day) {
     var seen=new Set(), candidates=[];
-    // Only direct subject coverage; incidental mentions never become gallery
-    // photos. The newest performance and newest published concert review
-    // (if different) always occupy the first slots when valid photos exist.
-    var reviews=(artist.da || []).map(function(id){return index.articles[id];}).filter(function(a){
+    // Authoritative gallery eligibility is separate from editorial articles
+    // and portraits. Older published assets retain direct-only behavior.
+    // The newest performance and publication remain pinned when available.
+    var reviewIds=Array.isArray(artist.ga)?artist.ga:(artist.da || []);
+    var reviews=reviewIds.map(function(id){return index.articles[id];}).filter(function(a){
       return a && (a.y==="concert_review" || a.reviewArchive===true) && Array.isArray(a.gp) &&
         /^https:\/\/(?:www\.)?electriceyerock\.com\/\d{4}\/\d{2}\/[^/?#]+\.html$/.test(a.u);
     }).map(function(a){
@@ -1219,5 +1220,6 @@
 
   renderWithAlbums();
 }());
+
 
 
