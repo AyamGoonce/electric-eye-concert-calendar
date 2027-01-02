@@ -1,0 +1,183 @@
+{
+  "status": "owner_approved_decisions_recorded_before_implementation",
+  "date": "2027-01-02",
+  "source": "Owner submission in Electric Eye genre audit chat; no exceptions entered",
+  "caseDecisions": {
+    "A": {
+      "remove": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        15,
+        17,
+        18,
+        20,
+        25,
+        29,
+        34,
+        35,
+        36
+      ],
+      "article_only": [
+        8,
+        30,
+        31
+      ],
+      "keep": [
+        12,
+        13,
+        14,
+        16,
+        19,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        32,
+        33,
+        37
+      ]
+    },
+    "B": {
+      "skip": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "add": [
+        8,
+        15
+      ],
+      "add_if_verified": [
+        6
+      ]
+    },
+    "C": {
+      "C01": "Skip all three proposed additions; retain article labels",
+      "C02": "Skip Chicago Blues for Carly Harvey and Selwyn Birchwood",
+      "C03": "Skip Rap for Earl Sweatshirt and MIKE",
+      "C04": "Skip Americana, Country, Folk, Old-Time Music for Francesco Turrisi; article only",
+      "C05": "Skip Folk for John Hiatt and Singer-Songwriter for Sonny Landreth",
+      "C06": "Skip Blues, Blues Rock, Jazz, Jazz Fusion for Johnny Depp",
+      "C07": "Skip Americana, Blues, Country for The Hamiltones",
+      "C08": "Add Art Rock, Hard Rock, Shoegaze subject to verification; skip Ambient, Dream Pop, Heavy Metal, Punk Rock, Synth-Pop; retain article labels"
+    }
+  },
+  "A_case_order": [
+    "Jamie Saft / New Zion Trio — Drum and Bass",
+    "The Rasmus — Garage Rock",
+    "The Rasmus — Punk",
+    "The Rasmus — Punk Rock",
+    "El Altar del Holocausto — Black Metal",
+    "El Altar del Holocausto — Blackgaze",
+    "Las Robertas — Blues Rock",
+    "Karen O & Danger Mouse — Jazz",
+    "Sugar — Hardcore Punk",
+    "M-Pire of Evil — Black Metal",
+    "Nathan Bowles — Rock",
+    "GA-20 — Americana",
+    "GA-20 — Roots Rock",
+    "Bootsy Collins — Rock",
+    "The National — Country",
+    "The Darts — Psychedelic Rock",
+    "Clutch — Heavy Metal",
+    "Peter Hook & The Light — Punk",
+    "The Horrors — Punk",
+    "Rhiannon Giddens — Rock",
+    "Black Lips — Country",
+    "Black Lips — Americana",
+    "Osees — Folk",
+    "Elton John — Film Score",
+    "Tedeschi Trucks Band — Country",
+    "Tedeschi Trucks Band — Jazz",
+    "Public Image Ltd — Punk Rock",
+    "Between the Buried and Me — Death Metal",
+    "Osi and the Jupiter — Rock",
+    "Lady Gaga — Americana",
+    "Lady Gaga — Country",
+    "George Harrison — Electronic",
+    "Ronnie James Dio — Blues Rock",
+    "Heaven Shall Burn — Deathcore",
+    "Oranssi Pazuzu — Blackgaze",
+    "Roger Waters — Blues Rock",
+    "The Pretenders — Punk"
+  ],
+  "B_case_order": [
+    "King Crimson — Experimental Rock",
+    "Wino — Stoner Rock",
+    "Cancer — Thrash Metal",
+    "Francesco Turrisi — World",
+    "Mick Jagger — Blues Rock",
+    "Wolfgang Van Halen — Alternative Rock",
+    "Yngwie Malmsteen — Power Metal",
+    "Alien Weaponry — Thrash Metal",
+    "Ancient — Melodic Black Metal",
+    "Billy Corgan — Alternative Pop",
+    "Crowbar — Doom Metal",
+    "Drive-By Truckers — Roots Rock",
+    "Eyehategod — Doom Metal",
+    "The Rasmus — Alternative Metal",
+    "Down — Southern Rock",
+    "Yes — Art Rock"
+  ],
+  "identity": {
+    "D01": "Exclude Chicago Blues Festival from artist index; preserve event and article classifications",
+    "D02": "Retain Roger Dean without musical genres",
+    "D03": "Merge Pink Monkey Birds into Kid Congo and the Pink Monkey Birds if identity equivalence confirmed"
+  },
+  "structural": {
+    "E01": "Retain and display both parent and child",
+    "E02": "Keep Rap and Hip-Hop separate but avoid automatic duplication",
+    "E03": "Merge Traditional Heavy Metal into Heavy Metal",
+    "E04": "Keep Gypsy Jazz and add Jazz Manouche alias",
+    "E05": "Rename Powerviolence and retain old alias",
+    "E06": "Make Soul immediate parent of Neo-Soul",
+    "E07": "Keep Italo Disco parent; improve Disco browsing",
+    "E08": "Retain Classic Rock",
+    "E09": "Retain Singer-Songwriter",
+    "E10": "Retain Lo-Fi and Jam Band",
+    "E11": "Include substantial career periods; exclude isolated experiments",
+    "E12": "Implement principal-subject attribution with safeguards",
+    "E13": "Allow independent article and artist genres",
+    "E14": "Retain equal prominence"
+  },
+  "taxonomy": {
+    "authorize_if_verified": [
+      "Latin Jazz",
+      "Celtic Rock",
+      "Honky-Tonk",
+      "Neoclassical Metal",
+      "Cowpunk"
+    ],
+    "do_not_add": [
+      "Contemporary Country",
+      "Post-Punk Revival"
+    ]
+  },
+  "notes": [
+    "Section G unresolved identities not explicitly decided; hold pending evidence.",
+    "Preserve prior 182 owner decisions and AC/DC Blues Rock withdrawal; flag conflicts rather than silently overriding.",
+    "Article-only means suppress artist-level attribution while retaining article labels. Do not edit Blogger labels without explicit authorization.",
+    "This decision record supersedes conflicting recommendations in earlier stage-two planning documents. Verification and regression gates remain required."
+  ]
+}
