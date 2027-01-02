@@ -1,0 +1,3728 @@
+{
+  "status": "verification_required_not_for_ingestion",
+  "baseline": "6e85f7a894927b9d9fe16c23a963a23c136f80cf",
+  "counts": {
+    "add": 324,
+    "review_remove_or_demote": 37
+  },
+  "candidates": [
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [
+        "https://www.electriceyerock.com/2012/07/bruce-springsteen-e-street-band.html",
+        "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-e-street-band-la.html"
+      ],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Heartland Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [
+        "https://www.electriceyerock.com/2012/07/bruce-springsteen-e-street-band.html",
+        "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-e-street-band-la.html"
+      ],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [
+        "https://www.electriceyerock.com/2012/07/bruce-springsteen-e-street-band.html",
+        "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-e-street-band-la.html"
+      ],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "guns-n-roses",
+      "genre": "Classic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [
+        "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html",
+        "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+        "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+        "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html"
+      ],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "guns-n-roses",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [
+        "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html",
+        "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+        "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+        "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html"
+      ],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "guns-n-roses",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [
+        "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html",
+        "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+        "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+        "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+        "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+        "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html"
+      ],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "angra",
+      "genre": "Power Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "angra",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "allen-toussaint",
+      "genre": "R&B",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "allen-toussaint",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "allen-toussaint",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Roots Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Country Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Grunge",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "jason-isbell-and-the-400-unit",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "jason-isbell-and-the-400-unit",
+      "genre": "Alt-Country",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "jason-isbell-and-the-400-unit",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "john-garcia",
+      "genre": "Stoner Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "john-garcia",
+      "genre": "Desert Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "madonna",
+      "genre": "Dance-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "madonna",
+      "genre": "Electropop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "bill-haley",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "bill-haley",
+      "genre": "Rockabilly",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "robin-trower",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "robin-trower",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-rolling-stones",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-rolling-stones",
+      "genre": "Classic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "bob-dylan",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "bob-dylan",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "judas-priest",
+      "genre": "Speed Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "king-crimson",
+      "genre": "Experimental Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "the-who",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-who",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-cure",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "depeche-mode",
+      "genre": "Electropop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "depeche-mode",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "steve-vai",
+      "genre": "Instrumental Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "steve-vai",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "katatonia",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "katatonia",
+      "genre": "Gothic Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "solace",
+      "genre": "Doom Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "solace",
+      "genre": "Stoner Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "hermano",
+      "genre": "Desert Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "toto",
+      "genre": "AOR",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "toto",
+      "genre": "Soft Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "49-winchester",
+      "genre": "Alt-Country",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "49-winchester",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "49-winchester",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "genesis",
+      "genre": "Art Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json"
+      ]
+    },
+    {
+      "slug": "ac-dc",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "evidence": [],
+      "checkpoints": [
+        "docs/genre-audit-stage2-checkpoint-2027-01-02.json",
+        "docs/genre-audit-stage2-batch-4.json"
+      ],
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "cindy-blackman-santana",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "crowded-house",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "crowded-house",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "cyndi-lauper",
+      "genre": "Dance-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "cyndi-lauper",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "cyndi-lauper",
+      "genre": "New Wave",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "earl-sweatshirt",
+      "genre": "Alternative Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "ex-hex",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "ex-hex",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "ex-hex",
+      "genre": "Power Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "francis-cabrel",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "francis-cabrel",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "hugues-aufray",
+      "genre": "Folk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "hugues-aufray",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "imelda-may",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "imelda-may",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "jeffrey-foucault",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "jeffrey-foucault",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "jesse-ed-davis",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Heartland Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "keith-richards",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "keith-richards",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "luke-combs",
+      "genre": "Contemporary Country",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "monty-alexander",
+      "genre": "Reggae",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "monty-alexander",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "paul-personne",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "pestilence",
+      "genre": "Technical Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "pestilence",
+      "genre": "Progressive Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "richard-marx",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "richard-marx",
+      "genre": "Soft Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "rosalie-cunningham",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "t-bone-burnett",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "t-bone-burnett",
+      "genre": "Roots Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "t-bone-burnett",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "the-waterboys",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "the-waterboys",
+      "genre": "Celtic Rock",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "todd-rundgren",
+      "genre": "Power Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "todd-rundgren",
+      "genre": "Art Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "todd-rundgren",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "vltimas",
+      "genre": "Blackened Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "wino",
+      "genre": "Stoner Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "wino",
+      "genre": "Stoner Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "zac-harmon",
+      "genre": "Electric Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "zac-harmon",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "alfredo-rodriguez",
+      "genre": "Jazz",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "alfredo-rodriguez",
+      "genre": "Latin Jazz",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "axl-rose",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "axl-rose",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "barrett-martin",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "barrett-martin",
+      "genre": "Grunge",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "barrett-martin",
+      "genre": "Jazz",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "david-vincent",
+      "genre": "Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "eddie-van-halen",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "eddie-van-halen",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "ewan-currie",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "ewan-currie",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "ewan-currie",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "john-mcgeoch",
+      "genre": "Post-Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "john-mcgeoch",
+      "genre": "New Wave",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "john-mcgeoch",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Psychedelic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "meghan-parnell",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "meghan-parnell",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "mike",
+      "genre": "Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "mike",
+      "genre": "Alternative Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "philippe-bussonnet",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "philippe-bussonnet",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "proscriptor-mcgovern",
+      "genre": "Black Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "proscriptor-mcgovern",
+      "genre": "Thrash Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "robert-jon-burrison",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "robert-jon-burrison",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "the-hamiltones",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "the-hamiltones",
+      "genre": "R&B",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "the-hamiltones",
+      "genre": "Gospel",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "tony-levin",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "tony-levin",
+      "genre": "Art Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "tony-levin",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "vinnie-stigma",
+      "genre": "Hardcore Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "vinnie-stigma",
+      "genre": "Punk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batches-1-2.json"
+      ]
+    },
+    {
+      "slug": "ags-connolly",
+      "genre": "Honky-Tonk",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "ags-connolly",
+      "genre": "Outlaw Country",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "alain-souchon",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "alain-souchon",
+      "genre": "Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "anne-sila",
+      "genre": "Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "anne-sila",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "ariel-pink",
+      "genre": "Indie Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "ariel-pink",
+      "genre": "Lo-Fi",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "ariel-pink",
+      "genre": "Psychedelic Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "axelle-red",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "axelle-red",
+      "genre": "Chanson Française",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "benabar",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "cancer",
+      "genre": "Thrash Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "dhani-harrison",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "dhani-harrison",
+      "genre": "Electronic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "duke-garwood",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "elliot-easton",
+      "genre": "Power Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "elliot-easton",
+      "genre": "New Wave",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "em-beihold",
+      "genre": "Indie Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "francesco-turrisi",
+      "genre": "World",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "gauvain-sers",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "ginger-wildheart",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "ginger-wildheart",
+      "genre": "Power Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "jawhar",
+      "genre": "Indie Folk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "lady-adrena",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "les-insus",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "mick-jagger",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "mick-jagger",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "mike-tramp",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "nicole-laurenne",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "patterson-hood",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "patterson-hood",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "peter-buck",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "renaud",
+      "genre": "Folk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "renaud",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "rhonda-smith",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "rhonda-smith",
+      "genre": "Jazz Fusion",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "ronnie-wood",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "ronnie-wood",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "rozedale",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "scary-goldings",
+      "genre": "Jazz-Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "scary-goldings",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "the-cleopatras",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "tommy-henriksen",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "wolfgang-van-halen",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "wynchester",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "zemial",
+      "genre": "Thrash Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-3.json"
+      ]
+    },
+    {
+      "slug": "bring-me-the-horizon",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "bring-me-the-horizon",
+      "genre": "Deathcore",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "charley-crockett",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "charley-crockett",
+      "genre": "Honky-Tonk",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "charli-xcx",
+      "genre": "Hyperpop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "charli-xcx",
+      "genre": "Dance-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "chic",
+      "genre": "R&B",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "chic",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "dark-tranquillity",
+      "genre": "Melodic Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "drive-by-truckers",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "drive-by-truckers",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "fontaines-d-c",
+      "genre": "Post-Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "fontaines-d-c",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "garbage",
+      "genre": "Electronic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "glenn-hughes",
+      "genre": "Funk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "glenn-hughes",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "kiss",
+      "genre": "Glam Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "kiss",
+      "genre": "Heavy Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "limp-bizkit",
+      "genre": "Rap Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "marilyn-manson",
+      "genre": "Industrial Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "marilyn-manson",
+      "genre": "Industrial Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "ministry",
+      "genre": "Industrial Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "nile-rodgers",
+      "genre": "Disco",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "nile-rodgers",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "patty-griffin",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "patty-griffin",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "plini",
+      "genre": "Instrumental Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "plini",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "public-enemy",
+      "genre": "Conscious Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "public-enemy",
+      "genre": "East Coast Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "ringo-starr",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "ringo-starr",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Roots Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "slipknot",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "slipknot",
+      "genre": "Groove Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "snow-patrol",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "snow-patrol",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "social-distortion",
+      "genre": "Cowpunk",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "social-distortion",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "stevie-wonder",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "stevie-wonder",
+      "genre": "R&B",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "stevie-wonder",
+      "genre": "Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "the-darkness",
+      "genre": "Glam Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "the-darkness",
+      "genre": "Glam Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "the-mission",
+      "genre": "Post-Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "tori-amos",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "tori-amos",
+      "genre": "Art Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "tori-amos",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "whitesnake",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "whitesnake",
+      "genre": "Glam Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "wishbone-ash",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "wishbone-ash",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "wu-tang-clan",
+      "genre": "East Coast Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "wu-tang-clan",
+      "genre": "Hardcore Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "yngwie-malmsteen",
+      "genre": "Neoclassical Metal",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "yngwie-malmsteen",
+      "genre": "Heavy Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "yngwie-malmsteen",
+      "genre": "Power Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-4.json"
+      ]
+    },
+    {
+      "slug": "alien-weaponry",
+      "genre": "Thrash Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "ambrose-akinmusire",
+      "genre": "Avant-Garde Jazz",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "ancient",
+      "genre": "Melodic Black Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "architects",
+      "genre": "Progressive Metalcore",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "billy-corgan",
+      "genre": "Alternative Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "bywater-call",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "bywater-call",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "clap-your-hands-say-yeah",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "clipping",
+      "genre": "Experimental Hip-Hop",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "crowbar",
+      "genre": "Doom Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "del-amitri",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "drive-by-truckers",
+      "genre": "Roots Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "dylan-leblanc",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "dylan-leblanc",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "eagle-eye-cherry",
+      "genre": "Pop Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "eyehategod",
+      "genre": "Doom Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "gang-of-four",
+      "genre": "Dance-Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "gonzalo-rubalcaba",
+      "genre": "Latin Jazz",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "gus-g",
+      "genre": "Power Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "jesse-sykes-the-sweet-hereafter",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "john-parr",
+      "genre": "AOR",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "kimberose",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "lee-fields-the-expressions",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "little-caesar",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "macklemore",
+      "genre": "Pop Rap",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "matt-berninger",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "melanie-c",
+      "genre": "Dance-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "nas",
+      "genre": "East Coast Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "nas",
+      "genre": "Boom Bap",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "papa-roach",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "q-lazzarus",
+      "genre": "Synth-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "robert-fripp",
+      "genre": "Experimental Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "selwyn-birchwood",
+      "genre": "Electric Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "skunk-anansie",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "staples-jr-singers",
+      "genre": "Gospel",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "taj-mahal",
+      "genre": "Electric Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "the-divine-comedy",
+      "genre": "Baroque Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "the-last-internationale",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "the-mastersons",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "the-the",
+      "genre": "New Wave",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "the-the",
+      "genre": "Post-Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "toots-the-maytals",
+      "genre": "Ska",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "toots-the-maytals",
+      "genre": "Rocksteady",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "ugly-kid-joe",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "weezer",
+      "genre": "Power Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "weezer",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-5.json"
+      ]
+    },
+    {
+      "slug": "jamie-saft-new-zion-trio",
+      "genre": "Drum and Bass",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Possible confusion between dub rhythm section and electronic genre",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "the-rasmus",
+      "genre": "Garage Rock",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Potentially misleading stylistic classification",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "the-rasmus",
+      "genre": "Punk",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Potentially misleading stylistic classification",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "the-rasmus",
+      "genre": "Punk Rock",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Potentially misleading stylistic classification",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "genre": "Black Metal",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Check against instrumental post-metal repertoire",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "genre": "Blackgaze",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Check against instrumental post-metal repertoire",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "las-robertas",
+      "genre": "Blues Rock",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Psychedelic garage rock may be more representative",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "nathan-bowles",
+      "genre": "Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Experimental old-time repertoire may be obscured",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "ga-20",
+      "genre": "Americana",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Electric blues more defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "ga-20",
+      "genre": "Roots Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Electric blues more defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "bootsy-collins",
+      "genre": "Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Funk identity more defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "karen-o-danger-mouse",
+      "genre": "Jazz",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Check project-specific evidence",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "the-national",
+      "genre": "Country",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Early alt-country associations may not justify broad country label",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "the-darts",
+      "genre": "Psychedelic Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Garage punk more defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "clutch",
+      "genre": "Heavy Metal",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Hard rock and stoner rock more defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "peter-hook-the-light",
+      "genre": "Punk",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Post-punk and synth-pop more defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "the-horrors",
+      "genre": "Punk",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check early garage punk period",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "rhiannon-giddens",
+      "genre": "Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Broad roots repertoire does not necessarily imply rock",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "sugar",
+      "genre": "Hardcore Punk",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Check Bob Mould band attribution versus solo project",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "the-black-lips",
+      "genre": "Country",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check album-specific scope",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "the-black-lips",
+      "genre": "Americana",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check album-specific scope",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "osees",
+      "genre": "Folk",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Early repertoire versus current identity",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "elton-john",
+      "genre": "Film Score",
+      "action": "review_remove_or_demote",
+      "severity": "minor",
+      "reason": "Role or project-specific rather than defining",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "the-tedeschi-trucks-band",
+      "genre": "Country",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check whether influence rather than defining genre",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "the-tedeschi-trucks-band",
+      "genre": "Jazz",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check whether influence rather than defining genre",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "public-image-ltd",
+      "genre": "Punk Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Distinguish Sex Pistols association",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "between-the-buried-and-me",
+      "genre": "Death Metal",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check historical versus defining scope",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "between-the-buried-and-me",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "las-robertas",
+      "genre": "Psychedelic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "las-robertas",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "genre": "Post-Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "the-rasmus",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-6.json"
+      ]
+    },
+    {
+      "slug": "billie-eilish",
+      "genre": "Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "billie-eilish",
+      "genre": "Alternative Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "dream-theater",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "lady-gaga",
+      "genre": "Dance-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "lady-gaga",
+      "genre": "Electropop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "children-of-bodom",
+      "genre": "Melodic Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "rammstein",
+      "genre": "Industrial Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "rob-zombie",
+      "genre": "Industrial Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "dimmu-borgir",
+      "genre": "Symphonic Black Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "franz-ferdinand",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "franz-ferdinand",
+      "genre": "Post-Punk Revival",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "the-claypool-lennon-delirium",
+      "genre": "Psychedelic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "patrick-rondat",
+      "genre": "Instrumental Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "patrick-rondat",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "the-gathering",
+      "genre": "Gothic Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "the-gathering",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "corrosion-of-conformity",
+      "genre": "Stoner Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "jamiroquai",
+      "genre": "Disco",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "roger-waters",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "alter-bridge",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "black-stone-cherry",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "brandi-carlile",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "brandi-carlile",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "down",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "ghost",
+      "genre": "Heavy Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "jethro-tull",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "lucinda-williams",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "prince",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "the-weeknd",
+      "genre": "Alternative R&B",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "the-weeknd",
+      "genre": "Synth-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "yes",
+      "genre": "Art Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "m-pire-of-evil",
+      "genre": "Black Metal",
+      "severity": "major",
+      "reason": "Check Venom association",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "osi-and-the-jupiter",
+      "genre": "Rock",
+      "severity": "moderate",
+      "reason": "Neofolk more representative",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "lady-gaga",
+      "genre": "Americana",
+      "severity": "moderate",
+      "reason": "Album scope",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "lady-gaga",
+      "genre": "Country",
+      "severity": "moderate",
+      "reason": "Album scope",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "george-harrison",
+      "genre": "Electronic",
+      "severity": "moderate",
+      "reason": "Experimental album scope",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "ronnie-james-dio",
+      "genre": "Blues Rock",
+      "severity": "moderate",
+      "reason": "Early career scope",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "heaven-shall-burn",
+      "genre": "Deathcore",
+      "severity": "moderate",
+      "reason": "Check defining repertoire",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "oranssi-pazuzu",
+      "genre": "Blackgaze",
+      "severity": "moderate",
+      "reason": "Check psychedelic black metal identity",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "roger-waters",
+      "genre": "Blues Rock",
+      "severity": "moderate",
+      "reason": "Progressive rock more defining",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    },
+    {
+      "slug": "the-pretenders",
+      "genre": "Punk",
+      "severity": "moderate",
+      "reason": "Check early repertoire",
+      "action": "review_remove_or_demote",
+      "status": "needs_independent_verification",
+      "checkpoints": [
+        "docs/genre-audit-stage2-batch-7.json"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "withdrawals": [
+    {
+      "slug": "ac-dc",
+      "genre": "Blues Rock",
+      "reason": "owner considers overly pedantic"
+    }
+  ]
+}
