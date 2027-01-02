@@ -74,7 +74,11 @@ class ArtistImages(unittest.TestCase):
         self.assertFalse(axl["identity"]["hideFromArtistIndex"])
         self.assertEqual([0,2,3],axl["ar"])
         self.assertEqual([0,3],axl["da"])
+        # Isolate automatic selection from the production override registry.
+        apply_artist_images(index,{})
         self.assertEqual([3],[r["id"] for r in axl["hc"]])
+        apply_artist_images(index,{"axl-rose":{"article_url":index["articles"][2]["u"],"image_url":BASE+"band.jpg"}})
+        self.assertEqual([2],[r["id"] for r in axl["hc"]])
         self.assertNotIn("axl-rose",index["articles"][1]["a"])
 
 if __name__ == "__main__":
