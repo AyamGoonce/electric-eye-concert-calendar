@@ -1,0 +1,269 @@
+{
+  "baseline": "6e85f7a894927b9d9fe16c23a963a23c136f80cf",
+  "status": "unverified_candidates_only",
+  "candidates": [
+    {
+      "slug": "jamie-saft-new-zion-trio",
+      "genre": "Drum and Bass",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Possible confusion between dub rhythm section and electronic genre",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-rasmus",
+      "genre": "Garage Rock",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Potentially misleading stylistic classification",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-rasmus",
+      "genre": "Punk",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Potentially misleading stylistic classification",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-rasmus",
+      "genre": "Punk Rock",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Potentially misleading stylistic classification",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "genre": "Black Metal",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Check against instrumental post-metal repertoire",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "genre": "Blackgaze",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Check against instrumental post-metal repertoire",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "las-robertas",
+      "genre": "Blues Rock",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Psychedelic garage rock may be more representative",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "nathan-bowles",
+      "genre": "Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Experimental old-time repertoire may be obscured",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "ga-20",
+      "genre": "Americana",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Electric blues more defining",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "ga-20",
+      "genre": "Roots Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Electric blues more defining",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "bootsy-collins",
+      "genre": "Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Funk identity more defining",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "karen-o-danger-mouse",
+      "genre": "Jazz",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Check project-specific evidence",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-national",
+      "genre": "Country",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Early alt-country associations may not justify broad country label",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-darts",
+      "genre": "Psychedelic Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Garage punk more defining",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "clutch",
+      "genre": "Heavy Metal",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Hard rock and stoner rock more defining",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "peter-hook-the-light",
+      "genre": "Punk",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Post-punk and synth-pop more defining",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-horrors",
+      "genre": "Punk",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check early garage punk period",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "rhiannon-giddens",
+      "genre": "Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Broad roots repertoire does not necessarily imply rock",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "sugar",
+      "genre": "Hardcore Punk",
+      "action": "review_remove_or_demote",
+      "severity": "major",
+      "reason": "Check Bob Mould band attribution versus solo project",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-black-lips",
+      "genre": "Country",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check album-specific scope",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-black-lips",
+      "genre": "Americana",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check album-specific scope",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "osees",
+      "genre": "Folk",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Early repertoire versus current identity",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "elton-john",
+      "genre": "Film Score",
+      "action": "review_remove_or_demote",
+      "severity": "minor",
+      "reason": "Role or project-specific rather than defining",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-tedeschi-trucks-band",
+      "genre": "Country",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check whether influence rather than defining genre",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-tedeschi-trucks-band",
+      "genre": "Jazz",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check whether influence rather than defining genre",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "public-image-ltd",
+      "genre": "Punk Rock",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Distinguish Sex Pistols association",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "between-the-buried-and-me",
+      "genre": "Death Metal",
+      "action": "review_remove_or_demote",
+      "severity": "moderate",
+      "reason": "Check historical versus defining scope",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "between-the-buried-and-me",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "las-robertas",
+      "genre": "Psychedelic Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "las-robertas",
+      "genre": "Garage Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "el-altar-del-holocausto",
+      "genre": "Post-Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "bob-dylan",
+      "genre": "Folk Rock",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "bob-dylan",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification"
+    },
+    {
+      "slug": "the-rasmus",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification"
+    }
+  ],
+  "notes": [
+    "No removals authorized by this file alone; verify article and provider evidence.",
+    "Preserve owner decisions and historical genre scope.",
+    "High-density group screened, qualitative review incomplete."
+  ]
+}
