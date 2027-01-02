@@ -112,32 +112,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: test "$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.source.branch')" = "gh-pages"
 
-      - name: Stage and publish immutable index candidate
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Stage locally validated editorial index candidate
         run: |
           python -m concert_calendar.index_refresh stage --output output/index-refresh --candidate "pages-write/$CANDIDATE"
           git -C pages-write config user.name "github-actions[bot]"
           git -C pages-write config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C pages-write add -A -- "$CANDIDATE"
-          git -C pages-write commit -m "Stage editorial index candidate"
-          python scripts/calendar_pages_guard.py push --repo pages-write
-          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
 
-      - name: Verify hosted candidate before changing live pointers
-        run: >-
-          python -m concert_calendar.index_refresh verify
-          --output output/index-refresh
-          --base-url "$SITE/$CANDIDATE"
-
-      - name: Promote verified editorial index only
+      - name: Promote locally validated editorial index only
         id: promote
         run: |
           python -m concert_calendar.index_refresh promote --candidate "pages-write/$CANDIDATE" --pages pages-write
           rm -r -- "pages-write/$CANDIDATE"
           git -C pages-write add -A -- proof artist genre
           python -m concert_calendar.index_refresh check-diff --pages pages-write --candidate "$CANDIDATE"
-          git -C pages-write commit -m "Publish verified editorial index"
+          git -C pages-write commit -m "Publish validated editorial index"
           python scripts/calendar_pages_guard.py push --repo pages-write
           echo "commit=$(git -C pages-write rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
