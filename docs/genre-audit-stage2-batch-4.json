@@ -1,0 +1,466 @@
+{
+  "baseline": "6e85f7a894927b9d9fe16c23a963a23c136f80cf",
+  "status": "unverified_candidates_only",
+  "candidates": [
+    {
+      "slug": "ac-dc",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ac-dc",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "bring-me-the-horizon",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "bring-me-the-horizon",
+      "genre": "Deathcore",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "charley-crockett",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "charley-crockett",
+      "genre": "Honky-Tonk",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "charli-xcx",
+      "genre": "Hyperpop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "charli-xcx",
+      "genre": "Dance-Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "chic",
+      "genre": "R&B",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "chic",
+      "genre": "Soul",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "dark-tranquillity",
+      "genre": "Melodic Death Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "drive-by-truckers",
+      "genre": "Southern Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "drive-by-truckers",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "fontaines-d-c",
+      "genre": "Post-Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "fontaines-d-c",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "garbage",
+      "genre": "Electronic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "glenn-hughes",
+      "genre": "Funk Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "glenn-hughes",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "kiss",
+      "genre": "Glam Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "kiss",
+      "genre": "Heavy Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "limp-bizkit",
+      "genre": "Rap Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "marilyn-manson",
+      "genre": "Industrial Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "marilyn-manson",
+      "genre": "Industrial Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ministry",
+      "genre": "Industrial Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "nile-rodgers",
+      "genre": "Disco",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "nile-rodgers",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "patty-griffin",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "patty-griffin",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "plini",
+      "genre": "Instrumental Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "plini",
+      "genre": "Progressive Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "public-enemy",
+      "genre": "Conscious Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "public-enemy",
+      "genre": "East Coast Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ringo-starr",
+      "genre": "Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ringo-starr",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Blues",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Roots Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Americana",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "slipknot",
+      "genre": "Alternative Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "slipknot",
+      "genre": "Groove Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "snow-patrol",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "snow-patrol",
+      "genre": "Indie Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "social-distortion",
+      "genre": "Cowpunk",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "social-distortion",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "stevie-wonder",
+      "genre": "Funk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "stevie-wonder",
+      "genre": "R&B",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "stevie-wonder",
+      "genre": "Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-darkness",
+      "genre": "Glam Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-darkness",
+      "genre": "Glam Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-mission",
+      "genre": "Post-Punk",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-rolling-stones",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-rolling-stones",
+      "genre": "Classic Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-who",
+      "genre": "Hard Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "the-who",
+      "genre": "Rock and Roll",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "tori-amos",
+      "genre": "Alternative Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "tori-amos",
+      "genre": "Art Pop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "tori-amos",
+      "genre": "Singer-Songwriter",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "whitesnake",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "whitesnake",
+      "genre": "Glam Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "wishbone-ash",
+      "genre": "Progressive Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "wishbone-ash",
+      "genre": "Blues Rock",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "wu-tang-clan",
+      "genre": "East Coast Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "wu-tang-clan",
+      "genre": "Hardcore Hip-Hop",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "yngwie-malmsteen",
+      "genre": "Neoclassical Metal",
+      "action": "add",
+      "status": "taxonomy_candidate",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "yngwie-malmsteen",
+      "genre": "Heavy Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    },
+    {
+      "slug": "yngwie-malmsteen",
+      "genre": "Power Metal",
+      "action": "add",
+      "status": "needs_independent_verification",
+      "source": "preliminary musical knowledge; not verified"
+    }
+  ],
+  "notes": [
+    "Yngwie Malmsteen blues classification may reflect one album rather than defining style; review prominence.",
+    "Nile Rodgers requires solo/Chic/producer scope distinction.",
+    "Historical and hybrid genre candidates require verification."
+  ]
+}
