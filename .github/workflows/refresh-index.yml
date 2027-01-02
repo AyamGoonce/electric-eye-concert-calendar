@@ -32,6 +32,14 @@ on:
       - 'concert_calendar/static/artist-page.js'
       - 'concert_calendar/static/artist-page.css'
       - 'concert_calendar/index_refresh.py'
+      - 'concert_calendar/genre_index.py'
+      - 'concert_calendar/genre_external.py'
+      - 'concert_calendar/genre_review.py'
+      - 'concert_calendar/genre_review_decisions.json'
+      - 'concert_calendar/genre_audit_continuity.json'
+      - 'concert_calendar/genre_editorial_continuity.json'
+      - 'concert_calendar/genre_taxonomy.json'
+      - 'tests/test_genre_review.py'
       - 'tests/test-artist-social.cjs'
       - 'tests/test_index_refresh.py'
 
@@ -69,7 +77,7 @@ jobs:
         run: python -m pip install --requirement requirements.txt
 
       - name: Validate index refresh and publication guards
-        run: python -m unittest tests.test_index_refresh tests.test_artist_image_selection tests.test_archive_index tests.test_archive_seo tests.test_production_export tests.test_live_photos tests.test_gallery_eligibility tests.test_content_index tests.test_calendar_pages_guard tests.test_genre_index tests.test_venue_articles tests.test_venue_index
+        run: python -m unittest tests.test_index_refresh tests.test_artist_image_selection tests.test_archive_index tests.test_archive_seo tests.test_production_export tests.test_live_photos tests.test_gallery_eligibility tests.test_content_index tests.test_calendar_pages_guard tests.test_genre_index tests.test_genre_review tests.test_venue_articles tests.test_venue_index
 
       - name: Validate artist page renderer
         run: node --test tests/test-artist-social.cjs

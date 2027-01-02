@@ -117,21 +117,25 @@ class IndexRefreshTests(unittest.TestCase):
     def test_published_genre_evidence_uses_no_external_network(self):
         mappings = self.root / "mappings.json"
         mappings.write_text('{"artists":[]}')
-        content = {"artists": {"test-act": {"n": "Fictitious Test Act", "ar": []},
+        mid = "a0000000-0000-0000-0000-000000000001"
+        content = {"artists": {"test-act": {"n": "Fictitious Test Act", "ar": [],
+                                            "identity": {"musicBrainzId": mid}},
                                "similar-act": {"n": "Fictitious Test Acts", "ar": []}},
                    "articles": []}
-        evidence = {"Fictitious Test Act": {"Doom Metal": ["musicbrainz"],
-                                            "Jazz": ["apple"]}}
-        with (
-            patch("concert_calendar.genre_index.resolve_musicbrainz_genres", side_effect=AssertionError),
-            patch("concert_calendar.genre_index.wikidata_detailed_lookup", side_effect=AssertionError),
-            patch("concert_calendar.genre_index.apple_detailed_lookup", side_effect=AssertionError),
-        ):
+        evidence = {"test-act": {"Doom Metal": {
+            "status": "resolved", "provider": "musicbrainz", "entityId": mid,
+            "rawEvidence": [{"raw": "Doom Metal", "weight": 4}],
+        }}, "Fictitious Test Acts": {"Jazz": ["apple"]}}
+        with patch("concert_calendar.genre_index.anchored_detailed_lookup", side_effect=AssertionError):
             genres = refresh.build_genre_index(mappings_path=mappings, content_index=content,
                                                 published_external_evidence=evidence)
         self.assertIn("Doom Metal", genres["reviewGenres"]["test-act"]["direct"])
-        self.assertNotIn("Jazz", genres["reviewGenres"]["test-act"]["direct"])
         self.assertEqual(genres["reviewGenres"]["similar-act"]["direct"], [])
+        content["artists"]["test-act"]["identity"]["musicBrainzId"] = "b0000000-0000-0000-0000-000000000002"
+        with patch("concert_calendar.genre_index.anchored_detailed_lookup", side_effect=AssertionError):
+            genres = refresh.build_genre_index(mappings_path=mappings, content_index=content,
+                                                published_external_evidence=evidence)
+        self.assertEqual([], genres["reviewGenres"]["test-act"]["direct"])
 
     def test_hosted_verification_rejects_valid_but_stale_index(self):
         self.prepare()

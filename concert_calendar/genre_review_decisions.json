@@ -1,0 +1,1256 @@
+{
+  "version": 1,
+  "reviewDate": "2027-01-02",
+  "source": "Electric Eye owner-reviewed artist–genre audit, 182 decisions from tabs Clearly Wrong and Debatable; exact canonical slug, not artist-name search.",
+  "publishedBaseline": "3cdf09ba4e3826095798b996bec53dd78d255408",
+  "artists": {
+    "a-perfect-circle": {
+      "artist": "A Perfect Circle",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "abbath": {
+      "artist": "Abbath",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "aborted": {
+      "artist": "Aborted",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "acid-bath": {
+      "artist": "Acid Bath",
+      "keep": [
+        "Heavy Metal"
+      ],
+      "remove": []
+    },
+    "agnostic-front": {
+      "artist": "Agnostic Front",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "alien-weaponry": {
+      "artist": "Alien Weaponry",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "andy-cairns": {
+      "artist": "Andy Cairns",
+      "keep": [],
+      "remove": [
+        "Folk",
+        "Traditional Folk"
+      ]
+    },
+    "anneke-van-giersbergen": {
+      "artist": "Anneke Van Giersbergen",
+      "keep": [
+        "Gothic Rock",
+        "Symphonic Metal"
+      ],
+      "remove": []
+    },
+    "arch-enemy": {
+      "artist": "Arch Enemy",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "atheist": {
+      "artist": "Atheist",
+      "keep": [],
+      "remove": [
+        "Progressive Rock",
+        "Rock"
+      ]
+    },
+    "aura-noir": {
+      "artist": "Aura Noir",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "avatar": {
+      "artist": "Avatar",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "barry-mills": {
+      "artist": "Barry Mills",
+      "keep": [],
+      "remove": [
+        "Classical"
+      ]
+    },
+    "beasto-blanco": {
+      "artist": "Beastö Blancö",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "behemoth": {
+      "artist": "Behemoth",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "between-the-buried-and-me": {
+      "artist": "Between The Buried And Me",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "black-bomb-a": {
+      "artist": "Black Bomb A",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "black-veil-brides": {
+      "artist": "Black Veil Brides",
+      "keep": [
+        "Heavy Metal"
+      ],
+      "remove": []
+    },
+    "blackberry-smoke": {
+      "artist": "Blackberry Smoke",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "bloodywood": {
+      "artist": "Bloodywood",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "breaking-benjamin": {
+      "artist": "Breaking Benjamin",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "bring-me-the-horizon": {
+      "artist": "Bring Me The Horizon",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "bury-tomorrow": {
+      "artist": "Bury Tomorrow",
+      "keep": [],
+      "remove": [
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    "cannibal-corpse": {
+      "artist": "Cannibal Corpse",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "children-of-bodom": {
+      "artist": "Children of Bodom",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "chuck-garric": {
+      "artist": "Chuck Garric",
+      "keep": [],
+      "remove": [
+        "Pop"
+      ]
+    },
+    "clint-eastwood": {
+      "artist": "Clint Eastwood",
+      "keep": [],
+      "remove": [
+        "Reggae",
+        "Reggae / Dub / Ska"
+      ]
+    },
+    "clutch": {
+      "artist": "Clutch",
+      "keep": [],
+      "remove": [
+        "Blues"
+      ]
+    },
+    "coroner": {
+      "artist": "Coroner",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "corrosion-of-conformity": {
+      "artist": "Corrosion of Conformity",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "crowbar": {
+      "artist": "Crowbar",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "cryptodira": {
+      "artist": "Cryptodira",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "cymande": {
+      "artist": "Cymande",
+      "keep": [
+        "Ska"
+      ],
+      "remove": []
+    },
+    "dark-funeral": {
+      "artist": "Dark Funeral",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "dd-rey": {
+      "artist": "DD Rey",
+      "keep": [
+        "Country"
+      ],
+      "remove": []
+    },
+    "deicide": {
+      "artist": "Deicide",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "delicate-steve": {
+      "artist": "Delicate Steve",
+      "keep": [],
+      "remove": [
+        "Synthwave"
+      ]
+    },
+    "devangelic": {
+      "artist": "Devangelic",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "disembodied-tyrant": {
+      "artist": "Disembodied Tyrant",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "dopelord": {
+      "artist": "Dopelord",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "down": {
+      "artist": "Down",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "earth": {
+      "artist": "Earth",
+      "keep": [],
+      "remove": [
+        "Grunge",
+        "Heavy Metal"
+      ]
+    },
+    "earthmotion": {
+      "artist": "EarthMotion",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "eiv-r": {
+      "artist": "Eivør",
+      "keep": [],
+      "remove": [
+        "Metal"
+      ]
+    },
+    "electric-callboy": {
+      "artist": "Electric Callboy",
+      "keep": [],
+      "remove": [
+        "Disco",
+        "R&B / Soul / Funk"
+      ]
+    },
+    "elton-john": {
+      "artist": "Elton John",
+      "keep": [],
+      "remove": [
+        "Folk"
+      ]
+    },
+    "enhancer": {
+      "artist": "Enhancer",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "eyehategod": {
+      "artist": "Eyehategod",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "fixation": {
+      "artist": "Fixation",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "flea": {
+      "artist": "Flea",
+      "keep": [],
+      "remove": [
+        "Alternative Rock",
+        "Rock"
+      ]
+    },
+    "ga-20": {
+      "artist": "GA-20",
+      "keep": [],
+      "remove": [
+        "Country"
+      ]
+    },
+    "galactic-empire": {
+      "artist": "Galactic Empire",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "george-harrison": {
+      "artist": "George Harrison",
+      "keep": [],
+      "remove": [
+        "Folk"
+      ]
+    },
+    "gov-t-mule": {
+      "artist": "Gov't Mule",
+      "keep": [],
+      "remove": [
+        "Country"
+      ]
+    },
+    "grove": {
+      "artist": "Grove",
+      "keep": [],
+      "remove": [
+        "Alternative Rock",
+        "Rock"
+      ]
+    },
+    "halestorm": {
+      "artist": "Halestorm",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "hatebreed": {
+      "artist": "Hatebreed",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "hilight-tribe": {
+      "artist": "Hilight Tribe",
+      "keep": [
+        "Drum and Bass",
+        "House"
+      ],
+      "remove": [
+        "Rock"
+      ]
+    },
+    "hohnen-ford": {
+      "artist": "Hohnen Ford",
+      "keep": [],
+      "remove": [
+        "Folk"
+      ]
+    },
+    "hypocrisy": {
+      "artist": "Hypocrisy",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "ice-nine-kills": {
+      "artist": "Ice Nine Kills",
+      "keep": [],
+      "remove": [
+        "Heavy Metal",
+        "Symphonic Metal"
+      ]
+    },
+    "in-flames": {
+      "artist": "In Flames",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "jared-james-nichols": {
+      "artist": "Jared James Nichols",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "jay-bellerose": {
+      "artist": "Jay Bellerose",
+      "keep": [],
+      "remove": [
+        "Alternative Rock"
+      ]
+    },
+    "jerry-joseph": {
+      "artist": "Jerry Joseph",
+      "keep": [
+        "Country",
+        "Folk"
+      ],
+      "remove": []
+    },
+    "jinjer": {
+      "artist": "Jinjer",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "joe-black": {
+      "artist": "Joe Black",
+      "keep": [],
+      "remove": [
+        "Art Pop",
+        "Gothic Rock",
+        "Pop"
+      ]
+    },
+    "john-lydon": {
+      "artist": "John Lydon",
+      "keep": [
+        "Noise Rock"
+      ],
+      "remove": [
+        "Dance-Punk",
+        "Pop",
+        "Post-Rock"
+      ]
+    },
+    "john-mayer": {
+      "artist": "John Mayer",
+      "keep": [],
+      "remove": [
+        "Folk"
+      ]
+    },
+    "joy-division": {
+      "artist": "Joy Division",
+      "keep": [],
+      "remove": [
+        "Pop",
+        "Synth-Pop"
+      ]
+    },
+    "justin-robinson": {
+      "artist": "Justin Robinson",
+      "keep": [],
+      "remove": [
+        "Jazz"
+      ]
+    },
+    "killer-kin": {
+      "artist": "Killer Kin",
+      "keep": [],
+      "remove": [
+        "Heavy Metal",
+        "Metal"
+      ]
+    },
+    "klone": {
+      "artist": "Klone",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "kris-barras-band": {
+      "artist": "Kris Barras Band",
+      "keep": [],
+      "remove": [
+        "Metal"
+      ]
+    },
+    "kvelertak": {
+      "artist": "Kvelertak",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "larkin-poe": {
+      "artist": "Larkin Poe",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "laura-cox": {
+      "artist": "Laura Cox",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "limp-bizkit": {
+      "artist": "Limp Bizkit",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "little-steven-van-zandt": {
+      "artist": "\"Little\" Steven Van Zandt",
+      "keep": [],
+      "remove": [
+        "Jazz"
+      ]
+    },
+    "m-pire-of-evil": {
+      "artist": "M-Pire of Evil",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "magne-furuholmen": {
+      "artist": "Magne Furuholmen",
+      "keep": [
+        "Synth-Pop"
+      ],
+      "remove": []
+    },
+    "mammoth-wvh": {
+      "artist": "Mammoth (WVH)",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "marcus-king": {
+      "artist": "Marcus King",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "marduk": {
+      "artist": "Marduk",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "massive-wagons": {
+      "artist": "Massive Wagons",
+      "keep": [],
+      "remove": [
+        "Punk",
+        "Punk Rock"
+      ]
+    },
+    "mastodon": {
+      "artist": "Mastodon",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "megan-moroney": {
+      "artist": "Megan Moroney",
+      "keep": [],
+      "remove": [
+        "Folk"
+      ]
+    },
+    "melanie-c": {
+      "artist": "Melanie C",
+      "keep": [],
+      "remove": [
+        "R&B / Soul / Funk"
+      ]
+    },
+    "mimi-barks": {
+      "artist": "Mimi Barks",
+      "keep": [],
+      "remove": [
+        "Hard Rock"
+      ]
+    },
+    "morten-harket": {
+      "artist": "Morten Harket",
+      "keep": [
+        "New Wave",
+        "Synth-Pop"
+      ],
+      "remove": [
+        "Alternative Rock"
+      ]
+    },
+    "mothica": {
+      "artist": "Mothica",
+      "keep": [
+        "Gothic Rock"
+      ],
+      "remove": []
+    },
+    "motionless-in-white": {
+      "artist": "Motionless in White",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "napalm-death": {
+      "artist": "Napalm Death",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "obituary": {
+      "artist": "Obituary",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "obscura": {
+      "artist": "Obscura",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "old-man-s-child": {
+      "artist": "Old Man's Child",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "opeth": {
+      "artist": "Opeth",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "oranssi-pazuzu": {
+      "artist": "Oranssi Pazuzu",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "osi-and-the-jupiter": {
+      "artist": "Osi and the Jupiter",
+      "keep": [],
+      "remove": [
+        "Gothic Rock",
+        "Metal"
+      ]
+    },
+    "papa-roach": {
+      "artist": "Papa Roach",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "point-mort": {
+      "artist": "Point Mort",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "possessed": {
+      "artist": "Possessed",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "public-house": {
+      "artist": "Public House",
+      "keep": [],
+      "remove": [
+        "Electronic",
+        "Hard Rock"
+      ]
+    },
+    "rob-zombie": {
+      "artist": "Rob Zombie",
+      "keep": [],
+      "remove": [
+        "Punk"
+      ]
+    },
+    "robert-jon-the-wreck": {
+      "artist": "Robert Jon & The Wreck",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "robert-quine": {
+      "artist": "Robert Quine",
+      "keep": [],
+      "remove": [
+        "Pop"
+      ]
+    },
+    "rufus-wainwright": {
+      "artist": "Rufus Wainwright",
+      "keep": [
+        "Folk"
+      ],
+      "remove": []
+    },
+    "ryadh": {
+      "artist": "Ryadh",
+      "keep": [
+        "Folk",
+        "Singer-Songwriter"
+      ],
+      "remove": []
+    },
+    "sam-quealey": {
+      "artist": "Sam Quealey",
+      "keep": [],
+      "remove": [
+        "Rock"
+      ]
+    },
+    "sanguisugabogg": {
+      "artist": "Sanguisugabogg",
+      "keep": [],
+      "remove": [
+        "Hardcore Punk",
+        "Heavy Metal",
+        "Punk"
+      ]
+    },
+    "scour": {
+      "artist": "Scour",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "sepultura": {
+      "artist": "Sepultura",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "shadow-of-intent": {
+      "artist": "Shadow of Intent",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "six-feet-under": {
+      "artist": "Six Feet Under",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "skynd": {
+      "artist": "Skynd",
+      "keep": [
+        "Emo"
+      ],
+      "remove": [
+        "Metal",
+        "Nu Metal",
+        "Punk"
+      ]
+    },
+    "slipknot": {
+      "artist": "Slipknot",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "soilwork": {
+      "artist": "Soilwork",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "sophie-and-the-giants": {
+      "artist": "Sophie and the Giants",
+      "keep": [],
+      "remove": [
+        "R&B / Soul / Funk"
+      ]
+    },
+    "sortilege": {
+      "artist": "Sortilège",
+      "keep": [],
+      "remove": [
+        "NWOBHM"
+      ]
+    },
+    "stoned-jesus": {
+      "artist": "Stoned Jesus",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "suffocation": {
+      "artist": "Suffocation",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "sunn-o": {
+      "artist": "Sunn O)))",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "tesseract": {
+      "artist": "Tesseract",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "the-commoners": {
+      "artist": "The Commoners",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "the-darts": {
+      "artist": "The Darts",
+      "keep": [],
+      "remove": [
+        "Gothic Rock",
+        "Rockabilly"
+      ]
+    },
+    "the-dead-daisies": {
+      "artist": "The Dead Daisies",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "the-divine-comedy": {
+      "artist": "The Divine Comedy",
+      "keep": [],
+      "remove": [
+        "Comedy / Spoken Word"
+      ]
+    },
+    "the-dresden-dolls": {
+      "artist": "The Dresden Dolls",
+      "keep": [
+        "Art Pop"
+      ],
+      "remove": [
+        "Pop"
+      ]
+    },
+    "the-melvins": {
+      "artist": "The Melvins",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "the-mentors": {
+      "artist": "The Mentors",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "the-pixies": {
+      "artist": "The Pixies",
+      "keep": [],
+      "remove": [
+        "Grunge"
+      ]
+    },
+    "the-prodigy": {
+      "artist": "The Prodigy",
+      "keep": [],
+      "remove": [
+        "Metal",
+        "Punk Rock"
+      ]
+    },
+    "the-raven-age": {
+      "artist": "The Raven Age",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "the-sheepdogs": {
+      "artist": "The Sheepdogs",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "the-vintage-caravan": {
+      "artist": "The Vintage Caravan",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "the-winery-dogs": {
+      "artist": "The Winery Dogs",
+      "keep": [],
+      "remove": [
+        "Classic Rock"
+      ]
+    },
+    "therapy": {
+      "artist": "Therapy?",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "these-new-puritans": {
+      "artist": "These New Puritans",
+      "keep": [
+        "Chamber Pop"
+      ],
+      "remove": []
+    },
+    "tom-dowd": {
+      "artist": "Tom Dowd",
+      "keep": [
+        "Rock"
+      ],
+      "remove": []
+    },
+    "vreid": {
+      "artist": "Vreid",
+      "keep": [],
+      "remove": [
+        "Death Metal",
+        "Heavy Metal"
+      ]
+    },
+    "we-came-as-romans": {
+      "artist": "We Came As Romans",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "weezer": {
+      "artist": "Weezer",
+      "keep": [],
+      "remove": [
+        "Punk",
+        "Punk Rock"
+      ]
+    },
+    "wino": {
+      "artist": "Wino",
+      "keep": [],
+      "remove": [
+        "Alternative Rock",
+        "Rock"
+      ]
+    },
+    "witchorious": {
+      "artist": "Witchorious",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    },
+    "zeal-ardor": {
+      "artist": "Zeal & Ardor",
+      "keep": [],
+      "remove": [
+        "Heavy Metal"
+      ]
+    }
+  },
+  "evidenceBackedCorrections": {
+    "abbey-blackwell": {
+      "artist": "Abbey Blackwell",
+      "genres": [
+        "Folk",
+        "Singer-Songwriter"
+      ],
+      "evidence": [
+        "https://abbeyblackwell.bandcamp.com/album/dream-a-day"
+      ],
+      "note": "Independent self-published Folk tag; preserve legitimate Folk after separating Singer-Songwriter from Folk."
+    },
+    "barry-mills": {
+      "artist": "Barry Mills",
+      "genres": [
+        "Hard Rock"
+      ],
+      "evidence": [
+        "https://www.alcatraz.be/en/bands/massive-wagons",
+        "https://www.electriceyerock.com/2025/12/massive-wagons-conversation-with-barry.html"
+      ],
+      "note": "Exact Massive Wagons vocalist and songwriter, expressly scoped to the interview subject and hard-rock career, not the classical namesake or a solo record."
+    },
+    "clint-eastwood": {
+      "artist": "Clint Eastwood",
+      "genres": [
+        "Soundtrack"
+      ],
+      "evidence": [
+        "https://filmmusic.com/person/clint-eastwood/",
+        "https://www.electriceyerock.com/2026/12/eastwood-morricone-leone-fistful-of.html"
+      ],
+      "note": "Film composer and soundtrack coverage, not Jamaican reggae performer."
+    },
+    "flea": {
+      "artist": "Flea",
+      "genres": [
+        "Jazz"
+      ],
+      "evidence": [
+        "https://www.nonesuch.com/journal/flea-debut-solo-album-honora-out-now-nonesuch-records-2026-03-27"
+      ],
+      "note": "Direct first solo album and Honora project, explicitly jazz; not RHCP genre inheritance."
+    },
+    "grove": {
+      "artist": "Grove",
+      "genres": [
+        "Electronic",
+        "Drum and Bass",
+        "Dancehall",
+        "Breakbeat"
+      ],
+      "evidence": [
+        "https://www.electriceyerock.com/2026/05/grove-le-zenith-paris-may-25th-2026.html",
+        "https://www.supermonamour.com/artists/grove/",
+        "https://bristolbeacon.org/support-for-creatives/grove/"
+      ],
+      "note": "Exact Bristol producer/vocalist; the concert review and artist sources describe bass, dancehall and breaks, not headliner rock."
+    },
+    "justin-robinson": {
+      "artist": "Justin Robinson",
+      "genres": [
+        "Old-Time Music",
+        "Folk"
+      ],
+      "evidence": [
+        "https://www.nonesuch.com/albums/what-did-the-blackbird-say-to-the-crow"
+      ],
+      "note": "Fiddle and banjo collaboration rooted in North Carolina string-band tradition, not the jazz saxophonist."
+    },
+    "wino": {
+      "artist": "Wino",
+      "genres": [
+        "Doom Metal"
+      ],
+      "evidence": [
+        "https://www.guitarworld.com/features/scott-wino-weinrich-hand-doom"
+      ],
+      "note": "Independent solo work of Scott Weinrich, documented by interview about Punctuated Equilibrium; not the Japanese band."
+    },
+    "the-black-lips": {
+      "artist": "The Black Lips",
+      "genres": [
+        "Country"
+      ],
+      "evidence": [
+        "https://www.firerecords.com/product/black-lips-sing-in-a-world/",
+        "https://exclaim.ca/music/article/black_lips_ready_new_album_sing_in_a_world_thats_falling_apart"
+      ],
+      "note": "Documented country-oriented album in own discography; independent evidence preserves Country after separating Americana ancestry."
+    },
+    "robert-quine": {
+      "artist": "Robert Quine",
+      "genres": [
+        "Experimental Rock"
+      ],
+      "evidence": [
+        "https://www.allmusic.com/album/r16010"
+      ],
+      "note": "Joint artist-credit album Basic with Fred Maher explicitly categorized as experimental rock; independent recording project, not a generic Pop sideman tag."
+    },
+    "andy-cairns": {
+      "artist": "Andy Cairns",
+      "genres": [
+        "Alternative Rock"
+      ],
+      "evidence": [
+        "https://www.rte.ie/entertainment/2014/0128/500646-andy-cairns-of-therapy-announces-solo-gig/",
+        "https://www.electriceyerock.com/2019/02/andy-cairns-from-therapy-checks-in.html"
+      ],
+      "note": "Solo acoustic tour explicitly performing the artist’s own Therapy? repertoire; the archive interview identifies the same artist, not the folk namesake."
+    }
+  },
+  "historicalHeavyMetal": {
+    "accept": "Accept",
+    "acid-bath": "Acid Bath",
+    "alice-cooper": "Alice Cooper",
+    "anthrax": "Anthrax",
+    "attic": "Attic",
+    "avantasia": "Avantasia",
+    "black-label-society": "Black Label Society",
+    "black-sabbath": "Black Sabbath",
+    "black-veil-brides": "Black Veil Brides",
+    "blood-ceremony": "Blood Ceremony",
+    "blue-oyster-cult": "Blue Öyster Cult",
+    "bruce-dickinson": "Bruce Dickinson",
+    "candlemass": "Candlemass",
+    "clutch": "Clutch",
+    "deep-purple": "Deep Purple",
+    "devin-townsend": "Devin Townsend",
+    "doro": "Doro",
+    "edge-of-paradise": "Edge of Paradise",
+    "elegant-weapons": "Elegant Weapons",
+    "epica": "Epica",
+    "europe": "Europe",
+    "exhorder": "Exhorder",
+    "existance": "Existance",
+    "forbidden": "Forbidden",
+    "girlschool": "Girlschool",
+    "green-lung": "Green Lung",
+    "gus-g": "Gus G",
+    "haken": "Haken",
+    "halestorm": "Halestorm",
+    "heathen": "Heathen",
+    "heavy-pettin": "Heavy Pettin",
+    "helloween": "Helloween",
+    "iggor-cavalera": "Iggor Cavalera",
+    "iron-maiden": "Iron Maiden",
+    "joe-satriani": "Joe Satriani",
+    "judas-priest": "Judas Priest",
+    "king-s-x": "King’s X",
+    "kreator": "Kreator",
+    "lucifer": "Lucifer",
+    "manowar": "Manowar",
+    "megadeth": "Megadeth",
+    "metallica": "Metallica",
+    "motorhead": "Motörhead",
+    "nightwish": "Nightwish",
+    "overkill": "Overkill",
+    "ozzy-osbourne": "Ozzy Osbourne",
+    "patrick-rondat": "Patrick Rondat",
+    "primal-fear": "Primal Fear",
+    "queensryche": "Queensrÿche",
+    "rock-n-roll-doctors": "Rock N' Roll Doctors",
+    "ronnie-james-dio": "Ronnie James Dio",
+    "saint-agnes": "Saint Agnes",
+    "saint-vitus": "Saint Vitus",
+    "saxon": "Saxon",
+    "sortilege": "Sortilège",
+    "spiritual-beggars": "Spiritual Beggars",
+    "steve-vai": "Steve Vai",
+    "stratovarius": "Stratovarius",
+    "stream-of-passion": "Stream of Passion",
+    "symphony-x": "Symphony X",
+    "the-gentle-storm": "The Gentle Storm",
+    "the-last-in-line": "The Last In Line",
+    "the-obsessed": "The Obsessed",
+    "the-pretty-reckless": "The Pretty Reckless",
+    "therion": "Therion",
+    "tokyo-blade": "Tokyo Blade",
+    "tony-iommi": "Tony Iommi",
+    "tremonti": "Tremonti",
+    "trivium": "Trivium",
+    "trust": "Trust",
+    "uncle-acid-and-the-deadbeats": "Uncle Acid and the Deadbeats",
+    "uriah-heep": "Uriah Heep",
+    "vomitory": "Vomitory",
+    "w-a-f-p": "W.A.F.P.",
+    "w-a-s-p": "W.A.S.P.",
+    "zakk-wylde": "Zakk Wylde"
+  }
+}

@@ -1009,7 +1009,9 @@ def build(args) -> int:
     from concert_calendar.genre_export import write_genre_assets
     from concert_calendar.genre_index import build_genre_index
 
-    genre_index = build_genre_index(content_index=content_index)
+    from concert_calendar.archive_seo import verified_registry
+    profile_registry = verified_registry()
+    genre_index = build_genre_index(content_index=content_index, profile_registry=profile_registry)
 
     genre_result = write_genre_assets(
         output_dir,
@@ -1066,12 +1068,11 @@ def build(args) -> int:
             allow_large_change=args.allow_large_count_change,
         )
 
-    from concert_calendar.archive_seo import verified_registry
     route_result = write_clean_routes(
         output_dir,
         content_index,
         events_data,
-        genre_index=genre_index, profile_registry=verified_registry(),
+        genre_index=genre_index, profile_registry=profile_registry,
     )
     print(
         f"Created {route_result['artists']} artist routes, "

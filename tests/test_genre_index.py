@@ -468,25 +468,23 @@ class GenreIndexEvidenceTests(unittest.TestCase):
 
     def test_relationship_genres_do_not_replace_exact_artist_evidence(self):
         artists = {"relationship-example": {
-            "n": "Relationship Example", "ar": [], "identity": {},
+            "n": "Relationship Example", "ar": [],
+            "identity": {"wikidataId": "Q12345"},
         }}
         with tempfile.TemporaryDirectory() as tmp:
             mappings = Path(tmp) / "mappings.json"
             mappings.write_text(json.dumps({"artists": []}), encoding="utf-8")
             with (
-                patch("concert_calendar.genre_index.resolve_musicbrainz_genres",
-                      return_value={"relationship example": {
-                          "genres": [], "musicbrainz_id": "test-id"}}),
                 patch("concert_calendar.genre_index.musicbrainz_relationship_genres",
                       return_value={"genres": ["Metal"]}) as relationships,
-                patch("concert_calendar.genre_index.wikidata_detailed_lookup",
-                      return_value={"genres": ["Jazz"]}),
-                patch("concert_calendar.genre_index.apple_detailed_lookup",
-                      return_value={}),
+                patch("concert_calendar.genre_index.anchored_detailed_lookup",
+                      return_value={"provider": "wikidata", "entityId": "Q12345",
+                                    "genres": ["Jazz"], "status": "resolved"}) as lookup,
             ):
                 index = build_genre_index(mappings_path=mappings,
                                           content_index=make_content_index(artists, []))
             relationships.assert_not_called()
+            lookup.assert_called_once_with("Relationship Example", "wikidata", "Q12345")
         self.assertEqual({"Jazz"}, self.genres_for(index, "Relationship Example"))
 
     def test_mapping_capitalization_uses_canonical_editorial_name(self):
@@ -645,45 +643,26 @@ class GenreIndexEvidenceTests(unittest.TestCase):
         self.assertIn("Empty", reappeared)
 
     def test_reviewed_exclusions_and_musicbrainz_low_score_filter(self):
-        articles = [
-            article("Prince announces a show", [], ["prince"], "news"),
-            article("Elton John announces a show", [], ["elton-john"], "news"),
-            article("Keefus Ciancia announces a show", [], ["keefus-ciancia"], "news"),
-        ]
-        artists = {
-            "prince": {"n": "Prince", "ar": [0], "identity": {"genres": []}},
-            "elton-john": {"n": "Elton John", "ar": [1], "identity": {"genres": []}},
-            "keefus-ciancia": {"n": "Keefus Ciancia", "ar": [2], "identity": {"genres": []}},
-        }
-
+        from concert_calendar.genre_external import anchored_detailed_lookup
         with tempfile.TemporaryDirectory() as tmp:
-            mappings = Path(tmp) / "genre_mappings.json"
+            cache = Path(tmp) / "cache.json"
+            mid = "a0000000-0000-0000-0000-000000000001"
+            with patch("concert_calendar.genre_external.musicbrainz_artist_by_mbid",
+                       return_value={"id": mid, "name": "Prince", "type": "Person",
+                                     "tags": [{"name": "Funk", "count": 22},
+                                              {"name": "House", "count": 1}]}):
+                result = anchored_detailed_lookup("Prince", "musicbrainz", mid, cache_path=cache)
+            self.assertEqual(["Funk"], result["genres"])
+        artists = {"prince": {"n": "Prince", "ar": [],
+                             "identity": {"musicBrainzId": mid}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            mappings = Path(tmp) / "mappings.json"
             mappings.write_text(json.dumps({"artists": []}), encoding="utf-8")
-            musicbrainz = {
-                "prince": {
-                    "genres": ["Funk", "Deep House", "House", "Trap"],
-                    "scores": {"Funk": 22, "Deep House": 1, "House": 1, "Trap": 1},
-                },
-                "elton john": {
-                    "genres": ["Pop", "House"],
-                    "scores": {"Pop": 19, "House": 1},
-                },
-                "keefus ciancia": {"genres": [], "scores": {}, "musicbrainz_id": "keefus"},
-            }
-            with (
-                patch("concert_calendar.genre_index.resolve_musicbrainz_genres", return_value=musicbrainz),
-                patch("concert_calendar.genre_index.musicbrainz_relationship_genres", return_value={"genres": ["P-Funk"]}),
-                patch("concert_calendar.genre_index.wikidata_detailed_lookup", return_value={}),
-                patch("concert_calendar.genre_index.apple_detailed_lookup", return_value={}),
-            ):
-                index = build_genre_index(
-                    mappings_path=mappings,
-                    content_index=make_content_index(artists, articles),
-                )
-
+            result["genres"] = ["Funk", "Deep House", "House", "Trap"]
+            with patch("concert_calendar.genre_index.anchored_detailed_lookup", return_value=result):
+                index = build_genre_index(mappings_path=mappings,
+                                          content_index=make_content_index(artists, []))
         self.assertEqual({"Funk"}, self.genres_for(index, "Prince"))
-        self.assertEqual({"Pop"}, self.genres_for(index, "Elton John"))
-        self.assertNotIn("P-Funk", self.genres_for(index, "Keefus Ciancia"))
 
     def test_kreator_album_title_labels_do_not_contaminate_concert_review_genres(self):
         artists = {

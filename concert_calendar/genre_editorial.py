@@ -32,6 +32,8 @@ ROOT_TO_PUBLIC = {
     "Blues": "Jazz / Blues",
     "Folk": "Folk / Country",
     "Country": "Folk / Country",
+    "Americana": "Folk / Country",
+    "Disco": "R&B / Soul / Funk",
     "Reggae / Dub / Ska": "Reggae / Dub / Ska",
     "World": "World / Latin",
     "Chanson Française": "Chanson Française / Variétés",
@@ -80,6 +82,21 @@ def _title_contains_artist(artist, title):
 def build_editorial_artist_genre_evidence(content_index):
     """Return unique broad genres with explicit editorial provenance."""
     taxonomy = load_genre_taxonomy()
+    from concert_calendar.genre_review import (
+        reviewed_rules, reviewed_corrections, load_review, EDITORIAL_CONTINUITY_PATH,
+        other_artist_labels, approved_historical_label,
+    )
+    from concert_calendar.content_index import normalize_artist
+    rules = reviewed_rules(content_index, taxonomy)
+    corrections = reviewed_corrections(content_index, taxonomy)
+    historical = load_review(EDITORIAL_CONTINUITY_PATH)
+    genre_terms = {normalize_artist(term) for row in taxonomy["genres"]
+                   for term in [row["name"], *(row.get("aliases") or [])]}
+    label_to_slugs = {}
+    for slug, entry in (content_index.get("artists") or {}).items():
+        for name in [entry.get("n"), *(entry.get("al") or []), *((entry.get("identity") or {}).get("aliases") or [])]:
+            if name:
+                label_to_slugs.setdefault(normalize_artist(name), set()).add(slug)
     records = {}
     articles = content_index.get("articles") or []
     artists = content_index.get("artists") or {}
@@ -99,14 +116,19 @@ def build_editorial_artist_genre_evidence(content_index):
         if identity.get("ambiguityClass", "distinctive") != "distinctive":
             continue
 
-        reviewed = identity.get("genres") or []
+        rule = rules.get(normalize_artist(name), {})
+        excluded = set(identity.get("excludedGenres") or []) | rule.get("remove", set())
+        correction = corrections.get(normalize_artist(name), {})
+        reviewed = list(dict.fromkeys([*(identity.get("genres") or []),
+                                        *sorted(rule.get("keep", set())), *correction.get("genres", [])]))
+        reviewed = [v for v in reviewed if canonicalize_genre_term(v, taxonomy) not in excluded]
         if reviewed:
             buckets = [_reviewed_bucket(value, taxonomy) for value in reviewed]
             if all(buckets) and len(set(buckets)) == 1:
                 records[key] = {
                     "genre": buckets[0],
                     "method": "editorial_reviewed_identity",
-                    "evidence": ["manually reviewed artist genre identity"],
+                    "evidence": correction.get("evidence") or ["manually reviewed artist genre identity"],
                 }
             # The reviewed identity is authoritative; conflicting or
             # unclassifiable tags may not be bypassed by article heuristics.
@@ -122,8 +144,12 @@ def build_editorial_artist_genre_evidence(content_index):
             if set(credited) != {slug} or not _title_contains_artist(name, article.get("t") or ""):
                 continue
             raw_labels = article.get("l") or []
+            others = other_artist_labels(article, slug, label_to_slugs, genre_terms)
             article_buckets = {
                 genre for raw in raw_labels
+                if canonicalize_genre_term(raw, taxonomy) not in excluded
+                and normalize_artist(raw) not in {"prog", "goth", "gothic"}
+                and (not others or approved_historical_label(historical, slug, article.get("u"), raw))
                 for genre in map_raw_genres(raw)
             }
             if len(article_buckets) > 1:

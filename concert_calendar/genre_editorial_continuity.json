@@ -1,0 +1,1474 @@
+{
+  "version": 1,
+  "reviewDate": "2027-01-02",
+  "source": "Pinned audit: retain only already-inspected raw label/artist slug/article URL triples where another artist label was present; exclusions omitted. New or changed labels must establish artist-specific scope. Not fresh artist-specific provider evidence.",
+  "artists": {
+    "absu": {
+      "https://www.electriceyerock.com/2025/12/absu-backstage-by-mill-paris-december.html": [
+        "Black Metal",
+        "Metal",
+        "Thrash Metal"
+      ]
+    },
+    "ace-frehley": {
+      "https://www.electriceyerock.com/2018/08/ace-frehley-greek-theatre-los-angeles.html": [
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    "afghan-whigs": {
+      "https://www.electriceyerock.com/2026/06/afghan-whigs-return-to-paris-with-ed.html": [
+        "Alternative Rock",
+        "Grunge",
+        "Indie Rock",
+        "Rock"
+      ]
+    },
+    "afterdrive": {
+      "https://www.electriceyerock.com/2026/04/afterdrive-alhambra-paris-april-24th.html": [
+        "Pop"
+      ]
+    },
+    "alice-cooper": {
+      "https://www.electriceyerock.com/2025/07/album-review-alice-cooper-revenge-of.html": [
+        "Classic Rock",
+        "Glam Rock",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "Rock",
+        "Rock and Roll"
+      ],
+      "https://www.electriceyerock.com/2024/10/alice-cooper-zenith-paris-october-2nd.html": [
+        "Classic Rock",
+        "Glam Rock",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "Rock",
+        "Rock and Roll"
+      ],
+      "https://www.electriceyerock.com/2019/09/alice-cooper-la-seine-musicale-boulogne.html": [
+        "Classic Rock",
+        "Glam Rock",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "Rock",
+        "Rock and Roll"
+      ],
+      "https://www.electriceyerock.com/2018/08/alice-cooper-greek-theater-los-angeles.html": [
+        "Classic Rock",
+        "Glam Rock",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "Rock",
+        "Rock and Roll"
+      ],
+      "https://www.electriceyerock.com/2017/12/alice-cooper-olympia-paris-december-7th.html": [
+        "Classic Rock",
+        "Glam Rock",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "Rock",
+        "Rock and Roll"
+      ],
+      "https://www.electriceyerock.com/2017/12/alice-cooper-salle-pleyel-paris.html": [
+        "Classic Rock",
+        "Glam Rock",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "Rock",
+        "Rock and Roll"
+      ],
+      "https://www.electriceyerock.com/2017/11/alice-cooper-sse-arena-wembley-london.html": [
+        "Classic Rock",
+        "Glam Rock",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "Rock",
+        "Rock and Roll"
+      ]
+    },
+    "alter-bridge": {
+      "https://www.electriceyerock.com/2022/11/alter-bridge-palais-des-sports-paris.html": [
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    "ambre": {
+      "https://www.electriceyerock.com/2026/08/ambre-le-trianon-paris-august-31st-2026.html": [
+        "R&B / Soul / Funk",
+        "Soul"
+      ]
+    },
+    "andy-bell": {
+      "https://www.electriceyerock.com/2025/01/album-review-andy-bell-pinball-wanderer.html": [
+        "Britpop",
+        "Pop",
+        "Rock",
+        "Shoegaze"
+      ]
+    },
+    "anneke-van-giersbergen": {
+      "https://www.electriceyerock.com/2022/04/anneke-van-giersbergen-petit-bain-paris.html": [
+        "Gothic Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    "beasto-blanco": {
+      "https://www.electriceyerock.com/2025/11/beasto-blanco-backstage-by-mill-paris.html": [
+        "Hard Rock",
+        "Industrial Rock",
+        "Metal",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2025/04/beasto-blanco-returns-to-decimate-paris.html": [
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2024/11/beasto-blanco-elysee-montmartre-paris.html": [
+        "Hard Rock",
+        "Industrial Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    "beat": {
+      "https://www.electriceyerock.com/2026/06/beat-olympia-paris-june-10th-2026.html": [
+        "Art Rock",
+        "Progressive Rock",
+        "Rock"
+      ]
+    },
+    "begonia": {
+      "https://www.electriceyerock.com/2026/02/begonia-la-maroquinerie-paris-february.html": [
+        "Indie Pop",
+        "Pop",
+        "R&B",
+        "Soul"
+      ]
+    },
+    "bernard-allison": {
+      "https://www.electriceyerock.com/2024/02/bernard-allison-new-morning-paris.html": [
+        "Blues",
+        "Blues Rock",
+        "Rock"
+      ]
+    },
+    "black-sabbath": {
+      "https://www.electriceyerock.com/2017/02/black-sabbath-genting-arena-birmingham.html": [
+        "Doom Metal",
+        "Heavy Metal",
+        "Metal"
+      ],
+      "https://www.electriceyerock.com/2016/08/black-sabbath-mohegan-sun-uncasville-ct.html": [
+        "Doom Metal",
+        "Heavy Metal",
+        "Metal"
+      ],
+      "https://www.electriceyerock.com/2013/12/black-sabbath-palais-omnisport-de-paris.html": [
+        "Doom Metal",
+        "Heavy Metal",
+        "Metal"
+      ]
+    },
+    "black-spirituals": {
+      "https://www.electriceyerock.com/2015/01/black-spirituals-la-maroquinerie-paris.html": [
+        "Experimental",
+        "Free Jazz",
+        "Rock"
+      ]
+    },
+    "blood-ceremony": {
+      "https://www.electriceyerock.com/2014/05/bloor-ceremony-batofar-paris-may-7-2014.html": [
+        "Doom Metal",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "Psychedelic Rock",
+        "Rock"
+      ]
+    },
+    "blot": {
+      "https://www.electriceyerock.com/2025/10/blot-trabendo-paris-october-8th-2025.html": [
+        "Alternative Rock",
+        "Rock",
+        "Rock and Roll",
+        "Soul"
+      ]
+    },
+    "blues-pills": {
+      "https://www.electriceyerock.com/2026/04/blues-pills-bataclan-paris-april-3rd.html": [
+        "Blues Rock",
+        "Hard Rock",
+        "Psychedelic Rock",
+        "Rock"
+      ]
+    },
+    "bokassa": {
+      "https://www.electriceyerock.com/2026/05/bokassa-elysee-montmartre-paris-may.html": [
+        "Groove Metal",
+        "Hardcore Punk",
+        "Metal",
+        "Rock",
+        "Sludge Metal",
+        "Stoner Rock"
+      ]
+    },
+    "bruce-springsteen": {
+      "https://www.electriceyerock.com/2026/09/bruce-springsteen-announces.html": [
+        "Americana",
+        "Country",
+        "Folk"
+      ]
+    },
+    "bury-tomorrow": {
+      "https://www.electriceyerock.com/2026/01/bury-tomorrow-le-zenith-paris-january.html": [
+        "Melodic Metalcore",
+        "Metal",
+        "Metalcore"
+      ]
+    },
+    "candlemass": {
+      "https://www.electriceyerock.com/2019/02/album-review-candlemass-door-to-doom.html": [
+        "Doom Metal",
+        "Heavy Metal",
+        "Metal"
+      ]
+    },
+    "carcass": {
+      "https://www.electriceyerock.com/2026/03/carcass-le-zenith-paris-march-24th-2026.html": [
+        "Death Metal",
+        "Grindcore",
+        "Melodic Death Metal",
+        "Metal"
+      ]
+    },
+    "celebrating-david-bowie": {
+      "https://www.electriceyerock.com/2018/01/celebrating-david-bowie-salle-pleyel.html": [
+        "Alternative Rock",
+        "Art Pop",
+        "Art Rock",
+        "Pop",
+        "Rock"
+      ]
+    },
+    "chloe-foy": {
+      "https://www.electriceyerock.com/2021/12/chloe-foy-olympia-paris-december-8th.html": [
+        "Folk",
+        "Folk Pop",
+        "Pop",
+        "Singer-Songwriter"
+      ]
+    },
+    "colin-lynch": {
+      "https://www.electriceyerock.com/2026/09/colin-lynch-le-trianon-paris-september.html": [
+        "Country",
+        "Pop"
+      ]
+    },
+    "coroner": {
+      "https://www.electriceyerock.com/2026/03/coroner-returns-to-paris-after-three.html": [
+        "Metal",
+        "Thrash Metal"
+      ]
+    },
+    "courte-grill-the-buffalo-pailles": {
+      "https://www.electriceyerock.com/2024/04/courte-grill-buffalo-pailles-sub-paris.html": [
+        "Country"
+      ]
+    },
+    "d-a-d": {
+      "https://www.electriceyerock.com/2026/01/d-d-le-forum-vaureal-january-22nd-2026.html": [
+        "Glam Metal",
+        "Glam Rock",
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    "david-coverdale": {
+      "https://www.electriceyerock.com/2025/11/fare-thee-well-mr-coverdale.html": [
+        "Blues Rock",
+        "Classic Rock",
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    "dewolff": {
+      "https://www.electriceyerock.com/2026/04/dewolff-bataclan-paris-april-3rd-2026.html": [
+        "Blues Rock",
+        "Hard Rock",
+        "Psychedelic Rock",
+        "Rock"
+      ]
+    },
+    "ditz": {
+      "https://www.electriceyerock.com/2025/03/ditz-returns-to-paris-in-november.html": [
+        "Alternative Rock",
+        "Post-Punk",
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ]
+    },
+    "dj-ewook": {
+      "https://www.electriceyerock.com/2026/05/dj-ewook-bataclan-paris-may-13th-2026.html": [
+        "Hip-Hop",
+        "Rap"
+      ]
+    },
+    "dream-state": {
+      "https://www.electriceyerock.com/2026/05/dream-state-la-maroquinerie-paris-may.html": [
+        "Electronic",
+        "Metal",
+        "Metalcore",
+        "Post-Hardcore",
+        "Rock"
+      ]
+    },
+    "drink-the-sea": {
+      "https://www.electriceyerock.com/2026/07/drink-sea-share-first-singles-from.html": [
+        "Alternative Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2026/06/alt-rock-supergroup-drink-sea-announce.html": [
+        "Alternative Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2025/12/drink-sea-la-maroquinerie-paris.html": [
+        "Alternative Rock",
+        "Rock"
+      ]
+    },
+    "drive-by-truckers": {
+      "https://www.electriceyerock.com/2022/06/drive-by-truckers-la-maroquinerie-paris.html": [
+        "Alt-Country",
+        "Country"
+      ]
+    },
+    "duff-mckagan": {
+      "https://www.electriceyerock.com/2024/10/duff-mckagan-le-trianon-paris-october.html": [
+        "Alt-Country",
+        "Americana",
+        "Country",
+        "Hard Rock",
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2019/09/duff-mckagan-shooter-jenning-le.html": [
+        "Alt-Country",
+        "Americana",
+        "Country",
+        "Hard Rock",
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2019/06/album-review-duff-mckagan-tenderness.html": [
+        "Alt-Country",
+        "Americana",
+        "Country",
+        "Hard Rock",
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ]
+    },
+    "ed-harcourt": {
+      "https://www.electriceyerock.com/2026/09/ed-harcourt-trabendo-paris-september.html": [
+        "Alternative Rock",
+        "Indie Rock",
+        "Rock"
+      ]
+    },
+    "eiv-r": {
+      "https://www.electriceyerock.com/2025/09/eivr-returns-to-paris-with-asgeir.html": [
+        "Darkwave",
+        "Electronic",
+        "Folk"
+      ]
+    },
+    "elegant-weapons": {
+      "https://www.electriceyerock.com/2023/06/elegant-weapons-alhambra-paris-june.html": [
+        "Heavy Metal",
+        "Metal"
+      ]
+    },
+    "em-beihold": {
+      "https://www.electriceyerock.com/2026/05/em-beihold-la-machine-du-moulin-rouge.html": [
+        "Pop"
+      ]
+    },
+    "erica-manzoli": {
+      "https://www.electriceyerock.com/2026/05/erica-manzoli-la-machine-du-moulin.html": [
+        "Pop"
+      ]
+    },
+    "evan-honer": {
+      "https://www.electriceyerock.com/2026/01/evan-honer-la-maroquinerie-paris.html": [
+        "Country",
+        "Folk"
+      ]
+    },
+    "exodus": {
+      "https://www.electriceyerock.com/2026/03/exodus-le-zenith-paris-march-24th-2026.html": [
+        "Metal",
+        "Thrash Metal"
+      ]
+    },
+    "fish": {
+      "https://www.electriceyerock.com/2015/01/fish-divan-du-monde-paris-january-27th.html": [
+        "Progressive Rock",
+        "Rock"
+      ]
+    },
+    "floor-jansen": {
+      "https://www.electriceyerock.com/2026/08/floor-jansen-releases-new-video-tour.html": [
+        "Metal",
+        "Rock",
+        "Symphonic Metal"
+      ]
+    },
+    "fred-wesley": {
+      "https://www.electriceyerock.com/2026/03/a-conversation-with-fred-wesley-video.html": [
+        "Funk",
+        "Jazz",
+        "P-Funk",
+        "R&B / Soul / Funk",
+        "Soul"
+      ]
+    },
+    "gaelle-buswel": {
+      "https://www.electriceyerock.com/2026/06/gaelle-buswel-bataclan-paris-june-12th.html": [
+        "Americana",
+        "Blues",
+        "Blues Rock",
+        "Country",
+        "Rock"
+      ]
+    },
+    "gans": {
+      "https://www.electriceyerock.com/2026/04/gans-bataclan-paris-april-21st-2026.html": [
+        "Alternative Rock",
+        "Rock"
+      ]
+    },
+    "garbage": {
+      "https://www.electriceyerock.com/2026/05/garbage-le-zenith-paris-may-25th-2026.html": [
+        "Alternative Rock",
+        "Rock"
+      ]
+    },
+    "generation-sex": {
+      "https://www.electriceyerock.com/2023/07/generation-sex-la-defense-arena.html": [
+        "Punk",
+        "Punk Rock"
+      ]
+    },
+    "glenn-hughes": {
+      "https://www.electriceyerock.com/2018/11/glenn-hughes-elysee-montmartre-paris.html": [
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    "gov-t-mule": {
+      "https://www.electriceyerock.com/2023/11/govt-mule-trianon-paris-november-11th.html": [
+        "Blues",
+        "Blues Rock",
+        "Classic Rock",
+        "Jam Band",
+        "Rock",
+        "Southern Rock"
+      ],
+      "https://www.electriceyerock.com/2019/06/govt-mule-la-cigale-paris-june-4th-2019.html": [
+        "Blues",
+        "Blues Rock",
+        "Classic Rock",
+        "Jam Band",
+        "Rock",
+        "Southern Rock"
+      ],
+      "https://www.electriceyerock.com/2017/10/govt-mule-le-trianon-paris-october-30th.html": [
+        "Blues",
+        "Blues Rock",
+        "Classic Rock",
+        "Jam Band",
+        "Rock",
+        "Southern Rock"
+      ],
+      "https://www.electriceyerock.com/2015/05/govt-mule-la-cigale-paris-may-5-2015.html": [
+        "Blues",
+        "Blues Rock",
+        "Classic Rock",
+        "Jam Band",
+        "Rock",
+        "Southern Rock"
+      ]
+    },
+    "guns-n-roses": {
+      "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    "hermano": {
+      "https://www.electriceyerock.com/2026/05/hermano-la-maroquinerie-paris-may-7th.html": [
+        "Hard Rock",
+        "Metal",
+        "Rock",
+        "Stoner Rock"
+      ]
+    },
+    "howling-giant": {
+      "https://www.electriceyerock.com/2026/05/howling-giant-supersonic-records-paris.html": [
+        "Desert Rock",
+        "Doom Metal",
+        "Metal",
+        "Psychedelic Rock",
+        "Rock",
+        "Stoner Metal",
+        "Stoner Rock"
+      ]
+    },
+    "humanity-s-last-breath": {
+      "https://www.electriceyerock.com/2026/02/humanitys-last-breath-le-zenith-paris.html": [
+        "Death Metal",
+        "Deathcore",
+        "Djent",
+        "Metal",
+        "Metalcore",
+        "Progressive Metal"
+      ]
+    },
+    "iron-maiden": {
+      "https://www.electriceyerock.com/2018/07/iron-maiden-accorhotels-arena-bercy_6.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "NWOBHM",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2018/07/iron-maiden-accorhotels-arena-bercy.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "NWOBHM",
+        "Rock"
+      ]
+    },
+    "j-robbins": {
+      "https://www.electriceyerock.com/2026/06/j-robbins-elysee-montmartre-paris-june.html": [
+        "Alternative Rock",
+        "Hardcore Punk",
+        "Indie Rock",
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ]
+    },
+    "james-and-the-cold-gun": {
+      "https://www.electriceyerock.com/2026/11/james-and-cold-gun-la-cigale-paris.html": [
+        "Alt-Rock",
+        "Alternative",
+        "Rock"
+      ]
+    },
+    "jason-isbell": {
+      "https://www.electriceyerock.com/2017/11/jason-isbell-400-unit-cafe-de-la-danse.html": [
+        "Alt-Country",
+        "Americana",
+        "Country",
+        "Folk",
+        "Rock",
+        "Southern Rock"
+      ]
+    },
+    "jerry-joseph": {
+      "https://www.electriceyerock.com/2022/06/jerry-joseph-la-maroquinerie-paris-june.html": [
+        "Americana",
+        "Indie Rock",
+        "Rock",
+        "Roots Rock",
+        "Singer-Songwriter"
+      ]
+    },
+    "joe-black": {
+      "https://www.electriceyerock.com/2026/09/joe-black-elysee-montmartre-paris.html": [
+        "Dark Cabaret",
+        "Rock"
+      ]
+    },
+    "john-mayall": {
+      "https://www.electriceyerock.com/2019/02/album-review-john-mayall-nobody-told-me.html": [
+        "Blues",
+        "Blues Rock",
+        "Rock"
+      ]
+    },
+    "jonny-lang": {
+      "https://www.electriceyerock.com/2014/04/jonny-lang-olympia-paris-april-28-2014_28.html": [
+        "Blues",
+        "Blues Rock",
+        "R&B / Soul / Funk",
+        "Rock",
+        "Soul"
+      ]
+    },
+    "julia-cumming": {
+      "https://www.electriceyerock.com/2026/05/julia-cumming-larchipel-paris-may-20th.html": [
+        "Pop",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2026/02/julia-cumming-releases-first-solo-track.html": [
+        "Pop",
+        "Rock"
+      ]
+    },
+    "kid-congo": {
+      "https://www.electriceyerock.com/2024/09/kid-congo-pink-money-birds-trabendo.html": [
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ]
+    },
+    "king-crimson": {
+      "https://www.electriceyerock.com/2018/11/king-crimson-olympia-paris-november_17.html": [
+        "Art Rock",
+        "Progressive Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2018/11/king-crimson-olympia-paris-november_16.html": [
+        "Art Rock",
+        "Progressive Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2018/11/king-crimson-olympia-paris-november.html": [
+        "Art Rock",
+        "Progressive Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2016/12/king-crimson-salle-pleyel-paris_4.html": [
+        "Art Rock",
+        "Progressive Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2016/12/king-crimson-salle-pleyel-paris.html": [
+        "Art Rock",
+        "Progressive Rock",
+        "Rock"
+      ]
+    },
+    "knives": {
+      "https://www.electriceyerock.com/2025/11/knives-elysee-montmartre-paris-november.html": [
+        "Alternative Rock",
+        "Noise Rock",
+        "Post-Punk",
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ]
+    },
+    "knower": {
+      "https://www.electriceyerock.com/2022/09/knower-grande-halle-de-la-villette.html": [
+        "Electronic",
+        "Funk",
+        "Jazz",
+        "Jazz Fusion",
+        "R&B / Soul / Funk",
+        "Soul"
+      ]
+    },
+    "kreator": {
+      "https://www.electriceyerock.com/2026/03/kreator-le-zenith-paris-march-24th-2026.html": [
+        "Heavy Metal",
+        "Metal",
+        "Thrash Metal"
+      ]
+    },
+    "lady-gaga": {
+      "https://www.electriceyerock.com/2025/03/album-review-lady-gaga-mayhem.html": [
+        "Americana",
+        "Art Pop",
+        "Country",
+        "Pop"
+      ]
+    },
+    "las-robertas": {
+      "https://www.electriceyerock.com/2026/07/las-robertas-petit-bain-paris-july-28th.html": [
+        "Alternative Rock",
+        "Blues Rock",
+        "Pop",
+        "Rock",
+        "Shoegaze"
+      ]
+    },
+    "little-steven-van-zandt": {
+      "https://www.electriceyerock.com/2017/06/little-steven-disciples-of-soul-la.html": [
+        "Blues",
+        "Garage Rock",
+        "Heartland Rock",
+        "Rock and Roll",
+        "Soul"
+      ]
+    },
+    "lorna-shore": {
+      "https://www.electriceyerock.com/2026/02/lorna-shore-le-zenith-paris-february.html": [
+        "Death Metal",
+        "Deathcore",
+        "Metal",
+        "Metalcore",
+        "Symphonic Deathcore"
+      ]
+    },
+    "mammoth-wvh": {
+      "https://www.electriceyerock.com/2026/07/mammoth-accor-arena-paris-july-3rd-2026.html": [
+        "Alternative Rock",
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2026/07/mammoth-accor-arena-paris-july-1st-2026.html": [
+        "Alternative Rock",
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2024/04/mammoth-wvh-zenith-paris-april-29th-2024.html": [
+        "Alternative Rock",
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2022/11/mammoth-wvh-palais-des-sports-paris.html": [
+        "Alternative Rock",
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    "matt-berninger": {
+      "https://www.electriceyerock.com/2025/09/matt-berninger-elysee-montmartre-paris.html": [
+        "Pop",
+        "Rock"
+      ]
+    },
+    "mayhem": {
+      "https://www.electriceyerock.com/2024/12/mayhem-bataclan-paris-december-4th-2024.html": [
+        "Black Metal",
+        "Metal"
+      ]
+    },
+    "mikkey-dee": {
+      "https://www.electriceyerock.com/2019/04/alabama-bar-grand-opening-aprils-12th.html": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    "mimi-barks": {
+      "https://www.electriceyerock.com/2026/06/mimi-barks-nouveau-casino-paris-june.html": [
+        "Industrial",
+        "Metal",
+        "Rock",
+        "Trap"
+      ]
+    },
+    "murray-head": {
+      "https://www.electriceyerock.com/2021/12/murray-head-olympia-paris-december-8th.html": [
+        "Folk",
+        "Pop",
+        "Rock"
+      ]
+    },
+    "nails": {
+      "https://www.electriceyerock.com/2026/03/nails-le-zenith-paris-march-24th-2026.html": [
+        "Death Metal",
+        "Grindcore",
+        "Hardcore Punk",
+        "Metal",
+        "Power Violence"
+      ]
+    },
+    "neal-morse": {
+      "https://www.electriceyerock.com/2025/06/neal-morse-resonance-le-trianon-paris.html": [
+        "Progressive Rock",
+        "Rock"
+      ]
+    },
+    "north-mississippi-allstars": {
+      "https://www.electriceyerock.com/2014/06/north-mississippi-allstars-bataclan.html": [
+        "Blues",
+        "Blues Rock",
+        "Electric Blues",
+        "Rock",
+        "Southern Rock"
+      ]
+    },
+    "our-native-daughters": {
+      "https://www.electriceyerock.com/2019/02/album-review-our-native-daughters-songs.html": [
+        "Americana",
+        "Country",
+        "Folk",
+        "Old-Time Music"
+      ]
+    },
+    "ozzy-osbourne": {
+      "https://www.electriceyerock.com/2022/09/ozzy-osbourne-patient-number-nine.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2018/06/ozzy-osbourne-download-paris-june-15th.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "Rock"
+      ]
+    },
+    "parfum-noir": {
+      "https://www.electriceyerock.com/2026/04/parfum-noir-la-machine-du-moulin-rouge.html": [
+        "Darkwave",
+        "Electro",
+        "Electronic",
+        "Gothic Rock",
+        "New Wave",
+        "Pop",
+        "Rock",
+        "Techno"
+      ]
+    },
+    "patrick-rondat": {
+      "https://www.electriceyerock.com/2026/04/patrick-rondat-la-maroquinerie-paris.html": [
+        "Heavy Metal",
+        "Metal",
+        "Rock"
+      ]
+    },
+    "peter-hook-the-light": {
+      "https://www.electriceyerock.com/2025/03/peter-hook-light-elysee-montmartre.html": [
+        "Electronic",
+        "New Wave",
+        "Pop",
+        "Post-Punk",
+        "Punk",
+        "Synth-Pop"
+      ]
+    },
+    "pink-balls-sister": {
+      "https://www.electriceyerock.com/2026/07/pink-balls-sister-la-dame-de-canton.html": [
+        "Glam Metal",
+        "Glam Rock",
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    "public-house": {
+      "https://www.electriceyerock.com/2026/07/public-house-la-maroquinerie-paris-july.html": [
+        "Garage Rock",
+        "Rock"
+      ]
+    },
+    "public-image-ltd": {
+      "https://www.electriceyerock.com/2023/10/public-image-ltd-trianon-paris-october.html": [
+        "New Wave",
+        "Pop",
+        "Post-Punk",
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ]
+    },
+    "pythies": {
+      "https://www.electriceyerock.com/2025/10/pythies-la-maroquinerie-paris-october.html": [
+        "Grunge",
+        "Punk",
+        "Riot Grrrl",
+        "Rock"
+      ]
+    },
+    "ride": {
+      "https://www.electriceyerock.com/2022/12/ride-elyee-montmartre-paris-december.html": [
+        "Britpop",
+        "Rock",
+        "Shoegaze"
+      ]
+    },
+    "ringo-starr": {
+      "https://www.electriceyerock.com/2025/01/album-review-ringo-starr-look-up.html": [
+        "Pop",
+        "Pop Rock"
+      ]
+    },
+    "rock-n-roll-doctors": {
+      "https://www.electriceyerock.com/2025/03/rock-n-roll-doctors-quartier-general.html": [
+        "Heavy Metal",
+        "Metal",
+        "Rock and Roll"
+      ]
+    },
+    "ronboy": {
+      "https://www.electriceyerock.com/2025/09/ronboy-elysee-montmartre-paris.html": [
+        "Pop"
+      ]
+    },
+    "runaway-club": {
+      "https://www.electriceyerock.com/2026/04/runaway-club-alhambra-paris-april-24th.html": [
+        "Pop"
+      ]
+    },
+    "saint-vitus": {
+      "https://www.electriceyerock.com/2013/03/saint-vitus-la-maroquinerie-paris-march.html": [
+        "Doom Metal",
+        "Heavy Metal",
+        "Metal",
+        "Stoner Metal"
+      ]
+    },
+    "sam-quealey": {
+      "https://www.electriceyerock.com/2025/11/sam-quealey-accor-arena-paris-november.html": [
+        "Dance-Pop",
+        "Electropop",
+        "Pop"
+      ]
+    },
+    "saxon": {
+      "https://www.electriceyerock.com/2026/05/saxon-le-zenith-paris-may-17th-2026.html": [
+        "Heavy Metal",
+        "Metal",
+        "NWOBHM"
+      ]
+    },
+    "schizophrenia": {
+      "https://www.electriceyerock.com/2026/09/schizophrenia-la-machine-du-moulin.html": [
+        "Death Metal",
+        "Metal",
+        "Thrash Metal"
+      ]
+    },
+    "shadow-of-intent": {
+      "https://www.electriceyerock.com/2026/02/shadow-of-intent-le-zenith-paris.html": [
+        "Death Metal",
+        "Deathcore",
+        "Metal",
+        "Metalcore",
+        "Symphonic Deathcore"
+      ]
+    },
+    "shakkalo": {
+      "https://www.electriceyerock.com/2026/05/shakkalo-larchipel-paris-may-20th-2026.html": [
+        "Pop",
+        "Punk",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2026/05/shakkalo-la-maroquinerie-paris-may-4th.html": [
+        "Pop",
+        "Punk",
+        "Rock"
+      ]
+    },
+    "simon-mcbride": {
+      "https://www.electriceyerock.com/2025/07/simon-mcbride-le-zenith-paris-july-10th.html": [
+        "Blues Rock",
+        "Classic Rock",
+        "Rock"
+      ]
+    },
+    "six-feet-under": {
+      "https://www.electriceyerock.com/2026/06/six-feet-under-hellfest-clisson-june.html": [
+        "Death Metal",
+        "Metal"
+      ]
+    },
+    "skunk-anansie": {
+      "https://www.electriceyerock.com/2026/05/skunk-anansie-le-zenith-paris-may-25th.html": [
+        "Alternative Rock",
+        "Rock"
+      ]
+    },
+    "slash": {
+      "https://www.electriceyerock.com/2024/04/slash-feat-myles-kennedy-conspirators.html": [
+        "Classic Rock",
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    "smith-kotzen": {
+      "https://www.electriceyerock.com/2026/02/smithkotzen-le-trianon-paris-february.html": [
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2025/04/album-review-smithkotzen-black.html": [
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    "solace": {
+      "https://www.electriceyerock.com/2026/05/solace-la-maroquinerie-paris-may-7th.html": [
+        "Hard Rock",
+        "Metal",
+        "Rock",
+        "Stoner Rock"
+      ]
+    },
+    "sortilege": {
+      "https://www.electriceyerock.com/2026/05/sortilege-le-zenith-paris-may-17th-2026.html": [
+        "Heavy Metal",
+        "Metal"
+      ]
+    },
+    "sparks": {
+      "https://www.electriceyerock.com/2025/05/sparks-in-store-appearance-at-fnac-des.html": [
+        "Art Pop",
+        "Glam Rock",
+        "Pop",
+        "Pop Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2017/10/sparks-la-gaite-lyrique-paris-october.html": [
+        "Art Pop",
+        "Glam Rock",
+        "Pop",
+        "Pop Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2026/06/sparks-to-release-live-album-on-august.html": [
+        "Pop",
+        "Pop Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2025/05/album-review-sparks-mad.html": [
+        "Pop",
+        "Pop Rock",
+        "Rock"
+      ]
+    },
+    "steve-hackett": {
+      "https://www.electriceyerock.com/2026/05/steve-hackett-salle-pleyel-paris-may.html": [
+        "Art Rock",
+        "Progressive Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2025/09/steve-hackett-returns-to-paris-with.html": [
+        "Art Rock",
+        "Progressive Rock",
+        "Rock"
+      ]
+    },
+    "sugar": {
+      "https://www.electriceyerock.com/2026/06/sugar-elysee-montmartre-paris-june-13th.html": [
+        "Alternative Rock",
+        "Hardcore Punk",
+        "Indie Rock",
+        "Pop",
+        "Power Pop",
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ]
+    },
+    "sunflower-bean": {
+      "https://www.electriceyerock.com/2025/04/album-review-sunflower-bean-mortal.html": [
+        "Alternative Rock",
+        "Pop",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2025/02/sunflower-bean-le-zenith-paris-february.html": [
+        "Alternative Rock",
+        "Glam Rock",
+        "Indie Rock",
+        "Pop",
+        "Psychedelic Rock",
+        "Rock"
+      ]
+    },
+    "swim-school": {
+      "https://www.electriceyerock.com/2026/03/swim-school-olympia-paris-march-16th.html": [
+        "Alternative Rock",
+        "Indie Rock",
+        "Pop",
+        "Rock",
+        "Shoegaze"
+      ]
+    },
+    "tarja-turunen": {
+      "https://www.electriceyerock.com/2023/02/tarja-turunen-la-cigale-paris-february.html": [
+        "Metal",
+        "Symphonic Metal"
+      ]
+    },
+    "tentative": {
+      "https://www.electriceyerock.com/2025/11/tentative-accor-arena-paris-november.html": [
+        "Pop",
+        "Rock"
+      ]
+    },
+    "terrorizer": {
+      "https://www.electriceyerock.com/2025/12/terrorizer-la-machine-du-moulin-rouge.html": [
+        "Death Metal",
+        "Grindcore",
+        "Metal"
+      ]
+    },
+    "the-69-eyes": {
+      "https://www.electriceyerock.com/2026/01/the-69-eyes-le-forum-vaureal-january.html": [
+        "Glam Metal",
+        "Glam Rock",
+        "Gothic Rock",
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    "the-crimson-projekct": {
+      "https://www.electriceyerock.com/2014/03/crimson-projekct-trabendo-paris-march.html": [
+        "Art Rock",
+        "Progressive Rock",
+        "Rock"
+      ]
+    },
+    "the-gathering": {
+      "https://www.electriceyerock.com/2025/10/the-gathering-to-celebrate-30-years-of.html": [
+        "Gothic Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    "the-gentle-storm": {
+      "https://www.electriceyerock.com/2015/04/the-gentle-storl-divan-du-monde-paris.html": [
+        "Heavy Metal",
+        "Metal",
+        "Progressive Metal",
+        "Symphonic Metal"
+      ]
+    },
+    "the-halo-effect": {
+      "https://www.electriceyerock.com/2025/01/the-halo-effect-bataclan-paris-january.html": [
+        "Death Metal",
+        "Melodic Death Metal",
+        "Metal"
+      ]
+    },
+    "the-herons": {
+      "https://www.electriceyerock.com/2026/05/the-herons-hasard-ludique-paris-may.html": [
+        "Alternative Rock",
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ]
+    },
+    "the-hollywood-vampires": {
+      "https://www.electriceyerock.com/2026/08/hollywood-vampires-adidas-arena-paris.html": [
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2026/01/the-hollywood-vampires-return-to-paris.html": [
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2023/06/hollywood-vampires-zenith-paris-june.html": [
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2019/06/album-review-hollywood-vampires-rise.html": [
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    "the-last-in-line": {
+      "https://www.electriceyerock.com/2019/03/album-review-last-in-line-ii.html": [
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2016/11/the-last-in-line-le-trianon-paris.html": [
+        "Heavy Metal",
+        "Metal"
+      ]
+    },
+    "the-last-internationale": {
+      "https://www.electriceyerock.com/2026/08/the-last-internationale-adidas-arena.html": [
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    "the-musical-box": {
+      "https://www.electriceyerock.com/2025/03/the-musical-box-bataclan-paris-march.html": [
+        "Art Rock",
+        "Progressive Rock",
+        "Rock"
+      ]
+    },
+    "the-national": {
+      "https://www.electriceyerock.com/2024/06/the-national-le-zenith-paris-june-5th.html": [
+        "Alt-Country",
+        "Alternative Rock",
+        "Country",
+        "Indie Rock",
+        "Pop",
+        "Rock"
+      ]
+    },
+    "the-obsessed": {
+      "https://www.electriceyerock.com/2026/11/the-obsessed-glazart-paris-november-1st.html": [
+        "Doom Metal",
+        "Heavy Metal",
+        "Metal"
+      ]
+    },
+    "the-pretenders": {
+      "https://www.electriceyerock.com/2017/06/the-pretenders-salle-pleyel-paris-june.html": [
+        "New Wave",
+        "Pop",
+        "Punk",
+        "Rock"
+      ]
+    },
+    "the-rolling-stones": {
+      "https://www.electriceyerock.com/2026/05/the-rolling-stones-officially-share-new.html": [
+        "Rock",
+        "Rock and Roll"
+      ],
+      "https://www.electriceyerock.com/2026/04/the-cockroaches-release-new-track-rough.html": [
+        "Rock",
+        "Rock and Roll"
+      ],
+      "https://www.electriceyerock.com/2022/07/the-rolling-stones-hippodrome-de.html": [
+        "Rock",
+        "Rock and Roll"
+      ],
+      "https://www.electriceyerock.com/2017/10/rolling-stones-u-arena-nanterre-october_25.html": [
+        "Rock",
+        "Rock and Roll"
+      ],
+      "https://www.electriceyerock.com/2017/10/rolling-stones-u-arena-nanterre-october_22.html": [
+        "Rock",
+        "Rock and Roll"
+      ],
+      "https://www.electriceyerock.com/2017/10/rolling-stones-u-arena-nanterre-october.html": [
+        "Rock",
+        "Rock and Roll"
+      ],
+      "https://www.electriceyerock.com/2014/06/rolling-stones-stade-de-france-saint.html": [
+        "Rock",
+        "Rock and Roll"
+      ]
+    },
+    "the-satchvai-band": {
+      "https://www.electriceyerock.com/2026/10/album-review-satchvai-sea-of-emotion.html": [
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2025/06/the-satchvai-band-palais-des-congres.html": [
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    "the-sheepdogs": {
+      "https://www.electriceyerock.com/2024/11/the-sheepdogs-badaboum-paris-november.html": [
+        "Blues Rock",
+        "Country",
+        "Rock",
+        "Southern Rock"
+      ],
+      "https://www.electriceyerock.com/2023/10/the-sheepdogs-olympia-paris-october.html": [
+        "Blues Rock",
+        "Country",
+        "Rock",
+        "Southern Rock"
+      ],
+      "https://www.electriceyerock.com/2022/06/the-sheepdogs-la-maroquinerie-paris.html": [
+        "Blues Rock",
+        "Country",
+        "Rock",
+        "Southern Rock"
+      ],
+      "https://www.electriceyerock.com/2019/06/the-sheepdogs-point-ephemere-paris-june.html": [
+        "Blues Rock",
+        "Country",
+        "Rock",
+        "Southern Rock"
+      ]
+    },
+    "the-sirens": {
+      "https://www.electriceyerock.com/2014/12/next-up-sirens-divan-du-monde.html": [
+        "Gothic Metal",
+        "Symphonic Metal"
+      ]
+    },
+    "the-who": {
+      "https://www.electriceyerock.com/2023/06/the-who-la-defense-arena-nanterre-june.html": [
+        "Classic Rock",
+        "Rock"
+      ]
+    },
+    "the-winery-dogs": {
+      "https://www.electriceyerock.com/2023/10/the-winery-dogs-bataclan-paris-october.html": [
+        "Blues Rock",
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    "tiwayo": {
+      "https://www.electriceyerock.com/2026/06/tiwayo-la-bellevilloise-paris-june-5th.html": [
+        "Americana",
+        "Blues",
+        "Country",
+        "R&B / Soul / Funk",
+        "Soul"
+      ]
+    },
+    "tony-iommi": {
+      "https://www.electriceyerock.com/2026/10/album-review-tony-iommi-from-dark.html": [
+        "Heavy Metal",
+        "Metal"
+      ]
+    },
+    "transatlantic": {
+      "https://www.electriceyerock.com/2022/07/transatlantic-lolympia-paris-july-28th.html": [
+        "Progressive Rock",
+        "Rock"
+      ]
+    },
+    "tremonti": {
+      "https://www.electriceyerock.com/2025/02/tremonti-alhambra-paris-february-16th.html": [
+        "Alternative Metal",
+        "Hard Rock",
+        "Heavy Metal",
+        "Metal"
+      ],
+      "https://www.electriceyerock.com/2025/01/album-review-tremonti-end-will-show-us.html": [
+        "Heavy Metal",
+        "Metal"
+      ]
+    },
+    "w-a-f-p": {
+      "https://www.electriceyerock.com/2025/03/wafp-quartier-general-oberkampf-paris.html": [
+        "Glam Metal",
+        "Heavy Metal",
+        "Metal"
+      ]
+    },
+    "wargasm": {
+      "https://www.electriceyerock.com/2026/06/wargasm-nouveau-casino-paris-june-7th.html": [
+        "Hard Rock",
+        "Metal",
+        "Nu Metal",
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2026/01/wargasm-le-zenith-paris-january-18th.html": [
+        "Hard Rock",
+        "Metal",
+        "Nu Metal",
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ]
+    },
+    "warren-haynes": {
+      "https://www.electriceyerock.com/2025/07/warren-haynes-la-cigale-paris-july-8th.html": [
+        "Blues Rock",
+        "Jam Band",
+        "Rock",
+        "Southern Rock"
+      ]
+    },
+    "whatmore": {
+      "https://www.electriceyerock.com/2026/05/whatmore-bataclan-paris-may-13th-2026.html": [
+        "Alternative Hip-Hop",
+        "Hip-Hop",
+        "Rap"
+      ]
+    },
+    "whitechapel": {
+      "https://www.electriceyerock.com/2026/02/whitechapel-le-zenith-paris-february.html": [
+        "Death Metal",
+        "Deathcore",
+        "Metal",
+        "Metalcore",
+        "Progressive Metal"
+      ]
+    },
+    "whitesnake": {
+      "https://www.electriceyerock.com/2019/05/album-review-whitesnake-flesh-blood.html": [
+        "Hard Rock",
+        "Rock"
+      ],
+      "https://www.electriceyerock.com/2016/07/whitesnake-olympia-paris-july-19th-2016.html": [
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    "wisdom-in-chains": {
+      "https://www.electriceyerock.com/2026/02/wisdom-in-chains-le-forum-vaureal.html": [
+        "Hardcore Punk",
+        "New York Hardcore",
+        "Punk",
+        "Punk Rock",
+        "Rock"
+      ]
+    },
+    "written-by-wolves": {
+      "https://www.electriceyerock.com/2026/05/written-by-wolves-la-maroquinerie-paris.html": [
+        "Alternative Rock",
+        "Electronic",
+        "Electronic Rock",
+        "Metal",
+        "Metalcore",
+        "Rock"
+      ]
+    }
+  }
+}

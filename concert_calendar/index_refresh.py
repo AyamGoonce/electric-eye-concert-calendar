@@ -138,16 +138,21 @@ def build(pages, output):
     if not match:
         raise ProductionValidationError("Published genre index payload is malformed")
     prior = json.loads(match.group(1))
-    evidence = prior.get("diagnostics", {}).get("genreEvidence")
-    if not isinstance(evidence, dict):
+    diagnostics = prior.get("diagnostics", {})
+    if not isinstance(diagnostics.get("genreEvidence"), dict):
         raise ProductionValidationError("Published genre evidence is unavailable")
-    genres = build_genre_index(content_index=content, published_external_evidence=evidence)
+    evidence = diagnostics.get("genreExternalEvidenceBySlug", {})
+    if not isinstance(evidence, dict):
+        raise ProductionValidationError("Published anchored genre evidence is malformed")
+    from concert_calendar.archive_seo import verified_registry
+    profile_registry = verified_registry()
+    genres = build_genre_index(content_index=content, published_external_evidence=evidence,
+                               profile_registry=profile_registry)
     write_genre_assets(output, genres)
     venue_articles = build_venue_article_associations(entries)
     venues = build_venue_index(events, articles=venue_articles)
     write_venue_assets(output, venues)
-    from concert_calendar.archive_seo import verified_registry
-    write_clean_routes(output, content, events, genre_index=genres, profile_registry=verified_registry())
+    write_clean_routes(output, content, events, genre_index=genres, profile_registry=profile_registry)
     # Clean route generation also emits the calendar's concert routes and
     # archive landing page; those are not owned by an editorial refresh.
     shutil.rmtree(output / "concert", ignore_errors=True)
