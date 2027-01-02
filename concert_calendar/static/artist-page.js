@@ -298,28 +298,21 @@
   function heroArticles(index, artist, artistName) {
     if (!artist) return [];
     var names = [artistName].concat(artist.al || []).map(slugify).filter(Boolean);
-    var articles = (artist.ar || []).map(function (id) {
-      return index.articles[id];
-    }).filter(function (article) {
-      return article && safeImage(article.im);
-    }).sort(function (a,b) { return b.d.localeCompare(a.d); });
-    function named(article) {
+    var direct = new Set(artist.da || []);
+    var candidates = (artist.ar || []).filter(function(id) {
+      var article = index.articles[id];
+      if (!article || !safeImage(article.im)) return false;
       var title = "-" + slugify(article.t) + "-";
-      return names.some(function (name) { return title.includes("-" + name + "-"); });
+      var named = names.some(function(name) { return title.includes("-" + name + "-"); });
+      return named && (direct.has(id) ||
+        ((article.a || []).length === 1 && article.y === "playlist"));
+    }).map(function(id) { return index.articles[id]; });
+    function priority(article) {
+      return article.y === "concert_review" ? 0 :
+        article.y === "news" ? 2 : article.y === "playlist" ? 3 : 1;
     }
-    // Prefer concert reviews, then every other editorial category, and
-    // reserve news for artists with no usable non-news artwork.
-    // Within each category keep the reviewed title-match rule and chronology.
-    // Image validation can advance to the next candidate without reordering.
-    var groups = [
-      articles.filter(function (article) { return article.y === "concert_review"; }),
-      articles.filter(function (article) { return article.y !== "concert_review" && article.y !== "news"; }),
-      articles.filter(function (article) { return article.y === "news"; })
-    ];
-    return groups.flatMap(function (group) {
-      return group.filter(named).concat(group.filter(function (article) {
-        return !named(article);
-      }));
+    return candidates.sort(function(a,b) {
+      return priority(a) - priority(b) || b.d.localeCompare(a.d);
     });
   }
 
