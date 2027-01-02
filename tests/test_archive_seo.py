@@ -63,7 +63,13 @@ class TestArchiveSEO(unittest.TestCase):
         config={"enabled":True,"publisher_id":"ca-pub-1234567890123456","slot_id":"1234567890","hosting_confirmed":True,
                 "consent_confirmed":True,"manual_placements_confirmed":True,"reviewed_artist_slugs":["test"]}
         direct=[article("Review"),article("News","news"),article("Interview","interview")]
-        self.assertEqual(seo.ads_attributes(seo.load_ads_config(),"test",{},direct),"")
+        self.assertEqual(seo.ads_attributes(dict(config, enabled=False),"test",{},direct),"")
+        automatic=dict(config, automatic_eligibility=True, reviewed_artist_slugs=[])
+        self.assertIn('data-ee-ad-client=',seo.ads_attributes(automatic,"other",{},direct))
+        self.assertEqual(seo.ads_attributes(automatic,"other",{},direct[:2]),"")
+        self.assertEqual(seo.ads_attributes(automatic,"other",{"identity":{"hideFromArtistIndex":True}},direct),"")
+        for key in ("enabled","hosting_confirmed","consent_confirmed","manual_placements_confirmed"):
+            self.assertEqual(seo.ads_attributes(dict(automatic,**{key:False}),"other",{},direct),"")
         self.assertIn('data-ee-ad-client="ca-pub-1234567890123456"',seo.ads_attributes(config,"test",{},direct))
         for key in ("enabled","hosting_confirmed","consent_confirmed","manual_placements_confirmed"):
             self.assertEqual(seo.ads_attributes(dict(config,**{key:False}),"test",{},direct),"")
