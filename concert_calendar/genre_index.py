@@ -385,8 +385,9 @@ def build_genre_index(
         for associated_artist in content_artists.values():
             seen_article_ids = set()
 
+            performance_only = set(associated_artist.get("ra") or [])
             for article_id in associated_artist.get("ar") or []:
-                if not isinstance(article_id, int):
+                if not isinstance(article_id, int) or article_id in performance_only:
                     continue
                 if article_id < 0 or article_id >= len(articles):
                     continue
@@ -431,8 +432,9 @@ def build_genre_index(
                 if canonical:
                     identity_genres.add(canonical)
 
+            performance_only = set(artist_record.get("ra") or [])
             for article_id in artist_record.get("ar") or []:
-                if not isinstance(article_id, int):
+                if not isinstance(article_id, int) or article_id in performance_only:
                     continue
                 if article_id < 0 or article_id >= len(articles):
                     continue

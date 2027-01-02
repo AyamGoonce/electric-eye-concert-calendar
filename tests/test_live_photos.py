@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import Mock
 import requests
 
-from concert_calendar.live_photos import enrich_live_photos, sample_photos, photo_url, FEED, EXTRACTOR_VERSION
+from concert_calendar.live_photos import enrich_live_photos, sample_photos, samples_from_article, photo_url, FEED, EXTRACTOR_VERSION
 
 HOST = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/"
 ARTICLE = "https://www.electriceyerock.com/2026/12/example.html"
@@ -115,6 +115,30 @@ class TestLivePhotos(unittest.TestCase):
         get = Mock(return_value={"entry":entry(html=image("new"))})
         enrich_live_photos(index,[entry()],prior,get=get)
         self.assertEqual(index["articles"][0]["gp"],[HOST+"new/s900/concert.JPG"])
+
+    def test_recover_public_body_only_when_feed_fails(self):
+        index = {"articles":[record()]}
+        html = (f'<html><head><link rel="canonical" href="{ARTICLE}"></head>'
+                + image("sidebar") + '<div class="post-body entry-content"><div>'
+                + image("actual") + '</div></div>' + image("footer") + '</html>')
+        get_html = Mock(return_value=html)
+        enrich_live_photos(index, [entry()], get=Mock(side_effect=requests.Timeout()), get_html=get_html)
+        self.assertEqual(index["articles"][0]["gp"], [HOST+"actual/s900/concert.JPG"])
+        self.assertEqual(index["articles"][0]["gps"], "article_body")
+        self.assertEqual(index["diagnostics"]["livePhotography"]["pendingReviews"], 0)
+        self.assertIsNone(samples_from_article(html.replace(ARTICLE, ARTICLE+"?other"), ARTICLE))
+        self.assertIsNone(samples_from_article(html.replace("post-body entry-content", "sidebar"), ARTICLE))
+
+    def test_empty_feed_retries_body_and_caches_verified_empty(self):
+        index = {"articles":[record()]}
+        get = Mock(return_value={"entry":entry(html="<p>Text only</p>")})
+        enrich_live_photos(index, [entry()], get=get, get_html=Mock(return_value=None))
+        self.assertEqual(index["diagnostics"]["livePhotography"]["pendingReviews"], 1)
+        next_index = {"articles":[record()]}
+        html = f'<link rel="canonical" href="{ARTICLE}"><div class="post-body"><p>Text only</p></div>'
+        enrich_live_photos(next_index, [entry()], index, get=get, get_html=Mock(return_value=html))
+        self.assertEqual(next_index["diagnostics"]["livePhotography"]["confirmedEmptyReviews"], 1)
+        self.assertEqual(next_index["diagnostics"]["livePhotography"]["pendingReviews"], 0)
 
     def test_wrong_article_and_version_not_accepted(self):
         prior = {"articles":[dict(record(),gp=[],gpv="old")]}

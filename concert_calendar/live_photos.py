@@ -16,8 +16,9 @@ LEGACY = re.compile(r"^/img/a/[A-Za-z0-9_-]+(?:=(?:s\d+|w\d+(?:-h\d+)?)(?:-[a-z0
 SIZE = re.compile(r"/(?:s\d+|w\d+(?:-h\d+)?)(?:-[a-z0-9]+)*/(?=[^/]+$)", re.I)
 DECORATION = re.compile(r"\b(?:album[ _-]?cover|artwork|logo|banner|poster|advert(?:isement)?|badge|flyer|screenshot|screen[ _-]?shot|apple[ _-]?music|spotify|youtube)\b", re.I)
 SAMPLE_SIZE = 12
-EXTRACTOR_VERSION = 2
-BACKFILL_LIMIT = 120
+EXTRACTOR_VERSION = 3
+BACKFILL_LIMIT = 240
+HTML_BACKFILL_LIMIT = 240
 EXPANSION_LIMIT = 24
 TIMEOUT = (4, 8)
 
@@ -87,6 +88,10 @@ class Photos(HTMLParser):
 def sample_photos(html):
     parser = Photos()
     parser.feed(html)
+    return _samples(parser)
+
+
+def _samples(parser):
     photos = list(parser.images)
     # Prefer landscape compositions for a 3:2 display. Distribute across the
     # whole article, rather than choosing the first several near-identical frames.
@@ -102,6 +107,64 @@ def sample_photos(html):
     if len(selected) < SAMPLE_SIZE:
         selected += evenly(portrait, SAMPLE_SIZE - len(selected))
     return selected
+
+
+
+class ArticleBodyPhotos(Photos):
+    """Read only the single Blogger post body, not recommendations/navigation."""
+    def __init__(self):
+        super().__init__()
+        self.container = None
+        self.depth = 0
+        self.bodies = 0
+        self.canonical = None
+        self.closed_body = False
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "link" and "canonical" in (values.get("rel") or "").lower().split():
+            self.canonical = values.get("href")
+        if self.depth:
+            if tag == self.container:
+                self.depth += 1
+            super().handle_starttag(tag, attrs)
+        elif tag in ("div", "article", "section") and (
+                "post-body" in (values.get("class") or "").split()
+                or values.get("itemprop") == "articleBody"):
+            self.bodies += 1
+            self.container = tag
+            self.depth = 1
+
+    def handle_endtag(self, tag):
+        if self.depth:
+            super().handle_endtag(tag)
+            if tag == self.container:
+                self.depth -= 1
+                if not self.depth:
+                    self.closed_body = True
+                    self.anchor = None
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+
+def samples_from_article(html, url):
+    parser = ArticleBodyPhotos()
+    parser.feed(html)
+    parser.close()
+    if parser.bodies != 1 or not parser.closed_body or not same_article(url, parser.canonical):
+        return None
+    return _samples(parser)
+
+
+def fetch_article_html(url):
+    response = requests.get(url, timeout=TIMEOUT,
+                            headers={"User-Agent": "ElectricEyeEditorialIndex/1.0"})
+    response.raise_for_status()
+    if not same_article(url, response.url):
+        return None
+    return response.text
 
 
 def post_id(entry):
@@ -135,7 +198,7 @@ def fetch_payload(url, params):
     return response.json()
 
 
-def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload):
+def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload, get_html=None):
     """Reuse unchanged post samples; bulk-read full feeds for an archive backfill.
 
     Bulk pages are requested only when multiple eligible reviews remain in
@@ -143,6 +206,8 @@ def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload):
     retains last-good metadata for that article only.
     No extra network work is needed once the archive is caught up.
     """
+    if get_html is None and get is fetch_payload:
+        get_html = fetch_article_html
     sources = {post_id(e): e for e in entries if post_id(e)}
     previous = {a.get("pi"): a for a in (previous or {}).get("articles", [])
                 if a.get("pi")}
@@ -154,6 +219,8 @@ def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload):
             article["gp"] = list(dict.fromkeys(u for u in (photo_url(p) for p in prior["gp"]) if u))[:SAMPLE_SIZE]
             article["gpv"] = prior.get("gpv", "")
             article["gpa"] = prior.get("gpa", 1)
+            if prior.get("gps"):
+                article["gps"] = prior["gps"]
 
     def needs(pid):
         article = articles[pid]
@@ -175,6 +242,8 @@ def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload):
             priority.add(max(reviews,key=lambda a:(a.get("d",""),a.get("pd","")))["pi"])
             priority.add(max(reviews,key=lambda a:(a.get("pd") or a.get("d",""),a.get("d","")))["pi"])
 
+    fresh_empty = set()
+
     def accept(entry, expand=False):
         pid = post_id(entry)
         if pid not in articles or not (needs(pid) or (expand and expandable(pid))):
@@ -193,6 +262,13 @@ def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload):
         articles[pid]["gp"] = samples
         articles[pid]["gpv"] = rev
         articles[pid]["gpa"] = EXTRACTOR_VERSION
+        articles[pid]["gps"] = "feed" if samples else "no_eligible_photos"
+        if not samples:
+            fresh_empty.add(pid)
+
+    # Accept a full entry already present without an additional request.
+    for source in sources.values():
+        accept(source)
 
     # Summary and full feeds share the same ordered post collection. Use the
     # summary offsets to fetch only blocks containing multiple pending reviews.
@@ -261,6 +337,46 @@ def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload):
                         accept(entry, expand=pid in expansion)
                 except (ValueError, TypeError, KeyError, AttributeError):
                     pass
+    # Full-feed APIs sometimes omit or truncate newer/older bodies. Recover
+    # directly from the canonical article HTML, bounded and only for unresolved
+    # posts. A verified empty body is cached, a failed response is retried next
+    # refresh. Never read images outside the article itself.
+    if get_html:
+        fallback = sorted(
+            {pid for pid in fixes if needs(pid)} | fresh_empty,
+            key=lambda p: (p in priority, version(sources[p]), p), reverse=True,
+        )[:HTML_BACKFILL_LIMIT]
+        for pid in fresh_empty - set(fallback):
+            articles[pid]["gpa"] = EXTRACTOR_VERSION - 1
+            articles[pid]["gps"] = "pending_article_body"
+        def fetch_body(pid):
+            try:
+                html = get_html(articles[pid]["u"])
+                return samples_from_article(html, articles[pid]["u"]) if isinstance(html, str) else None
+            except (requests.RequestException, ValueError, TypeError, KeyError, AttributeError):
+                return None
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for pid, samples in zip(fallback, pool.map(fetch_body, fallback)):
+                if samples is None or not version(sources[pid]):
+                    if pid in fresh_empty:
+                        articles[pid]["gpa"] = EXTRACTOR_VERSION - 1
+                        articles[pid]["gps"] = "pending_article_body"
+                    continue
+                article = articles[pid]
+                if article.get("gpv") == version(sources[pid]):
+                    samples = list(dict.fromkeys(samples + article.get("gp", [])))[:SAMPLE_SIZE]
+                article.update(gp=samples, gpv=version(sources[pid]), gpa=EXTRACTOR_VERSION,
+                               gps="article_body" if samples else "no_eligible_photos")
+    stats = {
+        "eligibleReviews": len(articles),
+        "sampledReviews": sum(bool(a.get("gp")) for a in articles.values()),
+        "pendingReviews": sum(needs(p) for p in articles),
+        "confirmedEmptyReviews": sum(not needs(p) and not a.get("gp") for p, a in articles.items()),
+        "articleBodyRecovery": sum(a.get("gps") == "article_body" for a in articles.values()),
+        "latestReviews": len(priority),
+        "latestReviewsWithPhotos": sum(bool(articles[p].get("gp")) for p in priority),
+    }
+    index.setdefault("diagnostics", {})["livePhotography"] = stats
     print(f"Live photography: {sum(bool(a.get('gp')) for a in articles.values())} reviews sampled; "
           f"{sum(needs(p) for p in articles)} pending; "
           f"{sum(bool(articles[p].get('gp')) for p in priority)}/{len(priority)} latest review records have photos", flush=True)

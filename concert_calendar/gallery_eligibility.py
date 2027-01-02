@@ -114,3 +114,41 @@ def apply_gallery_eligibility(index, article_overrides=None, *, periods=None):
             len(ids - set(artists[slug].get("da", []))) for slug, ids in eligible.items()
         ),
     }
+
+
+def apply_performance_coverage(index):
+    """Expose verified concert participation without conferring editorial credit.
+
+    ar remains the public browsing union (including counts and search).
+    ra identifies the added performance-only records. da and article.a remain
+    original editorial evidence; no new artist is created here. Repeated calls
+    replace only previously derived links, never remove original associations.
+    """
+    articles = index["articles"]
+    added = 0
+    affected = 0
+    for artist in index["artists"].values():
+        original = set(artist.get("ar", [])) - set(artist.get("ra", []))
+        related = set(artist.get("ga", [])) - original
+        if related:
+            artist["ra"] = sorted(related)
+            affected += 1
+            added += len(related)
+        else:
+            artist.pop("ra", None)
+        artist["ar"] = sorted(original | related)
+        identity = artist.get("identity")
+        if identity is not None:
+            identity["articleCount"] = len(artist["ar"])
+            identity["editorialArticleCount"] = len(original)
+            # Retain original articleIds/URLs as attribution evidence. The
+            # derived performance IDs are a separate searchable provenance.
+            if related:
+                identity["relatedPerformanceArticleIds"] = [
+                    articles[i]["pi"] for i in sorted(related) if articles[i].get("pi")
+                ]
+            else:
+                identity.pop("relatedPerformanceArticleIds", None)
+    stats = {"addedArtistReviewPairs": added, "artistsWithAddedReviews": affected}
+    index.setdefault("diagnostics", {})["performanceCoverage"] = stats
+    return stats

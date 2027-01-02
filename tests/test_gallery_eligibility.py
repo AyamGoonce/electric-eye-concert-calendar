@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from concert_calendar.gallery_eligibility import apply_gallery_eligibility, load_membership_periods
+from concert_calendar.gallery_eligibility import apply_gallery_eligibility, apply_performance_coverage, load_membership_periods
 
 
 def review(pid, performed, published=None, **kw):
@@ -53,6 +53,47 @@ class GalleryEligibilityTests(unittest.TestCase):
         self.assertEqual(index["articles"], before["articles"])
         for slug in artists:
             self.assertEqual({k:v for k,v in artists[slug].items() if k != "ga"},before["artists"][slug])
+
+    def test_performance_coverage_preserves_editorial_credit_and_is_idempotent(self):
+        index = self.fixture()
+        index["artists"]["slash"]["identity"] = {"articleCount": 3, "articleIds": ["1","2","7"]}
+        before = copy.deepcopy(index)
+        apply_gallery_eligibility(index)
+        stats = apply_performance_coverage(index)
+        artists = index["artists"]
+        self.assertEqual(artists["slash"]["ra"], [4,5,6,9])
+        self.assertEqual(artists["slash"]["ar"], [0,1,4,5,6,7,9])
+        self.assertEqual(artists["slash"]["identity"]["articleCount"], 7)
+        self.assertEqual(artists["slash"]["identity"]["articleIds"], ["1","2","7"])
+        self.assertEqual(artists["slash"]["da"], [])
+        self.assertEqual(artists["axl-rose"]["hc"], before["artists"]["axl-rose"]["hc"])
+        self.assertEqual(index["articles"], before["articles"])
+        self.assertEqual(set(artists), set(before["artists"]))
+        self.assertEqual(apply_performance_coverage(index), stats)
+        self.assertNotIn(0, artists["duff-mckagan"]["ar"])
+        # A reviewed period correction removes only previously inferred links.
+        apply_gallery_eligibility(index, periods=[])
+        apply_performance_coverage(index)
+        self.assertEqual(artists["slash"]["ar"], [0,1,7])
+        self.assertNotIn("ra", artists["slash"])
+
+    def test_reviewed_belew_projects_and_stones_tenure(self):
+        names = ["BEAT", "The Crimson ProjeKct", "Celebrating David Bowie",
+                 "King Crimson", "The Rolling Stones", "Drink The Sea"]
+        dates = ["2026-06-10", "2014-03-13", "2018-01-10", "2018-11-17",
+                 "2017-10-25", "2022-07-23", "2025-12-09"]
+        index = {"articles": [review(str(i), d) for i,d in enumerate(dates)],
+                 "artists": {str(i): {"n": name, "ar": ids, "da": ids}
+                             for i, (name, ids) in enumerate(zip(names, [[0],[1],[2],[3],[4,5],[6]]))}}
+        for name in ("Adrian Belew", "Tony Levin", "Charlie Watts", "Peter Buck", "Alain Johannes"):
+            index["artists"][name] = {"n": name, "ar": [], "da": []}
+        apply_gallery_eligibility(index)
+        apply_performance_coverage(index)
+        self.assertEqual(index["artists"]["Adrian Belew"]["ar"], [0,1,2])
+        self.assertEqual(index["artists"]["Tony Levin"]["ar"], [0,1,3])
+        self.assertEqual(index["artists"]["Charlie Watts"]["ar"], [4])
+        self.assertEqual(index["artists"]["Peter Buck"]["ar"], [])
+        self.assertEqual(index["artists"]["Alain Johannes"]["ar"], [6])
 
     def test_existing_article_exclusion_beats_direct_and_explicit(self):
         index = self.fixture()

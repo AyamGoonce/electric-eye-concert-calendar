@@ -1216,10 +1216,13 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
         "lookup": lookup,
     }
 
+    from concert_calendar.gallery_eligibility import (
+        apply_gallery_eligibility, apply_performance_coverage,
+    )
+    apply_gallery_eligibility(result, overrides.get("articleOverrides"))
+    apply_performance_coverage(result)
     from concert_calendar.artist_image_selection import apply_artist_images
     apply_artist_images(result)
-    from concert_calendar.gallery_eligibility import apply_gallery_eligibility
-    apply_gallery_eligibility(result, overrides.get("articleOverrides"))
     return result
 
 
@@ -1318,14 +1321,24 @@ def write_artist_exports(output_dir, index):
         writer = csv.DictWriter(handle, fieldnames=("slug", "canonicalName", "postId", "articleUrl"))
         writer.writeheader()
         for slug, artist in index["artists"].items():
+            # This legacy export is used for editorial/identity attribution.
+            # Derived concert participation is available separately in the
+            # public index and identity.relatedPerformanceArticleIds.
+            performance_only = set(artist.get("ra", []))
             for article_id in artist["ar"]:
+                if article_id in performance_only:
+                    continue
                 article = index["articles"][article_id]
                 writer.writerow({
                     "slug": slug, "canonicalName": artist["n"],
                     "postId": article.get("pi", ""),
                     "articleUrl": article["u"],
                 })
-    return {"artists": len(records), "associations": sum(item["articleCount"] for item in records)}
+    return {
+        "artists": len(records),
+        "associations": sum(item.get("editorialArticleCount", item["articleCount"]) for item in records),
+        "performanceAssociations": sum(len(a.get("ra", [])) for a in index["artists"].values()),
+    }
 
 
 def write_assets(output_dir, index):

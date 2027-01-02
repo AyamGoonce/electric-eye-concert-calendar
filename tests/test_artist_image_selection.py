@@ -70,6 +70,36 @@ class ArtistImages(unittest.TestCase):
         apply_artist_images(data,{})
         self.assertEqual([0],[row["id"] for row in data["artists"]["example"]["hc"]])
 
+    def test_related_performance_never_becomes_automatic_portrait(self):
+        data = idx([article("Example Artist @ Venue", "concert_review", 1, "ExampleArtist.jpg"),
+                    article("Other Band @ Venue", "concert_review", 2, "ExampleArtist.jpg")], [0])
+        data["artists"]["example"]["ra"] = [1]
+        apply_artist_images(data, {})
+        self.assertEqual([0], [row["id"] for row in data["artists"]["example"]["hc"]])
+
+    def test_manual_portrait_locked_unless_opted_in_to_strict_direct_renewal(self):
+        data = idx([article("Example Artist @ Venue", "concert_review", 1, "old.jpg"),
+                    article("Other Band @ Venue", "concert_review", 2, "ExampleArtist.jpg"),
+                    article("Example Artist @ Venue", "concert_review", 3, "ExampleArtist.jpg"),
+                    article("Example Artist & Other Band @ Venue", "concert_review", 4, "ExampleArtist.jpg")],
+                   [0,2,3])
+        for a in data["articles"]:
+            a["ed"] = a["d"]
+        artist = data["artists"]["example"]
+        artist["ra"] = [1]
+        decision = {"article_url": data["articles"][0]["u"], "image_url": BASE+"selected.jpg"}
+        apply_artist_images(data, {"example": decision})
+        self.assertEqual(artist["hc"][0]["im"], decision["image_url"])
+        decision["renew_on_direct_review"] = True
+        diagnostic = apply_artist_images(data, {"example": decision})
+        self.assertEqual([2], [r["id"] for r in artist["hc"]])
+        self.assertEqual(diagnostic["renewed"], ["example"])
+        data["articles"][2]["im"] = BASE+"generic.jpg"
+        apply_artist_images(data, {"example": decision})
+        self.assertEqual(artist["hc"][0]["im"], decision["image_url"])
+        apply_artist_images(data, {"example": None})
+        self.assertEqual(artist["hc"], [])
+
     def test_registry_contains_reviewed_decisions(self):
         registry=load_overrides()
         self.assertGreaterEqual(len(registry),17)

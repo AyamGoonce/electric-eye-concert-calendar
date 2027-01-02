@@ -50,7 +50,8 @@ def load_overrides(path=OVERRIDES):
             raise ValueError("Invalid artist slug: " + slug)
         if decision is not None and (not isinstance(decision, dict) or
                 not source_url(decision.get("article_url")) or not trusted_image(decision.get("image_url")) or
-                ("allow_related_source" in decision and type(decision["allow_related_source"]) is not bool)):
+                ("allow_related_source" in decision and type(decision["allow_related_source"]) is not bool) or
+                ("renew_on_direct_review" in decision and type(decision["renew_on_direct_review"]) is not bool)):
             raise ValueError("Invalid artist image override: " + slug)
     return data
 
@@ -112,13 +113,36 @@ def eligible(artist, article, i):
     return filename_evidence(names, article)
 
 
+def direct_renewal(artist, articles, ids, selected_id):
+    """Allow only an unambiguously named, newer direct performance photo."""
+    from concert_calendar.gallery_eligibility import exact_date
+    selected = articles[selected_id]
+    baseline = exact_date(selected.get("ed") or selected.get("d"))
+    if not baseline:
+        return None
+    name = normalized(artist["n"])
+    eligible_ids = []
+    for i in ids:
+        article = articles[i]
+        performed = exact_date(article.get("ed"))
+        if (i not in artist.get("da", []) or i in artist.get("ra", [])
+                or article.get("y") != "concert_review"
+                or not performed or performed <= baseline
+                or normalized(article.get("t", "").split(" @ ", 1)[0]) != name
+                or not eligible(artist, article, i)
+                or not filename_evidence({name}, article)):
+            continue
+        eligible_ids.append(i)
+    return max(eligible_ids, key=lambda i: (articles[i]["ed"], articles[i]["u"])) if eligible_ids else None
+
+
 def apply_artist_images(index, overrides=None):
     """Populate hc, including authoritative empty lists. No mutation of ar/da/im."""
     if overrides is None:
         overrides = load_overrides()
     articles = index["articles"]
     article_by_url = {article.get("u"): i for i, article in enumerate(articles)}
-    diagnostics = {"selected": 0, "automatic": 0, "override": 0, "suppressed": 0, "unresolved": [], "staleOverrides": []}
+    diagnostics = {"selected": 0, "automatic": 0, "override": 0, "suppressed": 0, "unresolved": [], "staleOverrides": [], "renewed": []}
     for slug, artist in index["artists"].items():
         ids = [i for i in artist.get("ar", []) if isinstance(i, int) and 0 <= i < len(articles)]
         if slug in overrides:
@@ -145,8 +169,13 @@ def apply_artist_images(index, overrides=None):
                     if related:
                         rows[0]["reviewedSource"] = True
                     diagnostics["override"] += 1
+                    if decision.get("renew_on_direct_review") is True:
+                        replacement = direct_renewal(artist, articles, ids, match)
+                        if replacement is not None:
+                            rows = [{"id": replacement, "im": articles[replacement]["im"]}]
+                            diagnostics["renewed"].append(slug)
         else:
-            candidates = [i for i in ids if eligible(artist, articles[i], i)]
+            candidates = [i for i in ids if i not in artist.get("ra", []) and eligible(artist, articles[i], i)]
             candidates.sort(key=lambda i: (articles[i].get("d", ""), articles[i].get("u", "")), reverse=True)
             candidates.sort(key=lambda i: 0 if articles[i].get("y") == "concert_review" else 2 if articles[i].get("y") == "news" else 1)
             rows = [{"id": i, "im": articles[i]["im"]} for i in candidates]

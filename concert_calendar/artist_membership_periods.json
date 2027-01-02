@@ -147,6 +147,497 @@
         "https://dgmlive.com/tour-dates/2139"
       ],
       "notes": "Official DGM concert roster confirms this membership in the 2016–2018 touring incarnation. Conservative verified span, not full career membership."
+    },
+    {
+      "band": "BEAT",
+      "member": "Adrian Belew",
+      "from": "2026-06-10",
+      "through": "2026-12-03",
+      "sourceUrls": [
+        "https://beat-official.com/band",
+        "https://www.electriceyerock.com/2026/06/beat-olympia-paris-june-10th-2026.html"
+      ],
+      "notes": "Founding live quartet; consistent three members through final 2026 tour; drummer changes are not inferred."
+    },
+    {
+      "band": "BEAT",
+      "member": "Tony Levin",
+      "from": "2026-06-10",
+      "through": "2026-12-03",
+      "sourceUrls": [
+        "https://beat-official.com/band",
+        "https://www.electriceyerock.com/2026/06/beat-olympia-paris-june-10th-2026.html"
+      ],
+      "notes": "Founding live quartet; consistent three members through final 2026 tour; drummer changes are not inferred."
+    },
+    {
+      "band": "BEAT",
+      "member": "Steve Vai",
+      "from": "2026-06-10",
+      "through": "2026-12-03",
+      "sourceUrls": [
+        "https://beat-official.com/band",
+        "https://www.electriceyerock.com/2026/06/beat-olympia-paris-june-10th-2026.html"
+      ],
+      "notes": "Founding live quartet; consistent three members through final 2026 tour; drummer changes are not inferred."
+    },
+    {
+      "band": "The Crimson ProjeKct",
+      "member": "Adrian Belew",
+      "from": "2014-03-07",
+      "through": "2014-03-16",
+      "sourceUrls": [
+        "https://adrianbelew.net/2014-crimson-projekct-european-tour/",
+        "https://ashokantalent.com/tour-history"
+      ],
+      "notes": "European tour roster, including Trabendo March 13."
+    },
+    {
+      "band": "The Crimson ProjeKct",
+      "member": "Tony Levin",
+      "from": "2014-03-07",
+      "through": "2014-03-16",
+      "sourceUrls": [
+        "https://adrianbelew.net/2014-crimson-projekct-european-tour/",
+        "https://ashokantalent.com/tour-history"
+      ],
+      "notes": "European tour roster, including Trabendo March 13."
+    },
+    {
+      "band": "Celebrating David Bowie",
+      "member": "Adrian Belew",
+      "from": "2018-01-10",
+      "through": "2018-01-10",
+      "sourceUrls": [
+        "https://muziq.fr/david-bowie-celebre-pleyel/",
+        "https://www.sortiraparis.com/scenes/concert-musique/articles/151544-celebrating-david-bowie-a-la-salle-pleyel-de-paris-en-janvier-2018"
+      ],
+      "notes": "Confirmed Paris show roster only; rotating cast."
+    },
+    {
+      "band": "Deep Purple",
+      "member": "Simon McBride",
+      "from": "2022-09-16",
+      "through": null,
+      "sourceUrls": [
+        "https://deep-purple.com/simon-mcbride-joins-deep-purple/"
+      ],
+      "notes": "Permanent membership effective September 2022; earlier substitute shows require exact evidence."
+    },
+    {
+      "band": "Black Sabbath",
+      "member": "Ozzy Osbourne",
+      "from": "2013-01-13",
+      "through": "2017-02-04",
+      "sourceUrls": [
+        "https://www.blacksabbath.com/news-details.html?n_id=174",
+        "https://www.blacksabbath.com/news.html?n_id=413",
+        "https://www.ozzy.com/tour-history/black-sabbath"
+      ],
+      "notes": "Verified reunion and farewell tours; excludes subsequent one-off reunion."
+    },
+    {
+      "band": "Black Sabbath",
+      "member": "Tony Iommi",
+      "from": "2013-01-13",
+      "through": "2017-02-04",
+      "sourceUrls": [
+        "https://www.blacksabbath.com/news-details.html?n_id=174",
+        "https://www.blacksabbath.com/news.html?n_id=413",
+        "https://www.ozzy.com/tour-history/black-sabbath"
+      ],
+      "notes": "Verified reunion and farewell tours; excludes subsequent one-off reunion."
+    },
+    {
+      "band": "Mammoth (WVH)",
+      "member": "Wolfgang Van Halen",
+      "from": "2021-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://mammoth.band/pages/about"
+      ],
+      "notes": "Namesake main performer since debut."
+    },
+    {
+      "band": "Gov't Mule",
+      "member": "Warren Haynes",
+      "from": "1995-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://mule.net/about/",
+        "https://universalmusic.fr/artistes/20000291644"
+      ],
+      "notes": "Founding and continuing bandleader; conservative start."
+    },
+    {
+      "band": "Therapy?",
+      "member": "Andy Cairns",
+      "from": "1990-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://therapyquestionmark.co.uk/about-us/",
+        "https://www.metal-archives.com/artists/Andy_Cairns/635569"
+      ],
+      "notes": "Founding and continuing singer/guitarist."
+    },
+    {
+      "band": "Sparks",
+      "member": "Ron Mael",
+      "from": "1972-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://universalmusic.fr/artistes/20000158753",
+        "https://www.amoeba.com/sparks/artist/149083/bio"
+      ],
+      "notes": "Founding brothers, conservative start after initial name change."
+    },
+    {
+      "band": "Sparks",
+      "member": "Russell Mael",
+      "from": "1972-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://universalmusic.fr/artistes/20000158753",
+        "https://www.amoeba.com/sparks/artist/149083/bio"
+      ],
+      "notes": "Founding brothers, conservative start after initial name change."
+    },
+    {
+      "band": "Drink The Sea",
+      "member": "Alain Johannes",
+      "from": "2025-12-09",
+      "through": "2025-12-09",
+      "sourceUrls": [
+        "https://www.electriceyerock.com/2025/12/drink-sea-la-maroquinerie-paris.html"
+      ],
+      "notes": "Reviewed actual performers; Peter Buck not listed on stage, no extrapolation."
+    },
+    {
+      "band": "Drink The Sea",
+      "member": "Barrett Martin",
+      "from": "2025-12-09",
+      "through": "2025-12-09",
+      "sourceUrls": [
+        "https://www.electriceyerock.com/2025/12/drink-sea-la-maroquinerie-paris.html"
+      ],
+      "notes": "Reviewed actual performers; Peter Buck not listed on stage, no extrapolation."
+    },
+    {
+      "band": "Drink The Sea",
+      "member": "Abbey Blackwell",
+      "from": "2025-12-09",
+      "through": "2025-12-09",
+      "sourceUrls": [
+        "https://www.electriceyerock.com/2025/12/drink-sea-la-maroquinerie-paris.html"
+      ],
+      "notes": "Reviewed actual performers; Peter Buck not listed on stage, no extrapolation."
+    },
+    {
+      "band": "Drink The Sea",
+      "member": "Duke Garwood",
+      "from": "2025-12-09",
+      "through": "2025-12-09",
+      "sourceUrls": [
+        "https://www.electriceyerock.com/2025/12/drink-sea-la-maroquinerie-paris.html"
+      ],
+      "notes": "Reviewed actual performers; Peter Buck not listed on stage, no extrapolation."
+    },
+    {
+      "band": "Drink The Sea",
+      "member": "Lisette Garcia",
+      "from": "2025-12-09",
+      "through": "2025-12-09",
+      "sourceUrls": [
+        "https://www.electriceyerock.com/2025/12/drink-sea-la-maroquinerie-paris.html"
+      ],
+      "notes": "Reviewed actual performers; Peter Buck not listed on stage, no extrapolation."
+    },
+    {
+      "band": "The SatchVai Band",
+      "member": "Joe Satriani",
+      "from": "2025-06-22",
+      "through": "2025-06-22",
+      "sourceUrls": [
+        "https://www.satriani.com/road/archive-2025-boaw-satchvai.shtml",
+        "https://www.electriceyerock.com/2025/06/the-satchvai-band-palais-des-congres.html"
+      ],
+      "notes": "Concert-specific verified duo."
+    },
+    {
+      "band": "The SatchVai Band",
+      "member": "Steve Vai",
+      "from": "2025-06-22",
+      "through": "2025-06-22",
+      "sourceUrls": [
+        "https://www.satriani.com/road/archive-2025-boaw-satchvai.shtml",
+        "https://www.electriceyerock.com/2025/06/the-satchvai-band-palais-des-congres.html"
+      ],
+      "notes": "Concert-specific verified duo."
+    },
+    {
+      "band": "Smith/Kotzen",
+      "member": "Richie Kotzen",
+      "from": "2026-02-06",
+      "through": "2026-02-06",
+      "sourceUrls": [
+        "https://www.electriceyerock.com/2026/02/smithkotzen-le-trianon-paris-february.html"
+      ],
+      "notes": "Review identifies actual performers."
+    },
+    {
+      "band": "Hermano",
+      "member": "John Garcia",
+      "from": "2026-05-07",
+      "through": "2026-05-07",
+      "sourceUrls": [
+        "https://wizard-live.com/en/tours/hermanos/europe-2026",
+        "https://prime-entertainment.de/aktuelles/hermano/"
+      ],
+      "notes": "2026 return announced for selected European dates."
+    },
+    {
+      "band": "Terrorizer",
+      "member": "David Vincent",
+      "from": "2025-12-19",
+      "through": "2025-12-19",
+      "sourceUrls": [
+        "https://blabbermouth.net/news/pete-sandoval-says-terrorizer-will-carry-on-without-david-vincent-its-better-for-us-to-continue-on-separate-paths-professionally"
+      ],
+      "notes": "2024–2026 touring lineup; conservative specific reviewed date, not ongoing."
+    },
+    {
+      "band": "I Am Morbid",
+      "member": "David Vincent",
+      "from": "2026-12-13",
+      "through": "2026-12-13",
+      "sourceUrls": [
+        "https://www.alcatraz.be/fr/bands/i-am-morbid"
+      ],
+      "notes": "Founded and fronted by Vincent; exact archive performance only."
+    },
+    {
+      "band": "Ride",
+      "member": "Andy Bell",
+      "from": "2015-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://www.nme.com/news/music/various-artists-952-1219977"
+      ],
+      "notes": "Reunion live lineup; no coverage of earlier hiatus."
+    },
+    {
+      "band": "Robert Jon & The Wreck",
+      "member": "Robert Jon Burrison",
+      "from": "2021-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://robertjonandthewreck.com/about/"
+      ],
+      "notes": "Namesake lead singer and bandleader; conservative start for archive coverage."
+    },
+    {
+      "band": "The Hollywood Vampires",
+      "member": "Alice Cooper",
+      "from": "2023-06-25",
+      "through": "2023-06-25",
+      "sourceUrls": [
+        "https://www.hollywoodvampires.com/news-posts/span-classsqsrte-text-color-accentunleashed-spirits-the-rise-of-the-hollywood-vampires-world-premierespan",
+        "https://www.theo2.co.uk/events/detail/hollywood-vampires-2026"
+      ],
+      "notes": "Core four, scoped to reviewed 2023 show."
+    },
+    {
+      "band": "The Hollywood Vampires",
+      "member": "Joe Perry",
+      "from": "2023-06-25",
+      "through": "2023-06-25",
+      "sourceUrls": [
+        "https://www.hollywoodvampires.com/news-posts/span-classsqsrte-text-color-accentunleashed-spirits-the-rise-of-the-hollywood-vampires-world-premierespan",
+        "https://www.theo2.co.uk/events/detail/hollywood-vampires-2026"
+      ],
+      "notes": "Core four, scoped to reviewed 2023 show."
+    },
+    {
+      "band": "The Hollywood Vampires",
+      "member": "Johnny Depp",
+      "from": "2023-06-25",
+      "through": "2023-06-25",
+      "sourceUrls": [
+        "https://www.hollywoodvampires.com/news-posts/span-classsqsrte-text-color-accentunleashed-spirits-the-rise-of-the-hollywood-vampires-world-premierespan",
+        "https://www.theo2.co.uk/events/detail/hollywood-vampires-2026"
+      ],
+      "notes": "Core four, scoped to reviewed 2023 show."
+    },
+    {
+      "band": "The Hollywood Vampires",
+      "member": "Tommy Henriksen",
+      "from": "2023-06-25",
+      "through": "2023-06-25",
+      "sourceUrls": [
+        "https://www.hollywoodvampires.com/news-posts/span-classsqsrte-text-color-accentunleashed-spirits-the-rise-of-the-hollywood-vampires-world-premierespan",
+        "https://www.theo2.co.uk/events/detail/hollywood-vampires-2026"
+      ],
+      "notes": "Core four, scoped to reviewed 2023 show."
+    },
+    {
+      "band": "The Hollywood Vampires",
+      "member": "Alice Cooper",
+      "from": "2026-08-26",
+      "through": "2026-08-26",
+      "sourceUrls": [
+        "https://www.theo2.co.uk/events/detail/hollywood-vampires-2026"
+      ],
+      "notes": "2026 European tour core four."
+    },
+    {
+      "band": "The Hollywood Vampires",
+      "member": "Joe Perry",
+      "from": "2026-08-26",
+      "through": "2026-08-26",
+      "sourceUrls": [
+        "https://www.theo2.co.uk/events/detail/hollywood-vampires-2026"
+      ],
+      "notes": "2026 European tour core four."
+    },
+    {
+      "band": "The Hollywood Vampires",
+      "member": "Johnny Depp",
+      "from": "2026-08-26",
+      "through": "2026-08-26",
+      "sourceUrls": [
+        "https://www.theo2.co.uk/events/detail/hollywood-vampires-2026"
+      ],
+      "notes": "2026 European tour core four."
+    },
+    {
+      "band": "The Hollywood Vampires",
+      "member": "Tommy Henriksen",
+      "from": "2026-08-26",
+      "through": "2026-08-26",
+      "sourceUrls": [
+        "https://www.theo2.co.uk/events/detail/hollywood-vampires-2026"
+      ],
+      "notes": "2026 European tour core four."
+    },
+    {
+      "band": "A-Ha",
+      "member": "Morten Harket",
+      "from": "2022-05-07",
+      "through": "2022-05-07",
+      "sourceUrls": [
+        "https://www.aha-fr.com/concerts/",
+        "https://www.aha-fr.com/actualites/groupe-a-ha/"
+      ],
+      "notes": "Concert-era lineup; no extrapolation after hiatus."
+    },
+    {
+      "band": "A-Ha",
+      "member": "Magne Furuholmen",
+      "from": "2022-05-07",
+      "through": "2022-05-07",
+      "sourceUrls": [
+        "https://www.aha-fr.com/concerts/",
+        "https://www.aha-fr.com/actualites/groupe-a-ha/"
+      ],
+      "notes": "Concert-era lineup; no extrapolation after hiatus."
+    },
+    {
+      "band": "The Rolling Stones",
+      "member": "Mick Jagger",
+      "from": "1963-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://www.npg.org.uk/collections/search/group/1327",
+        "https://www.offi.fr/concerts/hippodrome-de-longchamp-5092/the-rolling-stones-1949598.html"
+      ],
+      "notes": "Founding continuing members; conservative start."
+    },
+    {
+      "band": "The Rolling Stones",
+      "member": "Keith Richards",
+      "from": "1963-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://www.npg.org.uk/collections/search/group/1327",
+        "https://www.offi.fr/concerts/hippodrome-de-longchamp-5092/the-rolling-stones-1949598.html"
+      ],
+      "notes": "Founding continuing members; conservative start."
+    },
+    {
+      "band": "The Rolling Stones",
+      "member": "Ronnie Wood",
+      "from": "1976-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://ronniewood.com/news/tota-75-tour-diary-released/",
+        "https://www.npg.org.uk/collections/search/group/1327",
+        "https://www.offi.fr/concerts/hippodrome-de-longchamp-5092/the-rolling-stones-1949598.html"
+      ],
+      "notes": "1975 touring member; conservative full-year start."
+    },
+    {
+      "band": "The Rolling Stones",
+      "member": "Charlie Watts",
+      "from": "1963-01-01",
+      "through": "2020-12-31",
+      "sourceUrls": [
+        "https://www.amny.com/entertainment/music/rolling-stones-drummer-charlie-watts-dies-at-80/",
+        "https://www.npg.org.uk/collections/search/group/1327"
+      ],
+      "notes": "Joined January 1963; end conservatively before 2021 death and substitutions. Explicitly excludes 2022 concert."
+    },
+    {
+      "band": "Massive Wagons",
+      "member": "Barry Mills",
+      "from": "2010-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://alcatraz.be/en/bands/massive-wagons",
+        "https://www.electriceyerock.com/2025/12/massive-wagons-conversation-with-barry.html"
+      ],
+      "notes": "Founding singer since 2009; conservative full-year start."
+    },
+    {
+      "band": "Generation Sex",
+      "member": "Billy Idol",
+      "from": "2023-07-13",
+      "through": "2023-07-13",
+      "sourceUrls": [
+        "https://www.totalntertainment.com/music/generation-sex-announce-special-guests/",
+        "https://www.hellorayo.co.uk/planet-rock/news/rock-news/generation-sex-uk-show"
+      ],
+      "notes": "2023 European tour lineup; scoped to archive show."
+    },
+    {
+      "band": "Chic",
+      "member": "Nile Rodgers",
+      "from": "2024-07-17",
+      "through": "2024-07-17",
+      "sourceUrls": [
+        "https://nilerodgers.com/pages/the-man",
+        "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html"
+      ],
+      "notes": "Co-founder credited in concert URL and lineup."
+    },
+    {
+      "band": "The National",
+      "member": "Matt Berninger",
+      "from": "2024-06-05",
+      "through": "2024-06-05",
+      "sourceUrls": [
+        "https://concord.com/artist/matt-berninger/"
+      ],
+      "notes": "Lead singer in review-era band."
+    },
+    {
+      "band": "Mayhem",
+      "member": "Attila Csihar",
+      "from": "2005-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://blabbermouth.net/news/mayhem-vocalist-maniac-out-attila-back-in/"
+      ],
+      "notes": "2004 return announced by label; conservative full-year start."
     }
   ]
 }

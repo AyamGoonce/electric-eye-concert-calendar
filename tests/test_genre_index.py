@@ -82,6 +82,16 @@ class GenreIndexEvidenceTests(unittest.TestCase):
             if artist in genre.get("directArtists", [])
         }
 
+    def test_verified_performance_coverage_does_not_change_genre_attribution(self):
+        articles = [article("Fictitious Ensemble @ Venue", ["Jazz"], ["ensemble"], "concert_review")]
+        artists = {"ensemble": {"n": "Fictitious Ensemble", "ar": [0], "da": [0]},
+                   "solo": {"n": "Fictitious Player", "ar": [], "da": []}}
+        before = self.build(artists, articles)
+        artists["solo"].update(ar=[0], ra=[0])
+        after = self.build(artists, articles)
+        for name in ("Fictitious Ensemble", "Fictitious Player"):
+            self.assertEqual(self.genres_for(before, name), self.genres_for(after, name))
+
     def test_visible_axl_and_hidden_convention_public_genre_memberships(self):
         articles = [
             article(
