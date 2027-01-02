@@ -1321,7 +1321,7 @@ try {
     const record=content.artists[a.slug];
     if(!record)return null;
     if(Array.isArray(record.hc)){
-      const candidates=record.hc.filter(c=>c&&Number.isInteger(c.id)&&(record.ar||[]).includes(c.id)&&content.articles[c.id]&&c.im)
+      const candidates=record.hc.filter(c=>c&&Number.isInteger(c.id)&&((record.ar||[]).includes(c.id)||c.reviewedSource===true)&&content.articles[c.id]&&c.im)
         .map(c=>{const x=content.articles[c.id];return {url:c.im,source:x.u,kind:x.y==='album_review'?'Album cover':'Electric Eye coverage',album:x.y==='album_review'};});
       return candidates.length?{...candidates[0],candidates}:null;
     }

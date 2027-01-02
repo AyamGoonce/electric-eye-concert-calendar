@@ -53,10 +53,46 @@ class ArtistImages(unittest.TestCase):
         self.assertEqual(["example"],diagnostic["staleOverrides"])
         self.assertEqual([],data["artists"]["example"]["hc"])
 
+    def test_related_manual_source_does_not_change_article_membership(self):
+        data=idx([article("Example Artist @ Venue","concert_review",1,"auto.jpg"),
+                  article("Side Project @ Venue","concert_review",2,"other.jpg")],[0])
+        data["artists"]["example"]["ar"]=[0]
+        before=copy.deepcopy(data)
+        decision={"article_url":data["articles"][1]["u"],"image_url":BASE+"chosen.jpg"}
+        self.assertEqual(["example"],apply_artist_images(data,{"example":decision})["staleOverrides"])
+        decision["allow_related_source"]=True
+        self.assertEqual([],apply_artist_images(data,{"example":decision})["staleOverrides"])
+        self.assertEqual([{"id":1,"im":BASE+"chosen.jpg","reviewedSource":True}],data["artists"]["example"]["hc"])
+        self.assertEqual(before["articles"],data["articles"])
+        self.assertEqual([0],data["artists"]["example"]["ar"])
+        self.assertEqual([0],data["artists"]["example"]["da"])
+        self.assertTrue(artist_social_photo(data,data["artists"]["example"]).endswith("/s1200/chosen.jpg"))
+        apply_artist_images(data,{})
+        self.assertEqual([0],[row["id"] for row in data["artists"]["example"]["hc"]])
+
     def test_registry_contains_reviewed_decisions(self):
         registry=load_overrides()
         self.assertGreaterEqual(len(registry),17)
-        self.assertTrue({"joy-division","thom-yorke"}.issubset({slug for slug,row in registry.items() if row is None}))
+        self.assertIsNone(registry["joy-division"])
+        self.assertTrue(registry["thom-yorke"]["image_url"])
+        self.assertGreaterEqual(len(registry), 17)
+        self.assertTrue(registry["adrian-belew"]["allow_related_source"])
+        self.assertNotIn("hafid-djemai", registry)
+
+    def test_retired_artist_urls_redirect_without_duplicate_profiles(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from concert_calendar.production_export import write_clean_routes
+        data={"artists":{"jason-isbell":{"n":"Jason Isbell","ar":[],"da":[],"hc":[]},
+                         "kid-congo":{"n":"Kid Congo","ar":[],"da":[],"hc":[]}},"articles":[]}
+        with TemporaryDirectory() as directory:
+            result=write_clean_routes(directory,data,[],genre_index={"genres":[]},ad_config={})
+            self.assertEqual(2,result["artists"])
+            for old, target in [("jason-isbell-and-the-400-unit","jason-isbell"),("pink-monkey-birds","kid-congo")]:
+                page=Path(directory,"artist",old,"index.html").read_text()
+                self.assertIn('rel="canonical" href="https://archive.electriceyerock.com/artist/'+target+'/"',page)
+                self.assertNotIn("/artist/"+old+"/",Path(directory,"archive-sitemap.xml").read_text())
+            self.assertFalse(Path(directory,"artist","hafid-djemai").exists())
 
     def test_axl_editorial_scope(self):
         def entry(title,slug,pid,labels):

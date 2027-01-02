@@ -13,7 +13,7 @@ from urllib.parse import urlparse
 
 from concert_calendar.models import ConcertEvent
 from concert_calendar import archive_seo as seo
-from concert_calendar.content_index import slugify, _genre_only_identity
+from concert_calendar.content_index import slugify, _genre_only_identity, load_artist_identity_overrides
 from concert_calendar.event_images import repeated_generic_image_urls
 from concert_calendar.genres import PUBLIC_GENRES, map_raw_genre, map_raw_genres, event_detail_genres
 from concert_calendar.event_state import canonical_event_identity, assign_performance_identities
@@ -724,6 +724,11 @@ def write_clean_routes(
             ):
                 artist_routes.setdefault(slug, name)
 
+    retired = load_artist_identity_overrides().get("retiredArtistSlugs", {})
+    for old, target in retired.items():
+        if target in artist_routes:
+            artist_routes.pop(old, None)
+
     artist_count = 0
     eligible_urls = [seo.ARCHIVE + "/"]
     all_genres = (genre_index or {}).get("genres", [])
@@ -784,6 +789,23 @@ def write_clean_routes(
         )
         artist_count += 1
 
+
+    # Preserve previously published artist URLs without adding duplicate
+    # profiles, ads or sitemap entries. Only explicit owner-approved aliases.
+    for old, target in retired.items():
+        if (target not in artist_routes or old in artist_routes
+                or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", old)):
+            continue
+        canonical = seo.ARCHIVE + "/artist/" + target + "/"
+        route = destination / "artist" / old
+        route.mkdir(parents=True, exist_ok=True)
+        (route / "index.html").write_text(
+            '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<title>Moved | Electric Eye</title><link rel="canonical" href="{canonical}">'
+            f'<meta http-equiv="refresh" content="0;url={canonical}">'
+            f'</head><body><a href="{canonical}">Go to the artist page</a></body></html>',
+            encoding="utf-8",
+        )
 
     genre_count = 0
     for genre in (genre_index or {}).get("genres", []):

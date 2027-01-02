@@ -9,6 +9,7 @@ from concert_calendar.content_index import (
     _genre_only_identity,
     _canonical_electric_eye_article_url,
     normalize_artist,
+    slugify,
 )
 from concert_calendar.genre_external import (
     apple_detailed_lookup,
@@ -726,8 +727,12 @@ def build_genre_index(
         elif key:
             canonical_names[key] = name
 
+    retired = identity_overrides.get("retiredArtistSlugs", {})
     def public_artist_name(name):
         key = normalize_artist(name)
+        target = retired.get(slugify(name))
+        if target and target in (content_index or {}).get("artists", {}):
+            return content_index["artists"][target]["n"]
         if key in ambiguous_names:
             return name
         return canonical_names.get(key, name)

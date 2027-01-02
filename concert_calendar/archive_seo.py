@@ -94,7 +94,10 @@ def artist_social_photo(index, artist):
     and omit the image altogether for a video-only or suppressed portrait.
     """
     for candidate in artist.get("hc", []):
-        if not isinstance(candidate, dict) or candidate.get("id") not in artist.get("ar", []):
+        if not isinstance(candidate, dict) or (candidate.get("id") not in artist.get("ar", []) and candidate.get("reviewedSource") is not True):
+            continue
+        i = candidate.get("id")
+        if type(i) is not int or not 0 <= i < len(index["articles"]):
             continue
         p = safe_https(candidate.get("im"))
         if p and BLOGGER.fullmatch(p.hostname):

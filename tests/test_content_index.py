@@ -410,7 +410,8 @@ class ContentIndexTests(unittest.TestCase):
             "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
         )
         results = build_index([article])
-        guests = ["lilya", "ryadh", "hicham", "sandra-hamaidi", "hafid-djemai"]
+        guests = ["lilya", "ryadh", "hicham", "sandra-hamaidi"]
+        self.assertNotIn("hafid-djemai", results["artists"])
         self.assertEqual(["dendana", *guests], results["articles"][0]["a"])
         self.assertEqual([0], results["artists"]["dendana"]["da"])
         self.assertIn("World", results["artists"]["dendana"]["identity"]["genres"])
@@ -441,6 +442,22 @@ class ContentIndexTests(unittest.TestCase):
             write_assets(directory, unrelated)
             compact = Path(directory, "electric-eye-artist-lookup.js").read_text()
             self.assertIn('"proseAutolinkArticleAllowlist":{}', compact)
+
+    def test_owner_consolidated_artist_identities(self):
+        rows = [
+            entry("Jason Isbell @ Paris", ["Concert Review", "Jason Isbell"], "2025-01-01"),
+            entry("Jason Isbell and the 400 Unit @ Paris", ["Concert Review", "Jason Isbell and the 400 Unit"], "2025-01-02"),
+            entry("Kid Congo @ Paris", ["Concert Review", "Kid Congo"], "2025-01-03"),
+            entry("Kid Congo & the Pink Monkey Birds @ Paris", ["Concert Review", "Pink Monkey Birds", "Kid Congo"], "2025-01-04"),
+        ]
+        for i, row in enumerate(rows):
+            row["id"]["$t"] += str(i)
+        data = build_index(rows)
+        self.assertEqual({"jason-isbell", "kid-congo"}, set(data["artists"]))
+        self.assertEqual([0,1], data["artists"]["jason-isbell"]["ar"])
+        self.assertEqual([2,3], data["artists"]["kid-congo"]["ar"])
+        self.assertEqual("jason-isbell", data["lookup"]["jason isbell and the 400 unit"])
+        self.assertEqual("kid-congo", data["lookup"]["pink monkey birds"])
 
     def test_schema_two_identity_record_and_human_exports(self):
         index = build_index([

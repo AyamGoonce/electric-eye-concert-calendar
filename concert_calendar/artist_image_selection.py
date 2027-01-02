@@ -49,7 +49,8 @@ def load_overrides(path=OVERRIDES):
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
             raise ValueError("Invalid artist slug: " + slug)
         if decision is not None and (not isinstance(decision, dict) or
-                not source_url(decision.get("article_url")) or not trusted_image(decision.get("image_url"))):
+                not source_url(decision.get("article_url")) or not trusted_image(decision.get("image_url")) or
+                ("allow_related_source" in decision and type(decision["allow_related_source"]) is not bool)):
             raise ValueError("Invalid artist image override: " + slug)
     return data
 
@@ -116,6 +117,7 @@ def apply_artist_images(index, overrides=None):
     if overrides is None:
         overrides = load_overrides()
     articles = index["articles"]
+    article_by_url = {article.get("u"): i for i, article in enumerate(articles)}
     diagnostics = {"selected": 0, "automatic": 0, "override": 0, "suppressed": 0, "unresolved": [], "staleOverrides": []}
     for slug, artist in index["artists"].items():
         ids = [i for i in artist.get("ar", []) if isinstance(i, int) and 0 <= i < len(articles)]
@@ -126,6 +128,13 @@ def apply_artist_images(index, overrides=None):
                 diagnostics["suppressed"] += 1
             else:
                 match = next((i for i in ids if articles[i].get("u") == decision["article_url"]), None)
+                related = False
+                if match is None and decision.get("allow_related_source") is True:
+                    # Explicitly approved in the owner's visual review. This
+                    # grants portrait permission only, not article or gallery
+                    # association, and never affects automatic candidates.
+                    match = article_by_url.get(decision["article_url"])
+                    related = match is not None
                 if match is None:
                     rows = []
                     diagnostics["staleOverrides"].append(slug)
@@ -133,6 +142,8 @@ def apply_artist_images(index, overrides=None):
                     # Owner-selected source image remains authoritative even if
                     # the Blogger feed omits or changes its media thumbnail.
                     rows = [{"id": match, "im": decision["image_url"]}]
+                    if related:
+                        rows[0]["reviewedSource"] = True
                     diagnostics["override"] += 1
         else:
             candidates = [i for i in ids if eligible(artist, articles[i], i)]

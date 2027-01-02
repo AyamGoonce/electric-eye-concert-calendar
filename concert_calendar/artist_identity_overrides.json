@@ -21,9 +21,9 @@
     "Ron Wood": "Ronnie Wood",
     "Saucerful of Secrets": "Nick Mason",
     "Nick Mason’s Saucerful of Secrets": "Nick Mason",
-    "400 Unit": "Jason Isbell and the 400 Unit",
-    "The 400 Unit": "Jason Isbell and the 400 Unit",
-    "Jason Isbell & the 400 Unit": "Jason Isbell and the 400 Unit",
+    "400 Unit": "Jason Isbell",
+    "The 400 Unit": "Jason Isbell",
+    "Jason Isbell & the 400 Unit": "Jason Isbell",
     "Steven Van Zandt": "\"Little\" Steven Van Zandt",
     "E Street Band": "The E Street Band",
     "E-Street Band": "The E Street Band",
@@ -193,7 +193,17 @@
     "Cindy Blackman": "Cindy Blackman Santana",
     "Surf Gang (DJ Set)": "Surf Gang",
     "Nick Mason & Saucerful of Secrets": "Nick Mason",
-    "Pink Balls Sisters": "Pink Balls Sister"
+    "Pink Balls Sisters": "Pink Balls Sister",
+    "Jason Isbell and the 400 Unit": "Jason Isbell",
+    "Pink Monkey Birds": "Kid Congo",
+    "The Pink Monkey Birds": "Kid Congo",
+    "Kid Congo Powers": "Kid Congo",
+    "Kid Congo and the Pink Monkey Birds": "Kid Congo",
+    "Kid Congo & the Pink Monkey Birds": "Kid Congo",
+    "Kid Congo & the Pink Money Birds": "Kid Congo",
+    "Kid Congo and the Pink Money Birds": "Kid Congo",
+    "Kid Congo Powers and the Pink Monkey Birds": "Kid Congo",
+    "Kid Congo Powers & the Pink Monkey Birds": "Kid Congo"
   },
   "nonArtistIdentities": [
     "Conversation",
@@ -346,12 +356,6 @@
       "identityEvidence": [
         "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
         "Official Barbès Café programme spelling: https://nwar-music.com/fr/barbes-cafe-la-suite"
-      ]
-    },
-    "Hafid Djemaï": {
-      "identityEvidence": [
-        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
-        "Barbès Café mandole/vocal credit: https://nwar-music.com/fr/barbes-cafe-la-suite"
       ]
     },
     "Clint Eastwood": {
@@ -747,20 +751,10 @@
         "Reviewed Electric Eye artist relationship"
       ]
     },
-    "Jason Isbell and the 400 Unit": {
-      "associatedActs": [
-        "Jason Isbell"
-      ],
-      "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
-      ]
-    },
     "Jason Isbell": {
-      "associatedActs": [
-        "Jason Isbell and the 400 Unit"
-      ],
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
+        "Reviewed Electric Eye artist relationship",
+        "Owner-reviewed archive identity consolidation, 2027-01-02: Jason Isbell and the 400 Unit → Jason Isbell."
       ]
     },
     "Steve Hackett": {
@@ -775,22 +769,6 @@
     "Jello Biafra": {
       "associatedActs": [
         "Guantanamo School of Medicine"
-      ],
-      "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
-      ]
-    },
-    "Pink Monkey Birds": {
-      "associatedActs": [
-        "Kid Congo Powers"
-      ],
-      "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
-      ]
-    },
-    "Kid Congo Powers": {
-      "associatedActs": [
-        "Pink Monkey Birds"
       ],
       "identityEvidence": [
         "Reviewed Electric Eye artist relationship"
@@ -1003,7 +981,9 @@
         "Reviewed Electric Eye artist relationship",
         "Owner-approved primary Guns N' Roses editorial coverage; AC/DC limited to the reviewed Marseille 2016 article"
       ],
-      "editorialCoverageFrom": ["Guns N' Roses"]
+      "editorialCoverageFrom": [
+        "Guns N' Roses"
+      ]
     },
     "Durand Jones & the Indications": {
       "members": [
@@ -3515,6 +3495,12 @@
         "Band interview identifies group and links its own Facebook profile: https://thewhiteprod.com/articles-delires/les-interwiouves/pink-balls-sister-14-09-18/",
         "Organizer listing corroborates band and plural spelling: https://www.francepunkscene.net/e/event/57aaa41d-65c2-4c7b-aa79-d98a0c2ac679/"
       ]
+    },
+    "Kid Congo": {
+      "identityEvidence": [
+        "Reviewed Electric Eye artist relationship",
+        "Owner-reviewed archive identity consolidation, 2027-01-02: Pink Monkey Birds, Kid Congo Powers → Kid Congo."
+      ]
     }
   },
   "articleOverrides": {
@@ -3779,11 +3765,11 @@
         "Lilya",
         "Ryadh",
         "Hicham",
-        "Sandra Hamaïdi",
-        "Hafid Djemaï"
+        "Sandra Hamaïdi"
       ],
       "identityEvidence": [
-        "Editor-reviewed performers explicitly named in https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html; Dendana remains the titled subject."
+        "Editor-reviewed performers explicitly named in https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html; Dendana remains the titled subject.",
+        "Owner correction 2027-01-02: Hafid Djemaï was named in an earlier erroneous version and is not a reviewed performer."
       ],
       "appleRecommendationRepair": {
         "url": "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
@@ -3800,7 +3786,10 @@
           "Ryadh": "1616448718",
           "Hicham": "1849438745"
         }
-      }
+      },
+      "excludedArtists": [
+        "Hafid Djemaï"
+      ]
     },
     "4660191043949614347": {
       "primaryArtists": [
@@ -4553,5 +4542,10 @@
     "Cindy Blackman Santana": "https://cindyblackmansantana.com/",
     "Nick Mason": "https://thesaucerfulofsecrets.com/",
     "Surf Gang": "https://surfgang.nyc/"
+  },
+  "retiredArtistSlugs": {
+    "jason-isbell-and-the-400-unit": "jason-isbell",
+    "pink-monkey-birds": "kid-congo",
+    "kid-congo-powers": "kid-congo"
   }
 }

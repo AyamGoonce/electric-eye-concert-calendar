@@ -374,6 +374,20 @@ test("shared candidate list is authoritative, even when empty, and preserves art
   assert.equal(c.mount.querySelector(".ee-hero-photo"),null);
   assert.ok(all(c.mount,n=>n.href==="/review").length);
 });
+test("explicit reviewed side-project source is portrait-only",()=>{
+  const base="https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s72-c/";
+  const articles=[
+    {t:"Example @ Venue",u:"/review",y:"concert_review",d:"2026-12-01",im:base+"original.jpg"},
+    {t:"Side project @ Venue",u:"/related",y:"concert_review",d:"2026-12-02",im:base+"other.jpg"}
+  ];
+  const f=fixture({artists:{example:{n:"Example",ar:[0],da:[0],ga:[0],hc:[{id:1,im:base+"chosen.jpg",reviewedSource:true}]}},articles});
+  assert.equal(f.mount.querySelector(".ee-hero-photo").href,"/related");
+  assert.match(f.mount.querySelector(".ee-hero-photo").querySelector("img").src,/chosen.jpg$/);
+  assert.equal(all(f.mount,n=>n.tagName==="a" && n.href==="/related").length,1);
+  const c=fixture({artists:{example:{n:"Example",ar:[0],da:[0],ga:[0],hc:[{id:1,im:base+"chosen.jpg"}]}},articles});
+  assert.equal(c.mount.querySelector(".ee-hero-photo"),null);
+});
+
 test("related artist cards consume the chosen portrait rather than the newest band article",()=>{
   const base="https://blogger.googleusercontent.com/img/b/R29vZ2xl/example/s72-c/";
   const f=fixture({artists:{
@@ -395,12 +409,14 @@ test("Blogger directory uses the same reviewed selections and video fallback wit
   const video="https://img.youtube.com/vi/lUOTxfyd8Yk/default.jpg";
   const article=(t,im)=>({t,im,u:"https://www.electriceyerock.com/2026/12/test.html",y:"concert_review",d:"2026-12-01"});
   const content={artists:{example:{ar:[0,1],da:[0],hc:[{id:1,im:video},{id:0,im:base+"chosen.jpg"}]},
-    blank:{ar:[0],da:[0],hc:[]}},articles:[article("Band",base+"wrong.jpg"),article("Video",video)]};
+    blank:{ar:[0],da:[0],hc:[]},related:{ar:[0],da:[0],hc:[{id:1,im:base+"related.jpg",reviewedSource:true}]},unapproved:{ar:[0],da:[0],hc:[{id:1,im:base+"unapproved.jpg"}]}},articles:[article("Band",base+"wrong.jpg"),article("Video",video)]};
   const context={content,URL,el:(tag,cls)=>{const e=new Element(tag);e.className=cls||"";e.classList={toggle(){},add(){}};return e;}};
   const fn=html.slice(html.indexOf("  function articlePhoto("),html.indexOf("  const coverCache"));
   const graphic=html.slice(html.indexOf("  function graphic("),html.indexOf("\n  function ",html.indexOf("  function graphic(")+5));
   vm.runInNewContext(fn+graphic+";this.photo=articlePhoto;this.draw=graphic;",context);
   assert.equal(context.photo({slug:"blank"}),null);
+  assert.equal(context.photo({slug:"related"}).url,base+"related.jpg");
+  assert.equal(context.photo({slug:"unapproved"}),null);
   const photo=context.photo({slug:"example"});assert.equal(photo.url,video);
   const box=context.draw("Example",photo,"");
   let img=all(box,n=>n.tagName==="img")[0];
