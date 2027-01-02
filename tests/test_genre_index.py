@@ -82,7 +82,7 @@ class GenreIndexEvidenceTests(unittest.TestCase):
             if artist in genre.get("directArtists", [])
         }
 
-    def test_hidden_artist_identities_do_not_appear_in_public_genre_memberships(self):
+    def test_visible_axl_and_hidden_convention_public_genre_memberships(self):
         articles = [
             article(
                 "Axl Rose announces a show",
@@ -112,9 +112,8 @@ class GenreIndexEvidenceTests(unittest.TestCase):
 
         index = self.build(artists, articles)
 
+        self.assertIn("Hard Rock", self.genres_for(index, "Axl Rose"))
         for genre in index["genres"]:
-            self.assertNotIn("Axl Rose", genre.get("artists", []))
-            self.assertNotIn("Axl Rose", genre.get("directArtists", []))
             self.assertNotIn("Convention", genre.get("artists", []))
             self.assertNotIn("Convention", genre.get("directArtists", []))
 
