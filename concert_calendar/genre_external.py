@@ -726,3 +726,104 @@ def wikidata_detailed_lookup(
     cache[identity] = result
     _save_cache(cache_path, cache)
     return result
+
+
+# Production index lookups use only owner-reviewed identity anchors. The
+# legacy name-search helpers above remain research utilities, not publication
+# authority. Cache entries are keyed by provider, exact ID and schema version.
+ANCHORED_CACHE = MUSICBRAINZ_CACHE  # existing workflow cache; versioned ID keys are isolated
+ANCHOR_KEYS = {"musicbrainz": "musicBrainzId", "wikidata": "wikidataId", "apple": "appleArtistId"}
+
+
+def anchored_detailed_lookup(artist, provider, entity_id, *, cache_path=ANCHORED_CACHE, allow_network=True):
+    from datetime import datetime, timezone, timedelta
+    import re
+
+    entity_id = str(entity_id or "")
+    patterns = {
+        "musicbrainz": r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}",
+        "wikidata": r"Q[1-9][0-9]*",
+        "apple": r"[1-9][0-9]*",
+    }
+    empty = {"provider": provider, "entityId": entity_id, "genres": [], "status": "invalid_anchor"}
+    if provider not in patterns or not re.fullmatch(patterns[provider], entity_id):
+        return empty
+    key = f"v1:{provider}:{entity_id}"
+    cache = _load_cache(cache_path)
+    cached = cache.get(key)
+    now = datetime.now(timezone.utc)
+    if isinstance(cached, dict) and cached.get("entityId") == entity_id and cached.get("provider") == provider:
+        try:
+            age = now - datetime.fromisoformat(cached["retrievedAt"])
+            if timedelta(0) <= age < timedelta(days=30):
+                # Recanonicalize original terms against current taxonomy.
+                canonical = {canonicalize_genre_term(item.get("raw")) for item in cached.get("rawEvidence", []) if item.get("weight", 2) >= 2}
+                return {**cached, "genres": sorted(canonical - {None}), "fromCache": True}
+        except (ValueError, KeyError, TypeError):
+            pass
+
+    if not allow_network:
+        return {**empty, "status": "cache_miss"}
+
+    evidence = []
+    matched_name = None
+    try:
+        if provider == "musicbrainz":
+            obj = musicbrainz_artist_by_mbid(entity_id)
+            if not obj:
+                return {**empty, "status": "request_error"}
+            if obj.get("id") != entity_id or obj.get("type") not in MUSICAL_ARTIST_TYPES:
+                return {**empty, "status": "identity_mismatch"}
+            matched_name = obj.get("name")
+            evidence = [{"raw": item.get("name"), "weight": int(item.get("count") or 0)}
+                        for item in obj.get("tags") or [] if item.get("name")]
+        elif provider == "wikidata":
+            obj = _request_json("wikidata", WIKIDATA_API, params={
+                "action": "wbgetentities", "ids": entity_id, "props": "claims|labels",
+                "languages": "en", "format": "json",
+            }).get("entities", {}).get(entity_id, {})
+            if obj.get("id") != entity_id:
+                return {**empty, "status": "identity_mismatch"}
+            matched_name = obj.get("labels", {}).get("en", {}).get("value")
+            genre_ids = []
+            for claim in obj.get("claims", {}).get("P136", []):
+                value = claim.get("mainsnak", {}).get("datavalue", {}).get("value", {})
+                if isinstance(value, dict) and re.fullmatch(r"Q[1-9][0-9]*", value.get("id", "")):
+                    genre_ids.append(value["id"])
+            if genre_ids:
+                labels = _request_json("wikidata", WIKIDATA_API, params={
+                    "action": "wbgetentities", "ids": "|".join(sorted(set(genre_ids))[:50]),
+                    "props": "labels", "languages": "en", "format": "json",
+                }).get("entities", {})
+                evidence = [{"raw": row.get("labels", {}).get("en", {}).get("value"), "genreId": qid}
+                            for qid, row in labels.items()]
+        else:
+            # One exact artist ID plus at least two directly credited releases
+            # agreeing with the artist-level genre. Never merge same-name IDs.
+            obj = _request_json("apple", "https://itunes.apple.com/lookup", params={
+                "id": entity_id, "entity": "album", "limit": 25, "country": "FR",
+            })
+            items = obj.get("results", [])
+            artist_rows = [r for r in items if r.get("wrapperType") == "artist" and str(r.get("artistId")) == entity_id]
+            if len(artist_rows) != 1:
+                return {**empty, "status": "identity_mismatch"}
+            matched_name = artist_rows[0].get("artistName")
+            raw = artist_rows[0].get("primaryGenreName")
+            genre = canonicalize_genre_term(raw)
+            releases = {str(r["collectionId"]): r.get("primaryGenreName") for r in items
+                        if r.get("wrapperType") == "collection" and str(r.get("artistId")) == entity_id
+                        and r.get("collectionId") and r.get("collectionType") == "Album"
+                        and canonicalize_genre_term(r.get("primaryGenreName")) == genre}
+            if genre and len(releases) >= 2:
+                evidence = [{"raw": raw, "releaseIds": sorted(releases), "storefront": "FR"}]
+    except (requests.RequestException, ValueError, TypeError, KeyError):
+        return {**empty, "status": "request_error"}
+
+    canonical = {canonicalize_genre_term(item.get("raw")) for item in evidence if item.get("weight", 2) >= 2}
+    genres = sorted(canonical - {None})
+    result = {"provider": provider, "entityId": entity_id, "matchedName": matched_name,
+              "rawEvidence": evidence, "retrievedAt": now.isoformat(),
+              "genres": genres, "status": "resolved" if genres else "no_genre_match"}
+    cache[key] = result
+    _save_cache(cache_path, cache)
+    return result

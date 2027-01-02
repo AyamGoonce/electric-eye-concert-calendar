@@ -23,7 +23,12 @@
     "New Age",
     "Classical",
     "Soundtrack",
-    "Musical Theatre"
+    "Musical Theatre",
+    "Singer-Songwriter",
+    "Americana",
+    "New Wave",
+    "Dark Cabaret",
+    "Disco"
   ],
   "browse_groups": {
     "Rock": [
@@ -96,14 +101,16 @@
       "Pop Rock",
       "Folk Punk",
       "Stoner Rock",
-      "New Wave"
+      "New Wave",
+      "Blackgaze"
     ],
     "Metal": [
       "Hard Rock",
       "Grindcore",
       "Crossover Thrash",
       "Rap Metal",
-      "Mathcore"
+      "Mathcore",
+      "Death-Doom Metal"
     ],
     "Punk": [
       "Garage Punk",
@@ -127,7 +134,10 @@
       "Pop Rock",
       "Jazz Pop",
       "Power Pop",
-      "Synth-Pop"
+      "Synth-Pop",
+      "New Wave",
+      "Dark Cabaret",
+      "Disco"
     ],
     "Electronic": [
       "Industrial Metal",
@@ -138,7 +148,8 @@
       "Synth Punk",
       "Jazz-Funk",
       "Funktronica",
-      "Indietronica"
+      "Indietronica",
+      "Disco"
     ],
     "Blues": [
       "Blues Rock",
@@ -147,7 +158,8 @@
     "Country / Americana": [
       "Country Rock",
       "Roots Rock",
-      "Southern Rock"
+      "Southern Rock",
+      "Americana"
     ],
     "Folk": [
       "Celtic",
@@ -189,6 +201,9 @@
       "Avant-Garde Jazz",
       "Experimental Rock",
       "Experimental Hip-Hop"
+    ],
+    "Musical Theatre / Spoken Word": [
+      "Dark Cabaret"
     ]
   },
   "genres": [
@@ -279,7 +294,7 @@
     },
     {
       "name": "Americana",
-      "parent": "Country",
+      "parent": null,
       "aliases": []
     },
     {
@@ -649,7 +664,7 @@
     },
     {
       "name": "Disco",
-      "parent": "R&B / Soul / Funk",
+      "parent": null,
       "aliases": []
     },
     {
@@ -1315,7 +1330,7 @@
     },
     {
       "name": "New Wave",
-      "parent": "Pop",
+      "parent": null,
       "aliases": [
         "New Wave"
       ]
@@ -1646,7 +1661,7 @@
     },
     {
       "name": "Singer-Songwriter",
-      "parent": "Folk",
+      "parent": null,
       "aliases": [
         "Auteur-interprète",
         "Auteur interprète",
@@ -1964,7 +1979,7 @@
     },
     {
       "name": "Dark Cabaret",
-      "parent": "Art Pop",
+      "parent": null,
       "aliases": []
     },
     {
@@ -2037,6 +2052,9 @@
     "melodic",
     "psychedelic",
     "slam rock",
-    "wave"
+    "wave",
+    "prog",
+    "goth",
+    "gothic"
   ]
 }

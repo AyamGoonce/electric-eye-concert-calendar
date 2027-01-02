@@ -1,0 +1,1560 @@
+{
+  "version": 1,
+  "reviewDate": "2027-01-02",
+  "source": "Pinned 2027-01-02 published diagnostic, inspected during exhaustive audit; historical provider entity ID/raw response not available. Not new provider verification. Never extend by name or replay after a changed anchor.",
+  "publishedBaseline": "3cdf09ba4e3826095798b996bec53dd78d255408",
+  "artists": {
+    "abbey-blackwell": {
+      "artist": "Abbey Blackwell",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Singer-Songwriter": [
+          "apple"
+        ]
+      }
+    },
+    "adrian-belew": {
+      "artist": "Adrian Belew",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/08/a-different-beat-terry-bozzio-steps-in.html",
+        "https://www.electriceyerock.com/2025/12/beat-coming-to-paris-to-play-1980s-king.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Experimental Rock": [
+          "musicbrainz"
+        ],
+        "Progressive Rock": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "allen-toussaint": {
+      "artist": "Allen Toussaint",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/03/fridays-playlist-mixing-desk-hero-allen.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Jazz": [
+          "wikidata"
+        ]
+      }
+    },
+    "anne-sila": {
+      "artist": "Anne Sila",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/renaud-son-concert-anniversaire-bientot.html",
+        "https://www.electriceyerock.com/2026/05/renaud-et-ses-invites-le-zenith-paris.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Jazz": [
+          "wikidata"
+        ]
+      }
+    },
+    "axelle-red": {
+      "artist": "Axelle Red",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/renaud-son-concert-anniversaire-bientot.html",
+        "https://www.electriceyerock.com/2026/05/renaud-et-ses-invites-le-zenith-paris.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Pop": [
+          "apple"
+        ]
+      }
+    },
+    "bill-haley": {
+      "artist": "Bill Haley",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2019/04/fridays-playlist-founding-fathers.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "apple"
+        ]
+      }
+    },
+    "billy-corgan": {
+      "artist": "Billy Corgan",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Alternative Rock": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "black-label-society": {
+      "artist": "Black Label Society",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/08/megadeth-to-headline-metal-extravaganza.html",
+        "https://www.electriceyerock.com/2026/01/zakk-wylde-brings-black-label-society.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Groove Metal": [
+          "musicbrainz"
+        ],
+        "Hard Rock": [
+          "musicbrainz"
+        ],
+        "Heavy Metal": [
+          "musicbrainz"
+        ],
+        "Southern Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "bo-diddley": {
+      "artist": "Bo Diddley",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2020/11/fridays-playlist-variations-on-bo.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues": [
+          "musicbrainz"
+        ],
+        "Electric Blues": [
+          "musicbrainz"
+        ],
+        "R&B": [
+          "musicbrainz"
+        ],
+        "Rock and Roll": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "burt-bacharach": {
+      "artist": "Burt Bacharach",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2023/02/fridays-playlist-ripbb.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Baroque Pop": [
+          "musicbrainz"
+        ],
+        "Pop": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "bywater-call": {
+      "artist": "Bywater Call",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues": [
+          "wikidata"
+        ],
+        "Rock": [
+          "wikidata"
+        ]
+      }
+    },
+    "carly-harvey": {
+      "artist": "Carly Harvey",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+        "https://www.electriceyerock.com/2025/06/the-chicago-blues-festival-tour-2025.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues": [
+          "apple"
+        ]
+      }
+    },
+    "charlie-watts": {
+      "artist": "Charlie Watts",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2021/09/fridays-playlist-rhythm-in-peace.html",
+        "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html",
+        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Jazz": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "chic": {
+      "artist": "Chic",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html"
+      ],
+      "anchors": {
+        "appleArtistId": "555106"
+      },
+      "genres": {
+        "Disco": [
+          "musicbrainz"
+        ],
+        "Funk": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "chrissie-hynde": {
+      "artist": "Chrissie Hynde",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/the-pretenders-story-comes-to-screen-in.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Pop": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "christophe-monniot": {
+      "artist": "Christophe Monniot",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/freaky-jungle-jazz-collignon-monniot.html"
+      ],
+      "anchors": {
+        "appleArtistId": "275836340"
+      },
+      "genres": {
+        "Jazz": [
+          "apple"
+        ]
+      }
+    },
+    "cindy-blackman-santana": {
+      "artist": "Cindy Blackman Santana",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/album-review-power-of-3-orianthi-cindy.html"
+      ],
+      "anchors": {
+        "appleArtistId": "48685064"
+      },
+      "genres": {
+        "Jazz": [
+          "apple"
+        ]
+      }
+    },
+    "dave-barnes": {
+      "artist": "Dave Barnes",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "dimmu-borgir": {
+      "artist": "Dimmu Borgir",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/11/dimmu-borgir-behemoth-and-dark-funeral.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Black Metal": [
+          "musicbrainz"
+        ],
+        "Melodic Black Metal": [
+          "musicbrainz"
+        ],
+        "Metal": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "dolly-parton": {
+      "artist": "Dolly Parton",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/08/fridays-playlist-dolly-rocks.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Country": [
+          "musicbrainz"
+        ],
+        "Folk": [
+          "musicbrainz"
+        ],
+        "Pop": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "duke-garwood": {
+      "artist": "Duke Garwood",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues Rock": [
+          "wikidata"
+        ]
+      }
+    },
+    "earl-sweatshirt": {
+      "artist": "Earl Sweatshirt",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/hip-hop-rap-album-of-2026-earl.html",
+        "https://www.electriceyerock.com/2026/09/earl-sweatshirt-and-mike-elysee.html"
+      ],
+      "anchors": {
+        "appleArtistId": "445693504"
+      },
+      "genres": {
+        "Hip-Hop": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "elliot-easton": {
+      "artist": "Elliot Easton",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2022/06/fridays-playlist-elliot-easton-sessions.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "apple"
+        ]
+      }
+    },
+    "elodie-frege": {
+      "artist": "Élodie Frégé",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/renaud-son-concert-anniversaire-bientot.html",
+        "https://www.electriceyerock.com/2026/05/renaud-et-ses-invites-le-zenith-paris.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Chanson Française": [
+          "apple"
+        ]
+      }
+    },
+    "elton-john": {
+      "artist": "Elton John",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/04/album-review-elton-john-brandi-carlile.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Classic Rock": [
+          "musicbrainz"
+        ],
+        "Film Score": [
+          "musicbrainz"
+        ],
+        "Pop": [
+          "musicbrainz"
+        ],
+        "Pop Rock": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ],
+        "Rock and Roll": [
+          "musicbrainz"
+        ],
+        "Singer-Songwriter": [
+          "musicbrainz"
+        ],
+        "Soft Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "ennio-morricone": {
+      "artist": "Ennio Morricone",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/eastwood-morricone-leone-fistful-of.html",
+        "https://www.electriceyerock.com/2026/10/fridays-playlist-big-score.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Classical": [
+          "musicbrainz"
+        ],
+        "Film Score": [
+          "musicbrainz"
+        ],
+        "Soundtrack": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "francesco-turrisi": {
+      "artist": "Francesco Turrisi",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2019/12/rhiannon-giddens-francesco-turrisi-cafe.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Jazz": [
+          "apple"
+        ]
+      }
+    },
+    "francis-cabrel": {
+      "artist": "Francis Cabrel",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/renaud-son-concert-anniversaire-bientot.html",
+        "https://www.electriceyerock.com/2026/05/renaud-et-ses-invites-le-zenith-paris.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Chanson Française": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "frank-beard": {
+      "artist": "Frank Beard",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/08/rip-frank-beard.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "apple"
+        ]
+      }
+    },
+    "george-harrison": {
+      "artist": "George Harrison",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2021/11/fridays-mondays-playlist-george.html",
+        "https://www.electriceyerock.com/2020/11/fridays-playlist-awesome-beatles-cover.html",
+        "https://www.electriceyerock.com/2020/11/fridays-playlist-awesome-beatles-covers.html",
+        "https://www.electriceyerock.com/2020/10/fridays-playlist-awesome-beatles-covers.html",
+        "https://www.electriceyerock.com/2020/01/fridays-playlist-layla-and-assorted.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Electronic": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ],
+        "Singer-Songwriter": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "ginger-baker": {
+      "artist": "Ginger Baker",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2019/10/fridays-playlist-rip-ginger-baker.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Afrobeat": [
+          "musicbrainz"
+        ],
+        "Jazz Fusion": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "ginger-wildheart": {
+      "artist": "Ginger Wildheart",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/ginger-wildhearts-birthday-gift.html",
+        "https://www.electriceyerock.com/2026/03/ginger-wildheart-diagnosed-with-cancer.html"
+      ],
+      "anchors": {
+        "appleArtistId": "530308904"
+      },
+      "genres": {
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "herbie-hancock": {
+      "artist": "Herbie Hancock",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/10/fridays-playlist-big-score.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Electro": [
+          "musicbrainz"
+        ],
+        "Funk": [
+          "musicbrainz"
+        ],
+        "Hard Bop": [
+          "musicbrainz"
+        ],
+        "Jazz": [
+          "musicbrainz"
+        ],
+        "Jazz Fusion": [
+          "musicbrainz"
+        ],
+        "Jazz-Funk": [
+          "musicbrainz"
+        ],
+        "Modal Jazz": [
+          "musicbrainz"
+        ],
+        "Post-Bop": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "hugues-aufray": {
+      "artist": "Hugues Aufray",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/renaud-son-concert-anniversaire-bientot.html",
+        "https://www.electriceyerock.com/2026/05/renaud-et-ses-invites-le-zenith-paris.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Chanson Française": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "imelda-may": {
+      "artist": "Imelda May",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/ronnie-wood-and-his-band-featuring.html",
+        "https://www.electriceyerock.com/2026/05/ronnie-wood-at-olympia-with-imelda-may.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rockabilly": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "jason-isbell-and-the-400-unit": {
+      "artist": "Jason Isbell and the 400 Unit",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2023/12/december-22nd-2023-best-of-2023.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "apple"
+        ]
+      }
+    },
+    "jesse-ed-davis": {
+      "artist": "Jesse “Ed” Davis",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/06/fridays-playlist-jess-ed-davis-sessions.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "apple"
+        ]
+      }
+    },
+    "jimi-hendrix": {
+      "artist": "Jimi Hendrix",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2020/09/fridays-playlist-children-of-jimi.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues Rock": [
+          "musicbrainz"
+        ],
+        "Classic Rock": [
+          "musicbrainz"
+        ],
+        "Hard Rock": [
+          "musicbrainz"
+        ],
+        "Psychedelic Rock": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "joe-perry": {
+      "artist": "Joe Perry",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/10/aerosmith-tease-aerosmith-friends-shows.html",
+        "https://www.electriceyerock.com/2026/09/hollywood-vampires-doc-to-premiere-next.html",
+        "https://www.electriceyerock.com/2023/06/backstage-with-hollywood-vampires.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues": [
+          "wikidata"
+        ],
+        "Blues Rock": [
+          "wikidata"
+        ],
+        "Hard Rock": [
+          "wikidata"
+        ]
+      }
+    },
+    "john-garcia": {
+      "artist": "John Garcia",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/11/john-garcia-to-bring-hermano-back-to.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "wikidata"
+        ]
+      }
+    },
+    "john-hiatt": {
+      "artist": "John Hiatt",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "john-lydon": {
+      "artist": "John Lydon",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/11/pil-embraces-ai-actual-intelligence-in.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Alternative Rock": [
+          "wikidata"
+        ],
+        "Experimental Rock": [
+          "wikidata"
+        ],
+        "New Wave": [
+          "wikidata"
+        ],
+        "Noise Rock": [
+          "wikidata"
+        ],
+        "Post-Punk": [
+          "wikidata"
+        ]
+      }
+    },
+    "john-scofield": {
+      "artist": "John Scofield",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Contemporary Jazz": [
+          "musicbrainz"
+        ],
+        "Jazz": [
+          "musicbrainz"
+        ],
+        "Jazz Fusion": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "johnny-depp": {
+      "artist": "Johnny Depp",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/hollywood-vampires-doc-to-premiere-next.html",
+        "https://www.electriceyerock.com/2023/06/backstage-with-hollywood-vampires.html",
+        "https://www.electriceyerock.com/2022/07/jeff-beck-feat-johnny-depp-olympia.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "joy-division": {
+      "artist": "Joy Division",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/peter-hook-light-peter-hook-light-bring.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Gothic Rock": [
+          "musicbrainz"
+        ],
+        "Indie Rock": [
+          "musicbrainz"
+        ],
+        "New Wave": [
+          "musicbrainz"
+        ],
+        "Post-Punk": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "keefus-ciancia": {
+      "artist": "Keefus Ciancia",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2019/04/album-review-t-bone-burnett-jay.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "wikidata"
+        ]
+      }
+    },
+    "keith-richards": {
+      "artist": "Keith Richards",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/watch-keith-richards-holiday-message.html",
+        "https://www.electriceyerock.com/2026/12/the-rolling-stones-celebrate-keith-with.html",
+        "https://www.electriceyerock.com/2026/09/fender-celebrates-75-years-of.html",
+        "https://www.electriceyerock.com/2023/10/listen-to-hackney-diamonds-new-album-by.html",
+        "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html",
+        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html",
+        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
+      ],
+      "anchors": {
+        "appleArtistId": "241666"
+      },
+      "genres": {
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "kelly-hansen": {
+      "artist": "Kelly Hansen",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/10/the-dead-daisies-recruit-kelly-hansen.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Hard Rock": [
+          "wikidata"
+        ]
+      }
+    },
+    "kelly-shaefer": {
+      "artist": "Kelly Shaefer",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/atheist-conversation-with-kelly-shaefer.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "apple"
+        ]
+      }
+    },
+    "kingston-livingston": {
+      "artist": "Kingston Livingston",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "R&B / Soul / Funk": [
+          "apple"
+        ]
+      }
+    },
+    "kurt-weill": {
+      "artist": "Kurt Weill",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/fridays-playlist-rock-cabaret.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Classical": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "lady-adrena": {
+      "artist": "Lady Adrena",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues": [
+          "apple"
+        ]
+      }
+    },
+    "louis-cole": {
+      "artist": "Louis Cole",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Electronic": [
+          "musicbrainz"
+        ],
+        "Funk": [
+          "musicbrainz"
+        ],
+        "Jazz": [
+          "musicbrainz"
+        ],
+        "Pop": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "magne-furuholmen": {
+      "artist": "Magne Furuholmen",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/06/a-ha-frontman-morten-harket-reveals.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Synth-Pop": [
+          "wikidata"
+        ]
+      }
+    },
+    "mederic-collignon": {
+      "artist": "Médéric Collignon",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/freaky-jungle-jazz-collignon-monniot.html"
+      ],
+      "anchors": {
+        "appleArtistId": "160726770"
+      },
+      "genres": {
+        "Jazz": [
+          "wikidata"
+        ]
+      }
+    },
+    "mick-jagger": {
+      "artist": "Mick Jagger",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/05/ronnie-wood-at-olympia-with-imelda-may.html",
+        "https://www.electriceyerock.com/2023/10/listen-to-hackney-diamonds-new-album-by.html",
+        "https://www.electriceyerock.com/2021/08/rhythm-in-peace-charlie-watts.html",
+        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html",
+        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
+      ],
+      "anchors": {
+        "appleArtistId": "365667"
+      },
+      "genres": {
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "miles-davis": {
+      "artist": "Miles Davis",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2019/03/fridays-playlist-fusion-hits.html"
+      ],
+      "anchors": {
+        "appleArtistId": "44984"
+      },
+      "genres": {
+        "Bebop": [
+          "musicbrainz"
+        ],
+        "Cool Jazz": [
+          "musicbrainz"
+        ],
+        "Hard Bop": [
+          "musicbrainz"
+        ],
+        "Jazz": [
+          "musicbrainz"
+        ],
+        "Jazz Fusion": [
+          "musicbrainz"
+        ],
+        "Modal Jazz": [
+          "musicbrainz"
+        ],
+        "Post-Bop": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "morbid-angel": {
+      "artist": "Morbid Angel",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/morbidfest-2026-line-up-announced.html",
+        "https://www.electriceyerock.com/2025/11/an-interview-with-david-vincent-of.html"
+      ],
+      "anchors": {
+        "appleArtistId": "40582828"
+      },
+      "genres": {
+        "Death Metal": [
+          "musicbrainz"
+        ],
+        "Metal": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "morten-harket": {
+      "artist": "Morten Harket",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/06/a-ha-frontman-morten-harket-reveals.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "New Wave": [
+          "wikidata"
+        ],
+        "Pop": [
+          "wikidata"
+        ],
+        "Pop Rock": [
+          "wikidata"
+        ],
+        "Synth-Pop": [
+          "wikidata"
+        ]
+      }
+    },
+    "motorhead": {
+      "artist": "Motörhead",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/06/mikkey-dee-friends-play-motorhead.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Hard Rock": [
+          "musicbrainz"
+        ],
+        "Heavy Metal": [
+          "musicbrainz"
+        ],
+        "Metal": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ],
+        "Speed Metal": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "new-order": {
+      "artist": "New Order",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/peter-hook-light-peter-hook-light-bring.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Alternative Rock": [
+          "musicbrainz"
+        ],
+        "Electronic": [
+          "musicbrainz"
+        ],
+        "New Wave": [
+          "musicbrainz"
+        ],
+        "Post-Punk": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ],
+        "Synth-Pop": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "nicole-laurenne": {
+      "artist": "Nicole Laurenne",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/the-darts-enter-2027-kicking-and.html",
+        "https://www.electriceyerock.com/2026/12/the-darts-conversation-with-nicole.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "apple"
+        ]
+      }
+    },
+    "nile-rodgers": {
+      "artist": "Nile Rodgers",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html"
+      ],
+      "anchors": {
+        "appleArtistId": "722791"
+      },
+      "genres": {
+        "Contemporary R&B": [
+          "wikidata"
+        ],
+        "Pop": [
+          "wikidata"
+        ]
+      }
+    },
+    "ollie-halsall": {
+      "artist": "Ollie Halsall",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2022/04/fridays-playlist-ollie-halsall-sessions.html",
+        "https://www.electriceyerock.com/2021/07/fridays-playlist-awesome-guitar-solos.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "apple"
+        ]
+      }
+    },
+    "orianthi": {
+      "artist": "Orianthi",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/album-review-power-of-3-orianthi-cindy.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Alternative Rock": [
+          "musicbrainz"
+        ],
+        "Blues Rock": [
+          "musicbrainz"
+        ],
+        "Pop Rock": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "pascal-obispo": {
+      "artist": "Pascal Obispo",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/renaud-son-concert-anniversaire-bientot.html",
+        "https://www.electriceyerock.com/2026/05/renaud-et-ses-invites-le-zenith-paris.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Pop": [
+          "wikidata"
+        ]
+      }
+    },
+    "patterson-hood": {
+      "artist": "Patterson Hood",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/01/patterson-hood-exploding-trees-and.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Alt-Country": [
+          "wikidata"
+        ]
+      }
+    },
+    "paul-personne": {
+      "artist": "Paul Personne",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/11/album-review-paul-personne-jeremy.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "peter-buck": {
+      "artist": "Peter Buck",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/watch-michael-stipe-reunite-with-peter.html",
+        "https://www.electriceyerock.com/2025/12/a-conversation-with-drink-sea.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Alternative Rock": [
+          "wikidata"
+        ]
+      }
+    },
+    "phil-spalding": {
+      "artist": "Phil Spalding",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/11/fridays-playlist-phil-spalding-sessions.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Pop": [
+          "apple"
+        ]
+      }
+    },
+    "pynk-beard": {
+      "artist": "Pynk Beard",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/11/keb-mo-and-pynk-beard-revisit-bring-it.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Country": [
+          "apple"
+        ]
+      }
+    },
+    "rhonda-smith": {
+      "artist": "Rhonda Smith",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/album-review-power-of-3-orianthi-cindy.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "R&B / Soul / Funk": [
+          "apple"
+        ]
+      }
+    },
+    "richard-bona": {
+      "artist": "Richard Bona",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2022/11/richard-bonaalfredo-rodriguez-trio.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Jazz": [
+          "musicbrainz"
+        ],
+        "Jazz Fusion": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "robert-fripp": {
+      "artist": "Robert Fripp",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/12/beat-coming-to-paris-to-play-1980s-king.html",
+        "https://www.electriceyerock.com/2019/10/fridays-playlist-robert-fripp-sessions.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Ambient": [
+          "musicbrainz"
+        ],
+        "Progressive Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "roger-miret": {
+      "artist": "Roger Miret",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/02/agnostic-front-conversation-with-roger.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Hardcore Punk": [
+          "wikidata"
+        ]
+      }
+    },
+    "ron-mael": {
+      "artist": "Ron Mael",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/08/the-first-live-album-by-sparks-is-here.html",
+        "https://www.electriceyerock.com/2025/10/listen-to-madder-sparks-first-ever-ep.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "New Wave": [
+          "wikidata"
+        ]
+      }
+    },
+    "ronnie-james-dio": {
+      "artist": "Ronnie James Dio",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2021/10/fridays-playlist-great-vocal.html",
+        "https://www.electriceyerock.com/2020/05/fridays-saturdays-playlist-ronnie-james.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues Rock": [
+          "wikidata"
+        ],
+        "Hard Rock": [
+          "wikidata"
+        ],
+        "Heavy Metal": [
+          "wikidata"
+        ]
+      }
+    },
+    "ronnie-wood": {
+      "artist": "Ronnie Wood",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/ozzys-final-goodbye-comes-to-big-screen.html",
+        "https://www.electriceyerock.com/2026/09/ronnie-wood-and-his-band-featuring.html",
+        "https://www.electriceyerock.com/2026/05/ronnie-wood-at-olympia-with-imelda-may.html",
+        "https://www.electriceyerock.com/2023/10/listen-to-hackney-diamonds-new-album-by.html",
+        "https://www.electriceyerock.com/2019/08/fridays-playlist-children-of-stones.html",
+        "https://www.electriceyerock.com/2016/12/rolling-stones-exhibitionism-industrie.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "apple"
+        ]
+      }
+    },
+    "rosalie-cunningham": {
+      "artist": "Rosalie Cunningham",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2022/06/rosalie-cunningham-la-maroquinerie.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Psychedelic Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "russell-mael": {
+      "artist": "Russell Mael",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/08/the-first-live-album-by-sparks-is-here.html",
+        "https://www.electriceyerock.com/2025/10/listen-to-madder-sparks-first-ever-ep.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "wikidata"
+        ]
+      }
+    },
+    "ry-cooder": {
+      "artist": "Ry Cooder",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2019/03/fridays-playlist-ry-cooder-sessions.html",
+        "https://www.electriceyerock.com/2019/02/6-questions-with-mark-fain.html",
+        "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Folk": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "ryadh": {
+      "artist": "Ryadh",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
+      ],
+      "anchors": {
+        "appleArtistId": "1097913773"
+      },
+      "genres": {
+        "Singer-Songwriter": [
+          "apple"
+        ]
+      }
+    },
+    "scary-goldings": {
+      "artist": "Scary Goldings",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Funk": [
+          "apple"
+        ]
+      }
+    },
+    "selwyn-birchwood": {
+      "artist": "Selwyn Birchwood",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+        "https://www.electriceyerock.com/2025/06/the-chicago-blues-festival-tour-2025.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues": [
+          "wikidata"
+        ],
+        "Rock": [
+          "wikidata"
+        ]
+      }
+    },
+    "sex-pistols": {
+      "artist": "Sex Pistols",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/sex-pistols-uk-tour-cut-short-by-steve.html"
+      ],
+      "anchors": {
+        "appleArtistId": "3184277"
+      },
+      "genres": {
+        "Punk": [
+          "musicbrainz"
+        ],
+        "Punk Rock": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "southside-johnny-and-the-asbury-jukes": {
+      "artist": "Southside Johnny and The Asbury Jukes",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Heartland Rock": [
+          "wikidata"
+        ],
+        "Rock": [
+          "wikidata"
+        ]
+      }
+    },
+    "t-bone-burnett": {
+      "artist": "T Bone Burnett",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2019/04/album-review-t-bone-burnett-jay.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "taj-mahal": {
+      "artist": "Taj Mahal",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/05/album-review-taj-mahal-keb-mo-room-on.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues": [
+          "musicbrainz"
+        ],
+        "Blues Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "the-lumineers": {
+      "artist": "The Lumineers",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/05/the-lumineers-adidas-arena-paris-may.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Alt-Country": [
+          "musicbrainz"
+        ],
+        "Americana": [
+          "musicbrainz"
+        ],
+        "Folk Pop": [
+          "musicbrainz"
+        ],
+        "Indie Folk": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "thom-yorke": {
+      "artist": "Thom Yorke",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/05/flea-honora-band-alhambra-paris-may.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Alternative Rock": [
+          "musicbrainz"
+        ],
+        "Ambient": [
+          "musicbrainz"
+        ],
+        "Electronic": [
+          "musicbrainz"
+        ],
+        "Film Score": [
+          "musicbrainz"
+        ],
+        "Indie Rock": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "tom-dowd": {
+      "artist": "Tom Dowd",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2021/10/fridays-playlist-mixing-desk-hero-tom.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "apple"
+        ]
+      }
+    },
+    "tommy-henriksen": {
+      "artist": "Tommy Henriksen",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/09/crossbone-skully-are-condemned-to-rock.html",
+        "https://www.electriceyerock.com/2026/09/hollywood-vampires-doc-to-premiere-next.html",
+        "https://www.electriceyerock.com/2017/12/the-alice-cooper-band-pre-show-party-la.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Rock": [
+          "apple"
+        ]
+      }
+    },
+    "vltimas": {
+      "artist": "Vltimas",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/11/an-interview-with-david-vincent-of.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Death Metal": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "wolfgang-van-halen": {
+      "artist": "Wolfgang Van Halen",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/02/mammoth-finally-get-paris-to-themselves.html",
+        "https://www.electriceyerock.com/2023/03/listen-to-mammoth-wvhs-new-song-here.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Hard Rock": [
+          "wikidata"
+        ]
+      }
+    },
+    "zac-harmon": {
+      "artist": "Zac Harmon",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues": [
+          "apple"
+        ]
+      }
+    },
+    "zakk-wylde": {
+      "artist": "Zakk Wylde",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/01/zakk-wylde-brings-black-label-society.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Blues Rock": [
+          "musicbrainz"
+        ],
+        "Groove Metal": [
+          "musicbrainz"
+        ],
+        "Hard Rock": [
+          "musicbrainz"
+        ],
+        "Heavy Metal": [
+          "musicbrainz"
+        ],
+        "Metal": [
+          "musicbrainz"
+        ],
+        "Rock": [
+          "musicbrainz"
+        ],
+        "Southern Rock": [
+          "musicbrainz"
+        ]
+      }
+    },
+    "zemial": {
+      "artist": "Zemial",
+      "articleUrls": [
+        "https://www.electriceyerock.com/2025/12/absu-30-years-of-sun-of-tiphareth.html",
+        "https://www.electriceyerock.com/2025/09/absu-on-tour-to-celebrate-30-years-of.html"
+      ],
+      "anchors": {},
+      "genres": {
+        "Black Metal": [
+          "musicbrainz"
+        ]
+      }
+    }
+  }
+}

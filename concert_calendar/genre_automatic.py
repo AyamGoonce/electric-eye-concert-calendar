@@ -591,13 +591,16 @@ def _wikidata_genre(client, plan):
     buckets = []
     for gid in genre_ids:
         labels = (genres.get(gid) or {}).get("labels", {})
-        bucket = exact_genre((labels.get("en") or labels.get("fr") or {}).get("value"))
+        raw = (labels.get("en") or labels.get("fr") or {}).get("value")
+        if canonicalize_genre_term(raw) in set(plan.get("reviewExclusions") or []):
+            continue
+        bucket = exact_genre(raw)
         if not bucket:
             return None
         buckets.append(bucket)
     # Ambiguous cross-bucket artist evidence is a review item; never guess
     # which genre applies to a particular future show.
-    if len(set(buckets)) != 1:
+    if not buckets or len(set(buckets)) != 1:
         return None
     return {"genres": [buckets[0]], "qid": e["id"], "genre_ids": genre_ids,
             "source": _wd_source(e["id"], plan),
@@ -821,6 +824,31 @@ def enrich_automatic_genres(events, content_index, report, candidate_state, *,
     counts = Counter()
     methods = Counter()
     mappings = load_reviewed_mappings()
+    from concert_calendar.genre_review import reviewed_rules, reviewed_corrections
+    from concert_calendar.genres import load_genre_taxonomy
+    taxonomy = load_genre_taxonomy()
+    rules = reviewed_rules(content_index, taxonomy)
+    corrections = reviewed_corrections(content_index, taxonomy)
+    from concert_calendar.content_index import normalize_artist
+    # Public event buckets are deliberately broader than artist detail. A
+    # removed subgenre is not a blanket ban on its broad bucket.
+    excluded_roots = {}
+    keep_roots = {}
+    for key, rule in rules.items():
+        excluded_roots[key] = {ROOT_TO_PUBLIC[g] for g in rule.get("remove", set()) if g in ROOT_TO_PUBLIC}
+        approved = rule.get("keep", set()) | set(corrections.get(key, {}).get("genres", []))
+        keep_roots[key] = {ROOT_TO_PUBLIC[chain[-1]] for g in approved
+                           if (chain := genre_parent_chain(g, taxonomy)) and chain[-1] in ROOT_TO_PUBLIC}
+
+    def artist_bucket_safe(name, row):
+        if not row:
+            return None
+        key = normalize_artist(name)
+        blocked = excluded_roots.get(key, set()) - keep_roots.get(key, set())
+        if set(row.get("genres") or []) & blocked:
+            return None
+        return row
+
     seeds = reviewed_artist_seeds(load_reviewed_bills() if seed_records is None else seed_records)
     index_names = defaultdict(set)
     ambiguous_names = set()
@@ -876,10 +904,10 @@ def enrich_automatic_genres(events, content_index, report, candidate_state, *,
         if key in blocked_names:
             return None
         if key in seeds:
-            return seeds[key]
+            return artist_bucket_safe(name, seeds[key])
         if key in source_seeds:
-            return source_seeds[key]
-        return lookup.get(key)
+            return artist_bucket_safe(name, source_seeds[key])
+        return artist_bucket_safe(name, lookup.get(key))
 
     def assign(event, names, state_row, record, method):
         genres = record["genres"]
@@ -996,7 +1024,13 @@ def enrich_automatic_genres(events, content_index, report, candidate_state, *,
                     stats["registry_core_conflicts"] += 1
                 continue
             plan[key] = core_item
-        targets = [(key, plan[key]) for key in demand if key in plan and key not in blocked_names]
+        targets = []
+        for key in demand:
+            if key not in plan or key in blocked_names:
+                continue
+            item = plan[key]
+            exclusions = rules.get(normalize_artist(item["name"]), {}).get("remove", set())
+            targets.append((key, {**item, "reviewExclusions": sorted(exclusions)} if exclusions else item))
         stats["identity_anchored"] = len(targets)
         owned = None
         if any(item["anchors"].get("musicbrainz") for _,item in targets):

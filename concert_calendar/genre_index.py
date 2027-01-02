@@ -12,6 +12,8 @@ from concert_calendar.content_index import (
 )
 from concert_calendar.genre_external import (
     apple_detailed_lookup,
+    anchored_detailed_lookup,
+    ANCHOR_KEYS,
     musicbrainz_relationship_genres,
     resolve_musicbrainz_genres,
     wikidata_detailed_lookup,
@@ -21,6 +23,13 @@ from concert_calendar.genres import (
     build_browse_genre_groups,
     genre_parent_chain,
     load_genre_taxonomy,
+)
+
+
+from concert_calendar.genre_review import (
+    load_review, reviewed_rules, reviewed_corrections, unique_content_identities, verified_anchors,
+    historical_genres, other_artist_labels, approved_historical_label,
+    CONTINUITY_PATH, EDITORIAL_CONTINUITY_PATH,
 )
 
 
@@ -188,11 +197,27 @@ def build_genre_index(
     content_index: dict | None = None,
     *,
     published_external_evidence: dict | None = None,
+    profile_registry: dict | None = None,
 ) -> dict:
     mappings = json.loads(
         Path(mappings_path).read_text(encoding="utf-8")
     )
     taxonomy = load_genre_taxonomy()
+    rules = reviewed_rules(content_index, taxonomy)
+    corrections = reviewed_corrections(content_index, taxonomy)
+    historical_heavy = load_review().get("historicalHeavyMetal", {})
+    continuity = load_review(CONTINUITY_PATH)
+    editorial_continuity = load_review(EDITORIAL_CONTINUITY_PATH)
+    canonical_entries = unique_content_identities(content_index)
+    external_evidence_by_slug = {}
+    raw_article_evidence = {}
+    review_queue = []
+    mapping_evidence_by_identity = {}
+    reviewed_genres = {row["name"] for row in taxonomy["genres"]}
+    genre_terms = {
+        normalize_artist(term) for row in taxonomy["genres"]
+        for term in [row["name"], *(row.get("aliases") or [])]
+    }
 
     genres: dict[str, dict] = {}
 
@@ -230,10 +255,10 @@ def build_genre_index(
         artist: str,
         direct_genres: set[str],
     ) -> set[str]:
-        return direct_genres - excluded_genres_by_identity.get(
-            normalize_artist(artist),
-            set(),
-        )
+        key = normalize_artist(artist)
+        # Exact slug-specific rules are only projected to name-keyed legacy
+        # sources if that name resolves to one canonical content identity.
+        return direct_genres - excluded_genres_by_identity.get(key, set()) - rules.get(key, {}).get("remove", set())
 
     def record_sources(
         artist: str,
@@ -319,6 +344,12 @@ def build_genre_index(
             artist, direct_genres,
             "mapping:" + (record.get("evidence_type") or "unspecified"),
         )
+        for genre in direct_genres:
+            mapping_evidence_by_identity.setdefault(identity_key, {}).setdefault(genre, []).append({
+                "rawGenre": record.get("genre"), "source": record.get("evidence_source"),
+                "type": record.get("evidence_type"), "reviewDate": record.get("review_date"),
+                "notes": record.get("notes"), "url": record.get("source_url") or record.get("evidence_url"),
+            })
 
         for direct in direct_genres:
             if direct not in genres:
@@ -336,6 +367,11 @@ def build_genre_index(
     if content_index:
         content_artists = content_index.get("artists") or {}
         articles = content_index.get("articles") or []
+        label_to_slugs = {}
+        for slug, row in content_artists.items():
+            for name in [row.get("n"), *(row.get("al") or []), *((row.get("identity") or {}).get("aliases") or [])]:
+                if name:
+                    label_to_slugs.setdefault(normalize_artist(name), set()).add(slug)
 
         # Blogger labels are flat article metadata. A multi-artist article
         # cannot establish which genre belongs to which artist, even when all
@@ -360,6 +396,24 @@ def build_genre_index(
                 article_artist_counts[article_id] = (
                     article_artist_counts.get(article_id, 0) + 1
                 )
+
+        # Same-show duplicated genre bundles are a review signal, not proof
+        # of artist-specific error. The archive's articles stay untouched.
+        bundles = {}
+        for article_id, article in enumerate(articles):
+            if article.get("y") != "concert_review" or " @ " not in (article.get("t") or ""):
+                continue
+            suffix = normalize_artist(article["t"].split(" @ ", 1)[-1])
+            tags = {canonicalize_genre_term(raw, taxonomy) for raw in article.get("l") or []}
+            tags.discard(None)
+            subjects = set(article.get("a") or [])
+            if len(tags) >= 4 and len(subjects) == 1 and suffix:
+                bundle_key = (article.get("ed") or article.get("d"), suffix, tuple(sorted(tags)))
+                bundles.setdefault(bundle_key, []).append((next(iter(subjects)), article.get("u")))
+        for (_, _, tags), members in bundles.items():
+            if len({slug for slug, _ in members}) > 1:
+                review_queue.append({"reason": "shared_show_label_bundle", "genres": list(tags),
+                                     "artists": [slug for slug, _ in members], "articles": [url for _, url in members]})
 
         for slug, artist_record in content_artists.items():
             artist = (artist_record.get("n") or "").strip()
@@ -417,6 +471,8 @@ def build_genre_index(
                 )
 
                 if artist_specific:
+                    others = other_artist_labels(article, slug, label_to_slugs, genre_terms)
+                    url = _canonical_electric_eye_article_url(article.get("u")) or article.get("u")
                     for raw in article.get("l") or []:
                         # Preserve the canonical-name fragment safeguard.
                         # A genre occurring inside a longer billing alias
@@ -429,8 +485,19 @@ def build_genre_index(
                         ):
                             continue
                         canonical = canonicalize_genre_term(raw, taxonomy)
-                        if canonical:
-                            article_genres.add(canonical)
+                        if not canonical:
+                            if normalize_artist(raw) in {"prog", "goth", "gothic"}:
+                                review_queue.append({"slug": slug, "article": url, "raw": raw, "reason": "ambiguous_genre_label"})
+                            continue
+                        old_scoped = approved_historical_label(editorial_continuity, slug, url, raw)
+                        if others and not old_scoped:
+                            review_queue.append({"slug": slug, "article": url, "raw": raw,
+                                                 "otherArtistSlugs": sorted(others), "reason": "flat_multi_artist_label"})
+                            continue
+                        article_genres.add(canonical)
+                        raw_article_evidence.setdefault(slug, {}).setdefault(canonical, []).append({
+                            "raw": raw, "article": url, "scope": "audited_historical" if others else "single_artist_title",
+                        })
                     continue
 
                 # Non-artist-specific articles cannot establish an
@@ -471,153 +538,174 @@ def build_genre_index(
                     if inherited in genres:
                         genres[inherited]["artists"].add(artist)
 
-    # External fallbacks are strictly hierarchical:
-    #
-    #   Electric Eye evidence
-    #       -> MusicBrainz direct
-    #       -> Wikidata
-    #       -> Apple/iTunes
-    #
-    # Once an artist resolves at one layer, lower-priority providers do not
-    # add additional genres.
-
+    # New external evidence requires a reviewed provider entity ID. Legacy
+    # name-keyed diagnostics are never used as identity verification.
+    # An explicit, bounded migration preserves previously audited historical
+    # associations for the same slug, editorial subject and unchanged anchors.
     excluded_content_subjects = {
         normalize_artist("Musée de la Musique"),
         normalize_artist("Play It Loud"),
     }
+    broad = set(taxonomy.get("roots") or [])
+    provider_budget = 30
+    registry_plans = {}
+    if profile_registry:
+        # Use the same typed, conflict-aware registry plan as the automatic
+        # concert genre resolver; no independent name search here.
+        from concert_calendar.genre_automatic import _anchor_plan, name_key
+        registry_plans = _anchor_plan(content_index, {"schemaVersion": 1, "artists": profile_registry})
 
-    if content_index:
-        content_artists = content_index.get("artists") or {}
+    def apply_external(artist, key, slug, direct, source):
+        direct = filter_reviewed_exclusions(artist, set(direct) & reviewed_genres)
+        if not direct:
+            return False
+        artist_names_by_identity.setdefault(key, artist)
+        artist_genres.setdefault(key, set()).update(direct)
+        record_sources(artist, direct, source)
+        return True
 
-        unresolved_content_artists = []
+    for key, correction in corrections.items():
+        slug, record = canonical_entries[key]
+        direct = filter_reviewed_exclusions(record["n"], set(correction["genres"]))
+        if direct != set(correction["genres"]):
+            raise ValueError(f"Corrected genre conflicts with an exclusion: {slug}")
+        apply_external(record["n"], key, slug, direct, "audit_evidence_correction")
 
-        for artist_record in content_artists.values():
-            artist = (artist_record.get("n") or "").strip()
-            if not artist or _genre_only_identity(artist):
-                continue
+    anchor_owners = {}
+    for key, (slug, record) in canonical_entries.items():
+        for anchor_type, anchor in verified_anchors(record).items():
+            anchor_owners.setdefault((anchor_type, anchor), set()).add(slug)
 
-            identity_key = normalize_artist(artist)
-
-            if identity_key in excluded_content_subjects:
-                continue
-
-            if identity_key not in artist_genres:
-                unresolved_content_artists.append(artist)
-
-        unresolved_content_artists = sorted(
-            set(unresolved_content_artists),
-            key=str.casefold,
-        )
-
-        def apply_external_genres(
-            artist: str,
-            direct_genres: set[str],
-            source: str,
-        ) -> bool:
-            nonlocal resolved_artists
-
-            direct_genres = {
-                genre
-                for genre in direct_genres
-                if genre in genres
+    for key, (slug, record) in sorted(canonical_entries.items()):
+        artist = record["n"]
+        if _genre_only_identity(artist) or key in excluded_content_subjects:
+            continue
+        if key in artist_genres and not artist_genres[key]:
+            artist_genres.pop(key, None)
+        existing = artist_genres.get(key, set())
+        if not existing or key in corrections:
+            migrated = historical_genres(slug, record, continuity)
+            for genre, sources in migrated.items():
+                if apply_external(artist, key, slug, {genre}, "audited_historical_provider"):
+                    external_evidence_by_slug.setdefault(slug, {})[genre] = {
+                        "status": "historical_audit_continuity",
+                        "historicalProviders": sources,
+                        "publishedBaseline": continuity["publishedBaseline"],
+                        "entityId": None,
+                        "anchors": verified_anchors(record),
+                    }
+        existing = artist_genres.get(key, set())
+        if existing and not existing <= broad:
+            continue
+        anchors = verified_anchors(record)
+        if registry_plans:
+            plan = registry_plans.get(name_key(artist), {})
+            registry_anchor = {
+                "musicBrainzId": plan.get("anchors", {}).get("musicbrainz"),
+                "appleArtistId": plan.get("anchors", {}).get("apple"),
+                "wikidataId": plan.get("qid"),
             }
-            direct_genres = filter_reviewed_exclusions(
-                artist,
-                direct_genres,
-            )
-
-            if not direct_genres:
-                return False
-
-            identity_key = normalize_artist(artist)
-
-            if identity_key not in artist_genres:
-                resolved_artists += 1
-                artist_genres[identity_key] = set()
-                artist_names_by_identity[identity_key] = artist
-
-            already_known = artist_genres[identity_key]
-            new_genres = direct_genres - already_known
-            already_known.update(direct_genres)
-            record_sources(artist, direct_genres, source)
-
-            for direct in new_genres:
-                genres[direct]["directArtists"].add(artist)
-
-                for inherited in genre_parent_chain(
-                    direct,
-                    taxonomy,
-                ):
-                    if inherited in genres:
-                        genres[inherited]["artists"].add(artist)
-
-            return True
-
-        if published_external_evidence is not None:
-            # Editorial-only refreshes use exact-name, previously published
-            # external evidence without launching new provider research.
-            # Current editorial and reviewed mappings still take precedence.
-            for artist in unresolved_content_artists:
-                evidence = published_external_evidence.get(artist, {})
-                for provider in ("musicbrainz", "wikidata", "apple"):
-                    direct = {genre for genre, sources in evidence.items() if provider in sources}
-                    if apply_external_genres(artist, direct, provider):
-                        break
-        else:
-            # 1. MusicBrainz direct.
-            musicbrainz_results = resolve_musicbrainz_genres(
-                unresolved_content_artists
-            )
-
-            remaining = []
-
-            for artist in unresolved_content_artists:
-                identity_key = normalize_artist(artist)
-                result = musicbrainz_results.get(identity_key) or {}
-
-                if apply_external_genres(
-                    artist,
-                    {
-                        genre
-                        for genre in result.get("genres") or []
-                        if (result.get("scores") or {}).get(genre, 2) >= 2
-                    },
-                    "musicbrainz",
-                ):
+            if any(value and anchors.get(k) and anchors[k] != str(value) for k, value in registry_anchor.items()):
+                review_queue.append({"slug": slug, "reason": "verified_anchor_conflict"})
+                continue
+            anchors.update({k: str(v) for k, v in registry_anchor.items() if v})
+        prior = (published_external_evidence or {}).get(slug, {})
+        for provider in ("musicbrainz", "wikidata", "apple"):
+            anchor = anchors.get(ANCHOR_KEYS[provider])
+            if not anchor or len(anchor_owners.get((ANCHOR_KEYS[provider], anchor), {slug})) != 1:
+                continue
+            if published_external_evidence is not None:
+                # Replay only an exact slug+provider+current ID match. Former
+                # name-only snapshots cannot be replayed as verified metadata.
+                matching = [
+                    value for value in prior.values()
+                    if isinstance(value, dict) and value.get("provider") == provider
+                    and value.get("entityId") == anchor and value.get("status") == "resolved"
+                ]
+                if not matching:
                     continue
+                result = matching[0]
+                candidates = {canonicalize_genre_term(ev.get("raw"), taxonomy)
+                              for ev in result.get("rawEvidence", []) if ev.get("weight", 2) >= 2}
+            else:
+                if provider_budget > 0:
+                    result = anchored_detailed_lookup(artist, provider, anchor)
+                    if not result.get("fromCache"):
+                        provider_budget -= 1
+                else:
+                    result = anchored_detailed_lookup(artist, provider, anchor, allow_network=False)
+                candidates = set(result.get("genres") or [])
+            if result.get("entityId") != anchor or result.get("provider") != provider:
+                continue
+            candidates &= reviewed_genres
+            if existing:
+                # A broad-only trusted assertion may be refined, but metadata
+                # from an unrelated family cannot overwrite or expand it.
+                candidates = {genre for genre in candidates
+                              if set(genre_parent_chain(genre, taxonomy)) & existing}
+            candidates = filter_reviewed_exclusions(artist, candidates)
+            if apply_external(artist, key, slug, candidates, provider):
+                for genre in candidates:
+                    external_evidence_by_slug.setdefault(slug, {})[genre] = result
+                break
 
-                remaining.append(artist)
+    # Final owner decisions and taxonomy closure are calculated once, from
+    # direct evidence. Exclusions apply to both layers: an excluded parent
+    # MUST NOT reappear via a retained child, and retaining a child must not
+    # delete its independent siblings or other origins.
+    for key, (slug, record) in canonical_entries.items():
+        rule = rules.get(key, {})
+        if not rule.get("keep"):
+            continue
+        artist = record["n"]
+        existing = filter_reviewed_exclusions(artist, artist_genres.get(key, set()))
+        members = {parent for genre in existing for parent in genre_parent_chain(genre, taxonomy)}
+        for genre in rule["keep"]:
+            if genre in excluded_genres_by_identity.get(key, set()):
+                raise ValueError(f"Owner decision conflicts with prior exclusion: {slug}/{genre}")
+            if genre not in members:
+                artist_names_by_identity.setdefault(key, artist)
+                artist_genres.setdefault(key, set()).add(genre)
+                record_sources(artist, {genre}, "owner_audit_keep")
+            elif genre in existing:
+                record_sources(artist, {genre}, "owner_audit_keep")
 
-            # Relationship metadata is not direct artist genre evidence.
-            # Continue to exact-artist providers instead of inheriting genres
-            # from bandmates, collaborators or associated acts.
+    # New ambiguous umbrella usage is held for review where a more specific
+    # nontraditional metal style already establishes Metal. Historical tags
+    # reviewed without issue and explicit owner/manual assertions are exempt.
+    for key, (slug, record) in canonical_entries.items():
+        direct = artist_genres.get(key, set())
+        if "Heavy Metal" not in direct or historical_heavy.get(slug) == record["n"]:
+            continue
+        sources = artist_genre_sources.get(key, {}).get("Heavy Metal", set())
+        if sources & {"reviewed_identity", "content_identity", "owner_audit_keep", "audit_evidence_correction"}:
+            continue
+        specific = {genre for genre in direct - {"Metal", "Heavy Metal"}
+                    if "Metal" in genre_parent_chain(genre, taxonomy)}
+        if specific and "Heavy Metal" not in rules.get(key, {}).get("keep", set()):
+            direct.remove("Heavy Metal")
+            review_queue.append({"slug": slug, "raw": "Heavy Metal",
+                                 "specificGenres": sorted(specific), "reason": "metal_umbrella_or_specific_style"})
 
-            # 3. Wikidata.
-            next_remaining = []
-
-            for artist in remaining:
-                result = wikidata_detailed_lookup(artist)
-
-                if apply_external_genres(
-                    artist,
-                    set(result.get("genres") or []),
-                    "wikidata",
-                ):
-                    continue
-
-                next_remaining.append(artist)
-
-            remaining = next_remaining
-
-            # 4. Apple/iTunes.
-            for artist in remaining:
-                result = apple_detailed_lookup(artist)
-
-                apply_external_genres(
-                    artist,
-                    set(result.get("genres") or []),
-                    "apple",
-                )
+    for row in genres.values():
+        row["artists"].clear()
+        row["directArtists"].clear()
+    for key, direct in list(artist_genres.items()):
+        artist = artist_names_by_identity[key]
+        direct = filter_reviewed_exclusions(artist, direct)
+        if not direct:
+            del artist_genres[key]
+            artist_genre_sources.pop(key, None)
+            continue
+        artist_genres[key] = direct
+        excluded = excluded_genres_by_identity.get(key, set()) | rules.get(key, {}).get("remove", set())
+        by_genre = artist_genre_sources.get(key, {})
+        artist_genre_sources[key] = {genre: sources for genre, sources in by_genre.items() if genre in direct}
+        for genre in direct:
+            genres[genre]["directArtists"].add(artist)
+            for parent in genre_parent_chain(genre, taxonomy):
+                if parent not in excluded:
+                    genres[parent]["artists"].add(artist)
 
     hidden_artist_keys = {
         normalize_artist(artist)
@@ -633,7 +721,7 @@ def build_genre_index(
     for entry in (content_index or {}).get("artists", {}).values():
         name = (entry.get("n") or "").strip()
         key = normalize_artist(name)
-        if key in canonical_names and canonical_names[key] != name:
+        if key in canonical_names:
             ambiguous_names.add(key)
         elif key:
             canonical_names[key] = name
@@ -780,6 +868,15 @@ def build_genre_index(
         )
         review_genres[slug] = {"direct": direct, "filter": membership}
 
+    # Fail closed if a published canonical artist violates an applicable decision.
+    for key, rule in rules.items():
+        row = review_genres.get(rule["slug"])
+        if row is None:
+            continue
+        present = set(row["filter"])
+        if present & rule["remove"] or rule["keep"] - present:
+            raise ValueError(f"Owner genre decisions violated for {rule['slug']}")
+
     return {
         "version": 1,
         "browseGenreGroups": build_browse_genre_groups(taxonomy),
@@ -793,6 +890,33 @@ def build_genre_index(
         "unresolvedArtists": final_unresolved_artists,
         "diagnostics": {
             "genreOutliers": genre_outliers,
+            "genreReviewQueue": review_queue,
+            "genreEvidenceBackedCorrections": {
+                canonical_entries[key][0]: correction for key, correction in corrections.items()
+            },
+            "genreEvidenceBySlug": {
+                slug: {genre: sorted(sources) for genre, sources in artist_genre_sources.get(key, {}).items()}
+                for key, (slug, _) in canonical_entries.items() if slug in review_genres
+            },
+            "genreExternalEvidenceBySlug": {
+                slug: {genre: info for genre, info in values.items()
+                       if genre in review_genres.get(slug, {}).get("direct", [])}
+                for slug, values in external_evidence_by_slug.items() if slug in review_genres
+            },
+            "genreArticleEvidenceBySlug": {
+                slug: {genre: items for genre, items in rows.items()
+                       if genre in review_genres.get(slug, {}).get("direct", [])}
+                for slug, rows in raw_article_evidence.items() if slug in review_genres
+            },
+            "genreMappingEvidenceBySlug": {
+                slug: {genre: items for genre, items in mapping_evidence_by_identity.get(key, {}).items()
+                       if genre in review_genres.get(slug, {}).get("direct", [])}
+                for key, (slug, _) in canonical_entries.items() if slug in review_genres
+                and mapping_evidence_by_identity.get(key)
+            },
+            "indexedArtistCount": len(review_genres),
+            "indexedResolvedArtistCount": sum(bool(row["direct"]) for row in review_genres.values()),
+            "indexedMembershipCount": sum(len(row["filter"]) for row in review_genres.values()),
             "genreEvidence": {
                 artist_names_by_identity[key]: {
                     genre: sorted(sources)
