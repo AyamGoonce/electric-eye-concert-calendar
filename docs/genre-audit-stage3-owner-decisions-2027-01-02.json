@@ -1,0 +1,36 @@
+{
+  "status": "owner_reviewed_pending_implementation",
+  "drop": [
+    [
+      "Bruce Springsteen",
+      "Folk Rock"
+    ],
+    [
+      "Judas Priest",
+      "Speed Metal"
+    ],
+    [
+      "Wino",
+      "Stoner Metal"
+    ],
+    [
+      "Zac Harmon",
+      "Electric Blues"
+    ]
+  ],
+  "keepForAddition": [
+    [
+      "John Garcia",
+      "Desert Rock"
+    ],
+    [
+      "Solace",
+      "Stoner Metal"
+    ],
+    [
+      "Paul Personne",
+      "Blues"
+    ]
+  ],
+  "notes": "Drop means do not add pending candidate; keep means retain candidate for addition after identity and taxonomy checks. Electric Blue interpreted as Electric Blues; stray s ignored. Preserve prior owner decisions; flag conflicts."
+}
