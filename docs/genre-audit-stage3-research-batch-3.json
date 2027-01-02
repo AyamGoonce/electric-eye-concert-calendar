@@ -1,0 +1,39 @@
+{
+  "status": "partial_not_for_ingestion",
+  "recommendAdd": [
+    [
+      "Pestilence",
+      "Progressive Death Metal",
+      "https://agoniarecords.com/pestilence",
+      "https://www.metal-archives.com/bands/Pestilence/238"
+    ],
+    [
+      "KISS",
+      "Glam Rock",
+      "https://en.wikipedia.org/wiki/Kiss_(band)",
+      "https://www.allmusic.com/artist/kiss-mn0000084209"
+    ],
+    [
+      "Katatonia",
+      "Gothic Metal",
+      "https://cats.metal-archives.com/bands/Katatonia/6"
+    ],
+    [
+      "Architects",
+      "Progressive Metalcore",
+      "https://en.wikipedia.org/wiki/Architects_(British_band)"
+    ],
+    [
+      "Slipknot",
+      "Groove Metal",
+      "https://en.wikipedia.org/wiki/Slipknot_(band)"
+    ],
+    [
+      "Gang of Four",
+      "Dance-Punk",
+      "https://en.wikipedia.org/wiki/Gang_of_Four_(band)",
+      "https://www.allmusic.com/artist/p4337/biography"
+    ]
+  ],
+  "notes": "Pending identity, taxonomy, prior owner decision and source licensing checks. Remaining candidates not assessed."
+}
