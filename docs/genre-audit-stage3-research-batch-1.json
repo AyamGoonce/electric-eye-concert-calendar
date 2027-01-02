@@ -1,0 +1,1232 @@
+{
+  "baseline": "53b97bf84990335e609b31982467a76a87197db4",
+  "status": "research_only",
+  "rows": [
+    {
+      "slug": "bruce-springsteen",
+      "artist": "Bruce Springsteen",
+      "genre": "Folk Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "bruce-springsteen",
+      "artist": "Bruce Springsteen",
+      "genre": "Singer-Songwriter",
+      "status": "pending"
+    },
+    {
+      "slug": "allen-toussaint",
+      "artist": "Allen Toussaint",
+      "genre": "Funk",
+      "status": "pending"
+    },
+    {
+      "slug": "john-garcia",
+      "artist": "John Garcia",
+      "genre": "Stoner Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "john-garcia",
+      "artist": "John Garcia",
+      "genre": "Desert Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "madonna",
+      "artist": "Madonna",
+      "genre": "Electropop",
+      "status": "pending"
+    },
+    {
+      "slug": "the-rolling-stones",
+      "artist": "The Rolling Stones",
+      "genre": "Classic Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "judas-priest",
+      "artist": "Judas Priest",
+      "genre": "Speed Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "steve-vai",
+      "artist": "Steve Vai",
+      "genre": "Progressive Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "katatonia",
+      "artist": "Katatonia",
+      "genre": "Gothic Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "solace",
+      "artist": "Solace",
+      "genre": "Doom Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "solace",
+      "artist": "Solace",
+      "genre": "Stoner Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "toto",
+      "artist": "Toto",
+      "genre": "AOR",
+      "status": "pending"
+    },
+    {
+      "slug": "49-winchester",
+      "artist": "49 Winchester",
+      "genre": "Southern Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "ac-dc",
+      "artist": "AC/DC",
+      "genre": "Rock and Roll",
+      "status": "pending"
+    },
+    {
+      "slug": "cyndi-lauper",
+      "artist": "Cyndi Lauper",
+      "genre": "Dance-Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "ex-hex",
+      "artist": "Ex Hex",
+      "genre": "Garage Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "francis-cabrel",
+      "artist": "Francis Cabrel",
+      "genre": "Folk Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "hugues-aufray",
+      "artist": "Hugues Aufray",
+      "genre": "Folk Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "imelda-may",
+      "artist": "Imelda May",
+      "genre": "Blues",
+      "status": "pending"
+    },
+    {
+      "slug": "imelda-may",
+      "artist": "Imelda May",
+      "genre": "Rock and Roll",
+      "status": "pending"
+    },
+    {
+      "slug": "keith-richards",
+      "artist": "Keith Richards",
+      "genre": "Rock and Roll",
+      "status": "pending"
+    },
+    {
+      "slug": "keith-richards",
+      "artist": "Keith Richards",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "monty-alexander",
+      "artist": "Monty Alexander",
+      "genre": "Reggae",
+      "status": "pending"
+    },
+    {
+      "slug": "monty-alexander",
+      "artist": "Monty Alexander",
+      "genre": "Jazz Fusion",
+      "status": "pending"
+    },
+    {
+      "slug": "paul-personne",
+      "artist": "Paul Personne",
+      "genre": "Blues",
+      "status": "pending"
+    },
+    {
+      "slug": "pestilence",
+      "artist": "Pestilence",
+      "genre": "Technical Death Metal",
+      "status": "supported_pending_policy_checks",
+      "url": "https://www.allmusic.com/album/r1502081",
+      "rationale": "Retrospective identifies band as a foundational technical death metal act."
+    },
+    {
+      "slug": "pestilence",
+      "artist": "Pestilence",
+      "genre": "Progressive Death Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "rosalie-cunningham",
+      "artist": "Rosalie Cunningham",
+      "genre": "Progressive Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "t-bone-burnett",
+      "artist": "T Bone Burnett",
+      "genre": "Americana",
+      "status": "pending"
+    },
+    {
+      "slug": "t-bone-burnett",
+      "artist": "T Bone Burnett",
+      "genre": "Folk Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "todd-rundgren",
+      "artist": "Todd Rundgren",
+      "genre": "Power Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "todd-rundgren",
+      "artist": "Todd Rundgren",
+      "genre": "Art Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "todd-rundgren",
+      "artist": "Todd Rundgren",
+      "genre": "Progressive Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "wino",
+      "artist": "Wino",
+      "genre": "Stoner Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "zac-harmon",
+      "artist": "Zac Harmon",
+      "genre": "Electric Blues",
+      "status": "pending"
+    },
+    {
+      "slug": "zac-harmon",
+      "artist": "Zac Harmon",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "axl-rose",
+      "artist": "Axl Rose",
+      "genre": "Hard Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "axl-rose",
+      "artist": "Axl Rose",
+      "genre": "Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "barrett-martin",
+      "artist": "Barrett Martin",
+      "genre": "Alternative Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "barrett-martin",
+      "artist": "Barrett Martin",
+      "genre": "Grunge",
+      "status": "pending"
+    },
+    {
+      "slug": "barrett-martin",
+      "artist": "Barrett Martin",
+      "genre": "Jazz",
+      "status": "pending"
+    },
+    {
+      "slug": "david-vincent",
+      "artist": "David Vincent",
+      "genre": "Death Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "eddie-van-halen",
+      "artist": "Eddie Van Halen",
+      "genre": "Hard Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "eddie-van-halen",
+      "artist": "Eddie Van Halen",
+      "genre": "Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "ewan-currie",
+      "artist": "Ewan Currie",
+      "genre": "Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "ewan-currie",
+      "artist": "Ewan Currie",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "ewan-currie",
+      "artist": "Ewan Currie",
+      "genre": "Southern Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "john-mcgeoch",
+      "artist": "John McGeoch",
+      "genre": "Post-Punk",
+      "status": "pending"
+    },
+    {
+      "slug": "john-mcgeoch",
+      "artist": "John McGeoch",
+      "genre": "New Wave",
+      "status": "pending"
+    },
+    {
+      "slug": "john-mcgeoch",
+      "artist": "John McGeoch",
+      "genre": "Alternative Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "kid-congo",
+      "artist": "Kid Congo",
+      "genre": "Psychedelic Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "meghan-parnell",
+      "artist": "Meghan Parnell",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "meghan-parnell",
+      "artist": "Meghan Parnell",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "philippe-bussonnet",
+      "artist": "Philippe Bussonnet",
+      "genre": "Jazz Fusion",
+      "status": "pending"
+    },
+    {
+      "slug": "philippe-bussonnet",
+      "artist": "Philippe Bussonnet",
+      "genre": "Progressive Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "proscriptor-mcgovern",
+      "artist": "Proscriptor McGovern",
+      "genre": "Black Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "proscriptor-mcgovern",
+      "artist": "Proscriptor McGovern",
+      "genre": "Thrash Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "robert-jon-burrison",
+      "artist": "Robert Jon Burrison",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "robert-jon-burrison",
+      "artist": "Robert Jon Burrison",
+      "genre": "Southern Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "the-hamiltones",
+      "artist": "The Hamiltones",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "tony-levin",
+      "artist": "Tony Levin",
+      "genre": "Progressive Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "tony-levin",
+      "artist": "Tony Levin",
+      "genre": "Art Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "tony-levin",
+      "artist": "Tony Levin",
+      "genre": "Jazz Fusion",
+      "status": "pending"
+    },
+    {
+      "slug": "vinnie-stigma",
+      "artist": "Vinnie Stigma",
+      "genre": "Hardcore Punk",
+      "status": "pending"
+    },
+    {
+      "slug": "vinnie-stigma",
+      "artist": "Vinnie Stigma",
+      "genre": "Punk Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "ags-connolly",
+      "artist": "Ags Connolly",
+      "genre": "Outlaw Country",
+      "status": "pending"
+    },
+    {
+      "slug": "alain-souchon",
+      "artist": "Alain Souchon",
+      "genre": "Singer-Songwriter",
+      "status": "pending"
+    },
+    {
+      "slug": "alain-souchon",
+      "artist": "Alain Souchon",
+      "genre": "Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "anne-sila",
+      "artist": "Anne Sila",
+      "genre": "Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "anne-sila",
+      "artist": "Anne Sila",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "ariel-pink",
+      "artist": "Ariel Pink",
+      "genre": "Indie Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "ariel-pink",
+      "artist": "Ariel Pink",
+      "genre": "Psychedelic Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "axelle-red",
+      "artist": "Axelle Red",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "axelle-red",
+      "artist": "Axelle Red",
+      "genre": "Chanson Française",
+      "status": "pending"
+    },
+    {
+      "slug": "dhani-harrison",
+      "artist": "Dhani Harrison",
+      "genre": "Electronic Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "elliot-easton",
+      "artist": "Elliot Easton",
+      "genre": "Power Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "elliot-easton",
+      "artist": "Elliot Easton",
+      "genre": "New Wave",
+      "status": "pending"
+    },
+    {
+      "slug": "em-beihold",
+      "artist": "Em Beihold",
+      "genre": "Indie Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "gauvain-sers",
+      "artist": "Gauvain Sers",
+      "genre": "Singer-Songwriter",
+      "status": "pending"
+    },
+    {
+      "slug": "ginger-wildheart",
+      "artist": "Ginger Wildheart",
+      "genre": "Hard Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "ginger-wildheart",
+      "artist": "Ginger Wildheart",
+      "genre": "Power Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "jawhar",
+      "artist": "Jawhar",
+      "genre": "Indie Folk",
+      "status": "pending"
+    },
+    {
+      "slug": "lady-adrena",
+      "artist": "Lady Adrena",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "les-insus",
+      "artist": "Les Insus?",
+      "genre": "Pop Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "mick-jagger",
+      "artist": "Mick Jagger",
+      "genre": "Rock and Roll",
+      "status": "pending"
+    },
+    {
+      "slug": "mike-tramp",
+      "artist": "Mike Tramp",
+      "genre": "Hard Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "nicole-laurenne",
+      "artist": "Nicole Laurenne",
+      "genre": "Garage Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "patterson-hood",
+      "artist": "Patterson Hood",
+      "genre": "Southern Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "patterson-hood",
+      "artist": "Patterson Hood",
+      "genre": "Americana",
+      "status": "pending"
+    },
+    {
+      "slug": "peter-buck",
+      "artist": "Peter Buck",
+      "genre": "Indie Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "renaud",
+      "artist": "Renaud",
+      "genre": "Folk",
+      "status": "pending"
+    },
+    {
+      "slug": "renaud",
+      "artist": "Renaud",
+      "genre": "Singer-Songwriter",
+      "status": "pending"
+    },
+    {
+      "slug": "rhonda-smith",
+      "artist": "Rhonda Smith",
+      "genre": "Jazz Fusion",
+      "status": "pending"
+    },
+    {
+      "slug": "ronnie-wood",
+      "artist": "Ronnie Wood",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "ronnie-wood",
+      "artist": "Ronnie Wood",
+      "genre": "Rock and Roll",
+      "status": "pending"
+    },
+    {
+      "slug": "scary-goldings",
+      "artist": "Scary Goldings",
+      "genre": "Jazz-Funk",
+      "status": "pending"
+    },
+    {
+      "slug": "scary-goldings",
+      "artist": "Scary Goldings",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "tommy-henriksen",
+      "artist": "Tommy Henriksen",
+      "genre": "Hard Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "wynchester",
+      "artist": "Wynchester",
+      "genre": "Americana",
+      "status": "pending"
+    },
+    {
+      "slug": "bring-me-the-horizon",
+      "artist": "Bring Me The Horizon",
+      "genre": "Deathcore",
+      "status": "pending"
+    },
+    {
+      "slug": "charli-xcx",
+      "artist": "Charli XCX",
+      "genre": "Hyperpop",
+      "status": "pending"
+    },
+    {
+      "slug": "charli-xcx",
+      "artist": "Charli XCX",
+      "genre": "Dance-Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "chic",
+      "artist": "Chic",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "drive-by-truckers",
+      "artist": "Drive-By Truckers",
+      "genre": "Americana",
+      "status": "pending"
+    },
+    {
+      "slug": "glenn-hughes",
+      "artist": "Glenn Hughes",
+      "genre": "Funk Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "glenn-hughes",
+      "artist": "Glenn Hughes",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "kiss",
+      "artist": "KISS",
+      "genre": "Glam Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "marilyn-manson",
+      "artist": "Marilyn Manson",
+      "genre": "Industrial Metal",
+      "status": "supported_pending_policy_checks",
+      "url": "https://www.allmusic.com/artist/mn0000825251",
+      "rationale": "Career biography explicitly identifies industrial metal."
+    },
+    {
+      "slug": "marilyn-manson",
+      "artist": "Marilyn Manson",
+      "genre": "Industrial Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "ministry",
+      "artist": "Ministry",
+      "genre": "Industrial Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "nile-rodgers",
+      "artist": "Nile Rodgers",
+      "genre": "Funk",
+      "status": "pending"
+    },
+    {
+      "slug": "patty-griffin",
+      "artist": "Patty Griffin",
+      "genre": "Americana",
+      "status": "pending"
+    },
+    {
+      "slug": "ry-cooder",
+      "artist": "Ry Cooder",
+      "genre": "Americana",
+      "status": "pending"
+    },
+    {
+      "slug": "slipknot",
+      "artist": "Slipknot",
+      "genre": "Groove Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "snow-patrol",
+      "artist": "Snow Patrol",
+      "genre": "Indie Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "the-darkness",
+      "artist": "The Darkness",
+      "genre": "Glam Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "the-mission",
+      "artist": "The Mission",
+      "genre": "Post-Punk",
+      "status": "pending"
+    },
+    {
+      "slug": "tori-amos",
+      "artist": "Tori Amos",
+      "genre": "Art Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "whitesnake",
+      "artist": "Whitesnake",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "whitesnake",
+      "artist": "Whitesnake",
+      "genre": "Glam Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "wishbone-ash",
+      "artist": "Wishbone Ash",
+      "genre": "Progressive Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "wishbone-ash",
+      "artist": "Wishbone Ash",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "architects",
+      "artist": "Architects",
+      "genre": "Progressive Metalcore",
+      "status": "pending"
+    },
+    {
+      "slug": "bywater-call",
+      "artist": "Bywater Call",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "bywater-call",
+      "artist": "Bywater Call",
+      "genre": "Southern Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "clipping",
+      "artist": ".clipping",
+      "genre": "Experimental Hip-Hop",
+      "status": "pending"
+    },
+    {
+      "slug": "del-amitri",
+      "artist": "Del Amitri",
+      "genre": "Pop Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "dylan-leblanc",
+      "artist": "Dylan Leblanc",
+      "genre": "Folk Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "eagle-eye-cherry",
+      "artist": "Eagle Eye Cherry",
+      "genre": "Pop Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "gang-of-four",
+      "artist": "Gang of Four",
+      "genre": "Dance-Punk",
+      "status": "pending"
+    },
+    {
+      "slug": "gus-g",
+      "artist": "Gus G",
+      "genre": "Power Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "john-parr",
+      "artist": "John Parr",
+      "genre": "AOR",
+      "status": "pending"
+    },
+    {
+      "slug": "kimberose",
+      "artist": "Kimberose",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "lee-fields-the-expressions",
+      "artist": "Lee Fields & the Expressions",
+      "genre": "Funk",
+      "status": "pending"
+    },
+    {
+      "slug": "little-caesar",
+      "artist": "Little Caesar",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "macklemore",
+      "artist": "Macklemore",
+      "genre": "Pop Rap",
+      "status": "pending"
+    },
+    {
+      "slug": "matt-berninger",
+      "artist": "Matt Berninger",
+      "genre": "Indie Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "melanie-c",
+      "artist": "Melanie C",
+      "genre": "Dance-Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "nas",
+      "artist": "Nas",
+      "genre": "Boom Bap",
+      "status": "pending"
+    },
+    {
+      "slug": "papa-roach",
+      "artist": "Papa Roach",
+      "genre": "Alternative Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "q-lazzarus",
+      "artist": "Q Lazzarus",
+      "genre": "Synth-Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "robert-fripp",
+      "artist": "Robert Fripp",
+      "genre": "Experimental Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "skunk-anansie",
+      "artist": "Skunk Anansie",
+      "genre": "Alternative Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "artist": "Southside Johnny and The Asbury Jukes",
+      "genre": "Rock and Roll",
+      "status": "pending"
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "artist": "Southside Johnny and The Asbury Jukes",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "the-divine-comedy",
+      "artist": "The Divine Comedy",
+      "genre": "Baroque Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "the-last-internationale",
+      "artist": "The Last Internationale",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "the-mastersons",
+      "artist": "The Mastersons",
+      "genre": "Americana",
+      "status": "pending"
+    },
+    {
+      "slug": "the-the",
+      "artist": "The The",
+      "genre": "New Wave",
+      "status": "pending"
+    },
+    {
+      "slug": "the-the",
+      "artist": "The The",
+      "genre": "Post-Punk",
+      "status": "pending"
+    },
+    {
+      "slug": "toots-the-maytals",
+      "artist": "Toots & the Maytals",
+      "genre": "Ska",
+      "status": "supported_pending_policy_checks",
+      "url": "https://www.allmusic.com/artist/mn0000790988",
+      "rationale": "Substantial early ska career documented."
+    },
+    {
+      "slug": "toots-the-maytals",
+      "artist": "Toots & the Maytals",
+      "genre": "Rocksteady",
+      "status": "supported_pending_policy_checks",
+      "url": "https://www.allmusic.com/artist/mn0000790988",
+      "rationale": "Documented rocksteady period preceding reggae."
+    },
+    {
+      "slug": "ugly-kid-joe",
+      "artist": "Ugly Kid Joe",
+      "genre": "Alternative Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "weezer",
+      "artist": "Weezer",
+      "genre": "Power Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "weezer",
+      "artist": "Weezer",
+      "genre": "Indie Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "las-robertas",
+      "artist": "Las Robertas",
+      "genre": "Psychedelic Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "las-robertas",
+      "artist": "Las Robertas",
+      "genre": "Garage Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "lady-gaga",
+      "artist": "Lady Gaga",
+      "genre": "Electropop",
+      "status": "pending"
+    },
+    {
+      "slug": "children-of-bodom",
+      "artist": "Children of Bodom",
+      "genre": "Melodic Death Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "the-claypool-lennon-delirium",
+      "artist": "The Claypool/Lennon Delirium",
+      "genre": "Psychedelic Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "patrick-rondat",
+      "artist": "Patrick Rondat",
+      "genre": "Instrumental Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "patrick-rondat",
+      "artist": "Patrick Rondat",
+      "genre": "Progressive Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "the-gathering",
+      "artist": "The Gathering",
+      "genre": "Gothic Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "the-gathering",
+      "artist": "The Gathering",
+      "genre": "Alternative Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "corrosion-of-conformity",
+      "artist": "Corrosion of Conformity",
+      "genre": "Stoner Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "roger-waters",
+      "artist": "Roger Waters",
+      "genre": "Progressive Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "alter-bridge",
+      "artist": "Alter Bridge",
+      "genre": "Alternative Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "black-stone-cherry",
+      "artist": "Black Stone Cherry",
+      "genre": "Southern Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "brandi-carlile",
+      "artist": "Brandi Carlile",
+      "genre": "Folk Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "ghost",
+      "artist": "Ghost",
+      "genre": "Heavy Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "prince",
+      "artist": "Prince",
+      "genre": "Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "the-weeknd",
+      "artist": "The Weeknd",
+      "genre": "Synth-Pop",
+      "status": "pending"
+    },
+    {
+      "slug": "alfredo-rodriguez",
+      "artist": "Alfredo Rodriguez",
+      "genre": "Jazz Fusion",
+      "status": "pending"
+    },
+    {
+      "slug": "attila-csihar",
+      "artist": "Attila Csihar",
+      "genre": "Experimental",
+      "status": "pending"
+    },
+    {
+      "slug": "bywater-call",
+      "artist": "Bywater Call",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "carly-harvey",
+      "artist": "Carly Harvey",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "dave-barnes",
+      "artist": "Dave Barnes",
+      "genre": "Blues",
+      "status": "pending"
+    },
+    {
+      "slug": "dave-barnes",
+      "artist": "Dave Barnes",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "durand-jones",
+      "artist": "Durand Jones",
+      "genre": "Southern Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "flea",
+      "artist": "Flea",
+      "genre": "Contemporary Jazz",
+      "status": "pending"
+    },
+    {
+      "slug": "iggor-cavalera",
+      "artist": "Iggor Cavalera",
+      "genre": "Experimental",
+      "status": "pending"
+    },
+    {
+      "slug": "john-scofield",
+      "artist": "John Scofield",
+      "genre": "Funk",
+      "status": "pending"
+    },
+    {
+      "slug": "john-scofield",
+      "artist": "John Scofield",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "kingston-livingston",
+      "artist": "Kingston Livingston",
+      "genre": "Blues",
+      "status": "pending"
+    },
+    {
+      "slug": "louis-cole",
+      "artist": "Louis Cole",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "meghan-parnell",
+      "artist": "Meghan Parnell",
+      "genre": "Blues",
+      "status": "pending"
+    },
+    {
+      "slug": "meghan-parnell",
+      "artist": "Meghan Parnell",
+      "genre": "Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "mikkey-dee",
+      "artist": "Mikkey Dee",
+      "genre": "Hard Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "mikkey-dee",
+      "artist": "Mikkey Dee",
+      "genre": "Heavy Metal",
+      "status": "pending"
+    },
+    {
+      "slug": "nile-rodgers",
+      "artist": "Nile Rodgers",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "ry-cooder",
+      "artist": "Ry Cooder",
+      "genre": "Country",
+      "status": "pending"
+    },
+    {
+      "slug": "scary-goldings",
+      "artist": "Scary Goldings",
+      "genre": "Jazz",
+      "status": "pending"
+    },
+    {
+      "slug": "selwyn-birchwood",
+      "artist": "Selwyn Birchwood",
+      "genre": "Blues Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "selwyn-birchwood",
+      "artist": "Selwyn Birchwood",
+      "genre": "Soul",
+      "status": "pending"
+    },
+    {
+      "slug": "sonny-landreth",
+      "artist": "Sonny Landreth",
+      "genre": "Americana",
+      "status": "pending"
+    },
+    {
+      "slug": "sonny-landreth",
+      "artist": "Sonny Landreth",
+      "genre": "Roots Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "southside-johnny",
+      "artist": "Southside Johnny",
+      "genre": "Blues",
+      "status": "pending"
+    },
+    {
+      "slug": "southside-johnny",
+      "artist": "Southside Johnny",
+      "genre": "Classic Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "southside-johnny",
+      "artist": "Southside Johnny",
+      "genre": "Heartland Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "artist": "Southside Johnny and The Asbury Jukes",
+      "genre": "Blues",
+      "status": "pending"
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "artist": "Southside Johnny and The Asbury Jukes",
+      "genre": "Classic Rock",
+      "status": "pending"
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "artist": "Southside Johnny and The Asbury Jukes",
+      "genre": "R&B / Soul / Funk",
+      "status": "pending"
+    }
+  ]
+}
