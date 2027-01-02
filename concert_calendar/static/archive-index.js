@@ -490,7 +490,7 @@
           return {
             name: name,
             href:
-              "https://www.electriceyerock.com/p/venues.html#venue-" +
+              "https://www.electriceyerock.com/p/search-and-explore.html#venue-" +
               slugify(name),
             meta: city,
             address: venue.address || "",
@@ -1316,6 +1316,7 @@
     var label = document.createElement(item.href ? "a" : "span");
 
     wrapper.className = "ee-index-item";
+    if (item.href && item.href.indexOf("/p/search-and-explore.html#venue-") !== -1) wrapper.id = "venue-" + slugify(item.name);
 
     if (item.href) label.href = item.href;
     label.textContent = item.name;
@@ -1737,6 +1738,18 @@
     );
     setupSection("ee-index-artists", artists);
     setupSection("ee-index-venues", venues);
+    function openVenueAnchor() {
+      var hash = window.location.hash.slice(1);
+      if (hash !== "ee-index-venues" && hash.indexOf("venue-") !== 0) return;
+      var section = document.getElementById("ee-index-venues");
+      if (!section) return;
+      var heading = section.querySelector(".ee-index-heading");
+      if (heading && heading.getAttribute("aria-expanded") !== "true") heading.click();
+      var target = document.getElementById(hash) || section;
+      if (target.scrollIntoView) target.scrollIntoView({block:"start"});
+    }
+    openVenueAnchor();
+    window.addEventListener("hashchange", openVenueAnchor);
     setupGenreSection("ee-index-genres", genres);
   }
 
