@@ -87,6 +87,25 @@ def social_photo(records, name, aliases, slugify):
     return None
 
 
+def artist_social_photo(index, artist):
+    """Use exactly the published portrait candidates in their chosen order.
+
+    Metadata cannot inspect a decoded video thumbnail. Skip video candidates,
+    and omit the image altogether for a video-only or suppressed portrait.
+    """
+    for candidate in artist.get("hc", []):
+        if not isinstance(candidate, dict) or candidate.get("id") not in artist.get("ar", []):
+            continue
+        p = safe_https(candidate.get("im"))
+        if p and BLOGGER.fullmatch(p.hostname):
+            if p.hostname == "blogger.googleusercontent.com" and re.fullmatch(r"/img/a/[A-Za-z0-9_-]+(?:=(?:s\d+|w\d+(?:-h\d+)?)(?:-[a-z0-9]+)*)?", p.path, re.I):
+                return urlunsplit((p.scheme, p.netloc, p.path.split("=")[0] + "=s1200", "", ""))
+            if SIZE.search(p.path):
+                return urlunsplit((p.scheme, p.netloc, SIZE.sub("/s1200/", p.path), "", ""))
+            return p.geturl()
+    return None
+
+
 def verified_registry():
     try:
         response = requests.get(REGISTRY, timeout=(3, 5))

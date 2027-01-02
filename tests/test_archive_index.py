@@ -60,9 +60,9 @@ const vm = require("node:vm");
 let source = fs.readFileSync(process.argv[1], "utf8");
 source = source.replace(/\}\(\)\);\s*$/, "globalThis.__archiveTest={makeArtistItems:makeArtistItems,buildGlobalSearchData:buildGlobalSearchData,searchGlobalData:searchGlobalData};}());");
 const articles = [
-  {t:"AC/DC announce a new tour",u:"https://example.test/acdc",d:"2026-01-01",y:"news",a:["ac-dc"],l:["AC/DC","News"],pi:"1"},
-  {t:"Ronnie Wood interview",u:"https://example.test/ronnie",d:"2026-01-02",y:"interview",a:["ronnie-wood"],l:["Ronnie Wood","Interview"],pi:"2"},
-  {t:"Unrelated taxonomy article",u:"https://example.test/trap",d:"2026-01-03",y:"other",a:[],l:["Trap","Psychedelic Rock"],pi:"3"}
+  {t:"AC/DC announce a new tour",u:"https://www.electriceyerock.com/2026/01/acdc.html",d:"2026-01-01",y:"news",a:["ac-dc"],l:["AC/DC","News"],pi:"1"},
+  {t:"Ronnie Wood interview",u:"https://www.electriceyerock.com/2026/01/ronnie.html",d:"2026-01-02",y:"interview",a:["ronnie-wood"],l:["Ronnie Wood","Interview"],pi:"2"},
+  {t:"Unrelated taxonomy article",u:"https://www.electriceyerock.com/2026/01/trap.html",d:"2026-01-03",y:"other",a:[],l:["Trap","Psychedelic Rock"],pi:"3"}
 ];
 function artist(name, articleId, identity, aliases) {
   return {n:name,al:aliases||[],ar:[articleId],da:[articleId],identity:Object.assign({hideFromArtistIndex:false},identity||{})};
@@ -146,11 +146,11 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 let source = fs.readFileSync(process.argv[1], "utf8");
 source = source.replace(/\}\(\)\);\s*$/, "globalThis.__archiveTest={makeArtistItems:makeArtistItems,filterItemsForQuery:filterItemsForQuery};}());");
-const articles = Array.from({length:40},(_,id)=>({t:"Article "+id,u:"https://example.test/"+id,d:"2026-01-01",pi:String(id),a:[]}));
-articles[0]={t:"Jazz à la Villette shared feature",u:"https://example.test/jazz",d:"2022-09-04",pi:"jazz",a:["scary-goldings","john-scofield","mononeon","louis-cole"]};
-articles[28]={t:"Iggy Pop review",u:"https://example.test/iggy",d:"2016-05-15",pi:"iggy-post",a:["iggy-pop"]};
+const articles = Array.from({length:40},(_,id)=>({t:"Article "+id,u:"https://www.electriceyerock.com/2026/01/article-"+id+".html",d:"2026-01-01",pi:String(id),a:[]}));
+articles[0]={t:"Jazz à la Villette shared feature",u:"https://www.electriceyerock.com/2022/09/jazz.html",d:"2022-09-04",pi:"jazz",a:["scary-goldings","john-scofield","mononeon","louis-cole"]};
+articles[28]={t:"Iggy Pop review",u:"https://www.electriceyerock.com/2016/05/iggy.html",d:"2016-05-15",pi:"iggy-post",a:["iggy-pop"]};
 function artist(name, articleId, identity, visible, aliases) {
-  return {n:name,al:aliases||[],ar:[articleId],da:visible===false?[]:[articleId],identity:Object.assign({hideFromArtistIndex:false},identity||{})};
+  return {n:name,al:aliases||[],ar:visible===false?[]:[articleId],da:visible===false?[]:[articleId],identity:Object.assign({hideFromArtistIndex:false},identity||{})};
 }
 const artists = {
   "louis-cole":artist("Louis Cole",0,{collaborators:["MonoNeon"],articleSearchTerms:["MonoNeon & Louis Cole"]}),

@@ -1000,9 +1000,10 @@
     },
     "Axl Rose": {
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship"
+        "Reviewed Electric Eye artist relationship",
+        "Owner-approved primary Guns N' Roses editorial coverage; AC/DC limited to the reviewed Marseille 2016 article"
       ],
-      "hideFromArtistIndex": true
+      "editorialCoverageFrom": ["Guns N' Roses"]
     },
     "Durand Jones & the Indications": {
       "members": [

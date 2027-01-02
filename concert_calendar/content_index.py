@@ -758,6 +758,9 @@ def _missing_review_label_candidates(entries, canonical_by_identity, non_artist_
 def build_index(entries, *, generated_at=None, concert_review_associations=None):
     overrides = load_artist_identity_overrides()
     reviewed_artists = overrides.get("artists") or {}
+    inherited_editorial_coverage = {person: policy["editorialCoverageFrom"]
+                                  for person, policy in reviewed_artists.items()
+                                  if policy.get("editorialCoverageFrom")}
     non_artist_identities = _non_artist_identities(overrides) | (GENRE_IDENTITIES - REVIEWED_GENRE_HOMONYMS)
     concert_review_associations = concert_review_associations or {}
     seeds = seed_artist_labels(entries)
@@ -942,6 +945,14 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
         for canonical in reviewed_article.get("secondaryArtists", []):
             if normalize_artist(canonical) not in excluded_artists and canonical not in matched_names:
                 matched_names.append(canonical)
+
+        # Owner-reviewed band coverage is visible on the member's page but
+        # is NOT evidence that its hero depicts that member. Only primary
+        # band coverage qualifies; incidental playlists and other acts do not.
+        for person, inherited in inherited_editorial_coverage.items():
+            if any(band in direct_names for band in inherited):
+                if person not in matched_names and normalize_artist(person) not in excluded_artists:
+                    matched_names.append(person)
 
         # For concert coverage, the public index's display/sort date is the
         # explicit performance date. Preserve the Blogger publication date
@@ -1168,7 +1179,7 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
                 "alias": alias,
             })
 
-    return {
+    result = {
         "schema": 2,
         "generatedAt": generated_at or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "artists": artists,
@@ -1204,6 +1215,10 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
         },
         "lookup": lookup,
     }
+
+    from concert_calendar.artist_image_selection import apply_artist_images
+    apply_artist_images(result)
+    return result
 
 
 def enrich_events(events, index):

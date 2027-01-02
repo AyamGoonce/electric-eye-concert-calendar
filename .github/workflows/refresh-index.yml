@@ -9,6 +9,10 @@ on:
     paths:
       - '.github/workflows/refresh-index.yml'
       - 'concert_calendar/artist_identity_overrides.json'
+      - 'concert_calendar/artist_image_overrides.json'
+      - 'concert_calendar/artist_image_selection.py'
+      - 'tests/test_artist_image_selection.py'
+      - 'tests/test_archive_index.py'
       - 'concert_calendar/content_index.py'
       - 'concert_calendar/archive_seo.py'
       - 'concert_calendar/archive_ads.json'
@@ -62,7 +66,7 @@ jobs:
         run: python -m pip install --requirement requirements.txt
 
       - name: Validate index refresh and publication guards
-        run: python -m unittest tests.test_index_refresh tests.test_archive_seo tests.test_production_export tests.test_live_photos tests.test_content_index tests.test_calendar_pages_guard tests.test_genre_index tests.test_venue_articles tests.test_venue_index
+        run: python -m unittest tests.test_index_refresh tests.test_artist_image_selection tests.test_archive_index tests.test_archive_seo tests.test_production_export tests.test_live_photos tests.test_content_index tests.test_calendar_pages_guard tests.test_genre_index tests.test_venue_articles tests.test_venue_index
 
       - name: Validate artist page renderer
         run: node --test tests/test-artist-social.cjs

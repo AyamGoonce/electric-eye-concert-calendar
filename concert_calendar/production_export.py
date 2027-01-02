@@ -751,7 +751,8 @@ def write_clean_routes(
         description = (f"Explore Electric Eye's {name} archive: {seo.list_phrase(kinds)}. Discover "
                        f"{len(records)} original Electric Eye article{'s' if len(records) != 1 else ''} and related coverage.") if kinds else (
                            f"Explore {name} in the Electric Eye archive, with associated coverage, artist connections and concert information.")
-        image = seo.social_photo(records,name,artist.get("al", []),slugify)
+        image = (seo.artist_social_photo(content_index, artist) if "hc" in artist
+                 else seo.social_photo(records,name,artist.get("al", []),slugify))
         genre_items = list(dict.fromkeys(item for n in [name,*artist.get("al",[])]
                                          for item in genre_links.get(slugify(n), [])))
         identity = artist.get("identity") or {}
