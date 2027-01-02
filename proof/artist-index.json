@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2027-01-02T13:04:11Z",
+  "generatedAt": "2027-01-02T13:26:37Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -4442,8 +4442,8 @@
       "canonicalName": "Bireli Lagrene",
       "slug": "bireli-lagrene",
       "aliases": [
-        "Biréli Lagrène",
-        "Biréli Lagrene"
+        "Biréli Lagrene",
+        "Biréli Lagrène"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -7023,52 +7023,6 @@
     },
     {
       "schemaVersion": 1,
-      "canonicalName": "Chicago Blues Festival",
-      "slug": "chicago-blues-festival",
-      "aliases": [],
-      "alternateSpellings": [],
-      "members": [],
-      "formerMembers": [],
-      "associatedActs": [],
-      "sideProjects": [],
-      "collaborators": [],
-      "searchLinks": [],
-      "externalProfileFallback": null,
-      "searchAssociations": [],
-      "searchAliasLinks": {},
-      "searchArticleIds": [],
-      "articleSearchTerms": [],
-      "producers": [],
-      "songwriters": [],
-      "genres": [],
-      "keywords": [],
-      "musicBrainzId": null,
-      "appleArtistId": null,
-      "appleIdentityConfidence": null,
-      "ambiguityClass": "distinctive",
-      "identityEvidence": [],
-      "articleCount": 4,
-      "directSubjectArticleCount": 4,
-      "hideFromArtistIndex": false,
-      "articleIds": [
-        "7196149893880762788",
-        "1122562021213138523",
-        "2056876380820259209",
-        "67072437969062040"
-      ],
-      "reviewedArticleIds": [],
-      "concertReviewArchiveArticleIds": [],
-      "articleUrls": [
-        "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html",
-        "https://www.electriceyerock.com/2026/10/chicago-blues-festival-returns-to-new.html",
-        "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
-        "https://www.electriceyerock.com/2025/06/the-chicago-blues-festival-tour-2025.html"
-      ],
-      "lastIdentityUpdatedAt": null,
-      "lastAppleCatalogueUpdatedAt": null
-    },
-    {
-      "schemaVersion": 1,
       "canonicalName": "Children of Bodom",
       "slug": "children-of-bodom",
       "aliases": [
@@ -7549,8 +7503,8 @@
       "canonicalName": ".clipping",
       "slug": "clipping",
       "aliases": [
-        "clipping.",
-        "Clipping"
+        "Clipping",
+        "clipping."
       ],
       "alternateSpellings": [],
       "members": [],
@@ -18406,9 +18360,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse Ed Davis",
         "Jesse ‘Ed’ Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse \"Ed\" Davis",
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -21780,8 +21734,8 @@
       "slug": "les-insus",
       "aliases": [
         "Les Insus? (Téléphone)",
-        "Telephone",
-        "Téléphone"
+        "Téléphone",
+        "Telephone"
       ],
       "alternateSpellings": [],
       "members": [
@@ -22233,8 +22187,8 @@
       "aliases": [
         "Disciples of Soul",
         "Little Steven",
-        "Little Steven and the Disciples of Soul",
         "Little Steven and The Disciples of Soul",
+        "Little Steven and the Disciples of Soul",
         "Little Steven & The Disciples of Soul",
         "Steven Van Zandt",
         "Stevie Van Zandt"
@@ -24844,8 +24798,8 @@
       "aliases": [
         "Mikkey Dee and Friends play Motörhead",
         "Mikkey Dee and Friends Play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead",
-        "Mikkey Dee & Friends play Motörhead"
+        "Mikkey Dee & Friends play Motörhead",
+        "Mikkey Dee & Friends Play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -36824,8 +36778,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E Street Band",
         "E-Street Band",
+        "E Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -41072,8 +41026,8 @@
       "canonicalName": "Uncle Acid and the Deadbeats",
       "slug": "uncle-acid-and-the-deadbeats",
       "aliases": [
-        "Uncle Acid & the Deadbeats",
-        "Uncle Acid & The Deadbeats"
+        "Uncle Acid & The Deadbeats",
+        "Uncle Acid & the Deadbeats"
       ],
       "alternateSpellings": [],
       "members": [],
