@@ -360,15 +360,16 @@
     })) || artistName;
   }
 
-  function renderArtistGenres(copy, artist, artistName, genreData) {
-    var names = [artistName].concat(artist ? artist.al || [] : []).map(slugify);
+  function renderArtistGenres(copy, artist, artistName, genreData, slug) {
+    var reviewed = (genreData.reviewGenres || {})[slug];
     var genres = (genreData.genres || []).filter(function (genre) {
-      return (genre.directArtists || []).some(function (name) {
-        return names.includes(slugify(name));
+      if (reviewed) return (reviewed.filter || []).includes(genre.name);
+      // A canonical indexed artist missing reviewed membership may be an
+      // ambiguous identity. Never recover another artist's genres via alias.
+      if (artist) return false;
+      return (genre.artists || []).some(function (name) {
+        return name === artistName;
       });
-    });
-    genres = genres.filter(function (genre) {
-      return genre.parent || !genres.some(function (child) { return child.parent === genre.name; });
     });
     if (!genres.length) return;
     var tags = document.createElement("div");
@@ -843,7 +844,7 @@
       name = text(title, "span", displayArtistName(artist, artistName), "ee-artist-name");
     }
     renderExternalLinks(title, artist, slug, index);
-    renderArtistGenres(copy, artist, artistName, genreData);
+    renderArtistGenres(copy, artist, artistName, genreData, slug);
     if (articleIds.length) {
       text(copy, "p", articleIds.length + " archive " + (articleIds.length === 1 ? "article" : "articles"), "ee-hero-count");
     } else {

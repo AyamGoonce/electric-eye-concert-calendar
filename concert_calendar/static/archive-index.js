@@ -557,6 +557,7 @@
 
       return {
         name: genre.name,
+        aliasTerms: genre.aliases || [],
         parent: genre.parent || "",
         href:
           "https://archive.electriceyerock.com/genre/" +
@@ -960,7 +961,7 @@
         return item;
       }),
       genres: genreItems.map(function (item) {
-        item.globalSearch = prepareSearchTerms([item.name], [], []);
+        item.globalSearch = prepareSearchTerms([item.name], item.aliasTerms || [], []);
         return item;
       })
     };
@@ -1554,7 +1555,7 @@
   function genreMatches(item, tree, query) {
     if (!query) return true;
 
-    if (normalize(item.name).indexOf(query) !== -1) {
+    if ([item.name].concat(item.aliasTerms || []).some(function (name) { return normalize(name).indexOf(query) !== -1; })) {
       return true;
     }
 
@@ -1567,7 +1568,7 @@
     var children = tree.children[item.name] || [];
     var selfMatches =
       !query ||
-      normalize(item.name).indexOf(query) !== -1;
+      [item.name].concat(item.aliasTerms || []).some(function (name) { return normalize(name).indexOf(query) !== -1; });
     var showAllDescendants = ancestorMatched || selfMatches;
     var visibleChildren = children.filter(function (child) {
       return (

@@ -26,7 +26,7 @@ ROOT_TO_PUBLIC = {
     "Metal": "Metal / Hard Rock",
     "Pop": "Pop",
     "Electronic": "Electronic",
-    "Hip-Hop": "Hip-hop / Rap",
+    "Hip-Hop": "Hip-hop / Rap", "Rap": "Hip-hop / Rap",
     "R&B / Soul / Funk": "R&B / Soul / Funk",
     "Jazz": "Jazz / Blues",
     "Blues": "Jazz / Blues",
@@ -107,6 +107,7 @@ def build_editorial_artist_genre_evidence(content_index):
         for entry in artists.values()
         if _artist_key(entry.get("n") or "")
     )
+    non_musical = load_review().get("stage2", {}).get("nonMusicalArtists", {})
     for slug, entry in artists.items():
         name = (entry.get("n") or "").strip()
         key = _artist_key(name)
@@ -116,6 +117,8 @@ def build_editorial_artist_genre_evidence(content_index):
         if identity.get("ambiguityClass", "distinctive") != "distinctive":
             continue
 
+        if normalize_artist(non_musical.get(slug, "")) == normalize_artist(name):
+            continue
         rule = rules.get(normalize_artist(name), {})
         excluded = set(identity.get("excludedGenres") or []) | rule.get("remove", set())
         correction = corrections.get(normalize_artist(name), {})
