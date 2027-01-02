@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentIndexSchema": 2,
-  "generatedAt": "2027-01-02T11:06:49Z",
+  "generatedAt": "2027-01-02T10:07:38Z",
   "structuralLabels": [
     "2nd gen k pop",
     "acid jazz",
@@ -4442,8 +4442,8 @@
       "canonicalName": "Bireli Lagrene",
       "slug": "bireli-lagrene",
       "aliases": [
-        "Biréli Lagrène",
-        "Biréli Lagrene"
+        "Biréli Lagrene",
+        "Biréli Lagrène"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -15949,6 +15949,49 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Hafid Djemaï",
+      "slug": "hafid-djemai",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "externalProfileFallback": null,
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [
+        "Reviewed performer in Electric Eye concert review: https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
+        "Barbès Café mandole/vocal credit: https://nwar-music.com/fr/barbes-cafe-la-suite"
+      ],
+      "articleCount": 1,
+      "directSubjectArticleCount": 0,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "8423756175365702035"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Haken",
       "slug": "haken",
       "aliases": [],
@@ -17992,16 +18035,13 @@
       "schemaVersion": 1,
       "canonicalName": "Jason Isbell",
       "slug": "jason-isbell",
-      "aliases": [
-        "400 Unit",
-        "Jason Isbell and the 400 Unit",
-        "Jason Isbell & the 400 Unit",
-        "The 400 Unit"
-      ],
+      "aliases": [],
       "alternateSpellings": [],
       "members": [],
       "formerMembers": [],
-      "associatedActs": [],
+      "associatedActs": [
+        "Jason Isbell and the 400 Unit"
+      ],
       "sideProjects": [],
       "collaborators": [],
       "searchLinks": [],
@@ -18019,8 +18059,7 @@
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
       "identityEvidence": [
-        "Reviewed Electric Eye artist relationship",
-        "Owner-reviewed archive identity consolidation, 2027-01-02: Jason Isbell and the 400 Unit → Jason Isbell."
+        "Reviewed Electric Eye artist relationship"
       ],
       "articleCount": 3,
       "directSubjectArticleCount": 2,
@@ -18031,13 +18070,59 @@
         "5617990215002944211"
       ],
       "reviewedArticleIds": [],
-      "concertReviewArchiveArticleIds": [
-        "5617990215002944211"
-      ],
+      "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2025/03/album-review-jason-isbell-foxes-in-snow.html",
         "https://www.electriceyerock.com/2023/12/december-22nd-2023-best-of-2023.html",
         "https://www.electriceyerock.com/2017/11/jason-isbell-400-unit-cafe-de-la-danse.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Jason Isbell and the 400 Unit",
+      "slug": "jason-isbell-and-the-400-unit",
+      "aliases": [
+        "400 Unit",
+        "Jason Isbell & the 400 Unit",
+        "The 400 Unit"
+      ],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [
+        "Jason Isbell"
+      ],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "externalProfileFallback": null,
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [
+        "Reviewed Electric Eye artist relationship"
+      ],
+      "articleCount": 1,
+      "directSubjectArticleCount": 0,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "8433241463329456956"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2023/12/december-22nd-2023-best-of-2023.html"
       ],
       "lastIdentityUpdatedAt": null,
       "lastAppleCatalogueUpdatedAt": null
@@ -18406,9 +18491,9 @@
       "canonicalName": "Jesse “Ed” Davis",
       "slug": "jesse-ed-davis",
       "aliases": [
-        "Jesse Ed Davis",
         "Jesse ‘Ed’ Davis",
-        "Jesse \"Ed\" Davis"
+        "Jesse \"Ed\" Davis",
+        "Jesse Ed Davis"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -20482,17 +20567,7 @@
       "schemaVersion": 1,
       "canonicalName": "Kid Congo",
       "slug": "kid-congo",
-      "aliases": [
-        "Kid Congo and the Pink Money Birds",
-        "Kid Congo and the Pink Monkey Birds",
-        "Kid Congo Powers",
-        "Kid Congo Powers and the Pink Monkey Birds",
-        "Kid Congo Powers & the Pink Monkey Birds",
-        "Kid Congo & the Pink Money Birds",
-        "Kid Congo & the Pink Monkey Birds",
-        "Pink Monkey Birds",
-        "The Pink Monkey Birds"
-      ],
+      "aliases": [],
       "alternateSpellings": [],
       "members": [],
       "formerMembers": [],
@@ -20513,10 +20588,7 @@
       "appleArtistId": null,
       "appleIdentityConfidence": null,
       "ambiguityClass": "distinctive",
-      "identityEvidence": [
-        "Reviewed Electric Eye artist relationship",
-        "Owner-reviewed archive identity consolidation, 2027-01-02: Pink Monkey Birds, Kid Congo Powers → Kid Congo."
-      ],
+      "identityEvidence": [],
       "articleCount": 2,
       "directSubjectArticleCount": 2,
       "hideFromArtistIndex": false,
@@ -20525,12 +20597,49 @@
         "4996563587352633649"
       ],
       "reviewedArticleIds": [],
-      "concertReviewArchiveArticleIds": [
-        "2666842733030736701",
-        "4996563587352633649"
-      ],
+      "concertReviewArchiveArticleIds": [],
       "articleUrls": [
         "https://www.electriceyerock.com/2024/09/kid-congo-pink-money-birds-trabendo.html",
+        "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
+      "canonicalName": "Kid Congo and the Pink Monkey Birds",
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "externalProfileFallback": null,
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "4996563587352633649"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
         "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html"
       ],
       "lastIdentityUpdatedAt": null,
@@ -24844,8 +24953,8 @@
       "aliases": [
         "Mikkey Dee and Friends Play Motörhead",
         "Mikkey Dee and Friends play Motörhead",
-        "Mikkey Dee & Friends play Motörhead",
-        "Mikkey Dee & Friends Play Motörhead"
+        "Mikkey Dee & Friends Play Motörhead",
+        "Mikkey Dee & Friends play Motörhead"
       ],
       "alternateSpellings": [],
       "members": [],
@@ -26549,8 +26658,8 @@
       "canonicalName": "Nick Mason",
       "slug": "nick-mason",
       "aliases": [
-        "Nick Mason's Saucerful of Secrets",
         "Nick Mason’s Saucerful of Secrets",
+        "Nick Mason's Saucerful of Secrets",
         "Nick Mason & Saucerful of Secrets",
         "Saucerful of Secrets"
       ],
@@ -28436,6 +28545,50 @@
     },
     {
       "schemaVersion": 1,
+      "canonicalName": "Pink Monkey Birds",
+      "slug": "pink-monkey-birds",
+      "aliases": [],
+      "alternateSpellings": [],
+      "members": [],
+      "formerMembers": [],
+      "associatedActs": [
+        "Kid Congo Powers"
+      ],
+      "sideProjects": [],
+      "collaborators": [],
+      "searchLinks": [],
+      "externalProfileFallback": null,
+      "searchAssociations": [],
+      "searchAliasLinks": {},
+      "searchArticleIds": [],
+      "articleSearchTerms": [],
+      "producers": [],
+      "songwriters": [],
+      "genres": [],
+      "keywords": [],
+      "musicBrainzId": null,
+      "appleArtistId": null,
+      "appleIdentityConfidence": null,
+      "ambiguityClass": "distinctive",
+      "identityEvidence": [
+        "Reviewed Electric Eye artist relationship"
+      ],
+      "articleCount": 1,
+      "directSubjectArticleCount": 1,
+      "hideFromArtistIndex": false,
+      "articleIds": [
+        "4996563587352633649"
+      ],
+      "reviewedArticleIds": [],
+      "concertReviewArchiveArticleIds": [],
+      "articleUrls": [
+        "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html"
+      ],
+      "lastIdentityUpdatedAt": null,
+      "lastAppleCatalogueUpdatedAt": null
+    },
+    {
+      "schemaVersion": 1,
       "canonicalName": "Pinky Pinky",
       "slug": "pinky-pinky",
       "aliases": [],
@@ -29154,14 +29307,14 @@
       "aliases": [
         "P.I.L.",
         "P.I.L",
-        "PIL",
         "PiL",
+        "PIL",
         "Public Image",
-        "Public Image Limited.",
         "Public Image Limited",
-        "Public Image, Ltd",
+        "Public Image Limited.",
         "Public Image Ltd",
-        "Public Image, Ltd."
+        "Public Image, Ltd.",
+        "Public Image, Ltd"
       ],
       "alternateSpellings": [],
       "members": [
@@ -36824,8 +36977,8 @@
       "canonicalName": "The E Street Band",
       "slug": "the-e-street-band",
       "aliases": [
-        "E-Street Band",
         "E Street Band",
+        "E-Street Band",
         "The E-Street Band"
       ],
       "alternateSpellings": [],
@@ -39117,8 +39270,8 @@
       "canonicalName": "The Tedeschi Trucks Band",
       "slug": "the-tedeschi-trucks-band",
       "aliases": [
-        "Tedeschi/Trucks Band",
-        "Tedeschi Trucks Band"
+        "Tedeschi Trucks Band",
+        "Tedeschi/Trucks Band"
       ],
       "alternateSpellings": [],
       "members": [
@@ -43479,11 +43632,11 @@
         "Lilya",
         "Ryadh",
         "Hicham",
-        "Sandra Hamaïdi"
+        "Sandra Hamaïdi",
+        "Hafid Djemaï"
       ],
       "identityEvidence": [
-        "Editor-reviewed performers explicitly named in https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html; Dendana remains the titled subject.",
-        "Owner correction 2027-01-02: Hafid Djemaï was named in an earlier erroneous version and is not a reviewed performer."
+        "Editor-reviewed performers explicitly named in https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html; Dendana remains the titled subject."
       ],
       "appleRecommendationRepair": {
         "url": "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
@@ -43500,10 +43653,7 @@
           "Ryadh": "1616448718",
           "Hicham": "1849438745"
         }
-      },
-      "excludedArtists": [
-        "Hafid Djemaï"
-      ]
+      }
     },
     "4660191043949614347": {
       "primaryArtists": [
