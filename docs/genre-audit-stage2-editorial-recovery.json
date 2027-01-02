@@ -1,0 +1,1818 @@
+{
+  "baseline": "6e85f7a894927b9d9fe16c23a963a23c136f80cf",
+  "status": "candidate_evidence_not_automatic_attribution",
+  "stats": {
+    "records": 129,
+    "pairs": 104,
+    "artists": 38,
+    "blocked": 0,
+    "repeated": 7
+  },
+  "pairs": [
+    {
+      "slug": "alfredo-rodriguez",
+      "genre": "Jazz",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/11/richard-bonaalfredo-rodriguez-trio.html",
+          "title": "Richard Bona/Alfredo Rodriguez Trio @ Salle Pleyel, Paris - November 19th, 2022",
+          "associated": [
+            "alfredo-rodriguez",
+            "richard-bona"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "alfredo-rodriguez",
+      "genre": "Jazz Fusion",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/11/richard-bonaalfredo-rodriguez-trio.html",
+          "title": "Richard Bona/Alfredo Rodriguez Trio @ Salle Pleyel, Paris - November 19th, 2022",
+          "associated": [
+            "alfredo-rodriguez",
+            "richard-bona"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "attila-csihar",
+      "genre": "Experimental",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/11/attila-csihar-iggor-cavalera-mains.html",
+          "title": "Attila Csihar & Iggor Cavalera @ Mains d'Oeuvres, Saint-Ouen - November 6th, 2025",
+          "associated": [
+            "attila-csihar",
+            "iggor-cavalera"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "attila-csihar",
+      "genre": "Heavy Metal",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/11/attila-csihar-iggor-cavalera-mains.html",
+          "title": "Attila Csihar & Iggor Cavalera @ Mains d'Oeuvres, Saint-Ouen - November 6th, 2025",
+          "associated": [
+            "attila-csihar",
+            "iggor-cavalera"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "attila-csihar",
+      "genre": "Thrash Metal",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/11/attila-csihar-iggor-cavalera-mains.html",
+          "title": "Attila Csihar & Iggor Cavalera @ Mains d'Oeuvres, Saint-Ouen - November 6th, 2025",
+          "associated": [
+            "attila-csihar",
+            "iggor-cavalera"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Heartland Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-e-street-band-la.html",
+          "title": "Bruce Springsteen and The E Street Band @ La Défense Arena, Nanterre - May 15th, 2023",
+          "associated": [
+            "bruce-springsteen",
+            "the-e-street-band"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2012/07/bruce-springsteen-e-street-band.html",
+          "title": "Bruce Springsteen and The E Street Band @ Palais Omnisports Paris Bercy - July 5th, 2012",
+          "associated": [
+            "bruce-springsteen",
+            "the-e-street-band"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-e-street-band-la.html",
+          "title": "Bruce Springsteen and The E Street Band @ La Défense Arena, Nanterre - May 15th, 2023",
+          "associated": [
+            "bruce-springsteen",
+            "the-e-street-band"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2012/07/bruce-springsteen-e-street-band.html",
+          "title": "Bruce Springsteen and The E Street Band @ Palais Omnisports Paris Bercy - July 5th, 2012",
+          "associated": [
+            "bruce-springsteen",
+            "the-e-street-band"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bruce-springsteen",
+      "genre": "Rock and Roll",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/05/bruce-springsteen-and-e-street-band-la.html",
+          "title": "Bruce Springsteen and The E Street Band @ La Défense Arena, Nanterre - May 15th, 2023",
+          "associated": [
+            "bruce-springsteen",
+            "the-e-street-band"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2012/07/bruce-springsteen-e-street-band.html",
+          "title": "Bruce Springsteen and The E Street Band @ Palais Omnisports Paris Bercy - July 5th, 2012",
+          "associated": [
+            "bruce-springsteen",
+            "the-e-street-band"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bywater-call",
+      "genre": "Blues Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+          "title": "Meghan Parnell & Dave Barnes from Bywater Call @ la Maroquinerie, Paris - February 5th, 2023",
+          "associated": [
+            "bywater-call",
+            "dave-barnes",
+            "meghan-parnell"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "carly-harvey",
+      "genre": "Blues Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "carly-harvey",
+      "genre": "Chicago Blues",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "carly-harvey",
+      "genre": "Soul",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chic",
+      "genre": "Soul",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html",
+          "title": "Nile Rodgers & Chic @ la Seine Musicale, Boulogne-Billancourt - July 17th, 2024",
+          "associated": [
+            "chic",
+            "nile-rodgers"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chicago-blues-festival",
+      "genre": "Blues",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html",
+          "title": "Chicago Blues Festival Tour feat. Zac Harmon, Kingston Livingston & Lady Adrena @ New Morning, Paris - December 1st, 2026",
+          "associated": [
+            "chicago-blues-festival",
+            "kingston-livingston",
+            "lady-adrena",
+            "zac-harmon"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chicago-blues-festival",
+      "genre": "Blues Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chicago-blues-festival",
+      "genre": "Chicago Blues",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chicago-blues-festival",
+      "genre": "Soul",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dave-barnes",
+      "genre": "Blues",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+          "title": "Meghan Parnell & Dave Barnes from Bywater Call @ la Maroquinerie, Paris - February 5th, 2023",
+          "associated": [
+            "bywater-call",
+            "dave-barnes",
+            "meghan-parnell"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dave-barnes",
+      "genre": "Blues Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+          "title": "Meghan Parnell & Dave Barnes from Bywater Call @ la Maroquinerie, Paris - February 5th, 2023",
+          "associated": [
+            "bywater-call",
+            "dave-barnes",
+            "meghan-parnell"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "durand-jones",
+      "genre": "Southern Soul",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2019/10/durand-jones-indications-le-trabendo.html",
+          "title": "Durand Jones & the Indications @ le Trabendo, Paris - October 15th, 2019",
+          "associated": [
+            "durand-jones",
+            "durand-jones-the-indications"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "earl-sweatshirt",
+      "genre": "Rap",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/09/earl-sweatshirt-and-mike-elysee.html",
+          "title": "Earl Sweatshirt and MIKE @ Élysée Montmartre, Paris - September 6th, 2026",
+          "associated": [
+            "earl-sweatshirt",
+            "mike"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "flea",
+      "genre": "Contemporary Jazz",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/05/flea-honora-band-alhambra-paris-may.html",
+          "title": "Flea & the Honora Band @ Alhambra, Paris - May 28th, 2026",
+          "associated": [
+            "flea",
+            "thom-yorke"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "francesco-turrisi",
+      "genre": "Americana",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2019/12/rhiannon-giddens-francesco-turrisi-cafe.html",
+          "title": "Rhiannon Giddens & Francesco Turrisi @ Café de la Danse, Paris - December 9th, 2019",
+          "associated": [
+            "francesco-turrisi",
+            "rhiannon-giddens"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "francesco-turrisi",
+      "genre": "Country",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2019/12/rhiannon-giddens-francesco-turrisi-cafe.html",
+          "title": "Rhiannon Giddens & Francesco Turrisi @ Café de la Danse, Paris - December 9th, 2019",
+          "associated": [
+            "francesco-turrisi",
+            "rhiannon-giddens"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "francesco-turrisi",
+      "genre": "Folk",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2019/12/rhiannon-giddens-francesco-turrisi-cafe.html",
+          "title": "Rhiannon Giddens & Francesco Turrisi @ Café de la Danse, Paris - December 9th, 2019",
+          "associated": [
+            "francesco-turrisi",
+            "rhiannon-giddens"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "francesco-turrisi",
+      "genre": "Old-Time Music",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2019/12/rhiannon-giddens-francesco-turrisi-cafe.html",
+          "title": "Rhiannon Giddens & Francesco Turrisi @ Café de la Danse, Paris - December 9th, 2019",
+          "associated": [
+            "francesco-turrisi",
+            "rhiannon-giddens"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "genesis",
+      "genre": "Art Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/04/steve-hackett-genesis-revisited-la.html",
+          "title": "Steve Hackett & Genesis Revisited @ La Seine Musicale, Boulogne-Billancourt - April 19th, 2023",
+          "associated": [
+            "genesis",
+            "steve-hackett"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2021/11/steve-hackett-genesis-revisited-salle.html",
+          "title": "Steve Hackett & Genesis Revisited @ Salle Pleyel, Paris - November 30th, 2021",
+          "associated": [
+            "genesis",
+            "steve-hackett"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "guns-n-roses",
+      "genre": "Classic Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html",
+          "title": "Guns N' Roses @ Accor Arena, Paris - July 3rd, 2026",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+          "title": "Guns N' Roses @ Accor Arena, Paris - July 1st, 2026",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+          "title": "Guns N' Roses @ La Défense Arena, Nanterre - July 13th, 2023",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+          "title": "Guns N' Roses @ Stade Atlantique, Bordeaux - June 26th, 2018",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+          "title": "Guns N' Roses @ Download Paris, Base Aérienne 217, Brétigny-sur-Orge - June 15th, 2018",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+          "title": "Guns N' Roses @ Stade de France, St Denis - July 7th, 2017",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+          "title": "Guns N' Roses @ Qualcomm Stadium, San Diego - August 22nd, 2016",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html",
+          "title": "Guns N' Roses @ Palais Omnisports Paris Bercy - June 5th, 2012",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "guns-n-roses",
+      "genre": "Hard Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html",
+          "title": "Guns N' Roses @ Accor Arena, Paris - July 3rd, 2026",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+          "title": "Guns N' Roses @ Accor Arena, Paris - July 1st, 2026",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+          "title": "Guns N' Roses @ La Défense Arena, Nanterre - July 13th, 2023",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+          "title": "Guns N' Roses @ Stade Atlantique, Bordeaux - June 26th, 2018",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+          "title": "Guns N' Roses @ Download Paris, Base Aérienne 217, Brétigny-sur-Orge - June 15th, 2018",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+          "title": "Guns N' Roses @ Stade de France, St Denis - July 7th, 2017",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+          "title": "Guns N' Roses @ Qualcomm Stadium, San Diego - August 22nd, 2016",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html",
+          "title": "Guns N' Roses @ Palais Omnisports Paris Bercy - June 5th, 2012",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "guns-n-roses",
+      "genre": "Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-3rd.html",
+          "title": "Guns N' Roses @ Accor Arena, Paris - July 3rd, 2026",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2026/07/guns-n-roses-accor-arena-paris-july-1st.html",
+          "title": "Guns N' Roses @ Accor Arena, Paris - July 1st, 2026",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2023/07/guns-n-roses-la-defense-arena-nanterre.html",
+          "title": "Guns N' Roses @ La Défense Arena, Nanterre - July 13th, 2023",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2018/06/guns-n-roses-stade-atlantique-bordeaux.html",
+          "title": "Guns N' Roses @ Stade Atlantique, Bordeaux - June 26th, 2018",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2018/06/guns-n-roses-download-paris-june-18th.html",
+          "title": "Guns N' Roses @ Download Paris, Base Aérienne 217, Brétigny-sur-Orge - June 15th, 2018",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2017/07/guns-n-roses-stade-de-france-st-denis.html",
+          "title": "Guns N' Roses @ Stade de France, St Denis - July 7th, 2017",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2016/08/guns-n-roses-qualcomm-stadium-san-diego.html",
+          "title": "Guns N' Roses @ Qualcomm Stadium, San Diego - August 22nd, 2016",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        },
+        {
+          "url": "https://www.electriceyerock.com/2012/06/guns-n-roses-pop-bercy-paris-june-5-2012.html",
+          "title": "Guns N' Roses @ Palais Omnisports Paris Bercy - June 5th, 2012",
+          "associated": [
+            "axl-rose",
+            "guns-n-roses"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "iggor-cavalera",
+      "genre": "Black Metal",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/11/attila-csihar-iggor-cavalera-mains.html",
+          "title": "Attila Csihar & Iggor Cavalera @ Mains d'Oeuvres, Saint-Ouen - November 6th, 2025",
+          "associated": [
+            "attila-csihar",
+            "iggor-cavalera"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "iggor-cavalera",
+      "genre": "Experimental",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/11/attila-csihar-iggor-cavalera-mains.html",
+          "title": "Attila Csihar & Iggor Cavalera @ Mains d'Oeuvres, Saint-Ouen - November 6th, 2025",
+          "associated": [
+            "attila-csihar",
+            "iggor-cavalera"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "imelda-may",
+      "genre": "Rock and Roll",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/09/ronnie-wood-and-his-band-featuring.html",
+          "title": "Ronnie Wood and his Band featuring Imelda May @ L'Olympia, Paris - September 5th, 2026",
+          "associated": [
+            "imelda-may",
+            "ronnie-wood"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Americana",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Country",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Folk",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Roots Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "john-hiatt",
+      "genre": "Singer-Songwriter",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "john-scofield",
+      "genre": "Funk",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html",
+          "title": "Scary Goldings feat. John Scofield, MonoNeon & Louis Cole @ Jazz à la Villette, Paris - September 4th, 2022",
+          "associated": [
+            "john-scofield",
+            "louis-cole",
+            "mononeon",
+            "scary-goldings"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "john-scofield",
+      "genre": "Soul",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html",
+          "title": "Scary Goldings feat. John Scofield, MonoNeon & Louis Cole @ Jazz à la Villette, Paris - September 4th, 2022",
+          "associated": [
+            "john-scofield",
+            "louis-cole",
+            "mononeon",
+            "scary-goldings"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "johnny-depp",
+      "genre": "Blues",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/07/jeff-beck-feat-johnny-depp-olympia.html",
+          "title": "Jeff Beck feat. Johnny Depp @ L'Olympia, Paris - July 25th, 2022",
+          "associated": [
+            "jeff-beck",
+            "johnny-depp"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "johnny-depp",
+      "genre": "Blues Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/07/jeff-beck-feat-johnny-depp-olympia.html",
+          "title": "Jeff Beck feat. Johnny Depp @ L'Olympia, Paris - July 25th, 2022",
+          "associated": [
+            "jeff-beck",
+            "johnny-depp"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "johnny-depp",
+      "genre": "Jazz",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/07/jeff-beck-feat-johnny-depp-olympia.html",
+          "title": "Jeff Beck feat. Johnny Depp @ L'Olympia, Paris - July 25th, 2022",
+          "associated": [
+            "jeff-beck",
+            "johnny-depp"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "johnny-depp",
+      "genre": "Jazz Fusion",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/07/jeff-beck-feat-johnny-depp-olympia.html",
+          "title": "Jeff Beck feat. Johnny Depp @ L'Olympia, Paris - July 25th, 2022",
+          "associated": [
+            "jeff-beck",
+            "johnny-depp"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kid-congo",
+      "genre": "Garage Punk",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kid-congo",
+      "genre": "Garage Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Garage Punk",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Garage Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Punk",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Punk Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kid-congo-and-the-pink-monkey-birds",
+      "genre": "Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kingston-livingston",
+      "genre": "Blues",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/12/chicago-blues-festival-tour-feat-zac.html",
+          "title": "Chicago Blues Festival Tour feat. Zac Harmon, Kingston Livingston & Lady Adrena @ New Morning, Paris - December 1st, 2026",
+          "associated": [
+            "chicago-blues-festival",
+            "kingston-livingston",
+            "lady-adrena",
+            "zac-harmon"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "louis-cole",
+      "genre": "Soul",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html",
+          "title": "Scary Goldings feat. John Scofield, MonoNeon & Louis Cole @ Jazz à la Villette, Paris - September 4th, 2022",
+          "associated": [
+            "john-scofield",
+            "louis-cole",
+            "mononeon",
+            "scary-goldings"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "meghan-parnell",
+      "genre": "Blues",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+          "title": "Meghan Parnell & Dave Barnes from Bywater Call @ la Maroquinerie, Paris - February 5th, 2023",
+          "associated": [
+            "bywater-call",
+            "dave-barnes",
+            "meghan-parnell"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "meghan-parnell",
+      "genre": "Blues Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+          "title": "Meghan Parnell & Dave Barnes from Bywater Call @ la Maroquinerie, Paris - February 5th, 2023",
+          "associated": [
+            "bywater-call",
+            "dave-barnes",
+            "meghan-parnell"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "meghan-parnell",
+      "genre": "Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/02/meghan-parnell-dave-barnes-from-bywater.html",
+          "title": "Meghan Parnell & Dave Barnes from Bywater Call @ la Maroquinerie, Paris - February 5th, 2023",
+          "associated": [
+            "bywater-call",
+            "dave-barnes",
+            "meghan-parnell"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mike",
+      "genre": "Hip-Hop",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/09/earl-sweatshirt-and-mike-elysee.html",
+          "title": "Earl Sweatshirt and MIKE @ Élysée Montmartre, Paris - September 6th, 2026",
+          "associated": [
+            "earl-sweatshirt",
+            "mike"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mike",
+      "genre": "Rap",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/09/earl-sweatshirt-and-mike-elysee.html",
+          "title": "Earl Sweatshirt and MIKE @ Élysée Montmartre, Paris - September 6th, 2026",
+          "associated": [
+            "earl-sweatshirt",
+            "mike"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mikkey-dee",
+      "genre": "Hard Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/06/mikkey-dee-friends-play-motorhead.html",
+          "title": "Mikkey Dee & Friends play Motörhead @ Hellfest, Clisson - June 18th, 2026",
+          "associated": [
+            "mikkey-dee",
+            "motorhead"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mikkey-dee",
+      "genre": "Heavy Metal",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/06/mikkey-dee-friends-play-motorhead.html",
+          "title": "Mikkey Dee & Friends play Motörhead @ Hellfest, Clisson - June 18th, 2026",
+          "associated": [
+            "mikkey-dee",
+            "motorhead"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nile-rodgers",
+      "genre": "Disco",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html",
+          "title": "Nile Rodgers & Chic @ la Seine Musicale, Boulogne-Billancourt - July 17th, 2024",
+          "associated": [
+            "chic",
+            "nile-rodgers"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nile-rodgers",
+      "genre": "Funk",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html",
+          "title": "Nile Rodgers & Chic @ la Seine Musicale, Boulogne-Billancourt - July 17th, 2024",
+          "associated": [
+            "chic",
+            "nile-rodgers"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nile-rodgers",
+      "genre": "Soul",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/nile-rodgers-chic-la-seine-musicale.html",
+          "title": "Nile Rodgers & Chic @ la Seine Musicale, Boulogne-Billancourt - July 17th, 2024",
+          "associated": [
+            "chic",
+            "nile-rodgers"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pink-monkey-birds",
+      "genre": "Garage Punk",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pink-monkey-birds",
+      "genre": "Garage Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pink-monkey-birds",
+      "genre": "Punk",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pink-monkey-birds",
+      "genre": "Punk Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pink-monkey-birds",
+      "genre": "Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
+          "title": "Kid Congo and the Pink Monkey Birds @ la Maroquinerie, Paris - October 11th, 2023",
+          "associated": [
+            "kid-congo",
+            "kid-congo-and-the-pink-monkey-birds",
+            "pink-monkey-birds"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "roger-dean",
+      "genre": "Classic Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/05/roger-dean-artwork-of-yes-salle-pleyel.html",
+          "title": "Exhibit: Roger Dean - The Artwork of Yes @ Salle Pleyel, Paris - May 20th, 2024",
+          "associated": [
+            "exhibit",
+            "roger-dean",
+            "yes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "roger-dean",
+      "genre": "Progressive Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/05/roger-dean-artwork-of-yes-salle-pleyel.html",
+          "title": "Exhibit: Roger Dean - The Artwork of Yes @ Salle Pleyel, Paris - May 20th, 2024",
+          "associated": [
+            "exhibit",
+            "roger-dean",
+            "yes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "roger-dean",
+      "genre": "Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/05/roger-dean-artwork-of-yes-salle-pleyel.html",
+          "title": "Exhibit: Roger Dean - The Artwork of Yes @ Salle Pleyel, Paris - May 20th, 2024",
+          "associated": [
+            "exhibit",
+            "roger-dean",
+            "yes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ronnie-wood",
+      "genre": "Rock and Roll",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2026/09/ronnie-wood-and-his-band-featuring.html",
+          "title": "Ronnie Wood and his Band featuring Imelda May @ L'Olympia, Paris - September 5th, 2026",
+          "associated": [
+            "imelda-may",
+            "ronnie-wood"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Americana",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html",
+          "title": "Ry Cooder (feat. the Hamiltones) @ L'Olympia, Paris - October 21st, 2018",
+          "associated": [
+            "ry-cooder",
+            "the-hamiltones"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Blues",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html",
+          "title": "Ry Cooder (feat. the Hamiltones) @ L'Olympia, Paris - October 21st, 2018",
+          "associated": [
+            "ry-cooder",
+            "the-hamiltones"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ry-cooder",
+      "genre": "Country",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html",
+          "title": "Ry Cooder (feat. the Hamiltones) @ L'Olympia, Paris - October 21st, 2018",
+          "associated": [
+            "ry-cooder",
+            "the-hamiltones"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "scary-goldings",
+      "genre": "Jazz",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html",
+          "title": "Scary Goldings feat. John Scofield, MonoNeon & Louis Cole @ Jazz à la Villette, Paris - September 4th, 2022",
+          "associated": [
+            "john-scofield",
+            "louis-cole",
+            "mononeon",
+            "scary-goldings"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "scary-goldings",
+      "genre": "Soul",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2022/09/scary-goldings-feat-john-scofield.html",
+          "title": "Scary Goldings feat. John Scofield, MonoNeon & Louis Cole @ Jazz à la Villette, Paris - September 4th, 2022",
+          "associated": [
+            "john-scofield",
+            "louis-cole",
+            "mononeon",
+            "scary-goldings"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "selwyn-birchwood",
+      "genre": "Blues Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "selwyn-birchwood",
+      "genre": "Chicago Blues",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "selwyn-birchwood",
+      "genre": "Soul",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2025/12/chicago-blues-festival-tour-feat-selwyn.html",
+          "title": "Chicago Blues Festival Tour feat. Selwyn Birchwood & Carly Harvey @ New Morning, Paris - December 2nd, 2025",
+          "associated": [
+            "carly-harvey",
+            "chicago-blues-festival",
+            "selwyn-birchwood"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sonny-landreth",
+      "genre": "Americana",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sonny-landreth",
+      "genre": "Roots Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sonny-landreth",
+      "genre": "Singer-Songwriter",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/07/john-hiatt-gones-feat-sonny-landreth.html",
+          "title": "John Hiatt & the Goners feat. Sonny Landreth @ Alhambra, Paris - July 4th, 2018",
+          "associated": [
+            "john-hiatt",
+            "sonny-landreth"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "southside-johnny",
+      "genre": "Blues",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "southside-johnny",
+      "genre": "Classic Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "southside-johnny",
+      "genre": "Heartland Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "genre": "Blues",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "genre": "Classic Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "genre": "R&B / Soul / Funk",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "southside-johnny-and-the-asbury-jukes",
+      "genre": "Soul",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/07/southside-johnny-la-cigale-paris-july.html",
+          "title": "Southside Johnny and The Asbury Jukes @ la Cigale, Paris - July 11th, 2024",
+          "associated": [
+            "southside-johnny",
+            "southside-johnny-and-the-asbury-jukes"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-hamiltones",
+      "genre": "Americana",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html",
+          "title": "Ry Cooder (feat. the Hamiltones) @ L'Olympia, Paris - October 21st, 2018",
+          "associated": [
+            "ry-cooder",
+            "the-hamiltones"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-hamiltones",
+      "genre": "Blues",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html",
+          "title": "Ry Cooder (feat. the Hamiltones) @ L'Olympia, Paris - October 21st, 2018",
+          "associated": [
+            "ry-cooder",
+            "the-hamiltones"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-hamiltones",
+      "genre": "Country",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2018/10/ry-cooder-feat-hamiltones-olympia-paris.html",
+          "title": "Ry Cooder (feat. the Hamiltones) @ L'Olympia, Paris - October 21st, 2018",
+          "associated": [
+            "ry-cooder",
+            "the-hamiltones"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Ambient",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Art Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Dream Pop",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Grunge",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Hard Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Heavy Metal",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Indie Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Punk Rock",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Shoegaze",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-smashing-pumpkins",
+      "genre": "Synth-Pop",
+      "blocked": false,
+      "evidence": [
+        {
+          "url": "https://www.electriceyerock.com/2024/06/the-smashing-pumpkins-accor-arena-paris.html",
+          "title": "The Smashing Pumpkins @ Accor Arena, Paris - June 16th, 2024",
+          "associated": [
+            "billy-corgan",
+            "the-smashing-pumpkins"
+          ]
+        }
+      ]
+    }
+  ],
+  "method": "Non-playlist article with multiple associated artists, title matches artist or alias by normalized whole phrase, published direct article genre absent from artist filter. Approximate title matching; not proof of principal subject."
+}
