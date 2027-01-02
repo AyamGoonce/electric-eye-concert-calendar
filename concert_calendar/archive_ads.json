@@ -1,9 +1,10 @@
 {
-  "enabled": false,
+  "enabled": true,
   "publisher_id": "ca-pub-1626857871792797",
   "slot_id": "9851413470",
-  "hosting_confirmed": false,
-  "consent_confirmed": false,
+  "hosting_confirmed": true,
+  "consent_confirmed": true,
   "manual_placements_confirmed": true,
-  "reviewed_artist_slugs": []
+  "reviewed_artist_slugs": [],
+  "automatic_eligibility": true
 }
