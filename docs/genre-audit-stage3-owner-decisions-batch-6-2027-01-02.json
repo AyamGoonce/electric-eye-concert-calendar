@@ -1,0 +1,47 @@
+{
+  "status": "owner_reviewed_pending_implementation",
+  "add": [
+    [
+      "Flea",
+      "Contemporary Jazz"
+    ],
+    [
+      "Tony Levin",
+      "Progressive Rock"
+    ],
+    [
+      "Tony Levin",
+      "Jazz Fusion"
+    ],
+    [
+      "Robert Fripp",
+      "Experimental Rock"
+    ],
+    [
+      "Rhonda Smith",
+      "Jazz Fusion"
+    ],
+    [
+      "Rhonda Smith",
+      "Jazz"
+    ],
+    [
+      "Rhonda Smith",
+      "Funk"
+    ]
+  ],
+  "drop": [
+    [
+      "Tony Levin",
+      "Art Rock"
+    ]
+  ],
+  "sources": {
+    "Rhonda Smith": [
+      "https://rhondasmith.com/bio",
+      "https://www.guitarworld.com/artists/bassists/rhonda-smith-on-playing-with-prince-and-jeff-beck",
+      "https://www.notreble.com/buzz/2020/06/26/bass-players-to-know-rhonda-smith/"
+    ]
+  },
+  "notes": "Ensure Jazz and Funk are present, idempotently; preserve existing genres. Validate identity and taxonomy."
+}
