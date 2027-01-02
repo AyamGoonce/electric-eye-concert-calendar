@@ -646,10 +646,10 @@
     var client=mount.dataset.eeAdClient, slot=mount.dataset.eeAdSlot;
     // Explicit consent-only test: initialize Google's published message without
     // creating ad units or pushing ad requests. Never on preview hosts.
-    var params=new URLSearchParams(location.search);
+    var params=typeof URLSearchParams === "function" ? new URLSearchParams(location.search) : null;
     if(location.protocol==="https:" && location.hostname==="archive.electriceyerock.com" &&
        location.pathname==="/artist/"+slug+"/" &&
-       params.get("fc")==="alwaysshow" && params.get("fctype")==="gdpr"){
+       params && params.get("fc")==="alwaysshow" && params.get("fctype")==="gdpr"){
       if(!document.querySelector("script[data-ee-consent-test]")){
         var cmp=document.createElement("script");
         cmp.async=true;
