@@ -1,0 +1,39 @@
+{
+  "status": "partial_not_for_ingestion",
+  "recommendAdd": [
+    [
+      "Flea",
+      "Contemporary Jazz",
+      "https://www.nonesuch.com/journal/flea-honora-no-1-new-jazz-album-around-world-2026-04-09"
+    ],
+    [
+      "Tony Levin",
+      "Progressive Rock",
+      "https://tonylevinmusic.com/about"
+    ],
+    [
+      "Tony Levin",
+      "Jazz Fusion",
+      "https://tonylevinmusic.com/about"
+    ],
+    [
+      "Robert Fripp",
+      "Experimental Rock",
+      "https://robertfripp.com/bio"
+    ]
+  ],
+  "recommendSkip": [
+    [
+      "Tony Levin",
+      "Art Rock"
+    ]
+  ],
+  "defer": [
+    [
+      "Rhonda Smith",
+      "Jazz Fusion",
+      "https://rhondasmith.com/bio"
+    ]
+  ],
+  "notes": "Career-level inferences for Levin and Fripp require final policy review. Flea directly supported by label and solo touring evidence. Remaining candidates not independently verified."
+}
