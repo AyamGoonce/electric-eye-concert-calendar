@@ -5,10 +5,10 @@ Indexed artists: **936**
 | Link | Verified/corroborated |
 |---|---:|
 | website | 660 |
-| facebook | 623 |
-| instagram | 577 |
-| appleMusic | 740 |
-| youtube | 530 |
+| facebook | 624 |
+| instagram | 579 |
+| appleMusic | 742 |
+| youtube | 532 |
 
 Artists with at least one link: **902**
 Corroborated MusicBrainz identities: **376**
@@ -24,7 +24,7 @@ Corroborated MusicBrainz identities: **376**
 
 ## Resolved artists
 
-**902** artists with at least one verified link; **373** with all five.
+**902** artists with at least one verified link; **374** with all five.
 Most complete profiles first; missing links are shown as —.
 
 | Artist | Links | Website | Facebook | Instagram | Apple Music | YouTube |
@@ -183,6 +183,7 @@ Most complete profiles first; missing links are shown as —.
 | [Immolation](https://archive.electriceyerock.com/artist/immolation/) | 5/5 | [Website](https://www.immolation.info/) | [Facebook](https://www.facebook.com/immolation) | [Instagram](https://www.instagram.com/immolation_band/) | [Apple Music](https://music.apple.com/artist/64874488?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCnffBSrbaT5QL2N8QCKr5Sg) |
 | [Infected Rain](https://archive.electriceyerock.com/artist/infected-rain/) | 5/5 | [Website](https://www.infectedrain.com) | [Facebook](https://www.facebook.com/infectedrain) | [Instagram](https://www.instagram.com/infectedrain_official/) | [Apple Music](https://music.apple.com/artist/428531024?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCvyodbvaI_lK41GnPd7BCrQ) |
 | [Iron Maiden](https://archive.electriceyerock.com/artist/iron-maiden/) | 5/5 | [Website](https://ironmaiden.com) | [Facebook](https://www.facebook.com/ironmaiden) | [Instagram](https://www.instagram.com/ironmaiden/) | [Apple Music](https://music.apple.com/artist/546381?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCaisXKBdNOYqGr2qOXCLchQ) |
+| [Israel Nash](https://archive.electriceyerock.com/artist/israel-nash/) | 5/5 | [Website](https://israelnash.com/) | [Facebook](https://www.facebook.com/israelnashmusic) | [Instagram](https://instagram.com/israelnash) | [Apple Music](https://music.apple.com/us/artist/israel-nash/686525900?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/@IsraelNashMusic) |
 | [James Taylor](https://archive.electriceyerock.com/artist/james-taylor/) | 5/5 | [Website](https://www.jamestaylor.com/) | [Facebook](https://www.facebook.com/JamesTaylor) | [Instagram](https://www.instagram.com/jamestaylor_com/) | [Apple Music](https://music.apple.com/artist/207815?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCrbbXRLgMFYYCHPpregTcyQ) |
 | [Jamiroquai](https://archive.electriceyerock.com/artist/jamiroquai/) | 5/5 | [Website](https://www.jamiroquai.com/) | [Facebook](https://www.facebook.com/JamiroquaiOfficial) | [Instagram](https://www.instagram.com/jamiroquaihq/) | [Apple Music](https://music.apple.com/artist/475902?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCd8wWXk6fSa8b8WaZbpWgvg) |
 | [Jason Isbell](https://archive.electriceyerock.com/artist/jason-isbell/) | 5/5 | [Website](https://www.jasonisbell.com) | [Facebook](https://www.facebook.com/jasonisbellmusic) | [Instagram](https://www.instagram.com/jasonisbell/) | [Apple Music](https://music.apple.com/artist/254571412?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UChB7ZYj3eOlFMB2fQQzTRgQ) |
@@ -455,6 +456,7 @@ Most complete profiles first; missing links are shown as —.
 | [Iggy Pop](https://archive.electriceyerock.com/artist/iggy-pop/) | 4/5 | [Website](https://iggypop.com/) | [Facebook](https://www.facebook.com/iggypop) | [Instagram](https://www.instagram.com/iggypopofficial/) | [Apple Music](https://music.apple.com/artist/13622?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Imelda May](https://archive.electriceyerock.com/artist/imelda-may/) | 4/5 | [Website](https://www.imeldamay.co.uk/) | [Facebook](https://www.facebook.com/ImeldaMayOfficial) | [Instagram](https://www.instagram.com/imeldaofficial) | [Apple Music](https://music.apple.com/artist/206456819?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [In Flames](https://archive.electriceyerock.com/artist/in-flames/) | 4/5 | [Website](https://www.inflames.com/) | [Facebook](https://www.facebook.com/inflames) | [Instagram](https://www.instagram.com/inflames/) | [Apple Music](https://music.apple.com/artist/15866128?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
+| [J. Robbins](https://archive.electriceyerock.com/artist/j-robbins/) | 4/5 | [Website](https://www.jrobbins.net/) | — | [Instagram](https://www.instagram.com/jrobbinsofficial/) | [Apple Music](https://music.apple.com/us/artist/j-robbins/146131587?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/@magpiecage211) |
 | [Jared James Nichols](https://archive.electriceyerock.com/artist/jared-james-nichols/) | 4/5 | [Website](https://www.reverbnation.com/jaredjamesnichols) | [Facebook](https://www.facebook.com/Jaredjamesnichols) | [Instagram](https://www.instagram.com/jaredjamesnichols/) | [Apple Music](https://music.apple.com/artist/534599711?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Jeff Beck](https://archive.electriceyerock.com/artist/jeff-beck/) | 4/5 | — | [Facebook](https://www.facebook.com/jeffbeck) | [Instagram](https://www.instagram.com/jeffbeckofficial/) | [Apple Music](https://music.apple.com/artist/476310?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCd5c-3Ff2IiBqSQaT8FHHRg) |
 | [Jello Biafra](https://archive.electriceyerock.com/artist/jello-biafra/) | 4/5 | — | [Facebook](https://www.facebook.com/jbiafra) | [Instagram](https://www.instagram.com/jello_biafra_gsm) | [Apple Music](https://music.apple.com/artist/4084391?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | [YouTube](https://www.youtube.com/channel/UCGUn4rXMmMSuqfNFi80Ty1Q) |
@@ -819,8 +821,6 @@ Most complete profiles first; missing links are shown as —.
 | [Humanist](https://archive.electriceyerock.com/artist/humanist/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1464943831?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [I Am Morbid](https://archive.electriceyerock.com/artist/i-am-morbid/) | 1/5 | — | — | — | [Apple Music](https://music.apple.com/artist/1532401153?at=1010lScn&app=music&ct=ee-artist-index&ls=1) | — |
 | [Iggor Cavalera](https://archive.electriceyerock.com/artist/iggor-cavalera/) | 1/5 | — | — | [Instagram](https://www.instagram.com/iggor_cavalera) | — | — |
-| [Israel Nash](https://archive.electriceyerock.com/artist/israel-nash/) | 1/5 | [Website](https://israelnash.com/) | — | — | — | — |
-| [J. Robbins](https://archive.electriceyerock.com/artist/j-robbins/) | 1/5 | [Website](https://www.jrobbins.net/) | — | — | — | — |
 | [Jack Art](https://archive.electriceyerock.com/artist/jack-art/) | 1/5 | [Website](https://jackartmusic.com/) | — | — | — | — |
 | [James and the Cold Gun](https://archive.electriceyerock.com/artist/james-and-the-cold-gun/) | 1/5 | [Website](https://jamesandthecoldgun.bandcamp.com/) | — | — | — | — |
 | [Jamie Saft "New Zion Trio"](https://archive.electriceyerock.com/artist/jamie-saft-new-zion-trio/) | 1/5 | [Website](https://newziontrio.bandcamp.com/) | — | — | — | — |
@@ -1156,8 +1156,7 @@ Most complete profiles first; missing links are shown as —.
 | Iggy Pop | youtube |  |  |
 | Imelda May | youtube |  |  |
 | In Flames | youtube |  |  |
-| Israel Nash | facebook, instagram, appleMusic, youtube |  |  |
-| J. Robbins | facebook, instagram, appleMusic, youtube |  |  |
+| J. Robbins | facebook |  |  |
 | Jack Art | facebook, instagram, appleMusic, youtube |  |  |
 | Jack Douglas | website, facebook, instagram, appleMusic, youtube |  |  |
 | James and the Cold Gun | facebook, instagram, appleMusic, youtube |  |  |

@@ -21955,6 +21955,46 @@
           "source": "Editorial review",
           "url": "https://israelnash.com/",
           "verifiedOn": "2027-01-01"
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/us/artist/israel-nash/686525900",
+          "source": "Verified official website structured profiles",
+          "evidence": [
+            "https://israelnash.com/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "verifiedOn": "2027-01-02",
+          "confidence": "corroborated"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/israelnashmusic",
+          "source": "Verified official website structured profiles",
+          "evidence": [
+            "https://israelnash.com/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "verifiedOn": "2027-01-02",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://instagram.com/israelnash",
+          "source": "Verified official website structured profiles",
+          "evidence": [
+            "https://israelnash.com/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "verifiedOn": "2027-01-02",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@IsraelNashMusic",
+          "source": "Verified official website structured profiles",
+          "evidence": [
+            "https://israelnash.com/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "verifiedOn": "2027-01-02",
+          "confidence": "corroborated"
         }
       },
       "name": "Israel Nash"
@@ -21976,6 +22016,36 @@
           "source": "Editorial review",
           "url": "https://www.jrobbins.net/",
           "verifiedOn": "2027-01-01"
+        },
+        "appleMusic": {
+          "url": "https://music.apple.com/us/artist/j-robbins/146131587",
+          "source": "Verified official website structured profiles",
+          "evidence": [
+            "https://www.jrobbins.net/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "verifiedOn": "2027-01-02",
+          "confidence": "corroborated"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/jrobbinsofficial/",
+          "source": "Verified official website structured profiles",
+          "evidence": [
+            "https://www.jrobbins.net/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "verifiedOn": "2027-01-02",
+          "confidence": "corroborated"
+        },
+        "youtube": {
+          "url": "https://www.youtube.com/@magpiecage211",
+          "source": "Verified official website structured profiles",
+          "evidence": [
+            "https://www.jrobbins.net/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "verifiedOn": "2027-01-02",
+          "confidence": "corroborated"
         }
       },
       "name": "J. Robbins"
