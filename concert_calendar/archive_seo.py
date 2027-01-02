@@ -164,7 +164,8 @@ def ads_attributes(config, slug, artist, direct):
     """Fail closed: only manually reviewed, well-covered artist routes."""
     if (config.get("enabled") is not True or config.get("hosting_confirmed") is not True or
         config.get("consent_confirmed") is not True or config.get("manual_placements_confirmed") is not True or
-        not isinstance(config.get("reviewed_artist_slugs"), list) or slug not in config["reviewed_artist_slugs"] or
+        (config.get("automatic_eligibility") is not True and
+         (not isinstance(config.get("reviewed_artist_slugs"), list) or slug not in config["reviewed_artist_slugs"])) or
         (artist.get("identity") or {}).get("hideFromArtistIndex") or len(direct) < 3 or
         sum(a.get("y") == "concert_review" for a in direct) < 1):
         return ""
