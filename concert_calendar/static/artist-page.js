@@ -734,6 +734,42 @@
     } catch (_) { /* Fail closed if consent initialization fails. */ }
   }
 
+  // Fit only the name, not the independently sized profile links.
+  function fitArtistTitle(copy, title, name) {
+    var frame = 0;
+    function fit() {
+      frame = 0;
+      name.style.fontSize = "";
+      var style = getComputedStyle(name);
+      var size = parseFloat(style.fontSize);
+      var width = name.clientWidth;
+      if (!width || !size) return;
+      var probe = document.createElement("span");
+      probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;pointer-events:none";
+      name.append(probe);
+      var longest = 0;
+      name.firstChild.textContent.split(/\s+/).forEach(function(word) {
+        probe.textContent = word;
+        longest = Math.max(longest, probe.getBoundingClientRect().width);
+      });
+      probe.remove();
+      if (longest > width) name.style.fontSize = Math.floor(size * Math.max(1, width - 2) / longest * 10) / 10 + "px";
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(fit);
+    }
+    if (typeof ResizeObserver === "function") {
+      var lastWidth = -1;
+      new ResizeObserver(function(entries) {
+        var width = entries[0].contentRect.width;
+        if (width !== lastWidth) { lastWidth = width; schedule(); }
+      }).observe(copy);
+    }
+    window.addEventListener("resize", schedule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+    fit();
+  }
+
   function render() {
     var mount = document.getElementById("ee-artist-results");
     var index = window.ElectricEyeContentIndex;
@@ -799,7 +835,8 @@
     copy.className = "ee-hero-copy";
     var home = text(copy, "a", "Electric Eye", "ee-page-kicker ee-home-link");
     home.href = "https://www.electriceyerock.com/p/welcome-to-electric-eye.html";
-    var title = text(copy, "h1", displayArtistName(artist, artistName), "ee-artist-title");
+    var title = text(copy, "h1", "", "ee-artist-title");
+    var name = text(title, "span", displayArtistName(artist, artistName), "ee-artist-name");
     renderExternalLinks(title, artist, slug, index);
     renderArtistGenres(copy, artist, artistName, genreData);
     if (articleIds.length) {
@@ -810,6 +847,7 @@
     header.append(copy);
     renderArtistHero(header, heroArticles(index, artist, artistName));
     mount.append(header);
+    fitArtistTitle(copy, title, name);
 
     var sectionNav = document.createElement("nav");
     sectionNav.className = "ee-section-nav";

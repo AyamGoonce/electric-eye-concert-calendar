@@ -68,3 +68,7 @@
 .ee-static-links a{color:var(--ee-ink);text-underline-offset:3px}
 .ee-static-links a:hover{color:var(--ee-red)}
 .ee-archive-ad{margin:20px auto;max-width:970px;width:100%;text-align:center;overflow:hidden}
+
+/* Keep artist words intact; fit the name independently of profile icons. */
+.ee-hero .ee-artist-title{width:100%;min-width:0;overflow-wrap:normal;word-break:normal}
+.ee-hero .ee-artist-name{display:block;width:100%;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
