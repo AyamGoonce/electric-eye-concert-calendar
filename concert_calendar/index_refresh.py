@@ -36,7 +36,9 @@ POINTERS = {
 # The two shared artist-page presentation assets are owned by this index as
 # well as the full calendar publisher. Include them in candidates, verification,
 # promotion, the exact-path allowlist, and rollback snapshots.
-ARTIST_PAGE_ASSETS = ("artist-page.js", "artist-page.css", "genre-page.js")
+ARTIST_PAGE_ASSETS = ("artist-page.js", "artist-page.css", "genre-page.js",
+                      "archive-index.js", "archive-index.css",
+                      "venue-sidebar.js", "venue-sidebar.css")
 EXPORTS = ("electric-eye-artist-lookup.js", "artist-index.json", "artist-index.csv",
            "artist-article-associations.csv", *ARTIST_PAGE_ASSETS)
 ROUTES = ("artist", "genre")
