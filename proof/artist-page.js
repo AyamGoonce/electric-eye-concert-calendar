@@ -663,10 +663,12 @@
     if (!/^ca-pub-\d{16}$/.test(client || "") || !/^\d{6,16}$/.test(slot || "") ||
         location.protocol !== "https:" || location.hostname !== "archive.electriceyerock.com" ||
         location.pathname !== "/artist/"+slug+"/" || location.search ||
-        mount.dataset.archiveAdRequested || typeof window.__tcfapi !== "function") return;
-    mount.dataset.archiveAdRequested="1";
+        mount.dataset.archiveAdRequested) return;
+    if(typeof document === "undefined" && typeof window.__tcfapi !== "function") return;
     var placed=false;
-    try {
+    function subscribe(){
+      if(typeof window.__tcfapi !== "function") return false;
+      mount.dataset.archiveAdRequested="1";
       window.__tcfapi("addEventListener",2,function(data,success){
         if(!success || !data || placed ||
            !(data.gdprApplies===false || data.eventStatus==="tcloaded" || data.eventStatus==="useractioncomplete")) return;
@@ -676,37 +678,46 @@
           var h=section.querySelector("h2");
           return h && Object.keys(headings).some(function(k){return headings[k]===h.textContent;});
         });
-        if(!editorial.length) return;
-        var block=document.createElement("div");
-        block.className="ee-archive-ad";
-        block.setAttribute("aria-label","Advertisement");
-        var unit=document.createElement("ins");
-        unit.className="adsbygoogle";
-        unit.style.display="block";
-        unit.setAttribute("data-ad-client",client);
-        unit.setAttribute("data-ad-slot",slot);
-        unit.setAttribute("data-ad-format","auto");
-        unit.setAttribute("data-full-width-responsive","true");
-        block.append(unit);
-        var next=editorial[0].nextElementSibling;
-        if(next) mount.insertBefore(block,next);
-        else mount.append(block);
-        try {
-          // Google handles consent and ad eligibility; no tracking values are
-          // synthesized or consent preferences overridden by our renderer.
-          if(!document.querySelector('script[data-ee-archive-ads]')){
-            var script=document.createElement("script");
-            script.async=true;
-            script.crossOrigin="anonymous";
-            script.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+client;
-            script.setAttribute("data-ee-archive-ads","1");
-            script.onerror=function(){block.remove();};
-            document.head.append(script);
-          }
-          (window.adsbygoogle=window.adsbygoogle||[]).push({});
-        } catch (_) {block.remove();}
+        for(var i=1;i<editorial.length && i<=5;i+=2){
+          var block=document.createElement("div");
+          block.className="ee-archive-ad";
+          block.setAttribute("aria-label","Advertisement");
+          block.style.cssText="margin:24px auto;text-align:center;max-width:728px;width:100%";
+          var unit=document.createElement("ins");
+          unit.className="adsbygoogle";
+          unit.style.cssText="display:block;width:100%;height:"+(window.innerWidth<768?"50":"90")+"px";
+          unit.setAttribute("data-ad-client",client);
+          unit.setAttribute("data-ad-slot",slot);
+          block.append(unit);
+          mount.insertBefore(block,editorial[i]);
+          try {(window.adsbygoogle=window.adsbygoogle||[]).push({});}
+          catch (_) {block.remove();}
+        }
       });
-    } catch (_) { /* Missing or failing CMP is an ad opt-out, not a page error. */ }
+      return true;
+    }
+    try {
+      if(typeof document==="undefined"){subscribe();return;}
+      if(!document.querySelector("script[data-ee-archive-ads]")){
+        var script=document.createElement("script");
+        script.async=true;
+        script.crossOrigin="anonymous";
+        script.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+client;
+        script.setAttribute("data-ee-archive-ads","1");
+        document.head.append(script);
+      }
+      var privacy=document.createElement("button");
+      privacy.type="button";
+      privacy.textContent="Privacy and cookie settings";
+      privacy.addEventListener("click",function(){
+        if(window.googlefc && typeof window.googlefc.showRevocationMessage==="function") window.googlefc.showRevocationMessage();
+      });
+      mount.append(privacy);
+      if(!subscribe()){
+        var attempts=0;
+        var timer=setInterval(function(){try{if(subscribe() || ++attempts>=120)clearInterval(timer);}catch(_){clearInterval(timer);}},500);
+      }
+    } catch (_) { /* Fail closed if consent initialization fails. */ }
   }
 
   function render() {
