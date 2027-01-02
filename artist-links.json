@@ -323,6 +323,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "078a9376-3c04-4280-b7d7-b20e158f345d",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "A Perfect Circle",
       "resolution": "corroborated",
       "wikidata": "Q300519"
@@ -720,6 +724,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "5e13f1c0-6648-430d-92e8-6435119b0036",
       "name": "Aborted",
       "resolution": "corroborated",
       "wikidata": "Q323036"
@@ -1032,6 +1037,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "33d700ce-064f-44f6-ab9e-60f9eed0fca1",
+      "musicbrainzConflicts": [
+        "facebook"
+      ],
       "name": "Ace Frehley",
       "resolution": "corroborated",
       "wikidata": "Q319610"
@@ -1173,6 +1182,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "73c3f499-60e2-44e1-81dd-7fe2191461fa",
       "name": "Adrian Belew",
       "resolution": "not_found"
     },
@@ -1272,6 +1282,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "49a1b8a1-e60a-432d-b224-d510117fa340",
       "name": "Afterdrive",
       "resolution": "not_found"
     },
@@ -1480,6 +1491,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "69737ebe-836c-40dc-a938-7e85688426ff",
       "name": "Alain Souchon",
       "resolution": "corroborated",
       "wikidata": "Q53453"
@@ -1604,6 +1616,7 @@
           "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "ee58c59f-8e7f-4430-b8ca-236c4d3745ae",
       "name": "Alice Cooper",
       "resolution": "corroborated",
       "wikidata": "Q332032"
@@ -1751,6 +1764,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "d3112057-2475-4eb7-8853-503204761d15",
       "name": "Alien Weaponry",
       "resolution": "corroborated",
       "wikidata": "Q24914793"
@@ -1828,6 +1842,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "64d17f5b-c657-417c-a903-daf3c7897146",
       "name": "Allan Védé",
       "resolution": "not_found"
     },
@@ -1880,6 +1895,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "ec21cced-2d22-4883-9ee3-f642e6e52f58",
       "name": "Allen Toussaint",
       "resolution": "corroborated",
       "wikidata": "Q963044"
@@ -2133,6 +2149,28 @@
           "url": "https://music.apple.com/artist/279545359",
           "verifiedOn": "2027-01-01"
         },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/2d3f545f-f56d-47cf-93c6-956c4fea6b39",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/Ambrose-Akinmusire-348707861824053",
+          "verifiedOn": "2027-01-02"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/2d3f545f-f56d-47cf-93c6-956c4fea6b39",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/ambroseire/",
+          "verifiedOn": "2027-01-02"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -2143,6 +2181,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "2d3f545f-f56d-47cf-93c6-956c4fea6b39",
       "name": "Ambrose Akinmusire"
     },
     "amy-macdonald": {
@@ -2159,6 +2198,17 @@
       "checkedOn": "2027-01-01",
       "conflicts": [],
       "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/6aa40207-fec8-43a7-991d-b872a42def05",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/259959460",
+          "verifiedOn": "2027-01-02"
+        },
         "facebook": {
           "confidence": "verified",
           "evidence": [
@@ -2216,6 +2266,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "6aa40207-fec8-43a7-991d-b872a42def05",
       "name": "Amy MacDonald",
       "resolution": "corroborated",
       "wikidata": "Q15902"
@@ -2266,6 +2317,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "e6ea52d9-cdc0-475c-b029-0d13dc0f64d6",
       "name": "Ancient",
       "resolution": "not_found"
     },
@@ -2341,6 +2393,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "9c1ff574-2ae4-4fea-881f-83293d0d5881",
       "name": "... And You Will Know Us By The Trail Of Dead",
       "resolution": "not_found"
     },
@@ -2636,6 +2689,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "c5f8c1d7-9823-4b1a-bdfc-2995f847600b",
       "name": "Angelmaker",
       "resolution": "not_found"
     },
@@ -2795,6 +2849,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "4e4e3da2-7917-47fe-9da5-55128a71685c",
       "name": "Anne Sila",
       "resolution": "corroborated",
       "wikidata": "Q23816459"
@@ -3444,6 +3499,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "5882e375-503f-4bd2-89b1-967e0bfcb199",
       "name": "Ariel Pink",
       "resolution": "corroborated",
       "wikidata": "Q659238"
@@ -3535,6 +3591,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "380429da-3827-43fd-9e67-558e4c6a91bf",
+      "musicbrainzConflicts": [
+        "facebook"
+      ],
       "name": "Asgeir",
       "resolution": "corroborated",
       "wikidata": "Q8077002"
@@ -4132,6 +4192,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "3cfa1f83-4ef9-42d8-8ad9-0377a2c8fcbb",
       "name": "Aura Noir",
       "resolution": "not_found"
     },
@@ -4309,6 +4370,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "2334787c-a3d6-4dd2-a9ef-9c02b35e7485",
       "name": "Axelle Red"
     },
     "axl-rose": {
@@ -5008,6 +5070,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "309c62ba-7a22-4277-9f67-4a162526d18a",
+      "musicbrainzConflicts": [
+        "facebook"
+      ],
       "name": "Beck"
     },
     "begonia": {
@@ -5118,6 +5184,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "78ead170-8e4f-4496-96c6-9814b095e7d9",
       "name": "Begonia"
     },
     "behemoth": {
@@ -5256,6 +5323,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "93942b87-215a-4626-b5ec-bf129d9fa2f6",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "Bénabar"
     },
     "bernard-allison": {
@@ -5400,6 +5471,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "1870fb43-50f1-4660-a879-bb596d1519b6",
       "name": "Between The Buried And Me"
     },
     "biffy-clyro": {
@@ -5472,6 +5544,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "892500b7-09a6-4049-ba92-2d192dd70563",
       "name": "Biffy Clyro"
     },
     "bikini-kill": {
@@ -5958,6 +6031,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "cfba3eea-7dd3-4032-9399-d201747f54a9",
       "name": "Black Bomb A"
     },
     "black-flag": {
@@ -6248,6 +6322,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "1801bd47-46ae-49ff-bfcd-6e01b562d880",
       "name": "Black Stone Cherry"
     },
     "black-veil-brides": {
@@ -6324,6 +6399,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "33319aed-9bd7-4cd1-903c-716845c1b7cd",
       "name": "Black Veil Brides"
     },
     "blackberry-smoke": {
@@ -6511,6 +6587,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "4a2c8d5f-5830-4196-ba48-0603067014db",
       "name": "Block of Flats"
     },
     "blood-ceremony": {
@@ -6629,6 +6706,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "4e478f4f-a1e5-4ac9-84a3-f58f5c6454ab",
       "name": "Bloodywood"
     },
     "blot": {
@@ -6873,6 +6951,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "bf659d74-0b61-488c-8a7d-594f43bed9e0",
       "name": "Bo Diddley"
     },
     "bob-dylan": {
@@ -7070,6 +7149,17 @@
           "url": "https://music.apple.com/us/artist/bones/1300793014",
           "verifiedOn": "2027-01-01"
         },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e3f7631b-e50b-4923-9049-2fa84dfcaf71",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/TeamSESH",
+          "verifiedOn": "2027-01-02"
+        },
         "instagram": {
           "confidence": "verified",
           "evidence": [
@@ -7084,8 +7174,20 @@
           "source": "Editorial review",
           "url": "https://www.instagram.com/teamseshbones/",
           "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/e3f7631b-e50b-4923-9049-2fa84dfcaf71",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCmOVEae8Tl7XmdjdxLbJHkw",
+          "verifiedOn": "2027-01-02"
         }
       },
+      "musicbrainz": "e3f7631b-e50b-4923-9049-2fa84dfcaf71",
       "name": "Bones"
     },
     "bones-owens": {
@@ -7223,6 +7325,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "bcb95908-5c6e-453a-97fc-d69003d250ff",
       "name": "Bowling For Soup"
     },
     "brandi-carlile": {
@@ -7470,6 +7573,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "074e3847-f67f-49f9-81f1-8c8cea147e8e",
       "name": "Bring Me The Horizon"
     },
     "brooklyn-funk-essentials": {
@@ -7985,6 +8089,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "95c4e9ef-291b-4f94-8bc9-2b00e76eacb0",
       "name": "Bury Tomorrow"
     },
     "bywater-call": {
@@ -8587,6 +8692,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "1ac52cc7-7e2e-439f-9e15-4f71b416e288",
       "name": "Carissa Johnson"
     },
     "carly-harvey": {
@@ -8608,6 +8714,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "170931e8-bd5f-4b0c-a11a-76bc3a3057b8",
       "name": "Carly Harvey"
     },
     "carnifex": {
@@ -9067,8 +9174,31 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/555106",
           "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a4ed036b-5f18-439c-b1e1-96d205bab255",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/chicorganization",
+          "verifiedOn": "2027-01-02"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a4ed036b-5f18-439c-b1e1-96d205bab255",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCl8SEpoDrxkD_Ld1teSat6A",
+          "verifiedOn": "2027-01-02"
         }
       },
+      "musicbrainz": "a4ed036b-5f18-439c-b1e1-96d205bab255",
       "name": "Chic"
     },
     "chicago-blues-festival": {
@@ -9143,6 +9273,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "f57e14e4-b030-467c-b202-539453f504ec",
       "name": "Children of Bodom"
     },
     "chloe-foy": {
@@ -9339,6 +9470,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "7f07d065-f0ba-4bac-8aed-9091eca8acea",
       "name": "Cinder Well"
     },
     "cindy-blackman-santana": {
@@ -9410,6 +9542,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "64c02ec0-1101-4099-a019-7a05a33f9351",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "Cindy Blackman Santana"
     },
     "cinematic-orchestra": {
@@ -9623,8 +9759,20 @@
           "source": "Editorial review",
           "url": "https://music.apple.com/artist/272692053",
           "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/dc5dc215-bb90-4579-a13a-3a564b265546",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UC0bvbKK1FVSNXsNEP_TTudw",
+          "verifiedOn": "2027-01-02"
         }
       },
+      "musicbrainz": "dc5dc215-bb90-4579-a13a-3a564b265546",
       "name": "Clint Eastwood"
     },
     "clipping": {
@@ -9702,6 +9850,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "84ca8fa4-7cca-4948-a90a-cb44db29853d",
       "name": ".clipping"
     },
     "clive-carroll": {
@@ -9955,6 +10104,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "ae1b47d5-5128-431c-9d30-e08fd90e0767",
       "name": "Coheed and Cambria"
     },
     "colin-lynch": {
@@ -10082,6 +10232,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "6b6da5b9-5620-4127-b90e-465be8d9b82a",
       "name": "Conquer Divide"
     },
     "coroner": {
@@ -10328,6 +10479,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "04fc15f9-2555-4699-9215-2ee6c84a2346",
       "name": "Crowbar"
     },
     "crowded-house": {
@@ -10538,6 +10690,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "436014b8-0a99-46e0-99d4-ac88d1c9fe49",
       "name": "Cuckoolander"
     },
     "cymande": {
@@ -10744,6 +10897,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "2d538c3c-afd9-44bc-a996-2fe77feebc65",
       "name": "D.K. Harrell"
     },
     "danko-jones": {
@@ -10879,6 +11033,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "5b24fbab-c58f-4c37-a59d-ab232e2d98c4",
       "name": "Danny Elfman"
     },
     "dark-funeral": {
@@ -11376,6 +11531,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "8b26558a-1073-45cf-b9a2-233703654ffb",
       "name": "David Coverdale"
     },
     "david-duchovny": {
@@ -11504,6 +11660,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "1dce970e-34bc-48b2-ab51-48d87544a4c2",
       "name": "David Gilmour"
     },
     "david-vincent": {
@@ -11613,6 +11770,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "a8ebde98-7e91-46c7-992c-90039ba42017",
       "name": "De La Soul"
     },
     "dead-can-dance": {
@@ -11680,6 +11838,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "ccda046a-2674-4f7d-97e6-f23d6c156432",
       "name": "Dead Can Dance"
     },
     "deafheaven": {
@@ -11813,6 +11972,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "bfef61c6-53c0-4a12-9a42-1411111e7402",
       "name": "Decapitated"
     },
     "deep-purple": {
@@ -12278,6 +12438,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "3b0e8f01-3fd9-4104-9532-1e4b526ce562",
       "name": "Delain"
     },
     "delicate-steve": {
@@ -12487,6 +12648,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "8538e728-ca0b-4321-b7e5-cff6565dd4c0",
       "name": "Depeche Mode"
     },
     "despised-icon": {
@@ -12669,6 +12831,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "4ce45a50-03c8-4bec-9b91-531cc7bd5e95",
       "name": "Devangelic"
     },
     "devin-townsend": {
@@ -12975,6 +13138,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "7e07ffb5-c0f6-4891-a74d-a5e12a247785",
       "name": "Die Antwoord"
     },
     "dimmu-borgir": {
@@ -13213,6 +13377,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "5dc7897b-c10c-4009-ab93-e7f2c8a76c21",
       "name": "Disembodied Tyrant"
     },
     "ditz": {
@@ -13359,6 +13524,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "084e06f5-3c82-4b71-bd94-dd69e7bd515e",
+      "musicbrainzConflicts": [
+        "instagram"
+      ],
       "name": "DJ Premier"
     },
     "dog-eat-dog": {
@@ -13474,6 +13643,11 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "1d543e07-d0d2-4834-a8db-d65c50c2a856",
+      "musicbrainzConflicts": [
+        "youtube",
+        "instagram"
+      ],
       "name": "Dolly Parton"
     },
     "dopelord": {
@@ -14646,6 +14820,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "2a66baa5-9832-4fbc-8365-c9f607a89e47",
       "name": "Eddie Van Halen"
     },
     "edge-of-paradise": {
@@ -14983,6 +15158,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "cf075492-d880-4afc-b87b-d6b03e33dacc",
       "name": "Electric Callboy"
     },
     "electric-jaguar-baby": {
@@ -15198,6 +15374,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "8cda32b5-1447-4ded-8a0e-f1cf8e6b3480",
       "name": "Élodie Frégé"
     },
     "elton-john": {
@@ -15265,6 +15442,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
       "name": "Elton John"
     },
     "eluveitie": {
@@ -15568,6 +15746,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "7575e3b8-ba04-4acc-a895-9cc528f86525",
       "name": "Em Beihold"
     },
     "enhancer": {
@@ -15659,8 +15838,23 @@
           "source": "Editorial review",
           "url": "https://www.instagram.com/maestro_ennio_morricone",
           "verifiedOn": "2027-01-01"
+        },
+        "website": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/a16e47f5-aa54-47fe-87e4-bb8af91a9fdd",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.enniomorricone.org/",
+          "verifiedOn": "2027-01-02"
         }
       },
+      "musicbrainz": "a16e47f5-aa54-47fe-87e4-bb8af91a9fdd",
+      "musicbrainzConflicts": [
+        "facebook"
+      ],
       "name": "Ennio Morricone"
     },
     "epica": {
@@ -15929,6 +16123,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "5c43a607-064d-4e03-ad53-b54a2543de58",
       "name": "Erica Manzoli"
     },
     "ethel-cain": {
@@ -16171,6 +16366,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "7c4905d1-ba4f-4d73-886f-0df3b0831dc3",
       "name": "Euros Childs"
     },
     "evan-honer": {
@@ -16206,6 +16402,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "12d9fb76-726d-4abe-9e7a-09b57905df0f",
       "name": "Evan Honer"
     },
     "ewan-currie": {
@@ -16227,6 +16424,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "7d331b59-a3b8-4724-b310-ffc5f8391844",
       "name": "Ewan Currie"
     },
     "ex-deo": {
@@ -16296,6 +16494,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "af575064-0f47-42d3-abb5-6d07ae292e55",
       "name": "Ex Deo"
     },
     "ex-hex": {
@@ -16702,6 +16901,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "a9ae7a19-be18-4737-8eb1-af560eb177de",
       "name": "Field Music"
     },
     "finn-forster": {
@@ -16820,6 +17020,17 @@
         "website": "https://fishmusic.scot/"
       },
       "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/7c687bbb-ba1a-496d-919a-f322530739e4",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://music.apple.com/artist/2009973",
+          "verifiedOn": "2027-01-02"
+        },
         "facebook": {
           "confidence": "verified",
           "evidence": [
@@ -16872,6 +17083,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "7c687bbb-ba1a-496d-919a-f322530739e4",
       "name": "Fish"
     },
     "fishbone": {
@@ -17033,6 +17245,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "3e3baa65-814f-4849-9f82-8f4263b40ce8",
       "name": "Fixation"
     },
     "flamin-groovies": {
@@ -17484,6 +17697,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "6a65d878-fcd0-42cf-aff9-ca1d636a8bcc",
       "name": "Foals"
     },
     "foggy-bottom": {
@@ -17938,6 +18152,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "d5a66bb2-c0ef-48cc-abfd-6debde3b0088",
       "name": "Fox Lake"
     },
     "francesco-turrisi": {
@@ -18009,6 +18224,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "9476ee3c-ede2-46e8-ae24-ce2db54b5df3",
       "name": "Francis Cabrel"
     },
     "francis-rossi-hannah-rickard": {
@@ -18335,6 +18551,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "13b7e66c-854f-4928-a578-103d76bbe0a6",
       "name": "Galactic Empire"
     },
     "gang-of-four": {
@@ -18401,6 +18618,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "d8661c02-f423-4d72-8044-40ff05daf7a1",
       "name": "Gang of Four"
     },
     "gans": {
@@ -18638,6 +18856,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "95f73773-2adc-47e5-ad7c-25870250cc6f",
       "name": "Gauvain Sers"
     },
     "generation-sex": {
@@ -18833,6 +19052,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "42a8f507-8412-4611-854f-926571049fa0",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "George Harrison"
     },
     "george-thorogood-the-destroyers": {
@@ -18894,6 +19117,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "bc01f01c-a401-40d8-9472-b377ac33af05",
       "name": "George Thorogood & The Destroyers"
     },
     "ghost": {
@@ -19072,6 +19296,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "ebe18ea1-9fcf-426e-9c54-10eecc207a66",
       "name": "Girlschool"
     },
     "glenn-hughes": {
@@ -19154,6 +19379,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "78692212-af57-402a-a291-3938ca356500",
       "name": "Glenn Hughes"
     },
     "gnome": {
@@ -19228,6 +19454,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "f1bf4869-ade1-411c-b072-165c01129edb",
       "name": "Gnome"
     },
     "godsleep": {
@@ -19426,6 +19653,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "a1d69fd9-0096-4a60-b277-de34e5a77fca",
       "name": "Gorgoroth"
     },
     "gov-t-mule": {
@@ -19925,24 +20153,6 @@
       },
       "name": "H.E.A.T."
     },
-    "hafid-djemai": {
-      "anchors": {},
-      "links": {
-        "youtube": {
-          "confidence": "verified",
-          "evidence": [
-            "https://www.electriceyerock.com/2026/12/dendana-babour-sauvage-paris-december.html",
-            "https://www.youtube.com/watch?v=B3rXUx6GKk4",
-            "https://www.youtube.com/watch?v=zP1dYhaEp3E",
-            "https://shotgun.live/fr/events/hafid-djemai-23-01-26"
-          ],
-          "source": "Editorial review",
-          "url": "https://www.youtube.com/@hafiddjemai9943",
-          "verifiedOn": "2027-01-01"
-        }
-      },
-      "name": "Hafid Djemaï"
-    },
     "haken": {
       "anchors": {
         "apple": "363702196"
@@ -20170,6 +20380,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "4461f64f-f521-46cc-8f2b-4cf172963117",
       "name": "Hana Lili"
     },
     "hannah-ashcroft": {
@@ -20370,6 +20581,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "dfbfe956-7719-4cd6-b4db-b9c22657c925",
       "name": "Heathen"
     },
     "heather-nova": {
@@ -20503,6 +20715,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "d044577e-aa22-43b7-ab29-cabee5f6643c",
       "name": "Heaven Shall Burn"
     },
     "heavy-pettin": {
@@ -20675,8 +20888,20 @@
           "source": "Editorial review",
           "url": "https://www.herbiehancock.com/",
           "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/27613b78-1b9d-4ec3-9db5-fa0743465fdd",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/user/hancockmusic",
+          "verifiedOn": "2027-01-02"
         }
       },
+      "musicbrainz": "27613b78-1b9d-4ec3-9db5-fa0743465fdd",
       "name": "Herbie Hancock"
     },
     "hermano": {
@@ -20855,6 +21080,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "720249d5-62c5-4679-8ead-dcda3329d6e7",
       "name": "High On Fire"
     },
     "hilight-tribe": {
@@ -21105,6 +21331,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "a85ef641-ea2b-49f6-8e3b-2f0455797ecc",
       "name": "Howling Giant"
     },
     "hozier": {
@@ -21472,6 +21699,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "d8f0f6ac-a0a7-47bd-9786-f9106d7bdd11",
       "name": "Ice Nine Kills"
     },
     "iggor-cavalera": {
@@ -21567,6 +21795,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "f37b3f31-b1f8-4b88-8cb5-b34f709b17d7",
       "name": "Iggy Pop"
     },
     "imelda-may": {
@@ -21943,6 +22172,36 @@
         "website": "https://israelnash.com/"
       },
       "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://israelnash.com/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "source": "Verified official website structured profiles",
+          "url": "https://music.apple.com/us/artist/israel-nash/686525900",
+          "verifiedOn": "2027-01-02"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://israelnash.com/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "source": "Verified official website structured profiles",
+          "url": "https://www.facebook.com/israelnashmusic",
+          "verifiedOn": "2027-01-02"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://israelnash.com/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "source": "Verified official website structured profiles",
+          "url": "https://instagram.com/israelnash",
+          "verifiedOn": "2027-01-02"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -21956,45 +22215,15 @@
           "url": "https://israelnash.com/",
           "verifiedOn": "2027-01-01"
         },
-        "appleMusic": {
-          "url": "https://music.apple.com/us/artist/israel-nash/686525900",
-          "source": "Verified official website structured profiles",
-          "evidence": [
-            "https://israelnash.com/",
-            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
-          ],
-          "verifiedOn": "2027-01-02",
-          "confidence": "corroborated"
-        },
-        "facebook": {
-          "url": "https://www.facebook.com/israelnashmusic",
-          "source": "Verified official website structured profiles",
-          "evidence": [
-            "https://israelnash.com/",
-            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
-          ],
-          "verifiedOn": "2027-01-02",
-          "confidence": "corroborated"
-        },
-        "instagram": {
-          "url": "https://instagram.com/israelnash",
-          "source": "Verified official website structured profiles",
-          "evidence": [
-            "https://israelnash.com/",
-            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
-          ],
-          "verifiedOn": "2027-01-02",
-          "confidence": "corroborated"
-        },
         "youtube": {
-          "url": "https://www.youtube.com/@IsraelNashMusic",
-          "source": "Verified official website structured profiles",
+          "confidence": "corroborated",
           "evidence": [
             "https://israelnash.com/",
             "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
           ],
-          "verifiedOn": "2027-01-02",
-          "confidence": "corroborated"
+          "source": "Verified official website structured profiles",
+          "url": "https://www.youtube.com/@IsraelNashMusic",
+          "verifiedOn": "2027-01-02"
         }
       },
       "name": "Israel Nash"
@@ -22004,6 +22233,26 @@
         "website": "https://www.jrobbins.net/"
       },
       "links": {
+        "appleMusic": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://www.jrobbins.net/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "source": "Verified official website structured profiles",
+          "url": "https://music.apple.com/us/artist/j-robbins/146131587",
+          "verifiedOn": "2027-01-02"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://www.jrobbins.net/",
+            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
+          ],
+          "source": "Verified official website structured profiles",
+          "url": "https://www.instagram.com/jrobbinsofficial/",
+          "verifiedOn": "2027-01-02"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -22017,35 +22266,15 @@
           "url": "https://www.jrobbins.net/",
           "verifiedOn": "2027-01-01"
         },
-        "appleMusic": {
-          "url": "https://music.apple.com/us/artist/j-robbins/146131587",
-          "source": "Verified official website structured profiles",
-          "evidence": [
-            "https://www.jrobbins.net/",
-            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
-          ],
-          "verifiedOn": "2027-01-02",
-          "confidence": "corroborated"
-        },
-        "instagram": {
-          "url": "https://www.instagram.com/jrobbinsofficial/",
-          "source": "Verified official website structured profiles",
-          "evidence": [
-            "https://www.jrobbins.net/",
-            "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
-          ],
-          "verifiedOn": "2027-01-02",
-          "confidence": "corroborated"
-        },
         "youtube": {
-          "url": "https://www.youtube.com/@magpiecage211",
-          "source": "Verified official website structured profiles",
+          "confidence": "corroborated",
           "evidence": [
             "https://www.jrobbins.net/",
             "Explicit artist-specific structured identity relationship (JSON-LD sameAs or rel=me with exact artist title) on independently reviewed website"
           ],
-          "verifiedOn": "2027-01-02",
-          "confidence": "corroborated"
+          "source": "Verified official website structured profiles",
+          "url": "https://www.youtube.com/@magpiecage211",
+          "verifiedOn": "2027-01-02"
         }
       },
       "name": "J. Robbins"
@@ -22165,6 +22394,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "107d0c22-d051-4d98-8206-4e14de02132a",
       "name": "James Taylor"
     },
     "jamie-saft-new-zion-trio": {
@@ -22501,27 +22731,6 @@
       "musicbrainz": "4c501a41-5f23-41c9-a36a-5b86e894e08d",
       "name": "Jason Isbell"
     },
-    "jason-isbell-and-the-400-unit": {
-      "anchors": {
-        "apple": "301599804"
-      },
-      "links": {
-        "appleMusic": {
-          "confidence": "verified",
-          "evidence": [
-            "https://www.electriceyerock.com/2023/12/december-22nd-2023-best-of-2023.html",
-            "https://music.apple.com/us/artist/jason-isbell-and-the-400-unit/301599804",
-            "https://music.apple.com/us/album/weathervanes/1668182705",
-            "https://vinaroblesamphitheatre.com/concerts/2023/jason-isbell-and-the-400-unit-1",
-            "https://pitchfork.com/reviews/albums/jason-isbell-and-the-400-unit-weathervanes/"
-          ],
-          "source": "Editorial review",
-          "url": "https://music.apple.com/artist/301599804",
-          "verifiedOn": "2027-01-01"
-        }
-      },
-      "name": "Jason Isbell and the 400 Unit"
-    },
     "jawhar": {
       "anchors": {
         "website": "https://www.jawharmusic.com/"
@@ -22781,6 +22990,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "2280ca0e-6968-4349-8c36-cb0cbd6ee95f",
       "name": "Jello Biafra"
     },
     "jeremy-filsonne": {
@@ -22857,6 +23067,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "734d083f-eb2b-4c01-a739-cb8f5a361dab",
       "name": "Jerry Joseph"
     },
     "jesse-ed-davis": {
@@ -22988,6 +23199,28 @@
           "url": "https://music.apple.com/artist/447937147",
           "verifiedOn": "2027-01-01"
         },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/254b5419-1819-49c9-abcf-6e9b8210ebf4",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/JesseSykesSweetHereafter",
+          "verifiedOn": "2027-01-02"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/254b5419-1819-49c9-abcf-6e9b8210ebf4",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/sweethereaftermusic/",
+          "verifiedOn": "2027-01-02"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -22996,8 +23229,20 @@
           "source": "Electric Eye reviewed website",
           "url": "https://jessesykes.com/",
           "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/254b5419-1819-49c9-abcf-6e9b8210ebf4",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UC4WTqZWf6GHuUhce3CsUwNA",
+          "verifiedOn": "2027-01-02"
         }
       },
+      "musicbrainz": "254b5419-1819-49c9-abcf-6e9b8210ebf4",
       "name": "Jesse Sykes & The Sweet Hereafter"
     },
     "jessica-hernandez-the-deltas": {
@@ -23155,6 +23400,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "06fb1c8b-566e-4cb2-985b-b467c90781d4",
+      "musicbrainzConflicts": [
+        "facebook"
+      ],
       "name": "Jimi Hendrix"
     },
     "jimmie-vaughan": {
@@ -23190,6 +23439,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "dac15690-cbad-4692-a6bf-3bb0ae05cfe1",
       "name": "Jimmie Vaughan"
     },
     "jinjer": {
@@ -23332,6 +23582,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "ffae0e05-008a-4234-9b5a-dba742e57ffa",
       "name": "JJ Wilde"
     },
     "joanne-shaw-taylor": {
@@ -23809,6 +24060,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "93a4d03b-4f0e-42da-ae0b-a62876e46071",
       "name": "Joey Valence & Brae"
     },
     "john-fogerty": {
@@ -23918,6 +24170,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "e78202c9-7717-435c-9aac-dd5ebc4e64d5",
       "name": "John Hiatt"
     },
     "john-lydon": {
@@ -24076,6 +24329,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "144ef525-85e9-40c3-8335-02c32d0861f3",
       "name": "John Mayer"
     },
     "john-mcgeoch": {
@@ -24233,6 +24487,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "cbfd7f01-87c3-44bf-a3a2-fe4dbff20ad2",
       "name": "John Scofield"
     },
     "johnny-depp": {
@@ -24528,6 +24783,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "9a58fda3-f4ed-4080-a3a5-f457aac9fcdd",
       "name": "Joy Division"
     },
     "judas-priest": {
@@ -25029,6 +25285,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "337714fd-9e87-41aa-8545-42a492e9f6ee",
       "name": "Keefus Ciancia"
     },
     "keith-richards": {
@@ -25189,6 +25446,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "132d5406-ad6a-42bf-9e2c-a78cb4a70e07",
       "name": "Khamari"
     },
     "kid-congo": {
@@ -25239,39 +25497,6 @@
         }
       },
       "name": "Kid Congo"
-    },
-    "kid-congo-and-the-pink-monkey-birds": {
-      "anchors": {
-        "apple": "79405215",
-        "website": "https://kidcongothepinkmonkeybirds.bandcamp.com/"
-      },
-      "links": {
-        "appleMusic": {
-          "confidence": "verified",
-          "evidence": [
-            "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
-            "https://music.apple.com/us/artist/kid-congo-the-pink-monkey-birds/79405215",
-            "https://intheredrecords.com/products/kid-congo-the-pink-monkey-birds-that-delicious-vice-lp-cd",
-            "https://quasimodo.club/en/events/kid-congo-the-pink-monkey-birds-6360"
-          ],
-          "source": "Editorial review",
-          "url": "https://music.apple.com/artist/79405215",
-          "verifiedOn": "2027-01-01"
-        },
-        "website": {
-          "confidence": "verified",
-          "evidence": [
-            "https://www.electriceyerock.com/2023/10/kid-congo-and-pink-monkey-birds-la.html",
-            "https://kidcongothepinkmonkeybirds.bandcamp.com/album/that-delicious-vice",
-            "https://intheredrecords.com/products/kid-congo-the-pink-monkey-birds-that-delicious-vice-lp-cd",
-            "https://quasimodo.club/en/events/kid-congo-the-pink-monkey-birds-6360"
-          ],
-          "source": "Editorial review",
-          "url": "https://kidcongothepinkmonkeybirds.bandcamp.com/",
-          "verifiedOn": "2027-01-01"
-        }
-      },
-      "name": "Kid Congo and the Pink Monkey Birds"
     },
     "kiefer-sutherland": {
       "anchors": {},
@@ -26053,6 +26278,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "0e738f68-783c-4a6a-80ae-4f7500861060",
       "name": "Kurt Weill"
     },
     "kvelertak": {
@@ -26119,6 +26345,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "61fdc79c-df1a-4999-8d2f-668f18c11283",
       "name": "Kvelertak"
     },
     "l-a-guns": {
@@ -26461,6 +26688,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "559211a5-2a51-4346-ba84-5cc74821a1cd",
       "name": "La Femme"
     },
     "lacuna-coil": {
@@ -26716,6 +26944,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "298909e4-ebcb-47b8-95e9-cc53b087fc65",
       "name": "Lamb of God"
     },
     "larkin-poe": {
@@ -26982,6 +27211,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "e88313e2-22f6-4f6d-9656-6d2ad20ea415",
       "name": "Lettuce"
     },
     "lev-radagan": {
@@ -27404,6 +27634,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "de53495e-ad5a-4c30-82ab-05e7e3ec7b4d",
       "name": "\"Little\" Steven Van Zandt"
     },
     "liv-kristine": {
@@ -27464,6 +27695,7 @@
           "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "bf15147f-60ac-4011-bc80-8fd81e2d31b0",
       "name": "Liv Kristine",
       "wikidata": "Q236103"
     },
@@ -27747,6 +27979,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "792f8429-7bf6-4bcc-932c-54378228e72f",
       "name": "Lucifer"
     },
     "lucinda-williams": {
@@ -27876,6 +28109,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "21685b15-3074-446e-aa1d-ff7157014f53",
+      "musicbrainzConflicts": [
+        "facebook"
+      ],
       "name": "Lucinda Williams"
     },
     "luke-combs": {
@@ -27956,6 +28193,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "c20ee61f-071f-4e65-9c81-45ee931a54ce",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "Luke Combs"
     },
     "lynyrd-skynyrd": {
@@ -28641,6 +28882,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "00eeed6b-5897-4359-8347-b8cd28375331",
       "name": "Manowar"
     },
     "marcus-king": {
@@ -28786,6 +29028,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "8fbabd07-4b2b-4f4c-add5-680429a8c44a",
+      "musicbrainzConflicts": [
+        "facebook"
+      ],
       "name": "Marcus Miller"
     },
     "marduk": {
@@ -29062,6 +29308,7 @@
           "verifiedOn": "2026-12-31"
         }
       },
+      "musicbrainz": "80cadd99-f560-41e3-babd-16292bbd248a",
       "name": "Marilyn Manson",
       "wikidata": "Q186327"
     },
@@ -29145,6 +29392,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "afdb7919-059d-43c1-b668-ba1d265e7e42",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "Marvin Gaye"
     },
     "massacre": {
@@ -29351,6 +29602,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "ea9bca7c-af82-4009-b438-2dbdae78466c",
+      "musicbrainzConflicts": [
+        "facebook"
+      ],
       "name": "Massive Wagons"
     },
     "mastodon": {
@@ -29475,6 +29730,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "2f82b802-0cbc-4ec2-805a-775232e000c1",
       "name": "Mathias Lattin"
     },
     "mathieu-des-longchamps": {
@@ -29511,6 +29767,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "7b5cc20a-c16f-4cea-8dec-d0f109e4a64f",
       "name": "Mathieu des Longchamps"
     },
     "matt-berninger": {
@@ -29759,6 +30016,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "39076047-fce8-44cc-a388-4f6baba4acb4",
       "name": "Mayday Parade"
     },
     "mayhem": {
@@ -30387,6 +30645,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "05072650-4b05-4e8b-83d0-dba2576e306a",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "Midnight Oil"
     },
     "mike": {
@@ -30404,8 +30666,20 @@
           "source": "Electric Eye reviewed identity",
           "url": "https://music.apple.com/artist/1253023714",
           "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/da943be1-5611-4bf9-ac4c-0eef1bc0c16b",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/mikelikesrap/",
+          "verifiedOn": "2027-01-02"
         }
       },
+      "musicbrainz": "da943be1-5611-4bf9-ac4c-0eef1bc0c16b",
       "name": "MIKE"
     },
     "mike-stern": {
@@ -31322,6 +31596,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "5fdbd21b-cdf7-4368-ad58-48b1fd49721a",
       "name": "Monster Truck"
     },
     "monty-alexander": {
@@ -31587,6 +31862,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "2093207d-cb69-4789-866b-5ac772c9ebd3",
       "name": "Morten Harket"
     },
     "mothica": {
@@ -31663,6 +31939,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "41f0ee7a-c7f8-4b3d-a3a4-c705b4766130",
       "name": "Mothica"
     },
     "motionless-in-white": {
@@ -32302,6 +32579,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "bfc13f1c-fa53-4d23-b163-a452bc6ab2c2",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "Múr"
     },
     "murray-head": {
@@ -32434,6 +32715,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "2974ff9b-cc64-41a7-a179-8e9fe9fe96a2",
       "name": "Myrkur"
     },
     "nails": {
@@ -32468,6 +32750,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "a7d9c5f6-751d-4ea5-bf6d-39f1751d44a1",
       "name": "Nails"
     },
     "namakis": {
@@ -32906,6 +33189,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "f1106b17-dcbb-45f6-b938-199ccfab50cc",
+      "musicbrainzConflicts": [
+        "facebook"
+      ],
       "name": "New Order"
     },
     "new-years-day": {
@@ -33005,6 +33292,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "e5648c4a-f07c-48a8-9b58-32ac5ff092e5",
       "name": "New Years Day"
     },
     "nick-lowe": {
@@ -33215,6 +33503,28 @@
           "url": "https://music.apple.com/artist/722791",
           "verifiedOn": "2027-01-01"
         },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c6d571dd-c0ae-4ac8-9500-780b1b9b25e5",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/NileRodgersOfficial",
+          "verifiedOn": "2027-01-02"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/c6d571dd-c0ae-4ac8-9500-780b1b9b25e5",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/nilerodgers/",
+          "verifiedOn": "2027-01-02"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -33225,6 +33535,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "c6d571dd-c0ae-4ac8-9500-780b1b9b25e5",
       "name": "Nile Rodgers"
     },
     "north-mississippi-allstars": {
@@ -33327,6 +33638,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "62fa3eb2-1b73-4029-ba35-16ab66d29d02",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "North Mississippi Allstars"
     },
     "o-r-k": {
@@ -33679,8 +33994,23 @@
           "source": "Editorial review",
           "url": "https://www.facebook.com/Old-Mans-Child-343520875663695",
           "verifiedOn": "2027-01-01"
+        },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/02fc3032-e491-46b8-8742-9859e4906dcc",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/oldmanschild_official/",
+          "verifiedOn": "2027-01-02"
         }
       },
+      "musicbrainz": "02fc3032-e491-46b8-8742-9859e4906dcc",
+      "musicbrainzConflicts": [
+        "facebook"
+      ],
       "name": "Old Man's Child"
     },
     "ollie-halsall": {
@@ -33900,6 +34230,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "15674cab-ca9c-4704-b15f-c601d2f4409b",
       "name": "Orianthi"
     },
     "osamason": {
@@ -34120,6 +34451,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "97fa7dd1-4706-4fad-b6ff-e099a37837fc",
       "name": "Overkill"
     },
     "ozzy-osbourne": {
@@ -34272,6 +34604,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "c5eb9407-caeb-4303-b383-6929aa94021c",
       "name": "Papa Roach"
     },
     "papangu": {
@@ -34456,6 +34789,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "2db6e9c3-5aa1-4876-9ec6-8f18c75d5210",
       "name": "Pascal Obispo"
     },
     "patrick-rondat": {
@@ -34532,6 +34866,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "f130f05f-3afa-4bf5-b22d-334fa7534378",
       "name": "Patristic"
     },
     "patterson-hood": {
@@ -34703,6 +35038,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "6fddcfc3-20b6-48d0-87ba-8211eca3420c",
       "name": "Patty Griffin"
     },
     "paul-mccartney": {
@@ -34917,6 +35253,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "5a54b72e-bfb3-4ca6-944a-e17261399965",
       "name": "Pere Ubu",
       "wikidata": "Q1500073"
     },
@@ -35027,11 +35364,6 @@
         }
       },
       "name": "Pink Balls Sister"
-    },
-    "pink-monkey-birds": {
-      "anchors": {},
-      "links": {},
-      "name": "Pink Monkey Birds"
     },
     "pinky-pinky": {
       "anchors": {
@@ -35151,6 +35483,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "3f6c0aa1-a7a9-4ff2-9c50-e84d4b0de178",
       "name": "Plini"
     },
     "point-mort": {
@@ -35258,6 +35591,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "4ad8190b-d2fd-46f8-a3d9-c0f55c034976",
       "name": "Poppy"
     },
     "portugal-the-man": {
@@ -35422,6 +35756,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "709e937c-496d-4b7f-9219-d5eb9d8b2e2f",
       "name": "Possessed"
     },
     "primal-fear": {
@@ -35852,6 +36187,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "11d94660-1963-4020-8762-4c5907e2ea48",
       "name": "Psychedelic Porn Crumpets"
     },
     "psychic-graveyard": {
@@ -35916,8 +36252,20 @@
           "source": "Electric Eye reviewed website",
           "url": "https://www.publicenemy.com/",
           "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/bf2e15d0-4b77-469e-bfb4-f8414415baca",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UCM3jnzSbwV8mHsZB6DySbyw",
+          "verifiedOn": "2027-01-02"
         }
       },
+      "musicbrainz": "bf2e15d0-4b77-469e-bfb4-f8414415baca",
       "name": "Public Enemy"
     },
     "public-house": {
@@ -36108,6 +36456,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "93834e82-3a0b-4ec2-a2e4-6eca0a497e6d",
       "name": "Public Service Broadcasting"
     },
     "pulp": {
@@ -36424,6 +36773,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "4f4703c1-4b01-4bb6-af9d-32fcd1ea588e",
       "name": "Q Lazzarus"
     },
     "queen-bee": {
@@ -36719,6 +37069,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "b2d122f9-eadb-4930-a196-8f221eeb0c66",
       "name": "Rammstein"
     },
     "raphael-saadiq": {
@@ -37023,6 +37374,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "202936c9-063b-492a-a20e-cc15ce97aaa1",
       "name": "Richard Bona"
     },
     "richard-marx": {
@@ -37098,6 +37450,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "e33c460f-011a-469a-b934-08932a3729c4",
       "name": "Richard Marx"
     },
     "richie-kotzen": {
@@ -38202,6 +38555,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "4d2949b4-eb5f-4296-b71a-04603c6a9802",
       "name": "Rotten Sound"
     },
     "royal-blood": {
@@ -38476,6 +38830,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "78e46ae5-9bfd-433b-be3f-19e993d67ecc",
       "name": "Rufus Wainwright"
     },
     "run-ronie-run": {
@@ -38550,6 +38905,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "a4e2650b-938b-4b72-95bc-6e229cd34601",
       "name": "Ry Cooder"
     },
     "ryadh": {
@@ -38682,6 +39038,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "c80f38a6-9980-485d-997c-5c1a9cbd0d64",
       "name": "Ryan Adams"
     },
     "sadus": {
@@ -39156,6 +39513,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "fae4dcff-5687-4ed2-a3f3-df6bd0506432",
       "name": "Sanguisugabogg"
     },
     "saxon": {
@@ -39492,6 +39850,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "f053ae01-dae6-4aae-9883-e8c279fdbef4",
       "name": "Seal"
     },
     "seasick-steve": {
@@ -39614,6 +39973,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "7744078d-7de8-41bf-a42e-9cebb82307d2",
       "name": "Semblant"
     },
     "sepultura": {
@@ -40306,6 +40666,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "a9100753-f539-43cf-bcc9-579566fb512e",
       "name": "Simply Red"
     },
     "six-feet-under": {
@@ -40939,6 +41300,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "d8d1b067-78bb-4db7-8f91-db2ff9a83ee5",
       "name": "Soilwork"
     },
     "solace": {
@@ -41030,6 +41392,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "ee944257-940d-44c3-abae-2aae243b9373",
       "name": "Solence"
     },
     "songhoy-blues": {
@@ -41257,6 +41620,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "7192aa79-f634-4cf6-b065-fca2d41c27c2",
       "name": "Sophie and the Giants"
     },
     "sortilege": {
@@ -41349,6 +41713,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "a66fa932-974e-46b8-aeb2-3663043429c7",
+      "musicbrainzConflicts": [
+        "facebook"
+      ],
       "name": "Sortilège"
     },
     "southside-johnny": {
@@ -42013,6 +42381,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "608cce09-a3fc-4063-b51e-7d7b6a86fd9c",
       "name": "Spiritual Beggars"
     },
     "spiritualized": {
@@ -42280,6 +42649,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "84eac621-1c5a-49a1-9500-555099c6e184",
       "name": "Spoon"
     },
     "squeeze": {
@@ -42569,6 +42939,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "f82927e4-b905-4e3b-a82e-5184fbb68b29",
       "name": "Steel Panther"
     },
     "stereophonics": {
@@ -42666,6 +43037,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "59e1d123-844c-4e92-8a8f-94d4e058314e",
       "name": "Steve Earle & the Dukes"
     },
     "steve-hackett": {
@@ -42859,6 +43231,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "1ee18fb3-18a6-4c7f-8ba0-bc41cdd0462e",
       "name": "Stevie Wonder"
     },
     "sticks-n-stones": {
@@ -42893,6 +43266,17 @@
           "url": "https://www.facebook.com/sticksnstonesbandofficial",
           "verifiedOn": "2027-01-01"
         },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/f98c7423-e2ab-4e70-b92f-6bb2731e73c1",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/sticksnstonesband_official/",
+          "verifiedOn": "2027-01-02"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -42920,6 +43304,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "f98c7423-e2ab-4e70-b92f-6bb2731e73c1",
       "name": "Sticks N' Stones"
     },
     "stiff-little-fingers": {
@@ -43368,6 +43753,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "ad6f1484-1da9-49c5-b9ab-fa136a7ebea1",
       "name": "Stream of Passion"
     },
     "suede": {
@@ -43772,6 +44158,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "beb404c4-9d0b-4042-a56c-aad7673c677d",
       "name": "Sungazer"
     },
     "sunn-o": {
@@ -44292,6 +44679,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "4f48167c-29b8-4bde-a749-6803ce0a3922",
       "name": "Taj Mahal"
     },
     "tarja-turunen": {
@@ -44877,6 +45265,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "f1ec4765-e5da-4591-8b50-a8ff9627dda8",
       "name": "Tesseract"
     },
     "the-69-eyes": {
@@ -45162,6 +45551,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "56516113-3373-47e4-acfb-a14846730f08",
       "name": "The Answer"
     },
     "the-aristocrats": {
@@ -45406,6 +45796,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "9e5aee7c-2dc8-48ab-b6f9-b050dc51e6fc",
       "name": "The Blackbyrds"
     },
     "the-bros-landreth": {
@@ -45506,6 +45897,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "e96f36c9-8b6f-49b0-8db2-f1f23d6b2a8b",
       "name": "The Bros. Landreth"
     },
     "the-claypool-lennon-delirium": {
@@ -46484,6 +46876,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "440d564f-7288-45e2-8449-885d65dc4d33",
       "name": "The Dip"
     },
     "the-divine-comedy": {
@@ -46549,6 +46942,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "49c4378b-3c36-4c5a-8999-8d936e74f39b",
       "name": "The Divine Comedy"
     },
     "the-dresden-dolls": {
@@ -46762,6 +47156,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "9876cc18-e3c4-487a-b330-e67b08eee2b2",
       "name": "The Exploited"
     },
     "the-fleshtones": {
@@ -46784,6 +47179,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "8d0c6147-90f0-4045-810f-97f5789f9bd3",
       "name": "The Fleshtones"
     },
     "the-flower-kings": {
@@ -46917,6 +47313,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "ff9df4b8-ab43-49aa-8a32-a1369aa50b31",
       "name": "The Funeral Portrait"
     },
     "the-gathering": {
@@ -47051,6 +47448,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "a4b064a7-c407-4f1a-9576-7d8445f2bbee",
       "name": "The Gentle Storm"
     },
     "the-halo-effect": {
@@ -47744,6 +48142,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "64a7bce8-b8b2-4eb5-a088-2e401b0f925d",
       "name": "The Last In Line"
     },
     "the-last-internationale": {
@@ -48105,6 +48504,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "82b304c0-7da4-45d3-896a-0767c7ae1141",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "The Libertines"
     },
     "the-lowland-brothers": {
@@ -48355,6 +48758,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "d85e95a3-07c7-4c04-a411-234290615113",
       "name": "The Mission"
     },
     "the-molotovs": {
@@ -48433,6 +48837,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "b9c0b7eb-4738-4deb-a657-0feee83816ff",
       "name": "The Molotovs"
     },
     "the-musical-box": {
@@ -48468,6 +48873,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "86d4e0af-e422-4f17-9f92-733fb0685585",
       "name": "The Musical Box"
     },
     "the-national": {
@@ -49115,6 +49521,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "4a4ee089-93b1-4470-af9a-6ff575d32704",
       "name": "The Prodigy"
     },
     "the-puppini-sisters": {
@@ -49398,6 +49805,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "7004488a-6ddd-442e-9d62-7459aca24bee",
       "name": "The Raven Age"
     },
     "the-residents": {
@@ -50270,6 +50678,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "e5180390-dacf-49fb-a4ad-68af9ca7bb13",
       "name": "The Tubes"
     },
     "the-vaccines": {
@@ -50377,6 +50786,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "295f594b-b87a-4ba1-947c-dd02d372f67c",
       "name": "The Vintage Caravan"
     },
     "the-virginmarys": {
@@ -51221,6 +51631,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "d8354b38-e942-4c89-ba93-29323432abc3",
       "name": "Thirty Seconds To Mars"
     },
     "thom-yorke": {
@@ -51276,6 +51687,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "8ed2e0b3-aa4c-4e13-bec3-dc7393ed4d6b",
+      "musicbrainzConflicts": [
+        "facebook"
+      ],
       "name": "Thom Yorke"
     },
     "thomas-guerlet": {
@@ -51295,6 +51710,17 @@
           "source": "Editorial review",
           "url": "https://music.apple.com/artist/1510906813",
           "verifiedOn": "2027-01-01"
+        },
+        "facebook": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/20313a96-f4bd-4c4d-af79-c6777c7df3fd",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.facebook.com/ThomasGuerletPlaysTheBanjo",
+          "verifiedOn": "2027-01-02"
         },
         "instagram": {
           "confidence": "verified",
@@ -51322,6 +51748,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "20313a96-f4bd-4c4d-af79-c6777c7df3fd",
       "name": "Thomas Guerlet"
     },
     "tift-merritt": {
@@ -51367,6 +51794,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "e6dd42c7-9ed4-41c8-bf50-3387ece6573b",
       "name": "Tift Merritt"
     },
     "tiwayo": {
@@ -51590,6 +52018,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "42a636a0-dbe4-4d0c-abe2-1590fad9531b",
       "name": "Tom Morello"
     },
     "tommy-emmanuel": {
@@ -51659,6 +52088,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "50c629c6-6f22-4bf9-a3c2-f2855e6704be",
       "name": "Tommy Emmanuel"
     },
     "tommy-henriksen": {
@@ -51816,6 +52246,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "1fd8a385-ab08-418e-afc1-cb85f8e96b3f",
       "name": "Tony Levin"
     },
     "toots-the-maytals": {
@@ -51892,6 +52323,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "c0b2500e-0cef-4130-869d-732b23ed9df5",
       "name": "Tori Amos"
     },
     "toto": {
@@ -52030,6 +52462,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "6c4d81f8-8a34-4cda-9a4b-538c539b50f4",
       "name": "Tower of Power"
     },
     "transatlantic": {
@@ -52236,6 +52669,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "27b50f6c-3be2-41e7-930b-427879b116c9",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "Trivax"
     },
     "trivium": {
@@ -52517,6 +52954,17 @@
           "url": "https://music.apple.com/artist/435800519",
           "verifiedOn": "2027-01-01"
         },
+        "instagram": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/07a17571-81fc-4cf8-a634-98f0d926d313",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.instagram.com/tysegall/",
+          "verifiedOn": "2027-01-02"
+        },
         "website": {
           "confidence": "verified",
           "evidence": [
@@ -52525,8 +52973,20 @@
           "source": "Electric Eye reviewed website",
           "url": "https://ty-segall.com/",
           "verifiedOn": "2027-01-01"
+        },
+        "youtube": {
+          "confidence": "corroborated",
+          "evidence": [
+            "https://musicbrainz.org/artist/07a17571-81fc-4cf8-a634-98f0d926d313",
+            "Official core data snapshot 20270102-002708",
+            "Corroborated with existing Electric Eye identity"
+          ],
+          "source": "MusicBrainz CC0 core snapshot",
+          "url": "https://www.youtube.com/channel/UC-Z_sxJOcuEGSq822j9VqNw",
+          "verifiedOn": "2027-01-02"
         }
       },
+      "musicbrainz": "07a17571-81fc-4cf8-a634-98f0d926d313",
       "name": "Ty Segall"
     },
     "tyler-bryant-the-shakedown": {
@@ -52585,6 +53045,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "a5995226-6e87-4390-b73a-2e56366f0f5e",
       "name": "Tyler Bryant & the Shakedown"
     },
     "u2": {
@@ -52800,6 +53261,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "db9cbc9e-65b6-4221-a847-75981feb1c6b",
       "name": "Unsane"
     },
     "uriah-heep": {
@@ -53013,6 +53475,10 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "85c25ade-daa6-46d7-b7bf-ab6b73fdc714",
+      "musicbrainzConflicts": [
+        "youtube"
+      ],
       "name": "Vintage Trouble"
     },
     "violet-grohl": {
@@ -53070,6 +53536,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "c17f32b5-66fc-4d73-99c9-2085201ff9a6",
       "name": "Violet Grohl"
     },
     "vltimas": {
@@ -53140,6 +53607,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "d5c31f7c-f0c2-4703-b93c-893ba78716ae",
       "name": "Vltimas"
     },
     "vomitory": {
@@ -53585,6 +54053,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "7a3fc4e1-bec5-49f4-888a-0c32fee5071f",
       "name": "Wargasm"
     },
     "warren-haynes": {
@@ -53730,6 +54199,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "dc0da7d1-231c-4058-8e6e-1c0801848602",
       "name": "We Came As Romans"
     },
     "weezer": {
@@ -53870,6 +54340,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "2dbf26b5-541a-49f9-9f45-833b9c06b1a9",
       "name": "Whiplash"
     },
     "whitechapel": {
@@ -54162,6 +54633,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "141b095c-a290-478e-a6ae-b1d3f7899835",
       "name": "Wino"
     },
     "winter": {
@@ -54263,6 +54735,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "e6024269-8a9f-423d-ad53-de7a7b698b89",
       "name": "Wisdom In Chains"
     },
     "wishbone-ash": {
@@ -54320,6 +54793,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "406f1b42-0c9e-4427-aeb7-02f78e188ec4",
       "name": "Wishbone Ash"
     },
     "witch-club-satan": {
@@ -54393,6 +54867,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "cfff9237-d957-41c2-9561-7c13b91c68b7",
       "name": "Witch Club Satan"
     },
     "witch-post": {
@@ -54546,6 +55021,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "12513e3f-c27a-4d47-96ef-dc57ce41db10",
       "name": "Written By Wolves"
     },
     "wu-tang-clan": {
@@ -54655,6 +55131,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "97644784-e761-49e6-aab8-d482261204ee",
       "name": "Wynchester"
     },
     "yes": {
@@ -54832,6 +55309,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "08e88d17-28eb-4aaa-a05c-9d6dd6f17c68",
       "name": "Zac Harmon"
     },
     "zakk-wylde": {
@@ -54900,6 +55378,7 @@
           "verifiedOn": "2027-01-01"
         }
       },
+      "musicbrainz": "b109e75a-89d9-4fb2-843c-c0418b755d4c",
       "name": "Zakk Wylde"
     },
     "zeal-ardor": {
