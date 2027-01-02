@@ -46,7 +46,7 @@
   }
 
   function venueHref(record) {
-    return "/p/venues.html#venue-" + slug(record.canonicalName || record.name);
+    return "/p/search-and-explore.html#venue-" + slug(record.canonicalName || record.name);
   }
 
   function currentVenue(raw) {
@@ -198,7 +198,7 @@
       "All venues"
     );
 
-    allVenues.href = "/p/venues.html";
+    allVenues.href = "/p/search-and-explore.html#ee-index-venues";
 
     heading.appendChild(h2);
     heading.appendChild(allVenues);
