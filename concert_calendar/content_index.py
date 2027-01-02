@@ -1218,6 +1218,8 @@ def build_index(entries, *, generated_at=None, concert_review_associations=None)
 
     from concert_calendar.artist_image_selection import apply_artist_images
     apply_artist_images(result)
+    from concert_calendar.gallery_eligibility import apply_gallery_eligibility
+    apply_gallery_eligibility(result, overrides.get("articleOverrides"))
     return result
 
 
@@ -1410,4 +1412,5 @@ def write_assets(output_dir, index):
         "lookup_count": len(index["lookup"]),
         "artist_export_count": export_result["artists"],
     }
+
 

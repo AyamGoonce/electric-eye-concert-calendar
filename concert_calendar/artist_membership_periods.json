@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "periods": [
+    {
+      "band": "Guns N' Roses",
+      "member": "Axl Rose",
+      "from": "1986-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://www.upi.com/Entertainment_News/Music/2012/02/15/Guns-N-Roses-to-reunite-for-Hall-of-Fame/87501329346294/",
+        "https://www.prnewswire.com/news-releases/guns-n-roses-return-for-historic-north-american-summer-stadium-tour-300244923.html"
+      ],
+      "notes": "Founding singer from 1985; continuous regular membership. Start conservatively after founding year."
+    },
+    {
+      "band": "Guns N' Roses",
+      "member": "Slash",
+      "from": "1986-01-01",
+      "through": "1995-12-31",
+      "sourceUrls": [
+        "https://www.allmusic.com/artist/slash-mn0000021009/biography",
+        "https://en.wikipedia.org/wiki/Slash_(musician)"
+      ],
+      "notes": "First stint 1985–1996. Conservative full-year bounds; exact early or late shows need specific evidence."
+    },
+    {
+      "band": "Guns N' Roses",
+      "member": "Slash",
+      "from": "2016-04-01",
+      "through": null,
+      "sourceUrls": [
+        "https://www.prnewswire.com/news-releases/guns-n-roses-return-for-historic-north-american-summer-stadium-tour-300244923.html",
+        "https://www.nme.com/news/music/nme-227-1197337"
+      ],
+      "notes": "Reunion first live show at the Troubadour, April 1, 2016."
+    },
+    {
+      "band": "Guns N' Roses",
+      "member": "Duff McKagan",
+      "from": "1986-01-01",
+      "through": "1996-12-31",
+      "sourceUrls": [
+        "https://loudwire.com/duff-mckagan-how-to-be-a-man-excerpt-exclusive/",
+        "https://fr.wikipedia.org/wiki/Duff_McKagan"
+      ],
+      "notes": "First stint 1985–1997. Conservative full-year bounds; guest/substitute shows outside the period require concert-specific evidence."
+    },
+    {
+      "band": "Guns N' Roses",
+      "member": "Duff McKagan",
+      "from": "2016-04-01",
+      "through": null,
+      "sourceUrls": [
+        "https://www.prnewswire.com/news-releases/guns-n-roses-return-for-historic-north-american-summer-stadium-tour-300244923.html",
+        "https://www.nme.com/news/music/nme-227-1197337"
+      ],
+      "notes": "Reunion first live show at the Troubadour, April 1, 2016."
+    },
+    {
+      "band": "Iron Maiden",
+      "member": "Bruce Dickinson",
+      "from": "2000-01-01",
+      "through": null,
+      "sourceUrls": [
+        "https://www.ironmaiden.com/bruce-dickinson-more-balls-to-picasso/"
+      ],
+      "notes": "Official site confirms 1999 return. Conservative full-year start; first stint and 1999 shows can be added with separately verified dates."
+    },
+    {
+      "band": "Nightwish",
+      "member": "Floor Jansen",
+      "from": "2014-01-01",
+      "through": "2025-12-31",
+      "sourceUrls": [
+        "https://www.nightwish.com/band/floor"
+      ],
+      "notes": "Official band biography lists 2013–2026. Conservative full-year bounds until exact performance or departure dates are independently established."
+    },
+    {
+      "band": "King Crimson",
+      "member": "Robert Fripp",
+      "from": "2016-12-03",
+      "through": "2018-12-21",
+      "sourceUrls": [
+        "https://dgmlive.com/tour-dates/1947",
+        "https://dgmlive.com/tour-dates/2107",
+        "https://dgmlive.com/tour-dates/2139"
+      ],
+      "notes": "Official DGM concert roster confirms this membership in the 2016–2018 touring incarnation. Conservative verified span, not full career membership."
+    },
+    {
+      "band": "King Crimson",
+      "member": "Tony Levin",
+      "from": "2016-12-03",
+      "through": "2018-12-21",
+      "sourceUrls": [
+        "https://dgmlive.com/tour-dates/1947",
+        "https://dgmlive.com/tour-dates/2107",
+        "https://dgmlive.com/tour-dates/2139"
+      ],
+      "notes": "Official DGM concert roster confirms this membership in the 2016–2018 touring incarnation. Conservative verified span, not full career membership."
+    },
+    {
+      "band": "King Crimson",
+      "member": "Pat Mastelotto",
+      "from": "2016-12-03",
+      "through": "2018-12-21",
+      "sourceUrls": [
+        "https://dgmlive.com/tour-dates/1947",
+        "https://dgmlive.com/tour-dates/2107",
+        "https://dgmlive.com/tour-dates/2139"
+      ],
+      "notes": "Official DGM concert roster confirms this membership in the 2016–2018 touring incarnation. Conservative verified span, not full career membership."
+    },
+    {
+      "band": "King Crimson",
+      "member": "Gavin Harrison",
+      "from": "2016-12-03",
+      "through": "2018-12-21",
+      "sourceUrls": [
+        "https://dgmlive.com/tour-dates/1947",
+        "https://dgmlive.com/tour-dates/2107",
+        "https://dgmlive.com/tour-dates/2139"
+      ],
+      "notes": "Official DGM concert roster confirms this membership in the 2016–2018 touring incarnation. Conservative verified span, not full career membership."
+    },
+    {
+      "band": "King Crimson",
+      "member": "Mel Collins",
+      "from": "2016-12-03",
+      "through": "2018-12-21",
+      "sourceUrls": [
+        "https://dgmlive.com/tour-dates/1947",
+        "https://dgmlive.com/tour-dates/2107",
+        "https://dgmlive.com/tour-dates/2139"
+      ],
+      "notes": "Official DGM concert roster confirms this membership in the 2016–2018 touring incarnation. Conservative verified span, not full career membership."
+    },
+    {
+      "band": "King Crimson",
+      "member": "Jakko Jakszyk",
+      "from": "2016-12-03",
+      "through": "2018-12-21",
+      "sourceUrls": [
+        "https://dgmlive.com/tour-dates/1947",
+        "https://dgmlive.com/tour-dates/2107",
+        "https://dgmlive.com/tour-dates/2139"
+      ],
+      "notes": "Official DGM concert roster confirms this membership in the 2016–2018 touring incarnation. Conservative verified span, not full career membership."
+    }
+  ]
+}

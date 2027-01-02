@@ -168,7 +168,7 @@ def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload):
     # Prioritize both latest concert date and latest publication for every artist.
     priority = set()
     for artist in index.get("artists", {}).values():
-        reviews = [index["articles"][i] for i in artist.get("da", [])
+        reviews = [index["articles"][i] for i in artist.get("ga", artist.get("da", []))
                    if isinstance(i,int) and 0 <= i < len(index["articles"])
                    and index["articles"][i].get("pi") in articles]
         if reviews:
@@ -264,3 +264,4 @@ def enrich_live_photos(index, entries, previous=None, *, get=fetch_payload):
     print(f"Live photography: {sum(bool(a.get('gp')) for a in articles.values())} reviews sampled; "
           f"{sum(needs(p) for p in articles)} pending; "
           f"{sum(bool(articles[p].get('gp')) for p in priority)}/{len(priority)} latest review records have photos", flush=True)
+

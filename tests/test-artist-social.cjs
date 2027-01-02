@@ -410,3 +410,16 @@ test("Blogger directory uses the same reviewed selections and video fallback wit
   assert.match(img.src,/chosen.jpg$/);
   assert.ok(!img.src.endsWith("wrong.jpg"));
 });
+
+
+test("date-aware gallery ids are authoritative, including intentionally empty lists",()=>{
+  const start=source.indexOf("  function rotate(values,offset)");
+  const end=source.indexOf("  function renderLivePhotography(",start);
+  const fn=vm.runInNewContext(source.slice(start,end)+"\ngalleryCandidates;",{galleryPhotoUrl:x=>x});
+  const mk=(i,d)=>({u:"https://www.electriceyerock.com/2026/12/show"+i+".html",y:"concert_review",d,pd:d,gp:["photo-"+i]});
+  const index={articles:[mk(0,"2012-06-05"),mk(1,"2016-08-22"),mk(2,"2026-07-01")]};
+  const artist={ar:[0,1,2],da:[0],ga:[1,2]};
+  assert.deepEqual(Array.from(fn(index,artist,20000),r=>r.url),["photo-2","photo-1"]);
+  assert.equal(fn(index,{...artist,ga:[]},20000).length,0);
+  assert.deepEqual(Array.from(fn(index,{ar:[0,1,2],da:[0]},20000),r=>r.url),["photo-0"]);
+});

@@ -23,6 +23,9 @@ on:
       - 'concert_calendar/static/venue-sidebar.css'
       - 'tests/test_archive_seo.py'
       - 'concert_calendar/live_photos.py'
+      - 'concert_calendar/gallery_eligibility.py'
+      - 'concert_calendar/artist_membership_periods.json'
+      - 'tests/test_gallery_eligibility.py'
       - 'tests/test_live_photos.py'
       - 'concert_calendar/venue_articles.py'
       - 'tests/test_venue_articles.py'
@@ -66,7 +69,7 @@ jobs:
         run: python -m pip install --requirement requirements.txt
 
       - name: Validate index refresh and publication guards
-        run: python -m unittest tests.test_index_refresh tests.test_artist_image_selection tests.test_archive_index tests.test_archive_seo tests.test_production_export tests.test_live_photos tests.test_content_index tests.test_calendar_pages_guard tests.test_genre_index tests.test_venue_articles tests.test_venue_index
+        run: python -m unittest tests.test_index_refresh tests.test_artist_image_selection tests.test_archive_index tests.test_archive_seo tests.test_production_export tests.test_live_photos tests.test_gallery_eligibility tests.test_content_index tests.test_calendar_pages_guard tests.test_genre_index tests.test_venue_articles tests.test_venue_index
 
       - name: Validate artist page renderer
         run: node --test tests/test-artist-social.cjs
@@ -156,4 +159,5 @@ jobs:
         run: |
           echo "Editorial content, genres, artists and venue index refreshed." >> "$GITHUB_STEP_SUMMARY"
           echo "Calendar snapshot, source state, event state and concert routes unchanged." >> "$GITHUB_STEP_SUMMARY"
+
 
